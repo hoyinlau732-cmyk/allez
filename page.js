@@ -502,7 +502,7 @@ function bindCardButtons() {
     ans.style.display = 'block'; ans.textContent = '幫你搵緊，等一陣…';
     this.disabled = true; var btn = this;
     post('/api/assistant', { key: key, question: q }).then(function (d) {
-      ans.innerHTML = d.answer ? fmtAnswer(d.answer) : '出咗啲問題：' + esc(d.error || '未知錯誤')';
+      ans.innerHTML = d.answer ? fmtAnswer(d.answer) : '出咗啲問題：' + esc(d.error || '未知錯誤');
       btn.disabled = false;
     }).catch(function () { ans.textContent = '連線出咗問題，請再試。'; btn.disabled = false; });
   };
@@ -539,7 +539,7 @@ function post(path, body) {
 }
 function showAnswer(el, data) {
   el.style.display = 'block';
-  el.innerHTML = data && data.answer ? fmtAnswer(data.answer) : '出咗啲問題：' + esc((data && data.error) || '未知錯誤')';
+  el.innerHTML = data && data.answer ? fmtAnswer(data.answer) : '出咗啲問題：' + esc((data && data.error) || '未知錯誤');
 }
 function wireAiButton(btnId, ansId, build) {
   document.getElementById(btnId).addEventListener('click', function () {
