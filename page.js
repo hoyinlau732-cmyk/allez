@@ -79,6 +79,14 @@ module.exports = `<!DOCTYPE html>
   .tb-title .bar { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); display: inline-block; }
   .tb-count { color: var(--dim); font-size: 13.5px; }
   .tb-clear { margin-left: auto; background: none; border: none; color: var(--accent); font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; display: none; }
+  #tb-toggle { display: none; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .tb-badge { display: none; background: var(--accent); color: var(--on-accent); border-radius: 999px; font-size: 11px; font-weight: 800; min-width: 18px; height: 18px; padding: 0 5px; align-items: center; justify-content: center; }
+  @media (max-width: 760px) {
+    #tb-toggle { display: inline-flex; margin-left: auto; }
+    .tb-clear { margin-left: 6px; }
+    #filter-body { display: none; }
+    .toolbar.open #filter-body { display: block; }
+  }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .chip { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px; }
   .chip .cdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
@@ -139,6 +147,24 @@ module.exports = `<!DOCTYPE html>
   .askbox input { flex: 1; }
   .askans { display: none; background: var(--surface-alt); border-radius: 10px; padding: 13px 15px; font-size: 13.5px; margin-top: 10px; }
   .more { text-align: center; margin-top: 22px; }
+
+  /* ---------- list view toggle + compact view ---------- */
+  .view-toggle { display: inline-flex; gap: 6px; }
+  .vbtn { padding: 5px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .vbtn.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .grid.compact { gap: 8px; }
+  .grid.compact .card { padding: 10px 12px; gap: 10px; }
+  .grid.compact .datebox { flex-basis: 44px; width: 44px; padding: 7px 2px 6px; }
+  .grid.compact .datebox .d { font-size: 22px; }
+  .grid.compact .datebox .m { font-size: 11px; margin-top: 2px; }
+  .grid.compact .card h3 { font-size: 15.5px; }
+  .grid.compact .en { display: none; }
+  .grid.compact .badges { margin: 5px 0 2px; }
+  .grid.compact .fields { margin-top: 2px; }
+  .grid.compact .field { padding: 3px 0; font-size: 13px; }
+  .grid.compact .f-org, .grid.compact .f-events, .grid.compact .f-fee, .grid.compact .f-entry, .grid.compact .f-prize, .grid.compact .f-note { display: none; }
+  .grid.compact .cert { display: none; }
+  .grid.compact .card-actions { margin-top: 8px; }
 
   /* ---------- countdown section ---------- */
   .cd-list { display: flex; flex-direction: column; gap: 8px; }
@@ -219,8 +245,10 @@ module.exports = `<!DOCTYPE html>
     <div class="tb-row1">
       <span class="tb-title"><span class="bar"></span>篩選</span>
       <span class="tb-count" id="tb-count"></span>
+      <button id="tb-toggle" aria-expanded="false"><span id="tb-toggle-label">展開</span><span id="tb-chev">▾</span><span class="tb-badge" id="tb-badge"></span></button>
       <button class="tb-clear" id="tb-clear">✕ 清除篩選</button>
     </div>
+    <div id="filter-body">
     <div class="chips" id="chips"></div>
     <div class="chips" id="chips-dist">
       <span class="tb-label">距離</span>
@@ -247,10 +275,11 @@ module.exports = `<!DOCTYPE html>
       <select id="f-month"><option value="">全部月份</option></select>
       <select id="f-method"><option value="">全部方式</option><option value="lottery">抽籤</option><option value="fcfs">先到先得</option></select>
     </div>
+    </div>
   </div>
 
   <section class="sec" id="sec-races">
-    <div class="sec-head"><span class="sec-no fd">01</span><h2>賽事</h2><span class="line"></span></div>
+    <div class="sec-head"><span class="sec-no fd">01</span><h2>賽事</h2><span class="line"></span><span class="view-toggle"><button class="vbtn on" id="view-card">卡片</button><button class="vbtn" id="view-compact">緊湊</button></span></div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="grid-empty" style="display:none">冇符合篩選嘅賽事，試吓放寬條件或者清除篩選。</div>
     <div class="more"><button class="btn btn-line" id="more-btn" style="display:none;padding:11px 22px">顯示更多</button></div>
@@ -395,7 +424,8 @@ function statusBadge(r) {
   if (r.entryStatus === 'closed') return '<span class="badge b-closed">已截止</span>';
   return '<span class="badge b-tbc">待公佈</span>';
 }
-function field(k, v, raw) { if (!v) return ''; return '<div class="field"><span class="k">' + k + '</span><span class="v">' + (raw ? v : esc(v)) + '</span></div>'; }
+var FIELD_CLS = { '日期': 'f-date', '地點': 'f-venue', '主辦': 'f-org', '組別': 'f-events', '費用': 'f-fee', '報名': 'f-entry', '獎金': 'f-prize', '備註': 'f-note', '截止': 'f-deadline' };
+function field(k, v, raw) { if (!v) return ''; return '<div class="field ' + (FIELD_CLS[k] || '') + '"><span class="k">' + k + '</span><span class="v">' + (raw ? v : esc(v)) + '</span></div>'; }
 
 function card(r) {
   var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
@@ -469,6 +499,32 @@ function filtersActive() {
   var dsel = Object.keys(F.dist).some(function (k) { return F.dist[k]; });
   return !!(F.sport || F.leisure || F.region || F.type || F.month || F.status || F.method || dsel || !F.hideClosed);
 }
+function activeGroupCount() {
+  var n = 0;
+  if (F.sport) n++;
+  if (Object.keys(F.dist).some(function (k) { return F.dist[k]; })) n++;
+  if (F.status || !F.hideClosed) n++;
+  if (F.region) n++;
+  if (F.type) n++;
+  if (F.month) n++;
+  if (F.method) n++;
+  if (F.leisure) n++;
+  return n;
+}
+function updateBadge() {
+  var badge = document.getElementById('tb-badge');
+  if (!badge) return;
+  var n = activeGroupCount();
+  var open = document.getElementById('toolbar').classList.contains('open');
+  badge.textContent = n;
+  badge.style.display = (n && !open) ? 'inline-flex' : 'none';
+}
+function setView(mode) {
+  document.getElementById('grid').classList.toggle('compact', mode === 'compact');
+  document.getElementById('view-card').classList.toggle('on', mode !== 'compact');
+  document.getElementById('view-compact').classList.toggle('on', mode === 'compact');
+  try { localStorage.setItem('allez-view', mode); } catch (e) {}
+}
 function render(reset) {
   var list = filtered();
   if (reset) shown = 0;
@@ -477,6 +533,7 @@ function render(reset) {
   document.getElementById('grid-empty').style.display = list.length ? 'none' : 'block';
   document.getElementById('tb-count').textContent = '顯示 ' + list.length + ' / ' + RACES.length + ' 場';
   document.getElementById('tb-clear').style.display = filtersActive() ? 'block' : 'none';
+  updateBadge();
   document.getElementById('more-btn').style.display = shown < list.length ? '' : 'none';
   bindCardButtons();
 }
@@ -609,12 +666,22 @@ function init(data) {
     for (var sj = 0; sj < schips.length; sj++) schips[sj].classList.remove('on');
     this.classList.add('on');
     F.status = this.getAttribute('data-status');
+    // keep the toggle honest: viewing 已截止 means they are not hidden
+    if (F.status === 'closed') {
+      F.hideClosed = false;
+      document.getElementById('tg-hideclosed').classList.remove('on');
+    }
     applyFilter(true);
   };
-  // hide-closed toggle (default on; an explicit 已截止 choice overrides it)
+  // hide-closed toggle (default on)
   document.getElementById('tg-hideclosed').addEventListener('click', function () {
     F.hideClosed = !F.hideClosed;
     this.classList.toggle('on', F.hideClosed);
+    // turning hiding back on while viewing 已截止 returns to 全部狀態
+    if (F.hideClosed && F.status === 'closed') {
+      F.status = '';
+      for (var sj = 0; sj < schips.length; sj++) schips[sj].classList.toggle('on', schips[sj].getAttribute('data-status') === '');
+    }
     applyFilter(true);
   });
   // selects
@@ -639,6 +706,21 @@ function init(data) {
   document.getElementById('f-type').addEventListener('change', function () { F.type = this.value; applyFilter(true); });
   document.getElementById('f-month').addEventListener('change', function () { F.month = this.value; applyFilter(true); });
   document.getElementById('f-method').addEventListener('change', function () { F.method = this.value; applyFilter(true); });
+  // mobile filter collapse toggle (button only rendered at <=760px)
+  document.getElementById('tb-toggle').addEventListener('click', function () {
+    var tb = document.getElementById('toolbar');
+    var open = tb.classList.toggle('open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.getElementById('tb-toggle-label').textContent = open ? '收起' : '展開';
+    document.getElementById('tb-chev').textContent = open ? '▴' : '▾';
+    updateBadge();
+  });
+  // list view toggle (card / compact), persisted across visits
+  var savedView = 'card';
+  try { savedView = localStorage.getItem('allez-view') || 'card'; } catch (e) {}
+  setView(savedView === 'compact' ? 'compact' : 'card');
+  document.getElementById('view-card').addEventListener('click', function () { setView('card'); });
+  document.getElementById('view-compact').addEventListener('click', function () { setView('compact'); });
   document.getElementById('tb-clear').addEventListener('click', function () {
     F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: true, method: '' };
     document.getElementById('f-region').value = '';
