@@ -1,0 +1,1 @@
+{"description":"ALLEZ — 全世界比賽一站睇晒 (own-server deployable version)","engines":{"node":">=18"},"main":"server.js","name":"allez","private":true,"scripts":{"start":"node server.js"},"version":"1.1.0"}

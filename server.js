@@ -1,0 +1,243 @@
+// ALLEZ — own-server backend
+// Zero dependencies. Node 18+ (uses global fetch).
+// Holds the DeepSeek API key server-side only. The browser never sees it.
+// All AI answers are grounded ONLY in races.json (the verified race data
+// exported from the ALLEZ calendar). The model is instructed never to
+// invent races, dates, fees or prize money.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+const PORT = process.env.PORT || 3000;
+const API_KEY = process.env.DEEPSEEK_API_KEY || '';
+const MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-flash';
+const PUBLIC_DIR = path.join(__dirname, 'public');
+
+const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'races.json'), 'utf8'));
+const RACES = DATA.races || [];
+const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
+
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+
+async function deepseek(messages, { temperature = 0.4, maxTokens = 3000 } = {}) {
+  if (!API_KEY) throw new Error('DEEPSEEK_API_KEY not set');
+  const res = await fetch('https://api.deepseek.com/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
+    body: JSON.stringify({ model: MODEL, messages, temperature, max_tokens: maxTokens }),
+  });
+  if (!res.ok) throw new Error('DeepSeek HTTP ' + res.status);
+  const data = await res.json();
+  return (data.choices && data.choices[0] && data.choices[0].message.content || '').trim();
+}
+
+const REGION_ZH = { hong_kong: '香港', japan: '日本', taiwan: '台灣', korea: '韓國', china: '中國', thailand: '泰國', singapore: '新加坡', malaysia: '馬來西亞', vietnam: '越南', philippines: '菲律賓', india: '印度', indonesia: '印尼', kazakhstan: '哈薩克', usa: '美國', canada: '加拿大', mexico: '墨西哥', panama: '巴拿馬', brazil: '巴西', chile: '智利', argentina: '阿根廷', peru: '秘魯', ecuador: '厄瓜多爾', uk: '英國', ireland: '愛爾蘭', france: '法國', germany: '德國', spain: '西班牙', portugal: '葡萄牙', italy: '意大利', netherlands: '荷蘭', denmark: '丹麥', sweden: '瑞典', norway: '挪威', finland: '芬蘭', iceland: '冰島', switzerland: '瑞士', austria: '奧地利', czechia: '捷克', poland: '波蘭', latvia: '拉脫維亞', croatia: '克羅地亞', slovenia: '斯洛文尼亞', romania: '羅馬尼亞', greece: '希臘', turkey: '土耳其', andorra: '安道爾', australia: '澳洲', new_zealand: '紐西蘭', south_africa: '南非', oman: '阿曼', qatar: '卡塔爾', uae: '阿聯酋' };
+const SPORT_ZH = { running: '跑步', triathlon: '三鐵', hyrox: 'HYROX', athletics: '田徑', cycling: '單車', swimming: '游泳', football: '足球', basketball: '籃球', volleyball: '排球', other: '其他' };
+
+function raceLine(r, withGuide) {
+  const parts = [
+    '賽事：' + (r.nameZh || '') + (r.nameEn ? '（' + r.nameEn + '）' : ''),
+    '地區：' + (REGION_ZH[r.region] || r.region || '未有提供'),
+    '運動：' + (SPORT_ZH[r.sport] || r.sport || '未有提供'),
+    '日期：' + (r.dateLabel || r.startDate || '待公佈') + (r.endDate && r.endDate !== r.startDate ? ' 至 ' + r.endDate : ''),
+    '地點：' + (r.venue || '未有提供'),
+    '主辦：' + (r.organiser || '未有提供'),
+    '組別：' + (r.eventsNote || '未有提供'),
+    '報名方法：' + (r.entryMethod || '未有提供'),
+    '費用：' + (r.feeNote || '未有提供'),
+    '報名截止：' + (r.entryDeadline || '未有提供'),
+    '報名狀態：' + (r.entryStatus || '未有提供'),
+    '獎金：' + (r.prizeNote || '官方未有公布'),
+  ];
+  if (r.certNote) parts.push('認證：' + r.certNote);
+  if (r.note) parts.push('備註：' + r.note);
+  if (withGuide && Array.isArray(r.guideSteps) && r.guideSteps.length) {
+    parts.push('報名步驟：\n' + r.guideSteps.map((s, i) => (i + 1) + '. ' + s).join('\n'));
+  }
+  if (r.sourceUrl) parts.push('官方頁面：' + r.sourceUrl);
+  return parts.join('\n');
+}
+
+const GROUND_RULES = '你係 ALLEZ 嘅 AI 助手。ALLEZ 係一個體育比賽資訊平台。鐵規：'
+  + '（1）你只可以根據下面提供嘅賽事資料回答，唔可以介紹、提及或者虛構資料入面冇嘅賽事；'
+  + '（2）日期、費用、獎金、截止日期只可以照抄資料，資料冇寫就講明「站內資料未有提供／以官方公布為準」，絕對唔可以估或者作；'
+  + '（3）用繁體中文（廣東話書面語）回答，簡潔清楚；'
+  + '（4）如果資料入面冇符合條件嘅賽事，老實講冇，唔好夾硬推介。';
+
+// --- retrieval for free-text chat: score races against the question ---
+const REGION_WORDS = Object.entries(REGION_ZH).map(([code, zh]) => [zh, code]);
+const SPORT_WORDS = [['三鐵', 'triathlon'], ['鐵人', 'triathlon'], ['HYROX', 'hyrox'], ['田徑', 'athletics'], ['場地賽', 'athletics'], ['單車', 'cycling'], ['游泳', 'swimming'], ['游水', 'swimming'], ['足球', 'football'], ['籃球', 'basketball'], ['排球', 'volleyball'], ['馬拉松', 'running'], ['跑', 'running']];
+
+function retrieve(question, limit) {
+  const q = String(question || '');
+  const scored = RACES.map(r => {
+    let s = 0;
+    const monthMatch = q.match(/(\d{1,2})\s*月/);
+    if (monthMatch && r.startDate) {
+      if (Number(r.startDate.slice(5, 7)) === Number(monthMatch[1])) s += 3;
+    }
+    for (const [zh, code] of REGION_WORDS) if (q.includes(zh) && r.region === code) s += 4;
+    for (const [w, code] of SPORT_WORDS) if (q.includes(w) && r.sport === code) s += 2;
+    if ((q.includes('越野') || q.includes('山跑') || q.includes('trail')) && r.raceType === 'trail') s += 3;
+    if ((q.includes('半馬')) && r.eventsNote && r.eventsNote.includes('半')) s += 1;
+    const hay = ((r.nameZh || '') + ' ' + (r.nameEn || '') + ' ' + (r.venue || '')).toLowerCase();
+    for (const tok of q.toLowerCase().split(/[\s,，、]+/)) if (tok.length >= 2 && hay.includes(tok)) s += 2;
+    if (r.entryStatus === 'open') s += 0.5;
+    return { r, s };
+  }).filter(x => x.s > 0).sort((a, b) => b.s - a.s || String(a.r.startDate).localeCompare(String(b.r.startDate)));
+  let picked = scored.slice(0, limit).map(x => x.r);
+  if (!picked.length) {
+    picked = RACES.filter(r => r.entryStatus === 'open' && r.startDate)
+      .sort((a, b) => String(a.startDate).localeCompare(String(b.startDate))).slice(0, limit);
+  }
+  return picked;
+}
+
+async function handleChat(body) {
+  const q = String(body.question || '').slice(0, 500).trim();
+  if (!q) return { error: 'missing question' };
+  const picked = retrieve(q, 12);
+  const context = picked.map(r => raceLine(r, false)).join('\n\n');
+  const answer = await deepseek([
+    { role: 'system', content: GROUND_RULES },
+    { role: 'user', content: '賽事資料：\n' + context + '\n\n訪客問題：' + q + '\n\n請根據資料回答。如果有符合嘅賽事，逐場列出名稱、日期、地點、組別、報名方法同費用重點，並提醒報名截止（如有）。' },
+  ], { temperature: 0.4, maxTokens: 3500 });
+  return { answer, races: picked.map(r => r.sourceKey) };
+}
+
+// --- 個人篩選：profile form -> eligibility + preference + budget matching ---
+async function handleMatch(body) {
+  const age = Number(body.age);
+  const gender = String(body.gender || '').slice(0, 10).trim();
+  const region = String(body.region || '').slice(0, 30).trim();
+  const sport = String(body.sport || '').slice(0, 30).trim();
+  const level = String(body.level || '').slice(0, 200).trim();
+  const goal = String(body.goal || '').slice(0, 200).trim();
+  const budget = String(body.budget || '').slice(0, 100).trim();
+  const months = String(body.months || '').slice(0, 100).trim();
+  if (!age || !(age >= 3 && age <= 100)) return { error: '請填寫年齡' };
+  if (!gender) return { error: '請揀性別' };
+  if (!level && !goal) return { error: '請至少填寫你嘅水平／PB 或者目標' };
+
+  let cand = RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
+  if (sport && sport !== 'any' && SPORT_ZH[sport]) cand = cand.filter(r => r.sport === sport);
+  if (region && region !== 'any' && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
+  const monthNums = (months.match(/\d{1,2}/g) || []).map(Number).filter(m => m >= 1 && m <= 12);
+  if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
+  cand.sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)));
+  cand = cand.slice(0, 18);
+  if (!cand.length) return { answer: '按你填嘅條件，站內暫時冇未截止嘅賽事符合。可以放寬地區、運動或者月份再試。', races: [] };
+
+  const context = cand.map(r => raceLine(r, false)).join('\n\n');
+  const profile = '訪客資料：年齡 ' + age + ' 歲；性別 ' + (gender === 'male' ? '男' : gender === 'female' ? '女' : gender)
+    + '；水平／PB：' + (level || '未填') + '；目標：' + (goal || '未填')
+    + '；預算（報名費上限）：' + (budget || '未填') + '；偏好月份：' + (months || '未填') + '。';
+  const answer = await deepseek([
+    { role: 'system', content: GROUND_RULES },
+    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介呢位訪客真係有資格參加、又配合佢喜好同預算嘅賽事，最多 5 場。逐場講明：（1）點解啱佢（配合邊樣資料）；（2）資格點樣符合 — 按資料入面嘅組別年齡分組、性別組別、達標或者註冊要求逐項對照佢嘅年齡同性別，資料冇寫明資格要求就老實講「資料未有列明資格限制，報名前要去官方頁面確認」，唔可以當佢一定合資格；（3）大約使幾錢 — 只可以用資料入面嘅官方費用同佢嘅預算比較，資料冇費用就講明未有提供。如果候選入面冇一場可以確認合資格，老實講明原因，唔好夾硬推介。' },
+  ], { temperature: 0.4, maxTokens: 4500 });
+  return { answer, races: cand.map(r => r.sourceKey) };
+}
+
+async function handleRecommend(body) {
+  const pb = String(body.pb || '').slice(0, 60).trim();
+  const goal = String(body.goal || '').slice(0, 200).trim();
+  const budget = String(body.budget || '').slice(0, 60).trim();
+  const months = String(body.months || '').slice(0, 60).trim();
+  const sport = String(body.sport || '').slice(0, 30).trim();
+  const region = String(body.region || '').slice(0, 30).trim();
+  if (!goal && !pb && !months) return { error: '請至少填寫目標、成績或想參加嘅月份' };
+  let cand = RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
+  if (sport && SPORT_ZH[sport]) cand = cand.filter(r => r.sport === sport);
+  if (region && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
+  const monthNums = (months.match(/\d{1,2}/g) || []).map(Number);
+  if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
+  cand.sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)));
+  cand = cand.slice(0, 18);
+  if (!cand.length) return { answer: '按你填嘅條件，站內暫時冇未截止嘅賽事符合。可以放寬月份或者地區再試。', races: [] };
+  const context = cand.map(r => raceLine(r, false)).join('\n\n');
+  const profile = '訪客資料：現有成績（PB）：' + (pb || '未填') + '；目標：' + (goal || '未填') + '；預算：' + (budget || '未填') + '；偏好月份：' + (months || '未填') + '。';
+  const answer = await deepseek([
+    { role: 'system', content: GROUND_RULES },
+    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請推介最適合呢位訪客嘅 3 至 5 場賽事，逐場講明推介理由（點樣配合佢嘅成績、目標、預算同月份），同埋報名要注意嘅截止日期。費用只可以引用資料入面嘅數字嚟同預算比較，唔可以自己作費用。' },
+  ], { temperature: 0.5, maxTokens: 4000 });
+  return { answer, races: cand.map(r => r.sourceKey) };
+}
+
+async function handleAssistant(body) {
+  const r = byKey.get(String(body.key || ''));
+  if (!r) return { error: 'race not found' };
+  const q = String(body.question || '').slice(0, 500).trim();
+  const answer = await deepseek([
+    { role: 'system', content: GROUND_RULES },
+    { role: 'user', content: '賽事資料：\n' + raceLine(r, true) + '\n\n' + (q
+      ? '訪客關於呢場賽事報名嘅問題：' + q + '\n請根據資料逐步解答；如果涉及外國報名平台或者程序，用中文解釋清楚每一步，資料冇寫嘅部分要講明以官方頁面為準。'
+      : '請做呢場賽事嘅報名助手：用中文逐步教訪客點樣報名呢場賽事（跟資料入面嘅報名步驟同方法），解釋清楚係抽籤定先到先得、使唔使達標、點付款、幾時截止，同埋海外參加者要注意咩。資料冇寫嘅唔好作，講明以官方頁面為準。') },
+  ], { temperature: 0.4, maxTokens: 3500 });
+  return { answer };
+}
+
+async function handleCompare(body) {
+  const a = byKey.get(String(body.a || ''));
+  const b = byKey.get(String(body.b || ''));
+  if (!a || !b) return { error: 'race not found' };
+  if (a.sourceKey === b.sourceKey) return { error: '請揀兩場唔同嘅賽事' };
+  const answer = await deepseek([
+    { role: 'system', content: GROUND_RULES },
+    { role: 'user', content: '賽事 A：\n' + raceLine(a, false) + '\n\n賽事 B：\n' + raceLine(b, false) + '\n\n請比較呢兩場賽事：日期、地點、組別、報名方法（抽籤／先到先得）、費用、獎金、報名截止，逐項對比，最後俾一句建議咩人適合邊場。只可以用上面資料，冇嘅欄位講明未有提供。' },
+  ], { temperature: 0.4, maxTokens: 3500 });
+  return { answer };
+}
+
+async function handleChecklist(body) {
+  const r = byKey.get(String(body.key || ''));
+  if (!r) return { error: 'race not found' };
+  const answer = await deepseek([
+    { role: 'system', content: GROUND_RULES },
+    { role: 'user', content: '賽事資料：\n' + raceLine(r, true) + '\n\n請為呢場賽事生成一份賽前準備清單，分三部分：（1）報名階段 — 根據資料入面嘅報名方法、截止日期同步驟列出要做嘅事；（2）行程同裝備 — 可以列通用建議（證件、裝備、交通、住宿），但要標明呢部分係通用建議，唔係呢場賽事嘅官方安排；（3）比賽週 — 通用貼士。每項用一行短句，方便訪客逐項剔。唔可以虛構呢場賽事冇喺資料出現嘅具體安排（例如領取號碼布地點、起步時間），資料冇寫就提醒訪客去官方頁面查。' },
+  ], { temperature: 0.4, maxTokens: 3500 });
+  return { answer };
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let size = 0; const chunks = [];
+    req.on('data', c => { size += c.length; if (size > 2_000_000) { reject(new Error('too large')); req.destroy(); } else chunks.push(c); });
+    req.on('end', () => { try { resolve(JSON.parse(Buffer.concat(chunks).toString() || '{}')); } catch { reject(new Error('bad json')); } });
+    req.on('error', reject);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  const send = (code, obj, type) => {
+    const body = (type && typeof obj === 'string') ? obj : JSON.stringify(obj);
+    res.writeHead(code, { 'Content-Type': type || 'application/json; charset=utf-8' });
+    res.end(body);
+  };
+  try {
+    if (req.method === 'GET' && url.pathname === '/api/health') return send(200, { ok: true, keySet: !!API_KEY, model: MODEL, races: RACES.length });
+    if (req.method === 'GET' && url.pathname === '/api/races') return send(200, DATA, 'application/json; charset=utf-8');
+    if (req.method === 'POST' && url.pathname === '/api/chat') return send(200, await handleChat(await readBody(req)));
+    if (req.method === 'POST' && url.pathname === '/api/match') return send(200, await handleMatch(await readBody(req)));
+    if (req.method === 'POST' && url.pathname === '/api/recommend') return send(200, await handleRecommend(await readBody(req)));
+    if (req.method === 'POST' && url.pathname === '/api/assistant') return send(200, await handleAssistant(await readBody(req)));
+    if (req.method === 'POST' && url.pathname === '/api/compare') return send(200, await handleCompare(await readBody(req)));
+    if (req.method === 'POST' && url.pathname === '/api/checklist') return send(200, await handleChecklist(await readBody(req)));
+    if (req.method === 'GET') {
+      if (url.pathname === '/' || url.pathname === '/index.html') {
+        return send(200, require('./page'), 'text/html; charset=utf-8');
+      }
+      const rel = url.pathname.replace(/^\/+/, '');
+      const file = path.join(PUBLIC_DIR, rel);
+      if (file.startsWith(PUBLIC_DIR) && fs.existsSync(file) && fs.statSync(file).isFile()) {
+        return send(200, fs.readFileSync(file), MIME[path.extname(file)] || 'application/octet-stream');
+      }
+    }
+    return send(404, { error: 'not found' });
+  } catch (e) {
+    return send(500, { error: String(e.message || e) });
+  }
+});
+
+server.listen(PORT, () => console.log('ALLEZ server on :' + PORT + ' (key ' + (API_KEY ? 'set' : 'NOT set') + ', races ' + RACES.length + ')'));

@@ -1,0 +1,624 @@
+// ALLEZ frontend page, served by server.js at /
+// Design mirrors the ALLEZ calendar's current design system:
+// grey-green background, sport-coloured cards, sticky filter toolbar,
+// numbered sections, personal-filter AI area.
+module.exports = `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALLEZ — 全世界比賽，一站睇晒</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f2f4f0; --surface: #ffffff; --surface-alt: #e9ece5;
+    --text: #171a16; --dim: #545b52;
+    --border: #d8dcd2; --border-strong: #b9beb0;
+    --accent: #d92323; --accent-soft: #fbe9e9; --accent-bright: #ff6b64; --on-accent: #ffffff;
+    --ink: #10130e; --on-ink: #f5f7f1;
+    --radius: 12px;
+    --shadow-card: 0 1px 2px rgba(16,19,14,.05), 0 8px 24px -16px rgba(16,19,14,.25);
+    --shadow-pop: 0 2px 4px rgba(16,19,14,.06), 0 16px 40px -16px rgba(16,19,14,.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131511; --surface: #1f211d; --surface-alt: #2b2d27;
+      --text: #f2f3ed; --dim: #a9aea1;
+      --border: #3b3e36; --border-strong: #4a4d43;
+      --accent: #ff5147; --accent-soft: #3d1d1b; --accent-bright: #ff6b64;
+      --ink: #f2f3ed; --on-ink: #14160f;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+  .fd { font-family: "Archivo", "Noto Sans TC", sans-serif; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 640px) { .wrap { padding: 0 24px; } }
+  @media (min-width: 1024px) { .wrap { padding: 0 32px; } }
+
+  /* ---------- Hero ---------- */
+  .hero { background: var(--ink); color: var(--on-ink); position: relative; overflow: hidden; }
+  .hero:before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.045) 0 2px, transparent 2px 26px); pointer-events: none; }
+  @media (prefers-color-scheme: dark) { .hero:before { background: repeating-linear-gradient(-45deg, rgba(0,0,0,0.05) 0 2px, transparent 2px 26px); } }
+  .hero:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent); }
+  .hero-in { position: relative; padding: 40px 0 34px; }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .wordmark { font-size: 60px; line-height: 1; font-weight: 900; letter-spacing: 2px; }
+  @media (min-width: 640px) { .wordmark { font-size: 72px; } }
+  .wordmark .dot { color: var(--accent); }
+  .subtitle { opacity: .7; font-size: 14px; margin-top: 10px; max-width: 520px; }
+  .hero-stats { display: flex; gap: 34px; }
+  .hero-stats .lab { font-size: 12px; opacity: .5; letter-spacing: 1px; }
+  .hero-stats .num { font-size: 30px; font-weight: 900; line-height: 1.15; }
+  .hero-cd { border-top: 1px solid rgba(127,127,127,.25); margin-top: 28px; padding-top: 22px; display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
+  .eyebrow { color: var(--accent-bright); text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .eyebrow .rdot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .cd-name { font-size: 24px; font-weight: 900; margin-top: 4px; }
+  .cd-sub { opacity: .65; font-size: 13px; margin-top: 2px; }
+  .cd-big { font-size: 72px; font-weight: 900; line-height: 1; }
+  @media (min-width: 640px) { .cd-big { font-size: 96px; } }
+  .cd-big small { font-size: 28px; font-weight: 800; }
+  .btn { cursor: pointer; border: none; border-radius: 999px; font-family: inherit; font-weight: 700; display: inline-block; text-decoration: none; }
+  .btn-red { background: var(--accent); color: var(--on-accent); padding: 11px 20px; font-size: 14.5px; }
+  .btn-red:disabled { opacity: .55; cursor: wait; }
+  .btn-ghostw { background: transparent; color: inherit; border: 1px solid rgba(127,127,127,.5); padding: 10px 18px; font-size: 14.5px; }
+  .btn-ink { background: var(--ink); color: var(--on-ink); padding: 8px 16px; font-size: 13.5px; }
+  .btn-line { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); padding: 8px 16px; font-size: 13.5px; }
+  .btn-line:disabled { opacity: .55; cursor: wait; }
+
+  /* ---------- checked line ---------- */
+  .checked { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 0 2px; color: var(--dim); font-size: 13px; }
+
+  /* ---------- sticky filter toolbar ---------- */
+  .toolbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 95%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 0 14px; margin-top: 10px; }
+  .tb-row1 { display: flex; align-items: center; gap: 10px; }
+  .tb-title { font-weight: 900; font-size: 15px; display: flex; align-items: center; gap: 7px; }
+  .tb-title .bar { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); display: inline-block; }
+  .tb-count { color: var(--dim); font-size: 13.5px; }
+  .tb-clear { margin-left: auto; background: none; border: none; color: var(--accent); font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; display: none; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px; }
+  .chip .cdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .chip.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .toggles { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .toggle { padding: 7px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .toggle.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .tb-selects { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tb-selects select { flex: 1 1 150px; }
+  select, input, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--surface); color: var(--text); }
+  textarea { min-height: 48px; resize: vertical; }
+
+  /* ---------- sections ---------- */
+  .sec { margin-top: 40px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .sec-no { color: var(--accent); font-weight: 900; font-size: 22px; }
+  .sec-head h2 { font-size: 24px; font-weight: 900; }
+  .sec-head .line { flex: 1; border-top: 1px solid var(--border); transform: translateY(-4px); }
+  .sec-sub { color: var(--dim); font-size: 13.5px; margin-bottom: 16px; max-width: 720px; }
+
+  /* ---------- race cards ---------- */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 20px; display: flex; gap: 16px; }
+  @media (min-width: 640px) { .card { padding: 24px; } }
+  @media (min-width: 1024px) { .card:hover { box-shadow: var(--shadow-pop); } }
+  .datebox { flex: 0 0 56px; width: 56px; border-radius: 10px; text-align: center; padding: 10px 2px 8px; height: fit-content; }
+  .datebox .d { font-size: 30px; font-weight: 900; line-height: 1; }
+  .datebox .m { font-size: 12px; font-weight: 800; margin-top: 3px; }
+  .datebox.tbc { font-size: 12px; font-weight: 800; line-height: 1.5; padding: 12px 4px; }
+  .card-main { flex: 1; min-width: 0; }
+  .card h3 { font-size: 18px; font-weight: 900; line-height: 1.35; }
+  .card .en { color: var(--dim); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 9px 0 4px; }
+  .badge { font-size: 11.5px; font-weight: 800; padding: 2.5px 9px; border-radius: 999px; white-space: nowrap; }
+  .badge-sport { color: #fff; }
+  .badge-region { border: 1px solid var(--border-strong); color: var(--dim); }
+  .badge-type { background: var(--surface-alt); color: var(--dim); }
+  .b-open { background: #e2f4e5; color: #14702e; }
+  .b-closed { background: var(--surface-alt); color: var(--dim); }
+  .b-tbc { background: #fdf0d3; color: #8a5f00; }
+  @media (prefers-color-scheme: dark) { .b-open { background: #17351d; color: #7ed492; } .b-tbc { background: #3d2f08; color: #f0c75e; } }
+  .fields { margin-top: 6px; }
+  .field { display: flex; gap: 10px; font-size: 13.5px; padding: 6px 0; border-top: 1px solid var(--border); }
+  .field:first-child { border-top: none; }
+  .field .k { flex: 0 0 48px; color: var(--dim); font-size: 12.5px; padding-top: 1px; }
+  .field .v { flex: 1; min-width: 0; }
+  .urgent { color: var(--accent); font-weight: 800; }
+  .fromnow { color: var(--accent); font-weight: 700; }
+  .cert { margin-top: 8px; font-size: 11px; line-height: 1.65; color: var(--dim); }
+  .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .guide { display: none; background: var(--surface-alt); border-radius: 10px; padding: 13px 15px; font-size: 13.5px; margin-top: 12px; }
+  .guide ol { margin-left: 18px; }
+  .guide li { margin-bottom: 5px; }
+  .askbox { display: none; margin-top: 12px; }
+  .askbox .rowin { display: flex; gap: 8px; }
+  .askbox input { flex: 1; }
+  .askans { display: none; background: var(--surface-alt); border-radius: 10px; padding: 13px 15px; font-size: 13.5px; margin-top: 10px; }
+  .more { text-align: center; margin-top: 22px; }
+
+  /* ---------- countdown section ---------- */
+  .cd-list { display: flex; flex-direction: column; gap: 8px; }
+  .cd-row { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; align-items: stretch; overflow: hidden; }
+  .cd-bar { flex: 0 0 5px; }
+  .cd-row .inner { display: flex; align-items: center; gap: 14px; padding: 12px 16px; flex: 1; flex-wrap: wrap; }
+  .cd-row .nm { font-weight: 800; font-size: 15px; }
+  .cd-row .meta { color: var(--dim); font-size: 12.5px; }
+  .cd-days { margin-left: auto; text-align: right; }
+  .cd-days .n { font-size: 26px; font-weight: 900; line-height: 1; }
+  .cd-days .u { font-size: 11.5px; color: var(--dim); }
+
+  /* ---------- AI area ---------- */
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 20px; }
+  @media (min-width: 640px) { .panel { padding: 24px; } }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .tab.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .fgrid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .fgrid { grid-template-columns: 1fr 1fr; } }
+  .fitem label { display: block; font-size: 12.5px; font-weight: 800; color: var(--dim); margin-bottom: 4px; }
+  .fitem .note { font-size: 12px; color: var(--dim); margin-top: 4px; }
+  .answer { display: none; background: var(--surface-alt); border-radius: 10px; padding: 14px 16px; margin-top: 14px; font-size: 14px; }
+
+  /* ---------- how to enter ---------- */
+  .howgrid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 768px) { .howgrid { grid-template-columns: 1fr 1fr; } }
+  .howcard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 18px 20px; }
+  .howcard h3 { font-size: 16px; font-weight: 900; margin-bottom: 6px; }
+  .howcard h3 .n { color: var(--accent); margin-right: 8px; }
+  .howcard p { font-size: 13.5px; color: var(--dim); }
+
+  footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 32px 0 44px; }
+  .foot { display: flex; gap: 28px; flex-wrap: wrap; justify-content: space-between; }
+  .foot .wm { font-size: 24px; font-weight: 900; }
+  .foot .src { color: var(--dim); font-size: 13px; max-width: 560px; }
+  .foot .last { color: var(--dim); font-size: 12px; margin-top: 18px; }
+  .empty { color: var(--dim); text-align: center; padding: 34px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-top">
+      <div>
+        <div class="wordmark fd">ALLEZ<span class="dot">.</span></div>
+        <div class="subtitle">比賽日曆 — 跑步、田徑、游泳、單車、三鐵、HYROX、球類，仲有俾一家大細嘅休閒跑。賽程、報名教學、截止提醒，一站睇晒。</div>
+      </div>
+      <div class="hero-stats">
+        <div><div class="lab">賽事</div><div class="num fd" id="st-races">–</div></div>
+        <div><div class="lab">地區</div><div class="num fd" id="st-regions">–</div></div>
+        <div><div class="lab">運動</div><div class="num fd" id="st-sports">–</div></div>
+      </div>
+    </div>
+    <div class="hero-cd" id="hero-cd" style="display:none">
+      <div style="flex:1;min-width:230px">
+        <div class="eyebrow"><span class="rdot"></span>下一個報名截止</div>
+        <div class="cd-name" id="cd-name"></div>
+        <div class="cd-sub" id="cd-sub"></div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-red" id="cd-link" href="#" target="_blank" rel="noopener">去官方頁面睇詳情 ↗</a>
+          <button class="btn btn-ghostw" id="cd-all">睇全部賽事</button>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="cd-big fd"><span id="cd-days">–</span><small> 日</small></div>
+        <div class="cd-sub">就截止，快啲報名</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="checked" id="checked-line"></div>
+
+  <div class="toolbar" id="toolbar">
+    <div class="tb-row1">
+      <span class="tb-title"><span class="bar"></span>篩選</span>
+      <span class="tb-count" id="tb-count"></span>
+      <button class="tb-clear" id="tb-clear">✕ 清除篩選</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="toggles">
+      <button class="toggle" id="tg-leisure">只睇休閒跑</button>
+    </div>
+    <div class="tb-selects">
+      <select id="f-region"><option value="">全部地區</option></select>
+      <select id="f-type"><option value="">全部類型</option><option value="track">田徑場</option><option value="road">路跑</option><option value="trail">越野跑</option><option value="other">其他</option></select>
+      <select id="f-month"><option value="">全部月份</option></select>
+    </div>
+  </div>
+
+  <section class="sec" id="sec-races">
+    <div class="sec-head"><span class="sec-no fd">01</span><h2>賽事</h2><span class="line"></span></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="grid-empty" style="display:none">冇符合篩選嘅賽事，試吓放寬條件或者清除篩選。</div>
+    <div class="more"><button class="btn btn-line" id="more-btn" style="display:none;padding:11px 22px">顯示更多</button></div>
+  </section>
+
+  <section class="sec" id="sec-countdown">
+    <div class="sec-head"><span class="sec-no fd">02</span><h2>截止倒數</h2><span class="line"></span></div>
+    <p class="sec-sub">就快截止報名嘅賽事，排先係最趕嗰啲。日子一過就冇得補，睇啱就快啲去官方頁面報名。</p>
+    <div class="cd-list" id="cd-list"></div>
+  </section>
+
+  <section class="sec" id="sec-ai">
+    <div class="sec-head"><span class="sec-no fd">03</span><h2>個人篩選</h2><span class="line"></span></div>
+    <p class="sec-sub">填低你嘅資料，AI 會對照每場賽事嘅年齡組別同資格要求，喺站內賽事入面篩出你真係參加到、又啱你預算嘅比賽。AI 只用本站核實咗嘅資料，唔會老作。</p>
+    <div class="panel">
+      <div class="tabs">
+        <button class="tab on" data-tab="match">個人篩選</button>
+        <button class="tab" data-tab="chat">問賽事</button>
+        <button class="tab" data-tab="compare">比較賽事</button>
+        <button class="tab" data-tab="checklist">賽前清單</button>
+      </div>
+
+      <div id="tab-match">
+        <div class="fgrid">
+          <div class="fitem"><label>年齡</label><input id="m-age" type="number" min="3" max="100" placeholder="例如：28"></div>
+          <div class="fitem"><label>性別</label><select id="m-gender"><option value="male">男</option><option value="female">女</option></select></div>
+          <div class="fitem"><label>想玩嘅運動</label><select id="m-sport"><option value="any">不限</option></select></div>
+          <div class="fitem"><label>地區</label><select id="m-region"><option value="any">不限</option></select></div>
+          <div class="fitem"><label>PB／水平</label><input id="m-level" placeholder="例如：10K 55 分鐘／游水初學"></div>
+          <div class="fitem"><label>目標</label><input id="m-goal" placeholder="例如：第一次跑全馬，想 sub 4"></div>
+          <div class="fitem"><label>預算（報名費上限）</label><input id="m-budget" placeholder="例如：HK$500 以內"><div class="note">AI 只會推介報名費喺預算之內嘅賽事；費用未公布嘅會講明，唔會估數。</div></div>
+          <div class="fitem"><label>想參加嘅月份</label><input id="m-months" placeholder="例如：2027 年 1 至 3 月"></div>
+        </div>
+        <div style="margin-top:14px"><button class="btn btn-red" id="m-btn">幫我篩選</button></div>
+        <div class="answer" id="m-answer"></div>
+      </div>
+
+      <div id="tab-chat" style="display:none">
+        <p style="color:var(--dim);font-size:13.5px;margin-bottom:10px">用你平時講嘢嘅方式問，AI 只會用本站賽事資料答。例如：「我想 3 月去日本跑半馬」「有咩越野賽仲報到名？」</p>
+        <textarea id="chat-q" placeholder="我想…"></textarea>
+        <div style="margin-top:10px"><button class="btn btn-red" id="chat-btn">問 AI</button></div>
+        <div class="answer" id="chat-answer"></div>
+      </div>
+
+      <div id="tab-compare" style="display:none">
+        <div class="fgrid">
+          <div class="fitem"><label>賽事 A</label><select id="cmp-a"></select></div>
+          <div class="fitem"><label>賽事 B</label><select id="cmp-b"></select></div>
+        </div>
+        <div style="margin-top:12px"><button class="btn btn-ink" id="cmp-btn">比較呢兩場</button></div>
+        <div class="answer" id="cmp-answer"></div>
+      </div>
+
+      <div id="tab-checklist" style="display:none">
+        <div class="fitem"><label>揀一場賽事</label><select id="chk-sel"></select></div>
+        <div style="margin-top:12px"><button class="btn btn-ink" id="chk-btn">整賽前清單</button></div>
+        <div class="answer" id="chk-answer"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-how">
+    <div class="sec-head"><span class="sec-no fd">04</span><h2>點樣報名？</h2><span class="line"></span></div>
+    <p class="sec-sub">唔同賽事報名渠道唔同，下面係最常見嗰幾種。每一場賽事卡片都有「教我點報名」，會逐步教你嗰一場嘅做法。</p>
+    <div class="howgrid">
+      <div class="howcard"><h3><span class="n fd">A</span>官網先到先得</h3><p>最常見。去主辦單位官網開帳戶、揀組別、填資料、信用卡付款。熱門賽事開賣幾分鐘就滿，記得開賣前開定帳戶兼登入定。</p></div>
+      <div class="howcard"><h3><span class="n fd">B</span>抽籤制</h3><p>大城市馬拉松多數要抽籤：喺申請期內遞交申請，中籤後先喺限期內付款確認。抽唔中可以留意官方候補、慈善名額或者認可旅行社套餐。</p></div>
+      <div class="howcard"><h3><span class="n fd">C</span>達標／資格制</h3><p>部分賽事要達標時間、總會註冊或者會員資格先報到。報名前對清楚自己嘅年齡組別同達標要求，資料唔齊會被取消資格。</p></div>
+      <div class="howcard"><h3><span class="n fd">D</span>總會／屬會賽事</h3><p>田徑、游泳、單車、三鐵等總會賽事，好多要經屬會或者學校報名，個人未必直接報到。睇清楚賽事卡嘅報名方法，或者問返你所屬屬會。</p></div>
+      <div class="howcard"><h3><span class="n fd">E</span>康文署活動</h3><p>地區分齡比賽同康文署活動多數經康文署網站或分區辦事處報名，費用低、門檻低，適合第一次參加比賽嘅朋友。</p></div>
+      <div class="howcard"><h3><span class="n fd">F</span>海外賽事</h3><p>日本賽事常用 RUNNET 等平台，部分有國際跑手專用頁面；歐美賽事多數官網直報。付款後保存確認電郵，領號碼布通常要出示護照。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <div class="wm fd">ALLEZ<span style="color:var(--accent)">.</span></div>
+        <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽，一站睇晒。</div>
+      </div>
+      <div class="src">資料來源：各賽事主辦單位官方頁面，每星期自動重新核對一次。未公布嘅資料會如實標明；球類聯賽多數係球隊制，冇個人報名。日期、費用同名額隨時可能改動 — 報名前以主辦單位最新公布為準。AI 回答只根據本站資料生成，只供參考，可能出錯，唔構成任何建議。</div>
+    </div>
+    <div class="last" id="foot-last"></div>
+  </footer>
+</div>
+
+<script>
+var NL = String.fromCharCode(10);
+var REGION_ZH = { hong_kong: '香港', japan: '日本', taiwan: '台灣', korea: '韓國', china: '中國', thailand: '泰國', singapore: '新加坡', malaysia: '馬來西亞', vietnam: '越南', philippines: '菲律賓', india: '印度', indonesia: '印尼', kazakhstan: '哈薩克', usa: '美國', canada: '加拿大', mexico: '墨西哥', panama: '巴拿馬', brazil: '巴西', chile: '智利', argentina: '阿根廷', peru: '秘魯', ecuador: '厄瓜多爾', uk: '英國', ireland: '愛爾蘭', france: '法國', germany: '德國', spain: '西班牙', portugal: '葡萄牙', italy: '意大利', netherlands: '荷蘭', denmark: '丹麥', sweden: '瑞典', norway: '挪威', finland: '芬蘭', iceland: '冰島', switzerland: '瑞士', austria: '奧地利', czechia: '捷克', poland: '波蘭', latvia: '拉脫維亞', croatia: '克羅地亞', slovenia: '斯洛文尼亞', romania: '羅馬尼亞', greece: '希臘', turkey: '土耳其', andorra: '安道爾', australia: '澳洲', new_zealand: '紐西蘭', south_africa: '南非', oman: '阿曼', qatar: '卡塔爾', uae: '阿聯酋' };
+var SPORT_ZH = { running: '跑步', athletics: '田徑', hyrox: 'HYROX', triathlon: '三鐵', cycling: '單車', swimming: '游泳', basketball: '籃球', football: '足球', volleyball: '排球', other: '其他' };
+var SPORT_ORDER = ['running', 'athletics', 'hyrox', 'triathlon', 'cycling', 'swimming', 'basketball', 'football', 'volleyball', 'other'];
+var SPORT_COLORS = { running: '#d92323', athletics: '#c2610a', hyrox: '#7c3aed', triathlon: '#0f766e', cycling: '#2563eb', swimming: '#0284c7', basketball: '#b45309', football: '#15803d', volleyball: '#db2777', other: '#64748b' };
+var TYPE_ZH = { road: '路跑', trail: '越野跑', track: '田徑場', other: '其他' };
+var WD = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+var RACES = [], shown = 0, PAGE = 30;
+var F = { sport: '', leisure: false, region: '', type: '', month: '' };
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function fmtAnswer(t) { return esc(t).split(NL).join('<br>'); }
+function hexA(hex, a) {
+  var n = parseInt(hex.slice(1), 16);
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function daysTo(d) { if (!d) return null; var t = new Date(d + 'T23:59:59'); if (isNaN(t)) return null; return Math.ceil((t - new Date()) / 86400000); }
+function daysToDate(d) { if (!d) return null; var t = new Date(d + 'T12:00:00'); if (isNaN(t)) return null; var now = new Date(); now.setHours(12, 0, 0, 0); return Math.round((t - now) / 86400000); }
+function fmtMD(dstr) { if (!dstr) return ''; var p = dstr.split('-'); return Number(p[1]) + '月' + Number(p[2]) + '日'; }
+function fmtMDW(dstr) { var t = new Date(dstr + 'T12:00:00'); return fmtMD(dstr) + WD[t.getDay()]; }
+function isLeisure(r) { return !!(r.certNote && r.certNote.indexOf('休閒') >= 0); }
+function statusBadge(r) {
+  if (r.entryStatus === 'open') return '<span class="badge b-open">接受報名</span>';
+  if (r.entryStatus === 'closed') return '<span class="badge b-closed">已截止</span>';
+  return '<span class="badge b-tbc">待公佈</span>';
+}
+function field(k, v, raw) { if (!v) return ''; return '<div class="field"><span class="k">' + k + '</span><span class="v">' + (raw ? v : esc(v)) + '</span></div>'; }
+
+function card(r) {
+  var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
+  var db = '';
+  if (r.startDate) {
+    var p = r.startDate.split('-');
+    db = '<div class="datebox" style="background:' + hexA(col, 0.13) + ';color:' + col + '"><div class="d fd">' + Number(p[2]) + '</div><div class="m">' + Number(p[1]) + ' 月</div></div>';
+  } else {
+    db = '<div class="datebox tbc" style="background:' + hexA(col, 0.13) + ';color:' + col + '">賽期<br>待公佈</div>';
+  }
+  var dateTxt = r.dateLabel || (r.startDate ? r.startDate + (r.endDate && r.endDate !== r.startDate ? ' 至 ' + r.endDate : '') : '日期待公佈');
+  var dd = daysToDate(r.startDate);
+  if (r.startDate && dd !== null && dd > 0) dateTxt += ' <span class="fromnow">· ' + dd + ' 日後</span>';
+  else if (r.startDate && dd === 0) dateTxt += ' <span class="fromnow">· 今日</span>';
+  var badges = '<span class="badge badge-sport" style="background:' + col + '">' + esc(SPORT_ZH[r.sport] || r.sport || '') + '</span>'
+    + '<span class="badge badge-region">' + esc(REGION_ZH[r.region] || r.region || '') + '</span>';
+  if ((r.sport === 'running' || r.sport === 'athletics') && r.raceType && r.raceType !== 'other') badges += '<span class="badge badge-type">' + esc(TYPE_ZH[r.raceType] || r.raceType) + '</span>';
+  badges += statusBadge(r);
+  var dlHtml = '';
+  if (r.entryDeadline) {
+    var dleft = daysTo(r.entryDeadline);
+    var cls = (dleft !== null && dleft >= 0 && dleft <= 14 && r.entryStatus !== 'closed') ? ' class="urgent"' : '';
+    dlHtml = '<span' + cls + '>' + esc(r.entryDeadline) + (dleft !== null && dleft >= 0 && r.entryStatus !== 'closed' ? '（仲有 ' + dleft + ' 日）' : '') + '</span>';
+  }
+  var guide = '';
+  if (r.guideSteps && r.guideSteps.length) guide = '<ol>' + r.guideSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+  else guide = '<p>呢場暫時未有逐步教學，請去官方頁面睇報名詳情。</p>';
+  if (r.sourceUrl) guide += '<p style="margin-top:8px"><a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">官方頁面 ↗</a></p>';
+  var key = esc(r.sourceKey);
+  return '<div class="card">' + db + '<div class="card-main">'
+    + '<h3>' + esc(r.nameZh || r.nameEn || '') + '</h3>'
+    + (r.nameEn && r.nameZh ? '<div class="en">' + esc(r.nameEn) + '</div>' : '')
+    + '<div class="badges">' + badges + '</div>'
+    + '<div class="fields">'
+    + field('日期', dateTxt, true)
+    + field('地點', r.venue)
+    + field('主辦', r.organiser)
+    + field('組別', r.eventsNote)
+    + field('費用', r.feeNote)
+    + field('報名', r.entryMethod)
+    + field('獎金', r.prizeNote)
+    + field('備註', r.note)
+    + (dlHtml ? field('截止', dlHtml, true) : '')
+    + '</div>'
+    + (r.certNote ? '<div class="cert">' + esc(r.certNote) + '</div>' : '')
+    + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
+    + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問吓呢場比賽（例如：外國人報唔報到？）"><button class="btn btn-red" data-ask="' + key + '">問 AI</button></div><div class="askans" id="askans-' + key + '"></div></div>'
+    + '<div class="card-actions">'
+    + '<button class="btn btn-ink" data-guide="' + key + '">教我點報名</button>'
+    + '<button class="btn btn-line" data-asktoggle="' + key + '">問 AI 助手</button>'
+    + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">官方詳情 ↗</a>' : '')
+    + '</div></div></div>';
+}
+
+function filtered() {
+  return RACES.filter(function (r) {
+    if (F.sport && r.sport !== F.sport) return false;
+    if (F.leisure && !isLeisure(r)) return false;
+    if (F.region && r.region !== F.region) return false;
+    if (F.type && r.raceType !== F.type) return false;
+    if (F.month && (!r.startDate || r.startDate.slice(0, 7) !== F.month)) return false;
+    return true;
+  });
+}
+function filtersActive() { return !!(F.sport || F.leisure || F.region || F.type || F.month); }
+function render(reset) {
+  var list = filtered();
+  if (reset) shown = 0;
+  shown = Math.min(list.length, shown + PAGE);
+  document.getElementById('grid').innerHTML = list.slice(0, shown).map(card).join('');
+  document.getElementById('grid-empty').style.display = list.length ? 'none' : 'block';
+  document.getElementById('tb-count').textContent = '顯示 ' + list.length + ' / ' + RACES.length + ' 場';
+  document.getElementById('tb-clear').style.display = filtersActive() ? 'block' : 'none';
+  document.getElementById('more-btn').style.display = shown < list.length ? '' : 'none';
+  bindCardButtons();
+}
+function scrollToList() { document.getElementById('toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function applyFilter(scroll) { render(true); if (scroll) scrollToList(); }
+
+function bindCardButtons() {
+  var gs = document.querySelectorAll('[data-guide]');
+  for (var i = 0; i < gs.length; i++) gs[i].onclick = function () {
+    var el = document.getElementById('g-' + this.getAttribute('data-guide'));
+    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  };
+  var ts = document.querySelectorAll('[data-asktoggle]');
+  for (var j = 0; j < ts.length; j++) ts[j].onclick = function () {
+    var el = document.getElementById('ask-' + this.getAttribute('data-asktoggle'));
+    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  };
+  var as = document.querySelectorAll('[data-ask]');
+  for (var k = 0; k < as.length; k++) as[k].onclick = function () {
+    var key = this.getAttribute('data-ask');
+    var q = document.getElementById('askq-' + key).value.trim();
+    var ans = document.getElementById('askans-' + key);
+    ans.style.display = 'block'; ans.textContent = 'AI 諗緊，等一陣…';
+    this.disabled = true; var btn = this;
+    post('/api/assistant', { key: key, question: q }).then(function (d) {
+      ans.innerHTML = d.answer ? fmtAnswer(d.answer) : '出咗啲問題：' + esc(d.error || '未知錯誤') + '（AI 功能需要伺服器設定好 API key 先用到）';
+      btn.disabled = false;
+    }).catch(function () { ans.textContent = '連線出咗問題，請再試。'; btn.disabled = false; });
+  };
+}
+
+function renderCountdown() {
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var ups = RACES.filter(function (r) { return r.entryDeadline && r.entryStatus !== 'closed' && daysTo(r.entryDeadline) !== null && daysTo(r.entryDeadline) >= 0; })
+    .sort(function (a, b) { return String(a.entryDeadline).localeCompare(String(b.entryDeadline)); }).slice(0, 10);
+  var el = document.getElementById('cd-list');
+  if (!ups.length) { el.innerHTML = '<div class="empty">暫時冇已公布截止日期嘅賽事。</div>'; return; }
+  el.innerHTML = ups.map(function (r) {
+    var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
+    var d = daysTo(r.entryDeadline);
+    return '<div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
+      + '<div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · 截止 ' + esc(r.entryDeadline) + ' · 比賽日 ' + esc(r.startDate || '待公佈') + '</div></div>'
+      + '<div class="cd-days"><div class="n fd" style="color:' + (d <= 14 ? 'var(--accent)' : 'inherit') + '">' + d + '</div><div class="u">日後截止</div></div>'
+      + '</div></div>';
+  }).join('');
+  // hero countdown = soonest deadline
+  var first = ups[0];
+  if (first) {
+    document.getElementById('hero-cd').style.display = 'flex';
+    document.getElementById('cd-name').textContent = first.nameZh || first.nameEn || '';
+    document.getElementById('cd-days').textContent = daysTo(first.entryDeadline);
+    document.getElementById('cd-sub').textContent = fmtMDW(first.entryDeadline) + ' 截止 · 比賽日 ' + (first.startDate ? fmtMDW(first.startDate) : '待公佈');
+    var link = document.getElementById('cd-link');
+    if (first.sourceUrl) link.href = first.sourceUrl; else link.style.display = 'none';
+  }
+}
+
+function post(path, body) {
+  return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+}
+function showAnswer(el, data) {
+  el.style.display = 'block';
+  el.innerHTML = data && data.answer ? fmtAnswer(data.answer) : '出咗啲問題：' + esc((data && data.error) || '未知錯誤') + '（AI 功能需要伺服器設定好 API key 先用到）';
+}
+function wireAiButton(btnId, ansId, build) {
+  document.getElementById(btnId).addEventListener('click', function () {
+    var el = document.getElementById(ansId);
+    var payload = build();
+    if (payload === null) return;
+    el.style.display = 'block'; el.textContent = 'AI 諗緊，等一陣…';
+    this.disabled = true; var btn = this;
+    post(payload.path, payload.body).then(function (d) { showAnswer(el, d); btn.disabled = false; })
+      .catch(function () { el.textContent = '連線出咗問題，請再試。'; btn.disabled = false; });
+  });
+}
+
+function fmtChecked(iso) {
+  if (!iso) return '';
+  var t = new Date(iso);
+  if (isNaN(t)) return '';
+  var h = t.getHours(); var ap = h < 12 ? '上午' : '下午'; var h12 = h % 12; if (h12 === 0) h12 = 12;
+  var mm = ('0' + t.getMinutes()).slice(-2);
+  return t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日 ' + ap + h12 + ':' + mm;
+}
+
+function init(data) {
+  RACES = (data.races || []).slice().sort(function (a, b) { return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')); });
+  var regs = {}, sps = {};
+  RACES.forEach(function (r) { regs[r.region] = 1; sps[r.sport] = 1; });
+  document.getElementById('st-races').textContent = RACES.length;
+  document.getElementById('st-regions').textContent = Object.keys(regs).length;
+  document.getElementById('st-sports').textContent = Object.keys(sps).length;
+  var checkedTxt = fmtChecked(data.sourceLastCheckedAt);
+  if (checkedTxt) {
+    document.getElementById('checked-line').innerHTML = '<span>資料最後核對：' + esc(checkedTxt) + ' · 每星期一自動重新核對</span>';
+    document.getElementById('foot-last').textContent = '最後核對：' + checkedTxt + ' · 每星期一自動重新核對';
+  }
+  // sport chips
+  var chipsHtml = '<button class="chip on" data-sport="">全部運動</button>';
+  SPORT_ORDER.forEach(function (s) {
+    if (!sps[s]) return;
+    chipsHtml += '<button class="chip" data-sport="' + s + '"><span class="cdot" style="background:' + SPORT_COLORS[s] + '"></span>' + esc(SPORT_ZH[s]) + '</button>';
+  });
+  document.getElementById('chips').innerHTML = chipsHtml;
+  var chips = document.querySelectorAll('#chips .chip');
+  for (var i = 0; i < chips.length; i++) chips[i].onclick = function () {
+    for (var j = 0; j < chips.length; j++) chips[j].classList.remove('on');
+    this.classList.add('on');
+    F.sport = this.getAttribute('data-sport');
+    applyFilter(true);
+  };
+  // leisure toggle
+  document.getElementById('tg-leisure').addEventListener('click', function () {
+    F.leisure = !F.leisure;
+    this.classList.toggle('on', F.leisure);
+    applyFilter(true);
+  });
+  // selects
+  function fillSelect(id, map, keys, anyLabel) {
+    var sel = document.getElementById(id);
+    keys.forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = map[k] || k; sel.appendChild(o); });
+  }
+  var regKeys = Object.keys(regs).sort(function (a, b) { return (REGION_ZH[a] || a).localeCompare(REGION_ZH[b] || b); });
+  fillSelect('f-region', REGION_ZH, regKeys);
+  fillSelect('m-region', REGION_ZH, regKeys);
+  var sportKeys = SPORT_ORDER.filter(function (s) { return sps[s]; });
+  fillSelect('m-sport', SPORT_ZH, sportKeys);
+  // month select: distinct year-months from data
+  var months = {};
+  RACES.forEach(function (r) { if (r.startDate) months[r.startDate.slice(0, 7)] = 1; });
+  var msel = document.getElementById('f-month');
+  Object.keys(months).sort().forEach(function (ym) {
+    var p = ym.split('-'); var o = document.createElement('option');
+    o.value = ym; o.textContent = p[0] + '年' + Number(p[1]) + '月'; msel.appendChild(o);
+  });
+  document.getElementById('f-region').addEventListener('change', function () { F.region = this.value; applyFilter(true); });
+  document.getElementById('f-type').addEventListener('change', function () { F.type = this.value; applyFilter(true); });
+  document.getElementById('f-month').addEventListener('change', function () { F.month = this.value; applyFilter(true); });
+  document.getElementById('tb-clear').addEventListener('click', function () {
+    F = { sport: '', leisure: false, region: '', type: '', month: '' };
+    document.getElementById('f-region').value = '';
+    document.getElementById('f-type').value = '';
+    document.getElementById('f-month').value = '';
+    document.getElementById('tg-leisure').classList.remove('on');
+    var cs = document.querySelectorAll('#chips .chip');
+    for (var i = 0; i < cs.length; i++) cs[i].classList.toggle('on', cs[i].getAttribute('data-sport') === '');
+    applyFilter(true);
+  });
+  document.getElementById('more-btn').addEventListener('click', function () { render(false); });
+  document.getElementById('cd-all').addEventListener('click', function () { document.getElementById('sec-races').scrollIntoView({ behavior: 'smooth' }); });
+  // compare + checklist selects
+  var opts = RACES.map(function (r) { return '<option value="' + esc(r.sourceKey) + '">' + esc((r.startDate || '待定') + ' · ' + (r.nameZh || r.nameEn || '')) + '</option>'; }).join('');
+  document.getElementById('cmp-a').innerHTML = opts;
+  document.getElementById('cmp-b').innerHTML = opts;
+  document.getElementById('chk-sel').innerHTML = opts;
+  if (RACES.length > 1) document.getElementById('cmp-b').selectedIndex = 1;
+  // AI tabs
+  var tabs = document.querySelectorAll('.tab');
+  for (var t = 0; t < tabs.length; t++) tabs[t].onclick = function () {
+    for (var u = 0; u < tabs.length; u++) tabs[u].classList.remove('on');
+    this.classList.add('on');
+    var name = this.getAttribute('data-tab');
+    ['match', 'chat', 'compare', 'checklist'].forEach(function (n) {
+      document.getElementById('tab-' + n).style.display = n === name ? 'block' : 'none';
+    });
+  };
+  wireAiButton('m-btn', 'm-answer', function () {
+    var age = Number(document.getElementById('m-age').value);
+    if (!age) { alert('請填寫年齡'); return null; }
+    return { path: '/api/match', body: {
+      age: age,
+      gender: document.getElementById('m-gender').value,
+      sport: document.getElementById('m-sport').value,
+      region: document.getElementById('m-region').value,
+      level: document.getElementById('m-level').value,
+      goal: document.getElementById('m-goal').value,
+      budget: document.getElementById('m-budget').value,
+      months: document.getElementById('m-months').value
+    } };
+  });
+  wireAiButton('chat-btn', 'chat-answer', function () {
+    var q = document.getElementById('chat-q').value.trim();
+    if (!q) { alert('請先打你嘅問題'); return null; }
+    return { path: '/api/chat', body: { question: q } };
+  });
+  wireAiButton('cmp-btn', 'cmp-answer', function () {
+    return { path: '/api/compare', body: { a: document.getElementById('cmp-a').value, b: document.getElementById('cmp-b').value } };
+  });
+  wireAiButton('chk-btn', 'chk-answer', function () {
+    return { path: '/api/checklist', body: { key: document.getElementById('chk-sel').value } };
+  });
+  renderCountdown();
+  render(true);
+}
+
+fetch('/api/races').then(function (r) { return r.json(); }).then(init).catch(function () {
+  document.getElementById('tb-count').textContent = '賽事資料載入失敗，請重新整理頁面。';
+});
+</script>
+</body>
+</html>`;
+

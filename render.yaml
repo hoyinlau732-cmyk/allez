@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: allez
+    env: node
+    buildCommand: "echo ok"
+    startCommand: node server.js
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false
