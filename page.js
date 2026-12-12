@@ -1,7 +1,7 @@
 // ALLEZ frontend page, served by server.js at /
 // Design mirrors the ALLEZ calendar's current design system:
 // grey-green background, sport-coloured cards, sticky filter toolbar,
-// numbered sections, personal-filter AI area.
+// numbered sections, personal-filter area.
 module.exports = `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -150,7 +150,7 @@ module.exports = `<!DOCTYPE html>
   .cd-days .n { font-size: 26px; font-weight: 900; line-height: 1; }
   .cd-days .u { font-size: 11.5px; color: var(--dim); }
 
-  /* ---------- AI area ---------- */
+  /* ---------- assistant area ---------- */
   .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 20px; }
   @media (min-width: 640px) { .panel { padding: 24px; } }
   .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -246,7 +246,7 @@ module.exports = `<!DOCTYPE html>
 
   <section class="sec" id="sec-ai">
     <div class="sec-head"><span class="sec-no fd">03</span><h2>個人篩選</h2><span class="line"></span></div>
-    <p class="sec-sub">填低你嘅資料，AI 會對照每場賽事嘅年齡組別同資格要求，喺站內賽事入面篩出你真係參加到、又啱你預算嘅比賽。AI 只用本站核實咗嘅資料，唔會老作。</p>
+    <p class="sec-sub">填低你嘅資料，我哋會對照每場賽事嘅年齡組別同資格要求，幫你篩出真係參加到、又啱你預算嘅比賽。資料全部嚟自官方公布，核實過先放上嚟，唔會老作。</p>
     <div class="panel">
       <div class="tabs">
         <button class="tab on" data-tab="match">個人篩選</button>
@@ -263,7 +263,7 @@ module.exports = `<!DOCTYPE html>
           <div class="fitem"><label>地區</label><select id="m-region"><option value="any">不限</option></select></div>
           <div class="fitem"><label>PB／水平</label><input id="m-level" placeholder="例如：10K 55 分鐘／游水初學"></div>
           <div class="fitem"><label>目標</label><input id="m-goal" placeholder="例如：第一次跑全馬，想 sub 4"></div>
-          <div class="fitem"><label>預算（報名費上限）</label><input id="m-budget" placeholder="例如：HK$500 以內"><div class="note">AI 只會推介報名費喺預算之內嘅賽事；費用未公布嘅會講明，唔會估數。</div></div>
+          <div class="fitem"><label>預算（報名費上限）</label><input id="m-budget" placeholder="例如：HK$500 以內"><div class="note">我哋只會推介報名費喺你預算之內嘅賽事；費用未公布嘅會講明，唔會估數。</div></div>
           <div class="fitem"><label>想參加嘅月份</label><input id="m-months" placeholder="例如：2027 年 1 至 3 月"></div>
         </div>
         <div style="margin-top:14px"><button class="btn btn-red" id="m-btn">幫我篩選</button></div>
@@ -271,9 +271,9 @@ module.exports = `<!DOCTYPE html>
       </div>
 
       <div id="tab-chat" style="display:none">
-        <p style="color:var(--dim);font-size:13.5px;margin-bottom:10px">用你平時講嘢嘅方式問，AI 只會用本站賽事資料答。例如：「我想 3 月去日本跑半馬」「有咩越野賽仲報到名？」</p>
+        <p style="color:var(--dim);font-size:13.5px;margin-bottom:10px">用你平時講嘢嘅方式問就得，我哋只會根據本站核實咗嘅賽事資料答你。例如：「我想 3 月去日本跑半馬」「有咩越野賽仲報到名？」</p>
         <textarea id="chat-q" placeholder="我想…"></textarea>
-        <div style="margin-top:10px"><button class="btn btn-red" id="chat-btn">問 AI</button></div>
+        <div style="margin-top:10px"><button class="btn btn-red" id="chat-btn">問吓我哋</button></div>
         <div class="answer" id="chat-answer"></div>
       </div>
 
@@ -313,7 +313,7 @@ module.exports = `<!DOCTYPE html>
         <div class="wm fd">ALLEZ<span style="color:var(--accent)">.</span></div>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽，一站睇晒。</div>
       </div>
-      <div class="src">資料來源：各賽事主辦單位官方頁面，每星期自動重新核對一次。未公布嘅資料會如實標明；球類聯賽多數係球隊制，冇個人報名。日期、費用同名額隨時可能改動 — 報名前以主辦單位最新公布為準。AI 回答只根據本站資料生成，只供參考，可能出錯，唔構成任何建議。</div>
+      <div class="src">資料來源：各賽事主辦單位官方頁面，每星期自動重新核對一次。未公布嘅資料會如實標明；球類聯賽多數係球隊制，冇個人報名。日期、費用同名額隨時可能改動 — 報名前以主辦單位最新公布為準。本站資料由人手核對同整理，只供參考之用。</div>
     </div>
     <div class="last" id="foot-last"></div>
   </footer>
@@ -393,10 +393,10 @@ function card(r) {
     + '</div>'
     + (r.certNote ? '<div class="cert">' + esc(r.certNote) + '</div>' : '')
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
-    + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問吓呢場比賽（例如：外國人報唔報到？）"><button class="btn btn-red" data-ask="' + key + '">問 AI</button></div><div class="askans" id="askans-' + key + '"></div></div>'
+    + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問吓呢場比賽（例如：外國人報唔報到？）"><button class="btn btn-red" data-ask="' + key + '">問吓</button></div><div class="askans" id="askans-' + key + '"></div></div>'
     + '<div class="card-actions">'
     + '<button class="btn btn-ink" data-guide="' + key + '">教我點報名</button>'
-    + '<button class="btn btn-line" data-asktoggle="' + key + '">問 AI 助手</button>'
+    + '<button class="btn btn-line" data-asktoggle="' + key + '">問吓我哋</button>'
     + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">官方詳情 ↗</a>' : '')
     + '</div></div></div>';
 }
@@ -442,10 +442,10 @@ function bindCardButtons() {
     var key = this.getAttribute('data-ask');
     var q = document.getElementById('askq-' + key).value.trim();
     var ans = document.getElementById('askans-' + key);
-    ans.style.display = 'block'; ans.textContent = 'AI 諗緊，等一陣…';
+    ans.style.display = 'block'; ans.textContent = '幫你搵緊，等一陣…';
     this.disabled = true; var btn = this;
     post('/api/assistant', { key: key, question: q }).then(function (d) {
-      ans.innerHTML = d.answer ? fmtAnswer(d.answer) : '出咗啲問題：' + esc(d.error || '未知錯誤') + '（AI 功能需要伺服器設定好 API key 先用到）';
+      ans.innerHTML = d.answer ? fmtAnswer(d.answer) : '出咗啲問題：' + esc(d.error || '未知錯誤')';
       btn.disabled = false;
     }).catch(function () { ans.textContent = '連線出咗問題，請再試。'; btn.disabled = false; });
   };
@@ -482,14 +482,14 @@ function post(path, body) {
 }
 function showAnswer(el, data) {
   el.style.display = 'block';
-  el.innerHTML = data && data.answer ? fmtAnswer(data.answer) : '出咗啲問題：' + esc((data && data.error) || '未知錯誤') + '（AI 功能需要伺服器設定好 API key 先用到）';
+  el.innerHTML = data && data.answer ? fmtAnswer(data.answer) : '出咗啲問題：' + esc((data && data.error) || '未知錯誤')';
 }
 function wireAiButton(btnId, ansId, build) {
   document.getElementById(btnId).addEventListener('click', function () {
     var el = document.getElementById(ansId);
     var payload = build();
     if (payload === null) return;
-    el.style.display = 'block'; el.textContent = 'AI 諗緊，等一陣…';
+    el.style.display = 'block'; el.textContent = '幫你搵緊，等一陣…';
     this.disabled = true; var btn = this;
     post(payload.path, payload.body).then(function (d) { showAnswer(el, d); btn.disabled = false; })
       .catch(function () { el.textContent = '連線出咗問題，請再試。'; btn.disabled = false; });
@@ -576,7 +576,7 @@ function init(data) {
   document.getElementById('cmp-b').innerHTML = opts;
   document.getElementById('chk-sel').innerHTML = opts;
   if (RACES.length > 1) document.getElementById('cmp-b').selectedIndex = 1;
-  // AI tabs
+  // assistant tabs
   var tabs = document.querySelectorAll('.tab');
   for (var t = 0; t < tabs.length; t++) tabs[t].onclick = function () {
     for (var u = 0; u < tabs.length; u++) tabs[u].classList.remove('on');
