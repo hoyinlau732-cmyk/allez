@@ -88,6 +88,7 @@ module.exports = `<!DOCTYPE html>
   .toggle.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   .tb-selects { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .tb-selects select { flex: 1 1 150px; }
+  .tb-label { align-self: center; font-size: 12.5px; font-weight: 800; color: var(--dim); margin-right: 2px; }
   select, input, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--surface); color: var(--text); }
   textarea { min-height: 48px; resize: vertical; }
 
@@ -221,6 +222,22 @@ module.exports = `<!DOCTYPE html>
       <button class="tb-clear" id="tb-clear">✕ 清除篩選</button>
     </div>
     <div class="chips" id="chips"></div>
+    <div class="chips" id="chips-dist">
+      <span class="tb-label">距離</span>
+      <button class="chip" data-dist="full">全馬</button>
+      <button class="chip" data-dist="half">半馬</button>
+      <button class="chip" data-dist="10k">10K</button>
+      <button class="chip" data-dist="short">短途・歡樂跑</button>
+      <button class="chip" data-dist="ultra">超馬・越野</button>
+    </div>
+    <div class="chips" id="chips-status">
+      <span class="tb-label">報名</span>
+      <button class="chip on" data-status="">全部</button>
+      <button class="chip" data-status="open">報名中</button>
+      <button class="chip" data-status="tbc">即將開始・待公佈</button>
+      <button class="chip" data-status="closed">已截止</button>
+      <button class="toggle on" id="tg-hideclosed">隱藏已截止</button>
+    </div>
     <div class="toggles">
       <button class="toggle" id="tg-leisure">只睇休閒跑</button>
     </div>
@@ -228,6 +245,7 @@ module.exports = `<!DOCTYPE html>
       <select id="f-region"><option value="">全部地區</option></select>
       <select id="f-type"><option value="">全部類型</option><option value="track">田徑場</option><option value="road">路跑</option><option value="trail">越野跑</option><option value="other">其他</option></select>
       <select id="f-month"><option value="">全部月份</option></select>
+      <select id="f-method"><option value="">全部方式</option><option value="lottery">抽籤</option><option value="fcfs">先到先得</option></select>
     </div>
   </div>
 
@@ -328,7 +346,7 @@ var SPORT_COLORS = { running: '#d92323', athletics: '#c2610a', hyrox: '#7c3aed',
 var TYPE_ZH = { road: '路跑', trail: '越野跑', track: '田徑場', other: '其他' };
 var WD = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
 var RACES = [], shown = 0, PAGE = 30;
-var F = { sport: '', leisure: false, region: '', type: '', month: '' };
+var F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: true, method: '' };
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function fmtAnswer(t) { return esc(t).split(NL).join('<br>'); }
@@ -341,6 +359,26 @@ function daysToDate(d) { if (!d) return null; var t = new Date(d + 'T12:00:00');
 function fmtMD(dstr) { if (!dstr) return ''; var p = dstr.split('-'); return Number(p[1]) + '月' + Number(p[2]) + '日'; }
 function fmtMDW(dstr) { var t = new Date(dstr + 'T12:00:00'); return fmtMD(dstr) + WD[t.getDay()]; }
 function isLeisure(r) { return !!(r.certNote && r.certNote.indexOf('休閒') >= 0); }
+function distBuckets(r) {
+  if (r.sport !== 'running') return [];
+  var t = ((r.eventsNote || '') + ' ' + (r.nameZh || '') + ' ' + (r.nameEn || ''));
+  var b = [];
+  var half = /半程馬拉松|半馬|半程|ハーフ|(^|[^0-9])21(\.1)?\s?[Kk]|(^|[^0-9])21\s?公里|half\s*marathon/i.test(t);
+  if (half) b.push('half');
+  var fullWord = /\bmarathon\b/i.test(t) && !/half/i.test(t) && t.indexOf('半') < 0 && !/series|系列/i.test(t);
+  if (/全程馬拉松|全馬|フル|(^|[^0-9])42(\.195)?\s?[Kk]|(^|[^0-9])42\s?公里|42\.195/.test(t) || fullWord) b.push('full');
+  if (/(^|[^0-9])10\s?[Kk](?![0-9])|(^|[^0-9])10\s?公里|(^|[^0-9])10\s?km(?![0-9a-z])/i.test(t)) b.push('10k');
+  if (/(^|[^0-9])[1-5]\s?[Kk](?![0-9])|(^|[^0-9])[1-5]\s?公里|(^|[^0-9])[1-5]\s?km(?![0-9])|歡樂跑|歡樂早餐跑|親子|fun\s?run/i.test(t)) b.push('short');
+  if (r.raceType === 'trail' || /越野|超馬|ultra|trail|(^|[^0-9])(100|50|70)\s?([Kk]|公里|km)/i.test(t)) b.push('ultra');
+  return b;
+}
+function entryMethodKind(r) {
+  var m = String(r.entryMethod || '').replace(/冇抽籤|無抽籤|不設抽籤|沒有抽籤|没抽籤/g, '');
+  if (/抽籤|抽選|lottery/i.test(m)) return 'lottery';
+  if (/先到先得|先着|first/i.test(m)) return 'fcfs';
+  return 'other';
+}
+function raceStatus(r) { return (r.entryStatus === 'open' || r.entryStatus === 'closed') ? r.entryStatus : 'tbc'; }
 function statusBadge(r) {
   if (r.entryStatus === 'open') return '<span class="badge b-open">接受報名</span>';
   if (r.entryStatus === 'closed') return '<span class="badge b-closed">已截止</span>';
@@ -408,10 +446,18 @@ function filtered() {
     if (F.region && r.region !== F.region) return false;
     if (F.type && r.raceType !== F.type) return false;
     if (F.month && (!r.startDate || r.startDate.slice(0, 7) !== F.month)) return false;
+    if (F.status) { if (raceStatus(r) !== F.status) return false; }
+    else if (F.hideClosed && r.entryStatus === 'closed') return false;
+    if (F.method && r._method !== F.method) return false;
+    var dsel = Object.keys(F.dist).filter(function (k) { return F.dist[k]; });
+    if (dsel.length && !r._dist.some(function (bk) { return F.dist[bk]; })) return false;
     return true;
   });
 }
-function filtersActive() { return !!(F.sport || F.leisure || F.region || F.type || F.month); }
+function filtersActive() {
+  var dsel = Object.keys(F.dist).some(function (k) { return F.dist[k]; });
+  return !!(F.sport || F.leisure || F.region || F.type || F.month || F.status || F.method || dsel || !F.hideClosed);
+}
 function render(reset) {
   var list = filtered();
   if (reset) shown = 0;
@@ -507,6 +553,7 @@ function fmtChecked(iso) {
 
 function init(data) {
   RACES = (data.races || []).slice().sort(function (a, b) { return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')); });
+  RACES.forEach(function (r) { r._dist = distBuckets(r); r._method = entryMethodKind(r); });
   var regs = {}, sps = {};
   RACES.forEach(function (r) { regs[r.region] = 1; sps[r.sport] = 1; });
   document.getElementById('st-races').textContent = RACES.length;
@@ -537,6 +584,28 @@ function init(data) {
     this.classList.toggle('on', F.leisure);
     applyFilter(true);
   });
+  // distance chips (multi-select)
+  var dchips = document.querySelectorAll('#chips-dist .chip');
+  for (var di = 0; di < dchips.length; di++) dchips[di].onclick = function () {
+    var k = this.getAttribute('data-dist');
+    F.dist[k] = !F.dist[k];
+    this.classList.toggle('on', !!F.dist[k]);
+    applyFilter(true);
+  };
+  // entry-status chips (single-select)
+  var schips = document.querySelectorAll('#chips-status .chip');
+  for (var si = 0; si < schips.length; si++) schips[si].onclick = function () {
+    for (var sj = 0; sj < schips.length; sj++) schips[sj].classList.remove('on');
+    this.classList.add('on');
+    F.status = this.getAttribute('data-status');
+    applyFilter(true);
+  };
+  // hide-closed toggle (default on; an explicit 已截止 choice overrides it)
+  document.getElementById('tg-hideclosed').addEventListener('click', function () {
+    F.hideClosed = !F.hideClosed;
+    this.classList.toggle('on', F.hideClosed);
+    applyFilter(true);
+  });
   // selects
   function fillSelect(id, map, keys, anyLabel) {
     var sel = document.getElementById(id);
@@ -558,12 +627,19 @@ function init(data) {
   document.getElementById('f-region').addEventListener('change', function () { F.region = this.value; applyFilter(true); });
   document.getElementById('f-type').addEventListener('change', function () { F.type = this.value; applyFilter(true); });
   document.getElementById('f-month').addEventListener('change', function () { F.month = this.value; applyFilter(true); });
+  document.getElementById('f-method').addEventListener('change', function () { F.method = this.value; applyFilter(true); });
   document.getElementById('tb-clear').addEventListener('click', function () {
-    F = { sport: '', leisure: false, region: '', type: '', month: '' };
+    F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: true, method: '' };
     document.getElementById('f-region').value = '';
     document.getElementById('f-type').value = '';
     document.getElementById('f-month').value = '';
+    document.getElementById('f-method').value = '';
     document.getElementById('tg-leisure').classList.remove('on');
+    document.getElementById('tg-hideclosed').classList.add('on');
+    var dcs = document.querySelectorAll('#chips-dist .chip');
+    for (var dci = 0; dci < dcs.length; dci++) dcs[dci].classList.remove('on');
+    var scs = document.querySelectorAll('#chips-status .chip');
+    for (var sci = 0; sci < scs.length; sci++) scs[sci].classList.toggle('on', scs[sci].getAttribute('data-status') === '');
     var cs = document.querySelectorAll('#chips .chip');
     for (var i = 0; i < cs.length; i++) cs[i].classList.toggle('on', cs[i].getAttribute('data-sport') === '');
     applyFilter(true);
