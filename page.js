@@ -362,20 +362,31 @@ function isLeisure(r) { return !!(r.certNote && r.certNote.indexOf('休閒') >= 
 function distBuckets(r) {
   if (r.sport !== 'running') return [];
   var t = ((r.eventsNote || '') + ' ' + (r.nameZh || '') + ' ' + (r.nameEn || ''));
+  // A distance named in a cancellation note (e.g. （2027 年取消 10K）) is not on offer.
+  t = t.replace(/[（(][^）)]*取消[^）)]*[）)]/g, '');
+  // Relay legs (e.g. 2×21.1K 雙人接力) are not a standalone race at that distance.
+  t = t.replace(/\d+\s?[×x]\s?\d+(?:\.\d+)?\s?(?:[Kk]|公里|km)/g, '');
   var b = [];
-  var half = /半程馬拉松|半馬|半程|ハーフ|(^|[^0-9])21(\.1)?\s?[Kk]|(^|[^0-9])21\s?公里|half\s*marathon/i.test(t);
-  if (half) b.push('half');
-  var fullWord = /\bmarathon\b/i.test(t) && !/half/i.test(t) && t.indexOf('半') < 0 && !/series|系列/i.test(t);
-  if (/全程馬拉松|全馬|フル|(^|[^0-9])42(\.195)?\s?[Kk]|(^|[^0-9])42\s?公里|42\.195/.test(t) || fullWord) b.push('full');
-  if (/(^|[^0-9])10\s?[Kk](?![0-9])|(^|[^0-9])10\s?公里|(^|[^0-9])10\s?km(?![0-9a-z])/i.test(t)) b.push('10k');
+  // 全馬/半馬/10K are road-race distances; trail races sit in the 超馬・越野 bucket instead.
+  if (r.raceType !== 'trail') {
+    var half = /半程馬拉松|半馬|半程|ハーフ|(^|[^0-9])21(\.1)?\s?[Kk]|(^|[^0-9])21\s?公里|half\s*marathon/i.test(t);
+    if (half) b.push('half');
+    // The word "Marathon" alone does not make a full when the race itself is an ultra (e.g. Comrades).
+    var fullWord = /\bmarathon\b/i.test(t) && !/half/i.test(t) && t.indexOf('半') < 0 && !/series|系列/i.test(t) && !/超馬|超級馬拉松|\bultra\b/i.test(t);
+    if (/全程馬拉松|全馬|フル|(^|[^0-9])42(\.195)?\s?[Kk]|(^|[^0-9])42\s?公里|42\.195/.test(t) || fullWord) b.push('full');
+    // "10K" must be a standalone token, not glued to a brand/event name (e.g. BM10K).
+    if (/(^|[^0-9A-Za-z])10\s?[Kk](?![0-9])|(^|[^0-9A-Za-z])10\s?公里|(^|[^0-9A-Za-z])10\s?km(?![0-9a-z])/i.test(t)) b.push('10k');
+  }
   if (/(^|[^0-9])[1-5]\s?[Kk](?![0-9])|(^|[^0-9])[1-5]\s?公里|(^|[^0-9])[1-5]\s?km(?![0-9])|歡樂跑|歡樂早餐跑|親子|fun\s?run/i.test(t)) b.push('short');
-  if (r.raceType === 'trail' || /越野|超馬|ultra|trail|(^|[^0-9])(100|50|70)\s?([Kk]|公里|km)/i.test(t)) b.push('ultra');
+  // A passing 越野跑 mention does not make a road race an ultra/trail event; road races need an ultra signal.
+  if (r.raceType === 'trail' || /超馬|超級馬拉松|ultra|trail|(^|[^0-9])(100|50|70)\s?([Kk]|公里|km)/i.test(t)) b.push('ultra');
   return b;
 }
 function entryMethodKind(r) {
   var m = String(r.entryMethod || '').replace(/冇抽籤|無抽籤|不設抽籤|沒有抽籤|没抽籤/g, '');
   if (/抽籤|抽選|lottery/i.test(m)) return 'lottery';
-  if (/先到先得|先着|first/i.test(m)) return 'fcfs';
+  // fcfs only on explicit first-come wording; bare channel mentions (網上報名/購票/開賣) do not count.
+  if (/先到先得|先着順|先着|額滿即止|first[\s-]?come/i.test(m)) return 'fcfs';
   return 'other';
 }
 function raceStatus(r) { return (r.entryStatus === 'open' || r.entryStatus === 'closed') ? r.entryStatus : 'tbc'; }
