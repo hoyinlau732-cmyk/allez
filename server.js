@@ -24,7 +24,7 @@ const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 // service redeploys or restarts — they measure usage since the current
 // deploy, which is what the 3-day review cycle needs.
 const STATS_FILE = path.join(__dirname, 'stats.json');
-const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed'];
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment'];
 let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
@@ -55,6 +55,69 @@ function bump(bucket, name) {
 }
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+
+// --- participant comments （參賽後感）, one list per race. Persisted to
+// comments.json beside this file with the same best-effort pattern as
+// stats.json (debounced write; storage failures never break a request).
+// NOTE: Render's filesystem is ephemeral, so the store resets whenever the
+// service redeploys or restarts. Each comment carries an id + timestamp so
+// individual comments can be removed later (no moderation UI in v1).
+const COMMENTS_FILE = path.join(__dirname, 'comments.json');
+const COMMENT_TAGS = ['完賽', 'PB', '第一次參賽', '志願者'];
+let commentsStore = { comments: [] };
+try {
+  const loadedC = JSON.parse(fs.readFileSync(COMMENTS_FILE, 'utf8'));
+  if (loadedC && Array.isArray(loadedC.comments)) commentsStore = loadedC;
+} catch (e) { /* first run or unreadable file: start empty */ }
+let commentsDirty = false, commentsTimer = null;
+function saveComments() {
+  if (!commentsDirty) return;
+  commentsDirty = false;
+  try { fs.writeFileSync(COMMENTS_FILE, JSON.stringify(commentsStore)); } catch (e) { /* ephemeral fs: ignore */ }
+}
+function markCommentsDirty() {
+  commentsDirty = true;
+  if (!commentsTimer) { commentsTimer = setTimeout(() => { commentsTimer = null; saveComments(); }, 1000); if (commentsTimer.unref) commentsTimer.unref(); }
+}
+function stripUrls(s) {
+  return String(s || '').replace(/https?:\/\/\S+/gi, '').replace(/\bwww\.\S+/gi, '');
+}
+// simple in-memory rate limit: at most one comment per 10s per client
+const commentLastPost = new Map();
+function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, text: c.text, ts: c.ts }; }
+function handleCommentsGet(url) {
+  const raceId = String(url.searchParams.get('raceId') || '');
+  if (!byKey.has(raceId)) return { error: 'race not found' };
+  const list = commentsStore.comments.filter(c => c.raceId === raceId)
+    .sort((a, b) => b.ts - a.ts).slice(0, 100).map(publicComment);
+  return { comments: list };
+}
+function handleCommentsPost(body, req) {
+  const raceId = String(body.raceId || '');
+  if (!byKey.has(raceId)) return { error: 'race not found' };
+  const clientKey = String((req.socket && req.socket.remoteAddress) || 'unknown');
+  const now = Date.now();
+  if (now - (commentLastPost.get(clientKey) || 0) < 10000) return { error: '唔使咁急，等幾秒再留過啦。' };
+  const text = stripUrls(body.text).replace(/\s+/g, ' ').trim();
+  if (!text) return { error: '請寫低你嘅後感' };
+  if (text.length > 300) return { error: '後感最長 300 字' };
+  const name = stripUrls(body.name).replace(/\s+/g, ' ').trim().slice(0, 30) || '跑手';
+  const tagRaw = String(body.tag || '').trim();
+  const comment = {
+    id: 'c' + now.toString(36) + Math.random().toString(36).slice(2, 7),
+    raceId,
+    name,
+    tag: COMMENT_TAGS.includes(tagRaw) ? tagRaw : '',
+    text,
+    ts: now,
+  };
+  commentsStore.comments.push(comment);
+  if (commentsStore.comments.length > 5000) commentsStore.comments = commentsStore.comments.slice(-5000);
+  if (commentLastPost.size > 1000) commentLastPost.clear();
+  commentLastPost.set(clientKey, now);
+  markCommentsDirty();
+  return { ok: true, comment: publicComment(comment) };
+}
 
 async function deepseek(messages, { temperature = 0.4, maxTokens = 3000 } = {}) {
   if (!API_KEY) throw new Error('DEEPSEEK_API_KEY not set');
@@ -274,6 +337,8 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'GET' && url.pathname === '/api/races') return send(200, DATA, 'application/json; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/api/rankings') return send(200, RANKINGS, 'application/json; charset=utf-8');
+    if (req.method === 'GET' && url.pathname === '/api/comments') return send(200, handleCommentsGet(url));
+    if (req.method === 'POST' && url.pathname === '/api/comments') return send(200, handleCommentsPost(await readBody(req), req));
     if (req.method === 'POST' && url.pathname === '/api/chat') return send(200, await handleChat(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/match') return send(200, await handleMatch(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/recommend') return send(200, await handleRecommend(await readBody(req)));

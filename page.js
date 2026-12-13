@@ -168,6 +168,21 @@ module.exports = `<!DOCTYPE html>
   .askbox .rowin { display: flex; gap: 8px; }
   .askbox input { flex: 1; }
   .askans { display: none; background: var(--surface-alt); border-radius: 10px; padding: 13px 15px; font-size: 13.5px; margin-top: 10px; }
+  /* ---------- participant comments ---------- */
+  .cmtbox { display: none; margin-top: 12px; }
+  .cmt { border-top: 1px solid var(--border); padding: 10px 0; }
+  .cmt:first-child { border-top: none; padding-top: 2px; }
+  .cmt .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--dim); }
+  .cmt .nm { font-weight: 800; color: var(--text); font-size: 13.5px; }
+  .cmt .tag { background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 11px; padding: 1px 8px; border-radius: 999px; }
+  .cmt .tx { font-size: 13.5px; margin-top: 3px; white-space: pre-wrap; word-break: break-word; }
+  .cmt-empty { font-size: 13.5px; color: var(--dim); background: var(--surface-alt); border-radius: 10px; padding: 12px 14px; }
+  .cmtform { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .cmtform .rowin { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .cmtform .rowin input { flex: 1 1 140px; width: auto; }
+  .cmtform .rowin select { flex: 0 1 150px; width: auto; }
+  .cmtform .hint { font-size: 12px; color: var(--dim); }
+  .cmt-msg { font-size: 13px; color: var(--dim); }
   .more { text-align: center; margin-top: 22px; }
 
   /* ---------- list view toggle + compact view ---------- */
@@ -561,9 +576,15 @@ function card(r) {
     + (r.certNote ? '<div class="cert">' + esc(r.certNote) + '</div>' : '')
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
     + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問吓呢場比賽（例如：外國人報唔報到？）"><button class="btn btn-red" data-ask="' + key + '">問吓</button></div><div class="askans" id="askans-' + key + '"></div></div>'
+    + '<div class="cmtbox" id="cmt-' + key + '"><div id="cmtlist-' + key + '"><div class="cmt-empty">載入緊…</div></div>'
+    + '<div class="cmtform"><div class="rowin"><input id="cmtname-' + key + '" maxlength="30" placeholder="你嘅名（唔填就顯示「跑手」）"><select id="cmttag-' + key + '"><option value="">標籤（可選）</option><option>完賽</option><option>PB</option><option>第一次參賽</option><option>志願者</option></select></div>'
+    + '<textarea id="cmttext-' + key + '" maxlength="300" placeholder="跑過呢場？寫低你嘅後感，幫吓之後參賽嘅人…"></textarea>'
+    + '<div class="rowin"><button class="btn btn-red" data-cmtpost="' + key + '">留低後感</button><span class="cmt-msg" id="cmtmsg-' + key + '"></span></div>'
+    + '<div class="hint">後感會即時公開，唔使開戶口；請唔好貼連結或者個人資料。</div></div></div>'
     + '<div class="card-actions">'
     + '<button class="btn btn-ink" data-guide="' + key + '">教我點報名</button>'
     + '<button class="btn btn-line" data-asktoggle="' + key + '">問吓我哋</button>'
+    + '<button class="btn btn-line" data-cmttoggle="' + key + '">參賽後感</button>'
     + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">官方詳情 ↗</a>' : '')
     + '</div></div></div>';
 }
@@ -628,6 +649,21 @@ function render(reset) {
 function scrollToList() { document.getElementById('toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function applyFilter(scroll) { track('use_filters'); render(true); if (scroll) scrollToList(); }
 
+function fmtCmtDate(ts) { var d = new Date(ts); if (isNaN(d)) return ''; return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+function cmtHtml(c) {
+  return '<div class="cmt"><div class="meta"><span class="nm">' + esc(c.name) + '</span>'
+    + (c.tag ? '<span class="tag">' + esc(c.tag) + '</span>' : '')
+    + '<span>' + fmtCmtDate(c.ts) + '</span></div><div class="tx">' + esc(c.text) + '</div></div>';
+}
+function loadComments(key) {
+  var list = document.getElementById('cmtlist-' + key);
+  if (!list) return;
+  fetch('/api/comments?raceId=' + encodeURIComponent(key)).then(function (r) { return r.json(); }).then(function (d) {
+    if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">仲未有人留後感 — 跑過呢場？做第一個。</div>'; return; }
+    list.innerHTML = d.comments.map(cmtHtml).join('');
+  }).catch(function () { list.innerHTML = '<div class="cmt-empty">後感暫時載入唔到，請遲啲再試。</div>'; });
+}
+
 function bindCardButtons() {
   var gs = document.querySelectorAll('[data-guide]');
   for (var i = 0; i < gs.length; i++) gs[i].onclick = function () {
@@ -650,6 +686,33 @@ function bindCardButtons() {
       ans.innerHTML = d.answer ? fmtAnswer(d.answer) : '出咗啲問題：' + esc(d.error || '未知錯誤');
       btn.disabled = false;
     }).catch(function () { ans.textContent = '連線出咗問題，請再試。'; btn.disabled = false; });
+  };
+  var cs = document.querySelectorAll('[data-cmttoggle]');
+  for (var m = 0; m < cs.length; m++) cs[m].onclick = function () {
+    var key = this.getAttribute('data-cmttoggle');
+    var el = document.getElementById('cmt-' + key);
+    var show = el.style.display !== 'block';
+    el.style.display = show ? 'block' : 'none';
+    if (show && !el.getAttribute('data-loaded')) { el.setAttribute('data-loaded', '1'); loadComments(key); }
+  };
+  var ps = document.querySelectorAll('[data-cmtpost]');
+  for (var n = 0; n < ps.length; n++) ps[n].onclick = function () {
+    var key = this.getAttribute('data-cmtpost');
+    var name = document.getElementById('cmtname-' + key).value;
+    var tag = document.getElementById('cmttag-' + key).value;
+    var text = document.getElementById('cmttext-' + key).value;
+    var msg = document.getElementById('cmtmsg-' + key);
+    var btn = this;
+    if (!text.trim()) { msg.textContent = '寫低一句後感先啦。'; return; }
+    btn.disabled = true; msg.textContent = '刊登緊…';
+    post('/api/comments', { raceId: key, name: name, tag: tag, text: text }).then(function (d) {
+      btn.disabled = false;
+      if (d.error) { msg.textContent = d.error; return; }
+      msg.textContent = '多謝你嘅後感！';
+      document.getElementById('cmttext-' + key).value = '';
+      track('post_comment');
+      loadComments(key);
+    }).catch(function () { btn.disabled = false; msg.textContent = '連線出咗問題，請再試。'; });
   };
 }
 
