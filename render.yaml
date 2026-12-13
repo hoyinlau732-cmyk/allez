@@ -7,3 +7,6 @@ services:
     envVars:
       - key: DEEPSEEK_API_KEY
         sync: false
+    domains:
+      - allez.hk
+      - www.allez.hk
