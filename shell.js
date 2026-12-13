@@ -287,6 +287,11 @@ const CSS = `  :root {
   .mine-days { font-size: 30px; font-weight: 900; line-height: 1; text-align: right; margin-left: auto; }
   .mine-days small { font-size: 13px; font-weight: 800; }
   .tagselect { width: auto; flex: 0 1 175px; padding: 6px 10px; font-size: 13px; }
+  .remindbox { margin-top: 10px; background: var(--accent-soft); border-radius: 10px; padding: 12px; }
+  .remindbox .rt { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+  .remindbox .rowin { display: flex; gap: 8px; flex-wrap: wrap; }
+  .remindbox input { flex: 1 1 200px; }
+  .remindbox .rmsg { font-size: 13px; margin-top: 6px; }
   .promptline { margin-top: 10px; font-size: 13.5px; background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 
   /* ---------- comments band / beginner quiz / calculator ---------- */
@@ -540,6 +545,7 @@ function card(r) {
   var srcLine = '<div class="srcline">' + (r.sourceUrl ? '來源：<a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方頁面 ↗</a>' : '來源：主辦單位公布') + '</div>';
   var prompt = '';
   if (entOn && dd !== null && dd < 0) prompt = '<div class="promptline"><span>呢場已經完咗 — 你跑成點？</span><button class="btn btn-ink" data-cmttoggle="' + key + '">留低後感</button></div>';
+  else if (wantOn && r.entryDeadline && daysTo(r.entryDeadline) !== null && daysTo(r.entryDeadline) >= 0 && !reminderDone(r.sourceKey)) prompt = reminderBox(key, 'want');
   return '<div class="card" id="card-' + key + '">' + db + '<div class="card-main">'
     + '<h3>' + esc(r.nameZh || r.nameEn || '') + '</h3>'
     + (r.nameEn && r.nameZh ? '<div class="en">' + esc(r.nameEn) + '</div>' : '')
@@ -681,6 +687,39 @@ function loadComments(key) {
   }).catch(function () { list.innerHTML = '<div class="cmt-empty">後感暫時載入唔到，請遲啲再試。</div>'; });
 }
 
+function reminderDone(key) {
+  try { return (JSON.parse(localStorage.getItem('allez-reminders') || '[]')).indexOf(key) >= 0; } catch (e) { return false; }
+}
+function reminderBox(key, source) {
+  return '<div class="remindbox" id="remind-' + key + '">'
+    + '<div class="rt">驚錯過截止？留 email，截止前 7 日同前 1 日提你。</div>'
+    + '<div class="rowin"><input type="email" id="remindemail-' + key + '" placeholder="你嘅 email" autocomplete="email">'
+    + '<input type="text" id="remindhp-' + key + '" tabindex="-1" autocomplete="off" style="display:none">'
+    + '<button class="btn btn-red" data-remind="' + key + '" data-remindsrc="' + source + '">提我</button></div>'
+    + '<div class="rmsg" id="remindmsg-' + key + '"></div></div>';
+}
+function bindReminderButtons() {
+  var bs = document.querySelectorAll('[data-remind]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () {
+    var key = this.getAttribute('data-remind');
+    var src = this.getAttribute('data-remindsrc') || 'want';
+    var email = document.getElementById('remindemail-' + key).value.trim();
+    var hp = document.getElementById('remindhp-' + key).value;
+    var msg = document.getElementById('remindmsg-' + key);
+    var btn = this;
+    if (!email) { msg.textContent = '填 email 先啦。'; return; }
+    btn.disabled = true; msg.textContent = '記低緊…';
+    post('/api/reminders', { email: email, raceKey: key, source: src, website: hp }).then(function (d) {
+      if (d.error) { btn.disabled = false; msg.textContent = d.error; return; }
+      try {
+        var done = JSON.parse(localStorage.getItem('allez-reminders') || '[]');
+        if (done.indexOf(key) < 0) done.push(key);
+        localStorage.setItem('allez-reminders', JSON.stringify(done));
+      } catch (e) {}
+      document.getElementById('remind-' + key).innerHTML = '<div class="rt">好，截止前 7 日同前 1 日提你。</div>';
+    }).catch(function () { btn.disabled = false; msg.textContent = '連線出咗問題，請再試。'; });
+  };
+}
 function bindCardButtons() {
   var gs = document.querySelectorAll('[data-guide]');
   for (var i = 0; i < gs.length; i++) gs[i].onclick = function () {
@@ -773,6 +812,7 @@ function bindCardButtons() {
       loadComments(key);
     }).catch(function () { btn.disabled = false; msg.textContent = '連線出咗問題，請再試。'; });
   };
+  bindReminderButtons();
   lazyStars();
 }
 
@@ -1321,7 +1361,18 @@ function init(data) {
   document.addEventListener('click', function (e) {
     var t = e.target;
     while (t && t !== document) {
-      if (t.getAttribute && t.getAttribute('data-outbound')) { track('outbound_entry', t.getAttribute('data-outbound')); break; }
+      if (t.getAttribute && t.getAttribute('data-outbound')) {
+        var okey = t.getAttribute('data-outbound');
+        track('outbound_entry', okey);
+        var orace = null;
+        for (var oi = 0; oi < RACES.length; oi++) if (RACES[oi].sourceKey === okey) { orace = RACES[oi]; break; }
+        var ocard = document.getElementById('card-' + okey);
+        if (orace && ocard && orace.entryDeadline && daysTo(orace.entryDeadline) !== null && daysTo(orace.entryDeadline) >= 0 && !reminderDone(okey) && !document.getElementById('remind-' + okey)) {
+          var main = ocard.querySelector('.card-main');
+          if (main) { main.insertAdjacentHTML('beforeend', reminderBox(okey, 'outbound')); bindReminderButtons(); track('reminder_prompt', okey); }
+        }
+        break;
+      }
       t = t.parentNode;
     }
   });

@@ -24,7 +24,7 @@ const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 // service redeploys or restarts — they measure usage since the current
 // deploy, which is what the 3-day review cycle needs.
 const STATS_FILE = path.join(__dirname, 'stats.json');
-const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click'];
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'reminder_prompt', 'reminder_signup'];
 let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, outbound: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
@@ -87,6 +87,61 @@ function saveComments() {
 function markCommentsDirty() {
   commentsDirty = true;
   if (!commentsTimer) { commentsTimer = setTimeout(() => { commentsTimer = null; saveComments(); }, 1000); if (commentsTimer.unref) commentsTimer.unref(); }
+}
+
+// --- deadline-reminder signups: email + the race they want reminding about.
+// Persisted to reminders.json with the same best-effort pattern as comments.
+// IMPORTANT: Render's filesystem is ephemeral, so this file alone is NOT
+// durable storage. Set REMINDER_WEBHOOK_URL to forward every signup to a
+// durable service (mailing-list provider / sheet webhook) the moment it
+// arrives, and/or harvest via GET /api/reminders/export (ADMIN_TOKEN)
+// before every redeploy. Signups are never exposed by /api/stats (count only).
+const REMINDERS_FILE = path.join(__dirname, 'reminders.json');
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
+const REMINDER_WEBHOOK_URL = process.env.REMINDER_WEBHOOK_URL || '';
+let remindersStore = { signups: [] };
+try {
+  const loadedR = JSON.parse(fs.readFileSync(REMINDERS_FILE, 'utf8'));
+  if (loadedR && Array.isArray(loadedR.signups)) remindersStore = loadedR;
+} catch (e) { /* first run or unreadable file: start empty */ }
+function saveReminders() {
+  try { fs.writeFileSync(REMINDERS_FILE, JSON.stringify(remindersStore)); } catch (e) { /* ephemeral fs: ignore */ }
+}
+const reminderLastPost = new Map();
+function handleReminderPost(body, req) {
+  if (body.website) return { ok: true }; // honeypot: silently drop bots
+  const email = String(body.email || '').trim().toLowerCase();
+  const raceKey = String(body.raceKey || '');
+  const race = byKey.get(raceKey);
+  if (!race) return { error: '搵唔到呢場賽事。' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) return { error: 'email 格式唔啱，再檢查吓。' };
+  const clientKey = String((req.socket && req.socket.remoteAddress) || 'unknown');
+  const now = Date.now();
+  if (now - (reminderLastPost.get(clientKey) || 0) < 5000) return { error: '太快喇，等幾秒再試。' };
+  reminderLastPost.set(clientKey, now);
+  const existing = remindersStore.signups.find(x => x.email === email && x.raceKey === raceKey);
+  if (existing) return { ok: true, already: true };
+  const signup = {
+    email: email, raceKey: raceKey,
+    raceName: race.nameZh || race.nameEn || '',
+    entryDeadline: race.entryDeadline || null,
+    source: ['want', 'outbound'].includes(String(body.source)) ? String(body.source) : 'want',
+    ts: now
+  };
+  remindersStore.signups.push(signup);
+  saveReminders();
+  bump('event', 'reminder_signup');
+  if (REMINDER_WEBHOOK_URL) {
+    fetch(REMINDER_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(signup) }).catch(function () {});
+  }
+  return { ok: true };
+}
+function handleRemindersExport(url) {
+  if (!ADMIN_TOKEN || url.searchParams.get('token') !== ADMIN_TOKEN) return null;
+  const escCsv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const rows = [['email', 'raceKey', 'raceName', 'entryDeadline', 'source', 'signedUpAt']];
+  for (const x of remindersStore.signups) rows.push([x.email, x.raceKey, x.raceName, x.entryDeadline, x.source, new Date(x.ts).toISOString()]);
+  return rows.map(r => r.map(escCsv).join(',')).join('\n') + '\n';
 }
 function stripUrls(s) {
   return String(s || '').replace(/https?:\/\/\S+/gi, '').replace(/\bwww\.\S+/gi, '');
@@ -351,7 +406,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/health') return send(200, { ok: true, keySet: !!API_KEY, model: MODEL, races: RACES.length, rankingsBoards: (RANKINGS.boards || []).length });
     if (req.method === 'GET' && url.pathname === '/api/stats') {
       const today = hkToday();
-      return send(200, { ok: true, since: stats.startedAt, pageLoads: stats.pageLoads, endpoints: stats.endpoints, events: stats.events, outbound: stats.outbound || {}, today: Object.assign({ date: today }, stats.days[today] || { pageLoads: 0, endpoints: {}, events: {} }), days: stats.days });
+      return send(200, { ok: true, since: stats.startedAt, pageLoads: stats.pageLoads, endpoints: stats.endpoints, events: stats.events, outbound: stats.outbound || {}, reminderSignups: remindersStore.signups.length, today: Object.assign({ date: today }, stats.days[today] || { pageLoads: 0, endpoints: {}, events: {} }), days: stats.days });
     }
     if (req.method === 'POST' && url.pathname === '/api/track') {
       try {
@@ -368,6 +423,12 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/rankings') return send(200, RANKINGS, 'application/json; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/api/comments') return send(200, handleCommentsGet(url));
     if (req.method === 'POST' && url.pathname === '/api/comments') return send(200, handleCommentsPost(await readBody(req), req));
+    if (req.method === 'POST' && url.pathname === '/api/reminders') return send(200, handleReminderPost(await readBody(req), req));
+    if (req.method === 'GET' && url.pathname === '/api/reminders/export') {
+      const csv = handleRemindersExport(url);
+      if (csv === null) return send(403, { error: 'forbidden' });
+      return send(200, csv, 'text/csv; charset=utf-8');
+    }
     if (req.method === 'POST' && url.pathname === '/api/chat') return send(200, await handleChat(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/match') return send(200, await handleMatch(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/recommend') return send(200, await handleRecommend(await readBody(req)));
