@@ -1,0 +1,3565 @@
+{
+ "generatedAt": "2026-12-13",
+ "sports": [
+  "跑步",
+  "田徑",
+  "HYROX",
+  "三項鐵人"
+ ],
+ "boards": [
+  {
+   "id": "hkaaa-rankings",
+   "sport": "田徑",
+   "region": "香港",
+   "title": "田總年度排名（HKAAA）",
+   "sourceName": "中國香港田徑總會 HKAAA",
+   "sourceUrl": "https://www.hkaaa.com/tc/template.php?menu_refid=60",
+   "updatedLabel": "田總頁面標示：資料更新日期 2026年11月23日；最新一期為 2026年10月排名（分男子／女子公開組、U20、U18）",
+   "note": "田總排名以 PDF 發佈，欄位排版複雜，我哋唔會亂抄錯人名成績 — 想睇完整官方排名（100米至馬拉松、各年齡組別），直接去田總官網最準。",
+   "linkOnly": true,
+   "events": []
+  },
+  {
+   "id": "hk-top100",
+   "sport": "跑步",
+   "region": "香港",
+   "title": "香港長跑百傑（歷代）",
+   "sourceName": "香港長跑百傑（馮顯峰整理）",
+   "sourceUrl": "https://hffunghk.wordpress.com/category/running/top100/",
+   "updatedLabel": "來源頁面標示更新：男子半馬 2026年10月20日；其餘各榜最近更新介乎 2026年7月至11月",
+   "note": "以槍聲時間（gun time）計算嘅歷代最佳名單。入榜門檻：男子 馬拉松 2:39／半馬 1:14／10K 33:30；女子 馬拉松 3:15／半馬 1:30／10K 40:00。個別名次之後嘅位置，來源本身未有合資格成績，所以榜尾未必齊 100 人。",
+   "attribution": "民間整理：馮顯峰（香港長跑百傑）— 非官方名單，ALLEZ 只作轉載介紹；最新版本以來源網站為準。",
+   "linkOnly": false,
+   "events": [
+    {
+     "event": "馬拉松",
+     "sex": "male",
+     "rows": [
+      {
+       "rank": 1,
+       "name": "黃尹雋 WONG WAN CHUN",
+       "result": "2:15:26",
+       "meta": "15 Dec 24 · Fuzhou Marathon · Fuzhou (CHN)"
+      },
+      {
+       "rank": 2,
+       "name": "林穎璋 LAM VINCENT LESLIE",
+       "result": "2:15:31",
+       "meta": "1 Dec 24 · Fukuoka International Marathon · Fukuoka (JPN)"
+      },
+      {
+       "rank": 3,
+       "name": "紀嘉文 GI KA MAN",
+       "result": "2:19:53",
+       "meta": "15 Dec 21 · Valencia Marathon · Valencia (ESP)"
+      },
+      {
+       "rank": 4,
+       "name": "周漢聶 CHOW HON NIP HANNIEL",
+       "result": "2:19:55",
+       "meta": "7 May 23 · Prague International Marathon · Prague (CZE)"
+      },
+      {
+       "rank": 5,
+       "name": "張耀樑 CHEUNG YIU LEUNG",
+       "result": "2:20:39",
+       "meta": "2 Mar 25 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 6,
+       "name": "SPOWAGE PAUL",
+       "result": "2:21:10",
+       "meta": "13 May 84 · London Marathon · London (GBR)"
+      },
+      {
+       "rank": 7,
+       "name": "莊司暘 CHONG SEE YEUNG",
+       "result": "2:22:22",
+       "meta": "2 Mar 25 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 8,
+       "name": "謝覺偉 TSE KOK WAI",
+       "result": "2:24:33",
+       "meta": "21 Apr 24 · TCS London Marathon · London (GBR)"
+      },
+      {
+       "rank": 9,
+       "name": "徐志堅 TSUI CHI KIN",
+       "result": "2:24:43",
+       "meta": "16 Sep 18 · BMW Berlin Marathon · Berlin (GER)"
+      },
+      {
+       "rank": 10,
+       "name": "吳輝揚 NG FAI YEUNG",
+       "result": "2:24:51",
+       "meta": "9 Mar 92 · Hong Kong-China (Shenzhen) Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 11,
+       "name": "SOUTAR TIM",
+       "result": "2:24:52",
+       "meta": "21 Jan 84 · Hong Kong International Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 12,
+       "name": "黃啟樂 WONG KAI LOK",
+       "result": "2:25:31",
+       "meta": "7 May 23 · Prague International Marathon · Prague (CZE)"
+      },
+      {
+       "rank": 13,
+       "name": "CAWLEY KEITH",
+       "result": "2:25:35",
+       "meta": "26 Jan 86 · Hong Kong International Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 14,
+       "name": "植浩星 CHIK HO SING",
+       "result": "2:25:57",
+       "meta": "12 Apr 92 · London Marathon · London (GBR)"
+      },
+      {
+       "rank": 15,
+       "name": "魏賡 NGAI KANG",
+       "result": "2:26:21",
+       "meta": "29 Sep 19 · BMW Berlin Marathon · Berlin (GER)"
+      },
+      {
+       "rank": 16,
+       "name": "李嘉綸 LEE KAR LUN",
+       "result": "2:27:03",
+       "meta": "2 Dec 90 · Macao International Marathon · Macao (MAC)"
+      },
+      {
+       "rank": 17,
+       "name": "尹焯熙 WAN CHEUK HEI",
+       "result": "2:27:26",
+       "meta": "24 Sep 23 · BMW Berlin Marathon · Berlin (GER)"
+      },
+      {
+       "rank": 17,
+       "name": "羅拔圖 ROBERTO DE VIDO",
+       "result": "2:27:26",
+       "meta": "3 Mar 96 · Maratona di Vigarano · Vigarano Mainarda (ITA)"
+      },
+      {
+       "rank": 19,
+       "name": "葉雅傑 IP NGA KIT",
+       "result": "2:27:46",
+       "meta": "7 Dec 25 · Fukuoka International Marathon · Fukuoka (JPN)"
+      },
+      {
+       "rank": 20,
+       "name": "KOSE RODARTE",
+       "result": "2:28:13",
+       "meta": "27 Sep 26 · Berlin Marathon · Berlin (GER)"
+      },
+      {
+       "rank": 21,
+       "name": "余顯華 YU HIN WA",
+       "result": "2:28:25",
+       "meta": "3 Jul 22 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 21,
+       "name": "周浩朗 CHOW HO LONG",
+       "result": "2:28:25",
+       "meta": "1 Mar 26 · Tokyo Marathon · Tokyo (HKG)"
+      },
+      {
+       "rank": 23,
+       "name": "賴學恩 LAI HOK YAN",
+       "result": "2:28:38",
+       "meta": "4 Jul 10 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 24,
+       "name": "屈景朗 WAT KING LONG",
+       "result": "2:28:48",
+       "meta": "2 Oct 22 · TCS London Marathon · London (GBR)"
+      },
+      {
+       "rank": 25,
+       "name": "冼啟衡 SIN KAI HANG",
+       "result": "2:28:54",
+       "meta": "22 Mar 26 · Wuxi Marathon · Wuxi (CHN)"
+      },
+      {
+       "rank": 26,
+       "name": "李卓謙 LEE CHEUK HIM",
+       "result": "2:28:55",
+       "meta": "8 Mar 20 · Lake Biwa Mainichi Marathon · Otsu (JPN)"
+      },
+      {
+       "rank": 26,
+       "name": "蕭俊明 SIU CHUN MING",
+       "result": "2:28:55",
+       "meta": "28 Dec 25 · Hengqin Marathon · Zhuhai (CHN)"
+      },
+      {
+       "rank": 28,
+       "name": "鍾人貴 CHUNG YAN KWEI",
+       "result": "2:29:07",
+       "meta": "3 Dec 89 · Macao International Marathon · Macao (MAC)"
+      },
+      {
+       "rank": 29,
+       "name": "胡域瀚 WU WIK HON",
+       "result": "2:29:17",
+       "meta": "26 Apr 26 · Eugene Marathon · Eugene (USA)"
+      },
+      {
+       "rank": 30,
+       "name": "鄧敏華 TANG MAN WA",
+       "result": "2:29:56",
+       "meta": "4 Dec 16 · Fukuoka International Marathon Championships · Fukuoka (JPN)"
+      },
+      {
+       "rank": 31,
+       "name": "盧善達 LO SIN TAT",
+       "result": "2:30:02",
+       "meta": "15 Dec 24 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 32,
+       "name": "余桂雄 YU KWAI HUNG",
+       "result": "2:30:09",
+       "meta": "27 Oct 84 · Tianjin Marathon · Tianjin (CHN)"
+      },
+      {
+       "rank": 33,
+       "name": "黃仲文 WONG CHUNG MAN",
+       "result": "2:30:40",
+       "meta": "25 Jan 87 · Hong Kong International Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 34,
+       "name": "温耀昌 WUN YIU CHEONG",
+       "result": "2:30:57",
+       "meta": "1 Dec 13 · Fukuoka International Marathon Championships · Fukuoka (JPN)"
+      },
+      {
+       "rank": 35,
+       "name": "馬克威廉史 WILLIAMS MARK JOHN",
+       "result": "2:31:02",
+       "meta": "5 Dec 04 · Macao International Marathon · Macao (MAC)"
+      },
+      {
+       "rank": 36,
+       "name": "城武雅 SHIROTAKE MASASHI",
+       "result": "2:31:14",
+       "meta": "24 Oct 21 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 37,
+       "name": "陳家豪 CHAN KA HO",
+       "result": "2:31:25",
+       "meta": "6 Jul 25 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 38,
+       "name": "CHEUNG MAN HO",
+       "result": "2:31:35",
+       "meta": "9 Feb 92 · Reebok-KCRC Hongkong-China International Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 39,
+       "name": "卡德勝 DISSING KJELD",
+       "result": "2:31:54",
+       "meta": "26 May 02 · Copenhagen Marathon · Copenhagen (DEN)"
+      },
+      {
+       "rank": 40,
+       "name": "黎耀朗 NAYLOR ANDREW WILLIAM",
+       "result": "2:32:39",
+       "meta": "26 Apr 09 · Flora London Marathon · London (GBR)"
+      },
+      {
+       "rank": 41,
+       "name": "黃亦皜 WONG YIK HO",
+       "result": "2:33:15",
+       "meta": "9 Mar 25 · Shizuoka Marathon · Shizuoka (JPN)"
+      },
+      {
+       "rank": 42,
+       "name": "陳家駒 CHAN KA KUI",
+       "result": "2:33:16",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 43,
+       "name": "黄熾森 WONG CHI SUM",
+       "result": "2:33:28",
+       "meta": "2 Oct 90 · Beijing Marathon · Beijing (CHN)"
+      },
+      {
+       "rank": 44,
+       "name": "張浩揚 CHEUNG HO YEUNG",
+       "result": "2:33:31",
+       "meta": "5 Mar 23 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 45,
+       "name": "FALL ROBERT NORMAN",
+       "result": "2:33:33",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 46,
+       "name": "巫偉成 MO WAI SHING",
+       "result": "2:33:40",
+       "meta": "4 Feb 01 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 47,
+       "name": "馮宏德 FUNG WANG TAK",
+       "result": "2:33:44",
+       "meta": "11 Oct 92 · Beijing Marathon · Beijing (CHN)"
+      },
+      {
+       "rank": 48,
+       "name": "陳培郁 CHAN PUI YUK",
+       "result": "2:33:52",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 49,
+       "name": "陳鍾遠 CHEN ZHONG YUAN",
+       "result": "2:33:56",
+       "meta": "18 Nov 18 · Shanghai International Marathon · Shanghai (CHN)"
+      },
+      {
+       "rank": 50,
+       "name": "LIU VICTOR FUNG YUEN",
+       "result": "2:33:58",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 51,
+       "name": "YU HOI KIT ALEX",
+       "result": "2:34:10",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 52,
+       "name": "余懷瀚 YU WAI HON",
+       "result": "2:34:17",
+       "meta": "25 Feb 18 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 53,
+       "name": "PAN PO SHING",
+       "result": "2:34:36",
+       "meta": "29 Sep 24 · BMW Berlin Marathon · Berlin (GER)"
+      },
+      {
+       "rank": 54,
+       "name": "劉峻崚 LAU TSUN LING",
+       "result": "2:34:37",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 55,
+       "name": "謝俊賢 TSE CHUN YIN",
+       "result": "2:34:48",
+       "meta": "3 Jul 22 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 56,
+       "name": "汪習文 WANG CHP MAN JACKEY",
+       "result": "2:34:57",
+       "meta": "17 Mar 19 · Seoul International Marathon · Seoul (KOR)"
+      },
+      {
+       "rank": 57,
+       "name": "黎可基 LAI HO KI",
+       "result": "2:35:11",
+       "meta": "4 Nov 12 · JoongAng Seoul International Marathon · Seoul (KOR)"
+      },
+      {
+       "rank": 58,
+       "name": "詹愷健 TSIM HOI KIN",
+       "result": "2:35:23",
+       "meta": "25 Nov 18 · Osaka Marathon · Osaka (JPN)"
+      },
+      {
+       "rank": 59,
+       "name": "何金福 HO KAM FUK",
+       "result": "2:35:28",
+       "meta": "22 Feb 98 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 59,
+       "name": "歐俊傑 AU CHUN KIT",
+       "result": "2:35:28",
+       "meta": "7 Dec 25 · Valencia Marathon · Valencia (ESP)"
+      },
+      {
+       "rank": 61,
+       "name": "劉勁峰 LAU KING FUNG",
+       "result": "2:35:29",
+       "meta": "5 Mar 23 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 62,
+       "name": "王靜怡 WONG CHING YI",
+       "result": "2:35:33",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 63,
+       "name": "何永昌 HO WING CHEONG",
+       "result": "2:35:35",
+       "meta": "5 Mar 23 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 64,
+       "name": "羅俊彥 LO CHUN YIN",
+       "result": "2:35:36",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 65,
+       "name": "CLARKE MATTHEW JUSTIN",
+       "result": "2:35:40",
+       "meta": "12 Feb 17 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 66,
+       "name": "吳金帶 NG KAM TAI",
+       "result": "2:35:44",
+       "meta": "25 Mar 06 · Xiamen Internationa Marathon · Xiamen (CHN)"
+      },
+      {
+       "rank": 67,
+       "name": "伍啟宏 NG KAI WANG",
+       "result": "2:36:08",
+       "meta": "18 Dec 22 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 68,
+       "name": "王康俊 WONG HONG CHUN",
+       "result": "2:36:14",
+       "meta": "15 Mar 26 · Itabashi City Marathon · Itabashi (JPN)"
+      },
+      {
+       "rank": 69,
+       "name": "陳華貴 CHAN WAH KWAI",
+       "result": "2:36:22",
+       "meta": "4 Dec 88 · Macao International Marathon · Macao (MAC)"
+      },
+      {
+       "rank": 70,
+       "name": "蔡達明 CHOI TAT MING",
+       "result": "2:36:35",
+       "meta": "2 Jan 10 · Xiamen Internationa Marathon · Xiamen (CHN)"
+      },
+      {
+       "rank": 71,
+       "name": "何榮輝 HO WING FAI",
+       "result": "2:36:36",
+       "meta": "3 Dec 89 · Macao International Marathon · Macao (MAC)"
+      },
+      {
+       "rank": 72,
+       "name": "何海濤 HO HOI TO",
+       "result": "2:36:40",
+       "meta": "4 Feb 01 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 73,
+       "name": "劉廣文 LAU KWONG MAN",
+       "result": "2:36:42",
+       "meta": "2 Nov 08 · JoongAng Seoul Marathon · Seoul (KOR)"
+      },
+      {
+       "rank": 74,
+       "name": "伍學明 NG HOK MING",
+       "result": "2:36:45",
+       "meta": "14 Dec 04 · Shenzhen Marathon · Shenzhen (CHN)"
+      },
+      {
+       "rank": 74,
+       "name": "麒米高 CAPPER MICHAEL",
+       "result": "2:36:45",
+       "meta": "24 Feb 02 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 76,
+       "name": "朱偉添 CHU WAI TIM",
+       "result": "2:36:50",
+       "meta": "14 Dec 04 · Shenzhen Marathon · Shenzhen (CHN)"
+      },
+      {
+       "rank": 77,
+       "name": "胡其佳 WU KI KAI",
+       "result": "2:37:01",
+       "meta": "14 Dec 04 · Shenzhen Marathon · Shenzhen (CHN)"
+      },
+      {
+       "rank": 78,
+       "name": "吳宇倫 NG YU LUN ANSON",
+       "result": "2:37:02",
+       "meta": "22 Feb 98 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 79,
+       "name": "NG MAN",
+       "result": "2:37:20",
+       "meta": "24 Jan 88 · Hong Kong International Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 80,
+       "name": "陳傲峰 CHAN NGO FUNG",
+       "result": "2:37:23",
+       "meta": "30 Mar 25 · Fukui Sakura Marathon · Fukui (JPN)"
+      },
+      {
+       "rank": 81,
+       "name": "李宏俊 LI WANG CHUN",
+       "result": "2:37:31",
+       "meta": "12 Feb 17 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 81,
+       "name": "徐弘泰 TSUI THEERADEJ WINTER",
+       "result": "2:37:31",
+       "meta": "12 Feb 06 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 83,
+       "name": "李卓熹 LEE CHEUK HEI",
+       "result": "2:37:36",
+       "meta": "1 Mar 26 · Tokyo Marathon · Tokyo (HKG)"
+      },
+      {
+       "rank": 84,
+       "name": "劉君朗 LAU KWAN LONG",
+       "result": "2:37:37",
+       "meta": "1 Mar 26 · Tokyo Marathon · Tokyo (HKG)"
+      },
+      {
+       "rank": 85,
+       "name": "HO MAN HIN",
+       "result": "2:37:42",
+       "meta": "1 Mar 26 · Tokyo Marathon · Tokyo (HKG)"
+      },
+      {
+       "rank": 86,
+       "name": "VENEZIANI ROBERTO",
+       "result": "2:37:50",
+       "meta": "25 Sep 16 · BMW Berlin Marathon · Berlin (GER)"
+      },
+      {
+       "rank": 87,
+       "name": "譚子康 TAM TSZ HONG",
+       "result": "2:37:56",
+       "meta": "15 Sep 24 · Sydney Marathon · Sydney (AUS)"
+      },
+      {
+       "rank": 88,
+       "name": "麥文鋒 MAK MAN FUNG",
+       "result": "2:38:00",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 89,
+       "name": "葉東海 YIP TUNG HOI",
+       "result": "2:38:01",
+       "meta": "1 Jul 17 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 89,
+       "name": "胡耀民 WOO YIU MAN",
+       "result": "2:38:01",
+       "meta": "1 Mar 26 · Tokyo Marathon · Tokyo (HKG)"
+      },
+      {
+       "rank": 91,
+       "name": "WU SHUN YIN",
+       "result": "2:38:06",
+       "meta": "3 Dec 89 · Macao International Marathon · Macao (MAC)"
+      },
+      {
+       "rank": 92,
+       "name": "潘卓寶 POON CHEUK PO",
+       "result": "2:38:13",
+       "meta": "26 Feb 17 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 93,
+       "name": "劉鈺書 LAU YUK SHU LEWIS",
+       "result": "2:38:17",
+       "meta": "4 Feb 01 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 94,
+       "name": "謝華興 SHIH WA HING",
+       "result": "2:38:21",
+       "meta": "22 Feb 98 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 95,
+       "name": "羅珽靖 LAW TING CHING",
+       "result": "2:38:23",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 96,
+       "name": "NEIL TAIT",
+       "result": "2:38:25",
+       "meta": "17 Apr 05 · Flora London Marathon · London (GBR)"
+      },
+      {
+       "rank": 97,
+       "name": "裴书瑋 BARCLAY GRUNDLER CURTIS",
+       "result": "2:38:26",
+       "meta": "15 May 11 · La Route Du Louvre · Lens (FRA)"
+      },
+      {
+       "rank": 98,
+       "name": "劉家其 LAU NATHANIEL GOHOC",
+       "result": "2:38:34",
+       "meta": "5 Mar 23 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 99,
+       "name": "梁景聯 LEUNG KING LUEN",
+       "result": "2:38:43",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 100,
+       "name": "鄔家輝 WU KA FAI",
+       "result": "2:38:45",
+       "meta": "1 Dec 91 · Macao International Marathon · Macao (MAC)"
+      }
+     ]
+    },
+    {
+     "event": "馬拉松",
+     "sex": "female",
+     "rows": [
+      {
+       "rank": 1,
+       "name": "姚潔貞 YIU KIT CHING",
+       "result": "2:31:24",
+       "meta": "16 May 21 · Generali Milano Marathon · Milano (ITA)"
+      },
+      {
+       "rank": 2,
+       "name": "陳敏儀 CHAN MAN YEE MAGGIE",
+       "result": "2:35:49",
+       "meta": "24 Apr 04 · Salt Lake City Marathon · Salt Lake City (USA)"
+      },
+      {
+       "rank": 3,
+       "name": "長谷川遊子 YUKO GORDON",
+       "result": "2:38:32",
+       "meta": "25 Jan 87 · Hong Kong International Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 4,
+       "name": "羅映潮 LO YING CHU",
+       "result": "2:39:23",
+       "meta": "15 Nov 25 · 15th National Games · Shenzhen (CHN) – Hong Kong (HKG)"
+      },
+      {
+       "rank": 5,
+       "name": "黃卓寧 WONG CHEUK NING",
+       "result": "2:39:59",
+       "meta": "22 Feb 26 · Osaka Marathon · Osaka (JPN)"
+      },
+      {
+       "rank": 6,
+       "name": "黃芷銦 WONG TSZ YAN",
+       "result": "2:41:54",
+       "meta": "29 Sep 19 · BMW Berlin Marathon · Berlin (GER)"
+      },
+      {
+       "rank": 7,
+       "name": "伍麗珠 NG LAI CHU WINNIE",
+       "result": "2:42:38",
+       "meta": "5 Aug 84 · Summer Olympics Games · Los Angeles (USA)"
+      },
+      {
+       "rank": 8,
+       "name": "司徒兆殷 SZETO SHIU YAN LEANNE",
+       "result": "2:43:20",
+       "meta": "15 Feb 26 · Kochi Ryoma Marathon · Kochi (JPN)"
+      },
+      {
+       "rank": 9,
+       "name": "屈旨盈 VUT TSZ YING",
+       "result": "2:43:46",
+       "meta": "9 Mar 25 · Nagoya Women's Marathon · Nagoya (JPN)"
+      },
+      {
+       "rank": 10,
+       "name": "周子雁 CHOW CHI NGAN",
+       "result": "2:47:17",
+       "meta": "27 Sep 15 · BMW Berlin Marathon · Berlin (GER)"
+      },
+      {
+       "rank": 11,
+       "name": "羅曼兒 LO MAN YI MANDY",
+       "result": "2:47:20",
+       "meta": "9 Feb 92 · Reebok-KCRC Hongkong-China International Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 12,
+       "name": "杜寶儀 DOUBLE CHRISTINE",
+       "result": "2:47:40",
+       "meta": "13 Apr 03 · Rotterdam Marathon · Rotterdam (NED)"
+      },
+      {
+       "rank": 13,
+       "name": "徐健恩 CHUI NICOLE",
+       "result": "2:48:23",
+       "meta": "25 Feb 18 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 14,
+       "name": "范瑞萍 FAN SUI PING",
+       "result": "2:49:08",
+       "meta": "28 Sep 08 · BMW Berlin Marathon · Berlin (GER)"
+      },
+      {
+       "rank": 15,
+       "name": "黎嘉慧 LAI KA WAI",
+       "result": "2:50:30",
+       "meta": "9 Nov 02 · Shanghai Marathon · Shanghai (CHN)"
+      },
+      {
+       "rank": 16,
+       "name": "卡絲嘉 CASTKA GILLIAN",
+       "result": "2:51:24",
+       "meta": "3 Mar 91 · Citizen Hongkong International Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 17,
+       "name": "蕭卉妤 SIU WAI YUE",
+       "result": "2:52:45",
+       "meta": "3 May 26 · BMO Vancouver Marathon · Vancouver (CAN)"
+      },
+      {
+       "rank": 18,
+       "name": "黃鳳芬 WONG FUNG FUN RITA",
+       "result": "2:52:51",
+       "meta": "25 Jan 87 · Hong Kong International Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 19,
+       "name": "黃小萍 WONG SIU PING",
+       "result": "2:53:01",
+       "meta": "26 Sep 10 · BMW Berlin Marathon · Berlin (GER)"
+      },
+      {
+       "rank": 20,
+       "name": "RAMWELL LUCY",
+       "result": "2:53:04",
+       "meta": "15 Jan 95 · Hanoi Marathon · Hanoi (VIE)"
+      },
+      {
+       "rank": 21,
+       "name": "RICHARDS JANE",
+       "result": "2:53:15",
+       "meta": "29 Jul 14 · Eugene Marathon · Eugene (USA)"
+      },
+      {
+       "rank": 22,
+       "name": "尹詩慧 WAN SZE WAI",
+       "result": "2:54:24",
+       "meta": "8 Mar 26 · Shizuoka Marathon · Shizuoka (JPN)"
+      },
+      {
+       "rank": 23,
+       "name": "江鳳仙 KONG ANGELINA FUNG SIN",
+       "result": "2:54:46",
+       "meta": "4 Jul 10 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 24,
+       "name": "梁婉芬 LEONG YUEN FAN",
+       "result": "2:55:11",
+       "meta": "20 Sep 09 · BMW Berlin Marathon · Berlin (GER)"
+      },
+      {
+       "rank": 25,
+       "name": "HINTZ ELIZABETH LYNN",
+       "result": "2:55:55",
+       "meta": "31 Jan 93 · Reebok Hongkong-China (Shenzhen) Marathon · Hong Kong-Shenzhen (HKG-CHN)"
+      },
+      {
+       "rank": 26,
+       "name": "何樂敏 HO LOK MAN",
+       "result": "2:56:00",
+       "meta": "16 Nov 25 · Kobe Marathon · Kobe (JPN)"
+      },
+      {
+       "rank": 27,
+       "name": "蔡沛恩 CHOI PUI YAN COCO",
+       "result": "2:56:34",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 28,
+       "name": "黃美欣 WONG MEI YAN",
+       "result": "2:56:56",
+       "meta": "5 Mar 23 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 29,
+       "name": "李雪非 LI SUET FEI",
+       "result": "2:57:04",
+       "meta": "30 May 10 · ING Ottawa Marathon · Ottawa (CAN)"
+      },
+      {
+       "rank": 30,
+       "name": "黃詠研 WONG WING YIN",
+       "result": "2:57:05",
+       "meta": "5 Mar 23 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 31,
+       "name": "林嘉欣 LAM KA YAN",
+       "result": "2:57:17",
+       "meta": "3 Mar 24 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 32,
+       "name": "SUN XIAOQING",
+       "result": "2:57:31",
+       "meta": "5 Mar 23 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 33,
+       "name": "陳潔儀 CHAN KIT YEE",
+       "result": "2:57:32",
+       "meta": "1 Nov 09 · JoongAng Seoul Marathon · Seoul (KOR)"
+      },
+      {
+       "rank": 34,
+       "name": "陳佩珊 CHAN PUI SHAN",
+       "result": "2:57:37",
+       "meta": "26 Oct 14 · Frankfurt Marathon · Frankfurt (GER)"
+      },
+      {
+       "rank": 35,
+       "name": "梁影雪 LEUNG YING SUET",
+       "result": "2:58:18",
+       "meta": "20 Dec 09 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 36,
+       "name": "張嘉兒 CHEUNG KA YEE",
+       "result": "2:58:19",
+       "meta": "2 Mar 25 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 37,
+       "name": "范倩怡 FAN CHING YEE",
+       "result": "2:58:46",
+       "meta": "25 Nov 18 · Osaka Marathon · Osaka (JPN)"
+      },
+      {
+       "rank": 38,
+       "name": "莫紫凌 MOK CHI LING",
+       "result": "2:59:17",
+       "meta": "14 Apr 19 · Gunsan Saemangeum International Marathon · Gunsan (KOR)"
+      },
+      {
+       "rank": 39,
+       "name": "譚嘉敏 TAM KA MAN",
+       "result": "2:59:22",
+       "meta": "5 Mar 23 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 40,
+       "name": "侯嘉欣 HAU KA YAN",
+       "result": "2:59:26",
+       "meta": "7 Dec 25 · Hofu Yomiuri Marathon · Hofu (JPN)"
+      },
+      {
+       "rank": 41,
+       "name": "李沛旻 LEE PUI MAN KAGO",
+       "result": "2:59:49",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 42,
+       "name": "饒德玉 YIU TAK YUK",
+       "result": "2:59:53",
+       "meta": "25 Feb 24 · Osaka Marathon · Osaka (JPN)"
+      },
+      {
+       "rank": 43,
+       "name": "張翠芳 CHEUNG CHUI FONG KITTY",
+       "result": "3:00:09",
+       "meta": "21 Mar 10 · Seoul International Marathon · Seoul (KOR)"
+      },
+      {
+       "rank": 44,
+       "name": "鄭秋盈 CHENG CHAU YING",
+       "result": "3:01:00",
+       "meta": "1 Dec 24 · Valencia Marathon · Valencia (ESP)"
+      },
+      {
+       "rank": 45,
+       "name": "唐嘉欣 TONG KA YAN LARISSA",
+       "result": "3:01:23",
+       "meta": "26 Feb 23 · Osaka Marathon · Osaka (JPN)"
+      },
+      {
+       "rank": 46,
+       "name": "黎智樂 LAI CHI LOK SOPHIA",
+       "result": "3:01:24",
+       "meta": "10 Mar 19 · Nagoya Women's Marathon · Nagoya (JPN)"
+      },
+      {
+       "rank": 47,
+       "name": "陳淑婷 CHAN SUK TING",
+       "result": "3:01:53",
+       "meta": "1 Mar 2026 · Tokyo Marathon · Tokyo (HKG)"
+      },
+      {
+       "rank": 48,
+       "name": "吳允怡 INGE NICOLA JANE WAN-YEE",
+       "result": "3:02:17",
+       "meta": "1 Dec 24 · Shanghai Marathon · Shanghai (CHN)"
+      },
+      {
+       "rank": 49,
+       "name": "馮嘉莉 FUNG KA LEE",
+       "result": "3:02:27",
+       "meta": "5 Mar 23 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 50,
+       "name": "鄺芷羽 KWONG TSZ YU",
+       "result": "3:02:31",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 51,
+       "name": "羅筠蔚 LAW KWAN WAI",
+       "result": "3:02:55",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 52,
+       "name": "蔡雯斯 CHOY MUN TSE MANDY",
+       "result": "3:02:56",
+       "meta": "19 Nov 14 · JoongAng Seoul Marathon · Seoul (KOR)"
+      },
+      {
+       "rank": 53,
+       "name": "黃詠儀 WONG WING YEE",
+       "result": "3:02:58",
+       "meta": "2 Mar 25 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 54,
+       "name": "區穎寧 AU WING NING ELLA",
+       "result": "3:03:00",
+       "meta": "5 Mar 23 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 54,
+       "name": "熊雪如 HUNG SHIRLEY CORNELIA",
+       "result": "3:03:00",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 56,
+       "name": "許雅姿 HUI NGA CHI",
+       "result": "3:03:01",
+       "meta": "2 Mar 25 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 57,
+       "name": "KAM MAN CHI",
+       "result": "3:03:23",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 58,
+       "name": "胡彥凱 OH YANN KAI",
+       "result": "3:03:30",
+       "meta": "25 Feb 18 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 59,
+       "name": "梁慧中 LEUNG WAI CHUNG ANNA",
+       "result": "3:03:56",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 60,
+       "name": "梁穎恩 LEUNG WING YAN",
+       "result": "3:04:10",
+       "meta": "12 Feb 17 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 61,
+       "name": "甄智貽 YAN CHI YEE",
+       "result": "3:04:12",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 62,
+       "name": "文慧珊 MAN WAI SHAN DARA",
+       "result": "3:04:20",
+       "meta": "17 Feb 08 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 63,
+       "name": "黃麒旭 WONG KI YUK",
+       "result": "3:04:30",
+       "meta": "9 Mar 25 · Nagoya Women's Marathon · Nagoya (JPN)"
+      },
+      {
+       "rank": 64,
+       "name": "林凱誼 LAM HOI YEE",
+       "result": "3:04:36",
+       "meta": "12 Oct 25 · Melbourne Marathon · Melbourne (AUS)"
+      },
+      {
+       "rank": 65,
+       "name": "黃琪珍 WONG KI CHUN",
+       "result": "3:04:42",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 66,
+       "name": "江麗明 KONG LAI MING",
+       "result": "3:04:43",
+       "meta": "12 Feb 17 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 67,
+       "name": "陳家儀 CHAN KATHY KA YEE",
+       "result": "3:04:57",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 68,
+       "name": "麥嘉莉 MAK KA LEE",
+       "result": "3:05:02",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 69,
+       "name": "黃美英 WONG MEI YING",
+       "result": "3:05:38",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 70,
+       "name": "HERSHEY-BEATTY JULIET",
+       "result": "3:06:20",
+       "meta": "28 Feb 16 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 71,
+       "name": "鍾芷蔓 CHUNG TSZ MAN",
+       "result": "3:06:28",
+       "meta": "8 Mar 26 · Shizuoka Marathon · Shizuoka (JPN)"
+      },
+      {
+       "rank": 72,
+       "name": "黎玉琦 LAI YUK KEI",
+       "result": "3:06:53",
+       "meta": "23 Oct 05 · Jeonju-Gunsan International Marathon · Jeonju-Gunsan (KOR)"
+      },
+      {
+       "rank": 73,
+       "name": "王雯詩 WANG MANG SEE CHRISTINE",
+       "result": "3:06:57",
+       "meta": "24 Feb 13 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 74,
+       "name": "LAU SHUK YI",
+       "result": "3:07:11",
+       "meta": "3 Dec 89 · Macao International Marathon · Macao (MAC)"
+      },
+      {
+       "rank": 75,
+       "name": "WONG MEI PO",
+       "result": "3:07:15",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 76,
+       "name": "黎依樂 LAI YI LOK",
+       "result": "3:07:16",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 77,
+       "name": "蘇潔瑩 SO KIT YING",
+       "result": "3:07:23",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 78,
+       "name": "王宇芬 WONG YU FAN",
+       "result": "3:07:36",
+       "meta": "8 Dec 19 · Guangzhou Marathon · Guangzhou (CHN)"
+      },
+      {
+       "rank": 79,
+       "name": "陳嘉欣 CHAN KA YAN JESSIE",
+       "result": "3:07:40",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 80,
+       "name": "陳敏芝 CHAN MAN CHI",
+       "result": "3:07:41",
+       "meta": "8 Mar 26 · Nagoya Women's Marathon · Nagoya (JPN)"
+      },
+      {
+       "rank": 81,
+       "name": "歐凱儀 AU HOI YEE",
+       "result": "3:07:48",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 82,
+       "name": "吳秀華 NG JANET",
+       "result": "3:08:07",
+       "meta": "24 Feb 13 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 83,
+       "name": "何德詩 HO SANDRA",
+       "result": "3:08:16",
+       "meta": "3 Jul 22 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 84,
+       "name": "方玉梅 FANG YUK MUI",
+       "result": "3:08:27",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 85,
+       "name": "黃月枝 WONG YUET CHI",
+       "result": "3:08:35",
+       "meta": "31 Aug 25 · TCS Sydney Marathon · Sydney (AUS)"
+      },
+      {
+       "rank": 86,
+       "name": "LAI WING YAN",
+       "result": "3:08:59",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 87,
+       "name": "姚康麗 YIU HONG LAI",
+       "result": "3:09:02",
+       "meta": "22 Feb 26 · Osaka Marathon · Osaka (JPN)"
+      },
+      {
+       "rank": 88,
+       "name": "WONG HAU YU CAROL",
+       "result": "3:09:08",
+       "meta": "5 Mar 23 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 89,
+       "name": "梁鳳鳴 LEUNG FUNG MING. ANGELA",
+       "result": "3:09:10",
+       "meta": "23 Feb 14 · Tokyo Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 90,
+       "name": "杜寶玉 TO PO YUK",
+       "result": "3:09:35",
+       "meta": "1 Mar 2026 · Tokyo Marathon · Tokyo (HKG)"
+      },
+      {
+       "rank": 91,
+       "name": "林倩嵐 LIN QIANLAN",
+       "result": "3:09:44",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 92,
+       "name": "蘇麗娟 HSU LAI KUEN",
+       "result": "3:10:15",
+       "meta": "26 Apr 25 · TCS London Marathon · London (GBR)"
+      },
+      {
+       "rank": 93,
+       "name": "蔡欣諭 TSOI YUN YUE PHOEBE",
+       "result": "3:10:19",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 94,
+       "name": "HO SO HAN",
+       "result": "3:10:21",
+       "meta": "18 Jan 08 · Dubai Marathon · Dubai (UAE)"
+      },
+      {
+       "rank": 95,
+       "name": "曾憲忻 TSANG HIN YAN",
+       "result": "3:10:29",
+       "meta": "8 Mar 26 · Nagoya Women's Marathon · Nagoya (JPN)"
+      },
+      {
+       "rank": 96,
+       "name": "吳祖恩 NG CHO YAN",
+       "result": "3:11:04",
+       "meta": "21 Dec 25 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 97,
+       "name": "殷綺玲 ERAMELA ELAINE",
+       "result": "3:11:08",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 98,
+       "name": "黃婉婷 WONG YUEN TING",
+       "result": "3:11:24",
+       "meta": "12 Feb 23 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 99,
+       "name": "邱美婷 YAU MEI TING",
+       "result": "3:12:03",
+       "meta": "10 Mar 24 · Nagoya Women's Marathon · Nagoya (JPN)"
+      },
+      {
+       "rank": 100,
+       "name": "陳浩蓁 CHAN HO TSUN",
+       "result": "3:12:14",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      }
+     ]
+    },
+    {
+     "event": "半程馬拉松",
+     "sex": "male",
+     "rows": [
+      {
+       "rank": 1,
+       "name": "黃尹雋 WONG WAN CHUN",
+       "result": "1:04:30",
+       "meta": "20 Nov 22 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 2,
+       "name": "林穎璋 LAM VINCENT LESLIE",
+       "result": "1:05:07",
+       "meta": "26 Oct 25 · East Asian Half Marathon Championships · Changzhou (CHN)"
+      },
+      {
+       "rank": 3,
+       "name": "黃冠衡 WONG KWUN HANG",
+       "result": "1:06:26",
+       "meta": "16 Nov 25 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 4,
+       "name": "紀嘉文 GI KA MAN",
+       "result": "1:06:39",
+       "meta": "27 Mar 11 · Incheon International Half Marathon · Incheon (KOR)"
+      },
+      {
+       "rank": 5,
+       "name": "莊司暘 CHONG SEE YEUNG",
+       "result": "1:07:01",
+       "meta": "4 Jul 26 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 6,
+       "name": "陳鎮榮 CHAN CHUN WING VINCENT",
+       "result": "1:07:36",
+       "meta": "4 Jul 26 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 7,
+       "name": "黃啟樂 WONG KAI LOK",
+       "result": "1:07:41",
+       "meta": "18 Dec 22 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 8,
+       "name": "謝俊賢 TSE CHUN YIN",
+       "result": "1:07:48",
+       "meta": "2 Jul 23 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 9,
+       "name": "尹焯熙 WAN CHEUK HEI",
+       "result": "1:07:50",
+       "meta": "19 Nov 23 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 10,
+       "name": "張耀樑 CHEUNG YIU LEUNG",
+       "result": "1:07:51",
+       "meta": "20 Nov 22 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 11,
+       "name": "鄭文皓 CHENG MAN HO",
+       "result": "1:08:02",
+       "meta": "16 Nov 25 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 12,
+       "name": "梁德洋 LEUNG TAK YEUNG",
+       "result": "1:08:42",
+       "meta": "15 Dec 24 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 13,
+       "name": "陳家豪 CHAN KA HO",
+       "result": "1:08:48",
+       "meta": "20 Nov 22 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 14,
+       "name": "余顯華 YU HIN WA",
+       "result": "1:08:51",
+       "meta": "2 Feb 20 · Kagawa Marugame International Half Marathon · Marugame (JPN)"
+      },
+      {
+       "rank": 15,
+       "name": "周浩朗 CHOW HO LONG",
+       "result": "1:08:55",
+       "meta": "31 May 26 · McGrath Launceston Running Festival – Half Marathon · Launceston (AUS)"
+      },
+      {
+       "rank": 16,
+       "name": "鍾德澤 CHUNG TAK CHAK",
+       "result": "1:08:58",
+       "meta": "4 Jul 26 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 17,
+       "name": "周漢聶 CHOW HON NIP HANNIEL",
+       "result": "1:09:20",
+       "meta": "11 Sep 21 · Surf City Half Marathon · North Carolina (USA)"
+      },
+      {
+       "rank": 18,
+       "name": "鄭澤瑭 CHENG CHAK TONG",
+       "result": "1:09:27",
+       "meta": "19 Nov 23 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 19,
+       "name": "張浩揚 CHEUNG HO YEUNG",
+       "result": "1:09:37",
+       "meta": "17 Dec 23 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 19,
+       "name": "李卓謙 LEE CHEUK HIM",
+       "result": "1:09:37",
+       "meta": "17 Nov 19 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 21,
+       "name": "魏賡 NGAI KANG",
+       "result": "1:09:46",
+       "meta": "1 Jul 18 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 22,
+       "name": "黎焯輝 LAI CHEUK FAI",
+       "result": "1:09:48",
+       "meta": "15 Dec 24 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 23,
+       "name": "卡德勝 DISSING KJELD",
+       "result": "1:09:54",
+       "meta": "12 Jan 97 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 24,
+       "name": "劉峻崚 LAU TSUN LING",
+       "result": "1:10:15",
+       "meta": "18 Dec 22 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 25,
+       "name": "陳偉聰 CHAN WAI CHUNG",
+       "result": "1:10:25",
+       "meta": "12 Feb 23 · Standard Chartered Hong Kong Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 26,
+       "name": "葉雅傑 IP NGA KIT",
+       "result": "1:10:30",
+       "meta": "12 Jan 20 · Hi-tech Half Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 27,
+       "name": "郭誦軒 KWOK CHUNG HIN",
+       "result": "1:10:42",
+       "meta": "16 Nov 25 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 28,
+       "name": "陳培郁 CHAN PUI YUK",
+       "result": "1:10:46",
+       "meta": "27 Oct 24 · Valencia Half Marathon · Valencia (ESP)"
+      },
+      {
+       "rank": 29,
+       "name": "張文豪 CHEUNG MAN HO",
+       "result": "1:10:47",
+       "meta": "13 Nov 93 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 29,
+       "name": "SOUTAR TIM",
+       "result": "1:10:47",
+       "meta": "7 Nov 87 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 31,
+       "name": "陳韋彤 CHAN WAI TUNG ALEX",
+       "result": "1:10:48",
+       "meta": "3 Jul 16 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 32,
+       "name": "羅拔圖 DE VIDO ROBERTO",
+       "result": "1:10:51",
+       "meta": "15 Jan 95 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 33,
+       "name": "陸作恩 LUK CHOK YAN",
+       "result": "1:11:03",
+       "meta": "15 Dec 24 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 33,
+       "name": "黃仲文 WONG CHUNG MAN",
+       "result": "1:11:03",
+       "meta": "7 Nov 87 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 35,
+       "name": "麒米高 CAPPER MICHAEL",
+       "result": "1:11:12",
+       "meta": "7 Jan 01 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 35,
+       "name": "李嘉綸 LEE KAR LUN",
+       "result": "1:11:12",
+       "meta": "10 Nov 90 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 37,
+       "name": "WILLIAMS MARK JOHN",
+       "result": "1:11:18",
+       "meta": "27 Mar 05 · Incheon International Half Marathon · Incheon (KOR)"
+      },
+      {
+       "rank": 38,
+       "name": "郭漢桂 KWOK HON KWAI",
+       "result": "1:11:23",
+       "meta": "9 Nov 85 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 39,
+       "name": "楊肇麟 YEUNG SHIU LUN",
+       "result": "1:11:43",
+       "meta": "19 Dec 10 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 40,
+       "name": "麥文鋒 MAI WEN FENG",
+       "result": "1:11:44",
+       "meta": "7 Jul 19 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 40,
+       "name": "植浩星 CHIK HO SING",
+       "result": "1:11:44",
+       "meta": "10 Nov 90 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 42,
+       "name": "郭延迪 QUE YIN TIK",
+       "result": "1:11:48",
+       "meta": "19 Dec 10 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 42,
+       "name": "胡域瀚 WU WIK HON",
+       "result": "1:11:48",
+       "meta": "8 Feb 26 · First Half Marathon · Vancouver (CAN)"
+      },
+      {
+       "rank": 44,
+       "name": "王靜怡 WONG CHING YI",
+       "result": "1:11:50",
+       "meta": "17 Dec 23 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 45,
+       "name": "温耀昌 WUN YIU CHEONG",
+       "result": "1:11:53",
+       "meta": "19 Dec 10 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 46,
+       "name": "何敬武 HE JINGWU",
+       "result": "1:11:55",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 47,
+       "name": "WONG KA HO",
+       "result": "1:12:00",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 48,
+       "name": "黃暐聰 WONG WAI CHUNG NESTON",
+       "result": "1:12:02",
+       "meta": "5 Feb 17 · Kagawa Marugame International Half Marathon · Marugame (JPN)"
+      },
+      {
+       "rank": 49,
+       "name": "吳輝揚 NG FAI YEUNG",
+       "result": "1:12:09",
+       "meta": "10 Nov 90 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 50,
+       "name": "葉愷暘 IP HOI YEUNG",
+       "result": "1:12:10",
+       "meta": "27 Nov 11 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 51,
+       "name": "羅鎬坤 LAW HO KWAN",
+       "result": "1:12:14",
+       "meta": "15 Dec 24 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 51,
+       "name": "NAYLOR ANDY",
+       "result": "1:12:14",
+       "meta": "30 Nov 08 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 53,
+       "name": "賴學恩 LAI HOK YAN",
+       "result": "1:12:16",
+       "meta": "5 Jul 09 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 54,
+       "name": "梁樹明 LEUNG SHIU MING",
+       "result": "1:12:22",
+       "meta": "24 Nov 84 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 55,
+       "name": "徐鴻璋 SHU HUNG CHEUNG",
+       "result": "1:12:24",
+       "meta": "5 Jul 25 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 56,
+       "name": "黃業礎 WONG IP CHOR",
+       "result": "1:12:28",
+       "meta": "6 Nov 88 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 57,
+       "name": "FREDERIC VAUDAINE",
+       "result": "1:12:32",
+       "meta": "5 Oct 25 · Run in Lyon · Lyon (FRA)"
+      },
+      {
+       "rank": 58,
+       "name": "連朗祺 LIN LONG KI",
+       "result": "1:12:36",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 59,
+       "name": "梁晉維 LEUNG CHUN WAI",
+       "result": "1:12:41",
+       "meta": "15 Dec 24 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 60,
+       "name": "FALL ROBERT NORMAN",
+       "result": "1:12:43",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 61,
+       "name": "何均海 HO KWAN HOI",
+       "result": "1:12:45",
+       "meta": "12 Jan 25 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 62,
+       "name": "鄧敏華 TANG MAN WA",
+       "result": "1:12:47",
+       "meta": "2 Oct 16 · Incheon Songdo International Marathon · Incheon (KOR)"
+      },
+      {
+       "rank": 63,
+       "name": "楊世模 YEUNG SAI MO",
+       "result": "1:12:54",
+       "meta": "6 Nov 88 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 64,
+       "name": "高健 KO KIN SARAO",
+       "result": "1:12:56",
+       "meta": "5 Jul 25 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 65,
+       "name": "吳恩賜 NG YAN CHI",
+       "result": "1:13:00",
+       "meta": "5 Dec 04 · Macau International Marathon · Macau (HKG)"
+      },
+      {
+       "rank": 65,
+       "name": "葉駿翹 YIP CHUN KIU",
+       "result": "1:13:00",
+       "meta": "26 Apr 26 · Gifu Half Marathon · Gifu (JPN)"
+      },
+      {
+       "rank": 67,
+       "name": "黃宏强 WONG WANG KEUNG",
+       "result": "1:13:01",
+       "meta": "8 Jan 06 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 68,
+       "name": "李漢華 LEE HON WAH",
+       "result": "1:13:10",
+       "meta": "12 Jan 97 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 69,
+       "name": "歐俊傑 AU CHUN KIT",
+       "result": "1:13:13",
+       "meta": "15 Dec 24 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 70,
+       "name": "裴书瑋 BARCLAY-GRUNDLER CURTIS",
+       "result": "1:13:18",
+       "meta": "20 Feb 11 · Standard Chartered Hong Kong Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 71,
+       "name": "廖鳳源 LIU VICTOR FUNG YUEN",
+       "result": "1:13:22",
+       "meta": "19 Nov 23 · Bank of China (Hong Kong) Hong Kong-Zhuhai-Macao Bridge (HK Section) Half Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 71,
+       "name": "陳灝 CHAN HO",
+       "result": "1:13:22",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 73,
+       "name": "陳華貴 CHAN WAH KWAI",
+       "result": "1:13:24",
+       "meta": "15 Jan 95 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 74,
+       "name": "王康俊 WONG HONG CHUN",
+       "result": "1:13:27",
+       "meta": "16 Nov 25 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 75,
+       "name": "ANDREW STEVENSON",
+       "result": "1:13:30",
+       "meta": "25 Nov 07 · SEIKO HK Runner Half Marathon Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 75,
+       "name": "何永昌 HO WING CHEONG",
+       "result": "1:13:30",
+       "meta": "21 Jan 24 · Standard Chartered Hong Kong Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 77,
+       "name": "鍾人貴 CHUNG YAN KWEI",
+       "result": "1:13:32",
+       "meta": "6 Nov 88 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 77,
+       "name": "巫偉成 MO WAI SHING",
+       "result": "1:13:32",
+       "meta": "5 Nov 00 · Reebok Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 79,
+       "name": "余桂雄 YU KWAI HUNG",
+       "result": "1:13:33",
+       "meta": "8 Nov 86 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 80,
+       "name": "鄭名竣 CHENG MING TSUN",
+       "result": "1:13:34",
+       "meta": "16 Nov 25 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 81,
+       "name": "冼啟衡 SIN KAI HANG",
+       "result": "1:13:35",
+       "meta": "24 Oct 21 · Standard Chartered Hong Kong Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 81,
+       "name": "鄭堯崴 CHENG YIU WAI",
+       "result": "1:13:35",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 83,
+       "name": "蕭俊明 SIU CHUN MING",
+       "result": "1:13:38",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 84,
+       "name": "TAIT NEIL",
+       "result": "1:13:40",
+       "meta": "8 Jan 06 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 85,
+       "name": "吳嘉諾 NG KA NOK",
+       "result": "1:13:44",
+       "meta": "17 Dec 23 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 86,
+       "name": "KEAN BRENDAN",
+       "result": "1:13:45",
+       "meta": "24 Nov 13 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 87,
+       "name": "蔡達明 CHOI TAT MING",
+       "result": "1:13:49",
+       "meta": "20 Dec 09 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 88,
+       "name": "莫子謙 MOK TSZ HIM",
+       "result": "1:13:50",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 89,
+       "name": "何海濤 HO HOI TO",
+       "result": "1:13:52",
+       "meta": "7 Jan 01 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 90,
+       "name": "劉勁峰 LAU KING FUNG",
+       "result": "1:13:54",
+       "meta": "19 Nov 23 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 90,
+       "name": "倫鎮邦 LUN CHUN PONG",
+       "result": "1:13:54",
+       "meta": "21 Dec 25 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 92,
+       "name": "劉廣文 LAU KWONG MAN",
+       "result": "1:13:55",
+       "meta": "30 Nov 08 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 93,
+       "name": "楊格 YEUNG KAK",
+       "result": "1:13:56",
+       "meta": "17 Dec 23 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 94,
+       "name": "呂思濬 LUI SZE CHUN",
+       "result": "1:13:57",
+       "meta": "16 Nov 25 · Ageo City Half Marathon · Ageo (JPN)"
+      }
+     ]
+    },
+    {
+     "event": "半程馬拉松",
+     "sex": "female",
+     "rows": [
+      {
+       "rank": 1,
+       "name": "姚潔貞 YIU KIT CHING",
+       "result": "1:12:10",
+       "meta": "17 Oct 20 · World Athletics Half Marathon Championships · Gdynia (POL)"
+      },
+      {
+       "rank": 2,
+       "name": "羅映潮 LO YING CHIU",
+       "result": "1:12:48",
+       "meta": "29 Mar 26 · Generali Berliner Halbmarathon · Berlin (GER)"
+      },
+      {
+       "rank": 3,
+       "name": "陳敏儀 CHAN MAN YEE MAGGIE",
+       "result": "1:14:22",
+       "meta": "3 Feb 02 · Las Vegas Half Marathon · Las Vegas (USA)"
+      },
+      {
+       "rank": 4,
+       "name": "長谷川遊子 GORDON YUKO",
+       "result": "1:16:02",
+       "meta": "9 Nov 85 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 5,
+       "name": "黃卓寧 WONG CHEUK NING",
+       "result": "1:16:41",
+       "meta": "26 Oct 25 · East Asian Half Marathon Championships · Changzhou (CHN)"
+      },
+      {
+       "rank": 6,
+       "name": "司徒兆殷 SZETO SHIU YAN LEANNE",
+       "result": "1:17:04",
+       "meta": "31 May 2026 · McGrath Launceston Running Festival – Half Marathon · Launceston (AUS)"
+      },
+      {
+       "rank": 7,
+       "name": "伍麗珠 NG LAI CHU",
+       "result": "1:17:37",
+       "meta": "24 Sep 94 · IAAF Half Marathon Championships · Oslo (NOR)"
+      },
+      {
+       "rank": 8,
+       "name": "曾曉彤 TSANG HIU TUNG",
+       "result": "1:18:04",
+       "meta": "29 Mar 26 · East Asian Half Marathon Championships · Yangzhou (CHN)"
+      },
+      {
+       "rank": 9,
+       "name": "屈旨盈 VUT TSZ YING",
+       "result": "1:18:44",
+       "meta": "15 Dec 24 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 10,
+       "name": "尹詩慧 WAN SZE WAI",
+       "result": "1:19:27",
+       "meta": "21 Dec 25 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 11,
+       "name": "湯樂榆 TONG LOK YU",
+       "result": "1:19:57",
+       "meta": "18 Dec 22 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 12,
+       "name": "杜寶儀 DOUBLE CHRISTINE ANGELA",
+       "result": "1:20:06",
+       "meta": "12 Jan 03 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 13,
+       "name": "李雪非 LI SUET FEI",
+       "result": "1:20:13",
+       "meta": "5 Apr 09 · Martian Marathon · Dearborn (USA)"
+      },
+      {
+       "rank": 14,
+       "name": "周子雁 CHOW CHI NGAN",
+       "result": "1:20:14",
+       "meta": "5 Jul 15 · Gold Coast Airport Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 15,
+       "name": "徐健恩 CHIU NICOLE",
+       "result": "1:20:23",
+       "meta": "17 Mar 19 · Niigata City Marathon · Niigata City (JPN)"
+      },
+      {
+       "rank": 16,
+       "name": "邱其恩 YAU REBECCA",
+       "result": "1:20:26",
+       "meta": "21 Mar 10 · NYC Half Marathon · New York (USA)"
+      },
+      {
+       "rank": 17,
+       "name": "羅曼兒 LO MAN YI",
+       "result": "1:20:57",
+       "meta": "14 Jan 96 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 18,
+       "name": "蔡欣妍 CHOI YAN YIN",
+       "result": "1:21:01",
+       "meta": "21 Jan 24 · Standard Chartered Hong Kong Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 19,
+       "name": "蕭卉妤 SIU WAI YUE",
+       "result": "1:21:03",
+       "meta": "11 Oct 26 · Outway Half Marathon · Victoria (CAN)"
+      },
+      {
+       "rank": 20,
+       "name": "黃祖琛 WONG CHO SUM",
+       "result": "1:21:16",
+       "meta": "4 Jul 26 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 21,
+       "name": "O' KANE ELLIE",
+       "result": "1:21:23",
+       "meta": "23 Nov 14 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 22,
+       "name": "CASTKA GILLIAN HANCER",
+       "result": "1:21:48",
+       "meta": "14 Oct 02 · Melbourne Marathon · Melbourne (AUS)"
+      },
+      {
+       "rank": 23,
+       "name": "黃芷銦 WONG TSZ YAN",
+       "result": "1:21:57",
+       "meta": "7 Jul 19 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 24,
+       "name": "卓素玲 TOH SO LIANG",
+       "result": "1:22:00",
+       "meta": "12 Jan 97 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 25,
+       "name": "黃小萍 WONG SIU PING",
+       "result": "1:22:01",
+       "meta": "27 Jan 08 · Osaka International Marathon · Osaka (JPN)"
+      },
+      {
+       "rank": 26,
+       "name": "蔡泳茵 CHOI WING YAN",
+       "result": "1:22:21",
+       "meta": "26 Apr 26 · Gifu Half Marathon · Gifu (JPN)"
+      },
+      {
+       "rank": 27,
+       "name": "何樂敏 HO LOK MAN",
+       "result": "1:22:43",
+       "meta": "2 Feb 25 · Kagawa Marugame International Half Marathon · Marugame (JPN)"
+      },
+      {
+       "rank": 28,
+       "name": "黃鳳芬 WONG FUNG FUN RITA",
+       "result": "1:22:47",
+       "meta": "9 Nov 91 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 29,
+       "name": "黎嘉慧 LAI KA WAI",
+       "result": "1:23:01",
+       "meta": "12 Jan 03 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 30,
+       "name": "侯嘉欣 HAU KA YAN",
+       "result": "1:23:24",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 31,
+       "name": "梁影雪 LEUNG YING SUET",
+       "result": "1:23:38",
+       "meta": "25 Nov 07 · SEIKO HK Runner Half Marathon Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 32,
+       "name": "梁婉芬 LEONG YUEN FAN",
+       "result": "1:23:39",
+       "meta": "26 Apr 09 · Yangzhou China Jianzhen International Half Marathon · Yangzhou (CHN)"
+      },
+      {
+       "rank": 33,
+       "name": "邱美婷 YAU MEI TING",
+       "result": "1:23:43",
+       "meta": "01 Feb 26 · Kagawa Marugame International Half Marathon · Marugame (JPN)"
+      },
+      {
+       "rank": 34,
+       "name": "蔡沛恩 CHOI PUI YAN COCO",
+       "result": "1:23:48",
+       "meta": "5 Jan 25 · Gifu Half Marathon · Gifu (JPN)"
+      },
+      {
+       "rank": 35,
+       "name": "許雅姿 HUI NGA CHI",
+       "result": "1:23:53",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 36,
+       "name": "RICHARDS JANE",
+       "result": "1:24:05",
+       "meta": "29 Nov 15 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 37,
+       "name": "鄺芷羽 KWONG TSZ YU",
+       "result": "1:24:09",
+       "meta": "16 Nov 25 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 38,
+       "name": "黃麒旭 WONG KI YUK",
+       "result": "1:24:13",
+       "meta": "18 Oct 26 · Tokyo Legacy Half Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 39,
+       "name": "蔡欣諭 TSOI YUN YUE PHOEBE",
+       "result": "1:24:33",
+       "meta": "3 Feb 19 · Kagawa Marugame International Half Marathon · Marugame (JPN)"
+      },
+      {
+       "rank": 40,
+       "name": "范瑞萍 FAN SUI PING",
+       "result": "1:24:34",
+       "meta": "30 Nov 08 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 41,
+       "name": "黃詠儀 WONG WING YEE",
+       "result": "1:24:58",
+       "meta": "15 Dec 24 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 42,
+       "name": "鄭展儂 CHENG CHIN NUNG",
+       "result": "1:25:04",
+       "meta": "21 Dec 25 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 43,
+       "name": "黃詠研 WONG WING YIN",
+       "result": "1:25:06",
+       "meta": "15 Dec 24 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 44,
+       "name": "馮珮茵 FUNG PUI YAN NAOMI",
+       "result": "1:25:07",
+       "meta": "1 Jul 18 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 44,
+       "name": "陳家儀 CHAN KATHY KA YEE",
+       "result": "1:25:07",
+       "meta": "18 Oct 26 · Tokyo Legacy Half Marathon · Tokyo (JPN)"
+      },
+      {
+       "rank": 46,
+       "name": "饒德玉 YIU TAK YUK",
+       "result": "1:25:11",
+       "meta": "26 Jan 25 · Osaka Half Marathon · Osaka (JPN)"
+      },
+      {
+       "rank": 47,
+       "name": "呂慧敏 LUI WAI MAN",
+       "result": "1:25:15",
+       "meta": "25 Nov 18 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 48,
+       "name": "張嘉兒 CHEUNG KA YEE",
+       "result": "1:25:25",
+       "meta": "17 Nov 24 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 49,
+       "name": "陳敏芝 CHAN MAN CHI",
+       "result": "1:25:29",
+       "meta": "19 Nov 23 · Ageo City Half Marathon · Ageo (JPN)"
+      },
+      {
+       "rank": 50,
+       "name": "馮嘉莉 FUNG KA LEE",
+       "result": "1:25:33",
+       "meta": "2 Feb 20 · Kagawa Marugame International Half Marathon · Marugame (JPN)"
+      },
+      {
+       "rank": 51,
+       "name": "SIU FONG MA",
+       "result": "1:25:37",
+       "meta": "12 Jan 97 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 52,
+       "name": "譚嘉敏 TAM KA MAN",
+       "result": "1:25:38",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 53,
+       "name": "江鳳仙 KONG ANGELINA FUNG SIN",
+       "result": "1:25:55",
+       "meta": "28 Nov 10 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 54,
+       "name": "蔣凱華 CHEUNG HOI WAH SARAH",
+       "result": "1:25:57",
+       "meta": "16 Feb 14 · Standard Chartered Hong Kong Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 54,
+       "name": "吳允怡 INGE NICOLA JANE WAN-YEE",
+       "result": "1:25:57",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 56,
+       "name": "林嘉欣 LAM KA YAN",
+       "result": "1:26:02",
+       "meta": "15 Dec 24 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 57,
+       "name": "江麗明 KONG LAI MING",
+       "result": "1:26:05",
+       "meta": "17 Jan 16 · Standard Chartered Hong Kong Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 58,
+       "name": "唐嘉欣 TONG KA YAN LARISSA",
+       "result": "1:26:07",
+       "meta": "20 Dec 15 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 59,
+       "name": "趙碧君 CHIU PIK KWAN",
+       "result": "1:26:10",
+       "meta": "10 Nov 96 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 60,
+       "name": "黃美欣 WONG MEI YAN",
+       "result": "1:26:13",
+       "meta": "01 Feb 26 · Kagawa Marugame International Half Marathon · Marugame (JPN)"
+      },
+      {
+       "rank": 61,
+       "name": "周樂 CHAU LOK NICOLE",
+       "result": "1:26:16",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 62,
+       "name": "范家瓊 FAN KA KING",
+       "result": "1:26:17",
+       "meta": "15 Dec 13 · Zhuhai International Half Marathon · Zhuhai (CHN)"
+      },
+      {
+       "rank": 63,
+       "name": "陳浩蓁 CHAN HO TSUN",
+       "result": "1:26:23",
+       "meta": "21 Dec 25 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 64,
+       "name": "熊書揚 HUNG KAREN SHEE YEUNG",
+       "result": "1:26:25",
+       "meta": "16 Feb 14 · Standard Chartered Hong Kong Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 65,
+       "name": "區穎寧 AU WING NING ELLA",
+       "result": "1:26:44",
+       "meta": "24 Oct 21 · Standard Chartered Hong Kong Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 66,
+       "name": "鄭秋盈 CHENG CHAU YING",
+       "result": "1:26:46",
+       "meta": "26 Jan 25 · Osaka Half Marathon · Osaka (JPN)"
+      },
+      {
+       "rank": 67,
+       "name": "林倩嵐 LIN QIANLAN",
+       "result": "1:26:57",
+       "meta": "21 Dec 25 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 68,
+       "name": "陳潔儀 CHAN KIT YEE",
+       "result": "1:27:05",
+       "meta": "7 Jan 07 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 69,
+       "name": "ROBINSON ALISON",
+       "result": "1:27:09",
+       "meta": "8 Nov 86 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 70,
+       "name": "林禕程 LAM YEE CHING IVY",
+       "result": "1:27:16",
+       "meta": "7 Apr 19 · Daegu International Marathon · Daegu (KOR)"
+      },
+      {
+       "rank": 71,
+       "name": "蔡雯斯 CHOY MUN TSE MANDY",
+       "result": "1:27:20",
+       "meta": "17 Jan 16 · Standard Chartered Hong Kong Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 72,
+       "name": "ISHERWOOD KIM",
+       "result": "1:27:33",
+       "meta": "9 Nov 85 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 73,
+       "name": "區洛儀 AU LOK YEE ANGEL",
+       "result": "1:27:39",
+       "meta": "2 Feb 20 · Kagawa Marugame International Half Marathon · Marugame (JPN)"
+      },
+      {
+       "rank": 74,
+       "name": "徐詠儀 TSUI WING YEE",
+       "result": "1:27:47",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 75,
+       "name": "莫紫凌 MOK CHI LING",
+       "result": "1:27:48",
+       "meta": "18 Nov 12 · Guangzhou Marathon · Guangzhou (CHN)"
+      },
+      {
+       "rank": 76,
+       "name": "陳佩珊 CHAN PUI SHAN",
+       "result": "1:27:50",
+       "meta": "29 Nov 09 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 77,
+       "name": "松井惠美 MATSUI MEGUMI",
+       "result": "1:27:55",
+       "meta": "26 Nov 17 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 78,
+       "name": "陳嘉欣 CHAN KA YAN JESSIE",
+       "result": "1:28:01",
+       "meta": "13 Apr 25 · Taishin Women Run · Taipei City (TPE)"
+      },
+      {
+       "rank": 79,
+       "name": "劉皓晞 LAU HO HEI DAWNIE",
+       "result": "1:28:04",
+       "meta": "3 Jul 16 · Gold Coast Airport Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 80,
+       "name": "姚康麗 YIU HONG LAI",
+       "result": "1:28:07",
+       "meta": "21 Dec 25 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 81,
+       "name": "關子妍 GUAN TSZ YIN",
+       "result": "1:28:10",
+       "meta": "5 Jul 25 · Tianjin Marathon · Tianjin (CHN)"
+      },
+      {
+       "rank": 82,
+       "name": "黎依樂 LAI YI LOK",
+       "result": "1:28:12",
+       "meta": "17 Dec 23 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 83,
+       "name": "BAILEY CHRISTINE",
+       "result": "1:28:21",
+       "meta": "8 Jan 06 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 84,
+       "name": "許錦汶 HUI KAM MAN",
+       "result": "1:28:28",
+       "meta": "6 Jan 13 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 85,
+       "name": "范倩怡 FAN CHING YEE",
+       "result": "1:28:31",
+       "meta": "16 Feb 14 · Standard Chartered Hong Kong Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 86,
+       "name": "貝蕙斯 PURVES SHEILA",
+       "result": "1:28:32",
+       "meta": "12 Nov 83 · Evian Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 86,
+       "name": "陳穎彤 CHAN WAI TUNG",
+       "result": "1:28:32",
+       "meta": "12 Feb 23 · Standard Chartered Hong Kong Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 86,
+       "name": "鄧曉桐 TANG HIU TUNG",
+       "result": "1:28:32",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 89,
+       "name": "張詩琳 CHEUNG SZE LAM",
+       "result": "1:28:34",
+       "meta": "12 Jan 03 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 90,
+       "name": "吳文琼 NG MAN KING",
+       "result": "1:28:41",
+       "meta": "21 Dec 25 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 91,
+       "name": "楊美倫 YEUNG MEI LUN",
+       "result": "1:28:48",
+       "meta": "10 Nov 96 · Nike Half Marathon* · Hong Kong (HKG)"
+      },
+      {
+       "rank": 92,
+       "name": "林佩珊 LAM PUI SHAN CARY",
+       "result": "1:28:56",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 93,
+       "name": "周凱婷 CHOW HOI TING",
+       "result": "1:28:59",
+       "meta": "21 Dec 25 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 94,
+       "name": "林凱誼 LAM HOI YEE",
+       "result": "1:29:08",
+       "meta": "17 Dec 23 · Taipei Marathon · Taipei City (TPE)"
+      },
+      {
+       "rank": 95,
+       "name": "甄智貽 YAN CHI YEE",
+       "result": "1:29:11",
+       "meta": "5 Jan 25 · Bank of China (Hong Kong) Hong Kong-Zhuhai-Macao Bridge (HK Section) Half Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 96,
+       "name": "余穎㬢 YU WING HAY",
+       "result": "1:29:12",
+       "meta": "6 Dec 15 · New Balance Half Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 97,
+       "name": "LAI WING YAN",
+       "result": "1:29:18",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 98,
+       "name": "王宇芬 WONG YU FAN",
+       "result": "1:29:21",
+       "meta": "5 Jan 25 · Bank of China (Hong Kong) Hong Kong-Zhuhai-Macao Bridge (HK Section) Half Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 99,
+       "name": "WONG MAN SEE",
+       "result": "1:29:22",
+       "meta": "2 Jan 12 · Mizuno HK Half-Marathon Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 100,
+       "name": "鍾芷蔓 CHUNG TSZ MAN",
+       "result": "1:29:29",
+       "meta": "16 Nov 25 · Ageo City Half Marathon · Ageo (JPN)"
+      }
+     ]
+    },
+    {
+     "event": "10公里",
+     "sex": "male",
+     "rows": [
+      {
+       "rank": 1,
+       "name": "黃尹雋 WONG WAN CHUN",
+       "result": "29:27",
+       "meta": "02 Jul 22 · Southern Cross University 10km Run · Gold Coast (HKG)"
+      },
+      {
+       "rank": 2,
+       "name": "黃子圖 WONG TSZ TO",
+       "result": "30:43",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 3,
+       "name": "林穎璋 LAM VINCENT LESLIE",
+       "result": "30:45",
+       "meta": "24 May 25 · Canadian 10km Road Running Championships · Ottawa (CAN)"
+      },
+      {
+       "rank": 4,
+       "name": "陳家豪 CHAN KA HO",
+       "result": "30:57",
+       "meta": "8 Dec 19 · Hong Kong Island 10K City Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 4,
+       "name": "謝俊賢 TSE CHUN YIN",
+       "result": "30:57",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 6,
+       "name": "余承謙 YU SHING HIM MARK",
+       "result": "31:09",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 7,
+       "name": "葉德朗 YIP TAK LONG",
+       "result": "31:13",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 8,
+       "name": "李致和 LEE CHI WO DANIEL",
+       "result": "31:17",
+       "meta": "21 Nov 04 · Nike Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 9,
+       "name": "陳鎮榮 CHAN CHUN WING VINCENT",
+       "result": "31:23",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 10,
+       "name": "麒米高 CAPPER MICHAEL",
+       "result": "31:26",
+       "meta": "21 Nov 04 · Nike Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 10,
+       "name": "紀嘉文 GI KA MAN",
+       "result": "31:26",
+       "meta": "9 Dec 12 · Mizuno Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 12,
+       "name": "周漢聶 CHOW HON NIP HANNIEL",
+       "result": "31:29",
+       "meta": "9 Dec 18 · Hong Kong Island 10K City Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 13,
+       "name": "余顯華 YU HIN WA",
+       "result": "31:31",
+       "meta": "08 Jan 23 · Sun Hung Kai Properties HK 10K Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 14,
+       "name": "梁德洋 LEUNG TAK YEUNG",
+       "result": "31:33",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 15,
+       "name": "鄭文皓 CHENG MAN HO",
+       "result": "31:34",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 16,
+       "name": "榮証顯 LO CHING HIN",
+       "result": "31:38",
+       "meta": "8 Dec 19 · Hong Kong Island 10K City Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 16,
+       "name": "奧斯卡 COGGINS OSCAR LOUIS",
+       "result": "31:38",
+       "meta": "24 Oct 21 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 18,
+       "name": "葉雅傑 IP NGA KIT",
+       "result": "31:40",
+       "meta": "24 Oct 21 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 18,
+       "name": "黎焯輝 LAI CHEUK FAI",
+       "result": "31:40",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 20,
+       "name": "王健進 WONG KIN CHUN",
+       "result": "31:44",
+       "meta": "24 Oct 21 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 21,
+       "name": "馬克威廉史 WILLIAMS MARK",
+       "result": "31:52",
+       "meta": "21 Nov 04 · Nike Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 21,
+       "name": "黃啟樂 WONG KAI LOK",
+       "result": "31:52",
+       "meta": "8 Dec 19 · Hong Kong Island 10K City Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 21,
+       "name": "莊司暘 CHONG SEE YEUNG",
+       "result": "31:52",
+       "meta": "24 Oct 21 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 24,
+       "name": "郭汝鏗 KOK YU HANG",
+       "result": "31:58",
+       "meta": "21 Jan 18 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 25,
+       "name": "陳偉聰 CHAN WAI CHUNG",
+       "result": "31:59",
+       "meta": "08 Jan 23 · Sun Hung Kai Properties HK 10K Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 26,
+       "name": "孫鎮傑 SHUEN CHUN KIT",
+       "result": "32:01",
+       "meta": "21 Jan 18 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 27,
+       "name": "LOASBY HIDEO HARRY",
+       "result": "32:07",
+       "meta": "9 Dec 18 · Hong Kong Island 10K City Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 27,
+       "name": "周浩朗 CHOW HO LONG",
+       "result": "32:07",
+       "meta": "16 Aug 26 · META : Time : Trials Thailand · Bangkok (THA)"
+      },
+      {
+       "rank": 29,
+       "name": "NAYLOR ANDY",
+       "result": "32:09",
+       "meta": "7 Dec 08 · Mizuno Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 30,
+       "name": "羅俊彥 LO CHUN YIN",
+       "result": "32:10",
+       "meta": "29 Aug 21 · Sun Hung Kai Properties HK 10K Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 31,
+       "name": "卡德勝 KJELD DISSING",
+       "result": "32:17",
+       "meta": "21 Nov 99 · Adidas King of the Road 10-kilometre race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 32,
+       "name": "黃嘉豪 WONG KA HO",
+       "result": "32:26",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 33,
+       "name": "張耀樑 CHEUNG YIU LEUNG",
+       "result": "32:27",
+       "meta": "08 Jan 23 · Sun Hung Kai Properties HK 10K Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 34,
+       "name": "洪廸朗 HUNG TIK LONG",
+       "result": "32:28",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 35,
+       "name": "莫柏勛 MOK PAK FAN MATTHEW",
+       "result": "32:31",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 35,
+       "name": "尹焯熙 WAN CHEUK HEI",
+       "result": "32:31",
+       "meta": "18 May 25 · Chinese Athletics Association 10Km Elite Series Beijing Mentougou · Beijing (CHN)"
+      },
+      {
+       "rank": 37,
+       "name": "鍾德澤 CHUNG TAK CHAK",
+       "result": "32:33",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 38,
+       "name": "徐志堅 TSUI CHI KIN",
+       "result": "32:36",
+       "meta": "12 Jan 25 · PEGASUS Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 39,
+       "name": "楊雋濠 YEUNG CHUN HO JASON",
+       "result": "32:37",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 40,
+       "name": "鄧皓徽 TANG HO FAI",
+       "result": "32:39",
+       "meta": "24 Feb 13 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 40,
+       "name": "張浩揚 CHEUNG HO YEUNG",
+       "result": "32:39",
+       "meta": "8 Jan 23 · Sun Hung Kai Properties HK 10K Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 40,
+       "name": "王諾熙 WONG NOK HEI",
+       "result": "32:39",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 43,
+       "name": "陳培郁 CHAN PUI YUK",
+       "result": "32:41",
+       "meta": "2 Sep 23 · Birell 10KM Race Prague · Praha (CZE)"
+      },
+      {
+       "rank": 44,
+       "name": "劉峻崚 LAU TSUN LING",
+       "result": "32:44",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 45,
+       "name": "吳恩賜 NG YAN CHI",
+       "result": "32:47",
+       "meta": "21 Nov 04 · Nike Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 45,
+       "name": "魏賡 NGAI KANG",
+       "result": "32:47",
+       "meta": "27 Oct 19 · Sun Hung Kai Properties HK 10K Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 45,
+       "name": "葉子軒 YIP TSZ HIN",
+       "result": "32:47",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 48,
+       "name": "詹愷健 CHIM HOI KIN",
+       "result": "32:51",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 49,
+       "name": "陳明輝 TAN JAMES MING FAI",
+       "result": "32:52",
+       "meta": "27 Oct 19 · Sun Hung Kai Properties HK 10K Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 50,
+       "name": "陸作恩 LUK CHOK YAN",
+       "result": "32:53",
+       "meta": "8 Jan 23 · Sun Hung Kai Properties HK 10K Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 51,
+       "name": "盧善達 LO SIN TAT",
+       "result": "32:55",
+       "meta": "3 Dec 23 · PEGASUS Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 52,
+       "name": "張瑞謙 CHEUNG SUI HIM",
+       "result": "32:56",
+       "meta": "9 Dec 18 · Hong Kong Island 10K City Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 53,
+       "name": "屈景朗 WAT KING LONG",
+       "result": "32:57",
+       "meta": "8 Jan 23 · Sun Hung Kai Properties HK 10K Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 54,
+       "name": "陳俊安 CHAN CHUN ON",
+       "result": "33:00",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 55,
+       "name": "陳灝鈞 CHAN HO KWAN",
+       "result": "33:01",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 56,
+       "name": "麥潤良 MAK YUN LEUNG",
+       "result": "33:06",
+       "meta": "24 Feb 13 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 57,
+       "name": "陳韋彤 CHAN WAI TUNG",
+       "result": "33:09",
+       "meta": "25 Nov 18 · Mizuno Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 57,
+       "name": "葉駿翹 YIP CHUN KIU",
+       "result": "33:09",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 59,
+       "name": "楊肇麟 YEUNG SHIU LUN",
+       "result": "33:12",
+       "meta": "20 Feb 11 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 60,
+       "name": "李嘉綸 LEE KAR LUN",
+       "result": "33:13",
+       "meta": "21 Feb 99 · Adidas King of the Road 10-kilometre race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 60,
+       "name": "李宏俊 LEE WANG CHUN",
+       "result": "33:13",
+       "meta": "21 Nov 04 · Nike Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 60,
+       "name": "黃冠衡 WONG KWUN HANG",
+       "result": "33:13",
+       "meta": "8 Jan 23 · Sun Hung Kai Properties HK 10K Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 63,
+       "name": "吳嘉諾 NG KA NOK",
+       "result": "33:14",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 64,
+       "name": "莫煒堯 MOK WAI YIU",
+       "result": "33:15",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 65,
+       "name": "羅鎬坤 LAW HO KWAN",
+       "result": "33:17",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 65,
+       "name": "莫子謙 MOK TSZ HIM",
+       "result": "33:17",
+       "meta": "9 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 65,
+       "name": "鄭名竣 CHENG MING TSUN",
+       "result": "33:17",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 68,
+       "name": "LAM WENG KEI",
+       "result": "33:18",
+       "meta": "1 Jan 98 · Nike 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 69,
+       "name": "鄧敏華 TANG MAN WA",
+       "result": "33:20",
+       "meta": "9 Nov 14 · ASICS HK 10km Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 70,
+       "name": "黃永權 WONG WING KUEN",
+       "result": "33:22",
+       "meta": "1 Jan 98 · Nike 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 70,
+       "name": "邱鈞源 IAO KUAN UN",
+       "result": "33:22",
+       "meta": "9 Nov 14 · ASICS HK 10km Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 72,
+       "name": "羅拔圖 DE VIDO ROBERTO",
+       "result": "33:23",
+       "meta": "21 Feb 99 · Adidas King of the Road 10-kilometre race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 72,
+       "name": "黃宏強 WONG WANG KEUNG",
+       "result": "33:23",
+       "meta": "8 Dec 19 · Hong Kong Island 10K City Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 74,
+       "name": "呂思𣽊 LUI SZE CHUN",
+       "result": "33:24",
+       "meta": "12 Jan 25 · 10K Valencia Ibercaja by Kiprun · Valencia (ESP)"
+      },
+      {
+       "rank": 75,
+       "name": "鍾人貴 CHUNG YAN KWEI",
+       "result": "33:26",
+       "meta": "21 Feb 99 · Adidas King of the Road 10-kilometre race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 76,
+       "name": "李卓謙 LEE CHEUK HIM",
+       "result": "33:28",
+       "meta": "3 Dec 23 · PEGASUS Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 77,
+       "name": "李漢華 LEE HON WAH",
+       "result": "33:29",
+       "meta": "21 Feb 99 · Adidas King of the Road 10-kilometre race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 77,
+       "name": "冼啟衡 SIN KAI HANG",
+       "result": "33:29",
+       "meta": "12 Jan 25 · PEGASUS Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 77,
+       "name": "郭誦軒 KWOK CHUNG HIN",
+       "result": "33:29",
+       "meta": "18 Jan 26 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      }
+     ]
+    },
+    {
+     "event": "10公里",
+     "sex": "female",
+     "rows": [
+      {
+       "rank": 1,
+       "name": "姚潔貞 YIU KIT CHING",
+       "result": "33:52",
+       "meta": "29 Apr 16 · Yamada Memorial Road Race · Odate (JPN)"
+      },
+      {
+       "rank": 2,
+       "name": "陳敏儀 CHAN MAN YEE MAGGIE",
+       "result": "34:25",
+       "meta": "03 Jan 99 · Nike 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 3,
+       "name": "羅映潮 LO YING CHIU",
+       "result": "34:44",
+       "meta": "26 Apr 25 · adizero: Road to Records 2025 · Herzogenaurach (GER)"
+      },
+      {
+       "rank": 4,
+       "name": "曾曉彤 TSANG HIU TUNG",
+       "result": "35:16",
+       "meta": "09 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 5,
+       "name": "韋祺 WRIGHT CADE CAMERON",
+       "result": "35:22",
+       "meta": "09 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 6,
+       "name": "杜寶儀 DOUBLE CHRISTINE ANGELA",
+       "result": "35:28",
+       "meta": "21 Nov 04 · Nike Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 7,
+       "name": "司徒兆殷 SZETO SHIU YAN LEANNE",
+       "result": "35:57",
+       "meta": "03 May 25 · Tokyo : Speed : Race · Tokyo (JPN)"
+      },
+      {
+       "rank": 8,
+       "name": "呂慧敏 LUI WAI MAN",
+       "result": "36:25",
+       "meta": "09 Dec 18 · HK Island 10K City Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 9,
+       "name": "黃卓寧 WONG CHEUK NING",
+       "result": "36:26",
+       "meta": "08 Jan 23 · Sun Hung Kai Properties HK 10km Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 10,
+       "name": "伍麗珠 NG LAI CHU",
+       "result": "36:28",
+       "meta": "01 Jan 98 · Nike 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 11,
+       "name": "RICHARDS JANE",
+       "result": "36:33",
+       "meta": "23 Mar 14 · ANS Shatin 10K Classic Riverside Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 11,
+       "name": "屈旨盈 VUT TSZ YING",
+       "result": "36:33",
+       "meta": "08 Jan 23 · Sun Hung Kai Properties HK 10km Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 13,
+       "name": "長谷川遊子 YUKO GORDON",
+       "result": "36:38",
+       "meta": "01 Mar 98 · adidas King of the Road series · Hong Kong (HKG)"
+      },
+      {
+       "rank": 14,
+       "name": "卡絲嘉 CASTKA GILLIAN",
+       "result": "36:39",
+       "meta": "21 Feb 99 · Adidas King of the Road 10-kilometre race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 15,
+       "name": "黎嘉慧 LAI KA WAI",
+       "result": "36:52",
+       "meta": "21 Feb 99 · Adidas King of the Road 10-kilometre race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 16,
+       "name": "尹詩慧 WAN SZE WAI",
+       "result": "37:00",
+       "meta": "18 May 25 · Chinese Athletics Association 10Km Elite Series Beijing Mentougou · Beijing (CHN)"
+      },
+      {
+       "rank": 17,
+       "name": "黃祖琛 WONG CHO SUM",
+       "result": "37:05",
+       "meta": "09 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 18,
+       "name": "卓素玲 TOH SO LIANG",
+       "result": "37:07",
+       "meta": "01 Mar 98 · adidas King of the Road series · Hong Kong (HKG)"
+      },
+      {
+       "rank": 18,
+       "name": "邱其恩 YAU REBECCA",
+       "result": "37:07",
+       "meta": "10 Apr 11 · Scortland Run · New York (USA)"
+      },
+      {
+       "rank": 20,
+       "name": "蔡欣姸 CHOI YAN YIN",
+       "result": "37:10",
+       "meta": "17 Feb 19 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 21,
+       "name": "蔡泳茵 CHOI WING YAN",
+       "result": "37:12",
+       "meta": "09 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 22,
+       "name": "SHAW ALISON",
+       "result": "37:19",
+       "meta": "04 Dec 11 · Mizuno Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 23,
+       "name": "梁影雪 LEUNG YING SUET",
+       "result": "37:20",
+       "meta": "17 Feb 08 · Nike 10km · Hong Kong (HKG)"
+      },
+      {
+       "rank": 24,
+       "name": "趙碧君 CHIU PIK KWAN",
+       "result": "37:25",
+       "meta": "28 Feb 99 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 25,
+       "name": "蕭卉妤 SIU WAI YUE",
+       "result": "37:31",
+       "meta": "19 Apr 26 · Vancouver Sun Run · Vancouver (CAN)"
+      },
+      {
+       "rank": 26,
+       "name": "湯樂榆 TONG LOK YU",
+       "result": "37:39",
+       "meta": "25 Nov 18 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 27,
+       "name": "吳希雯 NG HEI MAN",
+       "result": "37:41",
+       "meta": "21 Nov 04 · Nike Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 28,
+       "name": "韋禔 WRIGHT TALLULAH TAYE",
+       "result": "37:44",
+       "meta": "17 Feb 19 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 29,
+       "name": "李雪非 LI SUET FEI",
+       "result": "37:50",
+       "meta": "06 Jun 09 · Cosley Zoo Run · Wheaton (USA)"
+      },
+      {
+       "rank": 30,
+       "name": "CUTLER CHARLOTTE",
+       "result": "37:58",
+       "meta": "08 Feb 09 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 31,
+       "name": "唐嘉欣 TONG KA YAN LARISSA",
+       "result": "38:00",
+       "meta": "09 Nov 14 · Asics HK 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 32,
+       "name": "何樂敏 HO LOK MAN",
+       "result": "38:09",
+       "meta": "12 Jan 25 · PEGASUS Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 32,
+       "name": "陳柏延 CHAN PAK YIN KATIE",
+       "result": "38:09",
+       "meta": "09 Feb 25 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 34,
+       "name": "黃小萍 WONG SIU PING",
+       "result": "38:17",
+       "meta": "14 Nov 10 · Asics HK 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 35,
+       "name": "HALL CHARLOTTE",
+       "result": "38:18",
+       "meta": "24 Oct 21 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 35,
+       "name": "陳穎彤 CHAN WAI TUNG",
+       "result": "38:18",
+       "meta": "02 Jul 22 · Gold Coast Marathon · Gold Coast (AUS)"
+      },
+      {
+       "rank": 37,
+       "name": "鄺芷羽 KWONG TSZ YU",
+       "result": "38:21",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 38,
+       "name": "周子雁 CHOW CHI NGAN",
+       "result": "38:25",
+       "meta": "22 Mar 15 · ANS Shatin 10K Classic Riverside Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 39,
+       "name": "徐健恩 TSUI KIN YAN",
+       "result": "38:27",
+       "meta": "05 Nov 17 · Sportshouse Hong Kong 10km Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 40,
+       "name": "侯嘉欣 HAU KA YAN",
+       "result": "38:29",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 41,
+       "name": "黃詠儀 WONG WING YEE",
+       "result": "38:30",
+       "meta": "11 Jan 26 · 10K Valencia Ibercaja by Kiprun · Valencia (ESP)"
+      },
+      {
+       "rank": 42,
+       "name": "江麗明 KONG LAI MING",
+       "result": "38:33",
+       "meta": "25 Jan 15 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 43,
+       "name": "羅曼兒 LO MAN YI",
+       "result": "38:37",
+       "meta": "01 Jan 98 · Nike 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 43,
+       "name": "張庭欣 CHEUNG TING YAN",
+       "result": "38:37",
+       "meta": "04 Nov 12 · ASICS Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 45,
+       "name": "江鳳仙 KONG ANGELINA FUNG SIN",
+       "result": "38:38",
+       "meta": "09 Dec 12 · Mizuno Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 46,
+       "name": "陳潔儀 CHAN KIT YEE",
+       "result": "38:41",
+       "meta": "14 Jan 07 · Perskindol Shatin 10K Riverside Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 47,
+       "name": "黎智樂 LAI CHI LOK",
+       "result": "38:43",
+       "meta": "21 Jan 18 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 48,
+       "name": "黃詠研 WONG WING YIN",
+       "result": "38:47",
+       "meta": "08 Jan 23 · Sun Hung Kai Properties HK 10km Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 48,
+       "name": "林嘉欣 LAM KA YAN",
+       "result": "38:47",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 48,
+       "name": "LEA CHVALOVSKA",
+       "result": "38:47",
+       "meta": "16 Mar 26 · Macao International 10K · Macao (MAC)"
+      },
+      {
+       "rank": 51,
+       "name": "蔣凱華 CHEUNG HOI WAH SARAH",
+       "result": "38:48",
+       "meta": "15 Nov 09 · Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 51,
+       "name": "范瑞萍 FAN SUI PING",
+       "result": "38:48",
+       "meta": "13 Nov 11 · Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 53,
+       "name": "區穎寧 AU WING NING ELLA",
+       "result": "38:51",
+       "meta": "09 Dec 18 · HK Island 10K City Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 53,
+       "name": "許雅姿 HUI NGA CHI",
+       "result": "38:51",
+       "meta": "12 Jan 25 · PEGASUS Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 55,
+       "name": "梁婉芬 LEONG YUEN FAN",
+       "result": "38:53",
+       "meta": "15 Nov 09 · Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 56,
+       "name": "陳家儀 CHAN KATHY KA YEE",
+       "result": "38:54",
+       "meta": "08 Mar 26 · RMAC Shatin 10K Classic Riverside Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 57,
+       "name": "蔡欣諭 TSOI YUN YUE PHOEBE",
+       "result": "38:55",
+       "meta": "25 Nov 18 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 58,
+       "name": "盧穎熹 LO WING HEI",
+       "result": "38:57",
+       "meta": "20 Nov 05 · Nike Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 58,
+       "name": "鄭展儂 CHENG CHIN NUNG",
+       "result": "38:57",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 60,
+       "name": "HODGSKIN JANE",
+       "result": "39:02",
+       "meta": "10 Nov 13 · ASICS Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 61,
+       "name": "陸蕙茵 LUK WAI YAN VIVIAN",
+       "result": "39:04",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 62,
+       "name": "利詠妍 LEE WING IN",
+       "result": "39:06",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 63,
+       "name": "譚嘉敏 TAM KA MAN",
+       "result": "39:07",
+       "meta": "12 Jan 25 · PEGASUS Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 64,
+       "name": "WALLER KATHLEEN",
+       "result": "39:10",
+       "meta": "08 Mar 09 · HKMP Shatin 10K Riverside Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 65,
+       "name": "李燕儀 LEE YIN YEE",
+       "result": "39:13",
+       "meta": "06 Jan 02 · Hong Kong (HKG)"
+      },
+      {
+       "rank": 66,
+       "name": "范家瓊 FAN KA KING",
+       "result": "39:16",
+       "meta": "16 Feb 14 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 67,
+       "name": "JAYANTHI P.",
+       "result": "39:17",
+       "meta": "01 Mar 98 · adidas King of the Road series · Hong Kong (HKG)"
+      },
+      {
+       "rank": 67,
+       "name": "吳文琼 NG MAN KING",
+       "result": "39:17",
+       "meta": "4 Oct 26 · Saucony HK 10km Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 69,
+       "name": "路德 FIELDER RUTH",
+       "result": "39:18",
+       "meta": "21 Nov 04 · Nike Hong Kong 10K Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 70,
+       "name": "魏天恩 NGAI TIN YAN",
+       "result": "39:21",
+       "meta": "05 Nov 17 · Sportshouse Hong Kong 10km Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 71,
+       "name": "崔嘉翹 CHUI KA KIU CHRISTY",
+       "result": "39:25",
+       "meta": "08 Jan 23 · Sun Hung Kai Properties HK 10km Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 72,
+       "name": "黃麒旭 WONG KI YUK",
+       "result": "39:26",
+       "meta": "4 Oct 26 · Saucony HK 10km Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 73,
+       "name": "MURRAY CLAIRE",
+       "result": "39:27",
+       "meta": "05 Jan 03 · Hong Kong (HKG)"
+      },
+      {
+       "rank": 73,
+       "name": "麥嘉莉 MAK KA LAI",
+       "result": "39:27",
+       "meta": "03 Dec 23 · PEGASUS Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 75,
+       "name": "麥素寧 MAK SO NING",
+       "result": "39:33",
+       "meta": "11 Nov 07 · Nike 10km · Hong Kong (HKG)"
+      },
+      {
+       "rank": 75,
+       "name": "黎依樂 LAI YI LOK",
+       "result": "39:33",
+       "meta": "08 Jan 23 · Sun Hung Kai Properties HK 10km Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 75,
+       "name": "張嘉兒 CHEUNG KA YEE",
+       "result": "39:33",
+       "meta": "12 Jan 25 · PEGASUS Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 78,
+       "name": "吳允怡 INGE NICOLA JANE WAN-YEE",
+       "result": "39:34",
+       "meta": "12 Jan 25 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 79,
+       "name": "熊雪如 HUNG SUET YU",
+       "result": "39:38",
+       "meta": "08 Jan 23 · Sun Hung Kai Properties HK 10km Championships · Hong Kong (HKG)"
+      },
+      {
+       "rank": 80,
+       "name": "SPROSTON RACHEL",
+       "result": "39:40",
+       "meta": "14 Jan 07 · Perskindol Shatin 10K Riverside Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 81,
+       "name": "吳卓妤 NG CHERRY CHEUK YU",
+       "result": "39:41",
+       "meta": "12 Jan 25 · PEGASUS Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 82,
+       "name": "余穎㬢 YU WING HAY",
+       "result": "39:42",
+       "meta": "24 Feb 13 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 82,
+       "name": "蔡沛恩 CHOI PUI YAN COCO",
+       "result": "39:42",
+       "meta": "16 Mar 25 · RMAC Shatin 10K Classic Riverside Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 84,
+       "name": "廖思恆 LIU SZE HANG",
+       "result": "39:43",
+       "meta": "12 Feb 17 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 85,
+       "name": "林家欣 LAM KA YAN",
+       "result": "39:44",
+       "meta": "08 Dec 19 · Hong Kong Island 10K City Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 86,
+       "name": "蔡雯斯 CHOY MUN TSE MANDY",
+       "result": "39:48",
+       "meta": "01 Nov 15 · ASICS HK 10km Challenge · Hong Kong (HKG)"
+      },
+      {
+       "rank": 87,
+       "name": "黃美欣 WONG MEI YAN",
+       "result": "39:49",
+       "meta": "17 Nov 24 · Three-Runway System 10km International Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 88,
+       "name": "王宇芬 WONG YU FAN",
+       "result": "39:50",
+       "meta": "12 Jan 25 · PEGASUS Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 88,
+       "name": "羅筠蔚 LAW KWAN WAI",
+       "result": "39:50",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 90,
+       "name": "WANG CHRISTINE",
+       "result": "39:52",
+       "meta": "06 Oct 13 · Ulfenbo 10km King of Fast Course · Hong Kong (HKG)"
+      },
+      {
+       "rank": 91,
+       "name": "馮嘉莉 FUNG KA LEE",
+       "result": "39:55",
+       "meta": "10 Mar 19 · RMAC Shatin 10K Riverside Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 91,
+       "name": "MAN LAI KI NICOLE",
+       "result": "39:55",
+       "meta": "21 Jan 24 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 91,
+       "name": "饒德玉 YIU TAK YUK",
+       "result": "39:55",
+       "meta": "12 Jan 25 · PEGASUS Shek Mun 10K Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 94,
+       "name": "LAMB ALEXIS",
+       "result": "39:56",
+       "meta": "09 Mar 08 · Perskindol Shatin 10K Riverside Race · Hong Kong (HKG)"
+      },
+      {
+       "rank": 95,
+       "name": "陳淑婷 CHAN SHUK TING",
+       "result": "39:57",
+       "meta": "04 Jan 26 · UNICEF Charity Run · Hong Kong (HKG)"
+      },
+      {
+       "rank": 96,
+       "name": "陳綺琪 CHAN YEE KI",
+       "result": "39:59",
+       "meta": "17 Jan 16 · Standard Chartered HK Marathon · Hong Kong (HKG)"
+      },
+      {
+       "rank": 96,
+       "name": "黃芷銦 WONG TSZ YAN",
+       "result": "39:59",
+       "meta": "02 Apr 16 · NIKE HK Women 10K · Hong Kong (HKG)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hyrox-results",
+   "sport": "HYROX",
+   "region": "國際",
+   "title": "HYROX 官方成績",
+   "sourceName": "HYROX 官方成績站 results.hyrox.com",
+   "sourceUrl": "https://results.hyrox.com",
+   "updatedLabel": "官方成績站按賽季／賽站／組別／年齡組別即時更新",
+   "note": "HYROX 成績要喺官方站揀返賽季、賽站（例如香港站）、組別（Open／Pro／Doubles）同年齡組別先睇到完整名次 — 我哋直接帶你去官方站查最準。",
+   "linkOnly": true,
+   "events": []
+  },
+  {
+   "id": "triathlon-links",
+   "sport": "三項鐵人",
+   "region": "香港／國際",
+   "title": "三鐵排名與成績（官方入口）",
+   "sourceName": "World Triathlon／中國香港三項鐵人總會",
+   "sourceUrl": "https://triathlon.org/rankings",
+   "updatedLabel": "官方排名按賽季更新",
+   "note": "世界排名係積分制，同計時榜唔同玩法；本地賽事成績就去三鐵總會網站睇。",
+   "linkOnly": true,
+   "links": [
+    {
+     "label": "World Triathlon 世界排名",
+     "url": "https://triathlon.org/rankings"
+    },
+    {
+     "label": "中國香港三項鐵人總會（本地賽事成績）",
+     "url": "https://www.triathlon.com.hk"
+    }
+   ],
+   "events": []
+  },
+  {
+   "id": "tw-links",
+   "sport": "跑步",
+   "region": "台灣",
+   "title": "台灣長跑排名（官方入口）",
+   "sourceName": "臺灣田徑資訊站／運動筆記",
+   "sourceUrl": "https://info.taiwanathletics.com",
+   "updatedLabel": "以來源網站最新公佈為準",
+   "note": "台灣歷年最佳同百傑名單，我哋帶你去來源網站睇原文。",
+   "linkOnly": true,
+   "links": [
+    {
+     "label": "臺灣田徑資訊站（長跑競技網）",
+     "url": "https://info.taiwanathletics.com"
+    },
+    {
+     "label": "運動筆記百傑 — 女子組",
+     "url": "https://running.biji.co/?act=info&id=113361&q=news"
+    },
+    {
+     "label": "運動筆記百傑 — 男子組",
+     "url": "https://running.biji.co/?act=info&id=113362&q=news"
+    }
+   ],
+   "events": []
+  },
+  {
+   "id": "jp-links",
+   "sport": "田徑",
+   "region": "日本",
+   "title": "日本陸上競技排名（官方入口）",
+   "sourceName": "日本陸上競技連盟 JAAF",
+   "sourceUrl": "https://www.jaaf.or.jp",
+   "updatedLabel": "以 JAAF 官網最新公佈為準",
+   "note": "日本年度排名同紀錄，去 JAAF 官網睇最齊。",
+   "linkOnly": true,
+   "events": []
+  }
+ ]
+}

@@ -100,6 +100,22 @@ module.exports = `<!DOCTYPE html>
   select, input, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--surface); color: var(--text); }
   textarea { min-height: 48px; resize: vertical; }
 
+  /* ---------- rankings ---------- */
+  .rk-tablewrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-card); }
+  table.rk { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.rk th { text-align: left; font-size: 12px; letter-spacing: 1px; color: var(--dim); padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-alt); white-space: nowrap; }
+  table.rk td { padding: 8px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.rk tr:last-child td { border-bottom: none; }
+  table.rk td.rk-rank { font-weight: 900; width: 52px; }
+  table.rk td.rk-res { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.rk td.rk-meta { color: var(--dim); font-size: 12.5px; }
+  .rk-src { color: var(--dim); font-size: 12.5px; margin-top: 10px; }
+  .rk-src a { color: var(--ink); font-weight: 700; }
+  .rk-attr { border: 1px solid var(--accent); background: var(--accent-soft); border-radius: var(--radius); padding: 12px 16px; font-size: 13.5px; margin-bottom: 14px; }
+  .rk-linkcard { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 18px 20px; text-decoration: none; color: var(--text); margin-bottom: 12px; }
+  .rk-linkcard .t { font-weight: 900; font-size: 16px; }
+  .rk-linkcard .go { color: var(--accent); font-weight: 800; font-size: 13px; margin-top: 6px; display: inline-block; }
+
   /* ---------- sections ---------- */
   .sec { margin-top: 40px; }
   .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
@@ -352,6 +368,13 @@ module.exports = `<!DOCTYPE html>
       <div class="howcard"><h3><span class="n fd">E</span>康文署活動</h3><p>地區分齡比賽同康文署活動多數經康文署網站或分區辦事處報名，費用低、門檻低，適合第一次參加比賽嘅朋友。</p></div>
       <div class="howcard"><h3><span class="n fd">F</span>海外賽事</h3><p>日本賽事常用 RUNNET 等平台，部分有國際跑手專用頁面；歐美賽事多數官網直報。付款後保存確認電郵，領號碼布通常要出示護照。</p></div>
     </div>
+  </section>
+
+  <section class="sec" id="sec-rankings">
+    <div class="sec-head"><span class="sec-no fd">05</span><h2>排名榜</h2><span class="line"></span></div>
+    <p class="sec-sub">邊個跑得最快、咩時間先入到歷代百傑 — 我哋將官方排名同民間整理嘅長跑百傑放埋一齊，每個榜都列明來源同更新日期，人名成績照來源抄，唔會老作。</p>
+    <div class="chips" id="rk-sports" style="margin-top:0"></div>
+    <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">排名榜載入緊…</p></div>
   </section>
 
   <footer>
@@ -787,6 +810,69 @@ function init(data) {
 
 fetch('/api/races').then(function (r) { return r.json(); }).then(init).catch(function () {
   document.getElementById('tb-count').textContent = '賽事資料載入失敗，請重新整理頁面。';
+});
+
+/* ---------- rankings (section 05) ---------- */
+var RK = null, RK_SPORT = '', RK_BOARD = '', RK_EVENT = '', RK_SEX = 'male';
+function rkRenderSports() {
+  var sports = (RK && RK.sports) || [];
+  var el = document.getElementById('rk-sports');
+  el.innerHTML = sports.map(function (s) { return '<button class="chip' + (s === RK_SPORT ? ' on' : '') + '" data-rksport="' + esc(s) + '">' + esc(s) + '</button>'; }).join('');
+  var bs = el.querySelectorAll('.chip');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () { RK_SPORT = this.getAttribute('data-rksport'); RK_BOARD = ''; rkRenderRankings(); };
+}
+function rkRenderRankings() {
+  rkRenderSports();
+  var body = document.getElementById('rk-body');
+  var boards = (RK && RK.boards ? RK.boards : []).filter(function (b) { return b.sport === RK_SPORT; });
+  if (!boards.length) { body.innerHTML = '<p style="color:var(--dim);font-size:13.5px">呢個運動暫時未有排名榜。</p>'; return; }
+  var found = false;
+  boards.forEach(function (b) { if (b.id === RK_BOARD) found = true; });
+  if (!found) RK_BOARD = boards[0].id;
+  var board = null;
+  boards.forEach(function (b) { if (b.id === RK_BOARD) board = b; });
+  var html = '';
+  if (boards.length > 1) {
+    html += '<div class="chips" style="margin-top:0">' + boards.map(function (b) { return '<button class="chip' + (b.id === RK_BOARD ? ' on' : '') + '" data-rkboard="' + esc(b.id) + '">' + esc(b.region) + ' · ' + esc(b.title) + '</button>'; }).join('') + '</div>';
+  }
+  html += '<div style="margin-top:14px">';
+  if (board.attribution) html += '<div class="rk-attr">' + esc(board.attribution) + '</div>';
+  if (board.linkOnly) {
+    var links = (board.links && board.links.length) ? board.links : [{ label: board.sourceName, url: board.sourceUrl }];
+    html += links.map(function (l) { return '<a class="rk-linkcard" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="t">' + esc(l.label) + '</span><br><span class="go">去官方來源睇 →</span></a>'; }).join('');
+  } else {
+    var evs = board.events || [];
+    var evNames = [];
+    evs.forEach(function (e) { if (evNames.indexOf(e.event) < 0) evNames.push(e.event); });
+    if (!RK_EVENT || evNames.indexOf(RK_EVENT) < 0) RK_EVENT = evNames[0];
+    var cur = null;
+    evs.forEach(function (e) { if (e.event === RK_EVENT && e.sex === RK_SEX) cur = e; });
+    if (!cur && evs.length) { cur = evs[0]; RK_EVENT = cur.event; RK_SEX = cur.sex; }
+    html += '<div class="tb-selects" style="margin-top:0"><span class="tb-label">項目</span><select id="rk-event" style="flex:1 1 140px">' + evNames.map(function (n) { return '<option value="' + esc(n) + '"' + (n === RK_EVENT ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>'
+      + '<span class="tb-label">組別</span><select id="rk-sex" style="flex:1 1 100px"><option value="male"' + (RK_SEX === 'male' ? ' selected' : '') + '>男子</option><option value="female"' + (RK_SEX === 'female' ? ' selected' : '') + '>女子</option></select></div>';
+    if (cur) {
+      html += '<div class="rk-tablewrap" style="margin-top:12px"><table class="rk"><thead><tr><th>名次</th><th>運動員</th><th>成績</th><th>日期 · 賽事 · 地點</th></tr></thead><tbody>'
+        + cur.rows.map(function (r) { return '<tr><td class="rk-rank fd">' + r.rank + '</td><td>' + esc(r.name) + '</td><td class="rk-res fd">' + esc(r.result) + '</td><td class="rk-meta">' + esc(r.meta || '') + '</td></tr>'; }).join('')
+        + '</tbody></table></div>';
+    }
+  }
+  if (board.note) html += '<p class="rk-src">' + esc(board.note) + '</p>';
+  html += '<p class="rk-src">來源：<a href="' + esc(board.sourceUrl) + '" target="_blank" rel="noopener">' + esc(board.sourceName) + '</a> · ' + esc(board.updatedLabel || '') + '</p>';
+  html += '</div>';
+  body.innerHTML = html;
+  var bb = body.querySelectorAll('[data-rkboard]');
+  for (var i = 0; i < bb.length; i++) bb[i].onclick = function () { RK_BOARD = this.getAttribute('data-rkboard'); RK_EVENT = ''; rkRenderRankings(); };
+  var es = document.getElementById('rk-event');
+  if (es) es.addEventListener('change', function () { RK_EVENT = this.value; rkRenderRankings(); });
+  var ss = document.getElementById('rk-sex');
+  if (ss) ss.addEventListener('change', function () { RK_SEX = this.value; rkRenderRankings(); });
+}
+fetch('/api/rankings').then(function (r) { return r.json(); }).then(function (d) {
+  RK = d;
+  RK_SPORT = (d.sports && d.sports[0]) || '';
+  rkRenderRankings();
+}).catch(function () {
+  document.getElementById('rk-body').innerHTML = '<p style="color:var(--dim);font-size:13.5px">排名榜暫時載入唔到，請遲啲再試。</p>';
 });
 </script>
 </body>
