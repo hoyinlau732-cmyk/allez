@@ -24,7 +24,7 @@ const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 // service redeploys or restarts — they measure usage since the current
 // deploy, which is what the 3-day review cycle needs.
 const STATS_FILE = path.join(__dirname, 'stats.json');
-const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle'];
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed'];
 let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
@@ -144,7 +144,14 @@ async function handleChat(body) {
 
 // --- 個人篩選：profile form -> eligibility + preference + budget matching ---
 async function handleMatch(body) {
-  const age = Number(body.age);
+  // Age/gender are optional: the personal-profile flow collects only sport,
+  // experience and budget, and must still get recommendations. When age or
+  // gender is missing the model is told to say that age/sex-group eligibility
+  // cannot be confirmed instead of assuming it.
+  const ageRaw = Number(body.age);
+  const hasAge = ageRaw >= 3 && ageRaw <= 100;
+  if (body.age !== undefined && body.age !== null && body.age !== '' && !hasAge) return { error: '請填寫年齡' };
+  const age = hasAge ? ageRaw : 0;
   const gender = String(body.gender || '').slice(0, 10).trim();
   const region = String(body.region || '').slice(0, 30).trim();
   const sport = String(body.sport || '').slice(0, 30).trim();
@@ -152,8 +159,9 @@ async function handleMatch(body) {
   const goal = String(body.goal || '').slice(0, 200).trim();
   const budget = String(body.budget || '').slice(0, 100).trim();
   const months = String(body.months || '').slice(0, 100).trim();
-  if (!age || !(age >= 3 && age <= 100)) return { error: '請填寫年齡' };
-  if (!gender) return { error: '請揀性別' };
+  const shoeSize = String(body.shoeSize || '').slice(0, 60).trim();
+  const diet = String(body.diet || '').slice(0, 200).trim();
+  const target = String(body.target || '').slice(0, 120).trim();
   if (!level && !goal) return { error: '請至少填寫你嘅水平／PB 或者目標' };
 
   let cand = RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
@@ -166,12 +174,13 @@ async function handleMatch(body) {
   if (!cand.length) return { answer: '按你填嘅條件，站內暫時冇未截止嘅賽事符合。可以放寬地區、運動或者月份再試。', races: [] };
 
   const context = cand.map(r => raceLine(r, false)).join('\n\n');
-  const profile = '訪客資料：年齡 ' + age + ' 歲；性別 ' + (gender === 'male' ? '男' : gender === 'female' ? '女' : gender)
+  const profile = '訪客資料：年齡 ' + (hasAge ? age + ' 歲' : '未填') + '；性別 ' + (gender ? (gender === 'male' ? '男' : gender === 'female' ? '女' : gender) : '未填')
     + '；水平／PB：' + (level || '未填') + '；目標：' + (goal || '未填')
-    + '；預算（報名費上限）：' + (budget || '未填') + '；偏好月份：' + (months || '未填') + '。';
+    + '；預算（報名費上限）：' + (budget || '未填') + '；偏好月份：' + (months || '未填')
+    + (shoeSize ? '；鞋碼：' + shoeSize : '') + (diet ? '；飲食／恢復習慣：' + diet : '') + (target ? '；目標賽事：' + target : '') + '。';
   const answer = await deepseek([
     { role: 'system', content: GROUND_RULES },
-    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介呢位訪客真係有資格參加、又配合佢喜好同預算嘅賽事，最多 5 場。逐場講明：（1）點解啱佢（配合邊樣資料）；（2）資格點樣符合 — 按資料入面嘅組別年齡分組、性別組別、達標或者註冊要求逐項對照佢嘅年齡同性別，資料冇寫明資格要求就老實講「資料未有列明資格限制，報名前要去官方頁面確認」，唔可以當佢一定合資格；（3）大約使幾錢 — 只可以用資料入面嘅官方費用同佢嘅預算比較，資料冇費用就講明未有提供。如果候選入面冇一場可以確認合資格，老實講明原因，唔好夾硬推介。' },
+    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介呢位訪客真係有資格參加、又配合佢喜好同預算嘅賽事，最多 5 場。逐場講明：（1）點解啱佢（配合邊樣資料）；（2）資格點樣符合 — 按資料入面嘅組別年齡分組、性別組別、達標或者註冊要求逐項對照佢嘅年齡同性別，資料冇寫明資格要求就老實講「資料未有列明資格限制，報名前要去官方頁面確認」，唔可以當佢一定合資格；（3）大約使幾錢 — 只可以用資料入面嘅官方費用同佢嘅預算比較，資料冇費用就講明未有提供。如果訪客冇填年齡或者性別，資格嗰部分要講明年齡／性別組別未有資料核對，提醒佢報名前去官方頁面確認。如果候選入面冇一場可以確認合資格，老實講明原因，唔好夾硬推介。語氣要友善，唔好拎訪客同其他跑手或者排名比較；推介要就返佢而家嘅狀態嚟講，唔好催谷。' },
   ], { temperature: 0.4, maxTokens: 4500 });
   return { answer, races: cand.map(r => r.sourceKey) };
 }

@@ -211,6 +211,13 @@ module.exports = `<!DOCTYPE html>
   .fitem .note { font-size: 12px; color: var(--dim); margin-top: 4px; }
   .answer { display: none; background: var(--surface-alt); border-radius: 10px; padding: 14px 16px; margin-top: 14px; font-size: 14px; }
 
+  /* ---------- personal profile ---------- */
+  .p-note { color: var(--dim); font-size: 12.5px; margin-top: 10px; }
+  .p-summary { background: var(--surface-alt); border-radius: 10px; padding: 13px 15px; font-size: 13.5px; }
+  .p-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .p-more-toggle { background: none; border: none; color: var(--accent); font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; padding: 0; margin-top: 14px; }
+  .exp-toggle { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+
   /* ---------- how to enter ---------- */
   .howgrid { display: grid; grid-template-columns: 1fr; gap: 12px; }
   @media (min-width: 768px) { .howgrid { grid-template-columns: 1fr 1fr; } }
@@ -322,6 +329,50 @@ module.exports = `<!DOCTYPE html>
   <section class="sec" id="sec-ai">
     <div class="sec-head"><span class="sec-no fd">03</span><h2>個人篩選</h2><span class="line"></span></div>
     <p class="sec-sub">填低你嘅資料，我哋會對照每場賽事嘅年齡組別同資格要求，幫你篩出真係參加到、又啱你預算嘅比賽。資料全部嚟自官方公布，核實過先放上嚟，唔會老作。</p>
+    <div class="panel" id="profile-panel" style="margin-bottom:14px">
+      <div id="p-view" style="display:none">
+        <div class="p-summary" id="p-summary"></div>
+        <div class="p-actions">
+          <button class="btn btn-red" id="p-rerun">用我嘅資料再揀過</button>
+          <button class="btn btn-line" id="p-edit">修改資料</button>
+          <button class="btn btn-line" id="p-clear">清除我嘅資料</button>
+        </div>
+        <p class="p-note">你嘅資料只會用嚟幫你揀啱你嘅比賽，只會存喺你部裝置度，唔會賣俾任何人。</p>
+      </div>
+      <div id="p-form-wrap">
+        <p style="font-size:14.5px"><strong>建立你嘅個人檔案</strong> — 填三樣嘢，我哋即刻幫你揀啱你而家狀態嘅比賽；記低咗之後，下次入嚟唔使再入過。</p>
+        <p class="p-note" style="margin:6px 0 14px">唔使開戶口、唔使留電郵。你嘅資料只會用嚟幫你揀啱你嘅比賽，只會存喺你部裝置度，唔會賣俾任何人。</p>
+        <div class="fgrid">
+          <div class="fitem"><label>想玩嘅運動</label><select id="p-sport"><option value="any">不限</option></select></div>
+          <div class="fitem"><label>預算（報名費上限）</label><input id="p-budget" placeholder="例如：HK$500 以內"><div class="note">唔填就當不限；我哋唔會推介超出你預算嘅賽事，費用未公布嘅會講明。</div></div>
+        </div>
+        <div class="fitem" style="margin-top:10px"><label>你嘅經驗</label>
+          <div class="exp-toggle">
+            <button type="button" class="chip on" id="p-exp-pb">我有 PB／成績</button>
+            <button type="button" class="chip" id="p-exp-new">未跑過／唔知</button>
+          </div>
+          <input id="p-level" placeholder="例如：10K 55 分鐘／半馬 2 小時／游水初學">
+          <select id="p-goalexp" style="display:none">
+            <option value="想完成我第一場比賽">想完成我第一場比賽</option>
+            <option value="平時有做開其他運動，想試吓參加比賽">平時有做開其他運動，想試吓參加比賽</option>
+            <option value="完全新手，想由短途輕鬆開始">完全新手，想由短途輕鬆開始</option>
+            <option value="唔係為比賽，想 keep 住運動習慣，順便玩吓">唔係為比賽，想 keep 住運動習慣，順便玩吓</option>
+          </select>
+          <div class="note">冇 PB 唔緊要 — 揀「未跑過／唔知」，我哋會就返你嘅目標幫你揀，唔使同人比較。</div>
+        </div>
+        <button type="button" class="p-more-toggle" id="p-more-toggle">想要更準嘅推介？加多幾樣（唔使填晒，隨時跳過）▾</button>
+        <div id="p-more" style="display:none">
+          <div class="fgrid" style="margin-top:10px">
+            <div class="fitem"><label>地區偏好（選填）</label><select id="p-region"><option value="any">不限</option></select></div>
+            <div class="fitem"><label>目標賽事（選填）</label><input id="p-target" placeholder="例如：渣打馬拉松 2027"></div>
+            <div class="fitem"><label>鞋碼（選填）</label><input id="p-shoe" placeholder="例如：US 9／UK 8／27cm"></div>
+            <div class="fitem"><label>飲食／恢復習慣（選填）</label><input id="p-diet" placeholder="例如：食齋／賽後鍾意拉筋按摩"></div>
+          </div>
+        </div>
+        <div style="margin-top:14px"><button class="btn btn-red" id="p-btn">幫我揀啱我嘅比賽</button></div>
+      </div>
+      <div class="answer" id="p-answer"></div>
+    </div>
     <div class="panel">
       <div class="tabs">
         <button class="tab on" data-tab="match">個人篩選</button>
@@ -342,6 +393,7 @@ module.exports = `<!DOCTYPE html>
           <div class="fitem"><label>想參加嘅月份</label><input id="m-months" placeholder="例如：2027 年 1 至 3 月"></div>
         </div>
         <div style="margin-top:14px"><button class="btn btn-red" id="m-btn">幫我篩選</button></div>
+        <p class="p-note">你喺呢度填過嘅資料會自動記喺呢部裝置，下次入嚟會自動填返，唔使再打過；唔想留低，可以去上面「個人檔案」一撳清除。</p>
         <div class="answer" id="m-answer"></div>
       </div>
 
@@ -638,6 +690,87 @@ function track(name) {
     else { fetch('/api/track', { method: 'POST', body: payload, keepalive: true }).catch(function () {}); }
   } catch (e) {}
 }
+
+/* ---------- personal profile (browser-only storage) ----------
+   The profile lives ONLY in this browser's localStorage. No account, no
+   email; nothing personal is stored server-side — the fields are only sent
+   per-query to /api/match, same as the plain match form always did. */
+var PROFILE_KEY = 'allez-profile';
+var profileStarted = false;
+var P_EXP = 'pb';
+function loadProfile() {
+  try { var p = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); return (p && typeof p === 'object') ? p : null; } catch (e) { return null; }
+}
+function saveProfile(p) { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (e) {} }
+function wipeProfile() { try { localStorage.removeItem(PROFILE_KEY); } catch (e) {} }
+function markProfileStarted() { if (!profileStarted) { profileStarted = true; track('profile_started'); } }
+function profileSummary(p) {
+  var bits = [];
+  bits.push(p.sport && p.sport !== 'any' ? (SPORT_ZH[p.sport] || p.sport) : '運動不限');
+  if (p.expMode === 'new') bits.push(p.goal || '未跑過');
+  else if (p.level) bits.push('PB／水平：' + p.level);
+  if (p.budget) bits.push('預算：' + p.budget);
+  if (p.region && p.region !== 'any') bits.push('地區：' + (REGION_ZH[p.region] || p.region));
+  if (p.target) bits.push('目標：' + p.target);
+  return '我哋記低咗你嘅資料：' + bits.join(' · ');
+}
+function profilePayload(p) {
+  return {
+    age: p.age || '',
+    gender: p.gender || '',
+    sport: p.sport || 'any',
+    region: p.region || 'any',
+    level: p.expMode === 'new' ? '' : (p.level || ''),
+    goal: p.goal || '',
+    budget: p.budget || '',
+    months: p.months || '',
+    shoeSize: p.shoe || '',
+    diet: p.diet || '',
+    target: p.target || ''
+  };
+}
+function runProfileMatch(p) {
+  var el = document.getElementById('p-answer');
+  el.style.display = 'block'; el.textContent = '幫你對照緊啱你而家狀態嘅比賽，等一陣…';
+  post('/api/match', profilePayload(p)).then(function (d) { showAnswer(el, d); })
+    .catch(function () { el.textContent = '連線出咗問題，請再試。'; });
+}
+function setExpMode(mode) {
+  P_EXP = mode;
+  document.getElementById('p-exp-pb').classList.toggle('on', mode === 'pb');
+  document.getElementById('p-exp-new').classList.toggle('on', mode === 'new');
+  document.getElementById('p-level').style.display = mode === 'pb' ? '' : 'none';
+  document.getElementById('p-goalexp').style.display = mode === 'new' ? '' : 'none';
+}
+function fillProfileForm(p) {
+  document.getElementById('p-sport').value = p.sport || 'any';
+  document.getElementById('p-budget').value = p.budget || '';
+  setExpMode(p.expMode === 'new' ? 'new' : 'pb');
+  document.getElementById('p-level').value = p.level || '';
+  var ge = document.getElementById('p-goalexp');
+  if (p.goal) { for (var i = 0; i < ge.options.length; i++) if (ge.options[i].value === p.goal) ge.selectedIndex = i; }
+  document.getElementById('p-region').value = p.region || 'any';
+  document.getElementById('p-target').value = p.target || '';
+  document.getElementById('p-shoe').value = p.shoe || '';
+  document.getElementById('p-diet').value = p.diet || '';
+}
+function prefillMatchForm(p) {
+  if (p.age) document.getElementById('m-age').value = p.age;
+  if (p.gender) document.getElementById('m-gender').value = p.gender;
+  if (p.sport) document.getElementById('m-sport').value = p.sport;
+  if (p.region) document.getElementById('m-region').value = p.region;
+  if (p.level) document.getElementById('m-level').value = p.level;
+  if (p.goal) document.getElementById('m-goal').value = p.goal;
+  if (p.budget) document.getElementById('m-budget').value = p.budget;
+  if (p.months) document.getElementById('m-months').value = p.months;
+}
+function refreshProfileUI() {
+  var p = loadProfile();
+  var has = !!(p && (p.sport || p.level || p.goal || p.budget));
+  document.getElementById('p-view').style.display = has ? 'block' : 'none';
+  document.getElementById('p-form-wrap').style.display = has ? 'none' : 'block';
+  if (has) document.getElementById('p-summary').textContent = profileSummary(p);
+}
 function showAnswer(el, data) {
   el.style.display = 'block';
   el.innerHTML = data && data.answer ? fmtAnswer(data.answer) : '出咗啲問題：' + esc((data && data.error) || '未知錯誤');
@@ -736,8 +869,10 @@ function init(data) {
   var regKeys = Object.keys(regs).sort(function (a, b) { return (REGION_ZH[a] || a).localeCompare(REGION_ZH[b] || b); });
   fillSelect('f-region', REGION_ZH, regKeys);
   fillSelect('m-region', REGION_ZH, regKeys);
+  fillSelect('p-region', REGION_ZH, regKeys);
   var sportKeys = SPORT_ORDER.filter(function (s) { return sps[s]; });
   fillSelect('m-sport', SPORT_ZH, sportKeys);
+  fillSelect('p-sport', SPORT_ZH, sportKeys);
   // month select: distinct year-months from data
   var months = {};
   RACES.forEach(function (r) { if (r.startDate) months[r.startDate.slice(0, 7)] = 1; });
@@ -803,7 +938,7 @@ function init(data) {
     var age = Number(document.getElementById('m-age').value);
     if (!age) { alert('請填寫年齡'); return null; }
     track('use_match');
-    return { path: '/api/match', body: {
+    var body = {
       age: age,
       gender: document.getElementById('m-gender').value,
       sport: document.getElementById('m-sport').value,
@@ -812,7 +947,16 @@ function init(data) {
       goal: document.getElementById('m-goal').value,
       budget: document.getElementById('m-budget').value,
       months: document.getElementById('m-months').value
-    } };
+    };
+    // remember what they typed (this browser only) so the personal profile
+    // and this form pre-fill next visit
+    var mp = loadProfile() || {};
+    mp.age = body.age; mp.gender = body.gender; mp.sport = body.sport; mp.region = body.region;
+    mp.level = body.level; mp.goal = body.goal; mp.budget = body.budget; mp.months = body.months;
+    if (body.level) mp.expMode = 'pb';
+    saveProfile(mp);
+    refreshProfileUI();
+    return { path: '/api/match', body: body };
   });
   wireAiButton('chat-btn', 'chat-answer', function () {
     var q = document.getElementById('chat-q').value.trim();
@@ -825,6 +969,73 @@ function init(data) {
   wireAiButton('chk-btn', 'chk-answer', function () {
     return { path: '/api/checklist', body: { key: document.getElementById('chk-sel').value } };
   });
+  // personal profile wiring
+  document.getElementById('p-exp-pb').addEventListener('click', function () { markProfileStarted(); setExpMode('pb'); });
+  document.getElementById('p-exp-new').addEventListener('click', function () { markProfileStarted(); setExpMode('new'); });
+  ['p-sport', 'p-budget', 'p-level', 'p-goalexp', 'p-region', 'p-target', 'p-shoe', 'p-diet'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('focus', markProfileStarted);
+    el.addEventListener('input', markProfileStarted);
+    el.addEventListener('change', markProfileStarted);
+  });
+  document.getElementById('p-more-toggle').addEventListener('click', function () {
+    markProfileStarted();
+    var m = document.getElementById('p-more');
+    var open = m.style.display !== 'block';
+    m.style.display = open ? 'block' : 'none';
+    this.textContent = open ? '收起額外資料 ▴' : '想要更準嘅推介？加多幾樣（唔使填晒，隨時跳過）▾';
+  });
+  document.getElementById('p-btn').addEventListener('click', function () {
+    var level = document.getElementById('p-level').value.trim();
+    if (P_EXP === 'pb' && !level) { alert('請填你嘅 PB／水平，或者揀「未跑過／唔知」'); return; }
+    var prev = loadProfile() || {};
+    var p = {
+      sport: document.getElementById('p-sport').value,
+      expMode: P_EXP,
+      level: P_EXP === 'pb' ? level : '',
+      goal: P_EXP === 'new' ? document.getElementById('p-goalexp').value : (prev.goal || ''),
+      budget: document.getElementById('p-budget').value.trim(),
+      region: document.getElementById('p-region').value,
+      target: document.getElementById('p-target').value.trim(),
+      shoe: document.getElementById('p-shoe').value.trim(),
+      diet: document.getElementById('p-diet').value.trim(),
+      age: prev.age || '', gender: prev.gender || '', months: prev.months || ''
+    };
+    saveProfile(p);
+    track('profile_completed');
+    refreshProfileUI();
+    prefillMatchForm(p);
+    runProfileMatch(p);
+  });
+  document.getElementById('p-rerun').addEventListener('click', function () {
+    var p = loadProfile();
+    if (p) runProfileMatch(p);
+  });
+  document.getElementById('p-edit').addEventListener('click', function () {
+    var p = loadProfile();
+    if (p) fillProfileForm(p);
+    document.getElementById('p-view').style.display = 'none';
+    document.getElementById('p-form-wrap').style.display = 'block';
+  });
+  document.getElementById('p-clear').addEventListener('click', function () {
+    wipeProfile();
+    document.getElementById('p-sport').value = 'any';
+    document.getElementById('p-budget').value = '';
+    document.getElementById('p-level').value = '';
+    document.getElementById('p-goalexp').selectedIndex = 0;
+    document.getElementById('p-region').value = 'any';
+    document.getElementById('p-target').value = '';
+    document.getElementById('p-shoe').value = '';
+    document.getElementById('p-diet').value = '';
+    setExpMode('pb');
+    var ans = document.getElementById('p-answer');
+    ans.style.display = 'none'; ans.innerHTML = '';
+    refreshProfileUI();
+    alert('已經清除晒你存喺呢部裝置嘅資料。');
+  });
+  var existingProfile = loadProfile();
+  if (existingProfile) { fillProfileForm(existingProfile); prefillMatchForm(existingProfile); }
+  refreshProfileUI();
   renderCountdown();
   render(true);
 }
