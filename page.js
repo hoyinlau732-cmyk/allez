@@ -359,7 +359,7 @@ module.exports = `<!DOCTYPE html>
       <div>
         <div class="wm fd">ALLEZ<span style="color:var(--accent)">.</span></div>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽，一站睇晒。</div>
-        <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="https://instagram.com/allez.sports" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">@allez.sports 私訊我哋</a></div>
+        <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="https://instagram.com/allez.sport" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">@allez.sport 私訊我哋</a></div>
       </div>
       <div class="src">資料來源：各賽事主辦單位官方頁面，每星期自動重新核對一次。未公布嘅資料會如實標明；球類聯賽多數係球隊制，冇個人報名。日期、費用同名額隨時可能改動 — 報名前以主辦單位最新公布為準。本站資料由人手核對同整理，只供參考之用。© 2026 ALLEZ。</div>
     </div>
