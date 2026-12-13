@@ -574,7 +574,7 @@ function render(reset) {
   bindCardButtons();
 }
 function scrollToList() { document.getElementById('toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-function applyFilter(scroll) { render(true); if (scroll) scrollToList(); }
+function applyFilter(scroll) { track('use_filters'); render(true); if (scroll) scrollToList(); }
 
 function bindCardButtons() {
   var gs = document.querySelectorAll('[data-guide]');
@@ -629,6 +629,14 @@ function renderCountdown() {
 
 function post(path, body) {
   return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+}
+// fire-and-forget usage beacon: any failure is invisible to the visitor
+function track(name) {
+  try {
+    var payload = JSON.stringify({ event: name });
+    if (navigator.sendBeacon) { navigator.sendBeacon('/api/track', new Blob([payload], { type: 'text/plain;charset=UTF-8' })); }
+    else { fetch('/api/track', { method: 'POST', body: payload, keepalive: true }).catch(function () {}); }
+  } catch (e) {}
 }
 function showAnswer(el, data) {
   el.style.display = 'block';
@@ -755,8 +763,8 @@ function init(data) {
   var savedView = 'card';
   try { savedView = localStorage.getItem('allez-view') || 'card'; } catch (e) {}
   setView(savedView === 'compact' ? 'compact' : 'card');
-  document.getElementById('view-card').addEventListener('click', function () { setView('card'); });
-  document.getElementById('view-compact').addEventListener('click', function () { setView('compact'); });
+  document.getElementById('view-card').addEventListener('click', function () { track('view_compact_toggle'); setView('card'); });
+  document.getElementById('view-compact').addEventListener('click', function () { track('view_compact_toggle'); setView('compact'); });
   document.getElementById('tb-clear').addEventListener('click', function () {
     F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: true, method: '' };
     document.getElementById('f-region').value = '';
@@ -794,6 +802,7 @@ function init(data) {
   wireAiButton('m-btn', 'm-answer', function () {
     var age = Number(document.getElementById('m-age').value);
     if (!age) { alert('請填寫年齡'); return null; }
+    track('use_match');
     return { path: '/api/match', body: {
       age: age,
       gender: document.getElementById('m-gender').value,
@@ -886,6 +895,16 @@ fetch('/api/rankings').then(function (r) { return r.json(); }).then(function (d)
 }).catch(function () {
   document.getElementById('rk-body').innerHTML = '<p style="color:var(--dim);font-size:13.5px">排名榜暫時載入唔到，請遲啲再試。</p>';
 });
+// count a rankings view once per page load, when the section scrolls into view
+try {
+  var rkSec = document.getElementById('sec-rankings');
+  if (rkSec && 'IntersectionObserver' in window) {
+    var rkObs = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { track('view_rankings'); rkObs.disconnect(); }
+    }, { threshold: 0.15 });
+    rkObs.observe(rkSec);
+  }
+} catch (e) {}
 </script>
 </body>
 </html>`;

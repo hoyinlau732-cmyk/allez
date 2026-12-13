@@ -18,6 +18,42 @@ const RACES = DATA.races || [];
 const RANKINGS = JSON.parse(fs.readFileSync(path.join(__dirname, 'rankings.json'), 'utf8'));
 const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 
+// --- lightweight usage counters (aggregate counts only; no IPs or user
+// agents are read or stored). Persisted to stats.json beside this file.
+// NOTE: Render's filesystem is ephemeral, so counters reset whenever the
+// service redeploys or restarts — they measure usage since the current
+// deploy, which is what the 3-day review cycle needs.
+const STATS_FILE = path.join(__dirname, 'stats.json');
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle'];
+let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, days: {} };
+try {
+  const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
+  if (loaded && typeof loaded === 'object') stats = Object.assign(stats, loaded);
+} catch (e) { /* first run or unreadable file: start fresh */ }
+function hkToday() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+let statsDirty = false, statsTimer = null;
+function saveStats() {
+  if (!statsDirty) return;
+  statsDirty = false;
+  try { fs.writeFileSync(STATS_FILE, JSON.stringify(stats)); } catch (e) { /* ephemeral fs: ignore */ }
+}
+function bump(bucket, name) {
+  try {
+    const day = hkToday();
+    if (!stats.days[day]) stats.days[day] = { pageLoads: 0, endpoints: {}, events: {} };
+    const d = stats.days[day];
+    if (bucket === 'page') { stats.pageLoads++; d.pageLoads++; }
+    else if (bucket === 'api') { stats.endpoints[name] = (stats.endpoints[name] || 0) + 1; d.endpoints[name] = (d.endpoints[name] || 0) + 1; }
+    else if (bucket === 'event') { stats.events[name] = (stats.events[name] || 0) + 1; d.events[name] = (d.events[name] || 0) + 1; }
+    const keys = Object.keys(stats.days).sort();
+    while (keys.length > 90) { delete stats.days[keys.shift()]; }
+    statsDirty = true;
+    if (!statsTimer) { statsTimer = setTimeout(() => { statsTimer = null; saveStats(); }, 1000); if (statsTimer.unref) statsTimer.unref(); }
+  } catch (e) { /* counters must never break a request */ }
+}
+
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 
 async function deepseek(messages, { temperature = 0.4, maxTokens = 3000 } = {}) {
@@ -217,7 +253,16 @@ const server = http.createServer(async (req, res) => {
     res.end(body);
   };
   try {
+    if (url.pathname.startsWith('/api/') && url.pathname !== '/api/health' && url.pathname !== '/api/stats' && url.pathname !== '/api/track') bump('api', url.pathname);
     if (req.method === 'GET' && url.pathname === '/api/health') return send(200, { ok: true, keySet: !!API_KEY, model: MODEL, races: RACES.length, rankingsBoards: (RANKINGS.boards || []).length });
+    if (req.method === 'GET' && url.pathname === '/api/stats') {
+      const today = hkToday();
+      return send(200, { ok: true, since: stats.startedAt, pageLoads: stats.pageLoads, endpoints: stats.endpoints, events: stats.events, today: Object.assign({ date: today }, stats.days[today] || { pageLoads: 0, endpoints: {}, events: {} }), days: stats.days });
+    }
+    if (req.method === 'POST' && url.pathname === '/api/track') {
+      try { const b = await readBody(req); if (b && TRACK_EVENTS.includes(String(b.event))) bump('event', String(b.event)); } catch (e) { /* fire-and-forget beacon: ignore bad bodies */ }
+      return send(200, { ok: true });
+    }
     if (req.method === 'GET' && url.pathname === '/api/races') return send(200, DATA, 'application/json; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/api/rankings') return send(200, RANKINGS, 'application/json; charset=utf-8');
     if (req.method === 'POST' && url.pathname === '/api/chat') return send(200, await handleChat(await readBody(req)));
@@ -228,6 +273,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/checklist') return send(200, await handleChecklist(await readBody(req)));
     if (req.method === 'GET') {
       if (url.pathname === '/' || url.pathname === '/index.html') {
+        bump('page');
         return send(200, require('./page'), 'text/html; charset=utf-8');
       }
       const rel = url.pathname.replace(/^\/+/, '');
