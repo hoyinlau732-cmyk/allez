@@ -341,7 +341,6 @@ var TYPE_ZH = { road: '路跑', trail: '越野跑', track: '田徑場', other: '
 var WD = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
 var RACES = [], shown = 0, PAGE = 30;
 var RACE_BY_KEY = {};
-var CHECKED_DATE = ''; // dataset-wide last-check date (YYYY年M月D日）, used on cards
 
 /* ---------- my list (browser-only storage, no sign-up) ---------- */
 var LIST_KEY = 'allez-list';
@@ -538,7 +537,7 @@ function card(r) {
       + (r.deep.sources && r.deep.sources.length ? '<div class="dsrc">來源：' + r.deep.sources.map(function (u, i) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">官方頁面 ' + (i + 1) + '</a>'; }).join(' · ') + '</div>' : '')
       + '</div>';
   }
-  var srcLine = '<div class="srcline">' + (r.sourceUrl ? '來源：<a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方頁面 ↗</a>' : '來源：主辦單位公布') + (CHECKED_DATE ? ' · 最後核對：' + esc(CHECKED_DATE) + '（全站核對日期）' : '') + '</div>';
+  var srcLine = '<div class="srcline">' + (r.sourceUrl ? '來源：<a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方頁面 ↗</a>' : '來源：主辦單位公布') + '</div>';
   var prompt = '';
   if (entOn && dd !== null && dd < 0) prompt = '<div class="promptline"><span>呢場已經完咗 — 你跑成點？</span><button class="btn btn-ink" data-cmttoggle="' + key + '">留低後感</button></div>';
   return '<div class="card" id="card-' + key + '">' + db + '<div class="card-main">'
@@ -1172,17 +1171,6 @@ function init(data) {
     document.getElementById('st-regions').textContent = Object.keys(regs).length;
     document.getElementById('st-sports').textContent = Object.keys(sps).length;
   }
-  var checkedTxt = fmtChecked(data.sourceLastCheckedAt);
-  if (data.sourceLastCheckedAt) {
-    var cd = new Date(data.sourceLastCheckedAt);
-    if (!isNaN(cd)) CHECKED_DATE = cd.getFullYear() + '年' + (cd.getMonth() + 1) + '月' + cd.getDate() + '日';
-  }
-  if (checkedTxt) {
-    var clEl = document.getElementById('checked-line');
-    if (clEl) clEl.innerHTML = '<span>資料最後核對：' + esc(checkedTxt) + ' · 每星期一自動重新核對</span>';
-    var flEl = document.getElementById('foot-last');
-    if (flEl) flEl.textContent = '最後核對：' + checkedTxt + ' · 每星期一自動重新核對';
-  }
   if (document.getElementById('toolbar')) {
   // sport chips
   var chipsHtml = '<button class="chip on" data-sport="">全部運動</button>';
@@ -1669,12 +1657,11 @@ const FOOTER = `  <footer>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">睇合作方案 →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">資料點樣核實、錯咗點處理：<a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">我哋點核實資料・更正記錄 →</a></div>
       </div>
-      <div class="src">資料來源：各賽事主辦單位官方頁面，每星期自動重新核對一次。未公布嘅資料會如實標明；球類聯賽多數係球隊制，冇個人報名。日期、費用同名額隨時可能改動 — 報名前以主辦單位最新公布為準。外幣費用嘅港幣數字係按 2026 年 12 月 13 日匯率估算（來源：exchangerate-api.com），實際收費以付款時為準。本站資料由人手核對同整理，只供參考之用。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>
+      <div class="src">資料嚟自各賽事主辦單位官方頁面；日期、費用同名額隨時可能改動，報名前以主辦單位最新公布為準。未公布嘅資料會如實標明。外幣費用嘅港幣數字係估算，實際收費以付款時為準。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>
     </div>
-    <div class="last" id="foot-last"></div>
   </footer>`;
 function page(o) {
   return head(o.title, o.page) + sitebar(o.active) + (o.hero || '')
-    + '<div class="wrap">\n  <div class="checked" id="checked-line"></div>\n' + o.body + FOOTER + '\n</div>\n<script>' + SCRIPT + '</script>\n</body>\n</html>';
+    + '<div class="wrap">\n' + o.body + FOOTER + '\n</div>\n<script>' + SCRIPT + '</script>\n</body>\n</html>';
 }
 module.exports = { CSS: CSS, SCRIPT: SCRIPT, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER };

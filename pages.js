@@ -52,8 +52,6 @@ const SEC_FIRST = `  <section class="sec" id="sec-first" style="margin-top:26px"
     <div class="sec-head"><h2>第一次比賽</h2><span class="line"></span></div>
     <p class="sec-sub">冇難明嘅用字，一步一步嚟。</p>
     <div class="first-panel">
-      <h3>先講一個真人真事</h3>
-      <p>整呢個網站嘅 Lau，細個係個肥仔，跑兩步就喘氣。一步一步跑落去，先發現最難嗰步唔係跑，係開始。而家佢係跑步教練 — 千里之行，始於足下。你睇緊呢頁，就係你嘅第一步。</p>
       <h3 style="margin-top:18px">第一次參賽會點？</h3>
       <ol class="first-steps">
         <li><strong>報名：</strong>去官方頁面填資料、俾錢，收好確認電郵。唔識報？賽事卡有「教我點報名」。</li>
