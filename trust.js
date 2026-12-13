@@ -6,6 +6,7 @@
 const pageHtml = require('./page');
 const m = pageHtml.match(/<style>[\s\S]*?<\/style>/);
 const STYLE = m ? m[0] : '';
+const SHELL = require('./shell');
 
 module.exports = `<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -19,6 +20,7 @@ module.exports = `<!DOCTYPE html>
 ${STYLE}
 </head>
 <body>
+${SHELL.sitebar('')}
 
 <header class="hero">
   <div class="wrap hero-in">
@@ -30,8 +32,8 @@ ${STYLE}
     </div>
     <nav class="hero-nav">
       <a href="/">← 返回首頁</a>
-      <a href="/#sec-races">賽事日曆</a>
-      <a href="/#sec-rankings">排名榜</a>
+      <a href="/races">賽事日曆</a>
+      <a href="/rankings">排名榜</a>
     </nav>
   </div>
 </header>

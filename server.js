@@ -374,6 +374,11 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/assistant') return send(200, await handleAssistant(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/compare') return send(200, await handleCompare(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/checklist') return send(200, await handleChecklist(await readBody(req)));
+    const PAGES = { '/races': 'races', '/beginner': 'beginner', '/match': 'match', '/deadlines': 'deadlines', '/rankings': 'rankings', '/my': 'my', '/calendar': 'calendar' };
+    if (req.method === 'GET' && PAGES[url.pathname]) {
+      bump('page');
+      return send(200, require('./pages')[PAGES[url.pathname]], 'text/html; charset=utf-8');
+    }
     if (req.method === 'GET' && url.pathname === '/partners') {
       bump('page');
       return send(200, require('./partners'), 'text/html; charset=utf-8');
@@ -385,7 +390,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET') {
       if (url.pathname === '/' || url.pathname === '/index.html') {
         bump('page');
-        return send(200, require('./page'), 'text/html; charset=utf-8');
+        return send(200, require('./pages').hub, 'text/html; charset=utf-8');
       }
       const rel = url.pathname.replace(/^\/+/, '');
       const file = path.join(PUBLIC_DIR, rel);
