@@ -453,7 +453,7 @@ module.exports = `<!DOCTYPE html>
 
   <section class="sec" id="sec-rankings">
     <div class="sec-head"><span class="sec-no fd">05</span><h2>排名榜</h2><span class="line"></span></div>
-    <p class="sec-sub">邊個跑得最快、咩時間先入到歷代百傑 — 我哋將官方排名同民間整理嘅長跑百傑放埋一齊，每個榜都列明來源同更新日期，人名成績照來源抄，唔會老作。</p>
+    <p class="sec-sub">想知邊個跑得最快、官方排名點排 — 我哋幫你集合官方同原作者嘅排名連結，每個榜都列明來源；名單同成績以來源網站為準，撳入去就睇到原文。</p>
     <div class="chips" id="rk-sports" style="margin-top:0"></div>
     <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">排名榜載入緊…</p></div>
   </section>
