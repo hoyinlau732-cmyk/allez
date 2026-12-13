@@ -54,6 +54,12 @@ module.exports = `<!DOCTYPE html>
   .hero-stats .lab { font-size: 12px; opacity: .5; letter-spacing: 1px; }
   .hero-stats .num { font-size: 30px; font-weight: 900; line-height: 1.15; }
   .hero-cd { border-top: 1px solid rgba(127,127,127,.25); margin-top: 28px; padding-top: 22px; display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
+  .hero-nav { border-top: 1px solid rgba(127,127,127,.25); margin-top: 22px; padding-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-nav a { color: var(--on-ink); text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 16px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; }
+  .hero-nav a:active { background: rgba(255,255,255,.12); }
+  .hero-nav a.hn-hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hn-new { font-size: 11px; background: #fff; color: var(--accent); border-radius: 4px; padding: 1px 5px; margin-left: 4px; vertical-align: 2px; }
+  .sec { scroll-margin-top: 14px; }
   .eyebrow { color: var(--accent-bright); text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
   .eyebrow .rdot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
   .cd-name { font-size: 24px; font-weight: 900; margin-top: 4px; }
@@ -251,6 +257,12 @@ module.exports = `<!DOCTYPE html>
         <div class="cd-sub">就截止，快啲報名</div>
       </div>
     </div>
+    <nav class="hero-nav">
+      <a href="#sec-races">賽事日曆</a>
+      <a href="#sec-countdown">截止倒數</a>
+      <a href="#sec-ai">個人篩選</a>
+      <a href="#sec-rankings" class="hn-hot">排名榜<span class="hn-new">新</span></a>
+    </nav>
   </div>
 </header>
 
