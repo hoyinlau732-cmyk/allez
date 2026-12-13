@@ -253,7 +253,17 @@
     "2026 年站已經截止報名；想玩下一屆，預早留意官網同 Garmin Run Club 公布。"
    ],
    "sourceUrl": "https://www.garmin.com.hk/event/2026/garmin-run/news.html",
-   "note": "大眾向品牌跑：有計時嘅 21K／10K，亦有唔計成績壓力嘅 3 公里家庭組。"
+   "note": "大眾向品牌跑：有計時嘅 21K／10K，亦有唔計成績壓力嘅 3 公里家庭組。",
+   "deep": {
+    "cert": "田總認可賽事（田總賽事時間表列明）；Garmin 官網原文：21 公里及 10 公里「已申請成為田總認可賽事」",
+    "elevation": null,
+    "weather": null,
+    "qualify": null,
+    "sources": [
+     "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
+     "https://www.garmin.com.hk/event/2026/garmin-run/route.html"
+    ]
+   }
   },
   {
    "sourceKey": "hkfa-premier-youth-league-2026-27",
@@ -369,7 +379,17 @@
     "按章程指示報名同交費，保留確認訊息；賽前再確認領取號碼布同起步安排。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": "田總時間表列出嘅慈善跑；地點同截止日期以聯合國兒童基金會公布為準。"
+   "note": "田總時間表列出嘅慈善跑；地點同截止日期以聯合國兒童基金會公布為準。",
+   "deep": {
+    "cert": "專業賽事獲 AIMS 認證，並獲田總支持（UNICEF 香港官方新聞稿）；田總賽事時間表列為認可賽事",
+    "elevation": null,
+    "weather": null,
+    "qualify": "10 公里挑戰組：最佳時間 1:10:00 以內；10 公里第 1 組：1:10:01 或以上（官方分組準則）。半馬、5K、3K 未有公布資格時間",
+    "sources": [
+     "https://www.unicef.org.hk/en/news/latest_news/UNICEF_Charity_Run_HERO_RUN_Kicks_Off/",
+     "https://run.unicef.org.hk/powerun/en/event-info/race-information"
+    ]
+   }
   },
   {
    "sourceKey": "hkgsa-open-water-series-3-2027",
@@ -430,7 +450,16 @@
     "比賽日帶身份證登記"
    ],
    "sourceUrl": "https://hyrox.com/event/hyrox-hong-kong/",
-   "note": "狀態變更：原儲存為closed，官網賽事頁現顯示Buy Tickets，即重新有票／仍在售票；賽期為1月7至10日共4日，非單日。"
+   "note": "狀態變更：原儲存為closed，官網賽事頁現顯示Buy Tickets，即重新有票／仍在售票；賽期為1月7至10日共4日，非單日。",
+   "deep": {
+    "cert": null,
+    "elevation": null,
+    "weather": null,
+    "qualify": "參賽未有成績門檻（購票參賽）；Pro 組別部分年齡組別設有世界錦標賽資格名額（官方賽事頁）",
+    "sources": [
+     "https://hyrox.com/event/hyrox-hong-kong/"
+    ]
+   }
   },
   {
    "sourceKey": "vietnam-highlands-utmb-2027",
@@ -487,7 +516,17 @@
     "報名確認後，留意田總公布嘅賽程表同出場名單，確認自己嘅項目同時間。"
    ],
    "sourceUrl": "https://hkaaa.com/en/comp_details.php?id=301",
-   "note": "章程及報名表已於 2026 年 12 月 8 日刊於田總網站，截止日期以章程為準。"
+   "note": "章程及報名表已於 2026 年 12 月 8 日刊於田總網站，截止日期以章程為準。",
+   "deep": {
+    "cert": "田總認可賽事（田總賽事時間表）；只有田總註冊運動員嘅成績先獲香港排名及紀錄認可（賽事規例第 6 條）",
+    "elevation": null,
+    "weather": null,
+    "qualify": "參賽者必須為 2026 或 2027 年田總註冊運動員並提供註冊編號；未有公布最低參賽標準，名額按 2026 年賽季最佳成績優先選取（賽事規例第 6–7 條）",
+    "sources": [
+     "https://hkaaa.com/uploadfile/refid_15524.pdf",
+     "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72"
+    ]
+   }
   },
   {
    "sourceKey": "kaohsiung-marathon-2027",
@@ -769,7 +808,17 @@
     "賽前按大會安排領取跑手包，比賽日帶號碼布同計時晶片到起點。"
    ],
    "sourceUrl": "https://www.hkmarathon.com/zh-hant/message-from-the-chairman",
-   "note": "今屆名額 78,000；半馬名額增至 29,000。"
+   "note": "今屆名額 78,000；半馬名額增至 29,000。",
+   "deep": {
+    "cert": "2026 屆獲世界田聯金標路跑賽事認證及 AIMS 認證（官方參賽者手冊）；2027 屆官方暫未有明文公布標籤等級",
+    "elevation": null,
+    "weather": null,
+    "qualify": "挑戰組達標時間已公布（2027 條款及細則），按年齡組別分級：全馬男子 3:07:00–4:28:30／女子 3:37:00–5:38:00；半馬男子 1:30:00–2:09:30／女子 1:42:00–2:42:30；10 公里男子 0:41:00–0:58:00／女子 0:46:30–1:12:00。須於 2025-01-01 至 2026-08-31 期間在認可賽事以 Net Time 做到 — 去排名榜「差幾多」計數機揀返你嘅年齡組別慢慢對。",
+    "sources": [
+     "https://s3hkm.fringebackerevents.com/hkaaa/aws-schkm/media/filer_public/93/0c/930c2a1d-6a78-4b2a-a2c3-6e9193838fef/schkm2027-tnc-v2.pdf",
+     "https://resources.hkmarathon.com/file/SCHKM2026_Runner's Guide_Marathon_FINAL_v3.pdf"
+    ]
+   }
   },
   {
    "sourceKey": "hkba-league-2026-playoffs",
@@ -1022,7 +1071,17 @@
     "抽唔中可以考慮慈善名額（HK$5,180），以官網公布為準。"
    ],
    "sourceUrl": "https://hk100ultra.com/entry/",
-   "note": null
+   "note": null,
+   "deep": {
+    "cert": null,
+    "elevation": "總爬升 5,142 米（100 公里組；官方 The Grand Sam 頁）",
+    "weather": null,
+    "qualify": "抽籤制報名（官方 Entry 頁：所有組別必須經抽籤報名），未有公布達標時間",
+    "sources": [
+     "https://hk100ultra.com/the-grand-sam/",
+     "https://hk100ultra.com/entry/"
+    ]
+   }
   },
   {
    "sourceKey": "arc-of-attrition-2027",
@@ -1284,7 +1343,17 @@
     "報名確認後，留意田總公布嘅賽程表同出場名單，確認自己嘅項目同時間。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": null
+   "note": null,
+   "deep": {
+    "cert": "田總認可賽事（田總 2027 賽事時間表列明）",
+    "elevation": null,
+    "weather": null,
+    "qualify": "須以田總屬會或學體會會員學校為單位報名（田總本地田徑賽事通則）；未有公布最低參賽標準，名額超出時按申報成績優次選取",
+    "sources": [
+     "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
+     "https://hkaaa.com/uploader/upload/file/1749784623.pdf"
+    ]
+   }
   },
   {
    "sourceKey": "run-with-love-2027",
@@ -1312,7 +1381,17 @@
     "按章程指示報名同交費，保留確認訊息；賽前再確認領取號碼布同起步安排。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": "田總認可賽事。"
+   "note": "田總認可賽事。",
+   "deep": {
+    "cert": "田總認可賽事（田總賽事時間表列明；賽事官網標示 10 公里組為田總認可賽事）",
+    "elevation": null,
+    "weather": null,
+    "qualify": "未有成績門檻；年齡限制：10 公里個人挑戰賽須於比賽當日年滿 16 歲（官網活動詳情頁，該頁標示「稍後更新」，以官方最新公布為準）",
+    "sources": [
+     "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
+     "https://www.runwithlove.org.hk/zh-hant/event_details/"
+    ]
+   }
   },
   {
    "sourceKey": "miami-marathon-2027",
@@ -1710,7 +1789,17 @@
     "截止日期 2026 年 12 月 19 日，或額滿即止 — 報名前再上官網確認係咪仲接受報名。"
    ],
    "sourceUrl": "http://www.tcaa.com.hk/51tcaaoac/",
-   "note": "公開組及 U20／U18 成績獲田總認可作香港排名；比賽時間 08:30–20:00。"
+   "note": "公開組及 U20／U18 成績獲田總認可作香港排名；比賽時間 08:30–20:00。",
+   "deep": {
+    "cert": "公開／U20／U18 組別獲田總評定為認可賽事，成績可列入香港排名 — 報名時必須填妥田總運動員註冊編號；每項賽事至少 3 人／隊出賽先獲認可（賽事章程）",
+    "elevation": null,
+    "weather": null,
+    "qualify": "未有公布參賽標準或屬會要求 — 章程寫明凡愛好田徑運動者均可參加",
+    "sources": [
+     "http://www.tcaa.com.hk/51tcaaoac/",
+     "https://drive.google.com/file/d/1rJ72ExtMqwOnLBnxeLiNVmt8X8-veHjz/view?usp=sharing"
+    ]
+   }
   },
   {
    "sourceKey": "im703-amdavad-2027",
@@ -1769,7 +1858,16 @@
     "比賽日按起步時間到場"
    ],
    "sourceUrl": "https://www.streetathon.com/en/registration_overseas.php",
-   "note": "更新：STREETATHON Sprint Series賽事，2027年2月14日舉行，官方報名頁確認開放報名；官方頁面未有列明地點及截止日期，故兩項留空。"
+   "note": "更新：STREETATHON Sprint Series賽事，2027年2月14日舉行，官方報名頁確認開放報名；官方頁面未有列明地點及截止日期，故兩項留空。",
+   "deep": {
+    "cert": null,
+    "elevation": null,
+    "weather": null,
+    "qualify": null,
+    "sources": [
+     "https://www.streetathon.com/en/nr_eventinfo.php"
+    ]
+   }
   },
   {
    "sourceKey": "austin-marathon-2027",
@@ -1854,7 +1952,17 @@
     "報名確認後，留意田總公布嘅賽程表同出場名單，確認自己嘅項目同時間。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": null
+   "note": null,
+   "deep": {
+    "cert": "田總認可賽事（田總 2027 賽事時間表列明）",
+    "elevation": null,
+    "weather": null,
+    "qualify": "須以田總屬會或學體會會員學校為單位報名（田總本地田徑賽事通則）；未有公布最低參賽標準，名額超出時按申報成績優次選取",
+    "sources": [
+     "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
+     "https://hkaaa.com/uploader/upload/file/1749784623.pdf"
+    ]
+   }
   },
   {
    "sourceKey": "challenge-wanaka-2027",
@@ -1910,7 +2018,18 @@
     "按章程指示報名同交費，保留確認訊息；賽前再確認領取號碼布同起步安排。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": "AIMS 認可賽事。"
+   "note": "AIMS 認可賽事。",
+   "deep": {
+    "cert": "AIMS 認證賽道（AVOHK 官網：全馬賽道獲 AIMS 認證、賽事為 AIMS 成員；田總賽事時間表亦標示為 AIMS 認可賽事）",
+    "elevation": null,
+    "weather": null,
+    "qualify": null,
+    "sources": [
+     "https://avohk.org/index.php/china-coast/",
+     "https://avohk.org/index.php/ccm_courses/",
+     "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72"
+    ]
+   }
   },
   {
    "sourceKey": "kyoto-marathon-2027",
@@ -2079,7 +2198,16 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://triathlon.com.hk/en/event/detail/3350",
-   "note": null
+   "note": null,
+   "deep": {
+    "cert": null,
+    "elevation": null,
+    "weather": null,
+    "qualify": null,
+    "sources": [
+     "https://triathlon.com.hk/en/event/detail/3350"
+    ]
+   }
   },
   {
    "sourceKey": "napoli-half-2027",
@@ -2446,7 +2574,17 @@
     "按章程指示報名同交費，保留確認訊息；賽前再確認領取號碼布同起步安排。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": null
+   "note": null,
+   "deep": {
+    "cert": null,
+    "elevation": null,
+    "weather": null,
+    "qualify": null,
+    "sources": [
+     "https://www.hkmarathonpro.com/",
+     "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72"
+    ]
+   }
   },
   {
    "sourceKey": "tokyo-marathon-2027",
@@ -2672,7 +2810,17 @@
     "報名確認後，留意田總公布嘅賽程表同出場名單，確認自己嘅項目同時間。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": null
+   "note": null,
+   "deep": {
+    "cert": "田總認可賽事（田總 2027 賽事時間表列明）",
+    "elevation": null,
+    "weather": null,
+    "qualify": "須以田總屬會或學體會會員學校為單位報名（田總本地田徑賽事通則）；未有公布最低參賽標準，名額超出時按申報成績優次選取",
+    "sources": [
+     "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
+     "https://hkaaa.com/uploader/upload/file/1749784623.pdf"
+    ]
+   }
   },
   {
    "sourceKey": "nagoya-womens-marathon-2027",
@@ -3746,7 +3894,17 @@
     "報名確認後，留意田總公布嘅賽程表同出場名單，確認自己嘅項目同時間。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": null
+   "note": null,
+   "deep": {
+    "cert": null,
+    "elevation": null,
+    "weather": null,
+    "qualify": "須以田總屬會或學體會會員學校為單位報名（田總本地田徑賽事通則）；未有公布最低參賽標準，名額超出時按申報成績優次選取",
+    "sources": [
+     "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
+     "https://hkaaa.com/uploader/upload/file/1749784623.pdf"
+    ]
+   }
   },
   {
    "sourceKey": "ttra-sky-hunter-2027",
@@ -4064,7 +4222,17 @@
     "比賽日按起步時間到場"
    ],
    "sourceUrl": "https://www.streetathon.com/en/registration_overseas.php",
-   "note": "更新：STREETATHON Sprint Series賽事，2027年4月18日舉行，官方報名頁確認開放報名；官方頁面未有列明地點及截止日期，故兩項留空。"
+   "note": "更新：STREETATHON Sprint Series賽事，2027年4月18日舉行，官方報名頁確認開放報名；官方頁面未有列明地點及截止日期，故兩項留空。",
+   "deep": {
+    "cert": null,
+    "elevation": null,
+    "weather": null,
+    "qualify": "7km Elite 組未有公布成績門檻（官方報名頁只列年齡限制：個人組 12–75 歲）",
+    "sources": [
+     "https://streetathon.com/en/ir_eventinfo.php",
+     "https://www.streetathon.com/en/registration.php"
+    ]
+   }
   },
   {
    "sourceKey": "im703-valencia-2027",
@@ -4850,7 +5018,16 @@
     "報名確認後，留意田總公布嘅賽程表同出場名單，確認自己嘅項目同時間。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": "賽期包括訓練時段（以田總公布為準）。"
+   "note": "賽期包括訓練時段（以田總公布為準）。",
+   "deep": {
+    "cert": null,
+    "elevation": null,
+    "weather": null,
+    "qualify": null,
+    "sources": [
+     "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72"
+    ]
+   }
   },
   {
    "sourceKey": "helsinki-marathon-2027",
@@ -5895,7 +6072,16 @@
     "留意世錦賽官方公布賽程"
    ],
    "sourceUrl": "https://hyrox.com/event/puma-hyrox-world-championships-hong-kong/",
-   "note": "更新：2027世錦賽首次落户亞太區香港，6月10至13日於亞洲國際博覽館舉行，資格制非公開售票。"
+   "note": "更新：2027世錦賽首次落户亞太區香港，6月10至13日於亞洲國際博覽館舉行，資格制非公開售票。",
+   "deep": {
+    "cert": null,
+    "elevation": null,
+    "weather": null,
+    "qualify": "邀請制：只有全球頂尖 0.5% HYROX 運動員合資格並獲邀請；每場 HYROX 賽事每個年齡組別只有 1 個世錦賽名額（經 PRO 及 Doubles Mixed 組別產生，60 歲以上組別經 OPEN 組別）；獲邀後須於 48 小時內接受並完成付款（官方世錦賽頁）",
+    "sources": [
+     "https://hyrox.com/event/puma-hyrox-world-championships-hong-kong/"
+    ]
+   }
   },
   {
    "sourceKey": "trail-100-andorra-2027",

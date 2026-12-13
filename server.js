@@ -24,8 +24,8 @@ const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 // service redeploys or restarts — they measure usage since the current
 // deploy, which is what the 3-day review cycle needs.
 const STATS_FILE = path.join(__dirname, 'stats.json');
-const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite'];
-let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, days: {} };
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click'];
+let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, outbound: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
   if (loaded && typeof loaded === 'object') stats = Object.assign(stats, loaded);
@@ -47,6 +47,11 @@ function bump(bucket, name) {
     if (bucket === 'page') { stats.pageLoads++; d.pageLoads++; }
     else if (bucket === 'api') { stats.endpoints[name] = (stats.endpoints[name] || 0) + 1; d.endpoints[name] = (d.endpoints[name] || 0) + 1; }
     else if (bucket === 'event') { stats.events[name] = (stats.events[name] || 0) + 1; d.events[name] = (d.events[name] || 0) + 1; }
+    else if (bucket === 'outbound') {
+      if (!stats.outbound) stats.outbound = {};
+      if (!d.outbound) d.outbound = {};
+      stats.outbound[name] = (stats.outbound[name] || 0) + 1; d.outbound[name] = (d.outbound[name] || 0) + 1;
+    }
     const keys = Object.keys(stats.days).sort();
     while (keys.length > 90) { delete stats.days[keys.shift()]; }
     statsDirty = true;
@@ -64,6 +69,10 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
 // individual comments can be removed later (no moderation UI in v1).
 const COMMENTS_FILE = path.join(__dirname, 'comments.json');
 const COMMENT_TAGS = ['完賽', 'PB', '第一次參賽', '志願者'];
+// Optional self-reported finish-time band, shown beside the commenter's name
+// so star ratings carry the reviewer's level as context. Free text is never
+// accepted — only these fixed bands.
+const COMMENT_BANDS = ['全馬 3 小時內', '全馬 3–4 小時', '全馬 4–5 小時', '全馬 5 小時以上', '半馬 2 小時內', '半馬 2 小時以上', '10K 1 小時內', '10K 1 小時以上', '其他距離／項目', '唔方便講'];
 let commentsStore = { comments: [] };
 try {
   const loadedC = JSON.parse(fs.readFileSync(COMMENTS_FILE, 'utf8'));
@@ -84,7 +93,7 @@ function stripUrls(s) {
 }
 // simple in-memory rate limit: at most one comment per 10s per client
 const commentLastPost = new Map();
-function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, text: c.text, ts: c.ts, rating: c.rating || 0 }; }
+function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, band: c.band || '', text: c.text, ts: c.ts, rating: c.rating || 0 }; }
 function handleCommentsGet(url) {
   const raceId = String(url.searchParams.get('raceId') || '');
   if (!byKey.has(raceId)) return { error: 'race not found' };
@@ -107,11 +116,13 @@ function handleCommentsPost(body, req) {
   const rating = Number(body.rating);
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { error: '請俾個 1–5 星評分' };
   const tagRaw = String(body.tag || '').trim();
+  const bandRaw = String(body.band || '').trim();
   const comment = {
     id: 'c' + now.toString(36) + Math.random().toString(36).slice(2, 7),
     raceId,
     name,
     tag: COMMENT_TAGS.includes(tagRaw) ? tagRaw : '',
+    band: COMMENT_BANDS.includes(bandRaw) ? bandRaw : '',
     text,
     rating,
     ts: now,
@@ -155,6 +166,12 @@ function raceLine(r, withGuide) {
     '獎金：' + (r.prizeNote || '官方未有公布'),
   ];
   if (r.certNote) parts.push('認證：' + r.certNote);
+  if (r.deep) {
+    if (r.deep.cert) parts.push('深度資料・認證：' + r.deep.cert);
+    if (r.deep.elevation) parts.push('深度資料・爬升：' + r.deep.elevation);
+    if (r.deep.weather) parts.push('深度資料・往年氣溫：' + r.deep.weather);
+    if (r.deep.qualify) parts.push('深度資料・達標線：' + r.deep.qualify);
+  }
   if (r.note) parts.push('備註：' + r.note);
   if (withGuide && Array.isArray(r.guideSteps) && r.guideSteps.length) {
     parts.push('報名步驟：\n' + r.guideSteps.map((s, i) => (i + 1) + '. ' + s).join('\n'));
@@ -334,10 +351,17 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/health') return send(200, { ok: true, keySet: !!API_KEY, model: MODEL, races: RACES.length, rankingsBoards: (RANKINGS.boards || []).length });
     if (req.method === 'GET' && url.pathname === '/api/stats') {
       const today = hkToday();
-      return send(200, { ok: true, since: stats.startedAt, pageLoads: stats.pageLoads, endpoints: stats.endpoints, events: stats.events, today: Object.assign({ date: today }, stats.days[today] || { pageLoads: 0, endpoints: {}, events: {} }), days: stats.days });
+      return send(200, { ok: true, since: stats.startedAt, pageLoads: stats.pageLoads, endpoints: stats.endpoints, events: stats.events, outbound: stats.outbound || {}, today: Object.assign({ date: today }, stats.days[today] || { pageLoads: 0, endpoints: {}, events: {} }), days: stats.days });
     }
     if (req.method === 'POST' && url.pathname === '/api/track') {
-      try { const b = await readBody(req); if (b && TRACK_EVENTS.includes(String(b.event))) bump('event', String(b.event)); } catch (e) { /* fire-and-forget beacon: ignore bad bodies */ }
+      try {
+        const b = await readBody(req);
+        if (b && TRACK_EVENTS.includes(String(b.event))) {
+          bump('event', String(b.event));
+          // per-race outbound entry clicks: only for real race keys
+          if (String(b.event) === 'outbound_entry' && b.race && byKey.has(String(b.race))) bump('outbound', String(b.race));
+        }
+      } catch (e) { /* fire-and-forget beacon: ignore bad bodies */ }
       return send(200, { ok: true });
     }
     if (req.method === 'GET' && url.pathname === '/api/races') return send(200, DATA, 'application/json; charset=utf-8');
@@ -353,6 +377,10 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/partners') {
       bump('page');
       return send(200, require('./partners'), 'text/html; charset=utf-8');
+    }
+    if (req.method === 'GET' && url.pathname === '/trust') {
+      bump('page');
+      return send(200, require('./trust'), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET') {
       if (url.pathname === '/' || url.pathname === '/index.html') {
