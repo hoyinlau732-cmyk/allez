@@ -24,7 +24,7 @@ const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 // service redeploys or restarts — they measure usage since the current
 // deploy, which is what the 3-day review cycle needs.
 const STATS_FILE = path.join(__dirname, 'stats.json');
-const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment'];
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package'];
 let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));

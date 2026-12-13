@@ -74,6 +74,7 @@ module.exports = `<!DOCTYPE html>
   .btn-ink { background: var(--ink); color: var(--on-ink); padding: 8px 16px; font-size: 13.5px; }
   .btn-line { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); padding: 8px 16px; font-size: 13.5px; }
   .btn-line:disabled { opacity: .55; cursor: wait; }
+  .btn-pkg { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); padding: 8px 16px; font-size: 13.5px; }
 
   /* ---------- checked line ---------- */
   .checked { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 0 2px; color: var(--dim); font-size: 13px; }
@@ -284,6 +285,7 @@ module.exports = `<!DOCTYPE html>
       <a href="#sec-countdown">截止倒數</a>
       <a href="#sec-ai">個人篩選</a>
       <a href="#sec-rankings" class="hn-hot">排名榜<span class="hn-new">新</span></a>
+      <a href="#sec-partners">主辦方合作</a>
     </nav>
   </div>
 </header>
@@ -456,12 +458,33 @@ module.exports = `<!DOCTYPE html>
     <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">排名榜載入緊…</p></div>
   </section>
 
+  <section class="sec" id="sec-partners">
+    <div class="sec-head"><span class="sec-no fd">06</span><h2>主辦方合作</h2><span class="line"></span></div>
+    <p style="font-size:19px;font-weight:900;line-height:1.45">同 ALLEZ 合作 — 把你的比賽，帶到啱嘅跑手面前。</p>
+    <p class="sec-sub" style="margin-top:6px">我哋唔止列出你嘅比賽，仲會幫你將名額配對俾真係合資格、真係想跑嘅人。</p>
+    <div class="howgrid">
+      <div class="howcard"><h3>精準參賽者</h3><p>按年齡、資格、PB 同預算配對，唔亂推 — 嚟到嘅都係啱你場比賽嘅人。</p></div>
+      <div class="howcard"><h3>截止倒數與重點曝光</h3><p>你嘅比賽會喺日曆、截止倒數同個人篩選推介入面俾跑手見到，唔使自己逐個渠道宣傳。</p></div>
+      <div class="howcard"><h3>真人參賽後感</h3><p>跑手賽後喺賽事頁留低後感，好口碑慢慢累積，變成下一屆最好嘅宣傳。</p></div>
+      <div class="howcard"><h3>一個窗口搞掂</h3><p>名額、查詢、出發前跟進，一個聯絡點處理晒，唔使逐個跑手回覆。</p></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <p style="font-size:15px"><strong>合作核心 — 保證名額：</strong>主辦方預留一批名額，我哋負責配對同出發前跟進；合作條款以正式協議為準。</p>
+      <p style="font-size:15px;margin-top:10px"><strong>一站式 Package：</strong>比賽名額 ＋ 賽前訓練班（專業教練團隊帶操）＋ 酒店與行程。資源嚟自我哋嘅合作伙伴 Sportiverse 運動旅遊平台，同持牌旅行社 Holication Travel Limited（牌照 354708），訂房同行程安排合規有保障 — 跑手買嘅唔止一個名額，係成趟比賽旅程。</p>
+      <p style="font-size:13.5px;color:var(--dim);margin-top:10px">適合邊啲主辦方：海外賽事想吸香港跑手 ・ 本地賽事想填滿冷門組別 ・ 新賽事想要第一批口碑。</p>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-red" href="https://wa.me/85267960300" target="_blank" rel="noopener">WhatsApp 傾合作 ↗</a>
+        <a class="btn btn-line" href="https://instagram.com/allez.sport" target="_blank" rel="noopener">@allez.sport 私訊我哋</a>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="foot">
       <div>
         <div class="wm fd">ALLEZ<span style="color:var(--accent)">.</span></div>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽，一站睇晒。</div>
-        <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="https://instagram.com/allez.sport" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">@allez.sport 私訊我哋</a></div>
+        <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="#sec-partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">睇合作方案 →</a></div>
       </div>
       <div class="src">資料來源：各賽事主辦單位官方頁面，每星期自動重新核對一次。未公布嘅資料會如實標明；球類聯賽多數係球隊制，冇個人報名。日期、費用同名額隨時可能改動 — 報名前以主辦單位最新公布為準。本站資料由人手核對同整理，只供參考之用。© 2026 ALLEZ。</div>
     </div>
@@ -585,6 +608,7 @@ function card(r) {
     + '<button class="btn btn-ink" data-guide="' + key + '">教我點報名</button>'
     + '<button class="btn btn-line" data-asktoggle="' + key + '">問吓我哋</button>'
     + '<button class="btn btn-line" data-cmttoggle="' + key + '">參賽後感</button>'
+    + (r.region && r.region !== 'hong_kong' ? '<a class="btn btn-pkg" href="https://sportiversehk.com" target="_blank" rel="noopener" data-pkg="' + key + '">參賽 Package：名額＋酒店＋訓練 ↗</a>' : '')
     + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">官方詳情 ↗</a>' : '')
     + '</div></div></div>';
 }
@@ -695,6 +719,8 @@ function bindCardButtons() {
     el.style.display = show ? 'block' : 'none';
     if (show && !el.getAttribute('data-loaded')) { el.setAttribute('data-loaded', '1'); loadComments(key); }
   };
+  var pk = document.querySelectorAll('[data-pkg]');
+  for (var q2 = 0; q2 < pk.length; q2++) pk[q2].addEventListener('click', function () { track('click_package'); });
   var ps = document.querySelectorAll('[data-cmtpost]');
   for (var n = 0; n < ps.length; n++) ps[n].onclick = function () {
     var key = this.getAttribute('data-cmtpost');
@@ -1177,6 +1203,16 @@ try {
       for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { track('view_rankings'); rkObs.disconnect(); }
     }, { threshold: 0.15 });
     rkObs.observe(rkSec);
+  }
+} catch (e) {}
+// count a partners view once per page load, when the section scrolls into view
+try {
+  var ptSec = document.getElementById('sec-partners');
+  if (ptSec && 'IntersectionObserver' in window) {
+    var ptObs = new IntersectionObserver(function (entries) {
+      for (var j = 0; j < entries.length; j++) if (entries[j].isIntersecting) { track('view_partners'); ptObs.disconnect(); }
+    }, { threshold: 0.15 });
+    ptObs.observe(ptSec);
   }
 } catch (e) {}
 </script>
