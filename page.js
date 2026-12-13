@@ -59,6 +59,26 @@ module.exports = `<!DOCTYPE html>
   .hero-nav a:active { background: rgba(255,255,255,.12); }
   .hero-nav a.hn-hot { background: var(--accent); border-color: var(--accent); color: #fff; }
   .hn-new { font-size: 11px; background: #fff; color: var(--accent); border-radius: 4px; padding: 1px 5px; margin-left: 4px; vertical-align: 2px; }
+  /* ---------- hero doors ---------- */
+  .doors { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 26px; }
+  @media (min-width: 768px) { .doors { grid-template-columns: 1fr 1fr 1fr; } }
+  .door { display: block; text-decoration: none; color: var(--on-ink); border: 1px solid rgba(127,127,127,.45); border-radius: var(--radius); padding: 16px 18px; background: rgba(127,127,127,.10); }
+  .door:active { background: rgba(127,127,127,.22); }
+  .door .dt { font-size: 19px; font-weight: 900; }
+  .door .ds { font-size: 13px; opacity: .72; margin-top: 3px; }
+  .door .go { color: var(--accent-bright); font-weight: 800; font-size: 13px; margin-top: 8px; display: inline-block; }
+  /* ---------- first race (beginner) ---------- */
+  .first-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 20px; }
+  @media (min-width: 640px) { .first-panel { padding: 24px; } }
+  .first-panel h3 { font-size: 17px; font-weight: 900; margin-bottom: 8px; }
+  .first-panel p { font-size: 14.5px; }
+  .first-steps { margin: 8px 0 0 20px; font-size: 14.5px; }
+  .first-steps li { margin-bottom: 7px; }
+  .first-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .first-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .first-row .nm { font-weight: 800; font-size: 15px; }
+  .first-row .meta { color: var(--dim); font-size: 12.5px; }
+  .first-row .lk { margin-left: auto; }
   .sec { scroll-margin-top: 14px; }
   .eyebrow { color: var(--accent-bright); text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
   .eyebrow .rdot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
@@ -287,18 +307,42 @@ module.exports = `<!DOCTYPE html>
         <div class="cd-sub">就截止，快啲報名</div>
       </div>
     </div>
+    <div class="doors">
+      <a class="door" href="#sec-first" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">未跑過都唔使驚 — 睇吓第一次參賽係點，同有邊啲比賽啱新手試。</div><span class="go">由呢度開始 →</span></a>
+      <a class="door" href="#sec-races" data-door="regular"><div class="dt">跑開步，幫我揀場</div><div class="ds">今季香港精選已經排好，撳入去慢慢揀，或者用個人篩選幫你對。</div><span class="go">睇精選賽事 →</span></a>
+      <a class="door" href="#sec-rankings" data-door="elite"><div class="dt">我追成績</div><div class="ds">香港同各地嘅排名榜集合晒喺一頁，撳入去睇邊個跑得最快。</div><span class="go">去排名榜 →</span></a>
+    </div>
     <nav class="hero-nav">
       <a href="#sec-races">賽事日曆</a>
       <a href="#sec-countdown">截止倒數</a>
       <a href="#sec-ai">個人篩選</a>
       <a href="#sec-rankings" class="hn-hot">排名榜<span class="hn-new">新</span></a>
-      <a href="#sec-partners">主辦方合作</a>
     </nav>
   </div>
 </header>
 
 <div class="wrap">
   <div class="checked" id="checked-line"></div>
+
+  <section class="sec" id="sec-first" style="margin-top:26px">
+    <div class="sec-head"><h2>第一次比賽</h2><span class="line"></span></div>
+    <p class="sec-sub">未參加過比賽？呢一區係俾你嘅 — 冇難明嘅用字，冇壓力，一步一步嚟。</p>
+    <div class="first-panel">
+      <h3>先講一個真人真事</h3>
+      <p>整呢個網站嘅 Lau，細個嗰陣係個肥仔，跑兩步就喘氣。後嚟佢一步一步跑落去，先發現最難嗰步唔係跑，係開始。而家佢係一個跑步教練，佢成日記住一句：千里之行，始於足下。你而家睇緊呢一頁，就係你嘅第一步。</p>
+      <h3 style="margin-top:18px">第一次參賽會點？</h3>
+      <ol class="first-steps">
+        <li><strong>報名：</strong>去官方頁面填資料、俾錢，收好確認電郵就得。唔識報唔緊要 — 每張賽事卡都有「教我點報名」，一步一步教你。</li>
+        <li><strong>賽前幾日：</strong>主辦單位會通知你去邊度攞號碼布（比賽日扣喺衫上面、寫住你號碼嗰塊布）。前一晚執好衫、褲、鞋同號碼布，早啲瞓。</li>
+        <li><strong>比賽朝早：</strong>早少少到會場，先去寄袋處放低隨身物品，熱吓身，再去起點等開跑。</li>
+        <li><strong>跑嗰陣：</strong>跟自己節奏，攰就慢落嚟行吓都得，冇人會笑你。沿途有水站，唔使自己孭水。行到返終點，一樣有完賽牌。</li>
+        <li><strong>完賽之後：</strong>攞完賽牌，返嚟呢度留低你嘅後感，幫吓下一個第一次嘅人。</li>
+      </ol>
+      <h3 style="margin-top:18px">啱新手試嘅比賽</h3>
+      <p style="font-size:13.5px;color:var(--dim)">全部係喺香港舉行、距離比較短、仲未截止報名嘅賽事，日子近嗰啲排先。寫住「待公佈」嗰啲即係報名未開始，留意住官方消息就得。</p>
+      <div class="first-list" id="first-list"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
+    </div>
+  </section>
 
   <div class="toolbar" id="toolbar">
     <div class="tb-row1">
@@ -338,8 +382,8 @@ module.exports = `<!DOCTYPE html>
   </div>
 
   <section class="sec" id="sec-races">
-    <div class="sec-head"><span class="sec-no fd">01</span><h2>賽事</h2><span class="line"></span><span class="view-toggle"><button class="vbtn on" id="view-card">卡片</button><button class="vbtn" id="view-compact">緊湊</button></span></div>
-    <p class="sec-sub">賽事資料會持續更新，最新消息以主辦方官方公佈為準。</p>
+    <div class="sec-head"><span class="sec-no fd">01</span><h2 id="races-title">今季香港精選</h2><span class="line"></span><span class="view-toggle"><button class="vbtn on" id="mode-curated">精選</button><button class="vbtn" id="mode-all">全部賽事</button><button class="vbtn on" id="view-card">卡片</button><button class="vbtn" id="view-compact">緊湊</button></span></div>
+    <p class="sec-sub" id="races-sub">未來三個月、仲可以報名嘅香港賽事，日子近嗰啲排先。想睇其他地區，或者用篩選慢慢揀，撳上面「全部賽事」。</p>
     <div class="grid" id="grid"></div>
     <div class="empty" id="grid-empty" style="display:none">冇符合篩選嘅賽事，試吓放寬條件或者清除篩選。</div>
     <div class="more"><button class="btn btn-line" id="more-btn" style="display:none;padding:11px 22px">顯示更多</button></div>
@@ -467,33 +511,12 @@ module.exports = `<!DOCTYPE html>
     <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">排名榜載入緊…</p></div>
   </section>
 
-  <section class="sec" id="sec-partners">
-    <div class="sec-head"><span class="sec-no fd">06</span><h2>主辦方合作</h2><span class="line"></span></div>
-    <p style="font-size:19px;font-weight:900;line-height:1.45">同 ALLEZ 合作 — 把你的比賽，帶到啱嘅跑手面前。</p>
-    <p class="sec-sub" style="margin-top:6px">我哋唔止列出你嘅比賽，仲會幫你將名額配對俾真係合資格、真係想跑嘅人。</p>
-    <div class="howgrid">
-      <div class="howcard"><h3>精準參賽者</h3><p>按年齡、資格、PB 同預算配對，唔亂推 — 嚟到嘅都係啱你場比賽嘅人。</p></div>
-      <div class="howcard"><h3>截止倒數與重點曝光</h3><p>你嘅比賽會喺日曆、截止倒數同個人篩選推介入面俾跑手見到，唔使自己逐個渠道宣傳。</p></div>
-      <div class="howcard"><h3>真人參賽後感</h3><p>跑手賽後喺賽事頁留低後感，好口碑慢慢累積，變成下一屆最好嘅宣傳。</p></div>
-      <div class="howcard"><h3>一個窗口搞掂</h3><p>名額、查詢、出發前跟進，一個聯絡點處理晒，唔使逐個跑手回覆。</p></div>
-    </div>
-    <div class="panel" style="margin-top:14px">
-      <p style="font-size:15px"><strong>合作核心 — 名額安排：</strong>我哋會同主辦方爭取同商議預留一批參賽名額，由我哋負責配對同出發前跟進；名額數目同一切安排以正式合作協議為準。</p>
-      <p style="font-size:15px;margin-top:10px"><strong>一站式 Package：</strong>比賽名額 ＋ 賽前訓練班（專業教練團隊帶操）＋ 酒店與行程。資源嚟自我哋嘅合作伙伴 Sportiverse 運動旅遊平台，同持牌旅行社 Holication Travel Limited（牌照 354708），訂房同行程安排合規有保障 — 跑手買嘅唔止一個名額，係成趟比賽旅程。</p>
-      <p style="font-size:13.5px;color:var(--dim);margin-top:10px">適合邊啲主辦方：海外賽事想吸香港跑手 ・ 本地賽事想填滿冷門組別 ・ 新賽事想要第一批口碑。</p>
-      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-red" href="https://wa.me/85267960300" target="_blank" rel="noopener">WhatsApp 傾合作 ↗</a>
-        <a class="btn btn-line" href="https://instagram.com/allez.sport" target="_blank" rel="noopener">@allez.sport 私訊我哋</a>
-      </div>
-    </div>
-  </section>
-
   <footer>
     <div class="foot">
       <div>
         <div class="wm fd">ALLEZ<span style="color:var(--accent)">.</span></div>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽，一站睇晒。</div>
-        <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="#sec-partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">睇合作方案 →</a></div>
+        <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">睇合作方案 →</a></div>
       </div>
       <div class="src">資料來源：各賽事主辦單位官方頁面，每星期自動重新核對一次。未公布嘅資料會如實標明；球類聯賽多數係球隊制，冇個人報名。日期、費用同名額隨時可能改動 — 報名前以主辦單位最新公布為準。本站資料由人手核對同整理，只供參考之用。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>
     </div>
@@ -511,6 +534,15 @@ var TYPE_ZH = { road: '路跑', trail: '越野跑', track: '田徑場', other: '
 var WD = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
 var RACES = [], shown = 0, PAGE = 30;
 var F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: true, method: '' };
+// Default list mode: 'curated' shows 今季香港精選 (Hong Kong, next 90 days,
+// entry not closed). Any active filter, or the 全部賽事 toggle, switches to
+// the full catalogue — no capability is removed, only the default changes.
+var MODE = 'curated';
+function isCurated(r) {
+  if (r.region !== 'hong_kong' || !r.startDate || r.entryStatus === 'closed') return false;
+  var dd = daysToDate(r.startDate);
+  return dd !== null && dd >= 0 && dd <= 90;
+}
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function fmtAnswer(t) { return esc(t).split(NL).join('<br>'); }
@@ -624,7 +656,7 @@ function card(r) {
 }
 
 function filtered() {
-  return RACES.filter(function (r) {
+  var list = RACES.filter(function (r) {
     if (F.sport && r.sport !== F.sport) return false;
     if (F.leisure && !isLeisure(r)) return false;
     if (F.region && r.region !== F.region) return false;
@@ -637,6 +669,8 @@ function filtered() {
     if (dsel.length && !r._dist.some(function (bk) { return F.dist[bk]; })) return false;
     return true;
   });
+  if (MODE === 'curated' && !filtersActive()) return list.filter(isCurated);
+  return list;
 }
 function filtersActive() {
   var dsel = Object.keys(F.dist).some(function (k) { return F.dist[k]; });
@@ -681,7 +715,16 @@ function render(reset) {
   bindCardButtons();
 }
 function scrollToList() { document.getElementById('toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-function applyFilter(scroll) { track('use_filters'); render(true); if (scroll) scrollToList(); }
+function setModeUI(m) {
+  MODE = m;
+  document.getElementById('mode-curated').classList.toggle('on', m === 'curated');
+  document.getElementById('mode-all').classList.toggle('on', m === 'all');
+  document.getElementById('races-title').textContent = m === 'curated' ? '今季香港精選' : '賽事';
+  document.getElementById('races-sub').textContent = m === 'curated'
+    ? '未來三個月、仲可以報名嘅香港賽事，日子近嗰啲排先。想睇其他地區，或者用篩選慢慢揀，撳上面「全部賽事」。'
+    : '賽事資料會持續更新，最新消息以主辦方官方公佈為準。';
+}
+function applyFilter(scroll) { track('use_filters'); if (MODE === 'curated' && filtersActive()) setModeUI('all'); render(true); if (scroll) scrollToList(); }
 
 function fmtCmtDate(ts) { var d = new Date(ts); if (isNaN(d)) return ''; return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
 function starsStr(n) { var s = ''; for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆'; return s; }
@@ -774,6 +817,28 @@ function bindCardButtons() {
   };
 }
 
+// Beginner list for the 第一次比賽 section: Hong Kong running races with a
+// short-distance option (歡樂跑／短途／10K buckets from the race data itself),
+// entry not closed, soonest first. Status is shown with the usual badge so
+// 待公佈 (entry not yet open) is never dressed up as open.
+function renderFirst() {
+  var el = document.getElementById('first-list');
+  if (!el) return;
+  var list = RACES.filter(function (r) {
+    if (r.region !== 'hong_kong' || r.entryStatus === 'closed' || !r.startDate) return false;
+    var dd = daysToDate(r.startDate);
+    if (dd === null || dd < 0) return false;
+    return r._dist.indexOf('short') >= 0 || r._dist.indexOf('10k') >= 0;
+  }).slice(0, 6);
+  if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">暫時未有啱新手試嘅香港比賽，遲啲返嚟睇吓，或者去下面嘅賽事日曆慢慢揀。</p>'; return; }
+  el.innerHTML = list.map(function (r) {
+    var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(r.venue) : '') + (r.eventsNote ? ' · ' + esc(r.eventsNote) : '');
+    return '<div class="first-row"><div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">' + meta + '</div></div>'
+      + statusBadge(r)
+      + (r.sourceUrl ? '<a class="btn btn-line lk" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">官方詳情 ↗</a>' : '')
+      + '</div>';
+  }).join('');
+}
 function renderCountdown() {
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var ups = RACES.filter(function (r) { return r.entryDeadline && r.entryStatus !== 'closed' && daysTo(r.entryDeadline) !== null && daysTo(r.entryDeadline) >= 0; })
@@ -1023,6 +1088,7 @@ function init(data) {
   document.getElementById('view-compact').addEventListener('click', function () { track('view_compact_toggle'); setView('compact'); });
   document.getElementById('tb-clear').addEventListener('click', function () {
     F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: true, method: '' };
+    setModeUI('curated');
     document.getElementById('f-region').value = '';
     document.getElementById('f-type').value = '';
     document.getElementById('f-month').value = '';
@@ -1039,6 +1105,13 @@ function init(data) {
   });
   document.getElementById('more-btn').addEventListener('click', function () { render(false); });
   document.getElementById('cd-all').addEventListener('click', function () { document.getElementById('sec-races').scrollIntoView({ behavior: 'smooth' }); });
+  // curated / full-catalogue mode toggle
+  document.getElementById('mode-curated').addEventListener('click', function () { setModeUI('curated'); render(true); });
+  document.getElementById('mode-all').addEventListener('click', function () { setModeUI('all'); render(true); });
+  // hero doors: count which door visitors take (aggregate counts only)
+  var doorEls = document.querySelectorAll('[data-door]');
+  for (var dr = 0; dr < doorEls.length; dr++) doorEls[dr].addEventListener('click', function () { track('door_' + this.getAttribute('data-door')); });
+  renderFirst();
   // compare + checklist selects
   var opts = RACES.map(function (r) { return '<option value="' + esc(r.sourceKey) + '">' + esc((r.startDate || '待定') + ' · ' + (r.nameZh || r.nameEn || '')) + '</option>'; }).join('');
   document.getElementById('cmp-a').innerHTML = opts;
@@ -1235,16 +1308,6 @@ try {
       for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { track('view_rankings'); rkObs.disconnect(); }
     }, { threshold: 0.15 });
     rkObs.observe(rkSec);
-  }
-} catch (e) {}
-// count a partners view once per page load, when the section scrolls into view
-try {
-  var ptSec = document.getElementById('sec-partners');
-  if (ptSec && 'IntersectionObserver' in window) {
-    var ptObs = new IntersectionObserver(function (entries) {
-      for (var j = 0; j < entries.length; j++) if (entries[j].isIntersecting) { track('view_partners'); ptObs.disconnect(); }
-    }, { threshold: 0.15 });
-    ptObs.observe(ptSec);
   }
 } catch (e) {}
 </script>
