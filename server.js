@@ -84,13 +84,15 @@ function stripUrls(s) {
 }
 // simple in-memory rate limit: at most one comment per 10s per client
 const commentLastPost = new Map();
-function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, text: c.text, ts: c.ts }; }
+function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, text: c.text, ts: c.ts, rating: c.rating || 0 }; }
 function handleCommentsGet(url) {
   const raceId = String(url.searchParams.get('raceId') || '');
   if (!byKey.has(raceId)) return { error: 'race not found' };
-  const list = commentsStore.comments.filter(c => c.raceId === raceId)
-    .sort((a, b) => b.ts - a.ts).slice(0, 100).map(publicComment);
-  return { comments: list };
+  const all = commentsStore.comments.filter(c => c.raceId === raceId);
+  const rated = all.filter(c => Number.isInteger(c.rating) && c.rating >= 1 && c.rating <= 5);
+  const ratingAvg = rated.length ? Math.round((rated.reduce((s, c) => s + c.rating, 0) / rated.length) * 10) / 10 : 0;
+  const list = all.sort((a, b) => b.ts - a.ts).slice(0, 100).map(publicComment);
+  return { comments: list, ratingAvg, ratingCount: rated.length };
 }
 function handleCommentsPost(body, req) {
   const raceId = String(body.raceId || '');
@@ -102,6 +104,8 @@ function handleCommentsPost(body, req) {
   if (!text) return { error: '請寫低你嘅後感' };
   if (text.length > 300) return { error: '後感最長 300 字' };
   const name = stripUrls(body.name).replace(/\s+/g, ' ').trim().slice(0, 30) || '跑手';
+  const rating = Number(body.rating);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { error: '請俾個 1–5 星評分' };
   const tagRaw = String(body.tag || '').trim();
   const comment = {
     id: 'c' + now.toString(36) + Math.random().toString(36).slice(2, 7),
@@ -109,6 +113,7 @@ function handleCommentsPost(body, req) {
     name,
     tag: COMMENT_TAGS.includes(tagRaw) ? tagRaw : '',
     text,
+    rating,
     ts: now,
   };
   commentsStore.comments.push(comment);

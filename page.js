@@ -184,6 +184,13 @@ module.exports = `<!DOCTYPE html>
   .cmtform .rowin select { flex: 0 1 150px; width: auto; }
   .cmtform .hint { font-size: 12px; color: var(--dim); }
   .cmt-msg { font-size: 13px; color: var(--dim); }
+  .cmt .stars { color: var(--accent); font-size: 12.5px; letter-spacing: 1px; }
+  .cmt-avg { font-size: 13px; color: var(--dim); padding: 2px 0 8px; }
+  .cmt-avg .stars { color: var(--accent); letter-spacing: 1px; }
+  .starpick { display: flex; gap: 2px; align-items: center; }
+  .starpick .lbl { font-size: 12.5px; color: var(--dim); margin-right: 4px; }
+  .starpick button { background: none; border: none; font-size: 22px; line-height: 1; cursor: pointer; color: var(--border); padding: 2px; font-family: inherit; }
+  .starpick button.on { color: var(--accent); }
   .more { text-align: center; margin-top: 22px; }
 
   /* ---------- list view toggle + compact view ---------- */
@@ -332,6 +339,7 @@ module.exports = `<!DOCTYPE html>
 
   <section class="sec" id="sec-races">
     <div class="sec-head"><span class="sec-no fd">01</span><h2>賽事</h2><span class="line"></span><span class="view-toggle"><button class="vbtn on" id="view-card">卡片</button><button class="vbtn" id="view-compact">緊湊</button></span></div>
+    <p class="sec-sub">賽事資料會持續更新，最新消息以主辦方官方公佈為準。</p>
     <div class="grid" id="grid"></div>
     <div class="empty" id="grid-empty" style="display:none">冇符合篩選嘅賽事，試吓放寬條件或者清除篩選。</div>
     <div class="more"><button class="btn btn-line" id="more-btn" style="display:none;padding:11px 22px">顯示更多</button></div>
@@ -454,6 +462,7 @@ module.exports = `<!DOCTYPE html>
   <section class="sec" id="sec-rankings">
     <div class="sec-head"><span class="sec-no fd">05</span><h2>排名榜</h2><span class="line"></span></div>
     <p class="sec-sub">想知邊個跑得最快、官方排名點排 — 我哋幫你集合官方同原作者嘅排名連結，每個榜都列明來源；名單同成績以來源網站為準，撳入去就睇到原文。</p>
+    <p class="sec-sub" style="margin-top:6px">排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源；賽事資料會持續更新，最新消息以主辦方官方公佈為準。</p>
     <div class="chips" id="rk-sports" style="margin-top:0"></div>
     <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">排名榜載入緊…</p></div>
   </section>
@@ -469,7 +478,7 @@ module.exports = `<!DOCTYPE html>
       <div class="howcard"><h3>一個窗口搞掂</h3><p>名額、查詢、出發前跟進，一個聯絡點處理晒，唔使逐個跑手回覆。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
-      <p style="font-size:15px"><strong>合作核心 — 保證名額：</strong>主辦方預留一批名額，我哋負責配對同出發前跟進；合作條款以正式協議為準。</p>
+      <p style="font-size:15px"><strong>合作核心 — 名額安排：</strong>我哋會同主辦方爭取同商議預留一批參賽名額，由我哋負責配對同出發前跟進；名額數目同一切安排以正式合作協議為準。</p>
       <p style="font-size:15px;margin-top:10px"><strong>一站式 Package：</strong>比賽名額 ＋ 賽前訓練班（專業教練團隊帶操）＋ 酒店與行程。資源嚟自我哋嘅合作伙伴 Sportiverse 運動旅遊平台，同持牌旅行社 Holication Travel Limited（牌照 354708），訂房同行程安排合規有保障 — 跑手買嘅唔止一個名額，係成趟比賽旅程。</p>
       <p style="font-size:13.5px;color:var(--dim);margin-top:10px">適合邊啲主辦方：海外賽事想吸香港跑手 ・ 本地賽事想填滿冷門組別 ・ 新賽事想要第一批口碑。</p>
       <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
@@ -486,7 +495,7 @@ module.exports = `<!DOCTYPE html>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽，一站睇晒。</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="#sec-partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">睇合作方案 →</a></div>
       </div>
-      <div class="src">資料來源：各賽事主辦單位官方頁面，每星期自動重新核對一次。未公布嘅資料會如實標明；球類聯賽多數係球隊制，冇個人報名。日期、費用同名額隨時可能改動 — 報名前以主辦單位最新公布為準。本站資料由人手核對同整理，只供參考之用。© 2026 ALLEZ。</div>
+      <div class="src">資料來源：各賽事主辦單位官方頁面，每星期自動重新核對一次。未公布嘅資料會如實標明；球類聯賽多數係球隊制，冇個人報名。日期、費用同名額隨時可能改動 — 報名前以主辦單位最新公布為準。本站資料由人手核對同整理，只供參考之用。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>
     </div>
     <div class="last" id="foot-last"></div>
   </footer>
@@ -601,9 +610,10 @@ function card(r) {
     + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問吓呢場比賽（例如：外國人報唔報到？）"><button class="btn btn-red" data-ask="' + key + '">問吓</button></div><div class="askans" id="askans-' + key + '"></div></div>'
     + '<div class="cmtbox" id="cmt-' + key + '"><div id="cmtlist-' + key + '"><div class="cmt-empty">載入緊…</div></div>'
     + '<div class="cmtform"><div class="rowin"><input id="cmtname-' + key + '" maxlength="30" placeholder="你嘅名（唔填就顯示「跑手」）"><select id="cmttag-' + key + '"><option value="">標籤（可選）</option><option>完賽</option><option>PB</option><option>第一次參賽</option><option>志願者</option></select></div>'
+    + '<div class="starpick" id="cmtstars-' + key + '" data-val="0"><span class="lbl">整體評分（必填）</span>' + starBtns(key) + '</div>'
     + '<textarea id="cmttext-' + key + '" maxlength="300" placeholder="跑過呢場？寫低你嘅後感，幫吓之後參賽嘅人…"></textarea>'
     + '<div class="rowin"><button class="btn btn-red" data-cmtpost="' + key + '">留低後感</button><span class="cmt-msg" id="cmtmsg-' + key + '"></span></div>'
-    + '<div class="hint">後感會即時公開，唔使開戶口；請唔好貼連結或者個人資料。</div></div></div>'
+    + '<div class="hint">寫後感小標準：講返路線、補給、氣氛同值唔值得再跑；唔好人身攻擊、粗口或者貼連結。後感會即時公開，唔使開戶口；請唔好貼個人資料。</div></div></div>'
     + '<div class="card-actions">'
     + '<button class="btn btn-ink" data-guide="' + key + '">教我點報名</button>'
     + '<button class="btn btn-line" data-asktoggle="' + key + '">問吓我哋</button>'
@@ -674,9 +684,12 @@ function scrollToList() { document.getElementById('toolbar').scrollIntoView({ be
 function applyFilter(scroll) { track('use_filters'); render(true); if (scroll) scrollToList(); }
 
 function fmtCmtDate(ts) { var d = new Date(ts); if (isNaN(d)) return ''; return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+function starsStr(n) { var s = ''; for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆'; return s; }
+function starBtns(key) { var s = ''; for (var i = 1; i <= 5; i++) s += '<button type="button" data-star="' + i + '" data-starkey="' + key + '" aria-label="' + i + ' 星">★</button>'; return s; }
 function cmtHtml(c) {
   return '<div class="cmt"><div class="meta"><span class="nm">' + esc(c.name) + '</span>'
     + (c.tag ? '<span class="tag">' + esc(c.tag) + '</span>' : '')
+    + (c.rating ? '<span class="stars">' + starsStr(c.rating) + '</span>' : '')
     + '<span>' + fmtCmtDate(c.ts) + '</span></div><div class="tx">' + esc(c.text) + '</div></div>';
 }
 function loadComments(key) {
@@ -684,7 +697,8 @@ function loadComments(key) {
   if (!list) return;
   fetch('/api/comments?raceId=' + encodeURIComponent(key)).then(function (r) { return r.json(); }).then(function (d) {
     if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">仲未有人留後感 — 跑過呢場？做第一個。</div>'; return; }
-    list.innerHTML = d.comments.map(cmtHtml).join('');
+    var avgHtml = (d.ratingCount && d.ratingAvg) ? '<div class="cmt-avg">跑手評分 <span class="stars">' + starsStr(Math.round(d.ratingAvg)) + '</span> ' + Number(d.ratingAvg).toFixed(1) + ' / 5（' + d.ratingCount + ' 個評分）</div>' : '';
+    list.innerHTML = avgHtml + d.comments.map(cmtHtml).join('');
   }).catch(function () { list.innerHTML = '<div class="cmt-empty">後感暫時載入唔到，請遲啲再試。</div>'; });
 }
 
@@ -721,17 +735,35 @@ function bindCardButtons() {
   };
   var pk = document.querySelectorAll('[data-pkg]');
   for (var q2 = 0; q2 < pk.length; q2++) pk[q2].addEventListener('click', function () { track('click_package'); });
+  var sb = document.querySelectorAll('[data-star]');
+  for (var s2 = 0; s2 < sb.length; s2++) sb[s2].onclick = function () {
+    var k2 = this.getAttribute('data-starkey');
+    var v2 = parseInt(this.getAttribute('data-star'), 10);
+    var box = document.getElementById('cmtstars-' + k2);
+    if (!box) return;
+    box.setAttribute('data-val', String(v2));
+    var btns = box.querySelectorAll('[data-star]');
+    for (var b2 = 0; b2 < btns.length; b2++) btns[b2].className = parseInt(btns[b2].getAttribute('data-star'), 10) <= v2 ? 'on' : '';
+  };
   var ps = document.querySelectorAll('[data-cmtpost]');
   for (var n = 0; n < ps.length; n++) ps[n].onclick = function () {
     var key = this.getAttribute('data-cmtpost');
     var name = document.getElementById('cmtname-' + key).value;
     var tag = document.getElementById('cmttag-' + key).value;
     var text = document.getElementById('cmttext-' + key).value;
+    var starBox = document.getElementById('cmtstars-' + key);
+    var rating = starBox ? parseInt(starBox.getAttribute('data-val') || '0', 10) : 0;
     var msg = document.getElementById('cmtmsg-' + key);
     var btn = this;
+    if (!rating) { msg.textContent = '俾個 1–5 星評分先啦。'; return; }
     if (!text.trim()) { msg.textContent = '寫低一句後感先啦。'; return; }
     btn.disabled = true; msg.textContent = '刊登緊…';
-    post('/api/comments', { raceId: key, name: name, tag: tag, text: text }).then(function (d) {
+    post('/api/comments', { raceId: key, name: name, tag: tag, text: text, rating: rating }).then(function (d) {
+      btn.disabled = false;
+      if (d.error) { msg.textContent = d.error; return; }
+      msg.textContent = '多謝你嘅後感！';
+      document.getElementById('cmttext-' + key).value = '';
+      if (starBox) { starBox.setAttribute('data-val', '0'); var sbtns = starBox.querySelectorAll('[data-star]'); for (var r2 = 0; r2 < sbtns.length; r2++) sbtns[r2].className = ''; }
       btn.disabled = false;
       if (d.error) { msg.textContent = d.error; return; }
       msg.textContent = '多謝你嘅後感！';
