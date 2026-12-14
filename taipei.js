@@ -116,11 +116,14 @@ function intlSection() {
 
 function twAthleteRow(a) {
   const sb = a.sb2026 ? '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">今季最佳 ' + esc(a.sb2026) + '</div>' : '';
-  return '<div style="display:flex;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--border)">'
+  // pbNote is the public footnote from the data file (e.g. gun time vs chip
+  // time for 周庭印） — rendered visibly under the athlete's stat row.
+  const note = a.pbNote ? '<div style="font-size:var(--fs-2);color:var(--dim);padding:0 0 11px">註：' + esc(a.pbNote) + '</div>' : '';
+  return '<div style="border-top:1px solid var(--border)"><div style="display:flex;gap:10px;align-items:baseline;padding:11px 0 ' + (a.pbNote ? '0' : '11px') + '">'
     + '<div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><strong style="font-size:var(--fs-3)">' + esc(a.nameZh || a.name) + '</strong>'
     + '<span style="font-size:var(--fs-1);color:var(--dim)">' + esc(a.name) + '</span></div>' + sb + '</div>'
     + '<div style="text-align:right"><div style="font-weight:800;font-size:var(--fs-4)">' + esc(a.marathonPB) + '</div>'
-    + '<div style="font-size:var(--fs-1);color:var(--dim)">個人最佳</div></div></div>';
+    + '<div style="font-size:var(--fs-1);color:var(--dim)">個人最佳</div></div></div>' + note + '</div>';
 }
 
 function buildBody() {
