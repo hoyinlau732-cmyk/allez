@@ -24,7 +24,7 @@ const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 // service redeploys or restarts — they measure usage since the current
 // deploy, which is what the 3-day review cycle needs.
 const STATS_FILE = path.join(__dirname, 'stats.json');
-const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'reminder_prompt', 'reminder_signup'];
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe'];
 let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, outbound: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
@@ -148,7 +148,7 @@ function stripUrls(s) {
 }
 // simple in-memory rate limit: at most one comment per 10s per client
 const commentLastPost = new Map();
-function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, band: c.band || '', text: c.text, ts: c.ts, rating: c.rating || 0 }; }
+function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, band: c.band || '', text: c.text, ts: c.ts, rating: c.rating || 0, subs: c.subs || null, photo: c.photo || '' }; }
 function handleCommentsGet(url) {
   const raceId = String(url.searchParams.get('raceId') || '');
   if (!byKey.has(raceId)) return { error: 'race not found' };
@@ -156,7 +156,12 @@ function handleCommentsGet(url) {
   const rated = all.filter(c => Number.isInteger(c.rating) && c.rating >= 1 && c.rating <= 5);
   const ratingAvg = rated.length ? Math.round((rated.reduce((s, c) => s + c.rating, 0) / rated.length) * 10) / 10 : 0;
   const list = all.sort((a, b) => b.ts - a.ts).slice(0, 100).map(publicComment);
-  return { comments: list, ratingAvg, ratingCount: rated.length };
+  const subAvg = {};
+  ['course', 'water', 'bags', 'transport'].forEach(f => {
+    const vals = all.map(c => (c.subs && Number.isInteger(c.subs[f]) && c.subs[f] >= 1 && c.subs[f] <= 5) ? c.subs[f] : null).filter(v => v !== null);
+    subAvg[f] = { avg: vals.length ? Math.round((vals.reduce((s, v) => s + v, 0) / vals.length) * 10) / 10 : 0, count: vals.length };
+  });
+  return { comments: list, ratingAvg, ratingCount: rated.length, subAvg };
 }
 function handleCommentsPost(body, req) {
   const raceId = String(body.raceId || '');
@@ -172,6 +177,19 @@ function handleCommentsPost(body, req) {
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { error: '請俾個 1–5 星評分' };
   const tagRaw = String(body.tag || '').trim();
   const bandRaw = String(body.band || '').trim();
+  const subsRaw = (body.subs && typeof body.subs === 'object') ? body.subs : {};
+  const subs = {};
+  ['course', 'water', 'bags', 'transport'].forEach(f => {
+    const v = Number(subsRaw[f]);
+    if (Number.isInteger(v) && v >= 1 && v <= 5) subs[f] = v;
+  });
+  let photo = '';
+  const photoRaw = String(body.photo || '');
+  if (photoRaw) {
+    if (body.photoConsent !== true) return { error: '上載相片要剔授權格，授權我哋使用先得。' };
+    if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photoRaw) || photoRaw.length > 700000) return { error: '張相格式或者大小唔啱，試吓另一張。' };
+    photo = photoRaw;
+  }
   const comment = {
     id: 'c' + now.toString(36) + Math.random().toString(36).slice(2, 7),
     raceId,
@@ -180,6 +198,8 @@ function handleCommentsPost(body, req) {
     band: COMMENT_BANDS.includes(bandRaw) ? bandRaw : '',
     text,
     rating,
+    subs: Object.keys(subs).length ? subs : null,
+    photo,
     ts: now,
   };
   commentsStore.comments.push(comment);
@@ -188,6 +208,34 @@ function handleCommentsPost(body, req) {
   commentLastPost.set(clientKey, now);
   markCommentsDirty();
   return { ok: true, comment: publicComment(comment) };
+}
+
+function icsEsc(s) { return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+function svgEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function ogSvg(r) {
+  const title = r ? (r.nameZh || r.nameEn || '') : '全世界比賽，一站睇晒';
+  const sub = r ? [r.dateLabel || r.startDate || '日期待公佈', r.venue || '', r.entryDeadline ? '截止 ' + r.entryDeadline : ''].filter(Boolean).join(' · ') : '截止倒數 · 報名教學 · 參賽後感';
+  const t = title.length > 20 ? title.slice(0, 20) + '…' : title;
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">'
+    + '<rect width="1200" height="630" fill="#10130e"/><rect width="1200" height="10" fill="#d92323"/>'
+    + '<text x="56" y="120" font-family="Archivo, sans-serif" font-size="72" font-weight="900" fill="#f5f7f1">ALLEZ<tspan fill="#d92323">.</tspan></text>'
+    + '<text x="56" y="300" font-family="sans-serif" font-size="52" font-weight="900" fill="#f5f7f1">' + svgEsc(t) + '</text>'
+    + '<text x="56" y="380" font-family="sans-serif" font-size="30" fill="#c9cdc2">' + svgEsc(sub) + '</text>'
+    + '<text x="56" y="560" font-family="Archivo, sans-serif" font-size="28" font-weight="700" fill="#ff6b64">allez-kc43.onrender.com</text></svg>';
+}
+function raceLanding(r) {
+  const shell = require('./shell');
+  const name = r.nameZh || r.nameEn || '';
+  const ogImg = 'https://allez-kc43.onrender.com/og/race/' + encodeURIComponent(r.sourceKey) + '.svg';
+  const meta = '<meta property="og:type" content="website"><meta property="og:site_name" content="ALLEZ">'
+    + '<meta property="og:title" content="ALLEZ — ' + svgEsc(name) + '">'
+    + '<meta property="og:description" content="' + svgEsc([r.dateLabel || r.startDate || '日期待公佈', r.venue || '', r.entryDeadline ? '報名截止 ' + r.entryDeadline : ''].filter(Boolean).join(' · ')) + '">'
+    + '<meta property="og:image" content="' + ogImg + '"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' + ogImg + '">';
+  const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + svgEsc(name) + '</h2><span class="line"></span></div>'
+    + '<p class="sec-sub">' + svgEsc([r.dateLabel || r.startDate || '日期待公佈', r.venue || '', r.organiser || ''].filter(Boolean).join(' · ')) + '</p>'
+    + '<div class="panel"><p style="font-size:15px">' + (r.entryDeadline ? '報名截止：<strong>' + svgEsc(r.entryDeadline) + '</strong>。' : '報名截止日期待公佈。') + '完整資料、報名教學同參賽後感喺賽事頁。</p>'
+    + '<div style="margin-top:14px"><a class="btn btn-red" href="/races?cmt=' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none">去賽事頁睇詳情 →</a></div></div></section>';
+  return shell.page({ title: 'ALLEZ — ' + name, page: 'race', active: 'races', body }).replace('</title>', '</title>\n' + meta);
 }
 
 async function deepseek(messages, { temperature = 0.4, maxTokens = 3000 } = {}) {
@@ -435,6 +483,39 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/assistant') return send(200, await handleAssistant(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/compare') return send(200, await handleCompare(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/checklist') return send(200, await handleChecklist(await readBody(req)));
+    if (req.method === 'GET' && url.pathname === '/og.svg') return send(200, ogSvg(null), 'image/svg+xml; charset=utf-8');
+    if (req.method === 'GET' && url.pathname.startsWith('/og/race/')) {
+      const r0 = byKey.get(decodeURIComponent(url.pathname.slice('/og/race/'.length).replace(/\.svg$/, '')));
+      if (!r0) return send(404, { error: 'not found' });
+      return send(200, ogSvg(r0), 'image/svg+xml; charset=utf-8');
+    }
+    if (req.method === 'GET' && url.pathname.startsWith('/race/')) {
+      const r1 = byKey.get(decodeURIComponent(url.pathname.slice('/race/'.length)));
+      if (!r1) return send(404, { error: 'not found' });
+      bump('page');
+      return send(200, raceLanding(r1), 'text/html; charset=utf-8');
+    }
+    if (req.method === 'GET' && url.pathname === '/api/deadlines.ics') {
+      const keysParam = String(url.searchParams.get('keys') || '').split(',').map(s => s.trim()).filter(Boolean);
+      const targets = keysParam.length ? keysParam.map(k => byKey.get(k)).filter(Boolean) : RACES;
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const dstr = d => d.replace(/-/g, '');
+      const nextDay = d => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + 1); return x.toISOString().slice(0, 10); };
+      const evs = [];
+      targets.forEach(r => {
+        if (!r.entryDeadline || r.entryStatus === 'closed') return;
+        evs.push(['BEGIN:VEVENT', 'UID:' + r.sourceKey + '-deadline@allez', 'DTSTAMP:' + stamp,
+          'DTSTART;VALUE=DATE:' + dstr(r.entryDeadline), 'DTEND;VALUE=DATE:' + dstr(nextDay(r.entryDeadline)),
+          'SUMMARY:' + icsEsc((r.nameZh || r.nameEn || '') + '（報名截止）'),
+          'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc((r.nameZh || r.nameEn || '') + ' 7 日後截止'), 'TRIGGER:-P7D', 'END:VALARM',
+          'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc((r.nameZh || r.nameEn || '') + ' 聽日截止'), 'TRIGGER:-P1D', 'END:VALARM',
+          'END:VEVENT'].join('\r\n'));
+      });
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ALLEZ//deadlines//ZH', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:ALLEZ 報名截止'].concat(evs, ['END:VCALENDAR']).join('\r\n') + '\r\n';
+      res.writeHead(200, { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'attachment; filename="allez-deadlines.ics"' });
+      res.end(ics);
+      return;
+    }
     const PAGES = { '/races': 'races', '/beginner': 'beginner', '/match': 'match', '/deadlines': 'deadlines', '/rankings': 'rankings', '/my': 'my', '/calendar': 'calendar' };
     if (req.method === 'GET' && PAGES[url.pathname]) {
       bump('page');

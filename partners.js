@@ -14,6 +14,12 @@ module.exports = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALLEZ — 主辦方合作</title>
+<meta name="description" content="ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法同參賽後感，一站睇晒。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ALLEZ">
+<meta property="og:image" content="https://allez-kc43.onrender.com/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allez-kc43.onrender.com/og.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">

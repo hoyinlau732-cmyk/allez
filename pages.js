@@ -87,6 +87,15 @@ const TOOLBAR = `  <div class="toolbar" id="toolbar">
       <button class="tb-clear" id="tb-clear">✕ 清除篩選</button>
     </div>
     <div id="filter-body">
+    <div class="searchrow"><input id="f-search" type="search" placeholder="搜尋賽事名、地點、主辦 — 打錯少少都搵到" autocomplete="off"></div>
+    <div class="chips" id="chips-quick">
+      <span class="tb-label">熱門</span>
+      <button class="chip" data-quick="half">半馬</button>
+      <button class="chip" data-quick="full">全馬</button>
+      <button class="chip" data-quick="10k">10K</button>
+      <button class="chip" data-quick="trail">越野</button>
+      <button class="chip" data-quick="relay">接力</button>
+    </div>
     <div class="chips" id="chips"></div>
     <div class="chips" id="chips-dist">
       <span class="tb-label">距離</span>
@@ -126,6 +135,7 @@ const SEC_COUNTDOWN = `  <section class="sec" id="sec-countdown">
     <div class="sec-head"><h2>截止倒數</h2><span class="line"></span></div>
     <p class="sec-sub">最趕嗰啲排先。</p>
     <div class="cd-list" id="cd-list"></div>
+    <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 入你嘅行事曆，每場截止前 7 日同前 1 日都會提醒你。</p></div>
   </section>`;
 const SEC_AI = `  <section class="sec" id="sec-ai">
     <div class="sec-head"><h2>個人篩選</h2><span class="line"></span></div>
@@ -173,10 +183,21 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
             <div class="fitem"><label>鞋碼（選填）</label><input id="p-shoe" placeholder="例如：US 9／UK 8／27cm"></div>
             <div class="fitem"><label>飲食／恢復習慣（選填）</label><input id="p-diet" placeholder="例如：食齋／賽後鍾意拉筋按摩"></div>
           </div>
+          <div class="fitem" style="margin-top:10px"><label>想唔想我哋幫你搵教練／跑班？（選填）</label>
+            <div class="chips" style="margin-top:4px"><button type="button" class="chip" id="p-coach-yes">想</button><button type="button" class="chip" id="p-coach-no">唔使</button></div>
+            <div id="p-coach-fields" style="display:none;margin-top:8px">
+              <div class="fgrid">
+                <div class="fitem"><label>邊區方便？</label><input id="p-coach-area" placeholder="例如：港島東／沙田／觀塘"></div>
+                <div class="fitem"><label>目標係咩？</label><input id="p-coach-goal" placeholder="例如：完成第一個半馬／10K 入 50 分"></div>
+              </div>
+            </div>
+            <div class="note">資料只存喺你部裝置；我哋只會記低「有人想搵教練」呢個不記名數字，用嚟睇需求。</div>
+          </div>
         </div>
         <div style="margin-top:14px"><button class="btn btn-red" id="p-btn">即刻幫我揀</button></div>
       </div>
       <div class="answer" id="p-answer"></div>
+      <div id="p-share"></div>
     </div>
     <div class="panel">
       <div class="tabs">

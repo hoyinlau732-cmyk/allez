@@ -29,7 +29,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.honolulumarathon.org/get-ready/how-to-enter/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "penang-bridge-marathon-2026",
@@ -57,7 +60,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.penangmarathon.gov.my",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "nara-marathon-2026",
@@ -85,7 +91,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.nara-marathon.jp/lang/en/guidelines.html",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "mt-fuji-international-marathon-2026",
@@ -113,7 +122,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://en.mtfujimarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "taipei-marathon-2026",
@@ -141,7 +153,10 @@
     "2026 年屆別所有報名已於 8 月截止；2027 年屆別官方尚未公布，唔好用舊日期報名。"
    ],
    "sourceUrl": "https://www.taipeicitymarathon.com/REGULATION202612.php",
-   "note": "臺北馬固定喺 12 月舉行，唔喺 1–6 月窗口入面；列出嚟係因為佢係台灣最大型路跑賽，獎金亦係區內最高之一。2027 年屆別未公布。"
+   "note": "臺北馬固定喺 12 月舉行，唔喺 1–6 月窗口入面；列出嚟係因為佢係台灣最大型路跑賽，獎金亦係區內最高之一。2027 年屆別未公布。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "chiang-mai-marathon-2026",
@@ -169,7 +184,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.chiangmaimarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "kolkata-25k-2026",
@@ -197,7 +215,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://tatasteelworld25k.procam.in",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "guangzhou-marathon-2026",
@@ -225,7 +246,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://www.guangzhou-marathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "garmin-run-hk-2026",
@@ -263,7 +287,10 @@
      "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
      "https://www.garmin.com.hk/event/2026/garmin-run/route.html"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkfa-premier-youth-league-2026-27",
@@ -292,7 +319,10 @@
     "6–11 歲小朋友有一個個人報名途徑：足總「黃金年齡足球訓練計劃」，網上申請、經選拔入選先交 HK$450。"
    ],
    "sourceUrl": "https://resource.hkfa.com/upload/rules/2026-27香港超級青年聯賽 - 賽事章則.pdf",
-   "note": "賽季由 2026 年下半年展開，確實賽程以足總公布為準。"
+   "note": "賽季由 2026 年下半年展開，確實賽程以足總公布為準。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "vbahk-league-2027",
@@ -321,7 +351,10 @@
     "丙組球員唔使逐個註冊，但每名球員只可以代表一支球隊。"
    ],
    "sourceUrl": "https://www.vbahk.org.hk/article/4454",
-   "note": "2027 年賽期同費用未公布，確實賽程以排總公布為準。"
+   "note": "2027 年賽期同費用未公布，確實賽程以排總公布為準。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "lcsd-corporate-games-2027",
@@ -351,7 +384,10 @@
     "喺指定日期前提交參賽者資料及聲明"
    ],
    "sourceUrl": "https://www.lcsd.gov.hk/tc/cg/2027/enrolment/arrangement.html",
-   "note": "更正：已儲存的2027-03-15並非全屆截止日期，官方報名安排頁顯示該日僅為籃球項目電子申請截止日；全屆採分階段報名，故entryDeadline改為null，整體仍屬分階段接受報名（open）。"
+   "note": "更正：已儲存的2027-03-15並非全屆截止日期，官方報名安排頁顯示該日僅為籃球項目電子申請截止日；全屆採分階段報名，故entryDeadline改為null，整體仍屬分階段接受報名（open）。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "unicef-hero-run-2027",
@@ -389,7 +425,10 @@
      "https://www.unicef.org.hk/en/news/latest_news/UNICEF_Charity_Run_HERO_RUN_Kicks_Off/",
      "https://run.unicef.org.hk/powerun/en/event-info/race-information"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkgsa-open-water-series-3-2027",
@@ -418,7 +457,10 @@
     "比賽日 2027 年 1 月 3 日朝早去大美督主壩報到，攞參賽證同大會泳帽，按賽道同時間出發。"
    ],
    "sourceUrl": "https://www.hkgswimming.org.hk/zh-hant/savefile/?file=dXBsb2FkL3RlbXBsYXRlLzU2MjgvcGRmX2ZpbGVzXzIvNmIwM2I4MTkxZWY4ZS5wZGY=",
-   "note": "喺船灣淡水湖主壩游公開水域，同泳池賽完全唔同體驗；資格要求比池賽嚴，報名前睇清楚章程。"
+   "note": "喺船灣淡水湖主壩游公開水域，同泳池賽完全唔同體驗；資格要求比池賽嚴，報名前睇清楚章程。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-hong-kong-2027",
@@ -459,7 +501,10 @@
     "sources": [
      "https://hyrox.com/event/hyrox-hong-kong/"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "vietnam-highlands-utmb-2027",
@@ -487,7 +532,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://vietnamhighlands.utmb.world/runners/entry-info",
-   "note": "官方賽道頁顯示 100K／50K／20K 名額已滿，10K 仍開放報名至 12 月 25 日。"
+   "note": "官方賽道頁顯示 100K／50K／20K 名額已滿，10K 仍開放報名至 12 月 25 日。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkaaa-preseason-trial-2027",
@@ -526,7 +574,10 @@
      "https://hkaaa.com/uploadfile/refid_15524.pdf",
      "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "kaohsiung-marathon-2027",
@@ -554,7 +605,10 @@
     "2027 年屆別已於 2026 年 10 月 23 日截止；下一屆留意早鳥期（通常 9 月）會有折扣。"
    ],
    "sourceUrl": "https://khm.kcg.gov.tw/CP/481/217",
-   "note": "休閒組喺比賽前一日（1 月 9 日）舉行，適合一家大細輕鬆跑。"
+   "note": "休閒組喺比賽前一日（1 月 9 日）舉行，適合一家大細輕鬆跑。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "disney-world-marathon-2027",
@@ -582,7 +636,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.rundisney.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "xiamen-marathon-2027",
@@ -610,7 +667,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://www.xmim.org",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "bangkok-marathon-2027",
@@ -638,7 +698,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.bkkmarathon.com/Race%20Information/6a0416c2d573bf00132949c9/langEN",
-   "note": "賽前 1 月 8–9 日去華南蓬火車站領選手包，要帶護照同確認電郵。"
+   "note": "賽前 1 月 8–9 日去華南蓬火車站領選手包，要帶護照同確認電郵。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "cebu-marathon-2027",
@@ -666,7 +729,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.cebumarathon.com.ph",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "sc-taipei-charity-marathon-2027",
@@ -694,7 +760,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.scbmarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-pucon-2027",
@@ -722,7 +791,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "doha-marathon-2027",
@@ -750,7 +822,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://register.dohamarathonooredoo.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-noida-2027",
@@ -780,7 +855,10 @@
     "比賽前查出發時間"
    ],
    "sourceUrl": "https://hyrox.com/event/hyrox-noida/",
-   "note": "新增賽站：印度諾伊達新公布2日賽事，官網賽事搜尋顯示Buy Tickets"
+   "note": "新增賽站：印度諾伊達新公布2日賽事，官網賽事搜尋顯示Buy Tickets",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "schkm-2027",
@@ -818,7 +896,10 @@
      "https://s3hkm.fringebackerevents.com/hkaaa/aws-schkm/media/filer_public/93/0c/930c2a1d-6a78-4b2a-a2c3-6e9193838fef/schkm2027-tnc-v2.pdf",
      "https://resources.hkmarathon.com/file/SCHKM2026_Runner's Guide_Marathon_FINAL_v3.pdf"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkba-league-2026-playoffs",
@@ -847,7 +928,10 @@
     "青少年另有地區籃球隊訓練計劃（籃總與康文署合辦），經計劃選拔入隊，唔係聯賽報名。"
    ],
    "sourceUrl": "https://www.basketball.org.hk/vancheerfile/Files/2026/11/20261102153959794.pdf",
-   "note": "2026 年度聯賽橫跨到 2027 年初；2027 年度聯賽詳情未公布。"
+   "note": "2026 年度聯賽橫跨到 2027 年初；2027 年度聯賽詳情未公布。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "dubai-marathon-2027",
@@ -875,7 +959,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://dubaimarathon.org",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "houston-marathon-2027",
@@ -903,7 +990,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.chevronhoustonmarathon.com/registration/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hcmc-marathon-2027",
@@ -931,7 +1021,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.hcmcmarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "mumbai-marathon-2027",
@@ -959,7 +1052,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://tatamumbaimarathon.procam.in",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "tainan-international-marathon-2027",
@@ -987,7 +1083,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://irunner.biji.co",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-manchester-2027",
@@ -1015,7 +1114,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-osaka-2027",
@@ -1043,7 +1145,10 @@
     "官方未有公布截止日期，門票售完即止；出發前再上官網確認自己組別嘅比賽日同登記時間。"
    ],
    "sourceUrl": "https://hyrox.com/event/byd-hyrox-osaka/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hk100-2027",
@@ -1081,7 +1186,10 @@
      "https://hk100ultra.com/the-grand-sam/",
      "https://hk100ultra.com/entry/"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "arc-of-attrition-2027",
@@ -1109,7 +1217,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-amsterdam-2027",
@@ -1137,7 +1248,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkaaa-junior-age-group-1-2027",
@@ -1166,7 +1280,10 @@
     "報名確認後，留意田總公布嘅賽程表同出場名單，確認自己嘅項目同時間。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": "田總時間表標示主辦詳情待定。"
+   "note": "田總時間表標示主辦詳情待定。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "buriram-marathon-2027",
@@ -1194,7 +1311,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.burirammarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkgsa-division3-sc-part2-2027",
@@ -1225,7 +1345,10 @@
     "比賽日到城門谷游泳池報到"
    ],
    "sourceUrl": "https://www.hkgswimming.org.hk/zh-hant/viewfile/?file=dXBsb2FkL3RlbXBsYXRlLzUzODAvcGRmX2ZpbGVzXzIvNjlkZTA0ZTUzYzc0Ni5wZGY=",
-   "note": "更改：官方文件確認第二節橫跨2027年1月23及24日兩日（不同分齡組別分日作賽），地點城門谷游泳池；報名截止2027年1月4日與已存資料相同。"
+   "note": "更改：官方文件確認第二節橫跨2027年1月23及24日兩日（不同分齡組別分日作賽），地點城門谷游泳池；報名截止2027年1月4日與已存資料相同。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "metasprint-aquathlon-2027",
@@ -1253,7 +1376,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.metasport.com/metasprint-series/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkgsa-age-group-sc-champs-2027",
@@ -1284,7 +1410,10 @@
     "比賽日到維多利亞公園游泳池報到"
    ],
    "sourceUrl": "https://hkgswimming.org.hk/zh-hant/viewfile/?file=dXBsb2FkL3RlbXBsYXRlLzUzODAvcGRmX2ZpbGVzXzIvNmExNTJkMjExNDZlMi5wZGY=",
-   "note": "更改：官方文件確認賽事並非單日，而是2027年1月28至31日共4日，全部於維多利亞公園游泳池舉行；報名截止2027年1月7日與已存資料相同。"
+   "note": "更改：官方文件確認賽事並非單日，而是2027年1月28至31日共4日，全部於維多利亞公園游泳池舉行；報名截止2027年1月7日與已存資料相同。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-verona-2027",
@@ -1314,7 +1443,10 @@
     "比賽前查出發時間"
    ],
    "sourceUrl": "https://hyrox.com/event/hyrox-verona/",
-   "note": "新增賽站：維羅納回歸站，1月28至31日"
+   "note": "新增賽站：維羅納回歸站，1月28至31日",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkaaa-series-1-2027",
@@ -1353,7 +1485,10 @@
      "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
      "https://hkaaa.com/uploader/upload/file/1749784623.pdf"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "run-with-love-2027",
@@ -1391,7 +1526,10 @@
      "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
      "https://www.runwithlove.org.hk/zh-hant/event_details/"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "miami-marathon-2027",
@@ -1419,7 +1557,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.themiamimarathon.com/registration/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-nelson-mandela-bay-2027",
@@ -1449,7 +1590,10 @@
     "賽前查Athlete Guide"
    ],
    "sourceUrl": "https://www.ironman.com/races/im703-nelson-mandela-bay",
-   "note": "新增：2027年1月31日非洲錦標賽站，報名現正開放"
+   "note": "新增：2027年1月31日非洲錦標賽站，報名現正開放",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "lcsd-district-swimming-2027",
@@ -1477,7 +1621,10 @@
     "抽籤後仲有餘額會開放公開報名，先到先得；18 區都有自己嘅分齡游泳比賽，唔一定要報自己嗰區。"
    ],
    "sourceUrl": "https://www.lcsd.gov.hk/clpss/en/webApp/Dagc.do?act=046&dist=all",
-   "note": "想試吓比賽又未入泳會，呢個係門檻最低嘅選擇。"
+   "note": "想試吓比賽又未入泳會，呢個係門檻最低嘅選擇。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "cahk-local-season-2027",
@@ -1506,7 +1653,10 @@
     "小朋友同學生可留意總會同康文署合辦嘅聯校單車訓練計劃，先學技術再比賽。"
    ],
    "sourceUrl": "http://www.cycling.org.hk",
-   "note": "想睇世界級比賽就係 4 月嘅世界盃香港站；想自己落場，就係呢個本地賽季。"
+   "note": "想睇世界級比賽就係 4 月嘅世界盃香港站；想自己落場，就係呢個本地賽季。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-toulouse-2027",
@@ -1535,7 +1685,10 @@
     "填資料付款"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": "新增賽站：圖盧茲2月3至7日，資料來自HYROX官方賽事搜尋"
+   "note": "新增賽站：圖盧茲2月3至7日，資料來自HYROX官方賽事搜尋",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-auckland-2027",
@@ -1563,7 +1716,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-muscat-2027",
@@ -1591,7 +1747,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "beppu-oita-marathon-2027",
@@ -1619,7 +1778,10 @@
     "名額分配同候補（roll-down）安排以官方公布為準。"
    ],
    "sourceUrl": "https://www.betsudai.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-bangkok-2027",
@@ -1647,7 +1809,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://thailand.hyrox.com/en/event/byd-hyrox-bangkok",
-   "note": "2 月 11–12 日設 Elite Series 賽事。"
+   "note": "2 月 11–12 日設 Elite Series 賽事。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-chicago-2027",
@@ -1675,7 +1840,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkaaa-badges-day-2027",
@@ -1703,7 +1871,10 @@
     "評核當日按時到場，達標項目會記錄喺田總章別計劃之內。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": "章別評核日，並非競賽賽事。"
+   "note": "章別評核日，並非競賽賽事。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "tarawera-ultra-2027",
@@ -1731,7 +1902,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "mesa-marathon-2027",
@@ -1759,7 +1933,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://mesamarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "tcaa-open-championships-r1-2027",
@@ -1799,7 +1976,10 @@
      "http://www.tcaa.com.hk/51tcaaoac/",
      "https://drive.google.com/file/d/1rJ72ExtMqwOnLBnxeLiNVmt8X8-veHjz/view?usp=sharing"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-amdavad-2027",
@@ -1827,7 +2007,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "streetathon-neighbourhood-run-2027",
@@ -1867,7 +2050,10 @@
     "sources": [
      "https://www.streetathon.com/en/nr_eventinfo.php"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "austin-marathon-2027",
@@ -1895,7 +2081,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://youraustinmarathon.com/news/austin-marathon-registration-dates-pricing-2027/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-vienna-2027",
@@ -1923,7 +2112,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkaaa-series-2-2027",
@@ -1962,7 +2154,10 @@
      "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
      "https://hkaaa.com/uploader/upload/file/1749784623.pdf"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "challenge-wanaka-2027",
@@ -1990,7 +2185,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://challenge-family.com/races/challenge-wanaka/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "china-coast-marathon-2027",
@@ -2029,7 +2227,10 @@
      "https://avohk.org/index.php/ccm_courses/",
      "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "kyoto-marathon-2027",
@@ -2057,7 +2258,10 @@
     "注意：海外頁面唔接受雙人接力（Pair-Ekiden）同輪椅組報名。"
    ],
    "sourceUrl": "https://kyoto-marathon.com/en/entry/",
-   "note": "2027 年海外報名已於 2026 年 9 月 30 日截止，官網已標示報名結束。"
+   "note": "2027 年海外報名已於 2026 年 9 月 30 日截止，官網已標示報名結束。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "lcsd-kwun-tong-athletics-2027",
@@ -2086,7 +2290,10 @@
     "康文署各區都有分齡比賽（田徑、羽毛球、游泳、乒乓球、網球），唔一定要報觀塘區 — 喺 SmartPLAY 按地區同運動搜尋就搵到。"
    ],
    "sourceUrl": "https://www.lcsd.gov.hk/clpss/en/webApp/Dagc.do?act=046&dist=all",
-   "note": "地區分齡比賽係少數可以個人直接報名嘅官方田徑賽，適合新手試水溫；報名日期以 SmartPLAY 及該區章程公布為準。"
+   "note": "地區分齡比賽係少數可以個人直接報名嘅官方田徑賽，適合新手試水溫；報名日期以 SmartPLAY 及該區章程公布為準。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "seville-marathon-2027",
@@ -2114,7 +2321,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.zurichmaratonsevilla.es/en/zms-registrations",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "kumamoto-castle-marathon-2027",
@@ -2142,7 +2352,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://kumamoto-castle-marathon.jp",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "kitakyushu-marathon-2027",
@@ -2170,7 +2383,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://en.kitakyushu-marathon.jp/about/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "trihk-duathlon-1-2027",
@@ -2207,7 +2423,10 @@
     "sources": [
      "https://triathlon.com.hk/en/event/detail/3350"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "napoli-half-2027",
@@ -2235,7 +2454,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.fidal.it/content/Maratone-e-mezze-219-eventi-nel-2027/186849",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "spartan-chichibu-2027",
@@ -2263,7 +2485,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.spartan.com/en/race/detail/11750/overview",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "osaka-marathon-2027",
@@ -2291,7 +2516,10 @@
     "留意費用另計：海外報名有約 11% 行政費，仲要最少買 2 個慈善捐款單位。"
    ],
    "sourceUrl": "https://www.osaka-marathon.com/2027/en/runner/entry/admission/",
-   "note": "2027 年屆別一般組別已於 2026 年 8 月 28 日截止；想跑下一屆要預早留意 JTB Sports Station。"
+   "note": "2027 年屆別一般組別已於 2026 年 8 月 28 日截止；想跑下一屆要預早留意 JTB Sports Station。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "daegu-marathon-2027",
@@ -2319,7 +2547,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://daegumarathon.daegu.go.kr",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "metasprint-duathlon-2027",
@@ -2347,7 +2578,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.metasport.com/metasprint-series/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-panama-2027",
@@ -2375,7 +2609,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "trihk-season-2027",
@@ -2404,7 +2641,10 @@
     "小朋友有小鐵人組別（TriKids），距離短，適合一家大細入門。"
    ],
    "sourceUrl": "https://www.triathlon.com.hk",
-   "note": "鐵人會另有基層發展計劃（同樂日、入門訓練班），未比賽過可以先玩同樂日試水溫。"
+   "note": "鐵人會另有基層發展計劃（同樂日、入門訓練班），未比賽過可以先玩同樂日試水溫。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "puerto-vallarta-utmb-2027",
@@ -2432,7 +2672,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "xtrail-kenting-2027",
@@ -2460,7 +2703,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkaaa-easy-sports-2027",
@@ -2488,7 +2734,10 @@
     "家長同公眾想了解賽事安排，可以去田總時間表同康文署簡易運動大賽頁面睇公布。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-nz-2027",
@@ -2516,7 +2765,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "同日舉行 IRONMAN 70.3 New Zealand。"
+   "note": "同日舉行 IRONMAN 70.3 New Zealand。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-hanoi-2027",
@@ -2546,7 +2798,10 @@
     "比賽前查出發時間"
    ],
    "sourceUrl": "https://hyrox.com/event/hyrox-hanoi/",
-   "note": "新增賽站：HYROX首次登陸越南，官方頁明言For the very first time, HYROX is landing in Vietnam"
+   "note": "新增賽站：HYROX首次登陸越南，官方頁明言For the very first time, HYROX is landing in Vietnam",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "rmac-shatin-10k-2027",
@@ -2584,7 +2839,10 @@
      "https://www.hkmarathonpro.com/",
      "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "tokyo-marathon-2027",
@@ -2613,7 +2871,10 @@
     "賽前要親身去東京嘅博覽會領取跑手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.marathon.tokyo/en/participants/guideline/",
-   "note": "2027 年一般組別抽籤已於 2026 年 8 月截止；下一屆報名期以官方公布為準。"
+   "note": "2027 年一般組別抽籤已於 2026 年 8 月截止；下一屆報名期以官方公布為準。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "los-angeles-marathon-2027",
@@ -2641,7 +2902,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.mccourtfoundation.org/event/los-angeles-marathon/register/",
-   "note": "一般報名售罄後，可經官方慈善夥伴或 Team TMF 籌款名額參加。"
+   "note": "一般報名售罄後，可經官方慈善夥伴或 Team TMF 籌款名額參加。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "taipei-expressway-marathon-2027",
@@ -2669,7 +2933,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.taipeifreewaymarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-chennai-2027",
@@ -2697,7 +2964,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "lisbon-half-2027",
@@ -2725,7 +2995,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://aims-worldrunning.org/countries/74.html",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-glasgow-2027",
@@ -2753,7 +3026,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-taipei-2027",
@@ -2781,7 +3057,10 @@
     "官方未有公布截止日期，門票售完即止；出發前再上官網確認登記安排。"
    ],
    "sourceUrl": "https://hyrox.com/event/hyrox-taipei/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkaaa-series-3-2027",
@@ -2820,7 +3099,10 @@
      "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
      "https://hkaaa.com/uploader/upload/file/1749784623.pdf"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "nagoya-womens-marathon-2027",
@@ -2849,7 +3131,10 @@
     "呢場只限女性跑手；男士可以睇同日舉行嘅 Nagoya City Marathon（半馬等組別）官方公布。"
    ],
    "sourceUrl": "https://womens-marathon.nagoya/en/entry/",
-   "note": "日本春季大賽之中，呢場係 2026 年 12 月中仍然接受海外報名嘅一場。"
+   "note": "日本春季大賽之中，呢場係 2026 年 12 月中仍然接受海外報名嘅一場。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "shizuoka-marathon-2027",
@@ -2877,7 +3162,10 @@
     "2027 年屆別報名期係 2026 年 10 月 1 日至 11 月 12 日，已經截止；下一屆可留意同一個平台。"
    ],
    "sourceUrl": "https://runjapan.jp/entry/runtes/smp/competitiondetail.do?raceId=E339090&div=1",
-   "note": "Run Japan 頁面已標示 2027 年屆別報名結束。"
+   "note": "Run Japan 頁面已標示 2027 年屆別報名結束。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "barcelona-marathon-2027",
@@ -2905,7 +3193,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://zurichmaratobarcelona.es/en/2026/04/30/registrations-open-for-thezurich-marato-de-barcelona-2027/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "rome-marathon-2027",
@@ -2933,7 +3224,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.runromethemarathon.com/en/home-2025-en-2/faq-maratona/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "wuxi-marathon-2027",
@@ -2961,7 +3255,10 @@
     "2027 年 1 月 12 日查抽籤結果，中籤後喺 1 月 17 日 17:00 前付款確認。"
    ],
    "sourceUrl": "https://www.wuximarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-hengqin-2027",
@@ -2989,7 +3286,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://register.ironman.com/event/2027-hengqin-703-triathlon",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-laoag-2027",
@@ -3017,7 +3317,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "首屆賽事。"
+   "note": "首屆賽事。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "trihk-duathlon-2-2027",
@@ -3045,7 +3348,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://triathlon.com.hk/en/event/detail/3349",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-madrid-2027",
@@ -3073,7 +3379,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "chianti-ultra-trail-2027",
@@ -3101,7 +3410,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkaaa-junior-age-group-2-2027",
@@ -3130,7 +3442,10 @@
     "報名確認後，留意田總公布嘅賽程表同出場名單，確認自己嘅項目同時間。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": "田總時間表標示主辦詳情待定。"
+   "note": "田總時間表標示主辦詳情待定。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-doha-2027",
@@ -3158,7 +3473,10 @@
     "等候補／下屆公布"
    ],
    "sourceUrl": "https://www.ironman.com/races/im703-doha",
-   "note": "新增首屆賽事：2027年3月20日多哈，主賽已售罄；賽事週末為3月18至20日、主賽3月20日於Old Doha Port，另3月19日有IRONKIDS"
+   "note": "新增首屆賽事：2027年3月20日多哈，主賽已售罄；賽事週末為3月18至20日、主賽3月20日於Old Doha Port，另3月19日有IRONKIDS",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "wan-jin-shi-marathon-2027",
@@ -3186,7 +3504,10 @@
     "2027 年屆別報名已於 2026 年 10 月 30 日截止；下一屆通常 10 月開放報名，海外跑手記得善用免抽籤安排。"
    ],
    "sourceUrl": "https://wanjinshi-marathon.com.tw/en/2025-race-regulation/",
-   "note": "世界田聯金標籤賽事；2027 年賽道改經環金路，避開原有「麥當勞坡」路段。"
+   "note": "世界田聯金標籤賽事；2027 年賽道改經環金路，避開原有「麥當勞坡」路段。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "seoul-marathon-2027",
@@ -3217,7 +3538,10 @@
     "比賽日06:30前到集合地點"
    ],
    "sourceUrl": "https://en.seoul-marathon.com/90",
-   "note": "第97屆Dong-A Marathon，官方須知列明2027-03-21舉行，集合地點及時間標示為tentative（暫定）。"
+   "note": "第97屆Dong-A Marathon，官方須知列明2027-03-21舉行，集合地點及時間標示為tentative（暫定）。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "nyc-half-2027",
@@ -3245,7 +3569,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "http://www.nyrr.org/races-and-events/2027/2027-united-airlines-nyc-half",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-geelong-2027",
@@ -3274,7 +3601,10 @@
     "付款確認"
    ],
    "sourceUrl": "https://www.ironman.com/races/im703-geelong",
-   "note": "更新：2027年3月21日吉朗站，列入2027 IRONMAN Pro Series；官網主頁文字未顯示售票狀態，故維持tbc"
+   "note": "更新：2027年3月21日吉朗站，列入2027 IRONMAN Pro Series；官網主頁文字未顯示售票狀態，故維持tbc",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-ha-long-bay-2027",
@@ -3304,7 +3634,10 @@
     "賽前查Athlete Guide"
    ],
    "sourceUrl": "https://www.ironman.com/races/im703-ha-long-bay",
-   "note": "更新：首屆賽事，2026年11月2日公布，2027年3月21日於越南北部下龍灣舉行，報名開放中"
+   "note": "更新：首屆賽事，2026年11月2日公布，2027年3月21日於越南北部下龍灣舉行，報名開放中",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "metasprint-triathlon-2027",
@@ -3332,7 +3665,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.metasport.com/metasprint-series/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-copenhagen-2027",
@@ -3360,7 +3696,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "granfondo-chengdu-2027",
@@ -3388,7 +3727,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://ucigranfondoworldseries.com/en/chengdu/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "jujuy-utmb-2027",
@@ -3416,7 +3758,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-brisbane-2027",
@@ -3445,7 +3790,10 @@
     "填資料付款"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": "更新：布里斯班3月31日至4月5日，資料來自HYROX官方賽事搜尋，現正售票"
+   "note": "更新：布里斯班3月31日至4月5日，資料來自HYROX官方賽事搜尋，現正售票",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "istria-100-2027",
@@ -3473,7 +3821,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-houston-2027",
@@ -3501,7 +3852,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "two-oceans-marathon-2027",
@@ -3529,7 +3883,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://www.twooceansmarathon.org.za/ttom-2027-entries-open-for-night-run-friendship-run-trail-runs-and-ultra-half-marathon-ballot/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-oceanside-2027",
@@ -3557,7 +3914,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-vilamoura-2027",
@@ -3585,7 +3945,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "paris-marathon-2027",
@@ -3613,7 +3976,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://www.asicsmarathondeparis.com/en/faq",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "brighton-marathon-2027",
@@ -3641,7 +4007,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.londonmarathonevents.co.uk/brighton-marathon-weekend/brighton-marathon",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "milan-marathon-2027",
@@ -3669,7 +4038,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.milanomarathon.it",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "berlin-half-marathon-2027",
@@ -3697,7 +4069,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://www.generali-berliner-halbmarathon.de/en/registration/run",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-subic-bay-2027",
@@ -3725,7 +4100,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "5150-subic-bay-2027",
@@ -3753,7 +4131,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-texas-2027",
@@ -3781,7 +4162,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "tenerife-bluetrail-2027",
@@ -3809,7 +4193,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "desert-rats-2027",
@@ -3837,7 +4224,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-paris-2027",
@@ -3865,7 +4255,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkaaa-series-4-2027",
@@ -3904,7 +4297,10 @@
      "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
      "https://hkaaa.com/uploader/upload/file/1749784623.pdf"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "ttra-sky-hunter-2027",
@@ -3932,7 +4328,10 @@
     "TTRA 付費會員經協會官網報名有 NT$400 折扣；海外精英跑手（ITRA 指數達標）可電郵申請免費名額。"
    ],
    "sourceUrl": "https://www.twttra.com/products/2026-SKYHUNTER-QiyanRidgeTrailChallenge",
-   "note": "賽道喺臺北市區旁邊嘅北投山區，交通方便，適合第一次去台灣跑越野賽。"
+   "note": "賽道喺臺北市區旁邊嘅北投山區，交通方便，適合第一次去台灣跑越野賽。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hiroshima-utmb-2027",
@@ -3963,7 +4362,10 @@
     "賽前到Hiroshima Gate Park領取選手包"
    ],
    "sourceUrl": "https://hiroshima.utmb.world/overview",
-   "note": "2027年新加入UTMB World Series的首屆廣島站，起終點在廣島市中心Peace Line一帶；三個組別均已額滿。"
+   "note": "2027年新加入UTMB World Series的首屆廣島站，起終點在廣島市中心Peace Line一帶；三個組別均已額滿。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "singapore-t100-2027",
@@ -3991,7 +4393,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://t100triathlon.com/singapore/participate/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "rotterdam-marathon-2027",
@@ -4019,7 +4424,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://nnmarathonrotterdam.nl/en/pre-registration/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-penghu-2027",
@@ -4047,7 +4455,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "前一日（4 月 10 日）IRONKIDS。"
+   "note": "前一日（4 月 10 日）IRONKIDS。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-nagoya-2027",
@@ -4078,7 +4489,10 @@
     "比賽日帶身份證登記"
    ],
    "sourceUrl": "https://hyrox.com/event/hyrox-nagoya/",
-   "note": "更新：官方頁明言NEW SEASON, NEW CITY, NAGOYA，新城市賽站，現正售票"
+   "note": "更新：官方頁明言NEW SEASON, NEW CITY, NAGOYA，新城市賽站，現正售票",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "mogan-utmb-2027",
@@ -4106,7 +4520,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": "比賽地點以官方頁面為準。"
+   "note": "比賽地點以官方頁面為準。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkaaa-junior-age-group-3-2027",
@@ -4135,7 +4552,10 @@
     "報名確認後，留意田總公布嘅賽程表同出場名單，確認自己嘅項目同時間。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": "田總時間表標示主辦詳情待定。"
+   "note": "田總時間表標示主辦詳情待定。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "vienna-marathon-2027",
@@ -4163,7 +4583,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://events.vienna-marathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "trihk-aquathlon-1-2027",
@@ -4191,7 +4614,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://triathlon.com.hk/en/event/detail/3347",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "streetathon-inclusion-run-2027",
@@ -4232,7 +4658,10 @@
      "https://streetathon.com/en/ir_eventinfo.php",
      "https://www.streetathon.com/en/registration.php"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-valencia-2027",
@@ -4260,7 +4689,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "IRONMAN Pro Series 分站。"
+   "note": "IRONMAN Pro Series 分站。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "nagano-marathon-2027",
@@ -4288,7 +4720,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.naganomarathon.gr.jp",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "boston-marathon-2027",
@@ -4316,7 +4751,10 @@
     "名額分配同候補（roll-down）安排以官方公布為準。"
    ],
    "sourceUrl": "https://www.baa.org/news/qualifier-registration-for-131st-boston-marathon-presented-by-bank-of-america-begins-today/",
-   "note": "第 131 屆；2027 年實際入圍線比達標標準快 5 分 17 秒，另設約 1,000 個 Boston Qualifier 抽選名額。"
+   "note": "第 131 屆；2027 年實際入圍線比達標標準快 5 分 17 秒，另設約 1,000 個 Boston Qualifier 抽選名額。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-ottawa-2027",
@@ -4344,7 +4782,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "canyons-endurance-2027",
@@ -4372,7 +4813,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "mt-fuji-100-2027",
@@ -4400,7 +4844,10 @@
     "例外：SAKUYA 同 Mt.FUJI100 Mini 短距離組係先到先得，官網顯示報名至 2027 年 2 月 28 日 — 想去富士山跑短途可以揀呢兩個組別。"
    ],
    "sourceUrl": "https://mtfuji100.com/",
-   "note": "前身係 UTMF（Ultra-Trail Mt. Fuji），日本最具代表性嘅百英里越野賽。"
+   "note": "前身係 UTMF（Ultra-Trail Mt. Fuji），日本最具代表性嘅百英里越野賽。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "grand-raid-ventoux-2027",
@@ -4428,7 +4875,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "uci-track-world-cup-hk-2027",
@@ -4456,7 +4906,10 @@
     "香港單車館喺將軍澳，港鐵坑口站行去約 5–10 分鐘。"
    ],
    "sourceUrl": "https://www.uci.org/competition-hub/2027-uci-track-world-cup/3X9sEi3tEeTvjVM6E7Wm5d",
-   "note": "香港連續兩年主辦場地單車世界盃，2027 年站係奧運資格計分賽，主場睇世界頂尖車手嘅機會。"
+   "note": "香港連續兩年主辦場地單車世界盃，2027 年站係奧運資格計分賽，主場睇世界頂尖車手嘅機會。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "cahk-uci-track-world-cup-hk-2027",
@@ -4485,7 +4938,10 @@
     "賽前再核對賽程及場地安排"
    ],
    "sourceUrl": "https://www.uci.org/pressrelease/the-uci-unveils-the-calendars-for-the-2026-to-2028-editions-of-the-uci-world/2OgvKmKB5XbtoUcQgAH55b",
-   "note": "新增：UCI官方新聞稿公佈2027年場地單車世界盃賽程，香港（中國）為第二站，2027年4月23至25日；新聞稿未有列明場地，故venue留空，門票資料待公佈。"
+   "note": "新增：UCI官方新聞稿公佈2027年場地單車世界盃賽程，香港（中國）為第二站，2027年4月23至25日；新聞稿未有列明場地，故venue留空，門票資料待公佈。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "london-marathon-2027",
@@ -4513,7 +4969,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://www.tcslondonmarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-texas-2027",
@@ -4541,7 +5000,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "北美錦標賽。"
+   "note": "北美錦標賽。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "challenge-taiwan-2027",
@@ -4569,7 +5031,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://challenge-family.com/races/challenge-taiwan/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-venice-jesolo-2027",
@@ -4597,7 +5062,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-london-2027",
@@ -4625,7 +5093,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "nashville-rnr-2027",
@@ -4653,7 +5124,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.runrocknroll.com/nashville",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hamburg-marathon-2027",
@@ -4681,7 +5155,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://haspa-marathon-hamburg.de/en/race-info-marathon/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "madrid-marathon-2027",
@@ -4709,7 +5186,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://rocknrollmadridrun.com/faqs/?lang=en",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "big-sur-marathon-2027",
@@ -4737,7 +5217,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://www.bigsurmarathon.org/races/marathon/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-peru-2027",
@@ -4765,7 +5248,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "singapore-open-athletics-2027",
@@ -4793,7 +5279,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.singaporeathletics.org.sg/latest-news/87th-singapore-open-track-and-field-championships-2027",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "amazean-jungle-2027",
@@ -4821,7 +5310,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "oh-meu-deus-2027",
@@ -4849,7 +5341,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "prague-marathon-2027",
@@ -4877,7 +5372,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://register.runczech.com/2027/vodafone-prague-marathon-2027-euro",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "vancouver-marathon-2027",
@@ -4905,7 +5403,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://bmovanmarathon.ca",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-western-sydney-2027",
@@ -4933,7 +5434,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "pittsburgh-marathon-2027",
@@ -4961,7 +5465,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.thepittsburghmarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "flying-pig-2027",
@@ -4989,7 +5496,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://flyingpigmarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkaaa-championships-2027",
@@ -5027,7 +5537,10 @@
     "sources": [
      "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "helsinki-marathon-2027",
@@ -5055,7 +5568,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://helsinkicityrun.fi",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-mallorca-2027",
@@ -5083,7 +5599,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/sites/default/files/2026-07/Deadlines_2027.pdf",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-gulf-coast-2027",
@@ -5111,7 +5630,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "copenhagen-marathon-2027",
@@ -5139,7 +5661,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://copenhagenmarathon.dk",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-danang-2027",
@@ -5167,7 +5692,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "同週末舉行 IRONMAN Vietnam 全程賽。"
+   "note": "同週末舉行 IRONMAN Vietnam 全程賽。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "trihk-age-group-triathlon-2027",
@@ -5195,7 +5723,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://triathlon.com.hk/en/event/detail/3346",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "sendai-half-2027",
@@ -5223,7 +5754,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.sendaihalf.com/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "ultra-trail-australia-2027",
@@ -5251,7 +5785,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "alsace-grand-est-2027",
@@ -5279,7 +5816,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-incheon-2027",
@@ -5309,7 +5849,10 @@
     "比賽前查出發時間"
    ],
    "sourceUrl": "https://hyrox.com/event/hyrox-incheon/",
-   "note": "更新：仁川回歸站，5月13至16日共4日，現正售票"
+   "note": "更新：仁川回歸站，5月13至16日共4日，現正售票",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "eryri-utmb-2027",
@@ -5337,7 +5880,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "rothrock-2027",
@@ -5365,7 +5911,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-singapore-2027",
@@ -5393,7 +5942,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://singapore.hyrox.com/en/event/byd-hyrox-singapore",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hkaaa-junior-age-group-4-2027",
@@ -5422,7 +5974,10 @@
     "報名確認後，留意田總公布嘅賽程表同出場名單，確認自己嘅項目同時間。"
    ],
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
-   "note": "田總時間表標示主辦詳情待定。"
+   "note": "田總時間表標示主辦詳情待定。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-lanzarote-2027",
@@ -5450,7 +6005,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "granfondo-qiandao-lake-2027",
@@ -5478,7 +6036,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://ucigranfondoworldseries.com/en/hangzhou-qiandao-lake/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-chattanooga-2027",
@@ -5506,7 +6067,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "呢場係常規分站，唔好同 8 月嘅 70.3 世界錦標賽（同城）混淆。"
+   "note": "呢場係常規分站，唔好同 8 月嘅 70.3 世界錦標賽（同城）混淆。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-bengaluru-2027",
@@ -5536,7 +6100,10 @@
     "付款確認"
    ],
    "sourceUrl": "https://hyrox.com/event/hyrox-bengaluru/",
-   "note": "新增賽站：班加羅爾5日賽事（5月19至23日），售票未開"
+   "note": "新增賽站：班加羅爾5日賽事（5月19至23日），售票未開",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-cardiff-2027",
@@ -5564,7 +6131,10 @@
     "比賽當日提早到場登記，帶身份證明文件；世錦賽唔公開報名，要先喺各站攞到資格名額。"
    ],
    "sourceUrl": "https://hyrox.com/find-my-race/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "cape-town-marathon-2027",
@@ -5592,7 +6162,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://capetownmarathon.howler.co.za/events/sanlam-cape-town-marathon-2027-710a?utm_campaign=Sanlam+Cape+Town+Marathon%27s+Listing+Page&utm_medium=Web&utm_source=Organiser+Listing+Pages",
-   "note": "2027 年起成為 Abbott 世界馬拉松大滿貫一員。"
+   "note": "2027 年起成為 Abbott 世界馬拉松大滿貫一員。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-aix-2027",
@@ -5620,7 +6193,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "法國站要持法國三鐵總會 (FFTri) 牌照或買日證，以賽事頁面為準。"
+   "note": "法國站要持法國三鐵總會 (FFTri) 牌照或買日證，以賽事頁面為準。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-kraichgau-2027",
@@ -5648,7 +6224,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im703-kraichgau?_ga=2.134322553.943280929.1577550813-1886310234.1577550813",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-st-poelten-2027",
@@ -5676,7 +6255,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im703-st-poelten",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-northern-california-2027",
@@ -5704,7 +6286,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im703-northern-california",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "mountain-ultra-trail-2027",
@@ -5732,7 +6317,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "stockholm-marathon-2027",
@@ -5760,7 +6348,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.stockholmmarathon.se",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "edinburgh-marathon-2027",
@@ -5788,7 +6379,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.edinburghmarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "singapore-international-triathlon-2027",
@@ -5816,7 +6410,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.triathlon.sg/races/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "ottawa-marathon-2027",
@@ -5844,7 +6441,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.runottawa.ca",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "calgary-marathon-2027",
@@ -5872,7 +6472,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://calgarymarathon.com/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "chattanooga-utmb-2027",
@@ -5903,7 +6506,10 @@
     "賽前到Erlanger Park領取號碼布"
    ],
    "sourceUrl": "https://chattanooga.utmb.world/register",
-   "note": "2027年新加入UTMB World Series，為系列賽首次在美國南部舉行，賽道名為River to Clouds，現正接受報名。"
+   "note": "2027年新加入UTMB World Series，為系列賽首次在美國南部舉行，賽道名為River to Clouds，現正接受報名。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "mozart-100-2027",
@@ -5931,7 +6537,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-hawaii-2027",
@@ -5959,7 +6568,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im703-hawaii/schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "zegama-aizkorri-2027",
@@ -5987,7 +6599,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://www.zegama-aizkorri.com/en/news/368-date-2027",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-hamburg-2027",
@@ -6015,7 +6630,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im-hamburg",
-   "note": "歐洲錦標賽。"
+   "note": "歐洲錦標賽。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-bolton-2027",
@@ -6043,7 +6661,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "hyrox-world-championships-2027",
@@ -6081,7 +6702,10 @@
     "sources": [
      "https://hyrox.com/event/puma-hyrox-world-championships-hong-kong/"
     ]
-   }
+   },
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "trail-100-andorra-2027",
@@ -6109,7 +6733,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "lake-toba-utmb-2027",
@@ -6137,7 +6764,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "tour-de-fukushima-2027",
@@ -6165,7 +6795,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://ucigranfondoworldseries.com/en/tour-de-fukushima/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "comrades-marathon-2027",
@@ -6193,7 +6826,10 @@
     "參賽資格：要喺 2027 年 5 月 3 日前完成一場 5 小時內嘅 42.2K 達標賽，並提交成績。"
    ],
    "sourceUrl": "https://comrades.com/blogs/entry-process-for-2027-comrades-marathon-to-open-25-august",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-cairns-2027",
@@ -6221,7 +6857,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "同日 IRONMAN 70.3 Cairns。"
+   "note": "同日 IRONMAN 70.3 Cairns。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-davao-2027",
@@ -6249,7 +6888,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-goseong-2027",
@@ -6277,7 +6919,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "官方頁面同時顯示「報名開放」同「售罄」字樣，狀態以報名頁為準。"
+   "note": "官方頁面同時顯示「報名開放」同「售罄」字樣，狀態以報名頁為準。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-eagleman-2027",
@@ -6305,7 +6950,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "kaga-spa-trail-2027",
@@ -6333,7 +6981,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "zugspitz-ultratrail-2027",
@@ -6361,7 +7012,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "saint-jacques-2027",
@@ -6389,7 +7043,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "grandmas-marathon-2027",
@@ -6417,7 +7074,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://grandmasmarathon.com/27-registration-what-to-expect/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-mont-tremblant-2027",
@@ -6445,7 +7105,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "lavaredo-ultra-trail-2027",
@@ -6473,7 +7136,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "marathon-du-mont-blanc-2027",
@@ -6501,7 +7167,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://www.marathonmontblanc.fr/en",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "torrencial-2027",
@@ -6529,7 +7198,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "whistler-utmb-2027",
@@ -6557,7 +7229,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "western-states-100-2027",
@@ -6585,7 +7260,10 @@
     "名額分配同候補（roll-down）安排以官方公布為準。"
    ],
    "sourceUrl": "https://www.wser.org",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-frankfurt-2027",
@@ -6613,7 +7291,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "歐洲錦標賽。"
+   "note": "歐洲錦標賽。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "stubai-2027",
@@ -6641,7 +7322,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "gold-coast-marathon-2027",
@@ -6672,7 +7356,10 @@
     "其他組別留意2027-02-02開放報名"
    ],
    "sourceUrl": "https://goldcoastmarathon.com.au/frequently-asked-questions/",
-   "note": "2027年首次為馬拉松及半馬採用抽籤制，取代以往先到先得；抽籤申請進行中。"
+   "note": "2027年首次為馬拉松及半馬採用抽籤制，取代以往先到先得；抽籤申請進行中。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "granfondo-kazakhstan-2027",
@@ -6700,7 +7387,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://ucigranfondoworldseries.com/en/kazakhstan/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "challenge-roth-2027",
@@ -6728,7 +7418,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://www.challenge-roth.com/en/news/2026-10-19_late-entry-draw-gives-athletes-another-chance-to-secure-a-starting-place-at-datev-challenge-roth-2027.html",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "restonica-trail-2027",
@@ -6756,7 +7449,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "val-daran-utmb-2027",
@@ -6784,7 +7480,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "trail-verbier-2027",
@@ -6812,7 +7511,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "piut-2027",
@@ -6840,7 +7542,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-jonkoping-2027",
@@ -6868,7 +7573,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "歐洲錦標賽／IRONMAN Pro Series 分站。"
+   "note": "歐洲錦標賽／IRONMAN Pro Series 分站。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-swansea-2027",
@@ -6896,7 +7604,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "eiger-ultra-trail-2027",
@@ -6924,7 +7635,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "monte-rosa-2027",
@@ -6952,7 +7666,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-oregon-2027",
@@ -6980,7 +7697,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "speedgoat-2027",
@@ -7008,7 +7728,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "bucovina-2027",
@@ -7036,7 +7759,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "san-francisco-marathon-2027",
@@ -7064,7 +7790,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.thesfmarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-lake-placid-2027",
@@ -7092,7 +7821,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-desaru-2027",
@@ -7120,7 +7852,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-maine-2027",
@@ -7148,7 +7883,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "quito-utmb-2027",
@@ -7176,7 +7914,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "kat-100-2027",
@@ -7204,7 +7945,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "gauja-2027",
@@ -7232,7 +7976,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-lapu-lapu-2027",
@@ -7260,7 +8007,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-rio-2027",
@@ -7288,7 +8038,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "borealys-2027",
@@ -7316,7 +8069,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "reykjavik-marathon-2027",
@@ -7344,7 +8100,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://rmi.is",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "utmb-mont-blanc-2027",
@@ -7372,7 +8131,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://montblanc.utmb.world/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-copenhagen-2027",
@@ -7400,7 +8162,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im-copenhagen",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-vichy-2027",
@@ -7428,7 +8193,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "法國站要持 FFTri 牌照或買日證，以賽事頁面為準。"
+   "note": "法國站要持 FFTri 牌照或買日證，以賽事頁面為準。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-world-championship-2027",
@@ -7456,7 +8224,10 @@
     "名額分配同候補（roll-down）安排以官方公布為準。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "sydney-marathon-2027",
@@ -7487,7 +8258,10 @@
     "留意電郵通知領取選手包安排"
    ],
    "sourceUrl": "https://www.tcssydneymarathon.com/sign-up",
-   "note": "官方2027抽籤頁標示now closed，成功申請者已於2026-11-03獲通知。"
+   "note": "官方2027抽籤頁標示now closed，成功申請者已於2026-11-03獲通知。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-duisburg-2027",
@@ -7515,7 +8289,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-zell-am-see-2027",
@@ -7543,7 +8320,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "第 15 屆。"
+   "note": "第 15 屆。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "malaysia-ultra-trail-2027",
@@ -7571,7 +8351,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "wildstrubel-utmb-2027",
@@ -7599,7 +8382,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "kackar-2027",
@@ -7627,7 +8413,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "challenge-almere-2027",
@@ -7655,7 +8444,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://challenge-almere.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "oceanman-kota-kinabalu-2027",
@@ -7683,7 +8475,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://oceanmanswim.com/races/kota-kinabalu-sabah-malaysia-2027?utm_source=ig&utm_medium=social&utm_content=link_in_bio",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-wisconsin-2027",
@@ -7711,7 +8506,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im703-wisconsin",
-   "note": "翌日（9 月 12 日）同城舉行 IRONMAN Wisconsin 全程賽。"
+   "note": "翌日（9 月 12 日）同城舉行 IRONMAN Wisconsin 全程賽。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "great-north-run-2027",
@@ -7739,7 +8537,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "http://www.greatrun.org/events/great-north-run/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-france-2027",
@@ -7767,7 +8568,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "同日 IRONMAN 70.3 Nice。"
+   "note": "同日 IRONMAN 70.3 Nice。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-south-hokkaido-2027",
@@ -7795,7 +8599,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-weymouth-2027",
@@ -7823,7 +8630,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-sunshine-coast-2027",
@@ -7851,7 +8661,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/promotions/apac-season-launch",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-erkner-2027",
@@ -7879,7 +8692,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im703-erkner",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-santa-cruz-2027",
@@ -7907,7 +8723,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im703-santa-cruz",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "julian-alps-trail-2027",
@@ -7935,7 +8754,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "snowbasin-2027",
@@ -7963,7 +8785,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "skyline-scotland-2027",
@@ -7991,7 +8816,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "oslo-marathon-2027",
@@ -8019,7 +8847,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://oslomaraton.no",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-wales-2027",
@@ -8047,7 +8878,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-emilia-romagna-2027",
@@ -8075,7 +8909,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "montreal-marathon-2027",
@@ -8103,7 +8940,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://couronsmtl.com/en/marathon-beneva/home",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "grindstone-2027",
@@ -8131,7 +8971,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "paraty-2027",
@@ -8159,7 +9002,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "berlin-marathon-2027",
@@ -8187,7 +9033,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://www.generali-berlin-marathon.com",
-   "note": "賽事冠名由 BMW 改為 Generali。"
+   "note": "賽事冠名由 BMW 改為 Generali。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "warsaw-marathon-2027",
@@ -8215,7 +9064,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://maratonwarszawski.com/wp-content/uploads/2026/09/Regulations_49-Warsaw-Marathon-1.pdf",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "cologne-marathon-2027",
@@ -8243,7 +9095,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.generali-koeln-marathon.de",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-barcelona-2027",
@@ -8271,7 +9126,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "kodiak-2027",
@@ -8299,7 +9157,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-world-championship-2027",
@@ -8327,7 +9188,10 @@
     "名額分配同候補（roll-down）安排以官方公布為準。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im-world-championship-kona",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "lisbon-marathon-2027",
@@ -8355,7 +9219,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://aims-worldrunning.org/countries/74.html",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "chicago-marathon-2027",
@@ -8383,7 +9250,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://www.chicagomarathon.com/event-info/event-faqs/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "baie-mont-saint-michel-2027",
@@ -8411,7 +9281,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "detroit-marathon-2027",
@@ -8439,7 +9312,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.freepmarathon.com/marathon/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "twin-cities-marathon-2027",
@@ -8467,7 +9343,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.tcmevents.org/alleventsandraces/medtronictwincitiesmarathonweekend/medtronictwincitiesmarathon",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-port-macquarie-2027",
@@ -8495,7 +9374,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/promotions/apac-season-launch",
-   "note": "同場 IRONMAN Australia。"
+   "note": "同場 IRONMAN Australia。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-cascais-2027",
@@ -8523,7 +9405,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-dhofar-2027",
@@ -8551,7 +9436,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "dublin-marathon-2027",
@@ -8579,7 +9467,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://irishlifedublinmarathon.ie/2027-event-dates-entry-information/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-florianopolis-2027",
@@ -8607,7 +9498,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "neapolis-marathon-2027",
@@ -8635,7 +9529,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.fidal.it/content/Maratone-e-mezze-219-eventi-nel-2027/186849",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "t50-hong-kong-cup-2027",
@@ -8663,7 +9560,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://t100triathlon.com/news/media-release/hong-kong-and-french-riviera-join-t100-triathlon-world-tour-in-2027/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "amsterdam-marathon-2027",
@@ -8691,7 +9591,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.tcsamsterdammarathon.nl/en/registration-2027-opened",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "frankfurt-marathon-2027",
@@ -8719,7 +9622,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.frankfurt-marathon.com/en/yourrun/marathon/startfee/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "marine-corps-marathon-2027",
@@ -8747,7 +9653,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.marinecorpsmarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-greece-2027",
@@ -8775,7 +9684,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "希臘站要買日證，以賽事頁面為準。"
+   "note": "希臘站要買日證，以賽事頁面為準。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "auckland-marathon-2027",
@@ -8803,7 +9715,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://aucklandmarathon.co.nz",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "kullamannen-2027",
@@ -8831,7 +9746,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "nyc-marathon-2027",
@@ -8859,7 +9777,10 @@
     "抽唔中可以睇官方慈善名額或認可國際旅行社套餐，費用同條款以官方公布為準。"
    ],
    "sourceUrl": "https://prod.nyrr.org/tcsnycmarathon/run-in-2027",
-   "note": "海外跑手可經抽籤或認可國際旅行社報名。"
+   "note": "海外跑手可經抽籤或認可國際旅行社報名。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im703-melbourne-2027",
@@ -8887,7 +9808,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/promotions/apac-season-launch",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "porto-marathon-2027",
@@ -8915,7 +9839,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.maratonadoporto.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "torino-marathon-2027",
@@ -8943,7 +9870,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.fidal.it/content/Maratone-e-mezze-219-eventi-nel-2027/186849",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "queenstown-marathon-2027",
@@ -8971,7 +9901,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.queenstown-marathon.co.nz/entry-info/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "bariloche-2027",
@@ -8999,7 +9932,10 @@
     "賽前按官方安排領取號碼布同檢查強制裝備，唔設郵寄。"
    ],
    "sourceUrl": "https://zugspitz.utmb.world/races",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "im-malaysia-2027",
@@ -9027,7 +9963,10 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）同領取選手包，唔設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
-   "note": "賽期由 11 月 13 日改至 11 月 20 日（潮汐／安全理由）；同日 IRONMAN 70.3 Langkawi。"
+   "note": "賽期由 11 月 13 日改至 11 月 20 日（潮汐／安全理由）；同日 IRONMAN 70.3 Langkawi。",
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "philadelphia-marathon-2027",
@@ -9055,7 +9994,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.philadelphiamarathon.com",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "laguna-phuket-triathlon-2027",
@@ -9083,7 +10025,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.lagunaphukettri.com/lpt-team-relay/",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "florence-marathon-2027",
@@ -9111,7 +10056,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://www.firenzemarathon.it",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   },
   {
    "sourceKey": "cim-2027",
@@ -9139,7 +10087,10 @@
     "賽前按官方安排去博覽會領取號碼布，通常要出示護照同確認電郵，唔設郵寄。"
    ],
    "sourceUrl": "https://raceroster.com/events/2027/114873/california-international-marathon-2027",
-   "note": null
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null
   }
  ]
 }

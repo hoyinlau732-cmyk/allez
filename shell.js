@@ -270,6 +270,36 @@ const CSS = `  :root {
   /* ---------- source line / fx / deep fields ---------- */
   .srcline { margin-top: 10px; font-size: 11.5px; color: var(--dim); border-top: 1px solid var(--border); padding-top: 8px; }
   .srcline a { color: var(--dim); font-weight: 700; }
+  .dlchip { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 1px 9px; border: 1px solid var(--border); color: var(--dim); vertical-align: 1px; }
+  .dlchip.dl-red { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .dlchip.dl-amber { background: #e8a13a; border-color: #e8a13a; color: #231600; }
+  .dlchip.dl-grey { background: var(--surface-alt); color: var(--dim); }
+  .dlchip.dl-tbc { background: transparent; }
+  .subpick { display: flex; gap: 2px; align-items: center; margin-top: 4px; }
+  .subpick .lbl { font-size: 12.5px; color: var(--dim); margin-right: 4px; min-width: 34px; }
+  .subpick button { background: none; border: none; font-size: 19px; line-height: 1; cursor: pointer; color: var(--border); padding: 2px; font-family: inherit; }
+  .subpick button.on { color: var(--accent); }
+  .cmt-subs { font-size: 12.5px; color: var(--dim); margin-top: 3px; }
+  .cmt-photo { max-width: 100%; border-radius: 8px; margin-top: 8px; display: block; }
+  .photostrip { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0; }
+  .photostrip img { height: 110px; border-radius: 8px; flex: 0 0 auto; }
+  .racephoto { margin-top: 10px; }
+  .racephoto img { max-width: 100%; border-radius: 8px; display: block; }
+  .racephoto figcaption { font-size: 11.5px; color: var(--dim); margin-top: 4px; }
+  .consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--dim); margin-top: 8px; cursor: pointer; }
+  .consent input { margin-top: 3px; }
+  .photobtn { display: inline-block; cursor: pointer; }
+  .aggbox { background: var(--surface-alt); border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 10px; }
+  .searchrow { margin-bottom: 10px; }
+  .searchrow input { width: 100%; padding: 11px 14px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 15px; font-family: inherit; background: var(--surface); color: var(--text); }
+  #stickybar { display: none; }
+  @media (max-width: 768px) {
+    #stickybar.show { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--ink); box-shadow: 0 -6px 24px rgba(0,0,0,.25); align-items: center; }
+    #stickybar .sb-name { color: var(--on-ink); font-size: 13px; font-weight: 700; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #stickybar .btn { flex: 0 0 auto; }
+    #stickybar .btn-line { color: var(--on-ink); border-color: var(--on-ink); }
+  }
+  .lastyear { margin-top: 4px; }
   .fx { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
   .deepbox { margin-top: 10px; border: 1px dashed var(--border-strong); border-radius: 10px; padding: 4px 12px 8px; }
   .deepbox .dt2 { font-size: 12px; font-weight: 800; color: var(--dim); letter-spacing: 1px; margin-top: 6px; }
@@ -425,7 +455,8 @@ function fmtPace(secPerKm) {
   if (s === 60) { m += 1; s = 0; }
   return m + ':' + ('0' + s).slice(-2) + ' /公里';
 }
-var F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: true, method: '' };
+var F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: true, method: '', q: '' };
+var DATA_CHECKED = '';
 // Default list mode: 'curated' shows the editorial 精選 (see isCurated).
 // Any active filter, or the 全部賽事 toggle, switches to the full
 // catalogue — no capability is removed, only the default changes.
@@ -494,6 +525,23 @@ function statusBadge(r) {
   if (r.entryStatus === 'closed') return '<span class="badge b-closed">已截止</span>';
   return '<span class="badge b-tbc">待公佈</span>';
 }
+function fmtDateYMD(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); if (p.length < 3) return ''; return Number(p[0]) + ' 年 ' + Number(p[1]) + ' 月 ' + Number(p[2]) + ' 日'; }
+function dlChip(r) {
+  if (!r.entryDeadline) return '<span class="dlchip dl-tbc">截止：待公佈</span>';
+  var d = daysTo(r.entryDeadline);
+  if (r.entryStatus === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + esc(r.entryDeadline) + '</span>';
+  if (d !== null && d <= 7) return '<span class="dlchip dl-red">仲有 ' + d + ' 日截止</span>';
+  var now = new Date(); var dl = new Date(r.entryDeadline + 'T12:00:00');
+  if (!isNaN(dl) && dl.getFullYear() === now.getFullYear() && dl.getMonth() === now.getMonth()) return '<span class="dlchip dl-amber">今個月截止 · ' + esc(r.entryDeadline) + '</span>';
+  return '<span class="dlchip">截止 ' + esc(r.entryDeadline) + '</span>';
+}
+function subPick(key, f, label) {
+  var s = '';
+  for (var i = 1; i <= 5; i++) s += '<button type="button" data-substar="' + i + '" data-subfield="' + f + '" data-subkey="' + key + '" aria-label="' + label + ' ' + i + ' 星">★</button>';
+  return '<div class="subpick" data-subbox="' + f + '-' + key + '" data-val="0"><span class="lbl">' + label + '</span>' + s + '</div>';
+}
+var CMT_PHOTO = {};
+function subVal(key, f) { var b = document.querySelector('[data-subbox="' + f + '-' + key + '"]'); return b ? parseInt(b.getAttribute('data-val') || '0', 10) : 0; }
 var FIELD_CLS = { '日期': 'f-date', '地點': 'f-venue', '主辦': 'f-org', '組別': 'f-events', '費用': 'f-fee', '報名': 'f-entry', '獎金': 'f-prize', '備註': 'f-note', '截止': 'f-deadline' };
 function field(k, v, raw) { if (!v) return ''; return '<div class="field ' + (FIELD_CLS[k] || '') + '"><span class="k">' + k + '</span><span class="v">' + (raw ? v : esc(v)) + '</span></div>'; }
 
@@ -515,6 +563,7 @@ function card(r) {
     + '<span class="badge badge-region">' + esc(REGION_ZH[r.region] || r.region || '') + '</span>';
   if ((r.sport === 'running' || r.sport === 'athletics') && r.raceType && r.raceType !== 'other') badges += '<span class="badge badge-type">' + esc(TYPE_ZH[r.raceType] || r.raceType) + '</span>';
   badges += statusBadge(r);
+  badges += dlChip(r);
   var dlHtml = '';
   if (r.entryDeadline) {
     var dleft = daysTo(r.entryDeadline);
@@ -542,7 +591,10 @@ function card(r) {
       + (r.deep.sources && r.deep.sources.length ? '<div class="dsrc">來源：' + r.deep.sources.map(function (u, i) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">官方頁面 ' + (i + 1) + '</a>'; }).join(' · ') + '</div>' : '')
       + '</div>';
   }
-  var srcLine = '<div class="srcline">' + (r.sourceUrl ? '來源：<a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方頁面 ↗</a>' : '來源：主辦單位公布') + '</div>';
+  var srcLine = '<div class="srcline">' + (r.sourceUrl ? '來源：<a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方網站</a>' : '來源：主辦單位公布')
+    + (r.verifiedAt ? ' · ' + fmtDateYMD(r.verifiedAt) + '核實' : (DATA_CHECKED ? ' · 資料核實至 ' + fmtDateYMD(DATA_CHECKED) : ''))
+    + '</div>';
+  var photoCc = (r.photoCc && r.photoCc.src) ? '<figure class="racephoto"><img src="' + esc(r.photoCc.src) + '" alt="" loading="lazy"><figcaption>相片：' + esc(r.photoCc.credit || '') + (r.photoCc.license ? '（' + esc(r.photoCc.license) + '）' : '') + '</figcaption></figure>' : '';
   var prompt = '';
   if (entOn && dd !== null && dd < 0) prompt = '<div class="promptline"><span>呢場已經完咗 — 你跑成點？</span><button class="btn btn-ink" data-cmttoggle="' + key + '">留低後感</button></div>';
   else if (wantOn && r.entryDeadline && daysTo(r.entryDeadline) !== null && daysTo(r.entryDeadline) >= 0 && !reminderDone(r.sourceKey)) prompt = reminderBox(key, 'want');
@@ -565,9 +617,11 @@ function card(r) {
     + field('報名', r.entryMethod)
     + field('獎金', r.prizeNote)
     + field('備註', r.note)
+    + field('上屆情況', r.lastYearNote)
     + '</div>'
     + (r.certNote ? '<div class="cert">' + esc(r.certNote) + '</div>' : '')
     + deep
+    + photoCc
     + srcLine
     + '</div>'
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
@@ -576,7 +630,10 @@ function card(r) {
     + '<div class="cmtform"><div class="rowin"><input id="cmtname-' + key + '" maxlength="30" placeholder="你嘅名（唔填就顯示「跑手」）"><select id="cmttag-' + key + '"><option value="">標籤（可選）</option><option>完賽</option><option>PB</option><option>第一次參賽</option><option>志願者</option></select></div>'
     + '<div class="rowin"><select id="cmtband-' + key + '"><option value="">你嘅完成時間（可選，俾其他人參考）</option><option>全馬 3 小時內</option><option>全馬 3–4 小時</option><option>全馬 4–5 小時</option><option>全馬 5 小時以上</option><option>半馬 2 小時內</option><option>半馬 2 小時以上</option><option>10K 1 小時內</option><option>10K 1 小時以上</option><option>其他距離／項目</option><option>唔方便講</option></select></div>'
     + '<div class="starpick" id="cmtstars-' + key + '" data-val="0"><span class="lbl">整體評分（必填）</span>' + starBtns(key) + '</div>'
+    + subPick(key, 'course', '賽道') + subPick(key, 'water', '水站') + subPick(key, 'bags', '寄袋') + subPick(key, 'transport', '交通')
     + '<textarea id="cmttext-' + key + '" maxlength="300" placeholder="跑過呢場？寫低你嘅後感，幫吓之後參賽嘅人…"></textarea>'
+    + '<div class="rowin"><label class="btn btn-line photobtn">加相（可選）<input type="file" id="cmtphoto-' + key + '" accept="image/*" style="display:none"></label><span class="cmt-msg" id="cmtphotomsg-' + key + '"></span></div>'
+    + '<label class="consent"><input type="checkbox" id="cmtconsent-' + key + '"><span>上載相片嘅話，我授權 ALLEZ 使用呢張相（唔剔就唔好加相）。</span></label>'
     + '<div class="rowin"><button class="btn btn-red" data-cmtpost="' + key + '">留低後感</button><span class="cmt-msg" id="cmtmsg-' + key + '"></span></div>'
     + '<div class="hint">寫後感小標準：講返路線、補給、氣氛同值唔值得再跑；唔好人身攻擊、粗口或者貼連結。後感會即時公開，唔使開戶口；請唔好貼個人資料。</div></div></div>'
     + '<div class="card-actions">'
@@ -594,6 +651,22 @@ function card(r) {
     + '</div></div>';
 }
 
+function normQ(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+function fuzzyHit(text, q) {
+  var t = normQ(text), n = normQ(q);
+  if (!n) return true;
+  if (t.indexOf(n) >= 0) return true;
+  if (n.length < 2) return false;
+  var i = 0;
+  for (var j = 0; j < t.length && i < n.length; j++) if (t[j] === n[i]) i++;
+  return i === n.length;
+}
+function fuzzyRace(r, q) {
+  return fuzzyHit((r.nameZh || '') + ' ' + (r.nameEn || ''), q)
+    || fuzzyHit(r.venue || '', q)
+    || fuzzyHit(r.organiser || '', q)
+    || fuzzyHit((REGION_ZH[r.region] || '') + ' ' + (SPORT_ZH[r.sport] || ''), q);
+}
 function filtered() {
   var list = RACES.filter(function (r) {
     if (F.sport && r.sport !== F.sport) return false;
@@ -604,6 +677,7 @@ function filtered() {
     if (F.status) { if (raceStatus(r) !== F.status) return false; }
     else if (F.hideClosed && r.entryStatus === 'closed') return false;
     if (F.method && r._method !== F.method) return false;
+    if (F.q && !fuzzyRace(r, F.q)) return false;
     var dsel = Object.keys(F.dist).filter(function (k) { return F.dist[k]; });
     if (dsel.length && !r._dist.some(function (bk) { return F.dist[bk]; })) return false;
     return true;
@@ -613,7 +687,7 @@ function filtered() {
 }
 function filtersActive() {
   var dsel = Object.keys(F.dist).some(function (k) { return F.dist[k]; });
-  return !!(F.sport || F.leisure || F.region || F.type || F.month || F.status || F.method || dsel || !F.hideClosed);
+  return !!(F.sport || F.leisure || F.region || F.type || F.month || F.status || F.method || F.q || dsel || !F.hideClosed);
 }
 function activeGroupCount() {
   var n = 0;
@@ -625,6 +699,7 @@ function activeGroupCount() {
   if (F.month) n++;
   if (F.method) n++;
   if (F.leisure) n++;
+  if (F.q) n++;
   return n;
 }
 function updateBadge() {
@@ -670,12 +745,21 @@ function applyFilter(scroll) { track('use_filters'); if (MODE === 'curated' && f
 function fmtCmtDate(ts) { var d = new Date(ts); if (isNaN(d)) return ''; return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
 function starsStr(n) { var s = ''; for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆'; return s; }
 function starBtns(key) { var s = ''; for (var i = 1; i <= 5; i++) s += '<button type="button" data-star="' + i + '" data-starkey="' + key + '" aria-label="' + i + ' 星">★</button>'; return s; }
+function subLine(c) {
+  if (!c.subs) return '';
+  var L = { course: '賽道', water: '水站', bags: '寄袋', transport: '交通' };
+  var parts = [];
+  ['course', 'water', 'bags', 'transport'].forEach(function (f) { if (c.subs[f]) parts.push(L[f] + ' ' + c.subs[f] + '★'); });
+  return parts.length ? '<div class="cmt-subs">' + parts.join(' · ') + '</div>' : '';
+}
 function cmtHtml(c) {
   return '<div class="cmt"><div class="meta"><span class="nm">' + esc(c.name) + '</span>'
     + (c.tag ? '<span class="tag">' + esc(c.tag) + '</span>' : '')
     + (c.band ? '<span class="band">' + esc(c.band) + '</span>' : '')
     + (c.rating ? '<span class="stars">' + starsStr(c.rating) + '</span>' : '')
-    + '<span>' + fmtCmtDate(c.ts) + '</span></div><div class="tx">' + esc(c.text) + '</div></div>';
+    + '<span>' + fmtCmtDate(c.ts) + '</span></div><div class="tx">' + esc(c.text) + '</div>' + subLine(c)
+    + (c.photo ? '<img class="cmt-photo" src="' + esc(c.photo) + '" alt="參賽者上載嘅相片" loading="lazy">' : '')
+    + '</div>';
 }
 function loadComments(key) {
   var list = document.getElementById('cmtlist-' + key);
@@ -683,7 +767,16 @@ function loadComments(key) {
   fetch('/api/comments?raceId=' + encodeURIComponent(key)).then(function (r) { return r.json(); }).then(function (d) {
     if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">仲未有人留後感 — 跑過呢場？做第一個。</div>'; return; }
     var avgHtml = (d.ratingCount && d.ratingAvg) ? '<div class="cmt-avg">跑手評分 <span class="stars">' + starsStr(Math.round(d.ratingAvg)) + '</span> ' + Number(d.ratingAvg).toFixed(1) + ' / 5（' + d.ratingCount + ' 個評分）</div>' : '';
-    list.innerHTML = avgHtml + d.comments.map(cmtHtml).join('');
+    var aggHtml = '';
+    if (d.subAvg) {
+      var L2 = { course: '賽道', water: '水站', bags: '寄袋', transport: '交通' };
+      var parts = [];
+      ['course', 'water', 'bags', 'transport'].forEach(function (f) { var s = d.subAvg[f]; if (s && s.count >= 3) parts.push(L2[f] + ' ' + Number(s.avg).toFixed(1) + '（' + s.count + ' 人評）'); });
+      if (parts.length) aggHtml = '<div class="aggbox"><strong>分項評分總覽</strong>（每項至少 3 人評先顯示）：' + parts.join(' · ') + '</div>';
+    }
+    var photos = d.comments.filter(function (c) { return c.photo; });
+    var stripHtml = photos.length ? '<div class="photostrip">' + photos.map(function (c) { return '<img src="' + esc(c.photo) + '" alt="參賽者上載嘅相片" loading="lazy">'; }).join('') + '</div><div class="cmt-subs" style="margin-bottom:8px">參賽者相片 — 由上載者授權 ALLEZ 使用</div>' : '';
+    list.innerHTML = avgHtml + aggHtml + stripHtml + d.comments.map(cmtHtml).join('');
   }).catch(function () { list.innerHTML = '<div class="cmt-empty">後感暫時載入唔到，請遲啲再試。</div>'; });
 }
 
@@ -728,8 +821,9 @@ function bindCardButtons() {
   };
   var dtb = document.querySelectorAll('[data-detail]');
   for (var d0 = 0; d0 < dtb.length; d0++) dtb[d0].onclick = function () {
-    var el2 = document.getElementById('d-' + this.getAttribute('data-detail'));
-    if (el2) el2.style.display = el2.style.display === 'block' ? 'none' : 'block';
+    var key = this.getAttribute('data-detail');
+    var el2 = document.getElementById('d-' + key);
+    if (el2) { var open = el2.style.display !== 'block'; el2.style.display = open ? 'block' : 'none'; if (open) showSticky(key); else hideSticky(); }
   };
   var ts = document.querySelectorAll('[data-asktoggle]');
   for (var j = 0; j < ts.length; j++) ts[j].onclick = function () {
@@ -786,6 +880,35 @@ function bindCardButtons() {
     var btns = box.querySelectorAll('[data-star]');
     for (var b2 = 0; b2 < btns.length; b2++) btns[b2].className = parseInt(btns[b2].getAttribute('data-star'), 10) <= v2 ? 'on' : '';
   };
+  var ub = document.querySelectorAll('[data-substar]');
+  for (var u2 = 0; u2 < ub.length; u2++) ub[u2].onclick = function () {
+    var box = document.querySelector('[data-subbox="' + this.getAttribute('data-subfield') + '-' + this.getAttribute('data-subkey') + '"]');
+    if (!box) return;
+    var v = parseInt(this.getAttribute('data-substar'), 10);
+    box.setAttribute('data-val', String(v));
+    var bs = box.querySelectorAll('[data-substar]');
+    for (var b3 = 0; b3 < bs.length; b3++) bs[b3].className = parseInt(bs[b3].getAttribute('data-substar'), 10) <= v ? 'on' : '';
+  };
+  var pf = document.querySelectorAll('input[type="file"][id^="cmtphoto-"]');
+  for (var f2 = 0; f2 < pf.length; f2++) pf[f2].addEventListener('change', function () {
+    var key = this.id.replace('cmtphoto-', '');
+    var msg = document.getElementById('cmtphotomsg-' + key);
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function () {
+      var max = 1000, w = img.width, h = img.height;
+      if (w > max || h > max) { var sc = max / Math.max(w, h); w = Math.round(w * sc); h = Math.round(h * sc); }
+      var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      CMT_PHOTO[key] = cv.toDataURL('image/jpeg', 0.72);
+      if (msg) msg.textContent = '已加相 — 記得剔授權格。';
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); if (msg) msg.textContent = '張相讀唔到，試另一張。'; };
+    img.src = url;
+  });
   var ps = document.querySelectorAll('[data-cmtpost]');
   for (var n = 0; n < ps.length; n++) ps[n].onclick = function () {
     var key = this.getAttribute('data-cmtpost');
@@ -800,12 +923,21 @@ function bindCardButtons() {
     var btn = this;
     if (!rating) { msg.textContent = '俾個 1–5 星評分先啦。'; return; }
     if (!text.trim()) { msg.textContent = '寫低一句後感先啦。'; return; }
+    var photo = CMT_PHOTO[key] || '';
+    var consentEl = document.getElementById('cmtconsent-' + key);
+    var consent = !!(consentEl && consentEl.checked);
+    if (photo && !consent) { msg.textContent = '上載咗相 — 剔埋授權格先刊登到，或者唔加相。'; return; }
+    var subs = { course: subVal(key, 'course'), water: subVal(key, 'water'), bags: subVal(key, 'bags'), transport: subVal(key, 'transport') };
     btn.disabled = true; msg.textContent = '刊登緊…';
-    post('/api/comments', { raceId: key, name: name, tag: tag, band: band, text: text, rating: rating }).then(function (d) {
+    post('/api/comments', { raceId: key, name: name, tag: tag, band: band, text: text, rating: rating, subs: subs, photo: photo, photoConsent: consent }).then(function (d) {
       btn.disabled = false;
       if (d.error) { msg.textContent = d.error; return; }
       msg.textContent = '多謝你嘅後感！';
       document.getElementById('cmttext-' + key).value = '';
+      delete CMT_PHOTO[key];
+      var pm2 = document.getElementById('cmtphotomsg-' + key); if (pm2) pm2.textContent = '';
+      if (consentEl) consentEl.checked = false;
+      ['course', 'water', 'bags', 'transport'].forEach(function (f) { var bx = document.querySelector('[data-subbox="' + f + '-' + key + '"]'); if (bx) { bx.setAttribute('data-val', '0'); var bb = bx.querySelectorAll('[data-substar]'); for (var z = 0; z < bb.length; z++) bb[z].className = ''; } });
       if (bandEl) bandEl.value = '';
       if (starBox) { starBox.setAttribute('data-val', '0'); var sbtns = starBox.querySelectorAll('[data-star]'); for (var r2 = 0; r2 < sbtns.length; r2++) sbtns[r2].className = ''; }
       track('post_comment');
@@ -838,6 +970,32 @@ function lazyStars() {
   for (var k = 0; k < els.length; k++) if (!els[k].getAttribute('data-done')) starObs.observe(els[k]);
 }
 
+/* ---------- mobile sticky action bar (shown while a race detail is open) ---------- */
+function stickyEl() {
+  var bar = document.getElementById('stickybar');
+  if (!bar) { bar = document.createElement('div'); bar.id = 'stickybar'; document.body.appendChild(bar); }
+  return bar;
+}
+function showSticky(key) {
+  var r = RACE_BY_KEY[key];
+  if (!r) return;
+  var bar = stickyEl();
+  var lst = listState(key);
+  var wantOn = !!(lst && lst.st === 'want');
+  bar.innerHTML = '<span class="sb-name">' + esc(r.nameZh || r.nameEn || '') + '</span>'
+    + '<button class="btn btn-line" data-sb-want="' + esc(key) + '">' + (wantOn ? '✓ 我想報' : '加入清單') + '</button>'
+    + (r.sourceUrl ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(key) + '" style="text-decoration:none">去報名</a>' : '');
+  bar.classList.add('show');
+  var wb2 = bar.querySelector('[data-sb-want]');
+  if (wb2) wb2.onclick = function () {
+    var k = this.getAttribute('data-sb-want');
+    var cur = listState(k);
+    if (cur && cur.st === 'want') setListState(k, null); else { setListState(k, 'want'); track('list_add', k); }
+    renderMine(); render(false); showSticky(k);
+  };
+}
+function hideSticky() { var bar = document.getElementById('stickybar'); if (bar) bar.classList.remove('show'); }
+
 /* ---------- share (Web Share API, WhatsApp fallback) ---------- */
 function shareRace(key) {
   var r = RACE_BY_KEY[key];
@@ -846,7 +1004,7 @@ function shareRace(key) {
   var when = r.startDate ? fmtMDW(r.startDate) : '日期待公佈';
   var hook = r.entryStatus === 'open' ? '仲報得切' : (r.entryStatus === 'closed' ? '報名已經截止，睇定下屆' : '報名詳情留意官方公布');
   var text = '我睇中咗呢場比賽：' + (r.nameZh || r.nameEn || '') + '（' + when + (r.venue ? ' · ' + r.venue : '') + '）— ' + hook + '。一齊去？詳情喺 ALLEZ：';
-  var url = location.origin + '/races';
+  var url = location.origin + '/race/' + encodeURIComponent(key);
   if (navigator.share) { navigator.share({ title: 'ALLEZ', text: text, url: url }).catch(function () {}); }
   else { window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank'); }
 }
@@ -888,7 +1046,10 @@ function renderMine() {
   if (!keys.length && !hasProf) {
     if (document.body.getAttribute('data-page') === 'my') {
       sec.style.display = '';
-      body.innerHTML = '<p style="font-size:14px">仲未記低賽事 — 去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>撳「我想報／我報咗」。</p>';
+      var cur = RACES.filter(isCurated).slice(0, 6);
+      body.innerHTML = '<p style="font-size:14px">仲未記低賽事 — 㩒賽事卡上面嘅「我想報／我報咗」就會記低喺呢度，幫你倒數同提你截止。</p>'
+        + (cur.length ? '<div class="mine-gt" style="margin-top:16px">編輯精選 — 㩒「我想報」即刻加入清單</div><div class="grid" style="margin-top:10px">' + cur.map(card).join('') + '</div>' : '<p style="font-size:14px;margin-top:10px">去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>睇全部賽事。</p>');
+      bindCardButtons();
     } else { sec.style.display = 'none'; }
     return;
   }
@@ -909,7 +1070,7 @@ function renderMine() {
       if (dd !== null && dd < 0) row += '<button class="btn btn-ink" data-gocmt="' + esc(r.sourceKey) + '">留後感</button>';
       return row + '</div>';
     }).join('');
-    h += '<div style="margin-top:12px"><button class="btn btn-ink" id="mine-ical">匯出行事曆（.ics）</button></div>';
+    h += '<div style="margin-top:12px"><button class="btn btn-ink" id="mine-ical">匯出行事曆（.ics）</button> <a class="btn btn-line" id="mine-subscribe" href="#" style="text-decoration:none">訂閱截止日曆</a></div>';
   }
   if (want.length) {
     h += '<div class="mine-gt" style="margin-top:16px">我想報</div>' + want.map(function (r) {
@@ -931,6 +1092,8 @@ function renderMine() {
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   };
+  var sub = document.getElementById('mine-subscribe');
+  if (sub) { sub.href = '/api/deadlines.ics?keys=' + encodeURIComponent(keys.join(',')); sub.setAttribute('download', 'allez-deadlines.ics'); }
   var tsel = body.querySelectorAll('[data-tagfor]');
   for (var ti = 0; ti < tsel.length; ti++) tsel[ti].onchange = function () { var k = this.getAttribute('data-tagfor'); setListState(k, 'entered', this.value); };
   var te = body.querySelectorAll('[data-toentered]');
@@ -956,6 +1119,7 @@ function gotoComment(key) {
   }
   var det = document.getElementById('d-' + key);
   if (det) det.style.display = 'block';
+  showSticky(key);
 }
 
 /* ---------- zero-input default preview for 個人篩選 ---------- */
@@ -1054,7 +1218,7 @@ function cdRow(r) {
   var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
   var d = daysTo(r.entryDeadline);
   return '<div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
-    + '<div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · 截止 ' + esc(r.entryDeadline) + ' · 比賽日 ' + esc(r.startDate || '待公佈') + '</div></div>'
+    + '<div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · 截止 ' + esc(r.entryDeadline) + ' · 比賽日 ' + esc(r.startDate || '待公佈') + '</div><div style="margin-top:4px">' + dlChip(r) + '</div></div>'
     + '<div class="cd-days"><div class="n fd" style="color:' + (d <= 14 ? 'var(--accent)' : 'inherit') + '">' + d + '</div><div class="u">日後截止</div></div>'
     + '</div></div>';
 }
@@ -1100,6 +1264,8 @@ function track(name, race) {
 var PROFILE_KEY = 'allez-profile';
 var profileStarted = false;
 var P_EXP = 'pb';
+var P_COACH = '';
+var LAST_MATCH_SHARE = null;
 function loadProfile() {
   try { var p = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); return (p && typeof p === 'object') ? p : null; } catch (e) { return null; }
 }
@@ -1114,6 +1280,7 @@ function profileSummary(p) {
   if (p.budget) bits.push('預算：' + p.budget);
   if (p.region && p.region !== 'any') bits.push('地區：' + (REGION_ZH[p.region] || p.region));
   if (p.target) bits.push('目標：' + p.target);
+  if (p.coach === 'yes') bits.push('想搵教練／跑班' + (p.coachArea ? '（' + p.coachArea + '）' : ''));
   return '我哋記低咗你嘅資料：' + bits.join(' · ');
 }
 function profilePayload(p) {
@@ -1134,8 +1301,61 @@ function profilePayload(p) {
 function runProfileMatch(p) {
   var el = document.getElementById('p-answer');
   el.style.display = 'block'; el.textContent = '幫你對照緊啱你而家狀態嘅比賽，等一陣…';
-  post('/api/match', profilePayload(p)).then(function (d) { showAnswer(el, d); })
+  post('/api/match', profilePayload(p)).then(function (d) { showAnswer(el, d); renderMatchShare(p, d); })
     .catch(function () { el.textContent = '連線出咗問題，請再試。'; });
+}
+function renderMatchShare(p, d) {
+  var host = document.getElementById('p-share');
+  if (!host) return;
+  if (!d || !d.races || !d.races.length) { host.innerHTML = ''; return; }
+  LAST_MATCH_SHARE = { p: p, keys: d.races.slice(0, 5) };
+  host.innerHTML = '<div style="margin-top:12px"><button class="btn btn-ink" id="p-share-btn">分享我嘅推介卡</button></div>';
+  document.getElementById('p-share-btn').onclick = shareMatchCard;
+}
+function shareMatchCard() {
+  if (!LAST_MATCH_SHARE) return;
+  track('share_match');
+  var p = LAST_MATCH_SHARE.p;
+  var cv = document.createElement('canvas'); cv.width = 1200; cv.height = 630;
+  var x = cv.getContext('2d');
+  x.fillStyle = '#10130e'; x.fillRect(0, 0, 1200, 630);
+  x.fillStyle = '#d92323'; x.fillRect(0, 0, 1200, 10);
+  x.fillStyle = '#f5f7f1'; x.font = '900 64px Archivo, sans-serif'; x.fillText('ALLEZ.', 56, 100);
+  x.font = '700 34px sans-serif'; x.fillText('個人篩選 — 啱我嘅比賽', 56, 162);
+  x.font = '400 25px sans-serif'; x.fillStyle = '#c9cdc2';
+  var sum = profileSummary(p).replace('我哋記低咗你嘅資料：', '');
+  if (sum.length > 44) sum = sum.slice(0, 44) + '…';
+  x.fillText(sum, 56, 206);
+  var y = 292;
+  LAST_MATCH_SHARE.keys.forEach(function (k) {
+    var r = RACE_BY_KEY[k]; if (!r) return;
+    x.fillStyle = '#f5f7f1'; x.font = '700 31px sans-serif';
+    var nm = (r.nameZh || r.nameEn || ''); if (nm.length > 20) nm = nm.slice(0, 20) + '…';
+    x.fillText('• ' + nm, 56, y);
+    x.fillStyle = '#c9cdc2'; x.font = '400 25px sans-serif';
+    x.fillText((r.startDate ? fmtMDW(r.startDate) : '日期待公佈') + (r.entryDeadline ? ' · 截止 ' + r.entryDeadline : ''), 640, y);
+    y += 56;
+  });
+  x.fillStyle = '#ff6b64'; x.font = '700 26px Archivo, sans-serif';
+  x.fillText('allez-kc43.onrender.com/match', 56, 592);
+  var done = function (blob) {
+    var text = 'ALLEZ 個人篩選幫我揀咗呢幾場，你都試吓：';
+    var url = location.origin + '/match';
+    if (blob && navigator.canShare) {
+      var file = new File([blob], 'allez-match.png', { type: 'image/png' });
+      if (navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'ALLEZ 個人篩選', text: text }).catch(function () {}); return; }
+    }
+    if (blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'allez-match.png'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+    else if (navigator.share) { navigator.share({ title: 'ALLEZ', text: text, url: url }).catch(function () {}); }
+  };
+  if (cv.toBlob) cv.toBlob(done, 'image/png'); else done(null);
+}
+function setCoachUI() {
+  var y = document.getElementById('p-coach-yes'), n = document.getElementById('p-coach-no'), f = document.getElementById('p-coach-fields');
+  if (!y || !n || !f) return;
+  y.classList.toggle('on', P_COACH === 'yes');
+  n.classList.toggle('on', P_COACH === 'no');
+  f.style.display = P_COACH === 'yes' ? 'block' : 'none';
 }
 function setExpMode(mode) {
   P_EXP = mode;
@@ -1155,6 +1375,10 @@ function fillProfileForm(p) {
   document.getElementById('p-target').value = p.target || '';
   document.getElementById('p-shoe').value = p.shoe || '';
   document.getElementById('p-diet').value = p.diet || '';
+  P_COACH = p.coach || '';
+  var ca = document.getElementById('p-coach-area'); if (ca) ca.value = p.coachArea || '';
+  var cg = document.getElementById('p-coach-goal'); if (cg) cg.value = p.coachGoal || '';
+  setCoachUI();
 }
 function prefillMatchForm(p) {
   if (p.age) document.getElementById('m-age').value = p.age;
@@ -1201,6 +1425,7 @@ function fmtChecked(iso) {
 }
 
 function init(data) {
+  DATA_CHECKED = data.sourceLastCheckedAt ? String(data.sourceLastCheckedAt).slice(0, 10) : '';
   RACES = (data.races || []).slice().sort(function (a, b) { return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')); });
   RACES.forEach(function (r) { r._dist = distBuckets(r); r._method = entryMethodKind(r); RACE_BY_KEY[r.sourceKey] = r; });
   var regs = {}, sps = {};
@@ -1212,6 +1437,23 @@ function init(data) {
     document.getElementById('st-sports').textContent = Object.keys(sps).length;
   }
   if (document.getElementById('toolbar')) {
+  var searchEl = document.getElementById('f-search');
+  if (searchEl) {
+    var searchTimer = null;
+    searchEl.addEventListener('input', function () {
+      var v = this.value;
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () { F.q = v.trim(); applyFilter(false); }, 180);
+    });
+  }
+  var qchips = document.querySelectorAll('[data-quick]');
+  for (var qi = 0; qi < qchips.length; qi++) qchips[qi].onclick = function () {
+    var q = this.getAttribute('data-quick');
+    if (q === 'trail') { var ft = document.getElementById('f-type'); if (ft) { ft.value = 'trail'; F.type = 'trail'; applyFilter(true); } return; }
+    if (q === 'relay') { if (searchEl) { searchEl.value = '接力'; F.q = '接力'; applyFilter(true); } return; }
+    var dc = document.querySelector('[data-dist="' + q + '"]');
+    if (dc) dc.click();
+  };
   // sport chips
   var chipsHtml = '<button class="chip on" data-sport="">全部運動</button>';
   SPORT_ORDER.forEach(function (s) {
@@ -1307,7 +1549,8 @@ function init(data) {
   document.getElementById('view-card').addEventListener('click', function () { track('view_compact_toggle'); setView('card'); });
   document.getElementById('view-compact').addEventListener('click', function () { track('view_compact_toggle'); setView('compact'); });
   document.getElementById('tb-clear').addEventListener('click', function () {
-    F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: true, method: '' };
+    F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: true, method: '', q: '' };
+    var se = document.getElementById('f-search'); if (se) se.value = '';
     setModeUI('curated');
     document.getElementById('f-region').value = '';
     document.getElementById('f-type').value = '';
@@ -1439,6 +1682,10 @@ function init(data) {
     el.addEventListener('input', markProfileStarted);
     el.addEventListener('change', markProfileStarted);
   });
+  var cyEl = document.getElementById('p-coach-yes'), cnEl = document.getElementById('p-coach-no');
+  if (cyEl) cyEl.addEventListener('click', function () { markProfileStarted(); P_COACH = 'yes'; setCoachUI(); });
+  if (cnEl) cnEl.addEventListener('click', function () { markProfileStarted(); P_COACH = 'no'; setCoachUI(); });
+  ['p-coach-area', 'p-coach-goal'].forEach(function (id) { var el = document.getElementById(id); if (el) { el.addEventListener('focus', markProfileStarted); el.addEventListener('input', markProfileStarted); } });
   document.getElementById('p-more-toggle').addEventListener('click', function () {
     markProfileStarted();
     var m = document.getElementById('p-more');
@@ -1460,10 +1707,14 @@ function init(data) {
       target: document.getElementById('p-target').value.trim(),
       shoe: document.getElementById('p-shoe').value.trim(),
       diet: document.getElementById('p-diet').value.trim(),
-      age: prev.age || '', gender: prev.gender || '', months: prev.months || ''
+      age: prev.age || '', gender: prev.gender || '', months: prev.months || '',
+      coach: P_COACH || '',
+      coachArea: document.getElementById('p-coach-area') ? document.getElementById('p-coach-area').value.trim() : '',
+      coachGoal: document.getElementById('p-coach-goal') ? document.getElementById('p-coach-goal').value.trim() : ''
     };
     saveProfile(p);
     track('profile_completed');
+    if (p.coach === 'yes') track('coach_demand');
     refreshProfileUI();
     prefillMatchForm(p);
     runProfileMatch(p);
@@ -1488,6 +1739,10 @@ function init(data) {
     document.getElementById('p-target').value = '';
     document.getElementById('p-shoe').value = '';
     document.getElementById('p-diet').value = '';
+    P_COACH = '';
+    var ca3 = document.getElementById('p-coach-area'); if (ca3) ca3.value = '';
+    var cg3 = document.getElementById('p-coach-goal'); if (cg3) cg3.value = '';
+    setCoachUI();
     setExpMode('pb');
     var ans = document.getElementById('p-answer');
     ans.style.display = 'none'; ans.innerHTML = '';
@@ -1606,7 +1861,7 @@ function calShowDay(key) {
     return '<a class="first-row" href="/races?cmt=' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">' + esc(calDistLabel(r)) + (r.venue ? ' · ' + esc(r.venue) : '') + '</div></div>' + statusBadge(r) + '</a>';
   }).join('');
   rows += dls.map(function (r) {
-    return '<a class="first-row" href="/races?cmt=' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">報名截止日 · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '待公佈') + '</div></div><span class="badge" style="background:var(--accent);color:#fff">截止</span></a>';
+    return '<a class="first-row" href="/races?cmt=' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">報名截止日 · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '待公佈') + '</div></div>' + dlChip(r) + '</a>';
   }).join('');
   box.innerHTML = '<div class="mine-gt">' + head + '</div>' + rows;
 }
@@ -1696,6 +1951,11 @@ function sitebar(active) {
 }
 function head(title, page) {
   return '<!DOCTYPE html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + title + '</title>\n'
+    + '<meta name="description" content="ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法同參賽後感，一站睇晒。">\n'
+    + '<meta property="og:type" content="website">\n<meta property="og:site_name" content="ALLEZ">\n'
+    + '<meta property="og:title" content="' + title + '">\n<meta property="og:description" content="全世界比賽，一站睇晒：截止倒數、報名教學、參賽後感。">\n'
+    + '<meta property="og:image" content="https://allez-kc43.onrender.com/og.svg">\n'
+    + '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + title + '">\n<meta name="twitter:image" content="https://allez-kc43.onrender.com/og.svg">\n'
     + '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
     + '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">\n'
     + '<style>' + CSS + '</style>\n</head>\n<body data-page="' + page + '">';
