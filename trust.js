@@ -33,7 +33,7 @@ ${SHELL.sitebar('')}
     <div class="hero-top">
       <div>
         <div class="wordmark fd">ALLEZ<span class="dot">.</span></div>
-        <div class="subtitle">資料準唔準，係我哋嘅招牌。呢一頁講清楚我哋啲資料邊度嚟、點樣覆核，同埋錯咗會點處理。</div>
+        <div class="subtitle">呢一頁講清楚我哋啲資料邊度嚟、點樣覆核，同埋錯咗會點處理。</div>
       </div>
     </div>
     <nav class="hero-nav">
@@ -49,7 +49,7 @@ ${SHELL.sitebar('')}
     <div class="sec-head"><span class="sec-no fd">✦</span><h2>我哋點核實資料</h2><span class="line"></span></div>
     <div class="howgrid">
       <div class="howcard"><h3>只用官方來源</h3><p>每場賽事嘅日期、地點、費用、截止日期同報名方法，都係嚟自主辦單位嘅官方頁面。每張賽事卡底部都有來源連結，你可以自己撳入去對。</p></div>
-      <div class="howcard"><h3>每星期重新核對</h3><p>成個賽事庫每星期一會自動重新核對一次，再加人手抽查。主辦方改咗日期或者費用，我哋跟住改，唔會留住舊資料當新。</p></div>
+      <div class="howcard"><h3>每星期重新核對</h3><p>成個賽事庫每星期一自動重新核對一次，再加人手抽查。主辦方改咗日期或者費用，我哋即刻跟住改。</p></div>
       <div class="howcard"><h3>未公布就寫未公布</h3><p>官方未公布嘅欄位，我哋會如實標明「待公佈」，唔會估、唔會作。費用係外幣嘅，我哋會列埋港幣估算同匯率日期，估算還估算，唔會扮官方數字。</p></div>
       <div class="howcard"><h3>排名只做連結</h3><p>排名榜嘅名單同成績屬於原作者同官方機構。我哋只做整理同連結，撳入去就去返原站睇原文，唔會將人哋嘅名單搬過嚟當自己嘅。</p></div>
     </div>
@@ -85,7 +85,7 @@ ${SHELL.sitebar('')}
     <div class="foot">
       <div>
         <div class="wm fd">ALLEZ<span style="color:var(--accent)">.</span></div>
-        <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽，一站睇晒。</div>
+        <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽日曆。</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)"><a href="/" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">← 返回首頁</a></div>
       </div>
       <div class="src">本站資料由人手核對同整理，只供參考之用。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>

@@ -33,7 +33,7 @@ ${SHELL.sitebar('')}
     <div class="hero-top">
       <div>
         <div class="wordmark fd">ALLEZ<span class="dot">.</span></div>
-        <div class="subtitle">主辦方合作 — 把你的比賽，帶到啱嘅跑手面前。</div>
+        <div class="subtitle">賽事主辦方合作方案。</div>
       </div>
     </div>
     <nav class="hero-nav">
@@ -50,14 +50,14 @@ ${SHELL.sitebar('')}
     <p style="font-size:19px;font-weight:900;line-height:1.45">同 ALLEZ 合作 — 把你的比賽，帶到啱嘅跑手面前。</p>
     <p class="sec-sub" style="margin-top:6px">我哋唔止列出你嘅比賽，仲會幫你將名額配對俾真係合資格、真係想跑嘅人。</p>
     <div class="howgrid">
-      <div class="howcard"><h3>精準參賽者</h3><p>按年齡、資格、PB 同預算配對，唔亂推 — 嚟到嘅都係啱你場比賽嘅人。</p></div>
+      <div class="howcard"><h3>精準參賽者</h3><p>按年齡、資格、PB 同預算配對，唔亂推。</p></div>
       <div class="howcard"><h3>截止倒數與重點曝光</h3><p>你嘅比賽會喺日曆、截止倒數同個人篩選推介入面俾跑手見到，唔使自己逐個渠道宣傳。</p></div>
-      <div class="howcard"><h3>真人參賽後感</h3><p>跑手賽後喺賽事頁留低後感，好口碑慢慢累積，變成下一屆最好嘅宣傳。</p></div>
+      <div class="howcard"><h3>真人參賽後感</h3><p>跑手賽後喺賽事頁留低後感，口碑逐屆累積。</p></div>
       <div class="howcard"><h3>一個窗口搞掂</h3><p>名額、查詢、出發前跟進，一個聯絡點處理晒，唔使逐個跑手回覆。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
       <p style="font-size:15px"><strong>合作核心 — 名額安排：</strong>我哋會同主辦方爭取同商議預留一批參賽名額，由我哋負責配對同出發前跟進；名額數目同一切安排以正式合作協議為準。</p>
-      <p style="font-size:15px;margin-top:10px"><strong>一站式 Package：</strong>比賽名額 ＋ 賽前訓練班（專業教練團隊帶操）＋ 酒店與行程。資源嚟自我哋嘅合作伙伴 Sportiverse 運動旅遊平台，同持牌旅行社 Holication Travel Limited（牌照 354708），訂房同行程安排合規有保障 — 跑手買嘅唔止一個名額，係成趟比賽旅程。</p>
+      <p style="font-size:15px;margin-top:10px"><strong>一站式 Package：</strong>比賽名額 ＋ 賽前訓練班（專業教練團隊帶操）＋ 酒店與行程。資源嚟自我哋嘅合作伙伴 Sportiverse 運動旅遊平台，同持牌旅行社 Holication Travel Limited（牌照 354708），訂房同行程安排合規有保障。</p>
       <p style="font-size:13.5px;color:var(--dim);margin-top:10px">適合邊啲主辦方：海外賽事想吸香港跑手 ・ 本地賽事想填滿冷門組別 ・ 新賽事想要第一批口碑。</p>
       <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn btn-red" href="https://wa.me/85267960300" target="_blank" rel="noopener">WhatsApp 傾合作 ↗</a>
@@ -70,7 +70,7 @@ ${SHELL.sitebar('')}
     <div class="foot">
       <div>
         <div class="wm fd">ALLEZ<span style="color:var(--accent)">.</span></div>
-        <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽，一站睇晒。</div>
+        <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽日曆。</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)"><a href="/" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">← 返回首頁</a></div>
       </div>
       <div class="src">本站資料由人手核對同整理，只供參考之用。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>

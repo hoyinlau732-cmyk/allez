@@ -82,7 +82,7 @@ function courseSection() {
   return `
   <section class="sec" id="sec-schkm-course">
     <div class="sec-head"><h2>賽道分析</h2><span class="line"></span></div>
-    <p class="sec-sub">全馬賽道高低剖面同分段拆解 — 邊段上斜、邊段係橋同隧道，賽前心中有數，配速自然穩啲。</p>
+    <p class="sec-sub">全馬賽道高低剖面同分段拆解 — 邊段上斜、邊段係橋同隧道。</p>
     <div class="panel">
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
         <span class="dchip">總爬升 ≈ ${E.totalAscentM} 米</span>
@@ -117,13 +117,13 @@ const BODY = `
 
   <section class="sec" id="sec-schkm-card">
     <div class="sec-head"><h2>賽事一覽</h2><span class="line"></span></div>
-    <p class="sec-sub">日期、費用、報名方法同逐步教學，都喺呢張卡入面 — 撳「詳情」同「教我點報名」睇晒。</p>
+    <p class="sec-sub">日期、費用、報名方法同逐步教學，都喺呢張卡入面。</p>
     <div class="grid" id="schkm-card"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
   </section>
 ${COURSE_SECTION}
   <section class="sec" id="sec-schkm-calc">
     <div class="sec-head"><h2>挑戰組・差幾多</h2><span class="line"></span></div>
-    <p class="sec-sub">挑戰組按年齡組別設定達標時間，要喺大會指定期間內、喺認可賽事以淨時間（Net Time）做到先算。入返你嘅 PB，揀返距離、組別同年齡組別，即刻知差幾多 — 計數機已經幫你揀定「渣馬挑戰組達標」。</p>
+    <p class="sec-sub">挑戰組按年齡組別設定達標時間，要喺大會指定期間內、喺認可賽事以淨時間（Net Time）做到先算。入返你嘅 PB，揀返距離、組別同年齡組別，即刻知差幾多。</p>
     ${shell.CALC_PANEL}
   </section>
 
@@ -138,7 +138,7 @@ ${COURSE_SECTION}
 
   <section class="sec" id="sec-schkm-remind">
     <div class="sec-head"><h2>下屆提提你</h2><span class="line"></span></div>
-    <p class="sec-sub">2027 屆公眾抽籤已經喺 ${esc(dlLine)} 截止。留低 email，下屆渣馬有報名消息，我哋提你，唔使自己日日查。</p>
+    <p class="sec-sub">2027 屆公眾抽籤已經喺 ${esc(dlLine)} 截止。留低 email，下屆渣馬有報名消息即刻提你。</p>
     <div id="schkm-remind"></div>
   </section>
 `;

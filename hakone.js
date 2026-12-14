@@ -154,7 +154,7 @@ function buildBody() {
 
   <section class="sec" id="sec-hakone-strength">
     <div class="sec-head"><h2>戰力表</h2><span class="line"></span></div>
-    <p class="sec-sub">戰力點計：將每隊 10000 米個人最佳成績（PB）最快嘅跑手，計上位 10 人平均 — 平均越快，代表主力陣容越整齊。按大會規例，每隊出賽只可派一名外籍跑手，所以每隊最多只計一名外籍跑手嘅成績，同官方名單嘅計法一致。以下係大會公佈名單上嘅成績整理，俾大家賽前參考各隊底子。</p>
+    <p class="sec-sub">戰力點計：每隊 10000 米 PB 最快嘅 10 人平均。按大會規例，每隊只可派一名外籍跑手，所以每隊最多計一名外籍跑手嘅成績，同官方名單計法一致。</p>
     <div class="panel">
       ${strengthRows}
       <p style="font-size:var(--fs-2);color:var(--dim);margin:10px 0 0">留意早稻田大學排喺第 21 位：隊中有 3 名一年生仲未有 10000 米紀錄 — 包括 5000 米跑出 13 分 20 秒 35 嘅増子陽太 — 呢張表計唔到佢哋，平均數因而偏低，未完全反映成隊實力。</p>

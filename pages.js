@@ -287,7 +287,7 @@ const HUB_SCHKM = `  <section class="sec">
     <div class="sec-head"><h2>焦點專頁</h2><span class="line"></span></div>
     <a class="rk-linkcard" href="/schkm" style="border-color:var(--accent)">
       <span class="t">渣打香港馬拉松 2027 專頁</span><br>
-      <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒，一頁睇晒。</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒。</span><br>
       <span class="go">入專頁 →</span>
     </a>
   </section>
