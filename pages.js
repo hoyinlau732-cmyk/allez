@@ -20,6 +20,20 @@ try {
     return '<a class="chip" href="/races?region=' + code + '">' + (REGION_ZH[code] || code) + '</a>';
   }).join('');
 } catch (e) { HUB_REGION_CHIPS = ''; }
+const REGION_EN = { hong_kong: 'Hong Kong', macau: 'Macau', taiwan: 'Taiwan', japan: 'Japan', korea: 'South Korea', singapore: 'Singapore', thailand: 'Thailand', vietnam: 'Vietnam', malaysia: 'Malaysia', china: 'Mainland China', uk: 'United Kingdom', usa: 'United States', canada: 'Canada', australia: 'Australia', new_zealand: 'New Zealand', germany: 'Germany', france: 'France', italy: 'Italy', spain: 'Spain', netherlands: 'Netherlands', switzerland: 'Switzerland', uae: 'UAE', other: 'Other' };
+let HUB_REGION_CHIPS_EN = '';
+try {
+  const _d2 = JSON.parse(fs.readFileSync(path.join(__dirname, 'races.json'), 'utf8'));
+  const _c2 = {};
+  _d2.races.forEach(function (r) { if (r.region) _c2[r.region] = (_c2[r.region] || 0) + 1; });
+  const _o2 = Object.keys(_c2).sort(function (a, b) {
+    if (a === 'hong_kong') return -1; if (b === 'hong_kong') return 1;
+    return _c2[b] - _c2[a];
+  }).slice(0, 10);
+  HUB_REGION_CHIPS_EN = _o2.map(function (code) {
+    return '<a class="chip" href="/races?region=' + code + '">' + (REGION_EN[code] || code) + '</a>';
+  }).join('');
+} catch (e) { HUB_REGION_CHIPS_EN = ''; }
 const HERO = `<header class="hero">
   <div class="wrap hero-in">
     <div class="hero-top">
@@ -261,13 +275,16 @@ const SEC_HOW = `  <section class="sec" id="sec-how">
       <div class="howcard"><h3><span class="n fd">F</span>海外賽事</h3><p>日本賽事常用 RUNNET 等平台，部分有國際跑手專用頁面；歐美賽事多數官網直報。付款後保存確認電郵，領號碼布通常要出示護照。</p></div>
     </div>
   </section>`;
-const SEC_RANKINGS = `  <section class="sec" id="sec-rankings">
+function secRankings(lang) {
+  return `  <section class="sec" id="sec-rankings">
     <div class="sec-head"><h2>達標計數機</h2><span class="line"></span></div>
     <p class="sec-sub">入返你嘅成績，計同各場達標線差幾多；榜單連結喺下面。</p>
-    ${shell.CALC_PANEL}
+    ` + shell.calcPanel(lang) + `
     <div class="chips" id="rk-sports" style="margin-top:0"></div>
     <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
   </section>`;
+}
+const SEC_RANKINGS = secRankings('zh');
 const HUB_SCHKM = `  <section class="sec">
     <div class="sec-head"><h2>焦點專頁</h2><span class="line"></span></div>
     <a class="rk-linkcard" href="/schkm" style="border-color:var(--accent)">
@@ -309,11 +326,14 @@ const HUB_TILES = `  <section class="sec" id="sec-hub-tiles">
     </div>
   </section>
 `;
-const HUB_REGIONS = `  <section class="sec" id="sec-hub-regions">
+function hubRegions(lang) {
+  return `  <section class="sec" id="sec-hub-regions">
     <div class="sec-head"><h2>按地區搵</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">睇全部 →</a></div>
-    <div class="chips" style="margin-top:2px">${HUB_REGION_CHIPS}</div>
+    <div class="chips" style="margin-top:2px">${lang === 'en' ? HUB_REGION_CHIPS_EN : HUB_REGION_CHIPS}</div>
   </section>
 `;
+}
+const HUB_REGIONS = hubRegions('zh');
 const CAL_SEC = `  <section class="sec" id="sec-calendar" style="margin-top:26px">
     <div class="sec-head"><h2>賽事日曆</h2><span class="line"></span></div>
     <div class="chips" id="cal-sports" style="margin-top:2px"></div>
@@ -326,16 +346,283 @@ const CAL_SEC = `  <section class="sec" id="sec-calendar" style="margin-top:26px
 `;
 const MATCH_CTA = '<div style="margin-top:14px"><a class="btn btn-ink" href="/calendar" style="text-decoration:none">睇你嘅賽事日曆 →</a></div>';
 
-exports.hub = shell.page({ title: 'ALLEZ — 全世界比賽日曆', page: 'hub', active: '', hero: HERO, body: SEC_MINE + HUB_CD + HUB_RACES + HUB_SCHKM + HUB_TILES + HUB_REGIONS });
-exports.races = shell.page({ title: 'ALLEZ — 賽事', page: 'races', active: 'races', body: TOOLBAR + SEC_RACES });
-exports.beginner = shell.page({ title: 'ALLEZ — 第一次比賽', page: 'beginner', active: 'beginner', body: SEC_FIRST + '\n' + SEC_HOW });
-exports.match = shell.page({ title: 'ALLEZ — 幫我揀', page: 'match', active: 'match', body: SEC_AI + MATCH_CTA });
-exports.deadlines = shell.page({ title: 'ALLEZ — 截止倒數', page: 'deadlines', active: 'deadlines', body: SEC_COUNTDOWN });
-exports.rankings = shell.page({ title: 'ALLEZ — 達標計數機', page: 'rankings', active: 'rankings', body: SEC_RANKINGS });
 const SEC_PBGAP = `  <section class="sec" id="sec-pbgap" style="margin-top:26px">
     <div class="sec-head"><h2>你差幾多</h2><span class="line"></span></div>
     <p class="sec-sub">用你記低嘅 PB，自動對照百傑門檻同渣馬挑戰組達標線，唔使逐場㩒計數機。</p>
     <div class="mine-panel" id="pbgap-body"></div>
   </section>`;
-exports.my = shell.page({ title: 'ALLEZ — 我的清單', page: 'my', active: 'my', body: SEC_MINE + SEC_PBGAP });
-exports.calendar = shell.page({ title: 'ALLEZ — 賽事日曆', page: 'calendar', active: 'calendar', body: CAL_SEC });
+
+// ---------- Phase 1 English: display-string substitutions over the
+// Chinese section HTML. Option VALUES in the profile form stay Chinese
+// (they are stored and sent as data); only visible labels change.
+const PAGES_EN_SUBS = [
+  // hero
+  ["跑步・田徑・游泳・單車・三鐵・HYROX・球類・休閒跑", "Running · Athletics · Swimming · Cycling · Triathlon · HYROX · Ball sports · Leisure runs"],
+  ["<div class=\"lab\">賽事</div>", "<div class=\"lab\">Races</div>"],
+  ["<div class=\"lab\">地區</div>", "<div class=\"lab\">Regions</div>"],
+  ["<div class=\"lab\">運動</div>", "<div class=\"lab\">Sports</div>"],
+  ["<div class=\"dt\">第一次比賽？</div>", "<div class=\"dt\">First race?</div>"],
+  ["未跑過都唔使驚，慢慢嚟。", "Never raced? Take it step by step."],
+  ["由呢度開始 →", "Start here →"],
+  ["<div class=\"dt\">跑開步，幫我揀場</div>", "<div class=\"dt\">Already running? Find your race</div>"],
+  ["精選排好，撳入去揀。", "Picks are ready — tap to choose."],
+  ["睇精選賽事 →", "See featured races →"],
+  ["<div class=\"dt\">我追成績</div>", "<div class=\"dt\">Chasing times</div>"],
+  ["各場達標線，撳入去計。", "Qualifying standards — work out your gap."],
+  ["去達標計數機 →", "Open the standards calculator →"],
+  [">賽事日曆</a>", ">Race calendar</a>"],
+  [">截止倒數</a>", ">Deadline countdown</a>"],
+  [">個人篩選</a>", ">Race Finder</a>"],
+  ["達標計數機<span class=\"hn-new\">新</span>", "Standards Calculator<span class=\"hn-new\">New</span>"],
+  // my races strip
+  ["<h2>我嘅比賽</h2>", "<h2>My races</h2>"],
+  ["已報名嘅幫你倒數；完賽返嚟留後感。", "Countdowns for races you entered; come back after race day to leave a review."],
+  // first race / beginner
+  ["<h2>第一次比賽</h2>", "<h2>Your first race</h2>"],
+  ["冇難明嘅用字，一步一步嚟。", "No jargon — one step at a time."],
+  [">第一次參賽會點？</h3>", ">What happens at your first race?</h3>"],
+  ["<li><strong>報名：</strong>去官方頁面填資料、俾錢，收好確認電郵。唔識報？賽事卡有「教我點報名」。</li>",
+   "<li><strong>Enter:</strong> fill in your details and pay on the official page, and keep the confirmation email. Not sure how? Every race card has a \"How to enter\" guide.</li>"],
+  ["<li><strong>賽前幾日：</strong>主辦會通知你去邊度攞號碼布（扣喺衫上面嗰塊）。前一晚執好衫褲鞋，早啲瞓。</li>",
+   "<li><strong>A few days before:</strong> the organiser will tell you where to collect your bib (the number you pin to your top). Pack your kit the night before and sleep early.</li>"],
+  ["<li><strong>比賽朝早：</strong>早啲到，先寄袋、熱身，再去起點等開跑。</li>",
+   "<li><strong>Race morning:</strong> arrive early — drop your bag, warm up, then head to the start.</li>"],
+  ["<li><strong>跑嗰陣：</strong>跟自己節奏，攰就行吓，冇人會笑你。沿途有水站。行到終點都有完賽牌。</li>",
+   "<li><strong>During the race:</strong> run your own pace — walk when you need to, nobody will mind. There are water stations on course, and walking to the finish still earns a finisher medal.</li>"],
+  ["<li><strong>完賽之後：</strong>攞完賽牌，返嚟呢度留低你嘅後感，幫吓下一個第一次嘅人。</li>",
+   "<li><strong>After the finish:</strong> collect your medal, then come back and leave a review to help the next first-timer.</li>"],
+  [">三條問題，幫你揀第一場</h3>", ">Three questions — we pick your first race</h3>"],
+  ["你而家行唔行到 30 分鐘？", "Can you walk for 30 minutes right now?"],
+  [">行到</button>", ">Yes</button>"],
+  [">未行到</button>", ">Not yet</button>"],
+  ["你想幾時試第一場？", "When do you want to try your first race?"],
+  [">一個月內</button>", ">Within a month</button>"],
+  [">兩三個月後</button>", ">In two or three months</button>"],
+  [">未定，睇吓先</button>", ">Not sure yet</button>"],
+  ["你想自己去，定同人一齊？", "On your own, or with company?"],
+  [">自己</button>", ">On my own</button>"],
+  [">同朋友</button>", ">With friends</button>"],
+  [">一家大細</button>", ">With family</button>"],
+  [">啱新手試嘅比賽</h3>", ">Races suited to first-timers</h3>"],
+  ["短途、冇達標要求、未截止 — 日子近嗰啲排先。", "Short distances, no qualifying standard, entries still open — soonest first."],
+  // toolbar
+  ["<span class=\"bar\"></span>篩選</span>", "<span class=\"bar\"></span>Filters</span>"],
+  ["<span id=\"tb-toggle-label\">展開</span>", "<span id=\"tb-toggle-label\">Expand</span>"],
+  ["✕ 清除篩選", "✕ Clear filters"],
+  ["placeholder=\"搜尋賽事名、地點、主辦 — 打錯少少都搵到\"", "placeholder=\"Search race name, venue, organiser — typos OK\""],
+  ["<span class=\"tb-label\">熱門</span>", "<span class=\"tb-label\">Popular</span>"],
+  [">半馬</button>", ">Half marathon</button>"],
+  [">全馬</button>", ">Marathon</button>"],
+  [">越野</button>", ">Trail</button>"],
+  [">接力</button>", ">Relay</button>"],
+  ["<span class=\"tb-label\">距離</span>", "<span class=\"tb-label\">Distance</span>"],
+  [">短途・歡樂跑</button>", ">Short · Fun run</button>"],
+  [">超馬・越野</button>", ">Ultra · Trail</button>"],
+  ["<span class=\"tb-label\">報名</span>", "<span class=\"tb-label\">Entry status</span>"],
+  [">全部</button>", ">All</button>"],
+  [">報名中</button>", ">Entries open</button>"],
+  [">即將開始・待公佈</button>", ">Opening soon · TBA</button>"],
+  [">已截止</button>", ">Closed</button>"],
+  [">隱藏已截止</button>", ">Hide closed</button>"],
+  [">只睇休閒跑</button>", ">Leisure runs only</button>"],
+  ["<option value=\"\">全部地區</option>", "<option value=\"\">All regions</option>"],
+  ["<option value=\"\">全部類型</option>", "<option value=\"\">All types</option>"],
+  ["<option value=\"road\">路跑</option>", "<option value=\"road\">Road</option>"],
+  ["<option value=\"trail\">越野跑</option>", "<option value=\"trail\">Trail</option>"],
+  ["<option value=\"other\">其他</option>", "<option value=\"other\">Other</option>"],
+  ["<option value=\"\">全部月份</option>", "<option value=\"\">All months</option>"],
+  ["<option value=\"\">全部方式</option>", "<option value=\"\">All entry types</option>"],
+  ["<option value=\"lottery\">抽籤</option>", "<option value=\"lottery\">Ballot</option>"],
+  ["<option value=\"fcfs\">先到先得</option>", "<option value=\"fcfs\">First come, first served</option>"],
+  // races section
+  ["<h2 id=\"races-title\">今季香港精選</h2>", "<h2 id=\"races-title\">Hong Kong picks this season</h2>"],
+  [">精選</button>", ">Featured</button>"],
+  [">全部賽事</button>", ">All races</button>"],
+  [">卡片</button>", ">Cards</button>"],
+  [">緊湊</button>", ">Compact</button>"],
+  ["<p class=\"sec-sub\" id=\"races-sub\">編輯精選：認可、報名中、日子近。</p>", "<p class=\"sec-sub\" id=\"races-sub\">Editor's picks: recognised, entries open, coming soon.</p>"],
+  ["冇符合篩選嘅賽事，試吓放寬條件或者清除篩選。", "No races match your filters — loosen them or clear the filters."],
+  [">顯示更多</button>", ">Show more</button>"],
+  // countdown section
+  ["<h2>截止倒數</h2>", "<h2>Deadline countdown</h2>"],
+  ["最趕嗰啲排先。", "Most urgent first."],
+  ["訂閱截止日曆（全部賽事）</a>", "Subscribe to the deadline calendar (all races)</a>"],
+  ["下載 .ics 入你嘅行事曆，每場截止前 7 日同前 1 日都會提醒你。", "Add the .ics file to your calendar app — every deadline gets a reminder 7 days and 1 day before."],
+  // race finder (SEC_AI)
+  ["<h2>個人篩選</h2>", "<h2>Race Finder</h2>"],
+  ["對照資格同預算，幫你篩真係參加到嘅場。", "Matched against eligibility and budget — races you can actually enter."],
+  ["<strong>未填資料都睇得</strong> — 嚟緊幾場香港賽事，日子最近、仲報到名。", "<strong>No details needed</strong> — upcoming Hong Kong races, soonest first, entries still open."],
+  [">再揀過</button>", ">Pick again</button>"],
+  [">修改資料</button>", ">Edit details</button>"],
+  [">清除資料</button>", ">Clear data</button>"],
+  ["資料只存喺你部裝置，唔會賣俾任何人。", "Your details stay on this device and are never sold to anyone."],
+  ["<strong>建立你嘅個人檔案</strong> — 填幾項基本資料，即刻幫你揀；記低咗，下次唔使再填。", "<strong>Build your profile</strong> — a few basics and we pick for you right away; saved here, so next time there is nothing to fill in."],
+  ["唔使開戶口、唔使留電郵。資料只存喺你部裝置，唔會賣俾任何人。", "No account, no email needed. Your details stay on this device and are never sold to anyone."],
+  ["<label>想玩嘅運動</label>", "<label>Sport</label>"],
+  ["<option value=\"any\">不限</option>", "<option value=\"any\">Any</option>"],
+  ["<label>預算（報名費上限）</label>", "<label>Budget (entry fee cap)</label>"],
+  ["placeholder=\"例如：HK$500 以內\"", "placeholder=\"e.g. up to HK$500\""],
+  ["<div class=\"note\">唔填當不限；只推介預算內嘅場。</div>", "<div class=\"note\">Leave blank for no cap; we only suggest races within budget.</div>"],
+  ["<label>你嘅經驗</label>", "<label>Your experience</label>"],
+  [">我有 PB／成績</button>", ">I have a PB / results</button>"],
+  [">未跑過／唔知</button>", ">Never raced / not sure</button>"],
+  ["placeholder=\"例如：10K 55 分鐘／半馬 2 小時／游水初學\"", "placeholder=\"e.g. 10K in 55 min / half marathon 2 hrs / beginner swimmer\""],
+  ["<option value=\"想完成我第一場比賽\">想完成我第一場比賽</option>", "<option value=\"想完成我第一場比賽\">Finish my first race</option>"],
+  ["<option value=\"平時有做開其他運動，想試吓參加比賽\">平時有做開其他運動，想試吓參加比賽</option>", "<option value=\"平時有做開其他運動，想試吓參加比賽\">I do other sports and want to try racing</option>"],
+  ["<option value=\"完全新手，想由短途輕鬆開始\">完全新手，想由短途輕鬆開始</option>", "<option value=\"完全新手，想由短途輕鬆開始\">Complete beginner — start short and easy</option>"],
+  ["<option value=\"唔係為比賽，想 keep 住運動習慣，順便玩吓\">唔係為比賽，想 keep 住運動習慣，順便玩吓</option>", "<option value=\"唔係為比賽，想 keep 住運動習慣，順便玩吓\">Not racing-focused — keep active and have fun</option>"],
+  ["<div class=\"note\">冇 PB？揀「未跑過／唔知」就得。</div>", "<div class=\"note\">No PB? Choose \"Never raced / not sure\".</div>"],
+  ["加多幾樣，推介更準（可跳過）▾", "Add more for better matches (optional) ▾"],
+  ["<label>地區偏好（選填）</label>", "<label>Region preference (optional)</label>"],
+  ["<label>目標賽事（選填）</label>", "<label>Target race (optional)</label>"],
+  ["placeholder=\"例如：渣打馬拉松 2027\"", "placeholder=\"e.g. Standard Chartered Hong Kong Marathon 2027\""],
+  ["<label>鞋碼（選填）</label>", "<label>Shoe size (optional)</label>"],
+  ["placeholder=\"例如：US 9／UK 8／27cm\"", "placeholder=\"e.g. US 9 / UK 8 / 27cm\""],
+  ["<label>飲食／恢復習慣（選填）</label>", "<label>Diet / recovery habits (optional)</label>"],
+  ["placeholder=\"例如：食齋／賽後鍾意拉筋按摩\"", "placeholder=\"e.g. vegetarian / stretching and massage after races\""],
+  ["<label>想唔想我哋幫你搵教練／跑班？（選填）</label>", "<label>Want us to find you a coach / running class? (optional)</label>"],
+  [">想</button>", ">Yes</button>"],
+  [">唔使</button>", ">No thanks</button>"],
+  ["<label>邊區方便？</label>", "<label>Which area suits you?</label>"],
+  ["placeholder=\"例如：港島東／沙田／觀塘\"", "placeholder=\"e.g. Hong Kong Island East / Sha Tin / Kwun Tong\""],
+  ["<label>目標係咩？</label>", "<label>What is your goal?</label>"],
+  ["placeholder=\"例如：完成第一個半馬／10K 入 50 分\"", "placeholder=\"e.g. finish my first half marathon / 10K under 50 min\""],
+  ["資料只存喺你部裝置；我哋只會記低「有人想搵教練」呢個不記名數字，用嚟睇需求。", "Stored only on this device; we only record an anonymous count of \"someone wants a coach\" to gauge demand."],
+  [">即刻幫我揀</button>", ">Pick for me</button>"],
+  [">個人篩選</button>", ">Race Finder</button>"],
+  [">問賽事</button>", ">Ask about races</button>"],
+  [">比較賽事</button>", ">Compare races</button>"],
+  [">賽前清單</button>", ">Pre-race checklist</button>"],
+  ["<label>年齡</label>", "<label>Age</label>"],
+  ["placeholder=\"例如：28\"", "placeholder=\"e.g. 28\""],
+  ["<label>性別</label>", "<label>Gender</label>"],
+  ["<option value=\"male\">男</option>", "<option value=\"male\">Men</option>"],
+  ["<option value=\"female\">女</option>", "<option value=\"female\">Women</option>"],
+  ["<label>地區</label>", "<label>Region</label>"],
+  ["<label>PB／水平</label>", "<label>PB / level</label>"],
+  ["placeholder=\"例如：10K 55 分鐘／游水初學\"", "placeholder=\"e.g. 10K in 55 min / beginner swimmer\""],
+  ["<label>目標</label>", "<label>Goal</label>"],
+  ["placeholder=\"例如：第一次跑全馬，想 sub 4\"", "placeholder=\"e.g. first marathon, aiming for sub-4\""],
+  ["<div class=\"note\">只推介預算內嘅場；冇公布費用會講明。</div>", "<div class=\"note\">Only races within budget; races without a published fee are flagged.</div>"],
+  ["<label>想參加嘅月份</label>", "<label>Months you want to race</label>"],
+  ["placeholder=\"例如：2027 年 1 至 3 月\"", "placeholder=\"e.g. Jan to Mar 2027\""],
+  [">幫我篩選</button>", ">Filter for me</button>"],
+  ["資料會記喺呢部裝置，下次自動填返；唔想留，喺上面個人檔案清除。", "Details are kept on this device and filled in automatically next time; clear them any time in the profile above."],
+  ["點問都得 — 我哋只用本站核實過嘅資料答。例如：「我想 3 月去日本跑半馬」", "Ask any way you like — answers use only data verified on this site. For example: \"I want to run a half marathon in Japan in March\""],
+  ["placeholder=\"我想…\"", "placeholder=\"I want to…\""],
+  [">問吓我哋</button>", ">Ask us</button>"],
+  ["<label>賽事 A</label>", "<label>Race A</label>"],
+  ["<label>賽事 B</label>", "<label>Race B</label>"],
+  [">比較呢兩場</button>", ">Compare these two</button>"],
+  ["<label>揀一場賽事</label>", "<label>Pick a race</label>"],
+  [">整賽前清單</button>", ">Build my checklist</button>"],
+  // how to enter (beginner page)
+  ["<h2>點樣報名？</h2>", "<h2>How does entry work?</h2>"],
+  ["最常見嗰幾種報名方式。", "The most common entry methods."],
+  ["官網先到先得</h3>", "First come, first served (official site)</h3>"],
+  ["<p>最常見。去主辦單位官網開帳戶、揀組別、填資料、信用卡付款。熱門賽事開賣幾分鐘就滿，記得開賣前開定帳戶兼登入定。</p>",
+   "<p>The most common route. Create an account on the organiser's site, pick your category, fill in your details and pay by card. Popular races can sell out in minutes — register and sign in before entries open.</p>"],
+  ["抽籤制</h3>", "Ballot</h3>"],
+  ["<p>大城市馬拉松多數要抽籤：喺申請期內遞交申請，中籤後先喺限期內付款確認。抽唔中可以留意官方候補、慈善名額或者認可旅行社套餐。</p>",
+   "<p>Big-city marathons usually run a ballot: apply during the entry window, and pay within the deadline if you are drawn. Missed out? Watch for official waitlists, charity places or authorised travel packages.</p>"],
+  ["達標／資格制</h3>", "Qualifying standards</h3>"],
+  ["<p>部分賽事要達標時間、總會註冊或者會員資格先報到。報名前對清楚自己嘅年齡組別同達標要求，資料唔齊會被取消資格。</p>",
+   "<p>Some races require a qualifying time, federation registration or club membership. Check your age-group standard before entering — incomplete proof means disqualification.</p>"],
+  ["總會／屬會賽事</h3>", "Federation / club races</h3>"],
+  ["<p>田徑、游泳、單車、三鐵等總會賽事，好多要經屬會或者學校報名，個人未必直接報到。睇清楚賽事卡嘅報名方法，或者問返你所屬屬會。</p>",
+   "<p>Track, swimming, cycling and triathlon federation races often require entry through a club or school — individuals may not be able to enter directly. Check the entry method on the race card, or ask your club.</p>"],
+  ["康文署活動</h3>", "LCSD events</h3>"],
+  ["<p>地區分齡比賽同康文署活動多數經康文署網站或分區辦事處報名，費用低、門檻低，適合第一次參加比賽嘅朋友。</p>",
+   "<p>District age-group competitions and LCSD activities are usually entered via the LCSD website or district offices — low fees, low barriers, good for a first race.</p>"],
+  ["海外賽事</h3>", "Overseas races</h3>"],
+  ["<p>日本賽事常用 RUNNET 等平台，部分有國際跑手專用頁面；歐美賽事多數官網直報。付款後保存確認電郵，領號碼布通常要出示護照。</p>",
+   "<p>Japanese races often use platforms like RUNNET, some with dedicated pages for international runners; US and European races are usually entered on the official site. Keep the confirmation email — collecting your bib usually requires your passport.</p>"],
+  // rankings head
+  ["<h2>達標計數機</h2>", "<h2>Standards Calculator</h2>"],
+  ["入返你嘅成績，計同各場達標線差幾多；榜單連結喺下面。", "Enter your result to see the gap to each standard; leaderboard links are below."],
+  // hub sections
+  ["<h2>焦點專頁</h2>", "<h2>Featured pages</h2>"],
+  ["渣打香港馬拉松 2027 專頁", "Standard Chartered Hong Kong Marathon 2027"],
+  ["2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒。", "Race day 17 January 2027 — Challenge Group gap calculator, runner reviews, next-edition reminders."],
+  ["入專頁 →", "Open the page →"],
+  ["箱根駅伝 2027 形勢", "Hakone Ekiden 2027 — form guide"],
+  ["2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。", "2–3 January 2027 — team strength table and full entry lists with PBs."],
+  ["睇形勢 →", "See the form guide →"],
+  ["台北馬拉松 2026 形勢", "Taipei Marathon 2026 — form guide"],
+  ["2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。", "20 December 2026 — elite field, course records, course guide."],
+  ["<h2>今季香港精選</h2>", "<h2>Hong Kong picks this season</h2>"],
+  [">睇全部 →</a>", ">See all →</a>"],
+  ["<h2>即將截止</h2>", "<h2>Closing soon</h2>"],
+  ["<h2>按類型搵</h2>", "<h2>Browse by type</h2>"],
+  ["<span class=\"tt\">全馬</span>", "<span class=\"tt\">Marathon</span>"],
+  ["<span class=\"tt\">半馬</span>", "<span class=\"tt\">Half marathon</span>"],
+  ["<span class=\"ts\">短途入門</span>", "<span class=\"ts\">Short-distance starter</span>"],
+  ["<span class=\"tt\">越野</span><span class=\"ts\">山賽・超馬</span>", "<span class=\"tt\">Trail</span><span class=\"ts\">Trail races · Ultras</span>"],
+  ["<span class=\"tt\">接力</span><span class=\"ts\">隊際賽事</span>", "<span class=\"tt\">Relay</span><span class=\"ts\">Team events</span>"],
+  ["<span class=\"tt\">新手</span><span class=\"ts\">第一次比賽</span>", "<span class=\"tt\">Beginners</span><span class=\"ts\">Your first race</span>"],
+  ["<h2>按地區搵</h2>", "<h2>Browse by region</h2>"],
+  // calendar
+  ["<h2>賽事日曆</h2>", "<h2>Race calendar</h2>"],
+  [">‹ 上月</button>", ">‹ Prev</button>"],
+  [">下月 ›</button>", ">Next ›</button>"],
+  ["實心＝已報名 · 框＝想報 · 黃框＝啱你 · ", "Filled = entered · Outline = want to enter · Yellow outline = suits you · "],
+  ["＝嗰日截止", " = entry deadline that day"],
+  // match CTA + PB gap
+  ["睇你嘅賽事日曆 →", "See your race calendar →"],
+  ["<h2>你差幾多</h2>", "<h2>Your gap</h2>"],
+  ["用你記低嘅 PB，自動對照百傑門檻同渣馬挑戰組達標線，唔使逐場㩒計數機。", "Your saved PB, checked automatically against the Top 100 thresholds and the SCHKM Challenge Group standards — no need to run the calculator race by race."],
+  // repairs / functional links
+  ["唔使開戶口、唔使留電郵。", "No account, no email needed. "],
+  ["href=\"/races?q=接力\"", "href=\"/races?q=relay\""],
+  // shared
+  ["載入緊…", "Loading…"]
+];
+const PAGES_EN_REGEX = [
+  [/<option value="track">[^<]*<\/option>/, '<option value="track">Track</option>']
+];
+function T(s, lang) {
+  if (lang !== 'en' || !s) return s;
+  let out = s;
+  for (const p of PAGES_EN_SUBS) out = out.split(p[0]).join(p[1]);
+  for (const r of PAGES_EN_REGEX) out = out.replace(r[0], r[1]);
+  return out;
+}
+
+const TITLES = {
+  hub: ['ALLEZ — 全世界比賽日曆', 'ALLEZ — Race calendar for the world'],
+  races: ['ALLEZ — 賽事', 'ALLEZ — Races'],
+  beginner: ['ALLEZ — 第一次比賽', 'ALLEZ — Your first race'],
+  match: ['ALLEZ — 幫我揀', 'ALLEZ — Race Finder'],
+  deadlines: ['ALLEZ — 截止倒數', 'ALLEZ — Deadline countdown'],
+  rankings: ['ALLEZ — 達標計數機', 'ALLEZ — Standards Calculator'],
+  my: ['ALLEZ — 我的清單', 'ALLEZ — My List'],
+  calendar: ['ALLEZ — 賽事日曆', 'ALLEZ — Race calendar']
+};
+const _cache = {};
+function build(name, lang) {
+  lang = lang === 'en' ? 'en' : 'zh';
+  const ck = name + ':' + lang;
+  if (_cache[ck]) return _cache[ck];
+  let out;
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: '', lang: lang, hero: T(HERO, lang), body: T(SEC_MINE + HUB_CD + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang), lang) });
+  else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
+  else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
+  else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });
+  else if (name === 'deadlines') out = shell.page({ title: TITLES.deadlines[lang === 'en' ? 1 : 0], page: 'deadlines', active: 'deadlines', lang: lang, body: T(SEC_COUNTDOWN, lang) });
+  else if (name === 'rankings') out = shell.page({ title: TITLES.rankings[lang === 'en' ? 1 : 0], page: 'rankings', active: 'rankings', lang: lang, body: T(secRankings(lang), lang) });
+  else if (name === 'my') out = shell.page({ title: TITLES.my[lang === 'en' ? 1 : 0], page: 'my', active: 'my', lang: lang, body: T(SEC_MINE + SEC_PBGAP, lang) });
+  else if (name === 'calendar') out = shell.page({ title: TITLES.calendar[lang === 'en' ? 1 : 0], page: 'calendar', active: 'calendar', lang: lang, body: T(CAL_SEC, lang) });
+  else return '';
+  _cache[ck] = out;
+  return out;
+}
+exports.build = build;
+exports.hub = build('hub', 'zh');
+exports.races = build('races', 'zh');
+exports.beginner = build('beginner', 'zh');
+exports.match = build('match', 'zh');
+exports.deadlines = build('deadlines', 'zh');
+exports.rankings = build('rankings', 'zh');
+exports.my = build('my', 'zh');
+exports.calendar = build('calendar', 'zh');
+exports.__subs = PAGES_EN_SUBS;

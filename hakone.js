@@ -192,10 +192,65 @@ function buildBody() {
   </section>`;
 }
 
-const html = shell.page({
-  title: 'ALLEZ — 第103回箱根駅伝｜戰力表・全名單',
-  page: 'hakone',
-  active: 'races',
-  body: buildBody()
-});
-module.exports = html;
+const EN_SUMMARY = `
+  <section class="sec" style="margin-top:26px">
+    <div class="sec-head"><h2>Hakone Ekiden 2027 — the 103rd running</h2><span class="line"></span></div>
+    <p class="sec-sub">2–3 January 2027 · 21 university teams · 10 legs, about 217 km between Tokyo and Hakone</p>
+    <div class="panel">
+      <p style="font-size:var(--fs-3);margin:0">Day 1 runs from Otemachi, Tokyo to Lake Ashi, Hakone (legs 1–5); day 2 returns (legs 6–10), and the fastest total time over the two days wins. Below: the team strength table — the average of each team's ten fastest 10,000m PBs, counting at most one foreign student per team, the official convention — and the full 16-runner entry list of every team, with PBs. Leg assignments are announced on 29 December.</p>
+    </div>
+  </section>`;
+const HAKONE_EN_SUBS = [
+  ['<h2>第 103 回箱根駅伝</h2>', '<h2>The 103rd Hakone Ekiden</h2>'],
+  ['<h2>戰力表</h2>', '<h2>Team strength</h2>'],
+  ['戰力點計：每隊 10000 米 PB 最快嘅 10 人平均。按大會規例，每隊只可派一名外籍跑手，所以每隊最多計一名外籍跑手嘅成績，同官方名單計法一致。',
+   'How the table is built: the average of each team\'s ten fastest 10,000m PBs. Under the race rules each team may field only one foreign student, so at most one foreign student\'s time counts per team — the same convention as the official entry lists.'],
+  ['最快跑手：', 'Fastest runner: '],
+  ['上位 10 人平均', 'Top-10 average'],
+  [' <span class="dchip">主將</span>', ' <span class="dchip">Captain</span>'],
+  ['主將：', 'Captain: '],
+  ['報名名單 16 人，按 10000m 成績排序（未有 10000m 紀錄者排在最後）。', '16 entered runners, sorted by 10,000m PB (those without a 10,000m mark are listed last).'],
+  ['<h2>各隊名單</h2>', '<h2>Team entry lists</h2>'],
+  ['21 隊、每隊 16 名報名跑手，連學年、10000 米同半馬個人最佳成績。撳開一隊就睇到成隊名單；邊 10 人正選跑邊個區間，大會將於 12 月 29 日公佈。',
+   '21 teams, 16 entered runners each, with year of study and 10,000m / half-marathon PBs. Open a team to see its full list; the 10 leg assignments will be announced on 29 December.'],
+  ['名單來源：関東学生陸上競技連盟官方公佈（2026-12-10）。', 'Entry lists: official announcement by the Kanto Inter-University Athletic Union (10 December 2026).'],
+  ['<h2>嘉賓點評</h2>', '<h2>Guest commentary</h2>'],
+  ['Ken 教練點評 — 即將刊出', 'Coach Ken\'s commentary — coming soon'],
+  ['點評賽前刊出 — 先睇上面嘅戰力表同名單。', 'Published before race day — start with the strength table and entry lists above.'],
+  ['去專欄 →', 'Go to the column →'],
+  ['<h2>其他大賽</h2>', '<h2>More big races</h2>'],
+  ['渣打香港馬拉松 2027 專頁', 'Standard Chartered Hong Kong Marathon 2027'],
+  ['2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒。', 'Race day 17 January 2027 — Challenge Group gap calculator, runner reviews, next-edition reminders.'],
+  ['入專頁 →', 'Open the page →'],
+  ['台北馬拉松 2026 形勢', 'Taipei Marathon 2026 — form guide'],
+  ['2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。', '20 December 2026 — elite field, course records, course guide.'],
+  ['睇形勢 →', 'See the form guide →'],
+  ['半馬 ', 'Half marathon ']
+];
+const _hakoneCache = {};
+function buildHakone(lang) {
+  lang = lang === 'en' ? 'en' : 'zh';
+  if (_hakoneCache[lang]) return _hakoneCache[lang];
+  let body = buildBody();
+  let title = 'ALLEZ — 第103回箱根駅伝｜戰力表・全名單';
+  if (lang === 'en') {
+    title = 'ALLEZ — Hakone Ekiden 2027 | Strength table & full entry lists';
+    for (const p of HAKONE_EN_SUBS) body = body.split(p[0]).join(p[1]);
+    body = body.replace(/種子隊 · 上屆第 (\d+) 名/g, 'Seeded · $1 last year');
+    body = body.replace(/預選會第 (\d+) 名晉級/g, 'Qualified $1 at the qualifier');
+    body = body.split('學生連合隊').join('Student union team');
+    body = body.replace(/ · (\d) 年生/g, ' · Year $1');
+    body = body.replace(/(<p class="sec-sub">)[^<]*(<\/p>)/, '$12 January 2027 — outbound · 3 January 2027 — return$2');
+    body = EN_SUMMARY + body;
+  }
+  const html = shell.page({
+    title: title,
+    page: 'hakone',
+    active: 'races',
+    lang: lang,
+    body: body
+  });
+  _hakoneCache[lang] = html;
+  return html;
+}
+module.exports = { build: buildHakone, html: buildHakone('zh') };

@@ -396,6 +396,9 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .sb-nav::-webkit-scrollbar { display: none; }
   .sb-nav a { color: var(--on-ink); text-decoration: none; font-size: 13.5px; font-weight: 700; padding: 6px 10px; border-radius: 999px; white-space: nowrap; opacity: .75; }
   .sb-nav a.on { background: var(--accent); color: #fff; opacity: 1; }
+  .sb-lang { display: flex; gap: 2px; align-items: center; margin-left: 10px; flex: none; }
+  .sb-lang a { color: var(--on-ink); text-decoration: none; font-size: 13px; font-weight: 700; padding: 6px 9px; border-radius: 999px; opacity: .55; white-space: nowrap; }
+  .sb-lang a.on { opacity: 1; background: rgba(255,255,255,.16); }
   .toolbar { top: 51px; }
   /* ---------- card detail (progressive disclosure) ---------- */
   .detail { display: none; }
@@ -422,7 +425,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cal-more { font-size: 10px; color: var(--dim); font-weight: 800; }
   @media (max-width: 480px) { .cal-cell { min-height: 54px; padding: 3px; } .cal-chip { font-size: 9px; } }
 `;
-const SCRIPT = `var NL = String.fromCharCode(10);
+const SCRIPT_SRC = `var NL = String.fromCharCode(10);
 var REGION_ZH = { hong_kong: '香港', japan: '日本', taiwan: '台灣', korea: '韓國', china: '中國', thailand: '泰國', singapore: '新加坡', malaysia: '馬來西亞', vietnam: '越南', philippines: '菲律賓', india: '印度', indonesia: '印尼', kazakhstan: '哈薩克', usa: '美國', canada: '加拿大', mexico: '墨西哥', panama: '巴拿馬', brazil: '巴西', chile: '智利', argentina: '阿根廷', peru: '秘魯', ecuador: '厄瓜多爾', uk: '英國', ireland: '愛爾蘭', france: '法國', germany: '德國', spain: '西班牙', portugal: '葡萄牙', italy: '意大利', netherlands: '荷蘭', denmark: '丹麥', sweden: '瑞典', norway: '挪威', finland: '芬蘭', iceland: '冰島', switzerland: '瑞士', austria: '奧地利', czechia: '捷克', poland: '波蘭', latvia: '拉脫維亞', croatia: '克羅地亞', slovenia: '斯洛文尼亞', romania: '羅馬尼亞', greece: '希臘', turkey: '土耳其', andorra: '安道爾', australia: '澳洲', new_zealand: '紐西蘭', south_africa: '南非', oman: '阿曼', qatar: '卡塔爾', uae: '阿聯酋' };
 var SPORT_ZH = { running: '跑步', athletics: '田徑', hyrox: 'HYROX', triathlon: '三鐵', cycling: '單車', swimming: '游泳', basketball: '籃球', football: '足球', volleyball: '排球', other: '其他' };
 var SPORT_ORDER = ['running', 'athletics', 'hyrox', 'triathlon', 'cycling', 'swimming', 'basketball', 'football', 'volleyball', 'other'];
@@ -682,8 +685,8 @@ function card(r) {
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
     + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問吓呢場比賽（例如：外國人報唔報到？）"><button class="btn btn-red" data-ask="' + key + '">問吓</button></div><div class="askans" id="askans-' + key + '"></div></div>'
     + '<div class="cmtbox" id="cmt-' + key + '"><div id="cmtlist-' + key + '"><div class="cmt-empty">載入緊…</div></div>'
-    + '<div class="cmtform"><div class="rowin"><input id="cmtname-' + key + '" maxlength="30" placeholder="你嘅名（唔填就顯示「跑手」）"><select id="cmttag-' + key + '"><option value="">標籤（可選）</option><option>完賽</option><option>PB</option><option>第一次參賽</option><option>志願者</option></select></div>'
-    + '<div class="rowin"><select id="cmtband-' + key + '"><option value="">你嘅完成時間（可選，俾其他人參考）</option><option>全馬 3 小時內</option><option>全馬 3–4 小時</option><option>全馬 4–5 小時</option><option>全馬 5 小時以上</option><option>半馬 2 小時內</option><option>半馬 2 小時以上</option><option>10K 1 小時內</option><option>10K 1 小時以上</option><option>其他距離／項目</option><option>唔方便講</option></select></div>'
+    + '<div class="cmtform"><div class="rowin"><input id="cmtname-' + key + '" maxlength="30" placeholder="你嘅名（唔填就顯示「跑手」）"><select id="cmttag-' + key + '"><option value="">標籤（可選）</option><option value="完賽">完賽</option><option value="PB">PB</option><option value="第一次參賽">第一次參賽</option><option value="志願者">志願者</option></select></div>'
+    + '<div class="rowin"><select id="cmtband-' + key + '"><option value="">你嘅完成時間（可選，俾其他人參考）</option><option value="全馬 3 小時內">全馬 3 小時內</option><option value="全馬 3–4 小時">全馬 3–4 小時</option><option value="全馬 4–5 小時">全馬 4–5 小時</option><option value="全馬 5 小時以上">全馬 5 小時以上</option><option value="半馬 2 小時內">半馬 2 小時內</option><option value="半馬 2 小時以上">半馬 2 小時以上</option><option value="10K 1 小時內">10K 1 小時內</option><option value="10K 1 小時以上">10K 1 小時以上</option><option value="其他距離／項目">其他距離／項目</option><option value="唔方便講">唔方便講</option></select></div>'
     + '<div class="starpick" id="cmtstars-' + key + '" data-val="0"><span class="lbl">整體評分（必填）</span>' + starBtns(key) + '</div>'
     + subPick(key, 'course', '賽道') + subPick(key, 'water', '水站') + subPick(key, 'bags', '寄袋') + subPick(key, 'transport', '交通')
     + '<textarea id="cmttext-' + key + '" maxlength="300" placeholder="跑過呢場？寫低你嘅後感，幫吓之後參賽嘅人…"></textarea>'
@@ -1342,6 +1345,7 @@ function renderCountdown() {
 }
 
 function post(path, body) {
+  if (body && typeof body === 'object') { try { body.lang = LANG; } catch (e) {} }
   return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
 }
 // fire-and-forget usage beacon: any failure is invisible to the visitor
@@ -2212,20 +2216,28 @@ try {
   }
 } catch (e) {}`;
 const NAV = [
-  ['/races', '賽事', 'races'], ['/calendar', '日曆', 'calendar'], ['/beginner', '新手', 'beginner'],
-  ['/match', '幫我揀', 'match'], ['/deadlines', '倒數', 'deadlines'], ['/rankings', '達標計數機', 'rankings'],
-  ['/column', '專欄', 'column'], ['/my', '我的清單', 'my']
+  ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/beginner', '新手', 'First race', 'beginner'],
+  ['/match', '幫我揀', 'Race Finder', 'match'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
+  ['/column', '專欄', 'Column', 'column'], ['/my', '我的清單', 'My List', 'my']
 ];
-function sitebar(active) {
+function sitebar(active, lang) {
+  const en = lang === 'en';
   return '<header class="sitebar"><div class="wrap sb-in"><a class="sb-logo" href="/">ALLEZ<span>.</span></a><nav class="sb-nav">'
-    + NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === active ? ' class="on"' : '') + '>' + n[1] + '</a>'; }).join('')
-    + '</nav></div></header>';
+    + NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[3] === active ? ' class="on"' : '') + '>' + (en ? n[2] : n[1]) + '</a>'; }).join('')
+    + '</nav><span class="sb-lang"><a data-langset="zh" href="?lang=zh"' + (en ? '' : ' class="on"') + '>繁</a><a data-langset="en" href="?lang=en"' + (en ? ' class="on"' : '') + '>EN</a></span></div></header>';
 }
-function head(title, page) {
-  return '<!DOCTYPE html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + title + '</title>\n'
-    + '<meta name="description" content="ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法同參賽後感，一站睇晒。">\n'
+function head(title, page, lang) {
+  const en = lang === 'en';
+  const desc = en
+    ? 'ALLEZ — a worldwide race calendar: races, entry deadlines, how to enter and runner reviews, all in one place.'
+    : 'ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法同參賽後感，一站睇晒。';
+  const ogDesc = en
+    ? 'Races worldwide, in one place: deadline countdowns, entry guides and runner reviews.'
+    : '全世界比賽，一站睇晒：截止倒數、報名教學、參賽後感。';
+  return '<!DOCTYPE html>\n<html lang="' + (en ? 'en' : 'zh-Hant') + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + title + '</title>\n'
+    + '<meta name="description" content="' + desc + '">\n'
     + '<meta property="og:type" content="website">\n<meta property="og:site_name" content="ALLEZ">\n'
-    + '<meta property="og:title" content="' + title + '">\n<meta property="og:description" content="全世界比賽，一站睇晒：截止倒數、報名教學、參賽後感。">\n'
+    + '<meta property="og:title" content="' + title + '">\n<meta property="og:description" content="' + ogDesc + '">\n'
     + '<meta property="og:image" content="https://allez-kc43.onrender.com/og.svg">\n'
     + '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + title + '">\n<meta name="twitter:image" content="https://allez-kc43.onrender.com/og.svg">\n'
     + '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -2243,6 +2255,37 @@ const FOOTER = `  <footer>
       <div class="src">資料嚟自各賽事主辦單位官方頁面；日期、費用同名額隨時可能改動，報名前以主辦單位最新公布為準。未公布嘅資料會如實標明。外幣費用嘅港幣數字係估算，實際收費以付款時為準。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>
     </div>
   </footer>`;
+const FOOTER_EN = `  <footer>
+    <div class="foot">
+      <div>
+        <div class="wm fd">ALLEZ<span style="color:var(--accent)">.</span></div>
+        <div style="color:var(--dim);font-size:13px;margin-top:6px">A race calendar for the world.</div>
+        <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">Organisers &amp; brands: <a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">See partnership options →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">How data is verified and corrected: <a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">How we check our data · correction log →</a></div>
+      </div>
+      <div class="src">Race information comes from each event organiser's official pages; dates, fees and quotas can change — check the organiser's latest announcement before entering. Figures not yet announced are marked as such. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.</div>
+    </div>
+  </footer>`;
+function footerFor(lang) { return lang === 'en' ? FOOTER_EN : FOOTER; }
+function calcPanel(lang) {
+  if (lang !== 'en') return CALC_PANEL;
+  return `    <div class="panel" id="calc-panel" style="margin-bottom:16px">
+      <p style="font-size:15px"><strong>How far off the standard are you?</strong> Enter your PB, pick a target, get the gap.</p>
+      <div class="fgrid" style="margin-top:12px">
+        <div class="fitem"><label>Distance</label><select id="calc-dist"><option value="marathon">Marathon</option><option value="half">Half marathon</option><option value="10k">10K</option></select></div>
+        <div class="fitem"><label>Group</label><select id="calc-sex"><option value="male">Men</option><option value="female">Women</option></select></div>
+        <div class="fitem"><label>Target</label><select id="calc-target"><option value="top100">Hong Kong Top 100 qualifying threshold</option><option value="schkm">SCHKM 2027 Challenge Group standard</option><option value="custom">Custom target time</option></select></div>
+        <div class="fitem" id="calc-age-wrap" style="display:none"><label>Age group (age on race day)</label><select id="calc-age"><option value="0">34 or under</option><option value="1">35–39</option><option value="2">40–44</option><option value="3">45–49</option><option value="4">50–54</option><option value="5">55–59</option><option value="6">60–64</option><option value="7">65–69</option><option value="8">70 or over</option></select></div>
+      </div>
+      <div class="fgrid" style="margin-top:10px">
+        <div class="fitem"><label>Your PB (h / m / s)</label><div class="timerow"><input id="calc-pb-h" type="number" min="0" max="99" placeholder="h"><input id="calc-pb-m" type="number" min="0" max="59" placeholder="m"><input id="calc-pb-s" type="number" min="0" max="59" placeholder="s"></div></div>
+        <div class="fitem" id="calc-custom-wrap" style="display:none"><label>Custom target (h / m / s)</label><div class="timerow"><input id="calc-t-h" type="number" min="0" max="99" placeholder="h"><input id="calc-t-m" type="number" min="0" max="59" placeholder="m"><input id="calc-t-s" type="number" min="0" max="59" placeholder="s"></div></div>
+      </div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-red" id="calc-btn">Calculate the gap</button></div>
+      <div class="answer" id="calc-out" style="display:none"></div>
+      <p class="p-note">The Top 100 thresholds are the entry thresholds compiled by the Hong Kong long-distance Top 100 list (source: hktop100.run). SCHKM Challenge Group standards come from the Standard Chartered Hong Kong Marathon 2027 Terms &amp; Conditions: the time must be run at an event recognised by the organiser / World Athletics / AIMS, as a personal finish (net) time, between 1 January 2025 and 31 August 2026; the half-marathon Challenge Group has its own time-limit conversion — the official terms prevail.</p>
+    </div>`;
+}
 // 「差幾多」calculator panel — shared by /rankings and the /schkm hub
 // (single source; calcRun() + wiring live in the client script above).
 const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:16px">
@@ -2262,7 +2305,309 @@ const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:
       <p class="p-note">百傑門檻係民間整理「香港長跑百傑」嘅入榜門檻（來源：hktop100.run）。渣馬挑戰組達標時間嚟自《渣打香港馬拉松 2027 條款及細則》：要喺 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，喺大會／世界田聯／AIMS 認可賽事以個人完成時間（Net Time）做到；半馬挑戰組另有比賽時限換算安排，一切以官方條款為準。</p>
     </div>`;
 function page(o) {
-  return head(o.title, o.page) + sitebar(o.active) + (o.hero || '')
-    + '<div class="wrap">\n' + o.body + FOOTER + '\n</div>\n<script>' + SCRIPT + '</script>\n</body>\n</html>';
+  const lang = o.lang === 'en' ? 'en' : 'zh';
+  return head(o.title, o.page, lang) + sitebar(o.active, lang) + (o.hero || '')
+    + '<div class="wrap">\n' + o.body + footerFor(lang) + '\n</div>\n<script>' + buildScript(lang) + '</script>\n</body>\n</html>';
 }
-module.exports = { CSS: CSS, SCRIPT: SCRIPT, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER, CALC_PANEL: CALC_PANEL };
+
+// ---------- client script: language builds ----------
+// SCRIPT_SRC is the (Chinese) source. The EN build applies display-string
+// substitutions plus a tail that swaps the lookup maps to English values.
+// Data-matching logic strings (entry methods, level parsing, tag values)
+// are deliberately NOT substituted.
+const SCRIPT_PREFIX_ZH = "var LANG = 'zh'; var EN = false;\n"
+  + "try { var _lq = document.querySelectorAll('[data-langset]'); for (var _li = 0; _li < _lq.length; _li++) { (function (a) { try { var _u = new URL(location.href); _u.searchParams.set('lang', a.getAttribute('data-langset')); a.setAttribute('href', _u.pathname + _u.search + _u.hash); } catch (e) {} })(_lq[_li]); } } catch (e) {}\n"
+  + "function NM(r) { return (r.nameZh || r.nameEn || ''); }\n";
+const SCRIPT_PREFIX_EN = "var LANG = 'en'; var EN = true;\n"
+  + "try { var _lq = document.querySelectorAll('[data-langset]'); for (var _li = 0; _li < _lq.length; _li++) { (function (a) { try { var _u = new URL(location.href); _u.searchParams.set('lang', a.getAttribute('data-langset')); a.setAttribute('href', _u.pathname + _u.search + _u.hash); } catch (e) {} })(_lq[_li]); } } catch (e) {}\n"
+  + "function NM(r) { return (r.nameEn || r.nameZh || ''); }\n";
+const SCRIPT_TAIL_EN = "\n"
+  + "var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\n"
+  + "REGION_ZH = { hk: 'Hong Kong', macau: 'Macau', tw: 'Taiwan', jp: 'Japan', kr: 'South Korea', cn: 'Mainland China', sea: 'Southeast Asia', oceania: 'Oceania', europe: 'Europe', americas: 'Americas', mea: 'Middle East & Africa', other: 'Other' };\n"
+  + "SPORT_ZH = { running: 'Running', trail: 'Trail running', triathlon: 'Triathlon', cycling: 'Cycling', swimming: 'Swimming', ocr: 'Obstacle racing', duathlon: 'Duathlon', aquathlon: 'Aquathlon', ultra: 'Ultrarunning', other: 'Other sports' };\n"
+  + "TYPE_ZH = { road: 'Road', trail: 'Trail', track: 'Track', mixed: 'Mixed', other: 'Other' };\n"
+  + "WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];\n"
+  + "DIST_LABEL = { marathon: 'Marathon', half: 'Half marathon', '10k': '10K', other: 'Other distances' };\n"
+  + "CAL_SPORTS = [{ k: 'running', label: 'Running' }, { k: 'athletics', label: 'Athletics' }, { k: 'swimming', label: 'Swimming' }, { k: 'cycling', label: 'Cycling' }, { k: 'triathlon', label: 'Triathlon' }, { k: 'hyrox', label: 'HYROX' }, { k: 'ball', label: 'Ball sports' }, { k: 'leisure', label: 'Leisure runs' }];\n"
+  + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '≈ HK$').replace('（估算）', '(est.)'); };\n";
+const EN_SUBS = [
+  // name display: English-first in EN mode
+  ["r.nameZh || r.nameEn || ''", "NM(r)"],
+  ["'<div class=\"en\">' + esc(r.nameEn) + '</div>'", "'<div class=\"en\">' + esc(r.nameZh) + '</div>'"],
+  // date formats
+  ["function fmtMD(dstr) { if (!dstr) return ''; var p = dstr.split('-'); return Number(p[1]) + '月' + Number(p[2]) + '日'; }",
+   "function fmtMD(dstr) { if (!dstr) return ''; var p = dstr.split('-'); return Number(p[2]) + ' ' + MON_EN[Number(p[1]) - 1]; }"],
+  ["return Number(p[0]) + ' 年 ' + Number(p[1]) + ' 月 ' + Number(p[2]) + ' 日';",
+   "return Number(p[2]) + ' ' + MON_EN[Number(p[1]) - 1] + ' ' + Number(p[0]);"],
+  ["return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';",
+   "return d.getDate() + ' ' + MON_EN[d.getMonth()] + ' ' + d.getFullYear();"],
+  ["var h = t.getHours(); var ap = h < 12 ? '上午' : '下午';", "var h = t.getHours(); var ap = h < 12 ? 'am' : 'pm';"],
+  ["return t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日 ' + ap + h12 + ':' + mm;",
+   "return t.getDate() + ' ' + MON_EN[t.getMonth()] + ' ' + t.getFullYear() + ', ' + h12 + ':' + mm + ' ' + ap;"],
+  ["Number(p[1]) + ' 月</div>", "MON_EN[Number(p[1]) - 1] + '</div>"],
+  ["o.textContent = p[0] + '年' + Number(p[1]) + '月';", "o.textContent = MON_EN[Number(p[1]) - 1] + ' ' + p[0];"],
+  ["document.getElementById('cal-title').textContent = CAL.y + ' 年 ' + (CAL.m + 1) + ' 月';",
+   "document.getElementById('cal-title').textContent = MON_EN[CAL.m] + ' ' + CAL.y;"],
+  ["var head = Number(p[1]) + '月' + Number(p[2]) + '日';", "var head = Number(p[2]) + ' ' + MON_EN[Number(p[1]) - 1];"],
+  ["var wd = ['一', '二', '三', '四', '五', '六', '日'];", "var wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];"],
+  ["' /公里'", "' /km'"],
+  // badges, chips, TBA
+  ["'<span class=\"badge b-open\">接受報名</span>'", "'<span class=\"badge b-open\">Entries open</span>'"],
+  [">已截止</span>", ">Closed</span>"],
+  ["已截止 · '", "Closed · '"],
+  ["截止：待公佈", "Deadline: TBA"],
+  ["'日期待公佈'", "'Date TBA'"],
+  ["賽期<br>待公佈", "Date<br>TBA"],
+  ["待公佈", "TBA"],
+  ["return '<span class=\"dlchip dl-warn\">仲有 ' + d + ' 日截止</span>';",
+   "return '<span class=\"dlchip dl-warn\">Closes in ' + d + (d === 1 ? ' day' : ' days') + '</span>';"],
+  ["今個月截止 · '", "Closes this month · '"],
+  ["'<span class=\"dlchip\">截止 '", "'<span class=\"dlchip\">Deadline '"],
+  ["' · 截止 '", "' · deadline '"],
+  ["'（仲有 ' + dleft + ' 日）'", "' (' + dleft + ' days left)'"],
+  // card chrome
+  ["'<span class=\"badge b-ok\">你報咗</span>'", "'<span class=\"badge b-ok\">You entered</span>'"],
+  ["'<span class=\"badge b-tbc\">我想報</span>'", "'<span class=\"badge b-tbc\">On my list</span>'"],
+  ["· 你報咗，仲有 ' + dd + ' 日</span>", "· You entered — ' + dd + ' days to go</span>"],
+  ["· ' + dd + ' 日後</span>", "· in ' + dd + ' days</span>"],
+  ["· 今日</span>", "· Today</span>"],
+  ["'<button class=\"btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '\" data-want=\"' + key + '\">' + (wantOn ? '✓ 我想報' : '我想報') + '</button>'",
+   "'<button class=\"btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '\" data-want=\"' + key + '\">' + (wantOn ? '✓ Saved' : 'Save') + '</button>'"],
+  ["(wantOn ? '✓ 我想報' : '加入清單')", "(wantOn ? '✓ Saved' : 'Add to list')"],
+  ["(entOn ? '✓ 我報咗' : '我報咗')", "(entOn ? '✓ Entered' : 'I entered')"],
+  ["data-detail=\"' + key + '\">詳情</button>", "data-detail=\"' + key + '\">Details</button>"],
+  [">教我點報名</button>", ">How to enter</button>"],
+  ["data-asktoggle=\"' + key + '\">問吓我哋</button>", "data-asktoggle=\"' + key + '\">Ask us</button>"],
+  ["data-cmttoggle=\"' + key + '\">參賽後感</button>", "data-cmttoggle=\"' + key + '\">Reviews</button>"],
+  ["data-share=\"' + key + '\">分享</button>", "data-share=\"' + key + '\">Share</button>"],
+  [">渣馬專頁 →</a>", ">SCHKM page →</a>"],
+  [">參賽 Package：名額＋酒店＋訓練 ↗</a>", ">Race package: entry + hotel + training ↗</a>"],
+  ["官方詳情 ↗", "Official details ↗"],
+  [">去報名 ↗</a>", ">Enter now ↗</a>"],
+  ["style=\"text-decoration:none\">去報名</a>", "style=\"text-decoration:none\">Enter now</a>"],
+  [">睇詳情</a>", ">Details</a>"],
+  // field labels via field()
+  ["function field(k, v, raw) { if (!v) return ''; return '<div class=\"field ' + (FIELD_CLS[k] || '') + '\"><span class=\"k\">' + k + '</span>",
+   "function field(k, v, raw) { if (!v) return ''; var LK = { '日期': 'Date', '地點': 'Venue', '主辦': 'Organiser', '組別': 'Categories', '費用': 'Entry fee', '報名': 'How to enter', '獎金': 'Prize money', '備註': 'Notes', '截止': 'Deadline', '上屆情況': 'Last edition', '認證': 'Certification', '達標': 'Qualifying', '爬升': 'Elevation gain', '氣溫': 'Weather' }; return '<div class=\"field ' + (FIELD_CLS[k] || '') + '\"><span class=\"k\">' + (EN ? (LK[k] || k) : k) + '</span>"],
+  // detail / guide / sources
+  ["'<p>呢場暫時未有逐步教學，請去官方頁面睇報名詳情。</p>'", "'<p>No step-by-step guide for this race yet — see the official page for entry details.</p>'"],
+  [">官方頁面 ↗</a>", ">Official page ↗</a>"],
+  [">官方頁面 ' + (i + 1)", ">Official page ' + (i + 1)"],
+  ["'來源：<a href=\"'", "'Source: <a href=\"'"],
+  ["\">官方網站</a>", "\">Official site</a>"],
+  ["'來源：主辦單位公布'", "'Source: organiser announcement'"],
+  ["(r.verifiedAt ? ' · ' + fmtDateYMD(r.verifiedAt) + '核實' : (DATA_CHECKED ? ' · 資料核實至 ' + fmtDateYMD(DATA_CHECKED) : ''))",
+   "(r.verifiedAt ? ' · Verified ' + fmtDateYMD(r.verifiedAt) : (DATA_CHECKED ? ' · Data checked to ' + fmtDateYMD(DATA_CHECKED) : ''))"],
+  [">深度資料</div>", ">In-depth</div>"],
+  ["相片：", "Photo: "],
+  // ask box
+  ["placeholder=\"問吓呢場比賽（例如：外國人報唔報到？）\"", "placeholder=\"Ask about this race (e.g. can overseas runners enter?)\""],
+  ["data-ask=\"' + key + '\">問吓</button>", "data-ask=\"' + key + '\">Ask</button>"],
+  ["幫你搵緊，等一陣…", "Working on it — one moment…"],
+  ["出咗啲問題：", "Something went wrong: "],
+  ["未知錯誤", "unknown error"],
+  ["連線出咗問題，請再試。", "Connection problem — please try again."],
+  // reviews
+  ["'<div class=\"cmtbox\" id=\"cmt-' + key + '\"><div id=\"cmtlist-'",
+   "'<div class=\"cmtbox\" id=\"cmt-' + key + '\"><p class=\"p-note\" style=\"margin-bottom:8px\">Reviews are written by local runners in Chinese.</p><div id=\"cmtlist-'"],
+  ["呢場已經完咗 — 你跑成點？", "This race is over — how did it go?"],
+  [">留低後感</button>", ">Post review</button>"],
+  [">留後感</button>", ">Review</button>"],
+  ["placeholder=\"你嘅名（唔填就顯示「跑手」）\"", "placeholder=\"Your name (shown as Runner if left blank)\""],
+  [">標籤（可選）</option>", ">Tag (optional)</option>"],
+  [">完賽</option>", ">Finished</option>"],
+  [">第一次參賽</option>", ">First race</option>"],
+  [">志願者</option>", ">Volunteer</option>"],
+  [">你嘅完成時間（可選，俾其他人參考）</option>", ">Your finish time (optional, helps other runners)</option>"],
+  [">全馬 3 小時內</option>", ">Marathon under 3h</option>"],
+  [">全馬 3–4 小時</option>", ">Marathon 3–4h</option>"],
+  [">全馬 4–5 小時</option>", ">Marathon 4–5h</option>"],
+  [">全馬 5 小時以上</option>", ">Marathon over 5h</option>"],
+  [">半馬 2 小時內</option>", ">Half marathon under 2h</option>"],
+  [">半馬 2 小時以上</option>", ">Half marathon over 2h</option>"],
+  [">10K 1 小時內</option>", ">10K under 1h</option>"],
+  [">10K 1 小時以上</option>", ">10K over 1h</option>"],
+  [">其他距離／項目</option>", ">Other distance / event</option>"],
+  [">唔方便講</option>", ">Prefer not to say</option>"],
+  [">整體評分（必填）</span>", ">Overall rating (required)</span>"],
+  ["' 星\">★</button>'", "' stars\">★</button>'"],
+  ["subPick(key, 'course', '賽道')", "subPick(key, 'course', 'Course')"],
+  ["subPick(key, 'water', '水站')", "subPick(key, 'water', 'Water stations')"],
+  ["subPick(key, 'bags', '寄袋')", "subPick(key, 'bags', 'Bag drop')"],
+  ["subPick(key, 'transport', '交通')", "subPick(key, 'transport', 'Transport')"],
+  ["{ course: '賽道', water: '水站', bags: '寄袋', transport: '交通' }", "{ course: 'Course', water: 'Water stations', bags: 'Bag drop', transport: 'Transport' }"],
+  ["placeholder=\"跑過呢場？寫低你嘅後感，幫吓之後參賽嘅人…\"", "placeholder=\"Ran this race? Leave a review to help the next runners…\""],
+  [">加相（可選）<input", ">Add a photo (optional)<input"],
+  ["上載相片嘅話，我授權 ALLEZ 使用呢張相（唔剔就唔好加相）。", "If I upload a photo, I give ALLEZ permission to use it. (If you do not tick this, do not add a photo.)"],
+  ["寫後感小標準：講返路線、補給、氣氛同值唔值得再跑；唔好人身攻擊、粗口或者貼連結。後感會即時公開，唔使開戶口；請唔好貼個人資料。",
+   "Review guidelines: cover the route, aid stations, atmosphere and whether it is worth running again; no personal attacks, profanity or links. Reviews are published immediately, no account needed; please do not post personal details."],
+  ["'俾個 1–5 星評分先啦。'", "'Give a 1–5 star rating first.'"],
+  ["'寫低一句後感先啦。'", "'Write a line of review first.'"],
+  ["'上載咗相 — 剔埋授權格先刊登到，或者唔加相。'", "'You added a photo — tick the permission box to publish, or remove the photo.'"],
+  ["'刊登緊…'", "'Posting…'"],
+  ["'多謝你嘅後感！'", "'Thanks for your review!'"],
+  ["'已加相 — 記得剔授權格。'", "'Photo added — remember to tick the permission box.'"],
+  ["'張相讀唔到，試另一張。'", "'That photo could not be read — try another.'"],
+  ["仲未有人留後感 — 跑過呢場？做第一個。", "No reviews yet — ran this race? Be the first."],
+  ["跑手評分 <span class=\"stars\">", "Runner rating <span class=\"stars\">"],
+  [" / 5（' + d.ratingCount + ' 個評分）", " / 5 (' + d.ratingCount + ' ratings)"],
+  ["'（' + d.ratingCount + ' 則後感）'", "' (' + d.ratingCount + ' reviews)'"],
+  ["分項評分總覽", "Category averages"],
+  ["（每項至少 3 人評先顯示）：", " (each shown only with 3+ ratings): "],
+  ["'（' + s.count + ' 人評）'", "' (' + s.count + ' ratings)'"],
+  ["參賽者相片 — 由上載者授權 ALLEZ 使用", "Runner photos — used with the uploaders\\' permission"],
+  ["alt=\"參賽者上載嘅相片\"", "alt=\"Photo uploaded by a runner\""],
+  ["後感暫時載入唔到，請遲啲再試。", "Reviews could not be loaded — please try later."],
+  ["載入緊…", "Loading…"],
+  // reminder box
+  ["驚錯過截止？留 email，截止前 7 日同前 1 日提你。", "Do not miss the deadline — leave your email and we will remind you 7 days and 1 day before it."],
+  ["placeholder=\"你嘅 email\"", "placeholder=\"Your email\""],
+  [">提我</button>", ">Remind me</button>"],
+  ["'填 email 先啦。'", "'Enter your email first.'"],
+  ["'記低緊…'", "'Saving…'"],
+  ["'<div class=\"rt\">好，截止前 7 日同前 1 日提你。</div>'", "'<div class=\"rt\">Done — we will remind you 7 days and 1 day before the deadline.</div>'"],
+  // toolbar / list
+  ["+ ' / ' + RACES.length + ' 場'", "+ ' / ' + RACES.length + ' races'"],
+  ["'顯示 '", "'Showing '"],
+  ["document.getElementById('races-title').textContent = m === 'curated' ? '今季香港精選' : '賽事';",
+   "document.getElementById('races-title').textContent = m === 'curated' ? 'Hong Kong picks this season' : 'Races';"],
+  ["'編輯精選：認可、報名中、日子近。'", "'Editor\\'s picks: recognised, entries open, coming soon.'"],
+  ["'全部賽事 — 最新消息以官方公佈為準。'", "'All races — check official announcements for the latest.'"],
+  ["this.textContent = open ? '收起 ▴' : '加多幾樣，推介更準（可跳過）▾';",
+   "this.textContent = open ? 'Show less ▴' : 'Add more for better matches (optional) ▾';"],
+  // my list
+  ["'<p style=\"font-size:14px\">仲未記低賽事 — 㩒賽事卡上面嘅「加入清單」，或者入賽事頁㩒「我想報／我報咗」，就會記低喺呢度，幫你倒數同提你截止。</p>'",
+   "'<p style=\"font-size:14px\">Nothing saved yet — tap \"Add to list\" on a race card, or \"Want to enter / I entered\" on a race page, and it will be saved here with countdowns and deadline reminders.</p>'"],
+  [">編輯精選 — 㩒「加入清單」即刻加入清單</div>", ">Editor\\'s picks — tap \"Add to list\" to save</div>"],
+  ["去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>睇全部賽事。",
+   "See all races on the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a>."],
+  ["'<div class=\"mine-gt\">已報名 — 你嘅倒數</div>'", "'<div class=\"mine-gt\">Entered — your countdown</div>'"],
+  ["(dd === 0 ? '今日' : '已完賽')", "(dd === 0 ? 'Today' : 'Finished')"],
+  ["dd + '<small> 日後</small>'", "dd + '<small> days to go</small>'"],
+  [">未分級</option>", ">No grade</option>"],
+  [">A 賽事（主目標）</option>", ">A race (main goal)</option>"],
+  [">B 賽事</option>", ">B race</option>"],
+  [">C 賽事</option>", ">C race</option>"],
+  ["匯出行事曆（.ics）", "Export calendar (.ics)"],
+  ["訂閱截止日曆", "Subscribe to deadline calendar"],
+  ["'<div class=\"mine-gt\" style=\"margin-top:16px\">我想報</div>'", "'<div class=\"mine-gt\" style=\"margin-top:16px\">Want to enter</div>'"],
+  [">轉做已報名</button>", ">Mark as entered</button>"],
+  [">移除</button>", ">Remove</button>"],
+  ["個人檔案記低咗。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">去個人篩選再揀過 →</a>",
+   "Your profile is saved. <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Pick again in Race Finder →</a>"],
+  // PB gap panel
+  ["'<span style=\"color:var(--ok,#1a7f37);font-weight:800\">已達標</span>（快 ' + fmtTime(goal - pb) + '）'",
+   "'<span style=\"color:var(--ok,#1a7f37);font-weight:800\">Qualified</span> (by ' + fmtTime(goal - pb) + ')'"],
+  ["'<span style=\"font-weight:800\">仲差 ' + fmtTime(pb - goal) + '</span>（每公里約快 ' + Math.round((pb - goal) / km) + ' 秒）'",
+   "'<span style=\"font-weight:800\">' + fmtTime(pb - goal) + ' to go</span> (about ' + Math.round((pb - goal) / km) + ' sec/km faster)'"],
+  ["達標時間 '", "Standard '"],
+  ["' · 平均 '", "' · avg pace '"],
+  ["你嘅 PB '", "Your PB '"],
+  ["門檻來源同「差幾多」計數機一樣：百傑門檻（hktop100.run 整理）、渣馬挑戰組（《渣打香港馬拉松 2027 條款及細則》，按你嘅年齡組別）。",
+   "Standards are the same as the gap calculator: the Top 100 thresholds (compiled by hktop100.run) and the SCHKM Challenge Group standards (Standard Chartered Hong Kong Marathon 2027 Terms & Conditions), for your age group."],
+  ["讀到你嘅 PB，但要埋性別（同渣馬挑戰組嘅年齡組別）先對照到 — 喺下面補返。",
+   "We have your PB — add your group (and age group for the SCHKM standards) below to compare."],
+  ["未有可對照嘅 PB — 喺下面入返你嘅最佳時間，我哋即刻幫你對照百傑門檻同渣馬挑戰組達標線。未有 PB 住？去<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">個人篩選</a>填返你嘅水平。",
+   "No PB to compare yet — enter your best times below and we will check them against the Top 100 thresholds and the SCHKM Challenge Group standards. No PB yet? Tell us your level in <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Race Finder</a>."],
+  [">按你嘅 PB 自動對照</div>", ">Matched against your PB automatically</div>"],
+  ["<label>組別</label><select id=\"pbg-sex\">", "<label>Group</label><select id=\"pbg-sex\">"],
+  [">揀組別</option>", ">Choose</option>"],
+  [">男子</option>", ">Men</option>"],
+  [">女子</option>", ">Women</option>"],
+  [">年齡組別（比賽日歲數，渣馬挑戰組用）</label>", ">Age group (age on race day, for SCHKM standards)</label>"],
+  ["'34 歲或以下'", "'34 or under'"],
+  ["'35–39 歲'", "'35–39'"],
+  ["'40–44 歲'", "'40–44'"],
+  ["'45–49 歲'", "'45–49'"],
+  ["'50–54 歲'", "'50–54'"],
+  ["'55–59 歲'", "'55–59'"],
+  ["'60–64 歲'", "'60–64'"],
+  ["'65–69 歲'", "'65–69'"],
+  ["'70 歲或以上'", "'70 or over'"],
+  ["PB_DISTS.map(function (d) { return '<div class=\"fitem\"><label>' + d.zh + ' PB（時／分／秒）</label>' + tInputs(d.k) + '</div>'; }).join('')",
+   "PB_DISTS.map(function (d) { return '<div class=\"fitem\"><label>' + ({ marathon: 'Marathon', half: 'Half marathon', '10k': '10K' })[d.k] + ' PB (h / m / s)</label>' + tInputs(d.k) + '</div>'; }).join('')"],
+  ["placeholder=\"時\"", "placeholder=\"h\""],
+  ["placeholder=\"分\"", "placeholder=\"m\""],
+  ["placeholder=\"秒\"", "placeholder=\"s\""],
+  [">儲存並對照</button>", ">Save & compare</button>"],
+  ["gapRow('香港長跑百傑入榜門檻（' + d.zh + '）', d.zh,", "gapRow('Hong Kong Top 100 qualifying threshold (' + ({ '全馬': 'Marathon', '半馬': 'Half marathon', '10K': '10K' })[d.zh] + ')', d.zh,"],
+  ["gapRow('渣打香港馬拉松 2027 挑戰組（' + d.zh + '）', d.zh,", "gapRow('SCHKM 2027 Challenge Group (' + ({ '全馬': 'Marathon', '半馬': 'Half marathon', '10K': '10K' })[d.zh] + ')', d.zh,"],
+  // gap calculator output
+  ["goalName = '香港長跑百傑入榜門檻';", "goalName = 'Hong Kong Top 100 qualifying threshold';"],
+  ["goalName = '渣打馬拉松 2027 挑戰組達標時間';", "goalName = 'SCHKM 2027 Challenge Group qualifying time';"],
+  ["goalName = '你嘅自訂目標';", "goalName = 'Your custom target';"],
+  ["var head = goalName + '（' + distName + '・' + (sex === 'male' ? '男子' : '女子') + '）：' + fmtTime(goal) + '，即係平均 ' + fmtPace(goal / km) + '。';",
+   "var head = goalName + ' (' + distName + ' · ' + (sex === 'male' ? 'Men' : 'Women') + '): ' + fmtTime(goal) + ', average pace ' + fmtPace(goal / km) + '.';"],
+  ["out.textContent = '入返你嘅 PB 時間（同目標時間）先計到。';", "out.textContent = 'Enter your PB (and target time) to calculate.';"],
+  ["' 已經快過門檻 '", "' is already inside the standard by '"],
+  ["' — 達標喇，恭喜！下一步：睇吓有邊場認可賽事啱你再刷快啲。'", "' — you qualify. Next: find a recognised race and push it further.'"],
+  ["'，仲差 '", "', gap '"],
+  ["'，即係每公里要快約 '", "', about '"],
+  ["' 秒。唔使一次過追晒 — 逐季收窄，千里之行，始於足下。'", "' sec/km faster. No need to close it all at once — narrow it season by season.'"],
+  // beginner wizard
+  ["? '按你嘅答案，呢幾場最啱你而家試：' : ''", "? 'Based on your answers, these suit you best right now:' : ''"],
+  ["按你嘅答案，暫時未有完全啱嘅比賽 — 試吓改一改答案，或者去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>慢慢揀。",
+   "No race fully matches your answers yet — try changing an answer, or browse the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a> at your own pace."],
+  ["暫時未有啱新手試嘅香港比賽，遲啲返嚟睇吓，或者去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>慢慢揀。",
+   "No beginner-friendly Hong Kong races right now — check back later, or browse the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a> at your own pace."],
+  // countdown
+  ["' · 比賽日 '", "' · race day '"],
+  ["<div class=\"u\">日後截止</div>", "<div class=\"u\">days left</div>"],
+  ["暫時冇已公布截止日期嘅賽事。", "No published entry deadlines right now."],
+  // calendar
+  ["'按你嘅個人檔案，高亮嗰啲係啱你嘅賽事。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">改檔案 →</a>'",
+   "'Based on your profile, the highlighted races suit you. <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Edit profile →</a>'"],
+  ["'填低 3 樣個人資料，啱你嘅賽事會喺日曆亮起。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">去填 →</a>'",
+   "'Add a few profile details and the races that suit you will light up here. <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Add details →</a>'"],
+  ["title=\"報名截止\"", "title=\"Entry deadline\""],
+  [" — 冇賽事。", " — no races."],
+  [">報名截止日 · 比賽 '", ">Entry deadline · race day '"],
+  // rankings
+  ["呢個運動暫時未有榜單連結。", "No leaderboard links for this sport yet."],
+  ["<span class=\"tb-label\">項目</span>", "<span class=\"tb-label\">Event</span>"],
+  ["<span class=\"tb-label\">組別</span>", "<span class=\"tb-label\">Group</span>"],
+  ["<th>名次</th><th>運動員</th><th>成績</th><th>日期 · 賽事 · 地點</th>", "<th>Rank</th><th>Athlete</th><th>Result</th><th>Date · Race · Venue</th>"],
+  [">去官方來源睇 →</span>", ">View at the official source →</span>"],
+  ["'<p class=\"rk-src\">來源：<a href=\"'", "'<p class=\"rk-src\">Source: <a href=\"'"],
+  ["榜單暫時載入唔到，請遲啲再試。", "Leaderboards could not be loaded — please try later."],
+  // profile / match client
+  ["'運動不限'", "'Any sport'"],
+  ["(p.goal || '未跑過')", "(p.goal || 'Never raced')"],
+  ["bits.push('PB／水平：' + p.level);", "bits.push('PB / level: ' + p.level);"],
+  ["bits.push('預算：' + p.budget);", "bits.push('Budget: ' + p.budget);"],
+  ["bits.push('地區：' + (REGION_ZH[p.region] || p.region));", "bits.push('Region: ' + (REGION_ZH[p.region] || p.region));"],
+  ["bits.push('目標：' + p.target);", "bits.push('Goal: ' + p.target);"],
+  ["'想搵教練／跑班'", "'Wants a coach / running class'"],
+  ["'我哋記低咗你嘅資料：'", "'Your saved details: '"],
+  [".replace('我哋記低咗你嘅資料：', '')", ".replace('Your saved details: ', '')"],
+  ["'幫你對照緊啱你而家狀態嘅比賽，等一陣…'", "'Matching races to where you are right now — one moment…'"],
+  ["'個人篩選 — 啱我嘅比賽'", "'Race Finder — races that suit me'"],
+  ["'ALLEZ 個人篩選幫我揀咗呢幾場，你都試吓：'", "'ALLEZ Race Finder picked these races for me — try it:'"],
+  ["title: 'ALLEZ 個人篩選'", "title: 'ALLEZ Race Finder'"],
+  // misc
+  ["你已經登記咗渣馬提醒 — 有下屆報名消息，我哋會提你。", "You are signed up for SCHKM reminders — we will email you when entries for the next edition open."],
+  [">全部運動</button>", ">All sports</button>"],
+  ["(r.startDate || '待定')", "(r.startDate || 'TBA')"],
+  ["'賽事資料載入失敗，請重新整理頁面。'", "'Race data failed to load — please refresh the page.'"],
+  ["搵唔到呢場賽事。", "Race not found."],
+  ["? '仲報得切' :", "? 'entries still open' :"],
+  ["? '報名已經截止，睇定下屆' :", "? 'entries have closed — look to the next edition' :"],
+  [": '報名詳情留意官方公布');", ": 'see official announcements for entry details');"],
+  ["'我睇中咗呢場比賽：'", "'I have my eye on this race: '"],
+  ["'）— ' + hook + '。一齊去？詳情喺 ALLEZ：'", "') — ' + hook + '. Join me? Details on ALLEZ:'"],
+  ["'（' + when +", "'(' + when +"],
+  ["'（比賽日）'", "' (race day)'"],
+  ["'（報名截止）'", "' (entry deadline)'"],
+  ["暫時未有精選賽事，去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>睇全部。",
+   "No featured races right now — see all on the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a>."],
+  ["searchEl.value = '接力'; F.q = '接力';", "searchEl.value = 'relay'; F.q = 'relay';"]
+];
+
+function buildScript(lang) {
+  if (lang !== 'en') return SCRIPT_PREFIX_ZH + SCRIPT_SRC;
+  let s = SCRIPT_SRC;
+  for (const pair of EN_SUBS) s = s.split(pair[0]).join(pair[1]);
+  return SCRIPT_PREFIX_EN + s + SCRIPT_TAIL_EN;
+}
+const SCRIPT = SCRIPT_PREFIX_ZH + SCRIPT_SRC;
+module.exports = { CSS: CSS, SCRIPT: SCRIPT, buildScript: buildScript, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER, footerFor: footerFor, CALC_PANEL: CALC_PANEL, calcPanel: calcPanel };

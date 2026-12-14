@@ -157,12 +157,61 @@ ${COURSE_SECTION}
   </section>
 `;
 
-let html = shell.page({
-  title: 'ALLEZ — 渣打香港馬拉松 2027 專頁',
-  page: 'schkm',
-  active: 'races',
-  body: BODY
-});
-// per-race share preview (generated text card, no official imagery)
-html = html.split('https://allez-kc43.onrender.com/og.svg').join('https://allez-kc43.onrender.com/og/race/schkm-2027.svg');
-module.exports = html;
+const EN_FACTS = `
+  <div class="panel" style="margin-top:14px">
+    <p style="margin:0 0 6px"><strong>Date:</strong> Sunday, 17 January 2027</p>
+    <p style="margin:0 0 6px"><strong>Events:</strong> Marathon · Half marathon · 10K</p>
+    <p style="margin:0 0 6px"><strong>Entry:</strong> Public ballot closed — the deadline was 20 September 2026</p>
+    <p style="margin:0"><strong>On this page:</strong> Challenge Group gap calculator, course analysis and runner reviews (reviews in Chinese)</p>
+  </div>`;
+const SCHKM_EN_SUBS = [
+  ['<h2>渣打香港馬拉松 2027</h2>', '<h2>Standard Chartered Hong Kong Marathon 2027</h2>'],
+  ['<strong>非官方資訊頁：</strong>', '<strong>Unofficial information page:</strong>'],
+  ['呢一頁係 ALLEZ 自行整理嘅資訊頁，同主辦單位（', 'This page is compiled by ALLEZ and is not affiliated with the organiser ('],
+  ['）、賽事贊助商同任何官方機構都冇關係，亦唔代表得到佢哋認可。賽事名稱只用嚟講明係邊一場比賽；資料嚟自官方公布，我哋用自己嘅文字重新整理 — 日期、費用同資格要求，一律以官方最新公布為準。',
+   '), the event sponsors or any official body, and is not endorsed by them. The event name is used only to identify the race; information comes from official announcements, rewritten in our own words — for dates, fees and eligibility, the organiser\'s latest announcement prevails.'],
+  ['<h2>賽事一覽</h2>', '<h2>Race overview</h2>'],
+  ['日期、費用、報名方法同逐步教學，都喺呢張卡入面。', 'Date, fees, entry method and the step-by-step guide are all in this card.'],
+  ['<h2>挑戰組・差幾多</h2>', '<h2>Challenge Group — the gap</h2>'],
+  ['挑戰組按年齡組別設定達標時間，要喺大會指定期間內、喺認可賽事以淨時間（Net Time）做到先算。入返你嘅 PB，揀返距離、組別同年齡組別，即刻知差幾多。',
+   'Challenge Group qualifying times are set by age group and must be run as a net time at a recognised event within the organiser\'s qualifying window. Enter your PB and pick your distance, group and age group to see your gap.'],
+  ['<h2>參賽後感</h2>', '<h2>Runner reviews</h2>'],
+  ['跑過渣馬嘅人點睇呢場比賽 — 賽道、水站、寄袋、交通，逐項有分。未跑過嘅，睇人哋點講先決定下屆報唔報。',
+   'What runners who have run SCHKM think — course, water stations, bag drop and transport, each rated. Not run it yet? Read these before deciding on the next edition.</p><p class="sec-sub">Reviews are written by local runners in Chinese.'],
+  ['<h2>下屆提提你</h2>', '<h2>Next edition reminders</h2>'],
+  ['<h2>其他大賽</h2>', '<h2>More big races</h2>'],
+  ['箱根駅伝 2027 形勢', 'Hakone Ekiden 2027 — form guide'],
+  ['2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。', '2–3 January 2027 — team strength table and full entry lists with PBs.'],
+  ['睇形勢 →', 'See the form guide →'],
+  ['台北馬拉松 2026 形勢', 'Taipei Marathon 2026 — form guide'],
+  ['2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。', '20 December 2026 — elite field, course records, course guide.'],
+  ['載入緊…', 'Loading…']
+];
+const _schkmCache = {};
+function buildSchkm(lang) {
+  lang = lang === 'en' ? 'en' : 'zh';
+  if (_schkmCache[lang]) return _schkmCache[lang];
+  let body = BODY;
+  let title = 'ALLEZ — 渣打香港馬拉松 2027 專頁';
+  if (lang === 'en') {
+    title = 'ALLEZ — Standard Chartered Hong Kong Marathon 2027';
+    body = body.split(shell.CALC_PANEL).join(shell.calcPanel('en'));
+    body = body.split('<p class="sec-sub">' + introLine + '</p>').join('<p class="sec-sub">Sunday, 17 January 2027 · Nathan Road, Tsim Sha Tsui start · Victoria Park finish</p>');
+    body = body.split('2027 屆公眾抽籤已經喺 ' + dlLine + ' 截止。留低 email，下屆渣馬有報名消息即刻提你。').join('The 2027 public ballot has closed. Leave your email and we will notify you when entries for the next edition open.');
+    for (const p of SCHKM_EN_SUBS) body = body.split(p[0]).join(p[1]);
+    const anchor = '  </section>\n\n  <section class="sec" id="sec-schkm-card">';
+    body = body.split(anchor).join('  </section>\n' + EN_FACTS + '\n  <section class="sec" id="sec-schkm-card">');
+  }
+  let html = shell.page({
+    title: title,
+    page: 'schkm',
+    active: 'races',
+    lang: lang,
+    body: body
+  });
+  // per-race share preview (generated text card, no official imagery)
+  html = html.split('https://allez-kc43.onrender.com/og.svg').join('https://allez-kc43.onrender.com/og/race/schkm-2027.svg');
+  _schkmCache[lang] = html;
+  return html;
+}
+module.exports = { build: buildSchkm, html: buildSchkm('zh') };

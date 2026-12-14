@@ -256,10 +256,88 @@ ${postRaceSection()}
   </section>`;
 }
 
-const html = shell.page({
-  title: 'ALLEZ — 台北馬拉松 2026｜精英形勢前瞻',
-  page: 'taipei',
-  active: 'races',
-  body: buildBody()
-});
-module.exports = html;
+function enRow(label, value) {
+  return '<div style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--border)">'
+    + '<div style="min-width:96px;font-size:var(--fs-2);color:var(--dim)">' + label + '</div>'
+    + '<div style="flex:1;font-size:var(--fs-3)">' + value + '</div></div>';
+}
+const EN_SUMMARY = `
+  <section class="sec" style="margin-top:26px">
+    <div class="sec-head"><h2>Taipei Marathon 2026</h2><span class="line"></span></div>
+    <p class="sec-sub">Sunday, 20 December 2026 · World Athletics Gold Label · Taipei City Hall Plaza start, Taipei Stadium finish</p>
+    <div class="panel">
+      ${enRow('Date', 'Sunday, 20 December 2026 — marathon assembles 06:00, starts 06:30 (limit 5:30); half marathon assembles 06:30, starts 07:00 (limit 3:00)')}
+      ${enRow('Field', 'About 28,000 runners (9,000 marathon); 5,100+ international runners')}
+      ${enRow('Prize money', 'Winner US$90,000; course-record prize US$100,000')}
+      ${enRow('Course records', 'Men <strong>2:09:18</strong> (Paul Lonyangata, 2020) · Women <strong>2:24:17</strong> (Gadise Mulu, 2025)')}
+      ${enRow('Bib collection', 'Taipei Expo Park (EXPO Dome, 1 Yumen Street) — Dec 17–18, 13:00–20:00; Dec 19, 11:00–18:00. Bring your receipt number and photo ID; proxy pickup is allowed. No race-day pickup — unclaimed packs mean no start.')}
+      ${enRow('Bag drop', 'Marathon 04:30–06:00, Songgao Road → collect 08:30–12:30 at Taipei Stadium. Half marathon 05:00–06:30, Songzhi Road / Songshou Road → collect 08:30–10:30 near Taipei Arena MRT exit 2.')}
+      ${enRow('Getting there', 'MRT first train 05:00 on race day (about every 20 minutes before 06:00): Taipei City Hall or Sun Yat-sen Memorial Hall (Bannan line), or Taipei 101 / World Trade Center (Tamsui-Xinyi line). Start and finish are in different places.')}
+    </div>
+  </section>`;
+const TAIPEI_EN_SUBS = [
+  ['<h2>台北馬拉松 2026</h2>', '<h2>Taipei Marathon 2026</h2>'],
+  ['>日期</div>', '>Date</div>'],
+  ['>路線</div>', '>Route</div>'],
+  ['市民廣場起步 → 台北田徑場終點', 'Taipei City Hall Plaza → Taipei Stadium'],
+  ['>級別</div>', '>Label</div>'],
+  ['世界田徑總會金標籤（Gold Label）', 'World Athletics Gold Label'],
+  ['>規模</div>', '>Field size</div>'],
+  ['約 28,000 人（全馬 9,000 人），國際跑者逾 5,100 人', 'About 28,000 runners (9,000 marathon); 5,100+ international runners'],
+  ['>冠軍獎金</div>', ">Winner's prize</div>"],
+  ['90,000 美元；破賽會紀錄 100,000 美元', 'US$90,000; course-record prize US$100,000'],
+  ['>男子賽會紀錄</div>', ">Men's course record</div>"],
+  ['>女子賽會紀錄</div>', ">Women's course record</div>"],
+  ['<h2>紀錄門檻</h2>', '<h2>The records in play</h2>'],
+  ['<h2>台灣組形勢</h2>', '<h2>Taiwanese field</h2>'],
+  ['<h2>國際組形勢</h2>', '<h2>International field</h2>'],
+  ['<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">男子組</h3>', '<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">Men</h3>'],
+  ['<h3 style="margin:16px 0 2px;font-size:var(--fs-3)">女子組</h3>', '<h3 style="margin:16px 0 2px;font-size:var(--fs-3)">Women</h3>'],
+  ['<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">上屆男子組前列</h3>', '<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">Last year\'s men\'s leaders</h3>'],
+  ['<h3 style="margin:16px 0 2px;font-size:var(--fs-3)">上屆女子組前三名</h3>', '<h3 style="margin:16px 0 2px;font-size:var(--fs-3)">Last year\'s women\'s top three</h3>'],
+  ['個人最佳 ', 'PB '],
+  ['>個人最佳</div>', '>Personal best</div>'],
+  ['今季最佳 ', 'Season\'s best '],
+  ['註：官方紀錄以槍聲時間計：2:20:03；佢嘅晶片時間係 2:19:56。', 'Note: the official record is the gun time, 2:20:03; his chip time was 2:19:56.'],
+  ['<h2>賽道睇點</h2>', '<h2>Course guide</h2>'],
+  ['資料來源：世界田徑總會官方成績（2025）、2026 台北馬拉松競賽規程、中央社、聯合新聞網、麗台運動、Don1Don。國際組邀請名單以大會正式公布為準。',
+   'Sources: World Athletics official results (2025), the 2026 Taipei Marathon race regulations, CNA, UDN, LTSports and Don1Don. The invited international field is subject to the organiser\'s official announcement.'],
+  ['<h2>賽前包</h2>', '<h2>Pre-race pack</h2>'],
+  ['領物資、起跑、寄袋、比賽日交通 — 出發前睇呢一版就夠。', 'Bib collection, start, bag drop and race-day transport — everything you need before you set off.'],
+  ['<h2>賽後</h2>', '<h2>After the race</h2>'],
+  ['比賽已經完結 — 成績、相片同證書去返官方度攞。', 'The race is over — results, photos and certificates are on the official pages.'],
+  ['官方成績', 'Official results'],
+  ['賽事相片', 'Race photos'],
+  ['完賽證書', 'Finisher certificate'],
+  ['寫低你嘅參賽後感', 'Write your review'],
+  ['<h2>其他大賽</h2>', '<h2>More big races</h2>'],
+  ['渣打香港馬拉松 2027 專頁', 'Standard Chartered Hong Kong Marathon 2027'],
+  ['2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒。', 'Race day 17 January 2027 — Challenge Group gap calculator, runner reviews, next-edition reminders.'],
+  ['入專頁 →', 'Open the page →'],
+  ['箱根駅伝 2027 形勢', 'Hakone Ekiden 2027 — form guide'],
+  ['2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。', '2–3 January 2027 — team strength table and full entry lists with PBs.'],
+  ['睇形勢 →', 'See the form guide →']
+];
+const _taipeiCache = {};
+function buildTaipei(lang) {
+  lang = lang === 'en' ? 'en' : 'zh';
+  if (_taipeiCache[lang]) return _taipeiCache[lang];
+  let body = buildBody();
+  let title = 'ALLEZ — 台北馬拉松 2026｜精英形勢前瞻';
+  if (lang === 'en') {
+    title = 'ALLEZ — Taipei Marathon 2026 | Elite form preview';
+    for (const p of TAIPEI_EN_SUBS) body = body.split(p[0]).join(p[1]);
+    body = body.replace(/(<p class="sec-sub">)[^<]*(<\/p>)/, '$1Sunday, 20 December 2026 · Marathon starts 06:30 · Taipei City Hall Plaza start, Taipei Stadium finish · World Athletics Gold Label$2');
+    body = EN_SUMMARY + body;
+  }
+  const html = shell.page({
+    title: title,
+    page: 'taipei',
+    active: 'races',
+    lang: lang,
+    body: body
+  });
+  _taipeiCache[lang] = html;
+  return html;
+}
+module.exports = { build: buildTaipei, html: buildTaipei('zh') };

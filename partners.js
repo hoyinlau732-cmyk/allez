@@ -8,8 +8,10 @@ const m = pageHtml.match(/<style>[\s\S]*?<\/style>/);
 const STYLE = m ? m[0] : '';
 const SHELL = require('./shell');
 
-module.exports = `<!DOCTYPE html>
-<html lang="zh-Hant">
+function buildPartners(lang) {
+  const en = lang === 'en';
+  let html = `<!DOCTYPE html>
+<html lang="${en ? 'en' : 'zh-Hant'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +28,7 @@ module.exports = `<!DOCTYPE html>
 ${STYLE}
 </head>
 <body>
-${SHELL.sitebar('')}
+${SHELL.sitebar('', en ? 'en' : 'zh')}
 
 <header class="hero">
   <div class="wrap hero-in">
@@ -87,3 +89,21 @@ try {
 </script>
 </body>
 </html>`;
+  if (en) { for (const p of PARTNERS_EN_SUBS) html = html.split(p[0]).join(p[1]); }
+  return html;
+}
+// Phase 1: page chrome in English; the partnership body copy stays
+// Chinese for now (Phase 2).
+const PARTNERS_EN_SUBS = [
+  ['<title>ALLEZ — 主辦方合作</title>', '<title>ALLEZ — Organiser partnerships</title>'],
+  ['content="ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法同參賽後感，一站睇晒。"', 'content="ALLEZ — a worldwide race calendar: races, entry deadlines, how to enter and runner reviews, all in one place."'],
+  ['賽事主辦方合作方案。', 'Partnership options for race organisers.'],
+  ['← 返回首頁</a>', '← Back to home</a>'],
+  ['<a href="/races">賽事日曆</a>', '<a href="/races">Race calendar</a>'],
+  ['<a href="/rankings">達標計數機</a>', '<a href="/rankings">Standards Calculator</a>'],
+  ['<h2>主辦方合作</h2>', '<h2>Organiser partnerships</h2>'],
+  ['全世界比賽日曆。', 'A race calendar for the world.'],
+  ['本站資料由人手核對同整理，只供參考之用。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。',
+   'Data on this site is checked and compiled by hand, for reference only. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.']
+];
+module.exports = { build: buildPartners, html: buildPartners('zh') };

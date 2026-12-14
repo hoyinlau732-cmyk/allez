@@ -113,11 +113,11 @@ function handleReminderPost(body, req) {
   const email = String(body.email || '').trim().toLowerCase();
   const raceKey = String(body.raceKey || '');
   const race = byKey.get(raceKey);
-  if (!race) return { error: '搵唔到呢場賽事。' };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) return { error: 'email 格式唔啱，再檢查吓。' };
+  if (!race) return { error: isEn(body) ? 'Race not found.' : '搵唔到呢場賽事。' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) return { error: isEn(body) ? 'That email format looks wrong — please check it.' : 'email 格式唔啱，再檢查吓。' };
   const clientKey = String((req.socket && req.socket.remoteAddress) || 'unknown');
   const now = Date.now();
-  if (now - (reminderLastPost.get(clientKey) || 0) < 5000) return { error: '太快喇，等幾秒再試。' };
+  if (now - (reminderLastPost.get(clientKey) || 0) < 5000) return { error: isEn(body) ? 'Too fast — wait a few seconds and try again.' : '太快喇，等幾秒再試。' };
   reminderLastPost.set(clientKey, now);
   const existing = remindersStore.signups.find(x => x.email === email && x.raceKey === raceKey);
   if (existing) return { ok: true, already: true };
@@ -168,13 +168,13 @@ function handleCommentsPost(body, req) {
   if (!byKey.has(raceId)) return { error: 'race not found' };
   const clientKey = String((req.socket && req.socket.remoteAddress) || 'unknown');
   const now = Date.now();
-  if (now - (commentLastPost.get(clientKey) || 0) < 10000) return { error: '唔使咁急，等幾秒再留過啦。' };
+  if (now - (commentLastPost.get(clientKey) || 0) < 10000) return { error: isEn(body) ? 'No rush — wait a few seconds and post again.' : '唔使咁急，等幾秒再留過啦。' };
   const text = stripUrls(body.text).replace(/\s+/g, ' ').trim();
-  if (!text) return { error: '請寫低你嘅後感' };
-  if (text.length > 300) return { error: '後感最長 300 字' };
-  const name = stripUrls(body.name).replace(/\s+/g, ' ').trim().slice(0, 30) || '跑手';
+  if (!text) return { error: isEn(body) ? 'Please write your review' : '請寫低你嘅後感' };
+  if (text.length > 300) return { error: isEn(body) ? 'Reviews are limited to 300 characters' : '後感最長 300 字' };
+  const name = stripUrls(body.name).replace(/\s+/g, ' ').trim().slice(0, 30) || (isEn(body) ? 'Runner' : '跑手');
   const rating = Number(body.rating);
-  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { error: '請俾個 1–5 星評分' };
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { error: isEn(body) ? 'Please give a 1–5 star rating' : '請俾個 1–5 星評分' };
   const tagRaw = String(body.tag || '').trim();
   const bandRaw = String(body.band || '').trim();
   const subsRaw = (body.subs && typeof body.subs === 'object') ? body.subs : {};
@@ -186,8 +186,8 @@ function handleCommentsPost(body, req) {
   let photo = '';
   const photoRaw = String(body.photo || '');
   if (photoRaw) {
-    if (body.photoConsent !== true) return { error: '上載相片要剔授權格，授權我哋使用先得。' };
-    if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photoRaw) || photoRaw.length > 700000) return { error: '張相格式或者大小唔啱，試吓另一張。' };
+    if (body.photoConsent !== true) return { error: isEn(body) ? 'Photo uploads need the permission box ticked, authorising us to use it.' : '上載相片要剔授權格，授權我哋使用先得。' };
+    if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photoRaw) || photoRaw.length > 700000) return { error: isEn(body) ? 'That photo has the wrong format or size — try another.' : '張相格式或者大小唔啱，試吓另一張。' };
     photo = photoRaw;
   }
   const comment = {
@@ -228,21 +228,25 @@ function ogSvg(r) {
 const FORM_PAGE_LINKS = {
   'taipei-marathon-2026': { href: '/taipei', title: '台北馬拉松 2026 形勢頁', sub: '精英陣容、賽會紀錄、賽道睇點。', go: '睇形勢 →' }
 };
+const FORM_PAGE_LINKS_EN = {
+  'taipei-marathon-2026': { href: '/taipei', title: 'Taipei Marathon 2026 — form guide', sub: 'Elite field, course records, course guide.', go: 'See the form guide →' }
+};
 // Post-race one-stop: once a race day has passed, link out to the official
 // results / photos / certificate pages — but ONLY where an official URL is
 // actually in the data (null fields render nothing), plus the review prompt.
-function postRaceSection(r) {
+function postRaceSection(r, lang) {
+  const en = lang === 'en';
   const day = r.endDate || r.startDate;
   if (!day || day >= hkToday()) return '';
   const links = [];
-  if (r.resultsUrl) links.push(['官方成績', r.resultsUrl]);
-  if (r.photosUrl) links.push(['賽事相片', r.photosUrl]);
-  if (r.certUrl) links.push(['完賽證書', r.certUrl]);
+  if (r.resultsUrl) links.push([en ? 'Official results' : '官方成績', r.resultsUrl]);
+  if (r.photosUrl) links.push([en ? 'Race photos' : '賽事相片', r.photosUrl]);
+  if (r.certUrl) links.push([en ? 'Finisher certificate' : '完賽證書', r.certUrl]);
   if (!links.length) return '';
   const btns = links.map(function (l) { return '<a class="btn btn-line" href="' + svgEsc(l[1]) + '" target="_blank" rel="noopener" style="text-decoration:none">' + l[0] + ' ↗</a>'; }).join('')
-    + '<a class="btn btn-red" href="/race/' + encodeURIComponent(r.sourceKey) + '?cmt=1" style="text-decoration:none">寫低你嘅參賽後感</a>';
-  return '<section class="sec" id="sec-postrace"><div class="sec-head"><h2>賽後</h2><span class="line"></span></div>'
-    + '<p class="sec-sub">比賽已經完結 — 成績、相片同證書去返官方度攞。</p>'
+    + '<a class="btn btn-red" href="/race/' + encodeURIComponent(r.sourceKey) + '?cmt=1" style="text-decoration:none">' + (en ? 'Write your review' : '寫低你嘅參賽後感') + '</a>';
+  return '<section class="sec" id="sec-postrace"><div class="sec-head"><h2>' + (en ? 'After the race' : '賽後') + '</h2><span class="line"></span></div>'
+    + '<p class="sec-sub">' + (en ? 'The race is over — results, photos and certificates are on the official pages.' : '比賽已經完結 — 成績、相片同證書去返官方度攞。') + '</p>'
     + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">' + btns + '</div></div></section>';
 }
 function sitemapXml() {
@@ -252,26 +256,28 @@ function sitemapXml() {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
 }
-function raceLanding(r) {
+function raceLanding(r, lang) {
   const shell = require('./shell');
-  const name = r.nameZh || r.nameEn || '';
+  const en = lang === 'en';
+  const name = en ? (r.nameEn || r.nameZh || '') : (r.nameZh || r.nameEn || '');
   const ogImg = 'https://allez-kc43.onrender.com/og/race/' + encodeURIComponent(r.sourceKey) + '.svg';
+  const dateTxt = en ? (r.startDate || 'Date TBA') : (r.dateLabel || r.startDate || '日期待公佈');
   const meta = '<meta property="og:type" content="website"><meta property="og:site_name" content="ALLEZ">'
     + '<meta property="og:title" content="ALLEZ — ' + svgEsc(name) + '">'
-    + '<meta property="og:description" content="' + svgEsc([r.dateLabel || r.startDate || '日期待公佈', r.venue || '', r.entryDeadline ? '報名截止 ' + r.entryDeadline : ''].filter(Boolean).join(' · ')) + '">'
+    + '<meta property="og:description" content="' + svgEsc([dateTxt, r.venue || '', r.entryDeadline ? (en ? 'Entry deadline ' : '報名截止 ') + r.entryDeadline : ''].filter(Boolean).join(' · ')) + '">'
     + '<meta property="og:image" content="' + ogImg + '"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' + ogImg + '">';
   // The detail page: the client script renders the race's FULL card into
   // #race-detail (same component as the /schkm hub) — details, 報名教學,
   // reviews and the reminder capture all live here; list cards link here.
   // ?cmt=1 opens the review box (WhatsApp seed links arrive via the
   // /races?cmt=<key> redirect in the client script).
-  const fl = FORM_PAGE_LINKS[r.sourceKey];
+  const fl = (en ? FORM_PAGE_LINKS_EN : FORM_PAGE_LINKS)[r.sourceKey];
   const formCard = fl ? '<a class="rk-linkcard" href="' + fl.href + '"><span class="t">' + svgEsc(fl.title) + '</span><br><span style="color:var(--dim);font-size:13.5px">' + svgEsc(fl.sub) + '</span><br><span class="go">' + svgEsc(fl.go) + '</span></a>' : '';
-  const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + svgEsc(name) + '</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">← 全部賽事</a></div>'
-    + '<p class="sec-sub">' + svgEsc([r.dateLabel || r.startDate || '日期待公佈', r.venue || '', r.organiser || ''].filter(Boolean).join(' · ')) + '</p>'
-    + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>' + formCard + '</section>'
-    + postRaceSection(r);
-  return shell.page({ title: 'ALLEZ — ' + name, page: 'race', active: 'races', body }).replace('</title>', '</title>\n' + meta);
+  const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + svgEsc(name) + '</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">' + (en ? '← All races' : '← 全部賽事') + '</a></div>'
+    + '<p class="sec-sub">' + svgEsc([dateTxt, r.venue || '', r.organiser || ''].filter(Boolean).join(' · ')) + '</p>'
+    + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><p style="color:var(--dim);font-size:13.5px">' + (en ? 'Loading…' : '載入緊…') + '</p></div>' + formCard + '</section>'
+    + postRaceSection(r, lang);
+  return shell.page({ title: 'ALLEZ — ' + name, page: 'race', active: 'races', lang: en ? 'en' : 'zh', body }).replace('</title>', '</title>\n' + meta);
 }
 
 async function deepseek(messages, { temperature = 0.4, maxTokens = 3000 } = {}) {
@@ -325,6 +331,17 @@ const GROUND_RULES = '你係 ALLEZ 嘅助手，幫手答訪客關於比賽同報
   + '（3）用繁體中文（廣東話書面語）回答，簡潔清楚；'
   + '（4）如果資料入面冇符合條件嘅賽事，老實講冇，唔好夾硬推介。';
 
+// English-mode visitors (body.lang === 'en', set by the client from the
+// page language): rule (3) is overridden — answer in English. All other
+// grounding rules still apply in full.
+function sysRules(body) {
+  if (body && body.lang === 'en') {
+    return GROUND_RULES + ' IMPORTANT OVERRIDE: rule (3) does not apply here — the visitor is using the English version of the site, so answer in clear, natural English. Use the official English race names where the data provides them. Every other rule above still applies exactly.';
+  }
+  return GROUND_RULES;
+}
+function isEn(body) { return !!(body && body.lang === 'en'); }
+
 // --- retrieval for free-text chat: score races against the question ---
 const REGION_WORDS = Object.entries(REGION_ZH).map(([code, zh]) => [zh, code]);
 const SPORT_WORDS = [['三鐵', 'triathlon'], ['鐵人', 'triathlon'], ['HYROX', 'hyrox'], ['田徑', 'athletics'], ['場地賽', 'athletics'], ['單車', 'cycling'], ['游泳', 'swimming'], ['游水', 'swimming'], ['足球', 'football'], ['籃球', 'basketball'], ['排球', 'volleyball'], ['馬拉松', 'running'], ['跑', 'running']];
@@ -360,7 +377,7 @@ async function handleChat(body) {
   const picked = retrieve(q, 12);
   const context = picked.map(r => raceLine(r, false)).join('\n\n');
   const answer = await deepseek([
-    { role: 'system', content: GROUND_RULES },
+    { role: 'system', content: sysRules(body) },
     { role: 'user', content: '賽事資料：\n' + context + '\n\n訪客問題：' + q + '\n\n請根據資料回答。如果有符合嘅賽事，逐場列出名稱、日期、地點、組別、報名方法同費用重點，並提醒報名截止（如有）。' },
   ], { temperature: 0.4, maxTokens: 3500 });
   return { answer, races: picked.map(r => r.sourceKey) };
@@ -374,7 +391,7 @@ async function handleMatch(body) {
   // cannot be confirmed instead of assuming it.
   const ageRaw = Number(body.age);
   const hasAge = ageRaw >= 3 && ageRaw <= 100;
-  if (body.age !== undefined && body.age !== null && body.age !== '' && !hasAge) return { error: '請填寫年齡' };
+  if (body.age !== undefined && body.age !== null && body.age !== '' && !hasAge) return { error: isEn(body) ? 'Please enter your age' : '請填寫年齡' };
   const age = hasAge ? ageRaw : 0;
   const gender = String(body.gender || '').slice(0, 10).trim();
   const region = String(body.region || '').slice(0, 30).trim();
@@ -386,7 +403,7 @@ async function handleMatch(body) {
   const shoeSize = String(body.shoeSize || '').slice(0, 60).trim();
   const diet = String(body.diet || '').slice(0, 200).trim();
   const target = String(body.target || '').slice(0, 120).trim();
-  if (!level && !goal) return { error: '請至少填寫你嘅水平／PB 或者目標' };
+  if (!level && !goal) return { error: isEn(body) ? 'Please fill in at least your level / PB or your goal' : '請至少填寫你嘅水平／PB 或者目標' };
 
   let cand = RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
   if (sport && sport !== 'any' && SPORT_ZH[sport]) cand = cand.filter(r => r.sport === sport);
@@ -395,7 +412,7 @@ async function handleMatch(body) {
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
   cand.sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)));
   cand = cand.slice(0, 18);
-  if (!cand.length) return { answer: '按你填嘅條件，站內暫時冇未截止嘅賽事符合。可以放寬地區、運動或者月份再試。', races: [] };
+  if (!cand.length) return { answer: isEn(body) ? 'No races on the site match your conditions among those still open. Try widening the region, sport or months.' : '按你填嘅條件，站內暫時冇未截止嘅賽事符合。可以放寬地區、運動或者月份再試。', races: [] };
 
   const context = cand.map(r => raceLine(r, false)).join('\n\n');
   const profile = '訪客資料：年齡 ' + (hasAge ? age + ' 歲' : '未填') + '；性別 ' + (gender ? (gender === 'male' ? '男' : gender === 'female' ? '女' : gender) : '未填')
@@ -403,7 +420,7 @@ async function handleMatch(body) {
     + '；預算（報名費上限）：' + (budget || '未填') + '；偏好月份：' + (months || '未填')
     + (shoeSize ? '；鞋碼：' + shoeSize : '') + (diet ? '；飲食／恢復習慣：' + diet : '') + (target ? '；目標賽事：' + target : '') + '。';
   const answer = await deepseek([
-    { role: 'system', content: GROUND_RULES },
+    { role: 'system', content: sysRules(body) },
     { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介呢位訪客真係有資格參加、又配合佢喜好同預算嘅賽事，最多 5 場。逐場講明：（1）點解啱佢（配合邊樣資料）；（2）資格點樣符合 — 按資料入面嘅組別年齡分組、性別組別、達標或者註冊要求逐項對照佢嘅年齡同性別，資料冇寫明資格要求就老實講「資料未有列明資格限制，報名前要去官方頁面確認」，唔可以當佢一定合資格；（3）大約使幾錢 — 只可以用資料入面嘅官方費用同佢嘅預算比較，資料冇費用就講明未有提供。如果訪客冇填年齡或者性別，資格嗰部分要講明年齡／性別組別未有資料核對，提醒佢報名前去官方頁面確認。如果候選入面冇一場可以確認合資格，老實講明原因，唔好夾硬推介。語氣要友善，唔好拎訪客同其他跑手或者排名比較；推介要就返佢而家嘅狀態嚟講，唔好催谷。' },
   ], { temperature: 0.4, maxTokens: 4500 });
   return { answer, races: cand.map(r => r.sourceKey) };
@@ -416,7 +433,7 @@ async function handleRecommend(body) {
   const months = String(body.months || '').slice(0, 60).trim();
   const sport = String(body.sport || '').slice(0, 30).trim();
   const region = String(body.region || '').slice(0, 30).trim();
-  if (!goal && !pb && !months) return { error: '請至少填寫目標、成績或想參加嘅月份' };
+  if (!goal && !pb && !months) return { error: isEn(body) ? 'Please fill in at least a goal, a result, or the months you want to race' : '請至少填寫目標、成績或想參加嘅月份' };
   let cand = RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
   if (sport && SPORT_ZH[sport]) cand = cand.filter(r => r.sport === sport);
   if (region && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
@@ -424,11 +441,11 @@ async function handleRecommend(body) {
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
   cand.sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)));
   cand = cand.slice(0, 18);
-  if (!cand.length) return { answer: '按你填嘅條件，站內暫時冇未截止嘅賽事符合。可以放寬月份或者地區再試。', races: [] };
+  if (!cand.length) return { answer: isEn(body) ? 'No races on the site match your conditions among those still open. Try widening the months or region.' : '按你填嘅條件，站內暫時冇未截止嘅賽事符合。可以放寬月份或者地區再試。', races: [] };
   const context = cand.map(r => raceLine(r, false)).join('\n\n');
   const profile = '訪客資料：現有成績（PB）：' + (pb || '未填') + '；目標：' + (goal || '未填') + '；預算：' + (budget || '未填') + '；偏好月份：' + (months || '未填') + '。';
   const answer = await deepseek([
-    { role: 'system', content: GROUND_RULES },
+    { role: 'system', content: sysRules(body) },
     { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請推介最適合呢位訪客嘅 3 至 5 場賽事，逐場講明推介理由（點樣配合佢嘅成績、目標、預算同月份），同埋報名要注意嘅截止日期。費用只可以引用資料入面嘅數字嚟同預算比較，唔可以自己作費用。' },
   ], { temperature: 0.5, maxTokens: 4000 });
   return { answer, races: cand.map(r => r.sourceKey) };
@@ -439,7 +456,7 @@ async function handleAssistant(body) {
   if (!r) return { error: 'race not found' };
   const q = String(body.question || '').slice(0, 500).trim();
   const answer = await deepseek([
-    { role: 'system', content: GROUND_RULES },
+    { role: 'system', content: sysRules(body) },
     { role: 'user', content: '賽事資料：\n' + raceLine(r, true) + '\n\n' + (q
       ? '訪客關於呢場賽事報名嘅問題：' + q + '\n請根據資料逐步解答；如果涉及外國報名平台或者程序，用中文解釋清楚每一步，資料冇寫嘅部分要講明以官方頁面為準。'
       : '請做呢場賽事嘅報名助手：用中文逐步教訪客點樣報名呢場賽事（跟資料入面嘅報名步驟同方法），解釋清楚係抽籤定先到先得、使唔使達標、點付款、幾時截止，同埋海外參加者要注意咩。資料冇寫嘅唔好作，講明以官方頁面為準。') },
@@ -451,9 +468,9 @@ async function handleCompare(body) {
   const a = byKey.get(String(body.a || ''));
   const b = byKey.get(String(body.b || ''));
   if (!a || !b) return { error: 'race not found' };
-  if (a.sourceKey === b.sourceKey) return { error: '請揀兩場唔同嘅賽事' };
+  if (a.sourceKey === b.sourceKey) return { error: isEn(body) ? 'Please pick two different races' : '請揀兩場唔同嘅賽事' };
   const answer = await deepseek([
-    { role: 'system', content: GROUND_RULES },
+    { role: 'system', content: sysRules(body) },
     { role: 'user', content: '賽事 A：\n' + raceLine(a, false) + '\n\n賽事 B：\n' + raceLine(b, false) + '\n\n請比較呢兩場賽事：日期、地點、組別、報名方法（抽籤／先到先得）、費用、獎金、報名截止，逐項對比，最後俾一句建議咩人適合邊場。只可以用上面資料，冇嘅欄位講明未有提供。' },
   ], { temperature: 0.4, maxTokens: 3500 });
   return { answer };
@@ -463,7 +480,7 @@ async function handleChecklist(body) {
   const r = byKey.get(String(body.key || ''));
   if (!r) return { error: 'race not found' };
   const answer = await deepseek([
-    { role: 'system', content: GROUND_RULES },
+    { role: 'system', content: sysRules(body) },
     { role: 'user', content: '賽事資料：\n' + raceLine(r, true) + '\n\n請為呢場賽事生成一份賽前準備清單，分三部分：（1）報名階段 — 根據資料入面嘅報名方法、截止日期同步驟列出要做嘅事；（2）行程同裝備 — 可以列通用建議（證件、裝備、交通、住宿），但要標明呢部分係通用建議，唔係呢場賽事嘅官方安排；（3）比賽週 — 通用貼士。每項用一行短句，方便訪客逐項剔。唔可以虛構呢場賽事冇喺資料出現嘅具體安排（例如領取號碼布地點、起步時間），資料冇寫就提醒訪客去官方頁面查。' },
   ], { temperature: 0.4, maxTokens: 3500 });
   return { answer };
@@ -480,9 +497,21 @@ function readBody(req) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  // Language: ?lang= wins, then the allez_lang cookie, default zh.
+  let reqLangVal = 'zh';
+  const langParam = url.searchParams.get('lang');
+  if (langParam === 'en' || langParam === 'zh') reqLangVal = langParam;
+  else {
+    const ck = String(req.headers.cookie || '').match(/(?:^|;\s*)allez_lang=(en|zh)(?:;|$)/);
+    if (ck) reqLangVal = ck[1];
+  }
+  const langCookie = (langParam === 'en' || langParam === 'zh')
+    ? 'allez_lang=' + langParam + '; Path=/; Max-Age=31536000; SameSite=Lax' : null;
   const send = (code, obj, type) => {
     const body = (type && typeof obj === 'string') ? obj : JSON.stringify(obj);
-    res.writeHead(code, { 'Content-Type': type || 'application/json; charset=utf-8' });
+    const headers = { 'Content-Type': type || 'application/json; charset=utf-8' };
+    if (langCookie && String(headers['Content-Type']).indexOf('text/html') === 0) headers['Set-Cookie'] = langCookie;
+    res.writeHead(code, headers);
     res.end(body);
   };
   try {
@@ -529,7 +558,7 @@ const server = http.createServer(async (req, res) => {
       const r1 = byKey.get(decodeURIComponent(url.pathname.slice('/race/'.length)));
       if (!r1) return send(404, { error: 'not found' });
       bump('page');
-      return send(200, raceLanding(r1), 'text/html; charset=utf-8');
+      return send(200, raceLanding(r1, reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/api/deadlines.ics') {
       const keysParam = String(url.searchParams.get('keys') || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -556,22 +585,22 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/sitemap.xml') return send(200, sitemapXml(), 'application/xml; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/schkm') {
       bump('page');
-      return send(200, require('./schkm'), 'text/html; charset=utf-8');
+      return send(200, require('./schkm').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/hakone') {
       bump('page');
-      return send(200, require('./hakone'), 'text/html; charset=utf-8');
+      return send(200, require('./hakone').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/taipei') {
       bump('page');
-      return send(200, require('./taipei'), 'text/html; charset=utf-8');
+      return send(200, require('./taipei').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/column') {
       bump('page');
-      return send(200, require('./column').index, 'text/html; charset=utf-8');
+      return send(200, require('./column').indexFor(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname.startsWith('/column/')) {
-      const art = require('./column').article(decodeURIComponent(url.pathname.slice('/column/'.length)));
+      const art = require('./column').article(decodeURIComponent(url.pathname.slice('/column/'.length)), reqLangVal);
       if (!art) return send(404, { error: 'not found' });
       bump('page');
       return send(200, art, 'text/html; charset=utf-8');
@@ -579,20 +608,20 @@ const server = http.createServer(async (req, res) => {
     const PAGES = { '/races': 'races', '/beginner': 'beginner', '/match': 'match', '/deadlines': 'deadlines', '/rankings': 'rankings', '/my': 'my', '/calendar': 'calendar' };
     if (req.method === 'GET' && PAGES[url.pathname]) {
       bump('page');
-      return send(200, require('./pages')[PAGES[url.pathname]], 'text/html; charset=utf-8');
+      return send(200, require('./pages').build(PAGES[url.pathname], reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/partners') {
       bump('page');
-      return send(200, require('./partners'), 'text/html; charset=utf-8');
+      return send(200, require('./partners').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/trust') {
       bump('page');
-      return send(200, require('./trust'), 'text/html; charset=utf-8');
+      return send(200, require('./trust').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET') {
       if (url.pathname === '/' || url.pathname === '/index.html') {
         bump('page');
-        return send(200, require('./pages').hub, 'text/html; charset=utf-8');
+        return send(200, require('./pages').build('hub', reqLangVal), 'text/html; charset=utf-8');
       }
       const rel = url.pathname.replace(/^\/+/, '');
       const file = path.join(PUBLIC_DIR, rel);
