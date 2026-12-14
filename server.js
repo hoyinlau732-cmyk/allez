@@ -247,7 +247,7 @@ function postRaceSection(r) {
 }
 function sitemapXml() {
   const base = 'https://allez-kc43.onrender.com';
-  const routes = ['/', '/races', '/calendar', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei'];
+  const routes = ['/', '/races', '/calendar', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
   const urls = routes.map(p => base + p).concat(RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
@@ -565,6 +565,16 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/taipei') {
       bump('page');
       return send(200, require('./taipei'), 'text/html; charset=utf-8');
+    }
+    if (req.method === 'GET' && url.pathname === '/column') {
+      bump('page');
+      return send(200, require('./column').index, 'text/html; charset=utf-8');
+    }
+    if (req.method === 'GET' && url.pathname.startsWith('/column/')) {
+      const art = require('./column').article(decodeURIComponent(url.pathname.slice('/column/'.length)));
+      if (!art) return send(404, { error: 'not found' });
+      bump('page');
+      return send(200, art, 'text/html; charset=utf-8');
     }
     const PAGES = { '/races': 'races', '/beginner': 'beginner', '/match': 'match', '/deadlines': 'deadlines', '/rankings': 'rankings', '/my': 'my', '/calendar': 'calendar' };
     if (req.method === 'GET' && PAGES[url.pathname]) {

@@ -168,6 +168,15 @@ function buildBody() {
     <p class="srcline">名單來源：関東学生陸上競技連盟官方公佈（2026-12-10）。</p>
   </section>
 
+  <section class="sec" id="sec-hakone-column">
+    <div class="sec-head"><h2>嘉賓點評</h2><span class="line"></span></div>
+    <a class="rk-linkcard" href="/column">
+      <span class="t">Ken 教練點評 — 即將刊出</span><br>
+      <span style="color:var(--dim);font-size:13.5px">點評賽前刊出 — 先睇上面嘅戰力表同名單。</span><br>
+      <span class="go">去專欄 →</span>
+    </a>
+  </section>
+
   <section class="sec" id="sec-hakone-more">
     <div class="sec-head"><h2>其他大賽</h2><span class="line"></span></div>
     <a class="rk-linkcard" href="/schkm">

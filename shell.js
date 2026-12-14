@@ -2094,7 +2094,7 @@ try {
 const NAV = [
   ['/races', '賽事', 'races'], ['/calendar', '日曆', 'calendar'], ['/beginner', '新手', 'beginner'],
   ['/match', '幫我揀', 'match'], ['/deadlines', '倒數', 'deadlines'], ['/rankings', '達標計數機', 'rankings'],
-  ['/my', '我的清單', 'my']
+  ['/column', '專欄', 'column'], ['/my', '我的清單', 'my']
 ];
 function sitebar(active) {
   return '<header class="sitebar"><div class="wrap sb-in"><a class="sb-logo" href="/">ALLEZ<span>.</span></a><nav class="sb-nav">'
