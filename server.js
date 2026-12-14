@@ -148,11 +148,19 @@ function stripUrls(s) {
 }
 // simple in-memory rate limit: at most one comment per 10s per client
 const commentLastPost = new Map();
-function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, band: c.band || '', text: c.text, ts: c.ts, rating: c.rating || 0, subs: c.subs || null, photo: c.photo || '' }; }
+// Light-touch word filter: hard spam / commercial-abuse terms only. Mild
+// runner slang is deliberately NOT blocked — the visitor comes first; the
+// daily patrol + admin hide handle the grey area.
+const COMMENT_BLOCKLIST = ['賭博', '博彩', '娛樂城', '網上賭場', '線上賭', '貸款', '借錢app', '威而鋼', '壯陽', '援交', '色情網', '穩賺', '日入過萬', '保證獲利', '加微信', '加line搵', 'casino', 'viagra', 'porn', 'crypto signal'];
+function commentBlocked(s) {
+  const t = String(s || '').toLowerCase();
+  return COMMENT_BLOCKLIST.some(w => t.indexOf(w.toLowerCase()) >= 0);
+}
+function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, band: c.band || '', text: c.text, ts: c.ts, rating: c.rating || 0, subs: c.subs || null, photo: c.photo || '', useful: c.useful || 0 }; }
 function handleCommentsGet(url) {
   const raceId = String(url.searchParams.get('raceId') || '');
   if (!byKey.has(raceId)) return { error: 'race not found' };
-  const all = commentsStore.comments.filter(c => c.raceId === raceId);
+  const all = commentsStore.comments.filter(c => c.raceId === raceId && !c.hidden);
   const rated = all.filter(c => Number.isInteger(c.rating) && c.rating >= 1 && c.rating <= 5);
   const ratingAvg = rated.length ? Math.round((rated.reduce((s, c) => s + c.rating, 0) / rated.length) * 10) / 10 : 0;
   const list = all.sort((a, b) => b.ts - a.ts).slice(0, 100).map(publicComment);
@@ -170,11 +178,14 @@ function handleCommentsPost(body, req) {
   const now = Date.now();
   if (now - (commentLastPost.get(clientKey) || 0) < 10000) return { error: isEn(body) ? 'No rush — wait a few seconds and post again.' : '唔使咁急，等幾秒再留過啦。' };
   const text = stripUrls(body.text).replace(/\s+/g, ' ').trim();
-  if (!text) return { error: isEn(body) ? 'Please write your review' : '請寫低你嘅後感' };
-  if (text.length > 300) return { error: isEn(body) ? 'Reviews are limited to 300 characters' : '後感最長 300 字' };
+  if (!text) return { error: isEn(body) ? 'Write a line first.' : '寫低一句先啦。' };
+  if (text.length > 300) return { error: isEn(body) ? 'Comments are limited to 300 characters' : '留言最長 300 字' };
   const name = stripUrls(body.name).replace(/\s+/g, ' ').trim().slice(0, 30) || (isEn(body) ? 'Runner' : '跑手');
-  const rating = Number(body.rating);
-  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { error: isEn(body) ? 'Please give a 1–5 star rating' : '請俾個 1–5 星評分' };
+  if (commentBlocked(text) || commentBlocked(name)) return { error: isEn(body) ? 'Some words in that comment cannot go up — try rephrasing.' : '留言入面有啲字眼出唔到，改一改再試吓。' };
+  // Ratings are OPTIONAL (user-first): no rating is a perfectly good
+  // comment. Aggregates only ever count comments that carry one.
+  const ratingRaw = Number(body.rating);
+  const rating = (Number.isInteger(ratingRaw) && ratingRaw >= 1 && ratingRaw <= 5) ? ratingRaw : 0;
   const tagRaw = String(body.tag || '').trim();
   const bandRaw = String(body.band || '').trim();
   const subsRaw = (body.subs && typeof body.subs === 'object') ? body.subs : {};
@@ -200,6 +211,8 @@ function handleCommentsPost(body, req) {
     rating,
     subs: Object.keys(subs).length ? subs : null,
     photo,
+    useful: 0,
+    hidden: false,
     ts: now,
   };
   commentsStore.comments.push(comment);
@@ -208,6 +221,43 @@ function handleCommentsPost(body, req) {
   commentLastPost.set(clientKey, now);
   markCommentsDirty();
   return { ok: true, comment: publicComment(comment) };
+}
+// 「推」/ useful vote on a comment: one per client per comment (in-memory
+// dedupe; the count itself persists with the comment).
+const usefulVoted = new Set();
+function handleCommentUseful(body, req) {
+  const id = String(body.id || '');
+  const c = commentsStore.comments.find(x => x.id === id);
+  if (!c || c.hidden) return { error: 'comment not found' };
+  const clientKey = String((req.socket && req.socket.remoteAddress) || 'unknown') + '|' + id;
+  if (usefulVoted.has(clientKey)) return { ok: true, useful: c.useful || 0, already: true };
+  if (usefulVoted.size > 5000) usefulVoted.clear();
+  usefulVoted.add(clientKey);
+  c.useful = (c.useful || 0) + 1;
+  markCommentsDirty();
+  return { ok: true, useful: c.useful };
+}
+// Admin (daily patrol): list every comment incl. hidden, newest first,
+// with comments from the last 48h flagged `fresh` for review; hide/unhide
+// one comment. Guarded by ADMIN_TOKEN like the reminders export.
+function handleAdminCommentsList(url) {
+  if (!ADMIN_TOKEN || url.searchParams.get('token') !== ADMIN_TOKEN) return null;
+  const now = Date.now();
+  const list = commentsStore.comments.slice().sort((a, b) => b.ts - a.ts).slice(0, 300).map(c => ({
+    id: c.id, raceId: c.raceId, name: c.name, text: c.text, ts: c.ts,
+    rating: c.rating || 0, useful: c.useful || 0, hidden: !!c.hidden,
+    fresh: now - c.ts < 48 * 3600 * 1000
+  }));
+  return { comments: list, total: commentsStore.comments.length };
+}
+function handleAdminCommentHide(body, url) {
+  const token = String(body.token || url.searchParams.get('token') || '');
+  if (!ADMIN_TOKEN || token !== ADMIN_TOKEN) return null;
+  const c = commentsStore.comments.find(x => x.id === String(body.id || ''));
+  if (!c) return { error: 'comment not found' };
+  c.hidden = body.hidden !== false;
+  markCommentsDirty();
+  return { ok: true, id: c.id, hidden: c.hidden };
 }
 
 function icsEsc(s) { return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
@@ -244,7 +294,7 @@ function postRaceSection(r, lang) {
   if (r.certUrl) links.push([en ? 'Finisher certificate' : '完賽證書', r.certUrl]);
   if (!links.length) return '';
   const btns = links.map(function (l) { return '<a class="btn btn-line" href="' + svgEsc(l[1]) + '" target="_blank" rel="noopener" style="text-decoration:none">' + l[0] + ' ↗</a>'; }).join('')
-    + '<a class="btn btn-red" href="/race/' + encodeURIComponent(r.sourceKey) + '?cmt=1" style="text-decoration:none">' + (en ? 'Write your review' : '寫低你嘅參賽後感') + '</a>';
+    + '<a class="btn btn-red" href="/race/' + encodeURIComponent(r.sourceKey) + '?cmt=1" style="text-decoration:none">' + (en ? 'Ran it? Leave a line' : '跑完？留一句就得') + '</a>';
   return '<section class="sec" id="sec-postrace"><div class="sec-head"><h2>' + (en ? 'After the race' : '賽後') + '</h2><span class="line"></span></div>'
     + '<p class="sec-sub">' + (en ? 'The race is over — results, photos and certificates are on the official pages.' : '比賽已經完結 — 成績、相片同證書去返官方度攞。') + '</p>'
     + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">' + btns + '</div></div></section>';
@@ -536,6 +586,17 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/rankings') return send(200, RANKINGS, 'application/json; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/api/comments') return send(200, handleCommentsGet(url));
     if (req.method === 'POST' && url.pathname === '/api/comments') return send(200, handleCommentsPost(await readBody(req), req));
+    if (req.method === 'POST' && url.pathname === '/api/comments/useful') return send(200, handleCommentUseful(await readBody(req), req));
+    if (req.method === 'GET' && url.pathname === '/api/admin/comments') {
+      const adm = handleAdminCommentsList(url);
+      if (adm === null) return send(403, { error: 'forbidden' });
+      return send(200, adm);
+    }
+    if (req.method === 'POST' && url.pathname === '/api/admin/comments/hide') {
+      const admH = handleAdminCommentHide(await readBody(req), url);
+      if (admH === null) return send(403, { error: 'forbidden' });
+      return send(200, admH);
+    }
     if (req.method === 'POST' && url.pathname === '/api/reminders') return send(200, handleReminderPost(await readBody(req), req));
     if (req.method === 'GET' && url.pathname === '/api/reminders/export') {
       const csv = handleRemindersExport(url);

@@ -150,7 +150,7 @@ function postRaceSection() {
   if (r.certUrl) links.push(['完賽證書', r.certUrl]);
   if (!links.length) return '';
   const btns = links.map(l => '<a class="btn btn-line" href="' + esc(l[1]) + '" target="_blank" rel="noopener" style="text-decoration:none">' + l[0] + ' ↗</a>').join('')
-    + '<a class="btn btn-red" href="/race/taipei-marathon-2026?cmt=1" style="text-decoration:none">寫低你嘅參賽後感</a>';
+    + '<a class="btn btn-red" href="/race/taipei-marathon-2026?cmt=1" style="text-decoration:none">跑完？留一句就得</a>';
   return `
   <section class="sec" id="sec-taipei-postrace">
     <div class="sec-head"><h2>賽後</h2><span class="line"></span></div>
@@ -309,7 +309,7 @@ const TAIPEI_EN_SUBS = [
   ['官方成績', 'Official results'],
   ['賽事相片', 'Race photos'],
   ['完賽證書', 'Finisher certificate'],
-  ['寫低你嘅參賽後感', 'Write your review'],
+  ['跑完？留一句就得', 'Ran it? Leave a line'],
   ['<h2>其他大賽</h2>', '<h2>More big races</h2>'],
   ['渣打香港馬拉松 2027 專頁', 'Standard Chartered Hong Kong Marathon 2027'],
   ['2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒。', 'Race day 17 January 2027 — Challenge Group gap calculator, runner reviews, next-edition reminders.'],
