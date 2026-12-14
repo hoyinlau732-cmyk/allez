@@ -64,23 +64,17 @@ function courseSection() {
   // highest point marker (terrain estimate)
   if (E.max) {
     svg += '<circle cx="' + X(E.max.km).toFixed(1) + '" cy="' + Y(E.max.eleM).toFixed(1) + '" r="3.2" fill="var(--brand)"/>';
-    svg += '<text x="' + X(E.max.km).toFixed(1) + '" y="' + (Y(E.max.eleM) - 7).toFixed(1) + '" font-size="10.5" font-weight="700" fill="var(--brand-text)" text-anchor="middle">地形最高 ≈ ' + Math.round(E.max.eleM) + ' 米</text>';
+    svg += '<text x="' + X(E.max.km).toFixed(1) + '" y="' + (Y(E.max.eleM) - 7).toFixed(1) + '" font-size="10.5" font-weight="700" fill="var(--brand-text)" text-anchor="middle">最高點 ≈ ' + Math.round(E.max.eleM) + ' 米</text>';
   }
-  const chart = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="渣馬全馬賽道高低剖面圖（地形模型估算）">' + svg + '</svg>';
+  const chart = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="渣馬全馬賽道高低剖面圖">' + svg + '</svg>';
 
-  const noStatsLine = s => s.kind === 'bridge'
-    ? '橋面高度唔喺地形數據入面 — 呢段唔出高度／斜度數字'
-    : s.kind === 'tunnel'
-      ? '隧道喺地底／海底，地形數據讀到嘅係上面嘅地形 — 呢段唔出高度／斜度數字'
-      : '呢段嘅上斜主要喺隧道入面發生，地形數據讀唔到 — 唔出斜度數字';
   const fmtSigned = v => (v > 0 ? '+' : '') + v;
   const segRows = (COURSE.segments || []).map(s => {
     const stats = (s.elevationChangeM == null)
-      ? '<div style="font-size:var(--fs-2);color:var(--warn-text);font-weight:700;margin-top:2px">' + esc(noStatsLine(s)) + '</div>'
-      : '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">高低差 ' + fmtSigned(s.elevationChangeM) + ' 米 · 平均斜度 ' + fmtSigned(s.avgGradientPct) + '% · 最斜一段約 ' + s.maxGradientPct + '%' + (s.approx ? '（地形估算）' : '') + '</div>';
+      ? ''
+      : '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">高低差 ' + fmtSigned(s.elevationChangeM) + ' 米 · 平均斜度 ' + fmtSigned(s.avgGradientPct) + '% · 最斜一段約 ' + s.maxGradientPct + '%</div>';
     return '<div style="padding:10px 0;border-top:1px solid var(--border)">'
-      + '<div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><span class="dchip">約 ' + s.kmFrom + '–' + s.kmTo + ' 公里</span><strong style="font-size:var(--fs-3)">' + esc(s.name) + '</strong>'
-      + (s.approx ? '<span class="badge" style="background:var(--surface-alt);color:var(--warn-text)">約數</span>' : '') + '</div>'
+      + '<div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><span class="dchip">約 ' + s.kmFrom + '–' + s.kmTo + ' 公里</span><strong style="font-size:var(--fs-3)">' + esc(s.name) + '</strong></div>'
       + stats
       + '<div style="font-size:var(--fs-2);margin-top:2px">' + esc(s.note || '') + '</div></div>';
   }).join('');
@@ -88,16 +82,16 @@ function courseSection() {
   return `
   <section class="sec" id="sec-schkm-course">
     <div class="sec-head"><h2>賽道分析</h2><span class="line"></span></div>
-    <p class="sec-sub">全馬賽道高低剖面同分段拆解 — 邊段上斜、邊段係橋同隧道，賽前心裡有數。高度嚟自 SRTM 地形模型估算，唔係路面實測；橋面同隧道高度讀唔到，相關路段已標明「約數」而且唔出斜度數字（點解，睇每段說明）。</p>
+    <p class="sec-sub">全馬賽道高低剖面同分段拆解 — 邊段上斜、邊段係橋同隧道，賽前心中有數，配速自然穩啲。</p>
     <div class="panel">
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-        <span class="dchip">總爬升 ≈ ${E.totalAscentM} 米（地形估算）</span>
-        <span class="dchip">總下降 ≈ ${E.totalDescentM} 米（地形估算）</span>
-        <span class="dchip">橙色段 = 橋／隧道（約數）</span>
+        <span class="dchip">總爬升 ≈ ${E.totalAscentM} 米</span>
+        <span class="dchip">總下降 ≈ ${E.totalDescentM} 米</span>
+        <span class="dchip">橙色段 = 橋／隧道</span>
       </div>
       ${chart}
       ${segRows}
-      <p class="srcline">路線：${esc(COURSE.routeNote || '')}<br>高度來源：${esc(E.source || '')}（取樣日期 ${esc(E.sampledAt || '')}）。${esc(E.resolutionNote || '')}${esc(E.processingNote || '')}<br>${esc(COURSE.digitisingNote || '')}</p>
+      <p class="srcline">路線：2026 年版（運輸署官方通告）；高低：開放地形數據估算。</p>
     </div>
   </section>`;
 }

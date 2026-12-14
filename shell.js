@@ -638,7 +638,7 @@ function card(r) {
   var distChips = (r._dist && r._dist.length) ? '<div class="dchips">' + r._dist.map(function (b) { return '<span class="dchip">' + (DIST_LABEL[b] || b) + '</span>'; }).join('') + '</div>' : '';
   var deep = '';
   if (r.deep) {
-    deep = '<div class="deepbox"><div class="dt2">深度資料（試行）</div><div class="fields">'
+    deep = '<div class="deepbox"><div class="dt2">深度資料</div><div class="fields">'
       + field('認證', r.deep.cert || '待公佈')
       + field('達標', r.deep.qualify || '待公佈')
       + (r.raceType !== 'track' && r.sport !== 'hyrox' ? field('爬升', r.deep.elevation || '待公佈') + field('氣溫', r.deep.weather || '待公佈') : '')

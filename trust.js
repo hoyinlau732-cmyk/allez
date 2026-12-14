@@ -61,7 +61,6 @@ ${SHELL.sitebar('')}
   <section class="sec" id="sec-corrections">
     <div class="sec-head"><span class="sec-no fd">✎</span><h2>更正記錄</h2><span class="line"></span></div>
     <p class="sec-sub">我哋改過嘅資料，全部記喺呢度，新嗰啲排先。</p>
-    <!-- 新增更正：複製下面一個 .cd-row，填日期＋標題＋說明，新嘅放最上面。 -->
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 13 日 — 香港長跑百傑排名改為連結原站</div>
