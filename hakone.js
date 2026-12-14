@@ -91,12 +91,74 @@ function teamStats(team) {
   return { team, runners: rs, ordered: with10.concat(no10), with10, avg, fastest: with10[0] || null };
 }
 
+// Per-team runner-list fragments, served lazily by /api/hakone/team so
+// the 336 rows stay out of the initial page (they were ~150 KB of HTML).
+// ZH output is byte-identical to the previous inline rendering; EN rows
+// use the entry list's own romanised names (name_english in the data).
+function teamRowsHtml(s, lang) {
+  const en = lang === 'en';
+  return s.ordered.map(r => {
+    const cap = r.captain ? ' <span class="dchip">' + (en ? 'Captain' : '主將') + '</span>' : '';
+    const uni = (r.university && r.university !== s.team.team)
+      ? '<span style="font-size:var(--fs-1);color:var(--dim)">（' + esc(tcName(r.university)) + '）</span>' : '';
+    const nm = en ? (r.name_english || r.name_kanji) : r.name_kanji;
+    return '<div style="display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--border)">'
+      + '<div style="flex:1;min-width:0"><strong style="font-size:var(--fs-2)">' + esc(nm) + '</strong>' + cap + uni
+      + '<span style="font-size:var(--fs-1);color:var(--dim)"> · ' + (en ? 'Year ' + esc(r.grade) : esc(r.grade) + ' 年生') + '</span></div>'
+      + '<div style="font-size:var(--fs-2);white-space:nowrap">10000m <strong>' + esc(r.pb_10000m || '—') + '</strong></div>'
+      + '<div style="font-size:var(--fs-2);white-space:nowrap;color:var(--dim)">' + (en ? 'Half marathon ' : '半馬 ') + esc(r.pb_half_marathon || '—') + '</div>'
+      + '</div>';
+  }).join('');
+}
+function capLineHtml(s, lang) {
+  const en = lang === 'en';
+  const list = en
+    ? '16 entered runners, sorted by 10,000m PB (those without a 10,000m mark are listed last).'
+    : '報名名單 16 人，按 10000m 成績排序（未有 10000m 紀錄者排在最後）。';
+  return '<p style="font-size:var(--fs-2);color:var(--dim);margin:0 0 4px">'
+    + (s.team.captain ? (en ? 'Captain: ' : '主將：') + esc(s.team.captain) + ' · ' : '') + list + '</p>';
+}
+function teamFragment(teamNo, lang) {
+  if (!DATA || !Array.isArray(DATA.teams)) return null;
+  const team = DATA.teams.find(t => t.team_no === Number(teamNo));
+  if (!team) return null;
+  const s = teamStats(team);
+  return capLineHtml(s, lang === 'en' ? 'en' : 'zh') + teamRowsHtml(s, lang === 'en' ? 'en' : 'zh');
+}
+
 const WD = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
 function fmtDate(iso) {
   const p = String(iso).slice(0, 10).split('-');
   const wd = WD[new Date(iso + 'T12:00:00').getDay()];
   return Number(p[0]) + ' 年 ' + Number(p[1]) + ' 月 ' + Number(p[2]) + ' 日（' + wd + '）';
 }
+
+// Lazy loader for the per-team runner lists: on first open of a team's
+// <details>, fetch its rows from /api/hakone/team and inject them. A
+// failed fetch is retried on the next open.
+const HAKONE_LAZY_SCRIPT = `<script>
+(function () {
+  var lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  var loadingTxt = lang === 'en' ? 'Loading…' : '載入緊…';
+  var failTxt = lang === 'en' ? 'The list could not load — close and open again to retry.' : '名單載入唔到，合埋再開過就會再試。';
+  var ds = document.querySelectorAll('details[data-hakone-team]');
+  for (var i = 0; i < ds.length; i++) (function (d) {
+    var box = d.querySelector('.hk-team-body');
+    if (!box) return;
+    var done = false, busy = false;
+    function load() {
+      if (done || busy) return;
+      busy = true;
+      box.innerHTML = '<p style="font-size:var(--fs-2);color:var(--dim);margin:0">' + loadingTxt + '</p>';
+      fetch('/api/hakone/team?no=' + encodeURIComponent(d.getAttribute('data-hakone-team')) + '&lang=' + lang)
+        .then(function (r) { if (!r.ok) throw new Error('bad'); return r.text(); })
+        .then(function (html) { box.innerHTML = html; done = true; busy = false; })
+        .catch(function () { busy = false; box.innerHTML = '<p style="font-size:var(--fs-2);color:var(--dim);margin:0">' + failTxt + '</p>'; });
+    }
+    d.addEventListener('toggle', function () { if (d.open) load(); });
+  })(ds[i]);
+})();
+</script>`;
 
 function buildBody() {
   if (!DATA || !Array.isArray(DATA.teams)) return '';
@@ -111,42 +173,32 @@ function buildBody() {
       + '<div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><strong style="font-size:var(--fs-3)">' + esc(tcName(s.team.team)) + '</strong>'
       + '<span style="font-size:var(--fs-1);color:var(--dim)">' + esc(s.team.team) + '</span>'
       + '<span class="dchip">' + esc(qualLabel(s.team)) + '</span></div>'
-      + (f ? '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">最快跑手：' + esc(f.name_kanji) + '（' + esc(f.pb_10000m) + '）</div>' : '')
+      + (f ? '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">最快跑手：<span class="hk-n-zh">' + esc(f.name_kanji) + '</span><span class="hk-n-en">' + esc(f.name_english || f.name_kanji) + '</span>（' + esc(f.pb_10000m) + '）</div>' : '')
       + '</div>'
       + '<div style="text-align:right"><div style="font-weight:800;font-size:var(--fs-4)">' + fmtAvg(s.avg) + '</div>'
       + '<div style="font-size:var(--fs-1);color:var(--dim)">上位 10 人平均</div></div>'
       + '</div>';
   }).join('');
 
-  // --- per-team runner lists ---
+  // --- per-team runner lists: lazy shells. The rows themselves are
+  // fetched per team from /api/hakone/team on first open (see the script
+  // at the end of the body), keeping ~150 KB out of the initial page. ---
   const teamBlocks = stats.map((s, i) => {
-    const rows = s.ordered.map(r => {
-      const cap = r.captain ? ' <span class="dchip">主將</span>' : '';
-      const uni = (r.university && r.university !== s.team.team)
-        ? '<span style="font-size:var(--fs-1);color:var(--dim)">（' + esc(tcName(r.university)) + '）</span>' : '';
-      return '<div style="display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--border)">'
-        + '<div style="flex:1;min-width:0"><strong style="font-size:var(--fs-2)">' + esc(r.name_kanji) + '</strong>' + cap + uni
-        + '<span style="font-size:var(--fs-1);color:var(--dim)"> · ' + esc(r.grade) + ' 年生</span></div>'
-        + '<div style="font-size:var(--fs-2);white-space:nowrap">10000m <strong>' + esc(r.pb_10000m || '—') + '</strong></div>'
-        + '<div style="font-size:var(--fs-2);white-space:nowrap;color:var(--dim)">半馬 ' + esc(r.pb_half_marathon || '—') + '</div>'
-        + '</div>';
-    }).join('');
-    const capLine = s.team.captain
-      ? '<p style="font-size:var(--fs-2);color:var(--dim);margin:0 0 4px">主將：' + esc(s.team.captain) + ' · 報名名單 16 人，按 10000m 成績排序（未有 10000m 紀錄者排在最後）。</p>'
-      : '<p style="font-size:var(--fs-2);color:var(--dim);margin:0 0 4px">報名名單 16 人，按 10000m 成績排序（未有 10000m 紀錄者排在最後）。</p>';
-    return '<details style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:10px;background:var(--surface)">'
+    return '<details data-hakone-team="' + s.team.team_no + '" style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:10px;background:var(--surface)">'
       + '<summary style="cursor:pointer;font-size:var(--fs-3)"><strong>' + (i + 1) + '. ' + esc(tcName(s.team.team)) + '</strong>'
       + ' <span style="font-size:var(--fs-2);color:var(--dim)">上位 10 人平均 ' + fmtAvg(s.avg) + ' · ' + esc(qualLabel(s.team)) + '</span></summary>'
-      + '<div style="margin-top:8px">' + capLine + rows + '</div></details>';
+      + '<div class="hk-team-body" style="margin-top:8px"><p style="font-size:var(--fs-2);color:var(--dim);margin:0">載入緊…</p></div></details>';
   }).join('');
 
   const d1 = DATA.race_dates && DATA.race_dates[0] ? fmtDate(DATA.race_dates[0]) : '2027 年 1 月 2 日';
   const d2 = DATA.race_dates && DATA.race_dates[1] ? fmtDate(DATA.race_dates[1]) : '2027 年 1 月 3 日';
 
   return `
+  <style>.hk-n-en{display:none}html[lang="en"] .hk-n-zh{display:none}html[lang="en"] .hk-n-en{display:inline}</style>
   <section class="sec" style="margin-top:26px">
     <div class="sec-head"><h2>第 103 回箱根駅伝</h2><span class="line"></span></div>
     <p class="sec-sub">${d1} 往路 · ${d2} 復路</p>
+    <div class="rk-attr"><strong>非官方資訊頁：</strong>呢一頁係 ALLEZ 自行整理嘅資訊頁，同主辦單位（関東学生陸上競技連盟）、賽事贊助商同任何官方機構都冇關係，亦唔代表得到佢哋認可。賽事名稱只用嚟講明係邊一場比賽；資料嚟自官方公布，我哋用自己嘅文字重新整理，一律以官方最新公布為準。</div>
     <div class="panel">
       <p style="font-size:var(--fs-3);margin:0">箱根駅伝係日本最具代表性嘅大學長跑接力賽，每年新年舉行。21 支大學隊伍由東京大手町出發，跑入箱根蘆之湖再折返，全程約 217 公里，分成 10 個區間，每隊派 10 名跑手，一人跑一區，將一條叫「襷」嘅布帶傳落去。第一日跑往路（頭 5 區），第二日跑復路（尾 5 區），兩日總時間最快嗰隊勝出。</p>
     </div>
@@ -164,8 +216,17 @@ function buildBody() {
   <section class="sec" id="sec-hakone-teams">
     <div class="sec-head"><h2>各隊名單</h2><span class="line"></span></div>
     <p class="sec-sub">21 隊、每隊 16 名報名跑手，連學年、10000 米同半馬個人最佳成績。撳開一隊就睇到成隊名單；邊 10 人正選跑邊個區間，大會將於 12 月 29 日公佈。</p>
+    <noscript><p class="srcline">各隊名單要開啓 JavaScript 先載入到。</p></noscript>
     ${teamBlocks}
     <p class="srcline">名單來源：関東学生陸上競技連盟官方公佈（2026-12-10）。</p>
+  </section>
+
+  <section class="sec" id="sec-hakone-comments">
+    <div class="sec-head"><h2>跑手留言</h2><span class="line"></span></div>
+    <p class="sec-sub">新年睇箱根，你撐邊隊？邊一區最難忘，留一句，同其他跑手傾吓。</p>
+    <div class="panel">
+      <div id="hakone-cmt-slot"></div>
+    </div>
   </section>
 
   <section class="sec" id="sec-hakone-column">
@@ -189,7 +250,7 @@ function buildBody() {
       <span style="color:var(--dim);font-size:13.5px">2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。</span><br>
       <span class="go">睇形勢 →</span>
     </a>
-  </section>`;
+  </section>` + HAKONE_LAZY_SCRIPT;
 }
 
 const EN_SUMMARY = `
@@ -225,7 +286,19 @@ const HAKONE_EN_SUBS = [
   ['台北馬拉松 2026 形勢', 'Taipei Marathon 2026 — form guide'],
   ['2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。', '20 December 2026 — elite field, course records, course guide.'],
   ['睇形勢 →', 'See the form guide →'],
-  ['半馬 ', 'Half marathon ']
+  ['半馬 ', 'Half marathon '],
+  ['箱根駅伝係日本最具代表性嘅大學長跑接力賽，每年新年舉行。21 支大學隊伍由東京大手町出發，跑入箱根蘆之湖再折返，全程約 217 公里，分成 10 個區間，每隊派 10 名跑手，一人跑一區，將一條叫「襷」嘅布帶傳落去。第一日跑往路（頭 5 區），第二日跑復路（尾 5 區），兩日總時間最快嗰隊勝出。',
+   'The Hakone Ekiden is Japan\'s best-known university long-distance relay, held every New Year. Twenty-one university teams run from Otemachi, Tokyo, to Lake Ashi in Hakone and back — about 217 km in 10 legs, one runner per leg, passing a sash called a tasuki. Day 1 covers the outbound legs (1–5) and day 2 the return legs (6–10); the fastest combined time over the two days wins.'],
+  ['留意早稻田大學排喺第 21 位：隊中有 3 名一年生仲未有 10000 米紀錄 — 包括 5000 米跑出 13 分 20 秒 35 嘅増子陽太 — 呢張表計唔到佢哋，平均數因而偏低，未完全反映成隊實力。',
+   'Note that Waseda University sits 21st: three of its first-years do not yet have a 10,000m mark — including MASHIKO Yota, who has run 13:20.35 for 5,000m — so this table cannot count them, and the average understates the team\'s real strength.'],
+  ['<strong>非官方資訊頁：</strong>', '<strong>Unofficial information page:</strong>'],
+  ['呢一頁係 ALLEZ 自行整理嘅資訊頁，同主辦單位（', 'This page is compiled by ALLEZ and is not affiliated with the organiser ('],
+  ['）、賽事贊助商同任何官方機構都冇關係，亦唔代表得到佢哋認可。賽事名稱只用嚟講明係邊一場比賽；資料嚟自官方公布，我哋用自己嘅文字重新整理，一律以官方最新公布為準。',
+   '), the event sponsors or any official body, and is not endorsed by them. The event name is used only to identify the race; information comes from official announcements, rewritten in our own words — the organiser\'s latest announcement prevails.'],
+  ['<h2>跑手留言</h2>', '<h2>Runner comments</h2>'],
+  ['新年睇箱根，你撐邊隊？邊一區最難忘，留一句，同其他跑手傾吓。', 'Watching Hakone this New Year? Which team are you backing, and which leg stays with you? Leave a line and talk it over with other runners.'],
+  ['各隊名單要開啓 JavaScript 先載入到。', 'Team lists load with JavaScript enabled.'],
+  ['>載入緊…</p>', '>Loading…</p>']
 ];
 const _hakoneCache = {};
 function buildHakone(lang) {
@@ -238,7 +311,11 @@ function buildHakone(lang) {
     for (const p of HAKONE_EN_SUBS) body = body.split(p[0]).join(p[1]);
     body = body.replace(/種子隊 · 上屆第 (\d+) 名/g, 'Seeded · $1 last year');
     body = body.replace(/預選會第 (\d+) 名晉級/g, 'Qualified $1 at the qualifier');
+    // Protect the union team's own name before translating the
+    // qualification label, which is a substring of that name.
+    body = body.split('關東學生連合隊').join('@@UNION@@');
     body = body.split('學生連合隊').join('Student union team');
+    body = body.split('@@UNION@@').join('關東學生連合隊');
     body = body.replace(/ · (\d) 年生/g, ' · Year $1');
     body = body.replace(/(<p class="sec-sub">)[^<]*(<\/p>)/, '$12 January 2027 — outbound · 3 January 2027 — return$2');
     body = EN_SUMMARY + body;
@@ -248,9 +325,16 @@ function buildHakone(lang) {
     page: 'hakone',
     active: 'races',
     lang: lang,
+    desc: lang === 'en'
+      ? 'The 103rd Hakone Ekiden, 2–3 January 2027: team strength table, full 16-runner entry lists with 10,000m PBs, and guest commentary. Data from the official Kanto Inter-University Athletic Union announcement.'
+      : '第103回箱根駅伝（2027 年 1 月 2–3 日）：21 隊戰力表、每隊 16 人全名單同 10000 米 PB，附嘉賓點評。資料來自関東学連官方公佈。',
+    ogDesc: lang === 'en'
+      ? 'The 103rd Hakone Ekiden, 2–3 January 2027: team strength table, full 16-runner entry lists with 10,000m PBs, and guest commentary. Data from the official Kanto Inter-University Athletic Union announcement.'
+      : '第103回箱根駅伝（2027 年 1 月 2–3 日）：21 隊戰力表、每隊 16 人全名單同 10000 米 PB，附嘉賓點評。資料來自関東学連官方公佈。',
+    ogImage: 'https://allez-kc43.onrender.com/og/hakone.svg',
     body: body
   });
   _hakoneCache[lang] = html;
   return html;
 }
-module.exports = { build: buildHakone, html: buildHakone('zh') };
+module.exports = { build: buildHakone, html: buildHakone('zh'), teamFragment: teamFragment };

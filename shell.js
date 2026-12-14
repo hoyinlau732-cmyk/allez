@@ -628,6 +628,24 @@ var FIELD_CLS = { '日期': 'f-date', '地點': 'f-venue', '主辦': 'f-org', '�
 function field(k, v, raw) { if (!v) return ''; return '<div class="field ' + (FIELD_CLS[k] || '') + '"><span class="k">' + k + '</span><span class="v">' + (raw ? v : esc(v)) + '</span></div>'; }
 
 var DIST_LABEL = { full: '全馬', half: '半馬', '10k': '10K', short: '短途・歡樂跑', ultra: '超馬・越野' };
+function cmtBoxHtml(key) {
+  return '<div class="cmtbox" id="cmt-' + key + '"><div class="cmt-title">跑手留言</div>'
+    + '<div class="cmtform"><div class="cmt-lead">跑過？留一句就得</div>'
+    + '<div class="cmtchips"><button type="button" class="cmtchip" data-cmtchip="最甘係" data-cmtkey="' + key + '">最甘係…</button><button type="button" class="cmtchip" data-cmtchip="水站／寄袋" data-cmtkey="' + key + '">水站／寄袋…</button><button type="button" class="cmtchip" data-cmtchip="下年會／唔會再跑，因為" data-cmtkey="' + key + '">下年再唔再跑…</button></div>'
+    + '<textarea id="cmttext-' + key + '" maxlength="300" placeholder="邊段最甘、水站點、下年再唔再跑 — 一句講晒就得"></textarea>'
+    + '<div class="rowin"><input id="cmtname-' + key + '" maxlength="30" placeholder="你嘅名（唔填就顯示「跑手」）"><button class="btn btn-red" data-cmtpost="' + key + '">留言</button><span class="cmt-msg" id="cmtmsg-' + key + '"></span></div>'
+    + '<div class="rowin"><button type="button" class="btn btn-line" data-cmtrate="' + key + '">加評分／相（可選）▾</button></div>'
+    + '<div class="cmtmore" id="cmtmore-' + key + '">'
+    + '<div class="rowin"><select id="cmttag-' + key + '"><option value="">標籤（可選）</option><option value="完賽">完賽</option><option value="PB">PB</option><option value="第一次參賽">第一次參賽</option><option value="志願者">志願者</option></select><select id="cmtband-' + key + '"><option value="">你嘅完成時間（可選，俾其他人參考）</option><option value="全馬 3 小時內">全馬 3 小時內</option><option value="全馬 3–4 小時">全馬 3–4 小時</option><option value="全馬 4–5 小時">全馬 4–5 小時</option><option value="全馬 5 小時以上">全馬 5 小時以上</option><option value="半馬 2 小時內">半馬 2 小時內</option><option value="半馬 2 小時以上">半馬 2 小時以上</option><option value="10K 1 小時內">10K 1 小時內</option><option value="10K 1 小時以上">10K 1 小時以上</option><option value="其他距離／項目">其他距離／項目</option><option value="唔方便講">唔方便講</option></select></div>'
+    + '<div class="starpick" id="cmtstars-' + key + '" data-val="0"><span class="lbl">整體評分（可選）</span>' + starBtns(key) + '</div>'
+    + subPick(key, 'course', '賽道') + subPick(key, 'water', '水站') + subPick(key, 'bags', '寄袋') + subPick(key, 'transport', '交通')
+    + '<div class="rowin"><label class="btn btn-line photobtn">加相（可選）<input type="file" id="cmtphoto-' + key + '" accept="image/*" style="display:none"></label><span class="cmt-msg" id="cmtphotomsg-' + key + '"></span></div>'
+    + '<label class="consent"><input type="checkbox" id="cmtconsent-' + key + '"><span>上載相片嘅話，我授權 ALLEZ 使用呢張相（唔剔就唔好加相）。</span></label>'
+    + '</div>'
+    + '<div class="hint">留言會即時公開，唔使開戶口。講你嘅經歷就得；唔好人身攻擊、粗口或者貼連結，唔好貼個人資料。</div></div>'
+    + '<div id="cmtlist-' + key + '" style="margin-top:12px"><div class="cmt-empty">載入緊…</div></div></div>';
+}
+
 function card(r) {
   var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
   var db = '';
@@ -708,21 +726,7 @@ function card(r) {
     + '</div>'
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
     + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問吓呢場比賽（例如：外國人報唔報到？）"><button class="btn btn-red" data-ask="' + key + '">問吓</button></div><div class="askans" id="askans-' + key + '"></div></div>'
-    + '<div class="cmtbox" id="cmt-' + key + '"><div class="cmt-title">跑手留言</div>'
-    + '<div class="cmtform"><div class="cmt-lead">跑過？留一句就得</div>'
-    + '<div class="cmtchips"><button type="button" class="cmtchip" data-cmtchip="最甘係" data-cmtkey="' + key + '">最甘係…</button><button type="button" class="cmtchip" data-cmtchip="水站／寄袋" data-cmtkey="' + key + '">水站／寄袋…</button><button type="button" class="cmtchip" data-cmtchip="下年會／唔會再跑，因為" data-cmtkey="' + key + '">下年再唔再跑…</button></div>'
-    + '<textarea id="cmttext-' + key + '" maxlength="300" placeholder="邊段最甘、水站點、下年再唔再跑 — 一句講晒就得"></textarea>'
-    + '<div class="rowin"><input id="cmtname-' + key + '" maxlength="30" placeholder="你嘅名（唔填就顯示「跑手」）"><button class="btn btn-red" data-cmtpost="' + key + '">留言</button><span class="cmt-msg" id="cmtmsg-' + key + '"></span></div>'
-    + '<div class="rowin"><button type="button" class="btn btn-line" data-cmtrate="' + key + '">加評分／相（可選）▾</button></div>'
-    + '<div class="cmtmore" id="cmtmore-' + key + '">'
-    + '<div class="rowin"><select id="cmttag-' + key + '"><option value="">標籤（可選）</option><option value="完賽">完賽</option><option value="PB">PB</option><option value="第一次參賽">第一次參賽</option><option value="志願者">志願者</option></select><select id="cmtband-' + key + '"><option value="">你嘅完成時間（可選，俾其他人參考）</option><option value="全馬 3 小時內">全馬 3 小時內</option><option value="全馬 3–4 小時">全馬 3–4 小時</option><option value="全馬 4–5 小時">全馬 4–5 小時</option><option value="全馬 5 小時以上">全馬 5 小時以上</option><option value="半馬 2 小時內">半馬 2 小時內</option><option value="半馬 2 小時以上">半馬 2 小時以上</option><option value="10K 1 小時內">10K 1 小時內</option><option value="10K 1 小時以上">10K 1 小時以上</option><option value="其他距離／項目">其他距離／項目</option><option value="唔方便講">唔方便講</option></select></div>'
-    + '<div class="starpick" id="cmtstars-' + key + '" data-val="0"><span class="lbl">整體評分（可選）</span>' + starBtns(key) + '</div>'
-    + subPick(key, 'course', '賽道') + subPick(key, 'water', '水站') + subPick(key, 'bags', '寄袋') + subPick(key, 'transport', '交通')
-    + '<div class="rowin"><label class="btn btn-line photobtn">加相（可選）<input type="file" id="cmtphoto-' + key + '" accept="image/*" style="display:none"></label><span class="cmt-msg" id="cmtphotomsg-' + key + '"></span></div>'
-    + '<label class="consent"><input type="checkbox" id="cmtconsent-' + key + '"><span>上載相片嘅話，我授權 ALLEZ 使用呢張相（唔剔就唔好加相）。</span></label>'
-    + '</div>'
-    + '<div class="hint">留言會即時公開，唔使開戶口。講你嘅經歷就得；唔好人身攻擊、粗口或者貼連結，唔好貼個人資料。</div></div>'
-    + '<div id="cmtlist-' + key + '" style="margin-top:12px"><div class="cmt-empty">載入緊…</div></div></div>'
+    + cmtBoxHtml(key)
     + '<div class="card-actions">'
     + '<button class="btn btn-line" data-detail="' + key + '">詳情</button>'
     + '<button class="btn btn-ink" data-guide="' + key + '">教我點報名</button>'
@@ -2173,6 +2177,20 @@ function init(data) {
       }
     }
   }
+  // /hakone hub: the page has no race card, so mount the shared comment
+  // box directly into its slot (same YouTube-style system, page key
+  // 'hakone-2027', allowlisted server-side).
+  var hkSlot = document.getElementById('hakone-cmt-slot');
+  if (hkSlot) {
+    hkSlot.innerHTML = cmtBoxHtml('hakone-2027');
+    var hkBox = document.getElementById('cmt-hakone-2027');
+    if (hkBox) {
+      hkBox.style.display = 'block';
+      hkBox.setAttribute('data-loaded', '1');
+    }
+    bindCardButtons();
+    loadComments('hakone-2027');
+  }
 }
 
 fetch('/api/races').then(function (r) { return r.json(); }).then(init).catch(function () {
@@ -2360,20 +2378,22 @@ function sitebar(active, lang) {
     + NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[3] === active ? ' class="on"' : '') + '>' + (en ? n[2] : n[1]) + '</a>'; }).join('')
     + '</nav><span class="sb-lang"><a data-langset="zh" href="?lang=zh"' + (en ? '' : ' class="on"') + '>繁</a><a data-langset="en" href="?lang=en"' + (en ? ' class="on"' : '') + '>EN</a></span></div></header>';
 }
-function head(title, page, lang) {
+function head(title, page, lang, o) {
   const en = lang === 'en';
-  const desc = en
+  o = o || {};
+  const desc = o.desc || (en
     ? 'ALLEZ — a worldwide race calendar: races, entry deadlines, how to enter and runner reviews, all in one place.'
-    : 'ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法同參賽後感，一站睇晒。';
-  const ogDesc = en
+    : 'ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法同參賽後感，一站睇晒。');
+  const ogDesc = o.ogDesc || (en
     ? 'Races worldwide, in one place: deadline countdowns, entry guides and runner reviews.'
-    : '全世界比賽，一站睇晒：截止倒數、報名教學、參賽後感。';
+    : '全世界比賽，一站睇晒：截止倒數、報名教學、參賽後感。');
+  const ogImage = o.ogImage || 'https://allez-kc43.onrender.com/og.svg';
   return '<!DOCTYPE html>\n<html lang="' + (en ? 'en' : 'zh-Hant') + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + title + '</title>\n'
     + '<meta name="description" content="' + desc + '">\n'
     + '<meta property="og:type" content="website">\n<meta property="og:site_name" content="ALLEZ">\n'
     + '<meta property="og:title" content="' + title + '">\n<meta property="og:description" content="' + ogDesc + '">\n'
-    + '<meta property="og:image" content="https://allez-kc43.onrender.com/og.svg">\n'
-    + '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + title + '">\n<meta name="twitter:image" content="https://allez-kc43.onrender.com/og.svg">\n'
+    + '<meta property="og:image" content="' + ogImage + '">\n'
+    + '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + title + '">\n<meta name="twitter:image" content="' + ogImage + '">\n'
     + '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
     + '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">\n'
     + '<style>' + CSS + '</style>\n</head>\n<body data-page="' + page + '">';
@@ -2440,7 +2460,7 @@ const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:
     </div>`;
 function page(o) {
   const lang = o.lang === 'en' ? 'en' : 'zh';
-  return head(o.title, o.page, lang) + sitebar(o.active, lang) + (o.hero || '')
+  return head(o.title, o.page, lang, o) + sitebar(o.active, lang) + (o.hero || '')
     + '<div class="wrap">\n' + o.body + footerFor(lang) + '\n</div>\n<script>' + buildScript(lang) + '</script>\n</body>\n</html>';
 }
 

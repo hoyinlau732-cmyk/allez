@@ -157,9 +157,14 @@ function commentBlocked(s) {
   return COMMENT_BLOCKLIST.some(w => t.indexOf(w.toLowerCase()) >= 0);
 }
 function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, band: c.band || '', text: c.text, ts: c.ts, rating: c.rating || 0, subs: c.subs || null, photo: c.photo || '', useful: c.useful || 0, parentId: c.parentId || '' }; }
+// Comment threads keyed by race sourceKey, plus a small allowlist of
+// dedicated page keys for form pages that have no race entry of their
+// own (the Hakone Ekiden page — a spectator event, not an enterable race).
+const PAGE_CMT_KEYS = new Set(['hakone-2027']);
+function cmtKeyOk(id) { return byKey.has(id) || PAGE_CMT_KEYS.has(id); }
 function handleCommentsGet(url) {
   const raceId = String(url.searchParams.get('raceId') || '');
-  if (!byKey.has(raceId)) return { error: 'race not found' };
+  if (!cmtKeyOk(raceId)) return { error: 'race not found' };
   const visible = commentsStore.comments.filter(c => c.raceId === raceId && !c.hidden);
   // Top-level comments carry the ratings/photos; replies are plain text
   // hanging off a parent. Legacy comments have no parentId — top-level.
@@ -186,7 +191,7 @@ function handleCommentsGet(url) {
 }
 function handleCommentsPost(body, req) {
   const raceId = String(body.raceId || '');
-  if (!byKey.has(raceId)) return { error: 'race not found' };
+  if (!cmtKeyOk(raceId)) return { error: 'race not found' };
   const clientKey = String((req.socket && req.socket.remoteAddress) || 'unknown');
   const now = Date.now();
   if (now - (commentLastPost.get(clientKey) || 0) < 10000) return { error: isEn(body) ? 'No rush — wait a few seconds and post again.' : '唔使咁急，等幾秒再留過啦。' };
@@ -675,6 +680,18 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/hakone') {
       bump('page');
       return send(200, require('./hakone').build(reqLangVal), 'text/html; charset=utf-8');
+    }
+    // Per-team runner-list fragments for /hakone (lazy-loaded on first
+    // open of a team's details; the URL carries the language, so the
+    // fragment is safe to cache per URL).
+    if (req.method === 'GET' && url.pathname === '/api/hakone/team') {
+      const frag = require('./hakone').teamFragment(url.searchParams.get('no'), reqLangVal);
+      if (frag === null) return send(404, { error: 'team not found' });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+      return res.end(frag);
+    }
+    if (req.method === 'GET' && url.pathname === '/og/hakone.svg') {
+      return send(200, ogSvg({ nameZh: '第103回箱根駅伝', dateLabel: '2027 年 1 月 2–3 日', venue: '東京大手町 → 箱根蘆之湖', entryDeadline: null }), 'image/svg+xml; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/taipei') {
       bump('page');
