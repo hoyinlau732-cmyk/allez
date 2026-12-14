@@ -528,6 +528,10 @@ const server = http.createServer(async (req, res) => {
       bump('page');
       return send(200, require('./hakone'), 'text/html; charset=utf-8');
     }
+    if (req.method === 'GET' && url.pathname === '/taipei') {
+      bump('page');
+      return send(200, require('./taipei'), 'text/html; charset=utf-8');
+    }
     const PAGES = { '/races': 'races', '/beginner': 'beginner', '/match': 'match', '/deadlines': 'deadlines', '/rankings': 'rankings', '/my': 'my', '/calendar': 'calendar' };
     if (req.method === 'GET' && PAGES[url.pathname]) {
       bump('page');

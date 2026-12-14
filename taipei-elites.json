@@ -1,0 +1,207 @@
+{
+  "benchmark2025": {
+    "men": [
+      {
+        "country": "KEN",
+        "marathonPB": "2:04:37",
+        "name": "Bethwel Kibet Chumba",
+        "pbDetail": "Amsterdam Marathon 2023 (2nd). PB as profiled in LTSports' 2025 pre-race elite preview; also 2:06:26 for 6th at Tokyo Marathon 2024 per the same preview.",
+        "place": 1,
+        "returning2026": null,
+        "time2025": "2:09:31"
+      },
+      {
+        "country": "ETH",
+        "marathonPB": null,
+        "name": "Jonathan Samanayo Korir",
+        "pbDetail": "Taipei 2025 was his marathon debut per RunBlogRun/WA roundup; invited off a 1:01:30 half marathon per LTSports 2025 preview. No verified marathon PB before Taipei 2025.",
+        "place": 2,
+        "returning2026": null,
+        "time2025": "2:09:51"
+      },
+      {
+        "country": "KEN",
+        "marathonPB": null,
+        "name": "Wilfred Kirwa",
+        "place": 3,
+        "returning2026": null,
+        "time2025": "2:10:30"
+      },
+      {
+        "country": "ISR",
+        "marathonPB": "2:04:44",
+        "name": "Maru Teferi",
+        "pbDetail": "Valencia Marathon 2024, Israeli national record (LTSports 2025 preview). World Championships (2023) and European Championships (2022) marathon silver medallist.",
+        "place": 6,
+        "returning2026": null,
+        "time2025": "2:11:48"
+      }
+    ],
+    "note": "2025 podium and key finishers from World Athletics official results (21 Dec 2025). These are the form benchmark for the 2026 preview. Whether any of them return in 2026 is NOT confirmed — the organiser has not published the 2026 list. Do not present them as 2026 entrants.",
+    "taiwanChampions2025": {
+      "men": {
+        "name": "Shih Yu-tso",
+        "nameZh": "施育佐",
+        "note": "First Taipei Marathon appearance; domestic men's #1 (Yam News / CNA reporting). 2026 entry not confirmed.",
+        "time": "2:22:59"
+      },
+      "women": {
+        "name": "Chang Chih-hsuan",
+        "nameZh": "張芷瑄",
+        "note": "Domestic women's #1 in 2025 (Yam News). 2026 entry not confirmed.",
+        "time": "2:47:14"
+      }
+    },
+    "women": [
+      {
+        "country": "ETH",
+        "marathonPB": null,
+        "name": "Gadise Mulu",
+        "nameAlt": "Gadise Mulu Demissie",
+        "pbDetail": "No verified career PB found in the sources checked; her 2:24:17 Taipei course record is her headline mark here. She also set a course record of 2:29:14 at the 2025 Wan Jin Shi Marathon in New Taipei (LTSports).",
+        "place": 1,
+        "returning2026": null,
+        "time2025": "2:24:17",
+        "timeNote": "Current course record."
+      },
+      {
+        "country": "ETH",
+        "marathonPB": "2:19:41",
+        "name": "Tirfi Tsegaye",
+        "pbDetail": "Dubai Marathon 2016 (LTSports 2025 preview). Berlin and Tokyo champion in 2014; Rio 2016 Olympic 4th.",
+        "place": 2,
+        "returning2026": null,
+        "time2025": "2:24:49"
+      },
+      {
+        "country": "BLR",
+        "marathonPB": null,
+        "name": "Volha Mazuronak",
+        "place": 3,
+        "returning2026": null,
+        "time2025": "2:29:39"
+      }
+    ]
+  },
+  "confirmed2026": [
+    {
+      "category": "Taiwan elite (domestic)",
+      "country": "TPE",
+      "gender": "M",
+      "marathonPB": "2:19:56",
+      "name": "Chou Ting-yin",
+      "nameZh": "周庭印",
+      "nickname": "印帝",
+      "notes": "Five-time Taipei Marathon domestic men's champion (UDN). Raced Berlin in Sep 2026 after a June tendon tear had disrupted his training (Don1Don report of his post-race comments).",
+      "pbDetail": "Berlin Marathon, 27 Sep 2026 — new PB, reported by Don1Don (running media). Previous PB 2:21:17, Taipei Marathon, 15 Dec 2024 (CNA; WA-ratified profile mark).",
+      "sb2026": "2:19:56 (Berlin, 27 Sep 2026)",
+      "sources": [
+        "UDN, 12 Dec 2026",
+        "Don1Don / OwlTing Berlin Marathon 2026 report",
+        "CNA, 15 Dec 2024"
+      ],
+      "status2026": "Confirmed racing the 2026 full marathon (UDN report, 12 Dec 2026, sponsor runner-station appearance: '下周將踏上台北馬拉松的全程馬拉松賽道')"
+    },
+    {
+      "category": "Taiwan elite (domestic)",
+      "country": "TPE",
+      "gender": "W",
+      "marathonPB": "2:40:41",
+      "name": "Hsieh Chien-ho",
+      "nameZh": "謝千鶴",
+      "nickname": "不死鳥",
+      "notes": "Taipei Marathon domestic women's champion in 2024 (UDN; CNA — her 2024 winning time was 2:51:12). Rio 2016 Olympian; former Taiwan national record holder at 5000m, 10000m and half marathon. No verified 2026 marathon mark was found, so SB is left null.",
+      "pbDetail": "Osaka Women's Marathon, Jan 2019. Athlete-profile PB list stated to include only World Athletics-ratified marks; cross-checked against GVM magazine profile narrative (same mark, Osaka 2019).",
+      "sb2026": null,
+      "sources": [
+        "UDN, 12 Dec 2026",
+        "CNA, 15 Dec 2024",
+        "Athlete profile (WA-ratified PBs) via Wikipedia; GVM magazine profile"
+      ],
+      "status2026": "Confirmed racing the 2026 full marathon (UDN report, 12 Dec 2026: '今年繼續挑戰全馬')"
+    }
+  ],
+  "courseRecords": {
+    "men": {
+      "athlete": "Paul Lonyangata",
+      "country": "KEN",
+      "sources": [
+        "2026 official race regulations (record referenced in prize clause)",
+        "Taipei City Government / CNA reporting",
+        "Wikipedia 臺北馬拉松 (record table)"
+      ],
+      "time": "2:09:18",
+      "verified": true,
+      "year": 2020
+    },
+    "taiwanNationalRecords": {
+      "men": {
+        "athlete": "Hsu Chi-sheng （許績勝）",
+        "time": "2:14:35"
+      },
+      "source": "2026 official race regulations",
+      "women": {
+        "athlete": "Tsao Chun-yu （曹純玉）",
+        "time": "2:32:41"
+      }
+    },
+    "women": {
+      "athlete": "Gadise Mulu",
+      "athleteAltName": "Gadise Mulu Demissie",
+      "correctionNote": "CORRECTS the widely circulated 2:25:55 (Alemtsehay Asifa Kasegn, ETH, 2022). Mulu broke that mark by 1:38 on 21 Dec 2025; Tirfi Tsegaye (2:24:49) also went under the old record in the same race. Some 2026 race guides still list the stale 2:25:55.",
+      "country": "ETH",
+      "setOn": "2025-12-21",
+      "sources": [
+        "World Athletics official results, Taipei Marathon 21 DEC 2025 (competition 7221919)",
+        "AIMS results archive 2025",
+        "CNA / Taipei Times race reports, 21-22 Dec 2025"
+      ],
+      "time": "2:24:17",
+      "verified": true,
+      "year": 2025
+    }
+  },
+  "fieldStatus": {
+    "checkedOn": "2026-12-14",
+    "note": "As of 14 Dec 2026 the organiser has NOT published the 2026 invited international elite list. Taipei media (Yam News, 12 Dec 2026) states the full elite list is still awaiting official announcement (本屆完整菁英名單仍待大會公布）. In 2025 the field was unveiled at the pre-race press conference two days before race day (19 Dec 2025); a similar announcement is expected before 20 Dec 2026 but has not appeared yet. World Athletics' calendar lists the race (Gold Label) but publishes no pre-race elite entries for it. This file therefore contains: (A) athletes whose 2026 participation is confirmed by named reporting, and (B) the 2025 podium as the form benchmark. It is NOT the 2026 invited field.",
+    "officialInvitedEliteListPublished": false
+  },
+  "race": {
+    "date": "2026-12-20",
+    "fieldSize": {
+      "halfMarathon": 19000,
+      "internationalRunners": 5175,
+      "marathon": 9000,
+      "note": "Figures as announced by Taipei City Government for the 2026 edition.",
+      "total": 28000,
+      "wheelchairHalf": 30
+    },
+    "finish": "Taipei Stadium （臺北田徑場）",
+    "label": "World Athletics Gold Label",
+    "name": "2026 Taipei Marathon",
+    "nameZh": "2026臺北馬拉松",
+    "organisers": [
+      "Taipei City Government",
+      "Chinese Taipei Athletics Association",
+      "Chinese Taipei Road Running Association"
+    ],
+    "prizeMoney": {
+      "championUSD": 90000,
+      "championWithCourseRecordUSD": 100000,
+      "nationalRecordBonusNTD": 330000,
+      "nationalRecordBonusSponsor": "Fubon Financial Holding",
+      "taiwanChampionNTD": 100000
+    },
+    "start": "Taipei City Hall Plaza （市民廣場）",
+    "startTime": "06:30",
+    "weekday": "Sunday"
+  },
+  "invited2026": {
+    "published": false,
+    "announcedOn": null,
+    "source": null,
+    "note": "The organiser announces the invited international elite list at the pre-race press conference (expected around 18 Dec 2026). When it lands: set published=true, announcedOn, source, and fill men/women with {name, nameZh (optional), country (ISO code), marathonPB (nullable), note (optional)}. The /taipei page renders this field automatically when published=true; until then it renders the 2025 benchmark section.",
+    "men": [],
+    "women": []
+  }
+}
