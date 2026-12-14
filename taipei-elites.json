@@ -11,7 +11,7 @@
         "time2025": "2:09:31"
       },
       {
-        "country": "ETH",
+        "country": "KEN",
         "marathonPB": null,
         "name": "Jonathan Samanayo Korir",
         "pbDetail": "Taipei 2025 was his marathon debut per RunBlogRun/WA roundup; invited off a 1:01:30 half marathon per LTSports 2025 preview. No verified marathon PB before Taipei 2025.",
@@ -22,7 +22,7 @@
       {
         "country": "KEN",
         "marathonPB": null,
-        "name": "Wilfred Kirwa",
+        "name": "Wilfred Kirwa Kigen",
         "place": 3,
         "returning2026": null,
         "time2025": "2:10:30"
@@ -88,15 +88,16 @@
       "category": "Taiwan elite (domestic)",
       "country": "TPE",
       "gender": "M",
-      "marathonPB": "2:19:56",
+      "marathonPB": "2:20:03",
       "name": "Chou Ting-yin",
       "nameZh": "周庭印",
       "nickname": "印帝",
       "notes": "Five-time Taipei Marathon domestic men's champion (UDN). Raced Berlin in Sep 2026 after a June tendon tear had disrupted his training (Don1Don report of his post-race comments).",
-      "pbDetail": "Berlin Marathon, 27 Sep 2026 — new PB, reported by Don1Don (running media). Previous PB 2:21:17, Taipei Marathon, 15 Dec 2024 (CNA; WA-ratified profile mark).",
-      "sb2026": "2:19:56 (Berlin, 27 Sep 2026)",
+      "pbDetail": "Berlin Marathon, 27 Sep 2026 — new PB of 2:20:03 per World Athletics official results and his WA athlete profile. (The 2:19:56 reported by Don1Don and other media was his chip time, not the official mark.) Previous PB 2:21:17, Taipei Marathon, 15 Dec 2024 (CNA; WA-ratified profile mark).",
+      "sb2026": "2:20:03 (Berlin, 27 Sep 2026)",
       "sources": [
         "UDN, 12 Dec 2026",
+        "World Athletics official results, Berlin Marathon 2026; WA athlete profile (Chou Ting-yin)",
         "Don1Don / OwlTing Berlin Marathon 2026 report",
         "CNA, 15 Dec 2024"
       ],

@@ -732,9 +732,9 @@
    "kind": "road",
    "note": "市區平路，起步人多擠迫，唔使急住衝，留返體力俾後面嘅橋同隧道。",
    "approx": true,
-   "elevationChangeM": -20,
-   "avgGradientPct": -0.5,
-   "maxGradientPct": 2.8
+   "elevationChangeM": null,
+   "avgGradientPct": null,
+   "maxGradientPct": null
   },
   {
    "name": "上橋引道：連翔道 → 西九龍公路",
@@ -829,7 +829,7 @@
    "kmFrom": 32.3,
    "kmTo": 34.6,
    "kind": "tunnel",
-   "note": "西隧係全程最深嘅一段，最低點喺海平面以下，大會公布約 −29 米。",
+   "note": "西隧係全程最深嘅一段，最低點喺海平面以下，大會公布約 −30 米。",
    "approx": true,
    "elevationChangeM": null,
    "avgGradientPct": null,
@@ -840,7 +840,7 @@
    "kmFrom": 34.6,
    "kmTo": 36.9,
    "kind": "road",
-   "note": "全程最出名嘅甘位：喺隧道入面由最低點（約 −29 米）一路爬返上地面，出隧道再上干諾道西天橋。呢段要預留體力，唔好喺隧道入面谷晒。",
+   "note": "全程最出名嘅甘位：喺隧道入面由大會公布嘅最低點（約 −30 米）一路爬返上地面，出隧道再上干諾道西天橋。呢段要預留體力，唔好喺隧道入面谷晒。",
    "approx": true,
    "elevationChangeM": null,
    "avgGradientPct": null,

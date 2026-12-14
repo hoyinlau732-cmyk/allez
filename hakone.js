@@ -1,10 +1,15 @@
 // ALLEZ — 第103回箱根駅伝 數據頁, served by server.js at /hakone.
 // Data: hakone-entries.json — the official team entry list published by
 // 関東学生陸上競技連盟 on 2026-12-10 (21 teams × 16 runners), digested
-// into our own format. Strength table = OUR calculation: each team's
-// 10 fastest 10000m PBs averaged (the official PDF's printed averages
-// contain misprints for four teams — 中央 / 専修 / 山梨学院 / 日本体育 —
-// the calculated values are used, per team-strength.md).
+// into our own format. Strength table = OUR calculation following the
+// official convention: top-10 10000m PB average with at most ONE foreign
+// student counted per team (Hakone permits only one foreign student per
+// team to race), which is how the official list's printed averages are
+// derived. Under that convention our values match the printed averages
+// for every team except 日本体育 (printed 28:56.80 vs calculated
+// 28:56.08 — unexplained, see verification-notes.md) and 中央， whose
+// printed 28:01.10 is the pre-correction figure (corrected 2026-12-11
+// to 28:01.99, equal to our calculation). See team-strength.md.
 //
 // Copy rules for this page (Lau, 2026-12-14): public, fluent Cantonese
 // only; no betting language （勝率 / 貼士 / 預測邊隊贏） — the table is
@@ -68,7 +73,18 @@ function qualLabel(team) {
 function teamStats(team) {
   const rs = (DATA.runners || []).filter(r => r.team_no === team.team_no);
   const with10 = rs.filter(r => r.pb_10000m).sort((a, b) => toSec(a.pb_10000m) - toSec(b.pb_10000m));
-  const top10 = with10.slice(0, 10);
+  // Official convention: at most ONE foreign student counts towards a
+  // team's top 10 (only one foreign student per team may race).
+  const top10 = [];
+  let foreignCounted = 0;
+  for (const r of with10) {
+    if (top10.length >= 10) break;
+    if (r.nationality && r.nationality !== 'JPN') {
+      if (foreignCounted >= 1) continue;
+      foreignCounted++;
+    }
+    top10.push(r);
+  }
   const avg = top10.length ? top10.reduce((a, r) => a + toSec(r.pb_10000m), 0) / top10.length : null;
   const no10 = rs.filter(r => !r.pb_10000m)
     .sort((a, b) => (toSec(a.pb_5000m) || 1e9) - (toSec(b.pb_5000m) || 1e9));
@@ -138,7 +154,7 @@ function buildBody() {
 
   <section class="sec" id="sec-hakone-strength">
     <div class="sec-head"><h2>戰力表</h2><span class="line"></span></div>
-    <p class="sec-sub">戰力點計：將每隊 10000 米個人最佳成績（PB）最快嗰 10 名跑手嘅時間計平均 — 平均越快，代表主力陣容越整齊。以下係大會公佈名單上嘅成績整理，俾大家賽前參考各隊底子。</p>
+    <p class="sec-sub">戰力點計：將每隊 10000 米個人最佳成績（PB）最快嘅跑手，計上位 10 人平均 — 平均越快，代表主力陣容越整齊。按大會規例，每隊出賽只可派一名外籍跑手，所以每隊最多只計一名外籍跑手嘅成績，同官方名單嘅計法一致。以下係大會公佈名單上嘅成績整理，俾大家賽前參考各隊底子。</p>
     <div class="panel">
       ${strengthRows}
       <p style="font-size:var(--fs-2);color:var(--dim);margin:10px 0 0">留意早稻田大學排喺第 21 位：隊中有 3 名一年生仲未有 10000 米紀錄 — 包括 5000 米跑出 13 分 20 秒 35 嘅増子陽太 — 呢張表計唔到佢哋，平均數因而偏低，未完全反映成隊實力。</p>

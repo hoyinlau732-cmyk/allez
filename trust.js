@@ -63,6 +63,18 @@ ${SHELL.sitebar('')}
     <p class="sec-sub">我哋改過嘅資料，全部記喺呢度，新嗰啲排先。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 14 日 — 台北馬拉松：Korir 國籍更正</div>
+        <div class="meta" style="white-space:normal">台北馬拉松 2026 形勢頁早前將上屆男子亞軍 Jonathan Samanayo Korir 的國籍寫成衣索比亞。按世界田徑總會官方成績，他的國籍是肯亞，我們已更正。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 14 日 — 台北馬拉松：周庭印個人最佳更正</div>
+        <div class="meta" style="white-space:normal">台北馬拉松 2026 形勢頁早前列出周庭印的個人最佳為 2:19:56，該數字是他在 2026 年柏林馬拉松的晶片時間；按世界田徑總會官方紀錄，正確成績是 2:20:03，我們已更正，相關內文亦已同步修訂。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 14 日 — 渣馬賽道分析：西隧最低點更正</div>
+        <div class="meta" style="white-space:normal">渣馬賽道分析早前將西區海底隧道的最低點寫成約 −29 米。按大會公布，正確數字是約 −30 米，我們已更正。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 13 日 — 香港長跑百傑排名改為連結原站</div>
         <div class="meta" style="white-space:normal">我哋原本將民間整理者馮顯峰嘅「香港長跑百傑」名單全文刊登喺本站。經同原作者溝通之後，我哋已經成份名單移除，改為只提供連結去原作者嘅網站 hktop100.run；名單同成績以原站為準。多謝原作者提醒，亦多謝佢多年嚟義務整理呢份名單。</div></div>
       </div></div>
