@@ -325,7 +325,7 @@ function postRaceSection(r, lang) {
 }
 function sitemapXml() {
   const base = 'https://allez-kc43.onrender.com';
-  const routes = ['/', '/races', '/calendar', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
+  const routes = ['/', '/races', '/calendar', '/leagues', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
   const urls = routes.map(p => base + p).concat(RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
@@ -694,6 +694,11 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && PAGES[url.pathname]) {
       bump('page');
       return send(200, require('./pages').build(PAGES[url.pathname], reqLangVal), 'text/html; charset=utf-8');
+    }
+    if (req.method === 'GET' && url.pathname === '/leagues') {
+      bump('page');
+      const sp = String(url.searchParams.get('sport') || '');
+      return send(200, require('./leagues').build(reqLangVal, ['basketball', 'football', 'handball'].indexOf(sp) >= 0 ? sp : ''), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/partners') {
       bump('page');

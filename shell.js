@@ -451,9 +451,9 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
 `;
 const SCRIPT_SRC = `var NL = String.fromCharCode(10);
 var REGION_ZH = { hong_kong: '香港', japan: '日本', taiwan: '台灣', korea: '韓國', china: '中國', thailand: '泰國', singapore: '新加坡', malaysia: '馬來西亞', vietnam: '越南', philippines: '菲律賓', india: '印度', indonesia: '印尼', kazakhstan: '哈薩克', usa: '美國', canada: '加拿大', mexico: '墨西哥', panama: '巴拿馬', brazil: '巴西', chile: '智利', argentina: '阿根廷', peru: '秘魯', ecuador: '厄瓜多爾', uk: '英國', ireland: '愛爾蘭', france: '法國', germany: '德國', spain: '西班牙', portugal: '葡萄牙', italy: '意大利', netherlands: '荷蘭', denmark: '丹麥', sweden: '瑞典', norway: '挪威', finland: '芬蘭', iceland: '冰島', switzerland: '瑞士', austria: '奧地利', czechia: '捷克', poland: '波蘭', latvia: '拉脫維亞', croatia: '克羅地亞', slovenia: '斯洛文尼亞', romania: '羅馬尼亞', greece: '希臘', turkey: '土耳其', andorra: '安道爾', australia: '澳洲', new_zealand: '紐西蘭', south_africa: '南非', oman: '阿曼', qatar: '卡塔爾', uae: '阿聯酋' };
-var SPORT_ZH = { running: '跑步', athletics: '田徑', hyrox: 'HYROX', triathlon: '三鐵', cycling: '單車', swimming: '游泳', basketball: '籃球', football: '足球', volleyball: '排球', other: '其他' };
-var SPORT_ORDER = ['running', 'athletics', 'hyrox', 'triathlon', 'cycling', 'swimming', 'basketball', 'football', 'volleyball', 'other'];
-var SPORT_COLORS = { running: '#d92323', athletics: '#c2610a', hyrox: '#7c3aed', triathlon: '#0f766e', cycling: '#2563eb', swimming: '#0284c7', basketball: '#b45309', football: '#15803d', volleyball: '#db2777', other: '#64748b' };
+var SPORT_ZH = { running: '跑步', athletics: '田徑', hyrox: 'HYROX', triathlon: '三鐵', cycling: '單車', swimming: '游泳', basketball: '籃球', football: '足球', volleyball: '排球', handball: '手球', other: '其他' };
+var SPORT_ORDER = ['running', 'athletics', 'hyrox', 'triathlon', 'cycling', 'swimming', 'basketball', 'football', 'volleyball', 'handball', 'other'];
+var SPORT_COLORS = { running: '#d92323', athletics: '#c2610a', hyrox: '#7c3aed', triathlon: '#0f766e', cycling: '#2563eb', swimming: '#0284c7', basketball: '#b45309', football: '#15803d', volleyball: '#db2777', handball: '#4d7c0f', other: '#64748b' };
 var TYPE_ZH = { road: '路跑', trail: '越野跑', track: '田徑場', other: '其他' };
 var WD = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
 var RACES = [], shown = 0, PAGE = 30;
@@ -2185,11 +2185,11 @@ var CAL = { key: '', y: 0, m: 0, matchKeys: {}, matchLoaded: false };
 var CAL_SPORTS = [
   { k: 'running', label: '跑步' }, { k: 'athletics', label: '田徑' }, { k: 'swimming', label: '游泳' },
   { k: 'cycling', label: '單車' }, { k: 'triathlon', label: '三鐵' }, { k: 'hyrox', label: 'HYROX' },
-  { k: 'ball', label: '球類' }, { k: 'leisure', label: '休閒跑' }
+  { k: 'basketball', label: '籃球' }, { k: 'football', label: '足球' }, { k: 'volleyball', label: '排球' },
+  { k: 'handball', label: '手球' }, { k: 'leisure', label: '休閒跑' }
 ];
 function calSportMatch(r) {
   if (CAL.key === 'leisure') return isLeisure(r);
-  if (CAL.key === 'ball') return r.sport === 'basketball' || r.sport === 'football' || r.sport === 'volleyball';
   return r.sport === CAL.key;
 }
 function calDistLabel(r) {
@@ -2202,7 +2202,6 @@ function renderCalendar() {
   if (!CAL.key) {
     var prof = loadProfile();
     var pk = (prof && prof.sport && prof.sport !== 'any') ? prof.sport : 'running';
-    if (pk === 'basketball' || pk === 'football' || pk === 'volleyball') pk = 'ball';
     var known = false;
     CAL_SPORTS.forEach(function (sp) { if (sp.k === pk) known = true; });
     CAL.key = known ? pk : 'running';
@@ -2351,7 +2350,7 @@ try {
   }
 } catch (e) {}`;
 const NAV = [
-  ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/beginner', '新手', 'First race', 'beginner'],
+  ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/leagues', '聯賽', 'Leagues', 'leagues'], ['/beginner', '新手', 'First race', 'beginner'],
   ['/match', '幫我揀', 'Race Finder', 'match'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
   ['/column', '專欄', 'Column', 'column'], ['/my', '我的清單', 'My List', 'my']
 ];
@@ -2459,11 +2458,11 @@ const SCRIPT_PREFIX_EN = "var LANG = 'en'; var EN = true;\n"
 const SCRIPT_TAIL_EN = "\n"
   + "var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\n"
   + "REGION_ZH = { hk: 'Hong Kong', macau: 'Macau', tw: 'Taiwan', jp: 'Japan', kr: 'South Korea', cn: 'Mainland China', sea: 'Southeast Asia', oceania: 'Oceania', europe: 'Europe', americas: 'Americas', mea: 'Middle East & Africa', other: 'Other' };\n"
-  + "SPORT_ZH = { running: 'Running', trail: 'Trail running', triathlon: 'Triathlon', cycling: 'Cycling', swimming: 'Swimming', ocr: 'Obstacle racing', duathlon: 'Duathlon', aquathlon: 'Aquathlon', ultra: 'Ultrarunning', other: 'Other sports' };\n"
+  + "SPORT_ZH = { running: 'Running', athletics: 'Athletics', hyrox: 'HYROX', trail: 'Trail running', triathlon: 'Triathlon', cycling: 'Cycling', swimming: 'Swimming', basketball: 'Basketball', football: 'Football', volleyball: 'Volleyball', handball: 'Handball', ocr: 'Obstacle racing', duathlon: 'Duathlon', aquathlon: 'Aquathlon', ultra: 'Ultrarunning', other: 'Other sports' };\n"
   + "TYPE_ZH = { road: 'Road', trail: 'Trail', track: 'Track', mixed: 'Mixed', other: 'Other' };\n"
   + "WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];\n"
   + "DIST_LABEL = { marathon: 'Marathon', half: 'Half marathon', '10k': '10K', other: 'Other distances' };\n"
-  + "CAL_SPORTS = [{ k: 'running', label: 'Running' }, { k: 'athletics', label: 'Athletics' }, { k: 'swimming', label: 'Swimming' }, { k: 'cycling', label: 'Cycling' }, { k: 'triathlon', label: 'Triathlon' }, { k: 'hyrox', label: 'HYROX' }, { k: 'ball', label: 'Ball sports' }, { k: 'leisure', label: 'Leisure runs' }];\n"
+  + "CAL_SPORTS = [{ k: 'running', label: 'Running' }, { k: 'athletics', label: 'Athletics' }, { k: 'swimming', label: 'Swimming' }, { k: 'cycling', label: 'Cycling' }, { k: 'triathlon', label: 'Triathlon' }, { k: 'hyrox', label: 'HYROX' }, { k: 'basketball', label: 'Basketball' }, { k: 'football', label: 'Football' }, { k: 'volleyball', label: 'Volleyball' }, { k: 'handball', label: 'Handball' }, { k: 'leisure', label: 'Leisure runs' }];\n"
   + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '≈ HK$').replace('（估算）', '(est.)'); };\n";
 const EN_SUBS = [
   // name display: English-first in EN mode

@@ -326,6 +326,16 @@ const HUB_TILES = `  <section class="sec" id="sec-hub-tiles">
     </div>
   </section>
 `;
+const HUB_LEAGUES = `  <section class="sec" id="sec-hub-leagues">
+    <div class="sec-head"><h2>球類聯賽</h2><span class="line"></span><a class="btn btn-line" href="/leagues" style="text-decoration:none">睇全部 →</a></div>
+    <p class="sec-sub">籃球、足球、手球聯賽嘅報名截止、費用同報名方法。</p>
+    <div class="tiles">
+      <a class="tile" href="/leagues?sport=basketball"><span class="tt">籃球</span><span class="ts">聯賽報名</span></a>
+      <a class="tile" href="/leagues?sport=football"><span class="tt">足球</span><span class="ts">11 人・五人</span></a>
+      <a class="tile" href="/leagues?sport=handball"><span class="tt">手球</span><span class="ts">聯賽・公開賽</span></a>
+    </div>
+  </section>
+`;
 function hubRegions(lang) {
   return `  <section class="sec" id="sec-hub-regions">
     <div class="sec-head"><h2>按地區搵</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">睇全部 →</a></div>
@@ -561,6 +571,12 @@ const PAGES_EN_SUBS = [
   ["<span class=\"tt\">接力</span><span class=\"ts\">隊際賽事</span>", "<span class=\"tt\">Relay</span><span class=\"ts\">Team events</span>"],
   ["<span class=\"tt\">新手</span><span class=\"ts\">第一次比賽</span>", "<span class=\"tt\">Beginners</span><span class=\"ts\">Your first race</span>"],
   ["<h2>按地區搵</h2>", "<h2>Browse by region</h2>"],
+  // leagues hub section
+  ["<h2>球類聯賽</h2>", "<h2>Team-sport leagues</h2>"],
+  ["籃球、足球、手球聯賽嘅報名截止、費用同報名方法。", "Entry deadlines, fees and how to enter for basketball, football and handball leagues."],
+  ["<span class=\"tt\">籃球</span><span class=\"ts\">聯賽報名</span>", "<span class=\"tt\">Basketball</span><span class=\"ts\">League entries</span>"],
+  ["<span class=\"tt\">足球</span><span class=\"ts\">11 人・五人</span>", "<span class=\"tt\">Football</span><span class=\"ts\">11-a-side · Futsal</span>"],
+  ["<span class=\"tt\">手球</span><span class=\"ts\">聯賽・公開賽</span>", "<span class=\"tt\">Handball</span><span class=\"ts\">Leagues · Opens</span>"],
   // calendar
   ["<h2>賽事日曆</h2>", "<h2>Race calendar</h2>"],
   [">‹ 上月</button>", ">‹ Prev</button>"],
@@ -604,7 +620,7 @@ function build(name, lang) {
   const ck = name + ':' + lang;
   if (_cache[ck]) return _cache[ck];
   let out;
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: '', lang: lang, hero: T(HERO, lang), body: T(SEC_MINE + HUB_CD + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang), lang) });
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: '', lang: lang, hero: T(HERO, lang), body: T(SEC_MINE + HUB_CD + HUB_RACES + HUB_SCHKM + HUB_TILES + HUB_LEAGUES + hubRegions(lang), lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });
