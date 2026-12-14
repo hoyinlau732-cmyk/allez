@@ -166,6 +166,20 @@ function buildBody() {
     <p class="sec-sub">21 隊、每隊 16 名報名跑手，連學年、10000 米同半馬個人最佳成績。撳開一隊就睇到成隊名單；邊 10 人正選跑邊個區間，大會將於 12 月 29 日公佈。</p>
     ${teamBlocks}
     <p class="srcline">名單來源：関東学生陸上競技連盟官方公佈（2026-12-10）。</p>
+  </section>
+
+  <section class="sec" id="sec-hakone-more">
+    <div class="sec-head"><h2>其他大賽</h2><span class="line"></span></div>
+    <a class="rk-linkcard" href="/schkm">
+      <span class="t">渣打香港馬拉松 2027 專頁</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒。</span><br>
+      <span class="go">入專頁 →</span>
+    </a>
+    <a class="rk-linkcard" href="/taipei">
+      <span class="t">台北馬拉松 2026 形勢</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。</span><br>
+      <span class="go">睇形勢 →</span>
+    </a>
   </section>`;
 }
 

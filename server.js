@@ -223,6 +223,35 @@ function ogSvg(r) {
     + '<text x="56" y="380" font-family="sans-serif" font-size="30" fill="#c9cdc2">' + svgEsc(sub) + '</text>'
     + '<text x="56" y="560" font-family="Archivo, sans-serif" font-size="28" font-weight="700" fill="#ff6b64">allez-kc43.onrender.com</text></svg>';
 }
+// Races that have a dedicated 形勢 page elsewhere on the site — the race
+// detail page links across to it.
+const FORM_PAGE_LINKS = {
+  'taipei-marathon-2026': { href: '/taipei', title: '台北馬拉松 2026 形勢頁', sub: '精英陣容、賽會紀錄、賽道睇點。', go: '睇形勢 →' }
+};
+// Post-race one-stop: once a race day has passed, link out to the official
+// results / photos / certificate pages — but ONLY where an official URL is
+// actually in the data (null fields render nothing), plus the review prompt.
+function postRaceSection(r) {
+  const day = r.endDate || r.startDate;
+  if (!day || day >= hkToday()) return '';
+  const links = [];
+  if (r.resultsUrl) links.push(['官方成績', r.resultsUrl]);
+  if (r.photosUrl) links.push(['賽事相片', r.photosUrl]);
+  if (r.certUrl) links.push(['完賽證書', r.certUrl]);
+  if (!links.length) return '';
+  const btns = links.map(function (l) { return '<a class="btn btn-line" href="' + svgEsc(l[1]) + '" target="_blank" rel="noopener" style="text-decoration:none">' + l[0] + ' ↗</a>'; }).join('')
+    + '<a class="btn btn-red" href="/race/' + encodeURIComponent(r.sourceKey) + '?cmt=1" style="text-decoration:none">寫低你嘅參賽後感</a>';
+  return '<section class="sec" id="sec-postrace"><div class="sec-head"><h2>賽後</h2><span class="line"></span></div>'
+    + '<p class="sec-sub">比賽已經完結 — 成績、相片同證書去返官方度攞。</p>'
+    + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">' + btns + '</div></div></section>';
+}
+function sitemapXml() {
+  const base = 'https://allez-kc43.onrender.com';
+  const routes = ['/', '/races', '/calendar', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei'];
+  const urls = routes.map(p => base + p).concat(RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
+}
 function raceLanding(r) {
   const shell = require('./shell');
   const name = r.nameZh || r.nameEn || '';
@@ -236,9 +265,12 @@ function raceLanding(r) {
   // reviews and the reminder capture all live here; list cards link here.
   // ?cmt=1 opens the review box (WhatsApp seed links arrive via the
   // /races?cmt=<key> redirect in the client script).
+  const fl = FORM_PAGE_LINKS[r.sourceKey];
+  const formCard = fl ? '<a class="rk-linkcard" href="' + fl.href + '"><span class="t">' + svgEsc(fl.title) + '</span><br><span style="color:var(--dim);font-size:13.5px">' + svgEsc(fl.sub) + '</span><br><span class="go">' + svgEsc(fl.go) + '</span></a>' : '';
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + svgEsc(name) + '</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">← 全部賽事</a></div>'
     + '<p class="sec-sub">' + svgEsc([r.dateLabel || r.startDate || '日期待公佈', r.venue || '', r.organiser || ''].filter(Boolean).join(' · ')) + '</p>'
-    + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div></section>';
+    + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>' + formCard + '</section>'
+    + postRaceSection(r);
   return shell.page({ title: 'ALLEZ — ' + name, page: 'race', active: 'races', body }).replace('</title>', '</title>\n' + meta);
 }
 
@@ -520,6 +552,8 @@ const server = http.createServer(async (req, res) => {
       res.end(ics);
       return;
     }
+    if (req.method === 'GET' && url.pathname === '/robots.txt') return send(200, 'User-agent: *\nAllow: /\nSitemap: https://allez-kc43.onrender.com/sitemap.xml\n', 'text/plain; charset=utf-8');
+    if (req.method === 'GET' && url.pathname === '/sitemap.xml') return send(200, sitemapXml(), 'application/xml; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/schkm') {
       bump('page');
       return send(200, require('./schkm'), 'text/html; charset=utf-8');

@@ -33,31 +33,16 @@ const HERO = `<header class="hero">
         <div><div class="lab">運動</div><div class="num fd" id="st-sports">–</div></div>
       </div>
     </div>
-    <div class="hero-cd" id="hero-cd" style="display:none">
-      <div style="flex:1;min-width:230px">
-        <div class="eyebrow"><span class="rdot"></span>下一個報名截止</div>
-        <div class="cd-name" id="cd-name"></div>
-        <div class="cd-sub" id="cd-sub"></div>
-        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-red" id="cd-link" href="#" target="_blank" rel="noopener">官方頁面 ↗</a>
-          <button class="btn btn-ghostw" id="cd-all">睇全部賽事</button>
-        </div>
-      </div>
-      <div style="text-align:right">
-        <div class="cd-big fd"><span id="cd-days">–</span><small> 日</small></div>
-        <div class="cd-sub">就截止，快啲報名</div>
-      </div>
-    </div>
     <div class="doors">
       <a class="door" href="/beginner" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">未跑過都唔使驚，慢慢嚟。</div><span class="go">由呢度開始 →</span></a>
       <a class="door" href="/races" data-door="regular"><div class="dt">跑開步，幫我揀場</div><div class="ds">精選排好，撳入去揀。</div><span class="go">睇精選賽事 →</span></a>
-      <a class="door" href="/rankings" data-door="elite"><div class="dt">我追成績</div><div class="ds">排名榜集合，撳入去睇。</div><span class="go">去排名榜 →</span></a>
+      <a class="door" href="/rankings" data-door="elite"><div class="dt">我追成績</div><div class="ds">各場達標線，撳入去計。</div><span class="go">去達標計數機 →</span></a>
     </div>
     <nav class="hero-nav">
       <a href="/races">賽事日曆</a>
       <a href="/deadlines">截止倒數</a>
       <a href="/match">個人篩選</a>
-      <a href="/rankings" class="hn-hot">排名榜<span class="hn-new">新</span></a>
+      <a href="/rankings" class="hn-hot">達標計數機<span class="hn-new">新</span></a>
     </nav>
   </div>
 </header>`;
@@ -173,7 +158,7 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
         <p class="p-note">資料只存喺你部裝置，唔會賣俾任何人。</p>
       </div>
       <div id="p-form-wrap">
-        <p style="font-size:14.5px"><strong>建立你嘅個人檔案</strong> — 填三樣嘢，即刻幫你揀；記低咗，下次唔使再填。</p>
+        <p style="font-size:14.5px"><strong>建立你嘅個人檔案</strong> — 填幾項基本資料，即刻幫你揀；記低咗，下次唔使再填。</p>
         <p class="p-note" style="margin:6px 0 14px">唔使開戶口、唔使留電郵。資料只存喺你部裝置，唔會賣俾任何人。</p>
         <div class="fgrid">
           <div class="fitem"><label>想玩嘅運動</label><select id="p-sport"><option value="any">不限</option></select></div>
@@ -277,11 +262,11 @@ const SEC_HOW = `  <section class="sec" id="sec-how">
     </div>
   </section>`;
 const SEC_RANKINGS = `  <section class="sec" id="sec-rankings">
-    <div class="sec-head"><h2>排名榜</h2><span class="line"></span></div>
-    <p class="sec-sub">名單同成績以原站為準。</p>
+    <div class="sec-head"><h2>達標計數機</h2><span class="line"></span></div>
+    <p class="sec-sub">入返你嘅成績，計同各場達標線差幾多；榜單連結喺下面。</p>
     ${shell.CALC_PANEL}
     <div class="chips" id="rk-sports" style="margin-top:0"></div>
-    <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">排名榜載入緊…</p></div>
+    <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
   </section>`;
 const HUB_SCHKM = `  <section class="sec">
     <div class="sec-head"><h2>焦點專頁</h2><span class="line"></span></div>
@@ -289,6 +274,16 @@ const HUB_SCHKM = `  <section class="sec">
       <span class="t">渣打香港馬拉松 2027 專頁</span><br>
       <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒。</span><br>
       <span class="go">入專頁 →</span>
+    </a>
+    <a class="rk-linkcard" href="/hakone">
+      <span class="t">箱根駅伝 2027 形勢</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。</span><br>
+      <span class="go">睇形勢 →</span>
+    </a>
+    <a class="rk-linkcard" href="/taipei">
+      <span class="t">台北馬拉松 2026 形勢</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。</span><br>
+      <span class="go">睇形勢 →</span>
     </a>
   </section>
 `;
@@ -336,6 +331,6 @@ exports.races = shell.page({ title: 'ALLEZ — 賽事', page: 'races', active: '
 exports.beginner = shell.page({ title: 'ALLEZ — 第一次比賽', page: 'beginner', active: 'beginner', body: SEC_FIRST + '\n' + SEC_HOW });
 exports.match = shell.page({ title: 'ALLEZ — 幫我揀', page: 'match', active: 'match', body: SEC_AI + MATCH_CTA });
 exports.deadlines = shell.page({ title: 'ALLEZ — 截止倒數', page: 'deadlines', active: 'deadlines', body: SEC_COUNTDOWN });
-exports.rankings = shell.page({ title: 'ALLEZ — 排名榜', page: 'rankings', active: 'rankings', body: SEC_RANKINGS });
+exports.rankings = shell.page({ title: 'ALLEZ — 達標計數機', page: 'rankings', active: 'rankings', body: SEC_RANKINGS });
 exports.my = shell.page({ title: 'ALLEZ — 我的清單', page: 'my', active: 'my', body: SEC_MINE });
 exports.calendar = shell.page({ title: 'ALLEZ — 賽事日曆', page: 'calendar', active: 'calendar', body: CAL_SEC });

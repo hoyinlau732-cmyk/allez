@@ -1339,17 +1339,6 @@ function renderCountdown() {
   if (el) el.innerHTML = ups.length ? ups.map(cdRow).join('') : '<div class="empty">暫時冇已公布截止日期嘅賽事。</div>';
   var hubEl = document.getElementById('hub-cd-list');
   if (hubEl) hubEl.innerHTML = ups.slice(0, 3).map(cdRow).join('');
-  // hero countdown = soonest deadline
-  var first = ups[0];
-  var heroCd = document.getElementById('hero-cd');
-  if (first && heroCd) {
-    heroCd.style.display = 'flex';
-    document.getElementById('cd-name').textContent = first.nameZh || first.nameEn || '';
-    document.getElementById('cd-days').textContent = daysTo(first.entryDeadline);
-    document.getElementById('cd-sub').textContent = fmtMDW(first.entryDeadline) + ' 截止 · 比賽日 ' + (first.startDate ? fmtMDW(first.startDate) : '待公佈');
-    var link = document.getElementById('cd-link');
-    if (first.sourceUrl) { link.href = first.sourceUrl; link.setAttribute('data-outbound', first.sourceKey); } else link.style.display = 'none';
-  }
 }
 
 function post(path, body) {
@@ -2042,7 +2031,7 @@ function rkRenderRankings() {
   rkRenderSports();
   var body = document.getElementById('rk-body');
   var boards = (RK && RK.boards ? RK.boards : []).filter(function (b) { return b.sport === RK_SPORT; });
-  if (!boards.length) { body.innerHTML = '<p style="color:var(--dim);font-size:13.5px">呢個運動暫時未有排名榜。</p>'; return; }
+  if (!boards.length) { body.innerHTML = '<p style="color:var(--dim);font-size:13.5px">呢個運動暫時未有榜單連結。</p>'; return; }
   var found = false;
   boards.forEach(function (b) { if (b.id === RK_BOARD) found = true; });
   if (!found) RK_BOARD = boards[0].id;
@@ -2090,7 +2079,7 @@ if (document.getElementById('rk-body')) fetch('/api/rankings').then(function (r)
   rkRenderRankings();
 }).catch(function () {
   var rb = document.getElementById('rk-body');
-  if (rb) rb.innerHTML = '<p style="color:var(--dim);font-size:13.5px">排名榜暫時載入唔到，請遲啲再試。</p>';
+  if (rb) rb.innerHTML = '<p style="color:var(--dim);font-size:13.5px">榜單暫時載入唔到，請遲啲再試。</p>';
 });
 // count a rankings view once per page load, when the section scrolls into view
 try {
@@ -2104,7 +2093,7 @@ try {
 } catch (e) {}`;
 const NAV = [
   ['/races', '賽事', 'races'], ['/calendar', '日曆', 'calendar'], ['/beginner', '新手', 'beginner'],
-  ['/match', '幫我揀', 'match'], ['/deadlines', '倒數', 'deadlines'], ['/rankings', '排名', 'rankings'],
+  ['/match', '幫我揀', 'match'], ['/deadlines', '倒數', 'deadlines'], ['/rankings', '達標計數機', 'rankings'],
   ['/my', '我的清單', 'my']
 ];
 function sitebar(active) {

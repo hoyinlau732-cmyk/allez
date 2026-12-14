@@ -126,6 +126,39 @@ function twAthleteRow(a) {
     + '<div style="font-size:var(--fs-1);color:var(--dim)">個人最佳</div></div></div>' + note + '</div>';
 }
 
+// Post-race one-stop for this page, driven by the same data fields as the
+// race detail pages: races.json's taipei-marathon-2026 entry carries
+// resultsUrl / photosUrl / certUrl (null until the organiser publishes
+// them — expected only after race day, 2026-12-20). The block renders
+// only once the race date has passed AND at least one URL is in the data.
+let TP_RACE = null;
+try {
+  const all = JSON.parse(fs.readFileSync(path.join(__dirname, 'races.json'), 'utf8'));
+  TP_RACE = (all.races || []).find(r => r.sourceKey === 'taipei-marathon-2026') || null;
+} catch (e) { TP_RACE = null; }
+function hkTodayStr() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+function postRaceSection() {
+  const r = TP_RACE;
+  if (!r) return '';
+  const day = r.endDate || r.startDate;
+  if (!day || day >= hkTodayStr()) return '';
+  const links = [];
+  if (r.resultsUrl) links.push(['官方成績', r.resultsUrl]);
+  if (r.photosUrl) links.push(['賽事相片', r.photosUrl]);
+  if (r.certUrl) links.push(['完賽證書', r.certUrl]);
+  if (!links.length) return '';
+  const btns = links.map(l => '<a class="btn btn-line" href="' + esc(l[1]) + '" target="_blank" rel="noopener" style="text-decoration:none">' + l[0] + ' ↗</a>').join('')
+    + '<a class="btn btn-red" href="/race/taipei-marathon-2026?cmt=1" style="text-decoration:none">寫低你嘅參賽後感</a>';
+  return `
+  <section class="sec" id="sec-taipei-postrace">
+    <div class="sec-head"><h2>賽後</h2><span class="line"></span></div>
+    <p class="sec-sub">比賽已經完結 — 成績、相片同證書去返官方度攞。</p>
+    <div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">${btns}</div></div>
+  </section>`;
+}
+
 function buildBody() {
   if (!DATA || !DATA.race) return '';
   const R = DATA.race, CR = DATA.courseRecords || {};
@@ -176,6 +209,20 @@ ${intlSection()}
       <p style="font-size:var(--fs-3);margin:0">台北馬前段穿過市中心，之後上環東高架，約 27 公里喺南港折返，再沿基隆河河濱返到台北田徑場。舊年女子冠軍 Mulu 賽後親口點名：約 25 公里一段嘅起伏最難跑。高架路段加折返，正正落喺全馬嘅體力臨界點上面，舊年男女子組嘅差距都係喺呢一段之後拉開 — 今年睇比賽，盯住 25 公里到折返點呢一段就夠。</p>
     </div>
     <p class="srcline">資料來源：世界田徑總會官方成績（2025）、2026 台北馬拉松競賽規程、中央社、聯合新聞網、麗台運動、Don1Don。國際組邀請名單以大會正式公布為準。</p>
+  </section>
+${postRaceSection()}
+  <section class="sec" id="sec-taipei-more">
+    <div class="sec-head"><h2>其他大賽</h2><span class="line"></span></div>
+    <a class="rk-linkcard" href="/schkm">
+      <span class="t">渣打香港馬拉松 2027 專頁</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒。</span><br>
+      <span class="go">入專頁 →</span>
+    </a>
+    <a class="rk-linkcard" href="/hakone">
+      <span class="t">箱根駅伝 2027 形勢</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。</span><br>
+      <span class="go">睇形勢 →</span>
+    </a>
   </section>`;
 }
 

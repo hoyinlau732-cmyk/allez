@@ -141,6 +141,20 @@ ${COURSE_SECTION}
     <p class="sec-sub">2027 屆公眾抽籤已經喺 ${esc(dlLine)} 截止。留低 email，下屆渣馬有報名消息即刻提你。</p>
     <div id="schkm-remind"></div>
   </section>
+
+  <section class="sec" id="sec-schkm-more">
+    <div class="sec-head"><h2>其他大賽</h2><span class="line"></span></div>
+    <a class="rk-linkcard" href="/hakone">
+      <span class="t">箱根駅伝 2027 形勢</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。</span><br>
+      <span class="go">睇形勢 →</span>
+    </a>
+    <a class="rk-linkcard" href="/taipei">
+      <span class="t">台北馬拉松 2026 形勢</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。</span><br>
+      <span class="go">睇形勢 →</span>
+    </a>
+  </section>
 `;
 
 let html = shell.page({

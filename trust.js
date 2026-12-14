@@ -39,7 +39,7 @@ ${SHELL.sitebar('')}
     <nav class="hero-nav">
       <a href="/">← 返回首頁</a>
       <a href="/races">賽事日曆</a>
-      <a href="/rankings">排名榜</a>
+      <a href="/rankings">達標計數機</a>
     </nav>
   </div>
 </header>
@@ -51,7 +51,7 @@ ${SHELL.sitebar('')}
       <div class="howcard"><h3>只用官方來源</h3><p>每場賽事嘅日期、地點、費用、截止日期同報名方法，都係嚟自主辦單位嘅官方頁面。每張賽事卡底部都有來源連結，你可以自己撳入去對。</p></div>
       <div class="howcard"><h3>每星期重新核對</h3><p>成個賽事庫每星期一自動重新核對一次，再加人手抽查。主辦方改咗日期或者費用，我哋即刻跟住改。</p></div>
       <div class="howcard"><h3>未公布就寫未公布</h3><p>官方未公布嘅欄位，我哋會如實標明「待公佈」，唔會估、唔會作。費用係外幣嘅，我哋會列埋港幣估算同匯率日期，估算還估算，唔會扮官方數字。</p></div>
-      <div class="howcard"><h3>排名只做連結</h3><p>排名榜嘅名單同成績屬於原作者同官方機構。我哋只做整理同連結，撳入去就去返原站睇原文，唔會將人哋嘅名單搬過嚟當自己嘅。</p></div>
+      <div class="howcard"><h3>排名只做連結</h3><p>各榜單嘅名單同成績屬於原作者同官方機構。我哋只做整理同連結，撳入去就去返原站睇原文，唔會將人哋嘅名單搬過嚟當自己嘅。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
       <p style="font-size:15px"><strong>發現資料有錯？</strong>DM 我哋 IG <a href="https://instagram.com/allez.sport" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">@allez.sport</a>，講明邊場賽事、邊個欄位。核實後即改，並記入下面嘅更正記錄。</p>

@@ -39,7 +39,7 @@ ${SHELL.sitebar('')}
     <nav class="hero-nav">
       <a href="/">← 返回首頁</a>
       <a href="/races">賽事日曆</a>
-      <a href="/rankings">排名榜</a>
+      <a href="/rankings">達標計數機</a>
     </nav>
   </div>
 </header>
