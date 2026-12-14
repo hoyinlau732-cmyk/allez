@@ -1,0 +1,162 @@
+// ALLEZ — 第103回箱根駅伝 數據頁, served by server.js at /hakone.
+// Data: hakone-entries.json — the official team entry list published by
+// 関東学生陸上競技連盟 on 2026-12-10 (21 teams × 16 runners), digested
+// into our own format. Strength table = OUR calculation: each team's
+// 10 fastest 10000m PBs averaged (the official PDF's printed averages
+// contain misprints for four teams — 中央 / 専修 / 山梨学院 / 日本体育 —
+// the calculated values are used, per team-strength.md).
+//
+// Copy rules for this page (Lau, 2026-12-14): public, fluent Cantonese
+// only; no betting language （勝率 / 貼士 / 預測邊隊贏） — the table is
+// 成績數據， framed as reference; no photos or logos; no internal or
+// data-pipeline wording.
+const fs = require('fs');
+const path = require('path');
+const shell = require('./shell');
+
+let DATA = null;
+try { DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'hakone-entries.json'), 'utf8')); } catch (e) { DATA = null; }
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function toSec(t) {
+  if (!t) return null;
+  const p = String(t).split(':');
+  if (p.length === 2) return (+p[0]) * 60 + (+p[1]);
+  if (p.length === 3) return (+p[0]) * 3600 + (+p[1]) * 60 + (+p[2]);
+  return null;
+}
+function fmtAvg(s) {
+  const m = Math.floor(s / 60);
+  const r = s - m * 60;
+  return m + ':' + r.toFixed(2).padStart(5, '0');
+}
+
+// Traditional-Chinese renderings of the team names (Japanese shinjitai
+// converted for Hong Kong readers); the original name is shown alongside.
+const TC_NAME = {
+  '青山学院大学': '青山學院大學',
+  '國學院大學': '國學院大學',
+  '順天堂大学': '順天堂大學',
+  '早稲田大学': '早稻田大學',
+  '中央大学': '中央大學',
+  '駒澤大学': '駒澤大學',
+  '城西大学': '城西大學',
+  '創価大学': '創價大學',
+  '帝京大学': '帝京大學',
+  '日本大学': '日本大學',
+  '東洋大学': '東洋大學',
+  '中央学院大学': '中央學院大學',
+  '東海大学': '東海大學',
+  '専修大学': '專修大學',
+  '東京農業大学': '東京農業大學',
+  '山梨学院大学': '山梨學院大學',
+  '大東文化大学': '大東文化大學',
+  '神奈川大学': '神奈川大學',
+  '日本体育大学': '日本體育大學',
+  '法政大学': '法政大學',
+  '関東学生連合チーム': '關東學生連合隊'
+};
+const tcName = t => TC_NAME[t] || t;
+
+function qualLabel(team) {
+  if (team.previous_edition_overall_place) return '種子隊 · 上屆第 ' + team.previous_edition_overall_place + ' 名';
+  const m = String(team.qualification || '').match(/予選会(\d+)位/);
+  if (m) return '預選會第 ' + m[1] + ' 名晉級';
+  return '學生連合隊';
+}
+
+function teamStats(team) {
+  const rs = (DATA.runners || []).filter(r => r.team_no === team.team_no);
+  const with10 = rs.filter(r => r.pb_10000m).sort((a, b) => toSec(a.pb_10000m) - toSec(b.pb_10000m));
+  const top10 = with10.slice(0, 10);
+  const avg = top10.length ? top10.reduce((a, r) => a + toSec(r.pb_10000m), 0) / top10.length : null;
+  const no10 = rs.filter(r => !r.pb_10000m)
+    .sort((a, b) => (toSec(a.pb_5000m) || 1e9) - (toSec(b.pb_5000m) || 1e9));
+  return { team, runners: rs, ordered: with10.concat(no10), with10, avg, fastest: with10[0] || null };
+}
+
+const WD = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+function fmtDate(iso) {
+  const p = String(iso).slice(0, 10).split('-');
+  const wd = WD[new Date(iso + 'T12:00:00').getDay()];
+  return Number(p[0]) + ' 年 ' + Number(p[1]) + ' 月 ' + Number(p[2]) + ' 日（' + wd + '）';
+}
+
+function buildBody() {
+  if (!DATA || !Array.isArray(DATA.teams)) return '';
+  const stats = DATA.teams.map(teamStats).sort((a, b) => (a.avg || 1e9) - (b.avg || 1e9));
+
+  // --- strength table rows ---
+  const strengthRows = stats.map((s, i) => {
+    const f = s.fastest;
+    return '<div style="display:flex;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--border)">'
+      + '<div style="min-width:26px;text-align:center;font-weight:800;font-size:var(--fs-4);color:var(--brand-text)">' + (i + 1) + '</div>'
+      + '<div style="flex:1;min-width:0">'
+      + '<div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><strong style="font-size:var(--fs-3)">' + esc(tcName(s.team.team)) + '</strong>'
+      + '<span style="font-size:var(--fs-1);color:var(--dim)">' + esc(s.team.team) + '</span>'
+      + '<span class="dchip">' + esc(qualLabel(s.team)) + '</span></div>'
+      + (f ? '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">最快跑手：' + esc(f.name_kanji) + '（' + esc(f.pb_10000m) + '）</div>' : '')
+      + '</div>'
+      + '<div style="text-align:right"><div style="font-weight:800;font-size:var(--fs-4)">' + fmtAvg(s.avg) + '</div>'
+      + '<div style="font-size:var(--fs-1);color:var(--dim)">上位 10 人平均</div></div>'
+      + '</div>';
+  }).join('');
+
+  // --- per-team runner lists ---
+  const teamBlocks = stats.map((s, i) => {
+    const rows = s.ordered.map(r => {
+      const cap = r.captain ? ' <span class="dchip">主將</span>' : '';
+      const uni = (r.university && r.university !== s.team.team)
+        ? '<span style="font-size:var(--fs-1);color:var(--dim)">（' + esc(tcName(r.university)) + '）</span>' : '';
+      return '<div style="display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--border)">'
+        + '<div style="flex:1;min-width:0"><strong style="font-size:var(--fs-2)">' + esc(r.name_kanji) + '</strong>' + cap + uni
+        + '<span style="font-size:var(--fs-1);color:var(--dim)"> · ' + esc(r.grade) + ' 年生</span></div>'
+        + '<div style="font-size:var(--fs-2);white-space:nowrap">10000m <strong>' + esc(r.pb_10000m || '—') + '</strong></div>'
+        + '<div style="font-size:var(--fs-2);white-space:nowrap;color:var(--dim)">半馬 ' + esc(r.pb_half_marathon || '—') + '</div>'
+        + '</div>';
+    }).join('');
+    const capLine = s.team.captain
+      ? '<p style="font-size:var(--fs-2);color:var(--dim);margin:0 0 4px">主將：' + esc(s.team.captain) + ' · 報名名單 16 人，按 10000m 成績排序（未有 10000m 紀錄者排在最後）。</p>'
+      : '<p style="font-size:var(--fs-2);color:var(--dim);margin:0 0 4px">報名名單 16 人，按 10000m 成績排序（未有 10000m 紀錄者排在最後）。</p>';
+    return '<details style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:10px;background:var(--surface)">'
+      + '<summary style="cursor:pointer;font-size:var(--fs-3)"><strong>' + (i + 1) + '. ' + esc(tcName(s.team.team)) + '</strong>'
+      + ' <span style="font-size:var(--fs-2);color:var(--dim)">上位 10 人平均 ' + fmtAvg(s.avg) + ' · ' + esc(qualLabel(s.team)) + '</span></summary>'
+      + '<div style="margin-top:8px">' + capLine + rows + '</div></details>';
+  }).join('');
+
+  const d1 = DATA.race_dates && DATA.race_dates[0] ? fmtDate(DATA.race_dates[0]) : '2027 年 1 月 2 日';
+  const d2 = DATA.race_dates && DATA.race_dates[1] ? fmtDate(DATA.race_dates[1]) : '2027 年 1 月 3 日';
+
+  return `
+  <section class="sec" style="margin-top:26px">
+    <div class="sec-head"><h2>第 103 回箱根駅伝</h2><span class="line"></span></div>
+    <p class="sec-sub">${d1} 往路 · ${d2} 復路</p>
+    <div class="panel">
+      <p style="font-size:var(--fs-3);margin:0">箱根駅伝係日本最具代表性嘅大學長跑接力賽，每年新年舉行。21 支大學隊伍由東京大手町出發，跑入箱根蘆之湖再折返，全程約 217 公里，分成 10 個區間，每隊派 10 名跑手，一人跑一區，將一條叫「襷」嘅布帶傳落去。第一日跑往路（頭 5 區），第二日跑復路（尾 5 區），兩日總時間最快嗰隊勝出。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-hakone-strength">
+    <div class="sec-head"><h2>戰力表</h2><span class="line"></span></div>
+    <p class="sec-sub">戰力點計：將每隊 10000 米個人最佳成績（PB）最快嗰 10 名跑手嘅時間計平均 — 平均越快，代表主力陣容越整齊。以下係大會公佈名單上嘅成績整理，俾大家賽前參考各隊底子。</p>
+    <div class="panel">
+      ${strengthRows}
+      <p style="font-size:var(--fs-2);color:var(--dim);margin:10px 0 0">留意早稻田大學排喺第 21 位：隊中有 3 名一年生仲未有 10000 米紀錄 — 包括 5000 米跑出 13 分 20 秒 35 嘅増子陽太 — 呢張表計唔到佢哋，平均數因而偏低，未完全反映成隊實力。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-hakone-teams">
+    <div class="sec-head"><h2>各隊名單</h2><span class="line"></span></div>
+    <p class="sec-sub">21 隊、每隊 16 名報名跑手，連學年、10000 米同半馬個人最佳成績。撳開一隊就睇到成隊名單；邊 10 人正選跑邊個區間，大會將於 12 月 29 日公佈。</p>
+    ${teamBlocks}
+    <p class="srcline">名單來源：関東学生陸上競技連盟官方公佈（2026-12-10）。</p>
+  </section>`;
+}
+
+const html = shell.page({
+  title: 'ALLEZ — 第103回箱根駅伝｜戰力表・全名單',
+  page: 'hakone',
+  active: 'races',
+  body: buildBody()
+});
+module.exports = html;
