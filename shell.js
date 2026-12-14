@@ -3,22 +3,44 @@
 // single-file page.js in the 2026-12-13 multi-page restructure. partners.js
 // and trust.js lift the <style> block from page.js, which re-exports the hub
 // page built from this shell, so the design cannot drift apart.
-const CSS = `  :root {
-    --bg: #f2f4f0; --surface: #ffffff; --surface-alt: #e9ece5;
-    --text: #171a16; --dim: #545b52;
-    --border: #d8dcd2; --border-strong: #b9beb0;
-    --accent: #d92323; --accent-soft: #fbe9e9; --accent-bright: #ff6b64; --on-accent: #ffffff;
-    --ink: #10130e; --on-ink: #f5f7f1;
+const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) ----------
+     One spacing scale, one type scale, a brand-red scale, a warm-grey
+     neutral scale, and semantic colours kept separate from the brand.
+     Legacy names (--bg/--surface/--accent/…) alias the tokens so every
+     component — including partners/trust, which lift this stylesheet —
+     stays on the system. Text pairs verified WCAG AA (>= 4.5:1). */
+  :root {
+    /* spacing scale */
+    --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+    /* type scale */
+    --fs-1: 12px; --fs-2: 13.5px; --fs-3: 15px; --fs-4: 18px; --fs-5: 24px; --fs-6: 30px;
+    /* brand red scale (identity: base #d92323) */
+    --brand: #d92323; --brand-hover: #b01e1e; --brand-text: #b01e1e; --brand-tint: #fbe9e9; --brand-bright: #ff6b64; --on-brand: #ffffff;
+    /* warm-grey neutral scale (#f2f4f0 / #10130e lineage; no pure black/white) */
+    --n-100: #f2f4f0; --n-50: #fcfcfa; --n-200: #e9ece5; --n-300: #d8dcd2; --n-400: #b9beb0; --n-600: #545b52; --n-900: #171a16; --n-950: #10130e; --on-ink: #f5f7f1;
+    /* semantic colours — separate from brand */
+    --warn: #e8590c; --warn-strong: #c2410c; --warn-text: #c2410c; /* deep-orange warning family; #e8590c is accents/bars only (white text on it fails AA), chips use the darker shade, text uses --warn-text */
+    --amber: #e8a13a; --amber-text: #231600;
+    --ok: #15803d; --ok-bg: #e2f4e5; --ok-text: #14702e;
+    /* legacy aliases */
+    --bg: var(--n-100); --surface: var(--n-50); --surface-alt: var(--n-200);
+    --text: var(--n-900); --dim: var(--n-600);
+    --border: var(--n-300); --border-strong: var(--n-400);
+    --accent: var(--brand); --accent-soft: var(--brand-tint); --accent-bright: var(--brand-bright); --on-accent: var(--on-brand);
+    --ink: var(--n-950);
     --radius: 12px;
     --shadow-card: 0 1px 2px rgba(16,19,14,.05), 0 8px 24px -16px rgba(16,19,14,.25);
     --shadow-pop: 0 2px 4px rgba(16,19,14,.06), 0 16px 40px -16px rgba(16,19,14,.35);
   }
   @media (prefers-color-scheme: dark) {
     :root {
+      --brand: #ff5147; --brand-hover: #ff6b64; --brand-text: #ff8a80; --brand-tint: #3d1d1b; --brand-bright: #ff6b64;
+      --warn: #f0762a; --warn-strong: #c2410c; --warn-text: #f0762a;
+      --ok-bg: #17351d; --ok-text: #7ed492;
       --bg: #131511; --surface: #1f211d; --surface-alt: #2b2d27;
       --text: #f2f3ed; --dim: #a9aea1;
       --border: #3b3e36; --border-strong: #4a4d43;
-      --accent: #ff5147; --accent-soft: #3d1d1b; --accent-bright: #ff6b64;
+      --accent: var(--brand); --accent-soft: var(--brand-tint); --accent-bright: var(--brand-bright);
       --ink: #f2f3ed; --on-ink: #14160f;
     }
   }
@@ -79,12 +101,15 @@ const CSS = `  :root {
   @media (min-width: 640px) { .cd-big { font-size: 96px; } }
   .cd-big small { font-size: 28px; font-weight: 800; }
   .btn { cursor: pointer; border: none; border-radius: 999px; font-family: inherit; font-weight: 700; display: inline-block; text-decoration: none; }
-  .btn-red { background: var(--accent); color: var(--on-accent); padding: 11px 20px; font-size: 14.5px; }
+  .btn-red { background: var(--brand); color: var(--on-brand); padding: 11px 20px; font-size: 14.5px; }
+  .btn-red:hover { background: var(--brand-hover); }
   .btn-red:disabled { opacity: .55; cursor: wait; }
   .btn-ghostw { background: transparent; color: inherit; border: 1px solid rgba(127,127,127,.5); padding: 10px 18px; font-size: 14.5px; }
   .btn-ink { background: var(--ink); color: var(--on-ink); padding: 8px 16px; font-size: 13.5px; }
   .btn-line { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); padding: 8px 16px; font-size: 13.5px; }
   .btn-line:disabled { opacity: .55; cursor: wait; }
+  .btn-ok { background: var(--ok); color: #fff; padding: 8px 16px; font-size: 13.5px; }
+  .btn-ok:hover { filter: brightness(1.08); }
   .btn-pkg { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); padding: 8px 16px; font-size: 13.5px; }
 
   /* ---------- checked line ---------- */
@@ -96,7 +121,7 @@ const CSS = `  :root {
   .tb-title { font-weight: 900; font-size: 15px; display: flex; align-items: center; gap: 7px; }
   .tb-title .bar { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); display: inline-block; }
   .tb-count { color: var(--dim); font-size: 13.5px; }
-  .tb-clear { margin-left: auto; background: none; border: none; color: var(--accent); font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; display: none; }
+  .tb-clear { margin-left: auto; background: none; border: none; color: var(--brand-text); font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; display: none; }
   #tb-toggle { display: none; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; }
   .tb-badge { display: none; background: var(--accent); color: var(--on-accent); border-radius: 999px; font-size: 11px; font-weight: 800; min-width: 18px; height: 18px; padding: 0 5px; align-items: center; justify-content: center; }
   @media (max-width: 760px) {
@@ -132,46 +157,48 @@ const CSS = `  :root {
   .rk-attr { border: 1px solid var(--accent); background: var(--accent-soft); border-radius: var(--radius); padding: 12px 16px; font-size: 13.5px; margin-bottom: 14px; }
   .rk-linkcard { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 18px 20px; text-decoration: none; color: var(--text); margin-bottom: 12px; }
   .rk-linkcard .t { font-weight: 900; font-size: 16px; }
-  .rk-linkcard .go { color: var(--accent); font-weight: 800; font-size: 13px; margin-top: 6px; display: inline-block; }
+  .rk-linkcard .go { color: var(--brand-text); font-weight: 800; font-size: 13px; margin-top: 6px; display: inline-block; }
 
   /* ---------- sections ---------- */
-  .sec { margin-top: 40px; }
-  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .sec { margin-top: var(--sp-10); }
+  .sec-head { display: flex; align-items: baseline; gap: var(--sp-3); margin-bottom: 6px; }
   .sec-no { color: var(--accent); font-weight: 900; font-size: 22px; }
-  .sec-head h2 { font-size: 24px; font-weight: 900; }
+  .sec-head h2 { font-size: var(--fs-5); font-weight: 900; }
   .sec-head .line { flex: 1; border-top: 1px solid var(--border); transform: translateY(-4px); }
-  .sec-sub { color: var(--dim); font-size: 13.5px; margin-bottom: 16px; max-width: 720px; }
+  .sec-sub { color: var(--dim); font-size: var(--fs-2); margin-bottom: var(--sp-4); max-width: 720px; }
 
   /* ---------- race cards ---------- */
   .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
   @media (min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr; } }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 20px; display: flex; gap: 16px; }
-  @media (min-width: 640px) { .card { padding: 24px; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: var(--sp-5); display: flex; gap: var(--sp-4); }
+  @media (min-width: 640px) { .card { padding: var(--sp-6); } }
   @media (min-width: 1024px) { .card:hover { box-shadow: var(--shadow-pop); } }
   .datebox { flex: 0 0 56px; width: 56px; border-radius: 10px; text-align: center; padding: 10px 2px 8px; height: fit-content; }
   .datebox .d { font-size: 30px; font-weight: 900; line-height: 1; }
   .datebox .m { font-size: 12px; font-weight: 800; margin-top: 3px; }
   .datebox.tbc { font-size: 12px; font-weight: 800; line-height: 1.5; padding: 12px 4px; }
   .card-main { flex: 1; min-width: 0; }
-  .card h3 { font-size: 18px; font-weight: 900; line-height: 1.35; }
-  .card .en { color: var(--dim); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 9px 0 4px; }
-  .badge { font-size: 11.5px; font-weight: 800; padding: 2.5px 9px; border-radius: 999px; white-space: nowrap; }
+  .card h3 { font-size: var(--fs-4); font-weight: 900; line-height: 1.35; }
+  .card .en { color: var(--dim); font-size: var(--fs-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* badges / chips share one baseline style: --fs-1, same padding + pill */
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 9px 0 4px; align-items: center; }
+  .badge { font-size: var(--fs-1); font-weight: 800; padding: 2px 9px; border-radius: 999px; white-space: nowrap; line-height: 1.5; }
   .badge-sport { color: #fff; }
   .badge-region { border: 1px solid var(--border-strong); color: var(--dim); }
   .badge-type { background: var(--surface-alt); color: var(--dim); }
-  .b-open { background: #e2f4e5; color: #14702e; }
+  .b-open { background: var(--ok-bg); color: var(--ok-text); }
+  .b-ok { background: var(--ok-bg); color: var(--ok-text); }
   .b-closed { background: var(--surface-alt); color: var(--dim); }
   .b-tbc { background: #fdf0d3; color: #8a5f00; }
-  @media (prefers-color-scheme: dark) { .b-open { background: #17351d; color: #7ed492; } .b-tbc { background: #3d2f08; color: #f0c75e; } }
+  @media (prefers-color-scheme: dark) { .b-tbc { background: #3d2f08; color: #f0c75e; } }
   .fields { margin-top: 6px; }
-  .field { display: flex; gap: 10px; font-size: 13.5px; padding: 6px 0; border-top: 1px solid var(--border); }
+  .field { display: flex; gap: 10px; font-size: var(--fs-2); padding: 6px 0; border-top: 1px solid var(--border); }
   .field:first-child { border-top: none; }
-  .field .k { flex: 0 0 48px; color: var(--dim); font-size: 12.5px; padding-top: 1px; }
+  .field .k { flex: 0 0 48px; color: var(--dim); font-size: var(--fs-1); padding-top: 1px; }
   .field .v { flex: 1; min-width: 0; }
-  .urgent { color: var(--accent); font-weight: 800; }
-  .fromnow { color: var(--accent); font-weight: 700; }
-  .cert { margin-top: 8px; font-size: 11px; line-height: 1.65; color: var(--dim); }
+  .urgent { color: var(--warn-text); font-weight: 800; }
+  .fromnow { color: var(--dim); font-weight: 700; }
+  .cert { margin-top: 8px; font-size: var(--fs-1); line-height: 1.65; color: var(--dim); }
   .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
   .guide { display: none; background: var(--surface-alt); border-radius: 10px; padding: 13px 15px; font-size: 13.5px; margin-top: 12px; }
   .guide ol { margin-left: 18px; }
@@ -222,6 +249,33 @@ const CSS = `  :root {
   .grid.compact .cert { display: none; }
   .grid.compact .card-actions { margin-top: 8px; }
 
+  /* ---------- slim list cards (RUNNET-style discipline, 2026-12-14) ----------
+     List contexts render .card.slim: date box, name, status + deadline
+     chips, at most 2 key facts, 2 primary actions — nothing else. Heavy
+     content lives on /race/<key>. Uniform heights come from the grid
+     stretch + a clamped 2-line title + actions pinned to the bottom. */
+  .card.slim { height: 100%; }
+  .slim .card-main { display: flex; flex-direction: column; }
+  .slim h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em; }
+  .slim h3 a { color: inherit; text-decoration: none; }
+  .slim h3 a:hover { color: var(--brand-text); }
+  .slim .badges { margin: var(--sp-2) 0 0; }
+  .s-facts { margin-top: var(--sp-2); display: flex; flex-direction: column; gap: 2px; }
+  .s-fact { font-size: var(--fs-2); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slim .card-actions { margin-top: auto; padding-top: var(--sp-3); }
+  .grid.compact .slim h3 { min-height: 0; -webkit-line-clamp: 1; }
+  .grid.compact .slim .s-fee { display: none; }
+  .grid.compact .slim .card-actions { padding-top: var(--sp-2); }
+
+  /* ---------- home type tiles + region entries ---------- */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); }
+  @media (min-width: 768px) { .tiles { grid-template-columns: repeat(6, 1fr); } }
+  .tile { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: var(--sp-4) var(--sp-2); text-align: center; text-decoration: none; color: var(--text); }
+  .tile .tt { font-size: var(--fs-3); font-weight: 900; display: block; }
+  .tile .ts { font-size: var(--fs-1); color: var(--dim); display: block; margin-top: 2px; }
+  .tile:active { background: var(--surface-alt); }
+  a.chip { text-decoration: none; }
+
   /* ---------- countdown section ---------- */
   .cd-list { display: flex; flex-direction: column; gap: 8px; }
   .cd-row { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; align-items: stretch; overflow: hidden; }
@@ -249,7 +303,7 @@ const CSS = `  :root {
   .p-note { color: var(--dim); font-size: 12.5px; margin-top: 10px; }
   .p-summary { background: var(--surface-alt); border-radius: 10px; padding: 13px 15px; font-size: 13.5px; }
   .p-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-  .p-more-toggle { background: none; border: none; color: var(--accent); font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; padding: 0; margin-top: 14px; }
+  .p-more-toggle { background: none; border: none; color: var(--brand-text); font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; padding: 0; margin-top: 14px; }
   .exp-toggle { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 
   /* ---------- how to enter ---------- */
@@ -268,12 +322,13 @@ const CSS = `  :root {
   .empty { color: var(--dim); text-align: center; padding: 34px 0; font-size: 14px; }
 
   /* ---------- source line / fx / deep fields ---------- */
-  .srcline { margin-top: 10px; font-size: 11.5px; color: var(--dim); border-top: 1px solid var(--border); padding-top: 8px; }
+  .srcline { margin-top: 10px; font-size: var(--fs-1); color: var(--dim); border-top: 1px solid var(--border); padding-top: 8px; }
   .srcline a { color: var(--dim); font-weight: 700; }
-  .dlchip { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 1px 9px; border: 1px solid var(--border); color: var(--dim); vertical-align: 1px; }
-  .dlchip.dl-red { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .dlchip.dl-amber { background: #e8a13a; border-color: #e8a13a; color: #231600; }
-  .dlchip.dl-grey { background: var(--surface-alt); color: var(--dim); }
+  /* deadline chips: semantic warning family only — brand red never appears here */
+  .dlchip { display: inline-block; font-size: var(--fs-1); font-weight: 700; border-radius: 999px; padding: 2px 9px; line-height: 1.5; border: 1px solid var(--border-strong); color: var(--dim); vertical-align: 1px; }
+  .dlchip.dl-warn { background: var(--warn-strong); border-color: var(--warn-strong); color: #fff; }
+  .dlchip.dl-amber { background: var(--amber); border-color: var(--amber); color: var(--amber-text); }
+  .dlchip.dl-grey { background: var(--surface-alt); border-color: var(--border); color: var(--dim); }
   .dlchip.dl-tbc { background: transparent; }
   .subpick { display: flex; gap: 2px; align-items: center; margin-top: 4px; }
   .subpick .lbl { font-size: 12.5px; color: var(--dim); margin-right: 4px; min-width: 34px; }
@@ -300,10 +355,10 @@ const CSS = `  :root {
     #stickybar .btn-line { color: var(--on-ink); border-color: var(--on-ink); }
   }
   .lastyear { margin-top: 4px; }
-  .fx { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+  .fx { font-size: var(--fs-1); color: var(--dim); font-weight: 700; display: block; }
   .deepbox { margin-top: 10px; border: 1px dashed var(--border-strong); border-radius: 10px; padding: 4px 12px 8px; }
-  .deepbox .dt2 { font-size: 12px; font-weight: 800; color: var(--dim); letter-spacing: 1px; margin-top: 6px; }
-  .deepbox .dsrc { font-size: 11.5px; color: var(--dim); margin-top: 6px; }
+  .deepbox .dt2 { font-size: var(--fs-1); font-weight: 800; color: var(--dim); letter-spacing: 1px; margin-top: 6px; }
+  .deepbox .dsrc { font-size: var(--fs-1); color: var(--dim); margin-top: 6px; }
   .deepbox .dsrc a { color: var(--dim); font-weight: 700; }
   .grid.compact .srcline, .grid.compact .deepbox { display: none; }
 
@@ -329,7 +384,7 @@ const CSS = `  :root {
   .bq { margin-top: 14px; }
   .bq-q { font-size: 14.5px; font-weight: 800; }
   .bq .chips { margin-top: 6px; }
-  .bq-note { font-size: 13.5px; color: var(--accent); font-weight: 700; margin-top: 12px; }
+  .bq-note { font-size: 13.5px; color: var(--brand-text); font-weight: 700; margin-top: 12px; }
   .timerow { display: flex; gap: 6px; }
   .timerow input { flex: 1; min-width: 0; }
   /* ---------- site bar (multi-page nav) ---------- */
@@ -345,7 +400,7 @@ const CSS = `  :root {
   /* ---------- card detail (progressive disclosure) ---------- */
   .detail { display: none; }
   .dchips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-  .dchip { font-size: 11.5px; font-weight: 800; background: var(--surface-alt); color: var(--dim); border-radius: 999px; padding: 2px 9px; }
+  .dchip { font-size: var(--fs-1); font-weight: 800; background: var(--surface-alt); color: var(--dim); border-radius: 999px; padding: 2px 9px; line-height: 1.5; }
   .card-stars { margin-top: 8px; font-size: 13px; color: var(--dim); }
   .card-stars:empty { display: none; }
   .card-stars .stars { color: #e8a33d; letter-spacing: 1px; }
@@ -359,10 +414,10 @@ const CSS = `  :root {
   .cal-cell.empty { background: transparent; border: none; cursor: default; min-height: 0; }
   .cal-cell.today { border-color: var(--accent); border-width: 2px; }
   .cal-dnum { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 4px; }
-  .cal-dl { background: var(--accent); color: #fff; border-radius: 50%; width: 14px; height: 14px; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; }
+  .cal-dl { background: var(--warn-strong); color: #fff; border-radius: 50%; width: 14px; height: 14px; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; }
   .cal-chip { display: block; font-size: 10px; line-height: 1.3; border-radius: 4px; padding: 1px 4px; margin-top: 3px; background: var(--surface-alt); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cal-chip.ent { background: var(--accent); color: #fff; font-weight: 800; }
-  .cal-chip.want { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 800; padding: 0 3px; }
+  .cal-chip.ent { background: var(--ok); color: #fff; font-weight: 800; }
+  .cal-chip.want { background: transparent; border: 1.5px solid var(--ok-text); color: var(--ok-text); font-weight: 800; padding: 0 3px; }
   .cal-chip.match { box-shadow: inset 0 0 0 2px #e8a33d; font-weight: 800; }
   .cal-more { font-size: 10px; color: var(--dim); font-weight: 800; }
   @media (max-width: 480px) { .cal-cell { min-height: 54px; padding: 3px; } .cal-chip { font-size: 9px; } }
@@ -530,7 +585,7 @@ function dlChip(r) {
   if (!r.entryDeadline) return '<span class="dlchip dl-tbc">截止：待公佈</span>';
   var d = daysTo(r.entryDeadline);
   if (r.entryStatus === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + esc(r.entryDeadline) + '</span>';
-  if (d !== null && d <= 7) return '<span class="dlchip dl-red">仲有 ' + d + ' 日截止</span>';
+  if (d !== null && d <= 7) return '<span class="dlchip dl-warn">仲有 ' + d + ' 日截止</span>';
   var now = new Date(); var dl = new Date(r.entryDeadline + 'T12:00:00');
   if (!isNaN(dl) && dl.getFullYear() === now.getFullYear() && dl.getMonth() === now.getMonth()) return '<span class="dlchip dl-amber">今個月截止 · ' + esc(r.entryDeadline) + '</span>';
   return '<span class="dlchip">截止 ' + esc(r.entryDeadline) + '</span>';
@@ -577,7 +632,7 @@ function card(r) {
   var key = esc(r.sourceKey);
   var lst = listState(r.sourceKey);
   var wantOn = !!(lst && lst.st === 'want'), entOn = !!(lst && lst.st === 'entered');
-  if (entOn) { badges += '<span class="badge" style="background:var(--accent);color:#fff">你報咗</span>'; if (dd !== null && dd > 0) dateTxt += ' <span class="fromnow">· 你報咗，仲有 ' + dd + ' 日</span>'; }
+  if (entOn) { badges += '<span class="badge b-ok">你報咗</span>'; if (dd !== null && dd > 0) dateTxt += ' <span class="fromnow">· 你報咗，仲有 ' + dd + ' 日</span>'; }
   else if (wantOn) badges += '<span class="badge b-tbc">我想報</span>';
   var fx = fxLine(r);
   var distChips = (r._dist && r._dist.length) ? '<div class="dchips">' + r._dist.map(function (b) { return '<span class="dchip">' + (DIST_LABEL[b] || b) + '</span>'; }).join('') + '</div>' : '';
@@ -641,14 +696,54 @@ function card(r) {
     + '<button class="btn btn-ink" data-guide="' + key + '">教我點報名</button>'
     + '<button class="btn btn-line" data-asktoggle="' + key + '">問吓我哋</button>'
     + '<button class="btn btn-line" data-cmttoggle="' + key + '">參賽後感</button>'
-    + '<button class="btn ' + (wantOn ? 'btn-red' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 我想報' : '我想報') + '</button>'
-    + '<button class="btn ' + (entOn ? 'btn-red' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 我報咗' : '我報咗') + '</button>'
+    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 我想報' : '我想報') + '</button>'
+    + '<button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 我報咗' : '我報咗') + '</button>'
     + '<button class="btn btn-line" data-share="' + key + '">分享</button>'
     + (r.sourceKey === 'schkm-2027' ? '<a class="btn btn-red" href="/schkm" style="text-decoration:none">渣馬專頁 →</a>' : '')
     + (r.region && r.region !== 'hong_kong' ? '<a class="btn btn-pkg" href="https://sportiversehk.com" target="_blank" rel="noopener" data-pkg="' + key + '">參賽 Package：名額＋酒店＋訓練 ↗</a>' : '')
     + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '">官方詳情 ↗</a>' : '')
     + '</div>'
     + prompt
+    + '</div></div>';
+}
+
+/* Slim list card — the only card shape used in list contexts (home
+   sections, /races, /my). Shows date box, name, status + deadline chips,
+   at most 2 key facts and the 2 primary actions; everything heavy lives
+   on the /race/<key> detail page (full card). Binding is shared with the
+   full card via bindCardButtons ([data-want] / [data-outbound]). */
+function cardSlim(r) {
+  var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
+  var db = '';
+  if (r.startDate) {
+    var p = r.startDate.split('-');
+    db = '<div class="datebox" style="background:' + hexA(col, 0.13) + ';color:' + col + '"><div class="d fd">' + Number(p[2]) + '</div><div class="m">' + Number(p[1]) + ' 月</div></div>';
+  } else {
+    db = '<div class="datebox tbc" style="background:' + hexA(col, 0.13) + ';color:' + col + '">賽期<br>待公佈</div>';
+  }
+  var key = esc(r.sourceKey);
+  var lst = listState(r.sourceKey);
+  var wantOn = !!(lst && lst.st === 'want'), entOn = !!(lst && lst.st === 'entered');
+  var badges = statusBadge(r) + dlChip(r)
+    + (entOn ? '<span class="badge b-ok">你報咗</span>' : (wantOn ? '<span class="badge b-tbc">我想報</span>' : ''));
+  var fact1 = (r._dist && r._dist.length)
+    ? r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join('・')
+    : ((SPORT_ZH[r.sport] || '') + (r.region ? ' · ' + (REGION_ZH[r.region] || '') : ''));
+  var fxTxt = fxLine(r).replace(/<[^>]+>/g, '');
+  var fact2 = r.feeNote ? esc(r.feeNote) + (fxTxt ? esc(' · ' + fxTxt) : '') : (r.venue ? esc(r.venue) : '');
+  return '<div class="card slim" id="card-' + key + '">' + db + '<div class="card-main">'
+    + '<h3><a href="/race/' + key + '">' + esc(r.nameZh || r.nameEn || '') + '</a></h3>'
+    + '<div class="badges">' + badges + '</div>'
+    + '<div class="s-facts">'
+    + (fact1 ? '<span class="s-fact">' + esc(fact1) + '</span>' : '')
+    + (fact2 ? '<span class="s-fact s-fee">' + fact2 + '</span>' : '')
+    + '</div>'
+    + '<div class="card-actions">'
+    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 我想報' : '加入清單') + '</button>'
+    + (r.sourceUrl
+      ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '" style="text-decoration:none">去報名 ↗</a>'
+      : '<a class="btn btn-red" href="/race/' + key + '" style="text-decoration:none">睇詳情</a>')
+    + '</div>'
     + '</div></div>';
 }
 
@@ -723,7 +818,7 @@ function render(reset) {
   var list = filtered();
   if (reset) shown = 0;
   shown = Math.min(list.length, shown + PAGE);
-  document.getElementById('grid').innerHTML = list.slice(0, shown).map(card).join('');
+  document.getElementById('grid').innerHTML = list.slice(0, shown).map(cardSlim).join('');
   document.getElementById('grid-empty').style.display = list.length ? 'none' : 'block';
   document.getElementById('tb-count').textContent = '顯示 ' + list.length + ' / ' + RACES.length + ' 場';
   document.getElementById('tb-clear').style.display = filtersActive() ? 'block' : 'none';
@@ -859,7 +954,7 @@ function bindCardButtons() {
     var cur = listState(k3);
     if (cur && cur.st === 'want') setListState(k3, null);
     else { setListState(k3, 'want'); track('list_add', k3); }
-    renderMine(); render(false); renderHubPreview();
+    renderMine(); render(false); renderHubPreview(); renderRaceDetail();
   };
   var eb = document.querySelectorAll('[data-entered]');
   for (var e2 = 0; e2 < eb.length; e2++) eb[e2].onclick = function () {
@@ -867,7 +962,7 @@ function bindCardButtons() {
     var cur2 = listState(k4);
     if (cur2 && cur2.st === 'entered') setListState(k4, null);
     else { setListState(k4, 'entered'); track('entered_mark', k4); }
-    renderMine(); render(false); renderHubPreview();
+    renderMine(); render(false); renderHubPreview(); renderRaceDetail();
   };
   var shb = document.querySelectorAll('[data-share]');
   for (var h2 = 0; h2 < shb.length; h2++) shb[h2].onclick = function () { shareRace(this.getAttribute('data-share')); };
@@ -992,7 +1087,7 @@ function showSticky(key) {
     var k = this.getAttribute('data-sb-want');
     var cur = listState(k);
     if (cur && cur.st === 'want') setListState(k, null); else { setListState(k, 'want'); track('list_add', k); }
-    renderMine(); render(false); showSticky(k);
+    renderMine(); render(false); renderRaceDetail(); showSticky(k);
   };
 }
 function hideSticky() { var bar = document.getElementById('stickybar'); if (bar) bar.classList.remove('show'); }
@@ -1048,8 +1143,8 @@ function renderMine() {
     if (document.body.getAttribute('data-page') === 'my') {
       sec.style.display = '';
       var cur = RACES.filter(isCurated).slice(0, 6);
-      body.innerHTML = '<p style="font-size:14px">仲未記低賽事 — 㩒賽事卡上面嘅「我想報／我報咗」就會記低喺呢度，幫你倒數同提你截止。</p>'
-        + (cur.length ? '<div class="mine-gt" style="margin-top:16px">編輯精選 — 㩒「我想報」即刻加入清單</div><div class="grid" style="margin-top:10px">' + cur.map(card).join('') + '</div>' : '<p style="font-size:14px;margin-top:10px">去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>睇全部賽事。</p>');
+      body.innerHTML = '<p style="font-size:14px">仲未記低賽事 — 㩒賽事卡上面嘅「加入清單」，或者入賽事頁㩒「我想報／我報咗」，就會記低喺呢度，幫你倒數同提你截止。</p>'
+        + (cur.length ? '<div class="mine-gt" style="margin-top:16px">編輯精選 — 㩒「加入清單」即刻加入清單</div><div class="grid" style="margin-top:10px">' + cur.map(cardSlim).join('') + '</div>' : '<p style="font-size:14px;margin-top:10px">去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>睇全部賽事。</p>');
       bindCardButtons();
     } else { sec.style.display = 'none'; }
     return;
@@ -1105,22 +1200,35 @@ function renderMine() {
   for (var gi = 0; gi < gc.length; gi++) gc[gi].onclick = function () { gotoComment(this.getAttribute('data-gocmt')); };
 }
 function gotoComment(key) {
-  if (!document.getElementById('grid')) { location.href = '/races?cmt=' + encodeURIComponent(key); return; }
-  F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: false, method: '' };
-  var tg = document.getElementById('tg-hideclosed'); if (tg) tg.classList.remove('on');
-  render(true);
-  shown = 100000; render(false);
-  var cardEl = document.getElementById('card-' + key);
-  if (!cardEl) return;
-  cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  var box = document.getElementById('cmt-' + key);
-  if (box) {
-    box.style.display = 'block';
-    if (!box.getAttribute('data-loaded')) { box.setAttribute('data-loaded', '1'); loadComments(key); }
-  }
-  var det = document.getElementById('d-' + key);
-  if (det) det.style.display = 'block';
-  showSticky(key);
+  // Reviews live on the race detail page now (list cards are slim).
+  // ?cmt=1 tells the detail page to open the review box, scrolled into
+  // view and ready to write — the WhatsApp seed-link flow end to end.
+  location.href = '/race/' + encodeURIComponent(key) + '?cmt=1';
+}
+
+/* ---------- race detail page (/race/<key>): the full card lives here ---------- */
+function renderRaceDetail() {
+  var host = document.getElementById('race-detail');
+  if (!host) return;
+  var key = host.getAttribute('data-key');
+  var r = RACE_BY_KEY[key];
+  if (!r) { host.innerHTML = '<p style="color:var(--dim);font-size:13.5px">搵唔到呢場賽事。</p>'; return; }
+  host.innerHTML = card(r);
+  bindCardButtons();
+  try {
+    if (new URLSearchParams(location.search).get('cmt')) {
+      var box = document.getElementById('cmt-' + key);
+      if (box) {
+        box.style.display = 'block';
+        if (!box.getAttribute('data-loaded')) { box.setAttribute('data-loaded', '1'); loadComments(key); }
+        setTimeout(function () {
+          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          var ta = document.getElementById('cmttext-' + key);
+          if (ta) { try { ta.focus({ preventScroll: true }); } catch (e) {} }
+        }, 80);
+      }
+    }
+  } catch (e) {}
 }
 
 /* ---------- zero-input default preview for 個人篩選 ---------- */
@@ -1145,7 +1253,7 @@ function renderHubPreview() {
   var el = document.getElementById('hub-grid');
   if (!el) return;
   var list = RACES.filter(isCurated).slice(0, 6);
-  el.innerHTML = list.length ? list.map(card).join('') : '<p style="color:var(--dim);font-size:13.5px">暫時未有精選賽事，去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>睇全部。</p>';
+  el.innerHTML = list.length ? list.map(cardSlim).join('') : '<p style="color:var(--dim);font-size:13.5px">暫時未有精選賽事，去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>睇全部。</p>';
   bindCardButtons();
 }
 
@@ -1220,7 +1328,7 @@ function cdRow(r) {
   var d = daysTo(r.entryDeadline);
   return '<div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
     + '<div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · 截止 ' + esc(r.entryDeadline) + ' · 比賽日 ' + esc(r.startDate || '待公佈') + '</div><div style="margin-top:4px">' + dlChip(r) + '</div></div>'
-    + '<div class="cd-days"><div class="n fd" style="color:' + (d <= 14 ? 'var(--accent)' : 'inherit') + '">' + d + '</div><div class="u">日後截止</div></div>'
+    + '<div class="cd-days"><div class="n fd" style="color:' + (d <= 14 ? 'var(--warn-text)' : 'inherit') + '">' + d + '</div><div class="u">日後截止</div></div>'
     + '</div></div>';
 }
 function renderCountdown() {
@@ -1762,11 +1870,35 @@ function init(data) {
   renderCountdown();
   renderHubPreview();
   renderCalendar();
+  // home tiles / region entries land on /races with a filter in the query
+  // string (?dist= / ?type= / ?region= / ?q=) — apply it to the same
+  // filter state the chips and selects drive, before the first render.
+  if (document.getElementById('grid')) {
+    try {
+      var qp = new URLSearchParams(location.search);
+      var applied = false;
+      var qd = qp.get('dist');
+      if (qd && DIST_LABEL[qd]) { F.dist[qd] = true; applied = true; var dce = document.querySelector('#chips-dist [data-dist="' + qd + '"]'); if (dce) dce.classList.add('on'); }
+      var qt = qp.get('type');
+      if (qt) { F.type = qt; var fte = document.getElementById('f-type'); if (fte) fte.value = qt; applied = true; }
+      var qr = qp.get('region');
+      if (qr) { F.region = qr; var fre = document.getElementById('f-region'); if (fre) fre.value = qr; applied = true; }
+      var qq = qp.get('q');
+      if (qq) { F.q = qq; var fqe = document.getElementById('f-search'); if (fqe) fqe.value = qq; applied = true; }
+      if (applied) setModeUI('all');
+    } catch (e) {}
+  }
   render(true);
-  // deep link from 我的清單 / 日曆: open one race's comments on /races
+  renderRaceDetail();
+  // deep link (WhatsApp seed links use /races?cmt=<raceKey>): reviews
+  // live on the detail page — route there with the review box opened.
+  // On the detail page itself renderRaceDetail handles ?cmt instead.
   try {
     var cmtKey = new URLSearchParams(location.search).get('cmt');
-    if (cmtKey && RACE_BY_KEY[cmtKey] && document.getElementById('grid')) gotoComment(cmtKey);
+    if (cmtKey && RACE_BY_KEY[cmtKey] && document.body.getAttribute('data-page') !== 'race') {
+      location.replace('/race/' + encodeURIComponent(cmtKey) + '?cmt=1');
+      return;
+    }
   } catch (e) {}
   // /schkm hub: render the race's own card (essentials, detail, guide,
   // actions, source line — the standard card, nothing forked), mount the
@@ -1889,10 +2021,10 @@ function calShowDay(key) {
   var head = Number(p[1]) + '月' + Number(p[2]) + '日';
   if (!rs.length && !dls.length) { box.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + head + ' — 冇賽事。</p>'; return; }
   var rows = rs.map(function (r) {
-    return '<a class="first-row" href="/races?cmt=' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">' + esc(calDistLabel(r)) + (r.venue ? ' · ' + esc(r.venue) : '') + '</div></div>' + statusBadge(r) + '</a>';
+    return '<a class="first-row" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">' + esc(calDistLabel(r)) + (r.venue ? ' · ' + esc(r.venue) : '') + '</div></div>' + statusBadge(r) + '</a>';
   }).join('');
   rows += dls.map(function (r) {
-    return '<a class="first-row" href="/races?cmt=' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">報名截止日 · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '待公佈') + '</div></div>' + dlChip(r) + '</a>';
+    return '<a class="first-row" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">報名截止日 · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '待公佈') + '</div></div>' + dlChip(r) + '</a>';
   }).join('');
   box.innerHTML = '<div class="mine-gt">' + head + '</div>' + rows;
 }

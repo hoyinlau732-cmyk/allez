@@ -231,10 +231,14 @@ function raceLanding(r) {
     + '<meta property="og:title" content="ALLEZ — ' + svgEsc(name) + '">'
     + '<meta property="og:description" content="' + svgEsc([r.dateLabel || r.startDate || '日期待公佈', r.venue || '', r.entryDeadline ? '報名截止 ' + r.entryDeadline : ''].filter(Boolean).join(' · ')) + '">'
     + '<meta property="og:image" content="' + ogImg + '"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' + ogImg + '">';
-  const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + svgEsc(name) + '</h2><span class="line"></span></div>'
+  // The detail page: the client script renders the race's FULL card into
+  // #race-detail (same component as the /schkm hub) — details, 報名教學,
+  // reviews and the reminder capture all live here; list cards link here.
+  // ?cmt=1 opens the review box (WhatsApp seed links arrive via the
+  // /races?cmt=<key> redirect in the client script).
+  const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + svgEsc(name) + '</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">← 全部賽事</a></div>'
     + '<p class="sec-sub">' + svgEsc([r.dateLabel || r.startDate || '日期待公佈', r.venue || '', r.organiser || ''].filter(Boolean).join(' · ')) + '</p>'
-    + '<div class="panel"><p style="font-size:15px">' + (r.entryDeadline ? '報名截止：<strong>' + svgEsc(r.entryDeadline) + '</strong>。' : '報名截止日期待公佈。') + '完整資料、報名教學同參賽後感喺賽事頁。</p>'
-    + '<div style="margin-top:14px"><a class="btn btn-red" href="/races?cmt=' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none">去賽事頁睇詳情 →</a></div></div></section>';
+    + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div></section>';
   return shell.page({ title: 'ALLEZ — ' + name, page: 'race', active: 'races', body }).replace('</title>', '</title>\n' + meta);
 }
 

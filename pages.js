@@ -2,6 +2,24 @@
 // Every page shares shell.js (CSS + client script + site bar + footer);
 // each route below carries only the sections that serve its own job.
 const shell = require('./shell');
+const fs = require('fs');
+const path = require('path');
+// Region entries on the home page are built from the data itself: a
+// region chip only appears if races actually carry that region code.
+const REGION_ZH = { hong_kong: '香港', macau: '澳門', taiwan: '台灣', japan: '日本', korea: '南韓', singapore: '新加坡', thailand: '泰國', vietnam: '越南', malaysia: '馬來西亞', china: '中國內地', uk: '英國', usa: '美國', canada: '加拿大', australia: '澳洲', new_zealand: '紐西蘭', germany: '德國', france: '法國', italy: '意大利', spain: '西班牙', netherlands: '荷蘭', switzerland: '瑞士', uae: '阿聯酋', other: '其他' };
+let HUB_REGION_CHIPS = '';
+try {
+  const _data = JSON.parse(fs.readFileSync(path.join(__dirname, 'races.json'), 'utf8'));
+  const _counts = {};
+  _data.races.forEach(function (r) { if (r.region) _counts[r.region] = (_counts[r.region] || 0) + 1; });
+  const _order = Object.keys(_counts).sort(function (a, b) {
+    if (a === 'hong_kong') return -1; if (b === 'hong_kong') return 1;
+    return _counts[b] - _counts[a];
+  }).slice(0, 10);
+  HUB_REGION_CHIPS = _order.map(function (code) {
+    return '<a class="chip" href="/races?region=' + code + '">' + (REGION_ZH[code] || code) + '</a>';
+  }).join('');
+} catch (e) { HUB_REGION_CHIPS = ''; }
 const HERO = `<header class="hero">
   <div class="wrap hero-in">
     <div class="hero-top">
@@ -265,7 +283,8 @@ const SEC_RANKINGS = `  <section class="sec" id="sec-rankings">
     <div class="chips" id="rk-sports" style="margin-top:0"></div>
     <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">排名榜載入緊…</p></div>
   </section>`;
-const HUB_SCHKM = `  <section class="sec" style="margin-top:26px">
+const HUB_SCHKM = `  <section class="sec">
+    <div class="sec-head"><h2>焦點專頁</h2><span class="line"></span></div>
     <a class="rk-linkcard" href="/schkm" style="border-color:var(--accent)">
       <span class="t">渣打香港馬拉松 2027 專頁</span><br>
       <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒，一頁睇晒。</span><br>
@@ -278,9 +297,26 @@ const HUB_RACES = `  <section class="sec" id="sec-hub-races">
     <div class="grid" id="hub-grid"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
   </section>
 `;
-const HUB_CD = `  <section class="sec" id="sec-hub-cd">
-    <div class="sec-head"><h2>就快截止</h2><span class="line"></span><a class="btn btn-line" href="/deadlines" style="text-decoration:none">睇全部 →</a></div>
+const HUB_CD = `  <section class="sec" id="sec-hub-cd" style="margin-top:26px">
+    <div class="sec-head"><h2>即將截止</h2><span class="line"></span><a class="btn btn-line" href="/deadlines" style="text-decoration:none">睇全部 →</a></div>
     <div class="cd-list" id="hub-cd-list"></div>
+  </section>
+`;
+const HUB_TILES = `  <section class="sec" id="sec-hub-tiles">
+    <div class="sec-head"><h2>按類型搵</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">睇全部 →</a></div>
+    <div class="tiles">
+      <a class="tile" href="/races?dist=full"><span class="tt">全馬</span><span class="ts">42.195K</span></a>
+      <a class="tile" href="/races?dist=half"><span class="tt">半馬</span><span class="ts">21.0975K</span></a>
+      <a class="tile" href="/races?dist=10k"><span class="tt">10K</span><span class="ts">短途入門</span></a>
+      <a class="tile" href="/races?type=trail"><span class="tt">越野</span><span class="ts">山賽・超馬</span></a>
+      <a class="tile" href="/races?q=接力"><span class="tt">接力</span><span class="ts">隊際賽事</span></a>
+      <a class="tile" href="/beginner"><span class="tt">新手</span><span class="ts">第一次比賽</span></a>
+    </div>
+  </section>
+`;
+const HUB_REGIONS = `  <section class="sec" id="sec-hub-regions">
+    <div class="sec-head"><h2>按地區搵</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">睇全部 →</a></div>
+    <div class="chips" style="margin-top:2px">${HUB_REGION_CHIPS}</div>
   </section>
 `;
 const CAL_SEC = `  <section class="sec" id="sec-calendar" style="margin-top:26px">
@@ -288,14 +324,14 @@ const CAL_SEC = `  <section class="sec" id="sec-calendar" style="margin-top:26px
     <div class="chips" id="cal-sports" style="margin-top:2px"></div>
     <p style="font-size:13.5px;color:var(--dim);margin-top:10px" id="cal-invite"></p>
     <div class="cal-head"><h3 id="cal-title"></h3><div class="cal-nav"><button type="button" class="btn btn-line" id="cal-prev">‹ 上月</button><button type="button" class="btn btn-line" id="cal-next">下月 ›</button></div></div>
-    <p style="font-size:12.5px;color:var(--dim);margin-top:8px">實心＝已報名 · 框＝想報 · 黃框＝啱你 · <span style="color:var(--accent);font-weight:900">!</span>＝嗰日截止</p>
+    <p style="font-size:12.5px;color:var(--dim);margin-top:8px">實心＝已報名 · 框＝想報 · 黃框＝啱你 · <span style="color:var(--warn-text);font-weight:900">!</span>＝嗰日截止</p>
     <div class="cal-grid" id="cal-grid"></div>
     <div id="cal-day" style="margin-top:16px"></div>
   </section>
 `;
 const MATCH_CTA = '<div style="margin-top:14px"><a class="btn btn-ink" href="/calendar" style="text-decoration:none">睇你嘅賽事日曆 →</a></div>';
 
-exports.hub = shell.page({ title: 'ALLEZ — 全世界比賽日曆', page: 'hub', active: '', hero: HERO, body: SEC_MINE + HUB_SCHKM + HUB_RACES + HUB_CD });
+exports.hub = shell.page({ title: 'ALLEZ — 全世界比賽日曆', page: 'hub', active: '', hero: HERO, body: SEC_MINE + HUB_CD + HUB_RACES + HUB_SCHKM + HUB_TILES + HUB_REGIONS });
 exports.races = shell.page({ title: 'ALLEZ — 賽事', page: 'races', active: 'races', body: TOOLBAR + SEC_RACES });
 exports.beginner = shell.page({ title: 'ALLEZ — 第一次比賽', page: 'beginner', active: 'beginner', body: SEC_FIRST + '\n' + SEC_HOW });
 exports.match = shell.page({ title: 'ALLEZ — 幫我揀', page: 'match', active: 'match', body: SEC_AI + MATCH_CTA });
