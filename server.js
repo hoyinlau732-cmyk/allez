@@ -156,14 +156,27 @@ function commentBlocked(s) {
   const t = String(s || '').toLowerCase();
   return COMMENT_BLOCKLIST.some(w => t.indexOf(w.toLowerCase()) >= 0);
 }
-function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, band: c.band || '', text: c.text, ts: c.ts, rating: c.rating || 0, subs: c.subs || null, photo: c.photo || '', useful: c.useful || 0 }; }
+function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, band: c.band || '', text: c.text, ts: c.ts, rating: c.rating || 0, subs: c.subs || null, photo: c.photo || '', useful: c.useful || 0, parentId: c.parentId || '' }; }
 function handleCommentsGet(url) {
   const raceId = String(url.searchParams.get('raceId') || '');
   if (!byKey.has(raceId)) return { error: 'race not found' };
-  const all = commentsStore.comments.filter(c => c.raceId === raceId && !c.hidden);
+  const visible = commentsStore.comments.filter(c => c.raceId === raceId && !c.hidden);
+  // Top-level comments carry the ratings/photos; replies are plain text
+  // hanging off a parent. Legacy comments have no parentId — top-level.
+  const all = visible.filter(c => !c.parentId);
+  const repliesByParent = {};
+  visible.filter(c => c.parentId).forEach(r => {
+    (repliesByParent[r.parentId] = repliesByParent[r.parentId] || []).push(r);
+  });
   const rated = all.filter(c => Number.isInteger(c.rating) && c.rating >= 1 && c.rating <= 5);
   const ratingAvg = rated.length ? Math.round((rated.reduce((s, c) => s + c.rating, 0) / rated.length) * 10) / 10 : 0;
-  const list = all.sort((a, b) => b.ts - a.ts).slice(0, 100).map(publicComment);
+  const list = all.sort((a, b) => b.ts - a.ts).slice(0, 100).map(c => {
+    const pc = publicComment(c);
+    // Replies show oldest-first under their parent; a hidden parent never
+    // reaches this list, so its replies stay hidden with it.
+    pc.replies = (repliesByParent[c.id] || []).sort((a, b) => a.ts - b.ts).slice(0, 50).map(publicComment);
+    return pc;
+  });
   const subAvg = {};
   ['course', 'water', 'bags', 'transport'].forEach(f => {
     const vals = all.map(c => (c.subs && Number.isInteger(c.subs[f]) && c.subs[f] >= 1 && c.subs[f] <= 5) ? c.subs[f] : null).filter(v => v !== null);
@@ -182,20 +195,29 @@ function handleCommentsPost(body, req) {
   if (text.length > 300) return { error: isEn(body) ? 'Comments are limited to 300 characters' : '留言最長 300 字' };
   const name = stripUrls(body.name).replace(/\s+/g, ' ').trim().slice(0, 30) || (isEn(body) ? 'Runner' : '跑手');
   if (commentBlocked(text) || commentBlocked(name)) return { error: isEn(body) ? 'Some words in that comment cannot go up — try rephrasing.' : '留言入面有啲字眼出唔到，改一改再試吓。' };
+  // Replies (YouTube-style, one level only): parentId must name a visible
+  // top-level comment on the same race. A reply is plain text — ratings,
+  // tags, bands, sub-ratings and photos stay with the top-level form.
+  let parentId = '';
+  if (body.parentId) {
+    const parent = commentsStore.comments.find(x => x.id === String(body.parentId));
+    if (!parent || parent.hidden || parent.raceId !== raceId || parent.parentId) return { error: isEn(body) ? 'That comment cannot be replied to any more.' : '嗰句留言而家回覆唔到。' };
+    parentId = parent.id;
+  }
   // Ratings are OPTIONAL (user-first): no rating is a perfectly good
   // comment. Aggregates only ever count comments that carry one.
   const ratingRaw = Number(body.rating);
-  const rating = (Number.isInteger(ratingRaw) && ratingRaw >= 1 && ratingRaw <= 5) ? ratingRaw : 0;
-  const tagRaw = String(body.tag || '').trim();
-  const bandRaw = String(body.band || '').trim();
-  const subsRaw = (body.subs && typeof body.subs === 'object') ? body.subs : {};
+  const rating = (!parentId && Number.isInteger(ratingRaw) && ratingRaw >= 1 && ratingRaw <= 5) ? ratingRaw : 0;
+  const tagRaw = parentId ? '' : String(body.tag || '').trim();
+  const bandRaw = parentId ? '' : String(body.band || '').trim();
+  const subsRaw = (!parentId && body.subs && typeof body.subs === 'object') ? body.subs : {};
   const subs = {};
   ['course', 'water', 'bags', 'transport'].forEach(f => {
     const v = Number(subsRaw[f]);
     if (Number.isInteger(v) && v >= 1 && v <= 5) subs[f] = v;
   });
   let photo = '';
-  const photoRaw = String(body.photo || '');
+  const photoRaw = parentId ? '' : String(body.photo || '');
   if (photoRaw) {
     if (body.photoConsent !== true) return { error: isEn(body) ? 'Photo uploads need the permission box ticked, authorising us to use it.' : '上載相片要剔授權格，授權我哋使用先得。' };
     if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photoRaw) || photoRaw.length > 700000) return { error: isEn(body) ? 'That photo has the wrong format or size — try another.' : '張相格式或者大小唔啱，試吓另一張。' };
@@ -212,6 +234,7 @@ function handleCommentsPost(body, req) {
     subs: Object.keys(subs).length ? subs : null,
     photo,
     useful: 0,
+    parentId,
     hidden: false,
     ts: now,
   };
@@ -246,6 +269,7 @@ function handleAdminCommentsList(url) {
   const list = commentsStore.comments.slice().sort((a, b) => b.ts - a.ts).slice(0, 300).map(c => ({
     id: c.id, raceId: c.raceId, name: c.name, text: c.text, ts: c.ts,
     rating: c.rating || 0, useful: c.useful || 0, hidden: !!c.hidden,
+    parentId: c.parentId || '',
     fresh: now - c.ts < 48 * 3600 * 1000
   }));
   return { comments: list, total: commentsStore.comments.length };

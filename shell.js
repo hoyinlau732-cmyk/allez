@@ -233,6 +233,19 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cmtchip:active { background: var(--accent-soft); }
   .cmtmore { display: none; flex-direction: column; gap: 8px; border-top: 1px dashed var(--border); padding-top: 10px; }
   .cmtmore.open { display: flex; }
+  /* ---------- YouTube-style layer: replies + sort ---------- */
+  .cmtsort { display: flex; gap: 6px; margin: 2px 0 4px; }
+  .cmtsort button { border: 1px solid var(--border-strong); background: var(--surface); color: var(--dim); border-radius: 999px; padding: 3px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .cmtsort button.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .replybtn { background: none; border: none; color: var(--accent); font-weight: 800; font-size: 12.5px; cursor: pointer; padding: 0; }
+  .cmt-replies { margin: 4px 0 2px 14px; padding-left: 12px; border-left: 2px solid var(--border); }
+  .cmt-replies .cmt { padding: 8px 0; }
+  .cmt-replies .cmt .tx { font-size: 13px; }
+  .cmtreplybox { display: none; margin: 8px 0 4px 14px; flex-direction: column; gap: 6px; }
+  .cmtreplybox.open { display: flex; }
+  .cmtreplybox textarea { min-height: 54px; }
+  .cmtreplybox .rowin { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .cmtreplybox .rowin input { flex: 1 1 140px; width: auto; }
   .usefulbtn { border: 1px solid var(--border-strong); background: var(--surface); color: var(--dim); border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
   .usefulbtn.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
   .usefulbtn:disabled { opacity: .65; cursor: default; }
@@ -867,14 +880,25 @@ function subLine(c) {
   ['course', 'water', 'bags', 'transport'].forEach(function (f) { if (c.subs[f]) parts.push(L[f] + ' ' + c.subs[f] + '★'); });
   return parts.length ? '<div class="cmt-subs">' + parts.join(' · ') + '</div>' : '';
 }
-function cmtHtml(c) {
-  return '<div class="cmt"><div class="meta"><span class="nm">' + esc(c.name) + '</span>'
+function cmtMetaHtml(c, withReply, key) {
+  return '<div class="meta"><span class="nm">' + esc(c.name) + '</span>'
     + (c.tag ? '<span class="tag">' + esc(c.tag) + '</span>' : '')
     + (c.band ? '<span class="band">' + esc(c.band) + '</span>' : '')
     + (c.rating ? '<span class="stars">' + starsStr(c.rating) + '</span>' : '')
     + '<span>' + fmtCmtDate(c.ts) + '</span>'
-    + '<button type="button" class="usefulbtn" data-useful="' + esc(c.id) + '">推' + (c.useful ? ' · ' + c.useful : '') + '</button></div><div class="tx">' + esc(c.text) + '</div>' + subLine(c)
+    + '<button type="button" class="usefulbtn" data-useful="' + esc(c.id) + '">推' + (c.useful ? ' · ' + c.useful : '') + '</button>'
+    + (withReply ? '<button type="button" class="replybtn" data-reply="' + esc(c.id) + '" data-replykey="' + esc(key) + '">回覆</button>' : '')
+    + '</div>';
+}
+function cmtHtml(c, key) {
+  var reps = (c.replies || []).map(function (r) {
+    return '<div class="cmt">' + cmtMetaHtml(r, false, key) + '<div class="tx">' + esc(r.text) + '</div></div>';
+  }).join('');
+  return '<div class="cmt">' + cmtMetaHtml(c, true, key) + '<div class="tx">' + esc(c.text) + '</div>' + subLine(c)
     + (c.photo ? '<img class="cmt-photo" src="' + esc(c.photo) + '" alt="參賽者上載嘅相片" loading="lazy">' : '')
+    + (reps ? '<div class="cmt-replies">' + reps + '</div>' : '')
+    + '<div class="cmtreplybox" id="replybox-' + esc(c.id) + '"><textarea id="replytext-' + esc(c.id) + '" maxlength="300" placeholder="回覆一句就得"></textarea>'
+    + '<div class="rowin"><input id="replyname-' + esc(c.id) + '" maxlength="30" placeholder="你嘅名（唔填就顯示「跑手」）"><button class="btn btn-red" data-replypost="' + esc(c.id) + '" data-replykey="' + esc(key) + '">回覆</button><span class="cmt-msg" id="replymsg-' + esc(c.id) + '"></span></div></div>'
     + '</div>';
 }
 function usefulVotedSet() { try { return JSON.parse(localStorage.getItem('allez-useful') || '[]'); } catch (e) { return []; } }
@@ -895,23 +919,78 @@ function bindUseful(list) {
     })(bs[i]);
   }
 }
+var CMT_DATA = {};
+function cmtSortMode() { try { return localStorage.getItem('allez-cmtsort') === 'top' ? 'top' : 'new'; } catch (e) { return 'new'; } }
+function renderComments(key) {
+  var list = document.getElementById('cmtlist-' + key);
+  var d = CMT_DATA[key];
+  if (!list || !d) return;
+  if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">仲未有人留言 — 跑過呢場？留第一句。</div>'; return; }
+  var avgHtml = (d.ratingCount && d.ratingAvg) ? '<div class="cmt-avg">跑手評分 <span class="stars">' + starsStr(Math.round(d.ratingAvg)) + '</span> ' + Number(d.ratingAvg).toFixed(1) + ' / 5（' + d.ratingCount + ' 個評分）</div>' : '';
+  var aggHtml = '';
+  if (d.subAvg) {
+    var L2 = { course: '賽道', water: '水站', bags: '寄袋', transport: '交通' };
+    var parts = [];
+    ['course', 'water', 'bags', 'transport'].forEach(function (f) { var s = d.subAvg[f]; if (s && s.count >= 3) parts.push(L2[f] + ' ' + Number(s.avg).toFixed(1) + '（' + s.count + ' 人評）'); });
+    if (parts.length) aggHtml = '<div class="aggbox"><strong>分項評分總覽</strong>（每項至少 3 人評先顯示）：' + parts.join(' · ') + '</div>';
+  }
+  var photos = d.comments.filter(function (c) { return c.photo; });
+  var stripHtml = photos.length ? '<div class="photostrip">' + photos.map(function (c) { return '<img src="' + esc(c.photo) + '" alt="參賽者上載嘅相片" loading="lazy">'; }).join('') + '</div><div class="cmt-subs" style="margin-bottom:8px">參賽者相片 — 由上載者授權 ALLEZ 使用</div>' : '';
+  var mode = cmtSortMode();
+  var sortHtml = '<div class="cmtsort"><button type="button" data-cmtsort="top" data-sortkey="' + esc(key) + '"' + (mode === 'top' ? ' class="on"' : '') + '>熱門</button><button type="button" data-cmtsort="new" data-sortkey="' + esc(key) + '"' + (mode === 'new' ? ' class="on"' : '') + '>最新</button></div>';
+  var items = d.comments.slice();
+  if (mode === 'top') items.sort(function (a, b) { return ((b.useful || 0) - (a.useful || 0)) || (b.ts - a.ts); });
+  else items.sort(function (a, b) { return b.ts - a.ts; });
+  list.innerHTML = avgHtml + aggHtml + stripHtml + sortHtml + items.map(function (c) { return cmtHtml(c, key); }).join('');
+  bindUseful(list);
+  bindCommentActions(list, key);
+}
+function bindCommentActions(list, key) {
+  var sbs = list.querySelectorAll('[data-cmtsort]');
+  for (var i = 0; i < sbs.length; i++) sbs[i].onclick = function () {
+    try { localStorage.setItem('allez-cmtsort', this.getAttribute('data-cmtsort')); } catch (e) {}
+    renderComments(this.getAttribute('data-sortkey'));
+  };
+  var rbs = list.querySelectorAll('[data-reply]');
+  for (var j = 0; j < rbs.length; j++) rbs[j].onclick = function () {
+    var box = document.getElementById('replybox-' + this.getAttribute('data-reply'));
+    if (!box) return;
+    var open = box.className === 'cmtreplybox open';
+    box.className = open ? 'cmtreplybox' : 'cmtreplybox open';
+    if (!open) {
+      var nm = document.getElementById('replyname-' + this.getAttribute('data-reply'));
+      try { var sv = localStorage.getItem('allez-cmtname') || ''; if (nm && sv && !nm.value) nm.value = sv; } catch (e) {}
+      var ta = document.getElementById('replytext-' + this.getAttribute('data-reply'));
+      if (ta) try { ta.focus(); } catch (e) {}
+    }
+  };
+  var pbs = list.querySelectorAll('[data-replypost]');
+  for (var k = 0; k < pbs.length; k++) pbs[k].onclick = function () {
+    var pid = this.getAttribute('data-replypost');
+    var rkey = this.getAttribute('data-replykey');
+    var ta2 = document.getElementById('replytext-' + pid);
+    var nm2 = document.getElementById('replyname-' + pid);
+    var msg = document.getElementById('replymsg-' + pid);
+    var btn = this;
+    var text = ta2 ? ta2.value : '';
+    if (!text.trim()) { msg.textContent = '寫低一句先啦。'; return; }
+    var name = nm2 ? nm2.value : '';
+    btn.disabled = true; msg.textContent = '刊登緊…';
+    post('/api/comments', { raceId: rkey, name: name, text: text, parentId: pid }).then(function (d) {
+      btn.disabled = false;
+      if (d.error) { msg.textContent = d.error; return; }
+      try { if (name && name.trim()) localStorage.setItem('allez-cmtname', name.trim().slice(0, 30)); } catch (e) {}
+      track('post_comment');
+      loadComments(rkey);
+    }).catch(function () { btn.disabled = false; msg.textContent = '連線出咗問題，請再試。'; });
+  };
+}
 function loadComments(key) {
   var list = document.getElementById('cmtlist-' + key);
   if (!list) return;
   fetch('/api/comments?raceId=' + encodeURIComponent(key)).then(function (r) { return r.json(); }).then(function (d) {
-    if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">仲未有人留言 — 跑過呢場？留第一句。</div>'; return; }
-    var avgHtml = (d.ratingCount && d.ratingAvg) ? '<div class="cmt-avg">跑手評分 <span class="stars">' + starsStr(Math.round(d.ratingAvg)) + '</span> ' + Number(d.ratingAvg).toFixed(1) + ' / 5（' + d.ratingCount + ' 個評分）</div>' : '';
-    var aggHtml = '';
-    if (d.subAvg) {
-      var L2 = { course: '賽道', water: '水站', bags: '寄袋', transport: '交通' };
-      var parts = [];
-      ['course', 'water', 'bags', 'transport'].forEach(function (f) { var s = d.subAvg[f]; if (s && s.count >= 3) parts.push(L2[f] + ' ' + Number(s.avg).toFixed(1) + '（' + s.count + ' 人評）'); });
-      if (parts.length) aggHtml = '<div class="aggbox"><strong>分項評分總覽</strong>（每項至少 3 人評先顯示）：' + parts.join(' · ') + '</div>';
-    }
-    var photos = d.comments.filter(function (c) { return c.photo; });
-    var stripHtml = photos.length ? '<div class="photostrip">' + photos.map(function (c) { return '<img src="' + esc(c.photo) + '" alt="參賽者上載嘅相片" loading="lazy">'; }).join('') + '</div><div class="cmt-subs" style="margin-bottom:8px">參賽者相片 — 由上載者授權 ALLEZ 使用</div>' : '';
-    list.innerHTML = avgHtml + aggHtml + stripHtml + d.comments.map(cmtHtml).join('');
-    bindUseful(list);
+    CMT_DATA[key] = d;
+    renderComments(key);
   }).catch(function () { list.innerHTML = '<div class="cmt-empty">留言暫時載入唔到，請遲啲再試。</div>'; });
 }
 
@@ -2473,6 +2552,11 @@ const EN_SUBS = [
   [">加評分／相（可選）▾</button>", ">Add ratings / a photo (optional) ▾</button>"],
   ["data-useful=\"' + esc(c.id) + '\">推'", "data-useful=\"' + esc(c.id) + '\">Useful'"],
   ["btn.textContent = '推' + (d.useful", "btn.textContent = 'Useful' + (d.useful"],
+  ["data-reply=\"' + esc(c.id) + '\" data-replykey=\"' + esc(key) + '\">回覆</button>", "data-reply=\"' + esc(c.id) + '\" data-replykey=\"' + esc(key) + '\">Reply</button>"],
+  ["data-replypost=\"' + esc(c.id) + '\" data-replykey=\"' + esc(key) + '\">回覆</button>", "data-replypost=\"' + esc(c.id) + '\" data-replykey=\"' + esc(key) + '\">Reply</button>"],
+  ["placeholder=\"回覆一句就得\"", "placeholder=\"Write a one-line reply\""],
+  ["(mode === 'top' ? ' class=\"on\"' : '') + '>熱門</button>", "(mode === 'top' ? ' class=\"on\"' : '') + '>Top</button>"],
+  ["(mode === 'new' ? ' class=\"on\"' : '') + '>最新</button>", "(mode === 'new' ? ' class=\"on\"' : '') + '>Newest</button>"],
   ["呢場已經完咗 — 你跑成點？", "This race is over — how did it go?"],
   [">留一句</button>", ">Leave a line</button>"],
   ["placeholder=\"你嘅名（唔填就顯示「跑手」）\"", "placeholder=\"Your name (shown as Runner if left blank)\""],
