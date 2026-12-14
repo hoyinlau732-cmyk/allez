@@ -63,6 +63,22 @@ ${SHELL.sitebar('')}
     <p class="sec-sub">我哋改過嘅資料，全部記喺呢度，新嗰啲排先。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 14 日 — 高雄馬拉松：比賽日期更正</div>
+        <div class="meta" style="white-space:normal">富邦人壽高雄馬拉松 2027 早前將比賽日期寫成 1 月 9 日。按大會官方章程，1 月 9 日只有休閒組，全程及半程馬拉松於 1 月 10 日舉行，我們已更正。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 14 日 — 黃金海岸馬拉松：比賽日期更正</div>
+        <div class="meta" style="white-space:normal">黃金海岸馬拉松 2027 早前將比賽日期寫成 7 月 3 日。按大會官方公布，7 月 3 日舉行半程馬拉松及較短組別，全程馬拉松於 7 月 4 日舉行，我們已更正。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 14 日 — 雙洋馬拉松：比賽日期更正</div>
+        <div class="meta" style="white-space:normal">雙洋馬拉松早前將比賽日期寫成 4 月 3 日。按大會官方公布，4 月 3 日是半程馬拉松，56K 超級馬拉松於 4 月 4 日舉行，我們已更正。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 14 日 — 臺灣國際馬拉松（臺南）：日期、名稱及主辦單位更正</div>
+        <div class="meta" style="white-space:normal">呢場賽事早前寫成「臺南國際馬拉松」，日期 2027 年 1 月 17 日，主辦單位寫成臺南市政府。經核實，賽事正名是「臺灣國際馬拉松（in 臺南）」，主辦是臺灣國際馬拉松交流協會，而 2027 年屆別日期官方尚未公布，我們已將日期改為待公佈，並更正名稱及主辦單位。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 14 日 — 台北馬拉松：Korir 國籍更正</div>
         <div class="meta" style="white-space:normal">台北馬拉松 2026 形勢頁早前將上屆男子亞軍 Jonathan Samanayo Korir 的國籍寫成衣索比亞。按世界田徑總會官方成績，他的國籍是肯亞，我們已更正。</div></div>
       </div></div>
