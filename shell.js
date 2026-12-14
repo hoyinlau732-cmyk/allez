@@ -1355,6 +1355,125 @@ function track(name, race) {
   } catch (e) {}
 }
 
+/* ---------- 「你差幾多」auto-compare on /my (wave 2, WS1) ----------
+   Standards come ONLY from the calculator's own data above (TOP100 and
+   SCHKM_STD) — nothing new is introduced here. PBs come from the saved
+   profile: structured p.pb if present, else a tolerant parse of the
+   free-text p.level. Everything stays in the browser, like the profile. */
+var PB_DISTS = [
+  { k: 'marathon', zh: '全馬' },
+  { k: 'half', zh: '半馬' },
+  { k: '10k', zh: '10K' }
+];
+function parseTimeText(t) {
+  // Returns seconds or null. Accepts H:MM:SS / M:SS / X小時Y分 / Y分Z秒 / Y分鐘.
+  t = String(t || '').replace(/\s+/g, '');
+  var m = t.match(/(\d+):([0-5]?\d):([0-5]?\d)/);
+  if (m) return (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]);
+  m = t.match(/(\d+):([0-5]?\d)(?![\d:])/);
+  if (m) return (+m[1]) * 60 + (+m[2]);
+  var sec = 0, hit = false;
+  m = t.match(/(\d+(?:\.\d+)?)\s*(?:小時|個鐘)/); if (m) { sec += parseFloat(m[1]) * 3600; hit = true; }
+  m = t.match(/(\d+(?:\.\d+)?)\s*分(?:鐘)?/); if (m) { sec += parseFloat(m[1]) * 60; hit = true; }
+  m = t.match(/(\d+(?:\.\d+)?)\s*秒/); if (m) { sec += parseFloat(m[1]); hit = true; }
+  return hit ? Math.round(sec) : null;
+}
+function parseLevelPBs(level) {
+  // Split the free text on separators, then bucket each chunk by distance
+  // keyword and parse its time. Chunks without a distance keyword are
+  // ignored (never guessed).
+  var out = {};
+  var chunks = String(level || '').split(/[／\/、，,；;·•|]+/);
+  chunks.forEach(function (c) {
+    var dist = null;
+    if (/全馬|馬拉松|42/.test(c)) dist = 'marathon';
+    else if (/半馬|21/.test(c)) dist = 'half';
+    else if (/10\s*[kK公里]|十公里/.test(c)) dist = '10k';
+    if (!dist || out[dist]) return;
+    var sec = parseTimeText(c);
+    if (sec && sec > 300 && sec < 30000) out[dist] = sec;
+  });
+  return out;
+}
+function pbAgeBandFromAge(age) {
+  var a = parseInt(age, 10);
+  if (isNaN(a)) return null;
+  if (a <= 34) return 0; if (a <= 39) return 1; if (a <= 44) return 2;
+  if (a <= 49) return 3; if (a <= 54) return 4; if (a <= 59) return 5;
+  if (a <= 64) return 6; if (a <= 69) return 7; return 8;
+}
+function gapRow(label, distZh, goal, pb, href) {
+  var km = CALC_KM[distZh === '全馬' ? 'marathon' : (distZh === '半馬' ? 'half' : '10k')];
+  var res;
+  if (pb <= goal) res = '<span style="color:var(--ok,#1a7f37);font-weight:800">已達標</span>（快 ' + fmtTime(goal - pb) + '）';
+  else res = '<span style="font-weight:800">仲差 ' + fmtTime(pb - goal) + '</span>（每公里約快 ' + Math.round((pb - goal) / km) + ' 秒）';
+  return '<div style="display:flex;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--border)">'
+    + '<div style="flex:1;min-width:0"><div style="font-size:var(--fs-3)"><strong>' + esc(label) + '</strong></div>'
+    + '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">達標時間 ' + fmtTime(goal) + ' · 平均 ' + fmtPace(goal / km) + '</div></div>'
+    + '<div style="text-align:right"><div style="font-size:var(--fs-3)">你嘅 PB ' + fmtTime(pb) + '</div>'
+    + '<div style="font-size:var(--fs-2);margin-top:2px">' + res + '</div></div></div>';
+}
+function renderPbGap() {
+  var host = document.getElementById('pbgap-body');
+  if (!host) return;
+  var p = loadProfile() || {};
+  var sex = (p.pb && p.pb.sex) || p.gender || '';
+  var band = (p.pb && typeof p.pb.ageBand === 'number') ? p.pb.ageBand : pbAgeBandFromAge(p.age);
+  var pbs = {};
+  if (p.pb) PB_DISTS.forEach(function (d) { if (p.pb[d.k] > 0) pbs[d.k] = p.pb[d.k]; });
+  if (!Object.keys(pbs).length && p.level) pbs = parseLevelPBs(p.level);
+  var h = '';
+  var rows = '';
+  PB_DISTS.forEach(function (d) {
+    var pb = pbs[d.k];
+    if (!pb) return;
+    if (sex && TOP100[d.k] && TOP100[d.k][sex]) rows += gapRow('香港長跑百傑入榜門檻（' + d.zh + '）', d.zh, TOP100[d.k][sex], pb, '');
+    if (sex && typeof band === 'number' && SCHKM_STD[d.k] && SCHKM_STD[d.k][sex]) rows += gapRow('渣打香港馬拉松 2027 挑戰組（' + d.zh + '）', d.zh, SCHKM_STD[d.k][sex][band], pb, '/race/schkm-2027');
+  });
+  if (rows) {
+    h += '<div class="mine-gt">按你嘅 PB 自動對照</div>' + rows
+      + '<p class="p-note" style="margin-top:8px">門檻來源同「差幾多」計數機一樣：百傑門檻（hktop100.run 整理）、渣馬挑戰組（《渣打香港馬拉松 2027 條款及細則》，按你嘅年齡組別）。</p>';
+  } else if (Object.keys(pbs).length) {
+    h += '<p style="font-size:14px">讀到你嘅 PB，但要埋性別（同渣馬挑戰組嘅年齡組別）先對照到 — 喺下面補返。</p>';
+  } else {
+    h += '<p style="font-size:14px">未有可對照嘅 PB — 喺下面入返你嘅最佳時間，我哋即刻幫你對照百傑門檻同渣馬挑戰組達標線。未有 PB 住？去<a href="/match" style="color:var(--accent);font-weight:700">個人篩選</a>填返你嘅水平。</p>';
+  }
+  // Entry form (structured PBs) — always available to add/correct.
+  function tInputs(k) {
+    var v = (p.pb && p.pb[k]) || pbs[k] || 0;
+    var hh = Math.floor(v / 3600), mm = Math.floor((v % 3600) / 60), ss = v % 60;
+    return '<div class="timerow"><input id="pbg-' + k + '-h" type="number" min="0" max="99" placeholder="時" value="' + (v ? hh : '') + '"><input id="pbg-' + k + '-m" type="number" min="0" max="59" placeholder="分" value="' + (v ? mm : '') + '"><input id="pbg-' + k + '-s" type="number" min="0" max="59" placeholder="秒" value="' + (v ? ss : '') + '"></div>';
+  }
+  var ageOpts = ['34 歲或以下', '35–39 歲', '40–44 歲', '45–49 歲', '50–54 歲', '55–59 歲', '60–64 歲', '65–69 歲', '70 歲或以上'].map(function (t, i) {
+    return '<option value="' + i + '"' + (band === i ? ' selected' : '') + '>' + t + '</option>';
+  }).join('');
+  h += '<div class="fgrid" style="margin-top:14px">'
+    + '<div class="fitem"><label>組別</label><select id="pbg-sex"><option value="">揀組別</option><option value="male"' + (sex === 'male' ? ' selected' : '') + '>男子</option><option value="female"' + (sex === 'female' ? ' selected' : '') + '>女子</option></select></div>'
+    + '<div class="fitem"><label>年齡組別（比賽日歲數，渣馬挑戰組用）</label><select id="pbg-age">' + ageOpts + '</select></div></div>'
+    + '<div class="fgrid" style="margin-top:10px">'
+    + PB_DISTS.map(function (d) { return '<div class="fitem"><label>' + d.zh + ' PB（時／分／秒）</label>' + tInputs(d.k) + '</div>'; }).join('')
+    + '</div>'
+    + '<div style="margin-top:12px"><button type="button" class="btn btn-red" id="pbg-save">儲存並對照</button></div>'
+    + '<div class="answer" id="pbg-out" style="display:none"></div>';
+  host.innerHTML = h;
+  var btn = document.getElementById('pbg-save');
+  if (btn) btn.addEventListener('click', function () {
+    var cur = loadProfile() || {};
+    function rd(k) {
+      var hh = parseInt(document.getElementById('pbg-' + k + '-h').value || '0', 10) || 0;
+      var mm = parseInt(document.getElementById('pbg-' + k + '-m').value || '0', 10) || 0;
+      var ss = parseInt(document.getElementById('pbg-' + k + '-s').value || '0', 10) || 0;
+      return hh * 3600 + mm * 60 + ss;
+    }
+    var npb = { sex: document.getElementById('pbg-sex').value, ageBand: parseInt(document.getElementById('pbg-age').value || '0', 10) };
+    PB_DISTS.forEach(function (d) { var v = rd(d.k); if (v > 0) npb[d.k] = v; });
+    cur.pb = npb;
+    if (npb.sex && !cur.gender) cur.gender = npb.sex;
+    saveProfile(cur);
+    renderPbGap();
+  });
+}
+
 /* ---------- personal profile (browser-only storage) ----------
    The profile lives ONLY in this browser's localStorage. No account, no
    email; nothing personal is stored server-side — the fields are only sent
@@ -1677,6 +1796,7 @@ function init(data) {
   for (var dr = 0; dr < doorEls.length; dr++) doorEls[dr].addEventListener('click', function () { track('door_' + this.getAttribute('data-door')); });
   renderFirst();
   renderMine();
+  renderPbGap();
   renderDefaultPreview();
   // beginner 3-question flow
   var bqs = document.querySelectorAll('.bq');

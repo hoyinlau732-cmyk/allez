@@ -332,5 +332,10 @@ exports.beginner = shell.page({ title: 'ALLEZ — 第一次比賽', page: 'begin
 exports.match = shell.page({ title: 'ALLEZ — 幫我揀', page: 'match', active: 'match', body: SEC_AI + MATCH_CTA });
 exports.deadlines = shell.page({ title: 'ALLEZ — 截止倒數', page: 'deadlines', active: 'deadlines', body: SEC_COUNTDOWN });
 exports.rankings = shell.page({ title: 'ALLEZ — 達標計數機', page: 'rankings', active: 'rankings', body: SEC_RANKINGS });
-exports.my = shell.page({ title: 'ALLEZ — 我的清單', page: 'my', active: 'my', body: SEC_MINE });
+const SEC_PBGAP = `  <section class="sec" id="sec-pbgap" style="margin-top:26px">
+    <div class="sec-head"><h2>你差幾多</h2><span class="line"></span></div>
+    <p class="sec-sub">用你記低嘅 PB，自動對照百傑門檻同渣馬挑戰組達標線，唔使逐場㩒計數機。</p>
+    <div class="mine-panel" id="pbgap-body"></div>
+  </section>`;
+exports.my = shell.page({ title: 'ALLEZ — 我的清單', page: 'my', active: 'my', body: SEC_MINE + SEC_PBGAP });
 exports.calendar = shell.page({ title: 'ALLEZ — 賽事日曆', page: 'calendar', active: 'calendar', body: CAL_SEC });

@@ -159,6 +159,35 @@ function postRaceSection() {
   </section>`;
 }
 
+// Pre-race pack （賽前包）: expo/pickup, start, bag drop, race-day transport —
+// rendered from taipei-prerace.json (wave 2, verified against the
+// organiser's official regulations, the CTRRA pickup page and the Taipei
+// City Government traffic announcement, 2026-12-14). Only verified items
+// are in the data file; anything unverified is omitted silently. The block
+// shows only up to race day; afterwards the post-race block takes over.
+let PRERACE = null;
+try { PRERACE = JSON.parse(fs.readFileSync(path.join(__dirname, 'taipei-prerace.json'), 'utf8')); } catch (e) { PRERACE = null; }
+function preRaceSection() {
+  if (!PRERACE || !TP_RACE) return '';
+  const day = TP_RACE.startDate;
+  if (!day || day < hkTodayStr()) return '';
+  const blocks = ['expo', 'start', 'bagDrop', 'transport'].map(k => {
+    const b = PRERACE[k];
+    if (!b || !b.rows || !b.rows.length) return '';
+    return '<h3 style="margin:16px 0 2px;font-size:var(--fs-3)">' + esc(b.title) + '</h3>'
+      + b.rows.map(rw => factRow(rw[0], esc(rw[1]))).join('');
+  }).join('');
+  if (!blocks) return '';
+  return `
+  <section class="sec" id="sec-taipei-prerace">
+    <div class="sec-head"><h2>賽前包</h2><span class="line"></span></div>
+    <p class="sec-sub">領物資、起跑、寄袋、比賽日交通 — 出發前睇呢一版就夠。</p>
+    <div class="panel">${blocks}
+    </div>
+    <p class="srcline">${esc(PRERACE.sourcesLine || '')}</p>
+  </section>`;
+}
+
 function buildBody() {
   if (!DATA || !DATA.race) return '';
   const R = DATA.race, CR = DATA.courseRecords || {};
@@ -210,6 +239,7 @@ ${intlSection()}
     </div>
     <p class="srcline">資料來源：世界田徑總會官方成績（2025）、2026 台北馬拉松競賽規程、中央社、聯合新聞網、麗台運動、Don1Don。國際組邀請名單以大會正式公布為準。</p>
   </section>
+${preRaceSection()}
 ${postRaceSection()}
   <section class="sec" id="sec-taipei-more">
     <div class="sec-head"><h2>其他大賽</h2><span class="line"></span></div>
