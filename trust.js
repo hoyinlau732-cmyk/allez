@@ -54,7 +54,7 @@ ${SHELL.sitebar('')}
       <div class="howcard"><h3>排名只做連結</h3><p>排名榜嘅名單同成績屬於原作者同官方機構。我哋只做整理同連結，撳入去就去返原站睇原文，唔會將人哋嘅名單搬過嚟當自己嘅。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
-      <p style="font-size:15px"><strong>發現資料有錯？</strong>去我哋 Instagram <a href="https://instagram.com/allez.sport" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">@allez.sport</a> 私訊話我哋知，講明邊場賽事、邊個欄位。我哋核實之後會即刻改，並喺下面嘅更正記錄公開寫明 — 錯咗唔收收埋埋，改咗唔靜靜雞。</p>
+      <p style="font-size:15px"><strong>發現資料有錯？</strong>DM 我哋 IG <a href="https://instagram.com/allez.sport" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">@allez.sport</a>，講明邊場賽事、邊個欄位。核實後即改，並記入下面嘅更正記錄。</p>
     </div>
   </section>
 
