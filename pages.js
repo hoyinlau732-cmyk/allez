@@ -261,25 +261,18 @@ const SEC_HOW = `  <section class="sec" id="sec-how">
 const SEC_RANKINGS = `  <section class="sec" id="sec-rankings">
     <div class="sec-head"><h2>排名榜</h2><span class="line"></span></div>
     <p class="sec-sub">名單同成績以原站為準。</p>
-    <div class="panel" id="calc-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>差幾多先入到榜？</strong> 入 PB、揀目標，即刻計。</p>
-      <div class="fgrid" style="margin-top:12px">
-        <div class="fitem"><label>距離</label><select id="calc-dist"><option value="marathon">全馬</option><option value="half">半馬</option><option value="10k">10K</option></select></div>
-        <div class="fitem"><label>組別</label><select id="calc-sex"><option value="male">男子</option><option value="female">女子</option></select></div>
-        <div class="fitem"><label>目標</label><select id="calc-target"><option value="top100">香港長跑百傑入榜門檻</option><option value="schkm">渣打馬拉松 2027 挑戰組達標</option><option value="custom">自訂目標時間</option></select></div>
-        <div class="fitem" id="calc-age-wrap" style="display:none"><label>年齡組別（比賽日歲數）</label><select id="calc-age"><option value="0">34 歲或以下</option><option value="1">35–39 歲</option><option value="2">40–44 歲</option><option value="3">45–49 歲</option><option value="4">50–54 歲</option><option value="5">55–59 歲</option><option value="6">60–64 歲</option><option value="7">65–69 歲</option><option value="8">70 歲或以上</option></select></div>
-      </div>
-      <div class="fgrid" style="margin-top:10px">
-        <div class="fitem"><label>你嘅 PB（時／分／秒）</label><div class="timerow"><input id="calc-pb-h" type="number" min="0" max="99" placeholder="時"><input id="calc-pb-m" type="number" min="0" max="59" placeholder="分"><input id="calc-pb-s" type="number" min="0" max="59" placeholder="秒"></div></div>
-        <div class="fitem" id="calc-custom-wrap" style="display:none"><label>自訂目標（時／分／秒）</label><div class="timerow"><input id="calc-t-h" type="number" min="0" max="99" placeholder="時"><input id="calc-t-m" type="number" min="0" max="59" placeholder="分"><input id="calc-t-s" type="number" min="0" max="59" placeholder="秒"></div></div>
-      </div>
-      <div style="margin-top:12px"><button type="button" class="btn btn-red" id="calc-btn">計吓差幾多</button></div>
-      <div class="answer" id="calc-out" style="display:none"></div>
-      <p class="p-note">百傑門檻係民間整理「香港長跑百傑」嘅入榜門檻（來源：hktop100.run）。渣馬挑戰組達標時間嚟自《渣打香港馬拉松 2027 條款及細則》：要喺 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，喺大會／世界田聯／AIMS 認可賽事以個人完成時間（Net Time）做到；半馬挑戰組另有比賽時限換算安排，一切以官方條款為準。</p>
-    </div>
+    ${shell.CALC_PANEL}
     <div class="chips" id="rk-sports" style="margin-top:0"></div>
     <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">排名榜載入緊…</p></div>
   </section>`;
+const HUB_SCHKM = `  <section class="sec" style="margin-top:26px">
+    <a class="rk-linkcard" href="/schkm" style="border-color:var(--accent)">
+      <span class="t">渣打香港馬拉松 2027 專頁</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒，一頁睇晒。</span><br>
+      <span class="go">入專頁 →</span>
+    </a>
+  </section>
+`;
 const HUB_RACES = `  <section class="sec" id="sec-hub-races">
     <div class="sec-head"><h2>今季香港精選</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">睇全部 →</a></div>
     <div class="grid" id="hub-grid"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
@@ -302,7 +295,7 @@ const CAL_SEC = `  <section class="sec" id="sec-calendar" style="margin-top:26px
 `;
 const MATCH_CTA = '<div style="margin-top:14px"><a class="btn btn-ink" href="/calendar" style="text-decoration:none">睇你嘅賽事日曆 →</a></div>';
 
-exports.hub = shell.page({ title: 'ALLEZ — 全世界比賽日曆', page: 'hub', active: '', hero: HERO, body: SEC_MINE + HUB_RACES + HUB_CD });
+exports.hub = shell.page({ title: 'ALLEZ — 全世界比賽日曆', page: 'hub', active: '', hero: HERO, body: SEC_MINE + HUB_SCHKM + HUB_RACES + HUB_CD });
 exports.races = shell.page({ title: 'ALLEZ — 賽事', page: 'races', active: 'races', body: TOOLBAR + SEC_RACES });
 exports.beginner = shell.page({ title: 'ALLEZ — 第一次比賽', page: 'beginner', active: 'beginner', body: SEC_FIRST + '\n' + SEC_HOW });
 exports.match = shell.page({ title: 'ALLEZ — 幫我揀', page: 'match', active: 'match', body: SEC_AI + MATCH_CTA });

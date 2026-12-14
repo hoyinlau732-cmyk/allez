@@ -516,6 +516,10 @@ const server = http.createServer(async (req, res) => {
       res.end(ics);
       return;
     }
+    if (req.method === 'GET' && url.pathname === '/schkm') {
+      bump('page');
+      return send(200, require('./schkm'), 'text/html; charset=utf-8');
+    }
     const PAGES = { '/races': 'races', '/beginner': 'beginner', '/match': 'match', '/deadlines': 'deadlines', '/rankings': 'rankings', '/my': 'my', '/calendar': 'calendar' };
     if (req.method === 'GET' && PAGES[url.pathname]) {
       bump('page');

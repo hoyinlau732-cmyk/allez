@@ -644,6 +644,7 @@ function card(r) {
     + '<button class="btn ' + (wantOn ? 'btn-red' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 我想報' : '我想報') + '</button>'
     + '<button class="btn ' + (entOn ? 'btn-red' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 我報咗' : '我報咗') + '</button>'
     + '<button class="btn btn-line" data-share="' + key + '">分享</button>'
+    + (r.sourceKey === 'schkm-2027' ? '<a class="btn btn-red" href="/schkm" style="text-decoration:none">渣馬專頁 →</a>' : '')
     + (r.region && r.region !== 'hong_kong' ? '<a class="btn btn-pkg" href="https://sportiversehk.com" target="_blank" rel="noopener" data-pkg="' + key + '">參賽 Package：名額＋酒店＋訓練 ↗</a>' : '')
     + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '">官方詳情 ↗</a>' : '')
     + '</div>'
@@ -1594,6 +1595,11 @@ function init(data) {
   })(bqs[bq]);
   // calculator wiring
   if (document.getElementById('calc-btn')) {
+    // on the /schkm hub the calculator's centrepiece is the 挑戰組 standard
+    if (document.body.getAttribute('data-page') === 'schkm') {
+      var ct0 = document.getElementById('calc-target');
+      if (ct0) { ct0.value = 'schkm'; document.getElementById('calc-age-wrap').style.display = ''; }
+    }
     document.getElementById('calc-btn').addEventListener('click', calcRun);
     document.getElementById('calc-target').addEventListener('change', function () {
       document.getElementById('calc-age-wrap').style.display = this.value === 'schkm' ? '' : 'none';
@@ -1762,6 +1768,31 @@ function init(data) {
     var cmtKey = new URLSearchParams(location.search).get('cmt');
     if (cmtKey && RACE_BY_KEY[cmtKey] && document.getElementById('grid')) gotoComment(cmtKey);
   } catch (e) {}
+  // /schkm hub: render the race's own card (essentials, detail, guide,
+  // actions, source line — the standard card, nothing forked), mount the
+  // reminder capture, and move the card's 後感 box into the reviews
+  // section, opened, so the reviews are the showcase the hub promises.
+  var skCard = document.getElementById('schkm-card');
+  if (skCard) {
+    var skRace = RACE_BY_KEY['schkm-2027'];
+    if (skRace) {
+      skCard.innerHTML = card(skRace);
+      var skRemind = document.getElementById('schkm-remind');
+      if (skRemind) {
+        if (reminderDone('schkm-2027')) skRemind.innerHTML = '<p style="font-size:14px">你已經登記咗渣馬提醒 — 有下屆報名消息，我哋會提你。</p>';
+        else skRemind.innerHTML = reminderBox('schkm-2027', 'want');
+      }
+      bindCardButtons();
+      var skBox = document.getElementById('cmt-schkm-2027');
+      var skSlot = document.getElementById('schkm-cmt-slot');
+      if (skBox && skSlot) {
+        skSlot.appendChild(skBox);
+        skBox.style.display = 'block';
+        skBox.setAttribute('data-loaded', '1');
+        loadComments('schkm-2027');
+      }
+    }
+  }
 }
 
 fetch('/api/races').then(function (r) { return r.json(); }).then(init).catch(function () {
@@ -1971,8 +2002,26 @@ const FOOTER = `  <footer>
       <div class="src">資料嚟自各賽事主辦單位官方頁面；日期、費用同名額隨時可能改動，報名前以主辦單位最新公布為準。未公布嘅資料會如實標明。外幣費用嘅港幣數字係估算，實際收費以付款時為準。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>
     </div>
   </footer>`;
+// 「差幾多」calculator panel — shared by /rankings and the /schkm hub
+// (single source; calcRun() + wiring live in the client script above).
+const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:16px">
+      <p style="font-size:15px"><strong>差幾多先入到榜？</strong> 入 PB、揀目標，即刻計。</p>
+      <div class="fgrid" style="margin-top:12px">
+        <div class="fitem"><label>距離</label><select id="calc-dist"><option value="marathon">全馬</option><option value="half">半馬</option><option value="10k">10K</option></select></div>
+        <div class="fitem"><label>組別</label><select id="calc-sex"><option value="male">男子</option><option value="female">女子</option></select></div>
+        <div class="fitem"><label>目標</label><select id="calc-target"><option value="top100">香港長跑百傑入榜門檻</option><option value="schkm">渣打馬拉松 2027 挑戰組達標</option><option value="custom">自訂目標時間</option></select></div>
+        <div class="fitem" id="calc-age-wrap" style="display:none"><label>年齡組別（比賽日歲數）</label><select id="calc-age"><option value="0">34 歲或以下</option><option value="1">35–39 歲</option><option value="2">40–44 歲</option><option value="3">45–49 歲</option><option value="4">50–54 歲</option><option value="5">55–59 歲</option><option value="6">60–64 歲</option><option value="7">65–69 歲</option><option value="8">70 歲或以上</option></select></div>
+      </div>
+      <div class="fgrid" style="margin-top:10px">
+        <div class="fitem"><label>你嘅 PB（時／分／秒）</label><div class="timerow"><input id="calc-pb-h" type="number" min="0" max="99" placeholder="時"><input id="calc-pb-m" type="number" min="0" max="59" placeholder="分"><input id="calc-pb-s" type="number" min="0" max="59" placeholder="秒"></div></div>
+        <div class="fitem" id="calc-custom-wrap" style="display:none"><label>自訂目標（時／分／秒）</label><div class="timerow"><input id="calc-t-h" type="number" min="0" max="99" placeholder="時"><input id="calc-t-m" type="number" min="0" max="59" placeholder="分"><input id="calc-t-s" type="number" min="0" max="59" placeholder="秒"></div></div>
+      </div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-red" id="calc-btn">計吓差幾多</button></div>
+      <div class="answer" id="calc-out" style="display:none"></div>
+      <p class="p-note">百傑門檻係民間整理「香港長跑百傑」嘅入榜門檻（來源：hktop100.run）。渣馬挑戰組達標時間嚟自《渣打香港馬拉松 2027 條款及細則》：要喺 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，喺大會／世界田聯／AIMS 認可賽事以個人完成時間（Net Time）做到；半馬挑戰組另有比賽時限換算安排，一切以官方條款為準。</p>
+    </div>`;
 function page(o) {
   return head(o.title, o.page) + sitebar(o.active) + (o.hero || '')
     + '<div class="wrap">\n' + o.body + FOOTER + '\n</div>\n<script>' + SCRIPT + '</script>\n</body>\n</html>';
 }
-module.exports = { CSS: CSS, SCRIPT: SCRIPT, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER };
+module.exports = { CSS: CSS, SCRIPT: SCRIPT, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER, CALC_PANEL: CALC_PANEL };
