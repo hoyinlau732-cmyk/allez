@@ -118,6 +118,14 @@ function markCommentsDirty() {
 const REMINDERS_FILE = storeFile('reminders.json');
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
 const REMINDER_WEBHOOK_URL = process.env.REMINDER_WEBHOOK_URL || '';
+// ALLEZ member promo code for the Sportiverse running-class page
+// (env ALLEZ_MEMBER_PROMO_CODE). Served ONLY via GET /api/member/promo
+// to a logged-in session — never rendered into page source or the
+// shared client script. Currently UNSET: members see the placeholder
+// wording 「ALLEZ 登記者專屬優惠」 and no code exists anywhere. The code
+// string + discount are agreed by Linus + Bryan separately; set the env
+// var in Render when confirmed — no code change needed.
+const MEMBER_PROMO_CODE = process.env.ALLEZ_MEMBER_PROMO_CODE || '';
 let remindersStore = { signups: [] };
 try {
   const loadedR = JSON.parse(fs.readFileSync(REMINDERS_FILE, 'utf8'));
@@ -384,6 +392,14 @@ function handleNameSave(body, req) {
   markUsersDirty();
   return { ok: true, user: publicUser(u) };
 }
+// Member-only promo for the running-class page. Auth-gated on purpose:
+// the code must never appear in public page source or the shared client
+// script, so it travels only in this per-session JSON response.
+function handleMemberPromo(req) {
+  const u = sessionUser(req);
+  if (!u) return { status: 401, error: 'not logged in' };
+  return { ok: true, code: MEMBER_PROMO_CODE || null };
+}
 
 function stripUrls(s) {
   return String(s || '').replace(/https?:\/\/\S+/gi, '').replace(/\bwww\.\S+/gi, '');
@@ -615,7 +631,7 @@ function ballotStrip(r, lang) {
 }
 function sitemapXml() {
   const base = 'https://allez-kc43.onrender.com';
-  const routes = ['/', '/races', '/calendar', '/leagues', '/packages', '/account', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
+  const routes = ['/', '/races', '/calendar', '/leagues', '/packages', '/account', '/running-class', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
   const urls = routes.map(p => base + p).concat(RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
@@ -943,6 +959,10 @@ const server = http.createServer(async (req, res) => {
       const rn = handleNameSave(await readBody(req), req);
       return send(rn.status || 200, rn);
     }
+    if (req.method === 'GET' && url.pathname === '/api/member/promo') {
+      const rm = handleMemberPromo(req);
+      return send(rm.status || 200, rm);
+    }
     if (req.method === 'GET' && url.pathname === '/api/reminders/export') {
       const csv = handleRemindersExport(url);
       if (csv === null) return send(403, { error: 'forbidden' });
@@ -1040,6 +1060,10 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/account') {
       bump('page');
       return send(200, require('./account').build(reqLangVal), 'text/html; charset=utf-8');
+    }
+    if (req.method === 'GET' && url.pathname === '/running-class') {
+      bump('page');
+      return send(200, require('./runningclass').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/partners') {
       bump('page');

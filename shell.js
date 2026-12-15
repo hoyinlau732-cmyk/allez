@@ -1816,6 +1816,122 @@ function saveAcctProfile() {
   renderPfHint();
   renderPbGap();
 }
+/* ---------- Sportiverse running-class page (/running-class) ----------
+   The form posts DIRECTLY to Sportiverse's Apps Script backend (the
+   same endpoint their own site uses) — ALLEZ stores no copy of any
+   submission. source is hard-coded 'ALLEZ'; the website field is the
+   honeypot (always empty for real visitors). The member promo code is
+   fetched from /api/member/promo, which answers only a logged-in
+   session; the code is never in this script or the page source. While
+   the code is unset server-side, members see the placeholder wording. */
+var RC_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzaXvCXYLG-SmbNKgspywFWfnuMxMu3CAMq1BkJbxETU5REjNgi4DDQkchxCNKvM4I-/exec';
+function rcVal(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+function wireRunningClass() {
+  if (!document.getElementById('rc-form')) return;
+  memberFetch('/api/member/promo').then(function (d) {
+    if (!d || !d.ok) return;
+    var out = document.getElementById('rc-promo-out'), inn = document.getElementById('rc-promo-in'), body = document.getElementById('rc-promo-body');
+    if (!out || !inn || !body) return;
+    out.style.display = 'none';
+    inn.style.display = '';
+    if (d.code) {
+      body.textContent = '';
+      body.appendChild(document.createTextNode(EN ? 'Your ALLEZ promo code: ' : '你嘅 ALLEZ 專屬優惠碼：'));
+      var s = document.createElement('strong');
+      s.textContent = d.code;
+      body.appendChild(s);
+      body.appendChild(document.createTextNode(EN
+        ? ' — it is filled into the promo-code field below; Sportiverse checks it on WhatsApp when confirming your place.'
+        : ' — 已經幫你填咗入下面表格嘅「優惠碼」欄；Sportiverse 會喺 WhatsApp 確認名額時核對。'));
+      var pc = document.getElementById('rc-promo_code');
+      if (pc && !pc.value) pc.value = d.code;
+    } else {
+      body.textContent = EN
+        ? 'ALLEZ member perk — you are registered. The promo code is coming soon; you can submit the form as usual, and Sportiverse will confirm your place, the perk and payment by WhatsApp.'
+        : 'ALLEZ 登記者專屬優惠 — 你已經登記咗。優惠碼即將公布；報名可以照常提交，Sportiverse 會以 WhatsApp 確認名額、優惠及付款安排。';
+    }
+  }).catch(function () {});
+  document.querySelectorAll('.rc-exp-chip').forEach(function (c) {
+    c.addEventListener('click', function () { c.classList.toggle('on'); });
+  });
+  var btn = document.getElementById('rc-submit');
+  if (!btn) return;
+  btn.onclick = function () {
+    var exp = [];
+    document.querySelectorAll('.rc-exp-chip.on').forEach(function (c) { exp.push(c.getAttribute('data-v')); });
+    var missing = [];
+    var email = rcVal('rc-email');
+    if (!email) missing.push(EN ? 'email' : '電郵');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { acctMsg('rc-out', EN ? 'That email format looks wrong — please check it.' : '電郵格式唔啱，再檢查吓。'); return; }
+    if (!rcVal('rc-phone')) missing.push(EN ? 'phone (WhatsApp)' : '聯絡電話（WhatsApp）');
+    if (!rcVal('rc-english_name')) missing.push(EN ? 'full name (English)' : '英文全名');
+    if (!rcVal('rc-gender')) missing.push(EN ? 'gender' : '性別');
+    if (!rcVal('rc-dob')) missing.push(EN ? 'date of birth' : '出生日期');
+    if (!rcVal('rc-running_years')) missing.push(EN ? 'running years' : '跑齡');
+    if (!rcVal('rc-first_time')) missing.push(EN ? 'first-time question' : '是否首次參與');
+    if (!rcVal('rc-target_race')) missing.push(EN ? 'target overseas race' : '目標海外賽事及項目');
+    if (!exp.length) missing.push(EN ? 'races you have done' : '曾參與比賽');
+    if (missing.length) {
+      acctMsg('rc-out', (EN ? 'Still missing: ' : '仲未填好：') + missing.join(EN ? ', ' : '、'));
+      return;
+    }
+    var payload = {
+      formType: 'runningClass',
+      email: email,
+      phone: rcVal('rc-phone'),
+      english_name: rcVal('rc-english_name'),
+      nickname: rcVal('rc-nickname'),
+      gender: rcVal('rc-gender'),
+      dob: rcVal('rc-dob'),
+      running_years: rcVal('rc-running_years'),
+      first_time: rcVal('rc-first_time'),
+      target_race: rcVal('rc-target_race'),
+      race_experience: exp.join('、'),
+      pb_5k: rcVal('rc-pb_5k'),
+      pb_10k: rcVal('rc-pb_10k'),
+      pb_half: rcVal('rc-pb_half'),
+      pb_full: rcVal('rc-pb_full'),
+      goal: rcVal('rc-goal'),
+      injury: rcVal('rc-injury'),
+      other: rcVal('rc-other'),
+      promo_code: rcVal('rc-promo_code'),
+      source: 'ALLEZ',
+      website: rcVal('rc-website')
+    };
+    btn.disabled = true;
+    var orig = btn.textContent;
+    btn.textContent = EN ? 'Submitting…' : '提交中…';
+    fetch(RC_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function () {
+      var fields = document.getElementById('rc-fields');
+      if (fields) fields.style.display = 'none';
+      var done = document.getElementById('rc-done');
+      if (done) done.style.display = '';
+      var o = document.getElementById('rc-out');
+      if (o) o.style.display = 'none';
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = orig;
+      var o = document.getElementById('rc-out');
+      if (o) {
+        o.style.display = 'block';
+        o.innerHTML = '';
+        o.appendChild(document.createTextNode(EN
+          ? 'The submission did not go through — please register directly on WhatsApp 6796 0300 instead: '
+          : '提交唔成功 — 請直接用 WhatsApp 6796 0300 登記：'));
+        var a = document.createElement('a');
+        a.href = 'https://wa.me/85267960300';
+        a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'WhatsApp 6796 0300';
+        o.appendChild(a);
+      }
+    });
+  };
+}
 function afterAuth(d) {
   MEMBER = d.user;
   mergeServerState(d);
@@ -1875,6 +1991,7 @@ function wireAccountPage() {
 }
 function memberBoot() {
   wireAccountPage();
+  wireRunningClass();
   memberFetch('/api/auth/me').then(function (d) {
     if (d && d.user) {
       MEMBER = d.user;
