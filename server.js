@@ -64,7 +64,7 @@ const RACE_JSON_BY_KEY = new Map(RACES.map(r => { const s = JSON.stringify(r); r
 // agents are read or stored). Persisted to stats.json in the store dir
 // (DATA_DIR when set — see above — so counters survive redeploys).
 const STATS_FILE = storeFile('stats.json');
-const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe', 'member_register', 'member_login', 'view_running_class', 'submit_running_class', 'calc_to_profile'];
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe', 'member_register', 'member_login', 'view_running_class', 'submit_running_class', 'calc_to_profile', 'submit_entry'];
 let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, outbound: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
@@ -778,7 +778,10 @@ function raceLanding(r, lang) {
     + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><p style="color:var(--dim);font-size:13.5px">' + (en ? 'Loading…' : '載入中…') + '</p></div>' + formCard + '</section>'
     + packageSection(r, lang)
     + ballotStrip(r, lang)
-    + postRaceSection(r, lang);
+    + postRaceSection(r, lang)
+    // Standard entry form: non-empty only when a listed organiser
+    // config is bound to this race (the unlisted pilot never shows).
+    + entryMod.entrySection(r, lang);
   return shell.page({ title: 'ALLEZ — ' + name, page: 'race', active: 'races', lang: en ? 'en' : 'zh', body }).replace('</title>', '</title>\n' + meta);
 }
 
@@ -997,6 +1000,11 @@ function readBody(req) {
   });
 }
 
+// Standard entry form (entry.js): config-driven organiser entry forms
+// with private organiser delivery pages; see 標準版報名表格-規格-v1.md.
+const entryMod = require('./entry');
+entryMod.init({ storeFile, storeDir: STORE_DIR, bump, sessionUser, isEn, adminToken: ADMIN_TOKEN, commentBlocked, stripUrls });
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   // Language: ?lang= wins, then the allez_lang cookie, default zh.
@@ -1038,7 +1046,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/health') return send(200, { ok: true, keySet: !!API_KEY, model: MODEL, races: RACES.length, rankingsBoards: (RANKINGS.boards || []).length });
     if (req.method === 'GET' && url.pathname === '/api/stats') {
       const today = hkToday();
-      return send(200, { ok: true, since: stats.startedAt, pageLoads: stats.pageLoads, endpoints: stats.endpoints, events: stats.events, outbound: stats.outbound || {}, reminderSignups: remindersStore.signups.length, today: Object.assign({ date: today }, stats.days[today] || { pageLoads: 0, endpoints: {}, events: {} }), days: stats.days });
+      return send(200, { ok: true, since: stats.startedAt, pageLoads: stats.pageLoads, endpoints: stats.endpoints, events: stats.events, outbound: stats.outbound || {}, byRaceEvent: stats.byRaceEvent || {}, reminderSignups: remindersStore.signups.length, today: Object.assign({ date: today }, stats.days[today] || { pageLoads: 0, endpoints: {}, events: {} }), days: stats.days });
     }
     if (req.method === 'POST' && url.pathname === '/api/track') {
       try {
@@ -1047,6 +1055,9 @@ const server = http.createServer(async (req, res) => {
           bump('event', String(b.event));
           // per-race outbound entry clicks: only for real race keys
           if (String(b.event) === 'outbound_entry' && b.race && byKey.has(String(b.race))) bump('outbound', String(b.race));
+          // per-event counts for entry forms and list adds (§8.1):
+          // b.race carries the entry-form key (or a real race key)
+          if ((String(b.event) === 'submit_entry' || String(b.event) === 'list_add') && b.race) bump('byRaceEvent', String(b.event) + ':' + String(b.race).slice(0, 80));
         }
       } catch (e) { /* fire-and-forget beacon: ignore bad bodies */ }
       return send(200, { ok: true });
@@ -1218,6 +1229,78 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/running-class') {
       bump('page');
       return send(200, require('./runningclass').build(reqLangVal, sessionUser(req)), 'text/html; charset=utf-8');
+    }
+    // Standard entry form (entry.js): public form page + confirmation
+    // page, the submission endpoint (multipart: it takes a real file
+    // upload), and the organiser's private delivery page.
+    if (req.method === 'GET' && url.pathname.startsWith('/entry/')) {
+      const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent);
+      if (parts.length === 2) {
+        const html = entryMod.formPage(reqLangVal, parts[1], sessionUser(req));
+        if (!html) return send(404, 'Not found', 'text/plain; charset=utf-8');
+        bump('page');
+        return send(200, html, 'text/html; charset=utf-8');
+      }
+      if (parts.length === 4 && parts[2] === 'confirmation') {
+        const html = entryMod.confirmationPage(reqLangVal, parts[1], parts[3]);
+        if (!html) return send(404, 'Not found', 'text/plain; charset=utf-8');
+        return send(200, html, 'text/html; charset=utf-8');
+      }
+      return send(404, 'Not found', 'text/plain; charset=utf-8');
+    }
+    if (req.method === 'POST' && url.pathname.startsWith('/api/entry/')) {
+      const key = decodeURIComponent(url.pathname.slice('/api/entry/'.length));
+      try {
+        const parsed = await entryMod.readMultipart(req, 4000000);
+        const r = entryMod.handleSubmit(key, parsed, req);
+        if (r.error) return send(r.status || 400, { error: r.error });
+        return send(200, r);
+      } catch (e) {
+        return send(400, { error: isEn(req) ? 'That submission could not be read — please try again.' : '提交未能讀取，請再試。' });
+      }
+    }
+    if (url.pathname.startsWith('/organiser/')) {
+      const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent);
+      const tok = parts[1] || '';
+      if (req.method === 'GET' && parts.length === 2) {
+        const html = entryMod.organiserPage(reqLangVal, tok);
+        if (!html) return send(404, 'Not found', 'text/plain; charset=utf-8');
+        return send(200, html, 'text/html; charset=utf-8');
+      }
+      if (req.method === 'GET' && parts.length === 3 && parts[2] === 'csv') {
+        const csv = entryMod.organiserCsv(tok);
+        if (!csv) return send(404, 'Not found', 'text/plain; charset=utf-8');
+        res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="' + csv.filename + '"' });
+        return res.end(csv.body);
+      }
+      if (req.method === 'GET' && parts.length === 4 && parts[2] === 'file') {
+        const f = entryMod.organiserFile(tok, parts[3]);
+        if (!f) return send(404, 'Not found', 'text/plain; charset=utf-8');
+        res.writeHead(200, { 'Content-Type': f.mime, 'Content-Disposition': 'attachment; filename*=UTF-8\'\'' + encodeURIComponent(f.filename) });
+        return res.end(f.data);
+      }
+      if (req.method === 'POST' && parts.length === 3 && (parts[2] === 'ack' || parts[2] === 'hold')) {
+        const b = await readBody(req).catch(() => null);
+        const r = parts[2] === 'ack' ? entryMod.organiserAck(tok, b) : entryMod.organiserHold(tok, b);
+        if (!r) return send(404, { error: 'not found' });
+        if (r.error) return send(400, { error: r.error });
+        return send(200, r);
+      }
+      return send(404, 'Not found', 'text/plain; charset=utf-8');
+    }
+    // Entry-form admin: config CRUD + organiser link generate/revoke,
+    // guarded by ADMIN_TOKEN like the other admin endpoints.
+    if (url.pathname.startsWith('/api/admin/entry/')) {
+      const b = await readBody(req).catch(() => null);
+      const tok = (b && b.token) || url.searchParams.get('token');
+      if (!ADMIN_TOKEN || tok !== ADMIN_TOKEN) return send(403, { error: 'forbidden' });
+      const action = url.pathname.slice('/api/admin/entry/'.length);
+      if (req.method === 'GET' && action === 'configs') return send(200, { ok: true, configs: entryMod.adminConfigs() });
+      if (req.method === 'POST' && action === 'configs') { const r = entryMod.adminSaveConfig(b); return r.error ? send(400, r) : send(200, r); }
+      if (req.method === 'POST' && action === 'token') { const r = entryMod.adminToken(b); return r.error ? send(400, r) : send(200, r); }
+      if (req.method === 'POST' && action === 'revoke') { const r = entryMod.adminRevoke(b); return r.error ? send(400, r) : send(200, r); }
+      if (req.method === 'POST' && action === 'delete') { const r = entryMod.adminDelete(b); return r.error ? send(400, r) : send(200, r); }
+      return send(404, { error: 'not found' });
     }
     if (req.method === 'GET' && url.pathname === '/partners') {
       bump('page');
