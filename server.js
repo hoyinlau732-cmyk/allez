@@ -591,11 +591,13 @@ function postRaceSection(r, lang) {
 // not ALLEZ's — copy attributes it, and no price is shown (prices live on
 // the provider's page). Renders only when r.travelPackage is in the data.
 // Two destinations, kept clearly separate (Bryan, 15 Dec): the entry
-// package is Holication's; race training is Sportiverse's running class
-// (URL verified live on sportiversehk.com, 15 Dec 2026).
-const TRAINING_URL = 'https://sportiversehk.com/running-class/';
+// package is Holication's; race training points to ALLEZ's own
+// /running-class page (same Sportiverse course info plus the
+// source-tracked sign-up form) — internal link since 15 Dec 17:14, once
+// Linus confirmed the source attribution lands in Sportiverse's Sheet.
+const TRAINING_URL = '/running-class';
 function trainingBtn(en) {
-  return '<a class="btn btn-line" href="' + TRAINING_URL + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Race training — Sportiverse ↗' : '比賽訓練 — Sportiverse ↗') + '</a>';
+  return '<a class="btn btn-line" href="' + TRAINING_URL + '" style="text-decoration:none">' + (en ? 'Race training — Sportiverse ↗' : '比賽訓練 — Sportiverse ↗') + '</a>';
 }
 function packageSection(r, lang) {
   const tp = r.travelPackage;

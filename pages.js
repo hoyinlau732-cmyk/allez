@@ -307,6 +307,11 @@ const HUB_SCHKM = `  <section class="sec">
       <span style="color:var(--dim);font-size:13.5px">參賽名額＋酒店一次過搞掂 — 悉尼、大邱、名古屋等海外賽事。</span><br>
       <span class="go">睇套票 →</span>
     </a>
+    <a class="rk-linkcard" href="/running-class">
+      <span class="t">Sportiverse 跑步訓練班</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2027 新一期 — 為海外馬拉松做好準備，全期 12 堂，由 Sportiverse 提供。</span><br>
+      <span class="go">睇課程同報名 →</span>
+    </a>
   </section>
 `;
 const HUB_PACKAGES = `  <section class="sec" id="sec-hub-packages">
@@ -577,6 +582,9 @@ const PAGES_EN_SUBS = [
   ["參賽名額＋酒店 — 由持牌旅行社 Holication 提供，悉尼、黃金海岸、大邱、名古屋等賽事。", "Race entry + hotel — provided by Holication, a licensed travel agency. Sydney, Gold Coast, Daegu, Nagoya and more."],
   ["參賽名額＋酒店一次過搞掂 — 悉尼、大邱、名古屋等海外賽事。", "Race entry and hotel in one package — Sydney, Daegu, Nagoya and more."],
   ["睇套票 →", "See the packages →"],
+  ["<span class=\"t\">Sportiverse 跑步訓練班</span>", "<span class=\"t\">Sportiverse running class</span>"],
+  ["2027 新一期 — 為海外馬拉松做好準備，全期 12 堂，由 Sportiverse 提供。", "New 2027 term — get ready for an overseas marathon over 12 sessions, provided by Sportiverse."],
+  ["睇課程同報名 →", "See the class & sign up →"],
   ["<h2>今季香港精選</h2>", "<h2>Hong Kong picks this season</h2>"],
   [">睇全部 →</a>", ">See all →</a>"],
   ["<h2>即將截止</h2>", "<h2>Closing soon</h2>"],
