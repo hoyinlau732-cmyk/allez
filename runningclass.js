@@ -8,7 +8,7 @@
 // the signup came from ALLEZ.
 const shell = require('./shell');
 
-const WA_LINK = 'https://wa.me/85267960300?text=' + encodeURIComponent('你好，我剛剛經 ALLEZ 提交咗跑步訓練班2027新一期報名表。');
+const WA_LINK = 'https://wa.me/85267960300?text=' + encodeURIComponent('你好，我剛剛經 ALLEZ 提交了跑步訓練班2027新一期報名表。');
 const TERMS_TRAVEL = 'https://drive.google.com/file/d/1Xgu2Q4tEKytzD4raU8iHYk_ssrYNodfl/view';
 const TERMS_PRIVACY = 'https://drive.google.com/file/d/1sgliCg_7QHL8oDyjNLOgUCb8EJyJyGdT/view?usp=sharing';
 
@@ -46,7 +46,7 @@ function build(lang, user) {
   const lockedSection = '<section class="sec" id="rc-form"><div class="sec-head"><h2>' + L('報名表格 — 跑步訓練班 2027 新一期', 'Sign-up form — Running Class 2027') + '</h2><span class="line"></span></div>'
     + '<div class="panel"><p style="font-size:13.5px;color:var(--dim)">' + L('全期 12 堂 · HK$2,040 · 2027 年 1 月 30 日至 4 月 24 日（逢星期六 16:00–18:00）· 深水埗運動場。', '12 sessions · HK$2,040 · 30 Jan – 24 Apr 2027 (Saturdays 16:00–18:00) · Sham Shui Po Sports Ground.') + '</p>'
     + '<p style="font-size:15px;margin-top:12px"><strong>' + L('報名要先登記做 ALLEZ 會員（免費）。', 'Sign-up is for ALLEZ members — registration is free.') + '</strong></p>'
-    + '<p style="font-size:14px;margin-top:6px">' + L('登記咗就可以填表，報名會直接去到 Sportiverse。', 'Once you have registered and signed in, you can fill in the form here — your sign-up goes straight to Sportiverse.') + '</p>'
+    + '<p style="font-size:14px;margin-top:6px">' + L('登記了就可以填表，報名會直接送到 Sportiverse。', 'Once you have registered and signed in, you can fill in the form here — your sign-up goes straight to Sportiverse.') + '</p>'
     + '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-red" href="/account?next=/running-class" style="text-decoration:none">' + L('登記／登入', 'Register / Sign in') + '</a></div>'
     + '</div></section>';
   const formSection = member ? (''
@@ -84,7 +84,7 @@ function build(lang, user) {
     + '<div style="margin-top:14px"><button type="button" class="btn btn-red" id="rc-submit">' + L('提交報名', 'Submit') + '</button></div>'
     + '<div class="answer" id="rc-out" style="display:none"></div>'
     + '</div>'
-    + '<div id="rc-done" style="display:none"><p style="font-size:15px"><strong>' + L('已收到你嘅報名！', 'We have your sign-up!') + '</strong></p>'
+    + '<div id="rc-done" style="display:none"><p style="font-size:15px"><strong>' + L('已收到你的報名！', 'We have your sign-up!') + '</strong></p>'
     + '<p style="font-size:14px;margin-top:6px">' + L('Sportiverse 會以 WhatsApp 聯絡確認名額及付款安排。', 'Sportiverse will confirm your place and payment by WhatsApp.') + '</p>'
     + '<div style="margin-top:12px"><a class="btn btn-red" href="' + WA_LINK + '" target="_blank" rel="noopener" style="text-decoration:none">' + L('WhatsApp 6796 0300', 'WhatsApp 6796 0300') + '</a></div></div>'
     + '</div></section>'
@@ -121,7 +121,7 @@ function build(lang, user) {
     + '<div class="panel" style="margin-top:16px"><p style="font-size:15px"><strong>' + L('學員優惠', 'Student perks') + '</strong></p>'
     + '<div style="font-size:13.5px;margin-top:6px">' + L('參加者獲 Sportiverse 跑步背心一件。享海外跑步團及馬拉松套票優先報名及優惠價（馬拉松套票由合作伙伴安排）。', 'Each participant receives a Sportiverse running vest, plus priority booking and member prices for overseas running tours and marathon packages (marathon packages are arranged by partners).') + '</div></div>'
     + '</section>'
-    + '<section class="sec"><div class="panel"><p style="font-size:14.5px">' + L('喺呢頁填表報名，Sportiverse 會直接收到你嘅報名，並以 WhatsApp 聯絡確認名額。', 'Sign up on this page and Sportiverse will receive your application directly, then contact you on WhatsApp to confirm your place.') + '</p></div></section>'
+    + '<section class="sec"><div class="panel"><p style="font-size:14.5px">' + L('在本頁填表報名，Sportiverse 會直接收到你的報名，並以 WhatsApp 聯絡確認名額。', 'Sign up on this page and Sportiverse will receive your application directly, then contact you on WhatsApp to confirm your place.') + '</p></div></section>'
     + formSection
     + '<section class="sec"><div class="sec-head"><h2>' + L('備註', 'Notes') + '</h2><span class="line"></span></div>'
     + '<div class="panel"><div style="font-size:13.5px">'
@@ -131,7 +131,7 @@ function build(lang, user) {
   return shell.page({
     title: en ? 'ALLEZ — Sportiverse Running Class 2027' : 'ALLEZ — Sportiverse 跑步訓練班 2027 新一期',
     page: 'running-class', active: 'running-class', lang: en ? 'en' : 'zh', body: body,
-    desc: en ? 'Sportiverse Running Class 2027 in Sham Shui Po: 12 Saturday sessions coached by Hei Sir Wan — sign up on ALLEZ.' : 'Sportiverse 跑步訓練班 2027 新一期：深水埗運動場，逢星期六上堂，全期 12 堂，尹焯熙主教練 — 喺 ALLEZ 報名。'
+    desc: en ? 'Sportiverse Running Class 2027 in Sham Shui Po: 12 Saturday sessions coached by Hei Sir Wan — sign up on ALLEZ.' : 'Sportiverse 跑步訓練班 2027 新一期：深水埗運動場，逢星期六上課，全期 12 堂，尹焯熙主教練 — 在 ALLEZ 報名。'
   });
 }
 

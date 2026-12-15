@@ -46,13 +46,13 @@ function entryCard(e, lang) {
       + '<span class="t">' + esc(e.raceName) + (en ? ' — form commentary' : ' 形勢點評') + '</span><br>'
       + '<span style="color:var(--dim);font-size:13.5px">' + guestLine(e, lang) + (e.publishedDate ? ' · ' + fmtDate(e.publishedDate, lang) + (en ? ' published' : ' 刊出') : '') + '</span>'
       + (e.pullQuote ? '<br><span style="font-size:14.5px">「' + esc(e.pullQuote) + '」</span>' : '')
-      + '<br><span class="go">' + (en ? 'Read the commentary →' : '睇點評 →') + '</span></a>';
+      + '<br><span class="go">' + (en ? 'Read the commentary →' : '看點評 →') + '</span></a>';
   }
   return '<a class="rk-linkcard" href="' + esc(e.dataPage || '/column') + '">'
     + '<span class="t">' + esc(e.raceName) + (en ? ' — form commentary' : ' 形勢點評') + '</span><br>'
     + '<span style="color:var(--dim);font-size:13.5px">' + guestLine(e, lang) + (e.raceDateLabel ? ' · ' + esc(e.raceDateLabel) : '') + '</span><br>'
-    + '<span style="font-size:14.5px">' + (en ? 'Commentary in production — see the data page first; the commentary is published before race day.' : '點評製作中 — 先睇數據頁，點評賽前刊出。') + '</span><br>'
-    + '<span class="go">' + (en ? 'See the data page →' : '睇數據頁 →') + '</span></a>';
+    + '<span style="font-size:14.5px">' + (en ? 'Commentary in production — see the data page first; the commentary is published before race day.' : '點評製作中 — 先看數據頁，點評賽前刊出。') + '</span><br>'
+    + '<span class="go">' + (en ? 'See the data page →' : '看數據頁 →') + '</span></a>';
 }
 
 function buildIndex(entries, lang) {
@@ -63,7 +63,7 @@ function buildIndex(entries, lang) {
   const body = `
   <section class="sec" style="margin-top:26px">
     <div class="sec-head"><h2>${en ? 'Column' : '專欄'}</h2><span class="line"></span></div>
-    <p class="sec-sub">${en ? 'Coaches and runners read the race data we compile and write their take on the big international races.' : '我哋請教練同跑手，睇住 ALLEZ 整理嘅賽事數據，寫低佢哋對國際大賽嘅睇法。'}</p>
+    <p class="sec-sub">${en ? 'Coaches and runners read the race data we compile and write their take on the big international races.' : '我們請教練與跑手，根據 ALLEZ 整理的賽事數據，寫下他們對國際大賽的看法。'}</p>
     ${en ? '<p class="p-note" style="margin-bottom:12px">Guest commentary is written in Chinese.</p>' : ''}
     ${cards}
   </section>`;
@@ -83,7 +83,7 @@ function buildArticle(e, lang) {
   const dataBox = e.dataPage
     ? '<div class="panel" style="margin-top:6px"><p style="font-size:var(--fs-3);margin:0">' + (en
       ? 'This commentary is based on race data compiled by ALLEZ: <a href="' + esc(e.dataPage) + '" style="color:var(--brand-text);font-weight:800">' + esc(e.dataPageLabel || e.raceName + ' data page') + ' →</a>'
-      : '呢篇點評建基於 ALLEZ 整理嘅賽事數據：<a href="' + esc(e.dataPage) + '" style="color:var(--brand-text);font-weight:800">' + esc(e.dataPageLabel || e.raceName + ' 數據頁') + ' →</a>') + '</p></div>'
+      : '這篇點評建基於 ALLEZ 整理的賽事數據：<a href="' + esc(e.dataPage) + '" style="color:var(--brand-text);font-weight:800">' + esc(e.dataPageLabel || e.raceName + ' 數據頁') + ' →</a>') + '</p></div>'
     : '';
   const body = `
   <section class="sec" style="margin-top:26px">

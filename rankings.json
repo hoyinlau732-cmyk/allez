@@ -15,7 +15,7 @@
    "sourceName": "中國香港田徑總會 HKAAA",
    "sourceUrl": "https://www.hkaaa.com/tc/template.php?menu_refid=60",
    "updatedLabel": "田總頁面標示：資料更新日期 2026年11月23日；最新一期為 2026年10月排名（分男子／女子公開組、U20、U18）",
-   "note": "田總排名以 PDF 發佈，欄位排版複雜，我哋唔會亂抄錯人名成績 — 想睇完整官方排名（100米至馬拉松、各年齡組別），直接去田總官網最準。",
+   "note": "田總排名以 PDF 發佈，欄位排版複雜，我們不會亂抄錯人名成績 — 想看完整官方排名（100米至馬拉松、各年齡組別），直接去田總官網最準。",
    "linkOnly": true,
    "events": []
   },
@@ -27,7 +27,7 @@
    "sourceName": "香港路跑歷代百傑 — 馮顯峰整理（hktop100.run）",
    "sourceUrl": "https://hktop100.run",
    "updatedLabel": "以 hktop100.run 最新公佈為準",
-   "note": "呢份歷代百傑名單由馮顯峰整理，佢有自己嘅網站版 — 我哋只提供連結，唔會抄錄佢嘅名單；想睇完整排名、跑手檔案同賽事數據，直接去返佢個站睇。",
+   "note": "這份歷代百傑名單由馮顯峰整理，他有自己的網站版 — 我們只提供連結，不會抄錄他的名單；想看完整排名、跑手檔案與賽事數據，直接去他的網站看。",
    "linkOnly": true,
    "events": []
   },
@@ -39,7 +39,7 @@
    "sourceName": "HYROX 官方成績站 results.hyrox.com",
    "sourceUrl": "https://results.hyrox.com",
    "updatedLabel": "官方成績站按賽季／賽站／組別／年齡組別即時更新",
-   "note": "HYROX 成績要喺官方站揀返賽季、賽站（例如香港站）、組別（Open／Pro／Doubles）同年齡組別先睇到完整名次 — 我哋直接帶你去官方站查最準。",
+   "note": "HYROX 成績要在官方站選擇賽季、賽站（例如香港站）、組別（Open／Pro／Doubles）與年齡組別才看到完整名次 — 我們直接帶你去官方站查最準。",
    "linkOnly": true,
    "events": []
   },
@@ -51,7 +51,7 @@
    "sourceName": "World Triathlon／中國香港三項鐵人總會",
    "sourceUrl": "https://triathlon.org/rankings",
    "updatedLabel": "官方排名按賽季更新",
-   "note": "世界排名係積分制，同計時榜唔同玩法；本地賽事成績就去三鐵總會網站睇。",
+   "note": "世界排名是積分制，與計時榜不同玩法；本地賽事成績請去三鐵總會網站看。",
    "linkOnly": true,
    "links": [
     {
@@ -73,7 +73,7 @@
    "sourceName": "臺灣田徑資訊站／運動筆記",
    "sourceUrl": "https://info.taiwanathletics.com",
    "updatedLabel": "以來源網站最新公佈為準",
-   "note": "台灣歷年最佳同百傑名單，我哋帶你去來源網站睇原文。",
+   "note": "台灣歷年最佳與百傑名單，我們帶你去來源網站看原文。",
    "linkOnly": true,
    "links": [
     {
@@ -99,7 +99,7 @@
    "sourceName": "日本陸上競技連盟 JAAF",
    "sourceUrl": "https://www.jaaf.or.jp",
    "updatedLabel": "以 JAAF 官網最新公佈為準",
-   "note": "日本年度排名同紀錄，去 JAAF 官網睇最齊。",
+   "note": "日本年度排名與紀錄，去 JAAF 官網看最齊。",
    "linkOnly": true,
    "events": []
   }

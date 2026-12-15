@@ -91,7 +91,7 @@ function intlSection() {
     return `
   <section class="sec" id="sec-taipei-intl">
     <div class="sec-head"><h2>國際組形勢</h2><span class="line"></span></div>
-    <p class="sec-sub">大會已公佈今年嘅邀請精英名單。以下按個人最佳成績整理，俾大家對照各人嘅底子同近況。</p>
+    <p class="sec-sub">大會已公佈今年的邀請精英名單。以下按個人最佳成績整理，供大家對照各人的實力與近況。</p>
     <div class="panel">
       <h3 style="margin:4px 0 2px;font-size:var(--fs-3)">男子組</h3>
       ${invitedRows(inv.men)}
@@ -104,7 +104,7 @@ function intlSection() {
   return `
   <section class="sec" id="sec-taipei-intl">
     <div class="sec-head"><h2>國際組形勢</h2><span class="line"></span></div>
-    <p class="sec-sub">以下係上屆頒獎台成績 — 今年形勢嘅對照基準。</p>
+    <p class="sec-sub">以下是上屆頒獎台成績 — 今年形勢的對照基準。</p>
     <div class="panel">
       <h3 style="margin:4px 0 2px;font-size:var(--fs-3)">上屆男子組前列</h3>
       ${benchRows(b.men)}
@@ -154,7 +154,7 @@ function postRaceSection() {
   return `
   <section class="sec" id="sec-taipei-postrace">
     <div class="sec-head"><h2>賽後</h2><span class="line"></span></div>
-    <p class="sec-sub">比賽已經完結 — 成績、相片同證書去返官方度攞。</p>
+    <p class="sec-sub">比賽已經完結 — 成績、相片與證書請到官方領取。</p>
     <div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">${btns}</div></div>
   </section>`;
 }
@@ -181,7 +181,7 @@ function preRaceSection() {
   return `
   <section class="sec" id="sec-taipei-prerace">
     <div class="sec-head"><h2>賽前包</h2><span class="line"></span></div>
-    <p class="sec-sub">領物資、起跑、寄袋、比賽日交通 — 出發前睇呢一版就夠。</p>
+    <p class="sec-sub">領物資、起跑、寄袋、比賽日交通 — 出發前看這一版就夠。</p>
     <div class="panel">${blocks}
     </div>
     <p class="srcline">${esc(PRERACE.sourcesLine || '')}</p>
@@ -213,29 +213,29 @@ function buildBody() {
 
   <section class="sec" id="sec-taipei-records">
     <div class="sec-head"><h2>紀錄門檻</h2><span class="line"></span></div>
-    <p class="sec-sub">男子紀錄等咗六年，女子紀錄啱啱被改寫。</p>
+    <p class="sec-sub">男子紀錄等了六年，女子紀錄剛被改寫。</p>
     <div class="panel">
-      <p style="font-size:var(--fs-3);margin:0 0 10px">今年台北馬嘅形勢，先睇兩條線。男子紀錄 ${esc(CR.men.time)} 由 ${esc(CR.men.year)} 年掛到而家。舊年肯亞嘅 Bethwel Kibet Chumba 跑出 2:09:31，只差 13 秒，男子頭三名全部喺 2:10:30 以內完賽 — 呢個係金標升級之後，台北馬最硬一屆男子陣容留落嚟嘅基準。</p>
-      <p style="font-size:var(--fs-3);margin:0">女子紀錄就係全新嘅：舊年衣索比亞嘅 Gadise Mulu 以 ${esc(CR.women.time)} 將舊紀錄（2:25:55）推前咗 1 分 38 秒，同場亞軍 Tirfi Tsegaye 嘅 2:24:49 同樣快過舊紀錄。換句話講，今年女子組要挑戰嘅，係一條只掛咗一年、而且係由兩個人一齊壓出嚟嘅紀錄。</p>
+      <p style="font-size:var(--fs-3);margin:0 0 10px">今年台北馬的形勢，先看兩條線。男子紀錄 ${esc(CR.men.time)} 由 ${esc(CR.men.year)} 年維持至今。去年肯亞的 Bethwel Kibet Chumba 跑出 2:09:31，只差 13 秒，男子頭三名全部在 2:10:30 以內完賽 — 這是金標升級之後，台北馬最強一屆男子陣容留下的基準。</p>
+      <p style="font-size:var(--fs-3);margin:0">女子紀錄則是全新的：去年衣索比亞的 Gadise Mulu 以 ${esc(CR.women.time)} 將舊紀錄（2:25:55）推前了 1 分 38 秒，同場亞軍 Tirfi Tsegaye 的 2:24:49 同樣快過舊紀錄。換句話說，今年女子組要挑戰的，是一條只維持了一年、而且是由兩個人一起壓出來的紀錄。</p>
     </div>
   </section>
 
   <section class="sec" id="sec-taipei-tw">
     <div class="sec-head"><h2>台灣組形勢</h2><span class="line"></span></div>
-    <p class="sec-sub">周庭印帶住 2:20:03 返主場。</p>
+    <p class="sec-sub">周庭印帶著 2:20:03 回到主場。</p>
     <div class="panel">
       ${tw}
-      <p style="font-size:var(--fs-3);margin:12px 0 10px">周庭印係五屆台北馬國內男子冠軍，今年 9 月喺柏林跑出官方紀錄 2:20:03，將個人最佳推前咗 1 分 14 秒。值得留意嘅係，佢 6 月曾經受肌腱撕裂傷困擾，柏林嗰場係喺自評未返到最佳狀態之下跑出嚟嘅成績；相隔近三個月返到主場，佢嘅形勢係台灣男子組最完整嘅一條線。舊年國內第一由${esc(twChampM.nameZh || '')}以 ${esc(twChampM.time || '')} 攞到，呢個時間就係今年國內冠軍嘅時間基準。</p>
-      <p style="font-size:var(--fs-3);margin:0 0 10px">謝千鶴係 2024 年台北馬國內女子冠軍，個人最佳 2:40:41 係 2019 年喺大阪造出嘅。佢係里約奧運馬拉松代表，經驗喺台灣女子組無人能及；不過近年佢嘅全馬成績未返到個人最佳水平，今年嘅狀態係台灣女子組最大嘅未知數。</p>
-      <p style="font-size:var(--fs-3);margin:0">至於大會嘅國內紀錄獎金（男子 ${esc((nr.men || {}).time || '')}／女子 ${esc((nr.women || {}).time || '')}，獎金 33 萬台幣），同現役台灣選手嘅最佳成績仲有明顯距離 — 今年台灣組嘅戲肉，係國內冠軍之爭本身。</p>
+      <p style="font-size:var(--fs-3);margin:12px 0 10px">周庭印是五屆台北馬國內男子冠軍，今年 9 月在柏林跑出官方紀錄 2:20:03，將個人最佳推前了 1 分 14 秒。值得留意的是，他 6 月曾受肌腱撕裂傷困擾，柏林那場是在自評未回到最佳狀態之下跑出的成績；相隔近三個月回到主場，他的形勢是台灣男子組最完整的一條線。去年國內第一由${esc(twChampM.nameZh || '')}以 ${esc(twChampM.time || '')} 取得，這個時間就是今年國內冠軍的時間基準。</p>
+      <p style="font-size:var(--fs-3);margin:0 0 10px">謝千鶴是 2024 年台北馬國內女子冠軍，個人最佳 2:40:41 是 2019 年在大阪造出的。她是里約奧運馬拉松代表，經驗在台灣女子組無人能及；不過近年她的全馬成績未回到個人最佳水平，今年的狀態是台灣女子組最大的未知數。</p>
+      <p style="font-size:var(--fs-3);margin:0">至於大會的國內紀錄獎金（男子 ${esc((nr.men || {}).time || '')}／女子 ${esc((nr.women || {}).time || '')}，獎金 33 萬台幣），與現役台灣選手的最佳成績還有明顯距離 — 今年台灣組的焦點，是國內冠軍之爭本身。</p>
     </div>
   </section>
 ${intlSection()}
   <section class="sec" id="sec-taipei-course">
-    <div class="sec-head"><h2>賽道睇點</h2><span class="line"></span></div>
+    <div class="sec-head"><h2>賽道看點</h2><span class="line"></span></div>
     <p class="sec-sub">25 公里之後先係真章。</p>
     <div class="panel">
-      <p style="font-size:var(--fs-3);margin:0">台北馬前段穿過市中心，之後上環東高架，約 27 公里喺南港折返，再沿基隆河河濱返到台北田徑場。舊年女子冠軍 Mulu 賽後親口點名：約 25 公里一段嘅起伏最難跑。高架路段加折返，正正落喺全馬嘅體力臨界點上面，舊年男女子組嘅差距都係喺呢一段之後拉開 — 今年睇比賽，盯住 25 公里到折返點呢一段就夠。</p>
+      <p style="font-size:var(--fs-3);margin:0">台北馬前段穿過市中心，之後上環東高架，約 27 公里在南港折返，再沿基隆河河濱回到台北田徑場。去年女子冠軍 Mulu 賽後親口點名：約 25 公里一段的起伏最難跑。高架路段加折返，正正落在全馬的體力臨界點上，去年男女子組的差距都是在這一段之後拉開 — 今年看比賽，留意 25 公里到折返點這一段就夠。</p>
     </div>
     <p class="srcline">資料來源：世界田徑總會官方成績（2025）、2026 台北馬拉松競賽規程、中央社、聯合新聞網、麗台運動、Don1Don。國際組邀請名單以大會正式公布為準。</p>
   </section>
@@ -245,13 +245,13 @@ ${postRaceSection()}
     <div class="sec-head"><h2>其他大賽</h2><span class="line"></span></div>
     <a class="rk-linkcard" href="/schkm">
       <span class="t">渣打香港馬拉松 2027 專頁</span><br>
-      <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒。</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 17 日比賽 — 挑戰組達標差多少、參賽後感、下屆提醒。</span><br>
       <span class="go">入專頁 →</span>
     </a>
     <a class="rk-linkcard" href="/hakone">
       <span class="t">箱根駅伝 2027 形勢</span><br>
       <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。</span><br>
-      <span class="go">睇形勢 →</span>
+      <span class="go">看形勢 →</span>
     </a>
   </section>`;
 }
@@ -298,25 +298,25 @@ const TAIPEI_EN_SUBS = [
   ['個人最佳 ', 'PB '],
   ['>個人最佳</div>', '>Personal best</div>'],
   ['今季最佳 ', 'Season\'s best '],
-  ['註：官方紀錄以槍聲時間計：2:20:03；佢嘅晶片時間係 2:19:56。', 'Note: the official record is the gun time, 2:20:03; his chip time was 2:19:56.'],
-  ['<h2>賽道睇點</h2>', '<h2>Course guide</h2>'],
+  ['註：官方紀錄以槍聲時間計：2:20:03；他的晶片時間是 2:19:56。', 'Note: the official record is the gun time, 2:20:03; his chip time was 2:19:56.'],
+  ['<h2>賽道看點</h2>', '<h2>Course guide</h2>'],
   ['資料來源：世界田徑總會官方成績（2025）、2026 台北馬拉松競賽規程、中央社、聯合新聞網、麗台運動、Don1Don。國際組邀請名單以大會正式公布為準。',
    'Sources: World Athletics official results (2025), the 2026 Taipei Marathon race regulations, CNA, UDN, LTSports and Don1Don. The invited international field is subject to the organiser\'s official announcement.'],
   ['<h2>賽前包</h2>', '<h2>Pre-race pack</h2>'],
-  ['領物資、起跑、寄袋、比賽日交通 — 出發前睇呢一版就夠。', 'Bib collection, start, bag drop and race-day transport — everything you need before you set off.'],
+  ['領物資、起跑、寄袋、比賽日交通 — 出發前看這一版就夠。', 'Bib collection, start, bag drop and race-day transport — everything you need before you set off.'],
   ['<h2>賽後</h2>', '<h2>After the race</h2>'],
-  ['比賽已經完結 — 成績、相片同證書去返官方度攞。', 'The race is over — results, photos and certificates are on the official pages.'],
+  ['比賽已經完結 — 成績、相片與證書請到官方領取。', 'The race is over — results, photos and certificates are on the official pages.'],
   ['官方成績', 'Official results'],
   ['賽事相片', 'Race photos'],
   ['完賽證書', 'Finisher certificate'],
   ['跑完？留一句就得', 'Ran it? Leave a line'],
   ['<h2>其他大賽</h2>', '<h2>More big races</h2>'],
   ['渣打香港馬拉松 2027 專頁', 'Standard Chartered Hong Kong Marathon 2027'],
-  ['2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒。', 'Race day 17 January 2027 — Challenge Group gap calculator, runner reviews, next-edition reminders.'],
+  ['2027 年 1 月 17 日比賽 — 挑戰組達標差多少、參賽後感、下屆提醒。', 'Race day 17 January 2027 — Challenge Group gap calculator, runner reviews, next-edition reminders.'],
   ['入專頁 →', 'Open the page →'],
   ['箱根駅伝 2027 形勢', 'Hakone Ekiden 2027 — form guide'],
   ['2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。', '2–3 January 2027 — team strength table and full entry lists with PBs.'],
-  ['睇形勢 →', 'See the form guide →']
+  ['看形勢 →', 'See the form guide →']
 ];
 const _taipeiCache = {};
 function buildTaipei(lang) {

@@ -140,7 +140,7 @@ const HAKONE_LAZY_SCRIPT = `<script>
 (function () {
   var lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
   var loadingTxt = lang === 'en' ? 'Loading…' : '載入緊…';
-  var failTxt = lang === 'en' ? 'The list could not load — close and open again to retry.' : '名單載入唔到，合埋再開過就會再試。';
+  var failTxt = lang === 'en' ? 'The list could not load — close and open again to retry.' : '名單無法載入，關閉後重新打開即會再試。';
   var ds = document.querySelectorAll('details[data-hakone-team]');
   for (var i = 0; i < ds.length; i++) (function (d) {
     var box = d.querySelector('.hk-team-body');
@@ -198,24 +198,24 @@ function buildBody() {
   <section class="sec" style="margin-top:26px">
     <div class="sec-head"><h2>第 103 回箱根駅伝</h2><span class="line"></span></div>
     <p class="sec-sub">${d1} 往路 · ${d2} 復路</p>
-    <div class="rk-attr"><strong>非官方資訊頁：</strong>呢一頁係 ALLEZ 自行整理嘅資訊頁，同主辦單位（関東学生陸上競技連盟）、賽事贊助商同任何官方機構都冇關係，亦唔代表得到佢哋認可。賽事名稱只用嚟講明係邊一場比賽；資料嚟自官方公布，我哋用自己嘅文字重新整理，一律以官方最新公布為準。</div>
+    <div class="rk-attr"><strong>非官方資訊頁：</strong>這一頁是 ALLEZ 自行整理的資訊頁，與主辦單位（関東学生陸上競技連盟）、賽事贊助商與任何官方機構都沒有關係，亦不代表得到他們認可。賽事名稱只用來說明是哪一場比賽；資料來自官方公布，我們以自己的文字重新整理，一律以官方最新公布為準。</div>
     <div class="panel">
-      <p style="font-size:var(--fs-3);margin:0">箱根駅伝係日本最具代表性嘅大學長跑接力賽，每年新年舉行。21 支大學隊伍由東京大手町出發，跑入箱根蘆之湖再折返，全程約 217 公里，分成 10 個區間，每隊派 10 名跑手，一人跑一區，將一條叫「襷」嘅布帶傳落去。第一日跑往路（頭 5 區），第二日跑復路（尾 5 區），兩日總時間最快嗰隊勝出。</p>
+      <p style="font-size:var(--fs-3);margin:0">箱根駅伝是日本最具代表性的大學長跑接力賽，每年新年舉行。21 支大學隊伍由東京大手町出發，跑入箱根蘆之湖再折返，全程約 217 公里，分成 10 個區間，每隊派 10 名跑手，一人跑一區，將一條稱為「襷」的布帶傳下去。第一天跑往路（前 5 區），第二天跑復路（後 5 區），兩天總時間最快的那隊勝出。</p>
     </div>
   </section>
 
   <section class="sec" id="sec-hakone-strength">
     <div class="sec-head"><h2>戰力表</h2><span class="line"></span></div>
-    <p class="sec-sub">戰力點計：每隊 10000 米 PB 最快嘅 10 人平均；按大會規例，每隊只計一名外籍跑手。</p>
+    <p class="sec-sub">戰力如何計算：每隊 10000 米 PB 最快的 10 人平均；按大會規例，每隊只計一名外籍跑手。</p>
     <div class="panel">
       ${strengthRows}
-      <p style="font-size:var(--fs-2);color:var(--dim);margin:10px 0 0">留意早稻田大學排喺第 21 位：隊中有 3 名一年生仲未有 10000 米紀錄 — 包括 5000 米跑出 13 分 20 秒 35 嘅増子陽太 — 呢張表計唔到佢哋，平均數因而偏低，未完全反映成隊實力。</p>
+      <p style="font-size:var(--fs-2);color:var(--dim);margin:10px 0 0">留意早稻田大學排在第 21 位：隊中有 3 名一年生尚未有 10000 米紀錄 — 包括 5000 米跑出 13 分 20 秒 35 的増子陽太 — 這張表計算不到他們，平均數因而偏低，未完全反映全隊實力。</p>
     </div>
   </section>
 
   <section class="sec" id="sec-hakone-teams">
     <div class="sec-head"><h2>各隊名單</h2><span class="line"></span></div>
-    <p class="sec-sub">21 隊、每隊 16 名報名跑手，連學年、10000 米同半馬個人最佳成績。撳開一隊就睇到成隊名單；邊 10 人正選跑邊個區間，大會將於 12 月 29 日公佈。</p>
+    <p class="sec-sub">21 隊、每隊 16 名報名跑手，連學年、10000 米與半馬個人最佳成績。點開一隊即可看到全隊名單；哪 10 人正選跑哪個區間，大會將於 12 月 29 日公佈。</p>
     <noscript><p class="srcline">各隊名單要開啓 JavaScript 先載入到。</p></noscript>
     ${teamBlocks}
     <p class="srcline">名單來源：関東学生陸上競技連盟官方公佈（2026-12-10）。</p>
@@ -223,7 +223,7 @@ function buildBody() {
 
   <section class="sec" id="sec-hakone-comments">
     <div class="sec-head"><h2>留言</h2><span class="line"></span></div>
-    <p class="sec-sub">新年睇箱根，你撐邊隊？邊一區最難忘，留一句，同其他跑手傾吓。</p>
+    <p class="sec-sub">新年看箱根，你支持哪一隊？哪一區最難忘，留一句，與其他跑手交流。</p>
     <div class="panel">
       <div id="hakone-cmt-slot"></div>
     </div>
@@ -233,7 +233,7 @@ function buildBody() {
     <div class="sec-head"><h2>嘉賓點評</h2><span class="line"></span></div>
     <a class="rk-linkcard" href="/column">
       <span class="t">Ken 教練點評 — 即將刊出</span><br>
-      <span style="color:var(--dim);font-size:13.5px">點評賽前刊出 — 先睇上面嘅戰力表同名單。</span><br>
+      <span style="color:var(--dim);font-size:13.5px">點評賽前刊出 — 先看上面的戰力表與名單。</span><br>
       <span class="go">去專欄 →</span>
     </a>
   </section>
@@ -242,13 +242,13 @@ function buildBody() {
     <div class="sec-head"><h2>其他大賽</h2><span class="line"></span></div>
     <a class="rk-linkcard" href="/schkm">
       <span class="t">渣打香港馬拉松 2027 專頁</span><br>
-      <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒。</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 17 日比賽 — 挑戰組達標差多少、參賽後感、下屆提醒。</span><br>
       <span class="go">入專頁 →</span>
     </a>
     <a class="rk-linkcard" href="/taipei">
       <span class="t">台北馬拉松 2026 形勢</span><br>
-      <span style="color:var(--dim);font-size:13.5px">2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。</span><br>
-      <span class="go">睇形勢 →</span>
+      <span style="color:var(--dim);font-size:13.5px">2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道看點。</span><br>
+      <span class="go">看形勢 →</span>
     </a>
   </section>` + HAKONE_LAZY_SCRIPT;
 }
@@ -264,7 +264,7 @@ const EN_SUMMARY = `
 const HAKONE_EN_SUBS = [
   ['<h2>第 103 回箱根駅伝</h2>', '<h2>The 103rd Hakone Ekiden</h2>'],
   ['<h2>戰力表</h2>', '<h2>Team strength</h2>'],
-  ['戰力點計：每隊 10000 米 PB 最快嘅 10 人平均；按大會規例，每隊只計一名外籍跑手。',
+  ['戰力如何計算：每隊 10000 米 PB 最快的 10 人平均；按大會規例，每隊只計一名外籍跑手。',
    'How the table is built: the average of each team\'s ten fastest 10,000m PBs; under the race rules, only one foreign student\'s time counts per team.'],
   ['最快跑手：', 'Fastest runner: '],
   ['上位 10 人平均', 'Top-10 average'],
@@ -272,31 +272,31 @@ const HAKONE_EN_SUBS = [
   ['主將：', 'Captain: '],
   ['報名名單 16 人，按 10000m 成績排序（未有 10000m 紀錄者排在最後）。', '16 entered runners, sorted by 10,000m PB (those without a 10,000m mark are listed last).'],
   ['<h2>各隊名單</h2>', '<h2>Team entry lists</h2>'],
-  ['21 隊、每隊 16 名報名跑手，連學年、10000 米同半馬個人最佳成績。撳開一隊就睇到成隊名單；邊 10 人正選跑邊個區間，大會將於 12 月 29 日公佈。',
+  ['21 隊、每隊 16 名報名跑手，連學年、10000 米與半馬個人最佳成績。點開一隊即可看到全隊名單；哪 10 人正選跑哪個區間，大會將於 12 月 29 日公佈。',
    '21 teams, 16 entered runners each, with year of study and 10,000m / half-marathon PBs. Open a team to see its full list; the 10 leg assignments will be announced on 29 December.'],
   ['名單來源：関東学生陸上競技連盟官方公佈（2026-12-10）。', 'Entry lists: official announcement by the Kanto Inter-University Athletic Union (10 December 2026).'],
   ['<h2>嘉賓點評</h2>', '<h2>Guest commentary</h2>'],
   ['Ken 教練點評 — 即將刊出', 'Coach Ken\'s commentary — coming soon'],
-  ['點評賽前刊出 — 先睇上面嘅戰力表同名單。', 'Published before race day — start with the strength table and entry lists above.'],
+  ['點評賽前刊出 — 先看上面的戰力表與名單。', 'Published before race day — start with the strength table and entry lists above.'],
   ['去專欄 →', 'Go to the column →'],
   ['<h2>其他大賽</h2>', '<h2>More big races</h2>'],
   ['渣打香港馬拉松 2027 專頁', 'Standard Chartered Hong Kong Marathon 2027'],
-  ['2027 年 1 月 17 日比賽 — 挑戰組達標差幾多、參賽後感、下屆提醒。', 'Race day 17 January 2027 — Challenge Group gap calculator, runner reviews, next-edition reminders.'],
+  ['2027 年 1 月 17 日比賽 — 挑戰組達標差多少、參賽後感、下屆提醒。', 'Race day 17 January 2027 — Challenge Group gap calculator, runner reviews, next-edition reminders.'],
   ['入專頁 →', 'Open the page →'],
   ['台北馬拉松 2026 形勢', 'Taipei Marathon 2026 — form guide'],
-  ['2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。', '20 December 2026 — elite field, course records, course guide.'],
-  ['睇形勢 →', 'See the form guide →'],
+  ['2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道看點。', '20 December 2026 — elite field, course records, course guide.'],
+  ['看形勢 →', 'See the form guide →'],
   ['半馬 ', 'Half marathon '],
-  ['箱根駅伝係日本最具代表性嘅大學長跑接力賽，每年新年舉行。21 支大學隊伍由東京大手町出發，跑入箱根蘆之湖再折返，全程約 217 公里，分成 10 個區間，每隊派 10 名跑手，一人跑一區，將一條叫「襷」嘅布帶傳落去。第一日跑往路（頭 5 區），第二日跑復路（尾 5 區），兩日總時間最快嗰隊勝出。',
+  ['箱根駅伝是日本最具代表性的大學長跑接力賽，每年新年舉行。21 支大學隊伍由東京大手町出發，跑入箱根蘆之湖再折返，全程約 217 公里，分成 10 個區間，每隊派 10 名跑手，一人跑一區，將一條稱為「襷」的布帶傳下去。第一天跑往路（前 5 區），第二天跑復路（後 5 區），兩天總時間最快的那隊勝出。',
    'The Hakone Ekiden is Japan\'s best-known university long-distance relay, held every New Year. Twenty-one university teams run from Otemachi, Tokyo, to Lake Ashi in Hakone and back — about 217 km in 10 legs, one runner per leg, passing a sash called a tasuki. Day 1 covers the outbound legs (1–5) and day 2 the return legs (6–10); the fastest combined time over the two days wins.'],
-  ['留意早稻田大學排喺第 21 位：隊中有 3 名一年生仲未有 10000 米紀錄 — 包括 5000 米跑出 13 分 20 秒 35 嘅増子陽太 — 呢張表計唔到佢哋，平均數因而偏低，未完全反映成隊實力。',
+  ['留意早稻田大學排在第 21 位：隊中有 3 名一年生尚未有 10000 米紀錄 — 包括 5000 米跑出 13 分 20 秒 35 的増子陽太 — 這張表計算不到他們，平均數因而偏低，未完全反映全隊實力。',
    'Note that Waseda University sits 21st: three of its first-years do not yet have a 10,000m mark — including MASHIKO Yota, who has run 13:20.35 for 5,000m — so this table cannot count them, and the average understates the team\'s real strength.'],
   ['<strong>非官方資訊頁：</strong>', '<strong>Unofficial information page:</strong>'],
-  ['呢一頁係 ALLEZ 自行整理嘅資訊頁，同主辦單位（', 'This page is compiled by ALLEZ and is not affiliated with the organiser ('],
-  ['）、賽事贊助商同任何官方機構都冇關係，亦唔代表得到佢哋認可。賽事名稱只用嚟講明係邊一場比賽；資料嚟自官方公布，我哋用自己嘅文字重新整理，一律以官方最新公布為準。',
+  ['這一頁是 ALLEZ 自行整理的資訊頁，與主辦單位（', 'This page is compiled by ALLEZ and is not affiliated with the organiser ('],
+  ['）、賽事贊助商與任何官方機構都沒有關係，亦不代表得到他們認可。賽事名稱只用來說明是哪一場比賽；資料來自官方公布，我們以自己的文字重新整理，一律以官方最新公布為準。',
    '), the event sponsors or any official body, and is not endorsed by them. The event name is used only to identify the race; information comes from official announcements, rewritten in our own words — the organiser\'s latest announcement prevails.'],
   ['<h2>留言</h2>', '<h2>Comments</h2>'],
-  ['新年睇箱根，你撐邊隊？邊一區最難忘，留一句，同其他跑手傾吓。', 'Watching Hakone this New Year? Which team are you backing, and which leg stays with you? Leave a line and talk it over with other runners.'],
+  ['新年看箱根，你支持哪一隊？哪一區最難忘，留一句，與其他跑手交流。', 'Watching Hakone this New Year? Which team are you backing, and which leg stays with you? Leave a line and talk it over with other runners.'],
   ['各隊名單要開啓 JavaScript 先載入到。', 'Team lists load with JavaScript enabled.'],
   ['>載入緊…</p>', '>Loading…</p>']
 ];
@@ -327,10 +327,10 @@ function buildHakone(lang) {
     lang: lang,
     desc: lang === 'en'
       ? 'The 103rd Hakone Ekiden, 2–3 January 2027: team strength table, full 16-runner entry lists with 10,000m PBs, and guest commentary. Data from the official Kanto Inter-University Athletic Union announcement.'
-      : '第103回箱根駅伝（2027 年 1 月 2–3 日）：21 隊戰力表、每隊 16 人全名單同 10000 米 PB，附嘉賓點評。資料來自関東学連官方公佈。',
+      : '第103回箱根駅伝（2027 年 1 月 2–3 日）：21 隊戰力表、每隊 16 人全名單與 10000 米 PB，附嘉賓點評。資料來自関東学連官方公佈。',
     ogDesc: lang === 'en'
       ? 'The 103rd Hakone Ekiden, 2–3 January 2027: team strength table, full 16-runner entry lists with 10,000m PBs, and guest commentary. Data from the official Kanto Inter-University Athletic Union announcement.'
-      : '第103回箱根駅伝（2027 年 1 月 2–3 日）：21 隊戰力表、每隊 16 人全名單同 10000 米 PB，附嘉賓點評。資料來自関東学連官方公佈。',
+      : '第103回箱根駅伝（2027 年 1 月 2–3 日）：21 隊戰力表、每隊 16 人全名單與 10000 米 PB，附嘉賓點評。資料來自関東学連官方公佈。',
     ogImage: 'https://allez-kc43.onrender.com/og/hakone.svg',
     body: body
   });

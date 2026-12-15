@@ -154,11 +154,11 @@ function handleReminderPost(body, req) {
   const email = String(body.email || '').trim().toLowerCase();
   const raceKey = String(body.raceKey || '');
   const race = byKey.get(raceKey);
-  if (!race) return { error: isEn(body) ? 'Race not found.' : '搵唔到呢場賽事。' };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) return { error: isEn(body) ? 'That email format looks wrong — please check it.' : 'email 格式唔啱，再檢查吓。' };
+  if (!race) return { error: isEn(body) ? 'Race not found.' : '找不到這場賽事。' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) return { error: isEn(body) ? 'That email format looks wrong — please check it.' : 'email 格式不正確，請再檢查。' };
   const clientKey = String((req.socket && req.socket.remoteAddress) || 'unknown');
   const now = Date.now();
-  if (now - (reminderLastPost.get(clientKey) || 0) < 5000) return { error: isEn(body) ? 'Too fast — wait a few seconds and try again.' : '太快喇，等幾秒再試。' };
+  if (now - (reminderLastPost.get(clientKey) || 0) < 5000) return { error: isEn(body) ? 'Too fast — wait a few seconds and try again.' : '太快了，等幾秒再試。' };
   reminderLastPost.set(clientKey, now);
   const existing = remindersStore.signups.find(x => x.email === email && x.raceKey === raceKey);
   if (existing) return { ok: true, already: true };
@@ -345,14 +345,14 @@ function cleanList(o) {
 function publicUser(u) { return { email: u.email, name: u.name || '' }; }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function handleRegister(body, req) {
-  if (authRateLimited(req)) return { status: 429, error: isEn(body) ? 'Too many attempts — wait a minute and try again.' : '試得太多次喇，等一分鐘再試。' };
+  if (authRateLimited(req)) return { status: 429, error: isEn(body) ? 'Too many attempts — wait a minute and try again.' : '嘗試次數太多，等一分鐘再試。' };
   const email = String(body.email || '').trim().toLowerCase();
   const pw = String(body.password || '');
   const name = stripUrls(body.name).replace(/\s+/g, ' ').trim().slice(0, 30);
-  if (!EMAIL_RE.test(email) || email.length > 254) return { error: isEn(body) ? 'That email format looks wrong — please check it.' : 'email 格式唔啱，再檢查吓。' };
+  if (!EMAIL_RE.test(email) || email.length > 254) return { error: isEn(body) ? 'That email format looks wrong — please check it.' : 'email 格式不正確，請再檢查。' };
   if (pw.length < 8) return { error: isEn(body) ? 'Password needs at least 8 characters.' : '密碼最少 8 個字。' };
   if (pw.length > 200) return { error: isEn(body) ? 'Password is too long — keep it under 200 characters.' : '密碼太長，最多 200 個字。' };
-  if (usersStore.users.some(u => u.email === email)) return { error: isEn(body) ? 'This email is already registered — try logging in.' : '呢個電郵已經登記咗 — 試吓登入。' };
+  if (usersStore.users.some(u => u.email === email)) return { error: isEn(body) ? 'This email is already registered — try logging in.' : '這個電郵已經登記 — 請嘗試登入。' };
   const u = { email: email, pass: hashPassword(pw), name: name, createdAt: Date.now(), profile: null, list: {} };
   usersStore.users.push(u);
   markUsersDirty();
@@ -360,12 +360,12 @@ function handleRegister(body, req) {
   return { ok: true, user: publicUser(u), profile: null, list: {}, setCookie: sessionSetCookie(req, newSession(email)) };
 }
 function handleLogin(body, req) {
-  if (authRateLimited(req)) return { status: 429, error: isEn(body) ? 'Too many attempts — wait a minute and try again.' : '試得太多次喇，等一分鐘再試。' };
+  if (authRateLimited(req)) return { status: 429, error: isEn(body) ? 'Too many attempts — wait a minute and try again.' : '嘗試次數太多，等一分鐘再試。' };
   const email = String(body.email || '').trim().toLowerCase();
   const pw = String(body.password || '');
   const u = usersStore.users.find(x => x.email === email);
   // One generic error either way — never reveal which part was wrong.
-  if (!u || !verifyPassword(pw, u.pass)) return { error: isEn(body) ? 'Email or password is not correct.' : '電郵或者密碼唔啱。' };
+  if (!u || !verifyPassword(pw, u.pass)) return { error: isEn(body) ? 'Email or password is not correct.' : '電郵或者密碼不正確。' };
   bump('event', 'member_login');
   return { ok: true, user: publicUser(u), profile: u.profile || null, list: u.list || {}, setCookie: sessionSetCookie(req, newSession(email)) };
 }
@@ -391,7 +391,7 @@ function handleProfileSave(body, req) {
   if (!u) return { status: 401, error: 'not logged in' };
   if (body.profile !== null && body.profile !== undefined) {
     const cleaned = cleanProfile(body.profile);
-    if (cleaned === null) return { error: isEn(body) ? 'That profile could not be saved.' : '個人檔案儲存唔到。' };
+    if (cleaned === null) return { error: isEn(body) ? 'That profile could not be saved.' : '個人檔案無法儲存。' };
     u.profile = cleaned;
   } else {
     u.profile = null;
@@ -457,19 +457,19 @@ function handleCommentsPost(body, req) {
   if (!cmtKeyOk(raceId)) return { error: 'race not found' };
   const clientKey = String((req.socket && req.socket.remoteAddress) || 'unknown');
   const now = Date.now();
-  if (now - (commentLastPost.get(clientKey) || 0) < 10000) return { error: isEn(body) ? 'No rush — wait a few seconds and post again.' : '唔使咁急，等幾秒再留過啦。' };
+  if (now - (commentLastPost.get(clientKey) || 0) < 10000) return { error: isEn(body) ? 'No rush — wait a few seconds and post again.' : '不用急，等幾秒再留言。' };
   const text = stripUrls(body.text).replace(/\s+/g, ' ').trim();
-  if (!text) return { error: isEn(body) ? 'Write a line first.' : '寫低一句先啦。' };
+  if (!text) return { error: isEn(body) ? 'Write a line first.' : '請先寫下一句。' };
   if (text.length > 300) return { error: isEn(body) ? 'Comments are limited to 300 characters' : '留言最長 300 字' };
   const name = stripUrls(body.name).replace(/\s+/g, ' ').trim().slice(0, 30) || (isEn(body) ? 'Participant' : '參加者');
-  if (commentBlocked(text) || commentBlocked(name)) return { error: isEn(body) ? 'Some words in that comment cannot go up — try rephrasing.' : '留言入面有啲字眼出唔到，改一改再試吓。' };
+  if (commentBlocked(text) || commentBlocked(name)) return { error: isEn(body) ? 'Some words in that comment cannot go up — try rephrasing.' : '留言中有字眼無法發佈，請改一改再試。' };
   // Replies (YouTube-style, one level only): parentId must name a visible
   // top-level comment on the same race. A reply is plain text — ratings,
   // tags, bands, sub-ratings and photos stay with the top-level form.
   let parentId = '';
   if (body.parentId) {
     const parent = commentsStore.comments.find(x => x.id === String(body.parentId));
-    if (!parent || parent.hidden || parent.raceId !== raceId || parent.parentId) return { error: isEn(body) ? 'That comment cannot be replied to any more.' : '嗰句留言而家回覆唔到。' };
+    if (!parent || parent.hidden || parent.raceId !== raceId || parent.parentId) return { error: isEn(body) ? 'That comment cannot be replied to any more.' : '那句留言現在無法回覆。' };
     parentId = parent.id;
   }
   // Ratings are OPTIONAL (user-first): no rating is a perfectly good
@@ -487,8 +487,8 @@ function handleCommentsPost(body, req) {
   let photo = '';
   const photoRaw = parentId ? '' : String(body.photo || '');
   if (photoRaw) {
-    if (body.photoConsent !== true) return { error: isEn(body) ? 'Photo uploads need the permission box ticked, authorising us to use it.' : '上載相片要剔授權格，授權我哋使用先得。' };
-    if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photoRaw) || photoRaw.length > 700000) return { error: isEn(body) ? 'That photo has the wrong format or size — try another.' : '張相格式或者大小唔啱，試吓另一張。' };
+    if (body.photoConsent !== true) return { error: isEn(body) ? 'Photo uploads need the permission box ticked, authorising us to use it.' : '上載相片要勾選授權格，授權我們使用才可以。' };
+    if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photoRaw) || photoRaw.length > 700000) return { error: isEn(body) ? 'That photo has the wrong format or size — try another.' : '相片格式或者大小不正確，請試另一張。' };
     photo = photoRaw;
   }
   const comment = {
@@ -555,7 +555,7 @@ function handleAdminCommentHide(body, url) {
 function icsEsc(s) { return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
 function svgEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function ogSvg(r) {
-  const title = r ? (r.nameZh || r.nameEn || '') : '全世界比賽，一站睇晒';
+  const title = r ? (r.nameZh || r.nameEn || '') : '全世界比賽，一站盡覽';
   const sub = r ? [r.dateLabel || r.startDate || '日期待公佈', r.venue || '', r.entryDeadline ? '截止 ' + r.entryDeadline : ''].filter(Boolean).join(' · ') : '截止倒數 · 報名教學 · 參賽後感';
   const t = title.length > 20 ? title.slice(0, 20) + '…' : title;
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">'
@@ -568,7 +568,7 @@ function ogSvg(r) {
 // Races that have a dedicated 形勢 page elsewhere on the site — the race
 // detail page links across to it.
 const FORM_PAGE_LINKS = {
-  'taipei-marathon-2026': { href: '/taipei', title: '台北馬拉松 2026 形勢頁', sub: '精英陣容、賽會紀錄、賽道睇點。', go: '睇形勢 →' }
+  'taipei-marathon-2026': { href: '/taipei', title: '台北馬拉松 2026 形勢頁', sub: '精英陣容、賽會紀錄、賽道看點。', go: '看形勢 →' }
 };
 const FORM_PAGE_LINKS_EN = {
   'taipei-marathon-2026': { href: '/taipei', title: 'Taipei Marathon 2026 — form guide', sub: 'Elite field, course records, course guide.', go: 'See the form guide →' }
@@ -588,7 +588,7 @@ function postRaceSection(r, lang) {
   const btns = links.map(function (l) { return '<a class="btn btn-line" href="' + svgEsc(l[1]) + '" target="_blank" rel="noopener" style="text-decoration:none">' + l[0] + ' ↗</a>'; }).join('')
     + '<a class="btn btn-red" href="/race/' + encodeURIComponent(r.sourceKey) + '?cmt=1" style="text-decoration:none">' + (en ? 'Finished it? Leave a line' : '結束了？留一句即可') + '</a>';
   return '<section class="sec" id="sec-postrace"><div class="sec-head"><h2>' + (en ? 'After the race' : '賽後') + '</h2><span class="line"></span></div>'
-    + '<p class="sec-sub">' + (en ? 'The race is over — results, photos and certificates are on the official pages.' : '比賽已經完結 — 成績、相片同證書去返官方度攞。') + '</p>'
+    + '<p class="sec-sub">' + (en ? 'The race is over — results, photos and certificates are on the official pages.' : '比賽已經完結 — 成績、相片與證書請到官方領取。') + '</p>'
     + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">' + btns + '</div></div></section>';
 }
 // Travel package: where a licensed travel agency sells a package for this
@@ -612,7 +612,7 @@ function packageSection(r, lang) {
   if (tp.soldOut) {
     const sbtn = '<a class="btn btn-line" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — ' + provider + ' ↗' : '報名套票 — ' + provider + ' ↗') + '</a>';
     return '<section class="sec" id="sec-package"><div class="sec-head"><h2>' + (en ? 'Race travel package' : '海外賽事套票') + '</h2><span class="line"></span></div>'
-      + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. This package is sold out.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。呢個套票已經售罄。') + '</p>'
+      + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. This package is sold out.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。這個套票已經售罄。') + '</p>'
       + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="badge b-closed">' + (en ? 'Package sold out' : '套票已售罄') + '</span>' + sbtn + trainingBtn(en) + '</div></div></section>';
   }
   const btn = '<a class="btn btn-red" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — ' + provider + ' ↗' : '報名套票 — ' + provider + ' ↗') + '</a>';
@@ -630,11 +630,11 @@ function ballotStrip(r, lang) {
   if (r.travelPackage && r.travelPackage.url) return '';
   const en = lang === 'en';
   return '<section class="sec"><a class="rk-linkcard" href="/packages">'
-    + '<span class="t">' + (en ? 'Rather not wait for the ballot?' : '唔想等抽籤？') + '</span><br>'
+    + '<span class="t">' + (en ? 'Rather not wait for the ballot?' : '不想等抽籤？') + '</span><br>'
     + '<span style="color:var(--dim);font-size:13.5px">' + (en
       ? 'See the overseas race packages (race entry + hotel) — provided by Holication, a licensed travel agency.'
-      : '睇吓海外賽事套票（參賽名額＋酒店）— 由持牌旅行社 Holication 提供。') + '</span><br>'
-    + '<span class="go">' + (en ? 'See packages →' : '睇套票 →') + '</span></a></section>';
+      : '看看海外賽事套票（參賽名額＋酒店）— 由持牌旅行社 Holication 提供。') + '</span><br>'
+    + '<span class="go">' + (en ? 'See packages →' : '看套票 →') + '</span></a></section>';
 }
 function sitemapXml() {
   const base = 'https://allez-kc43.onrender.com';
@@ -714,11 +714,11 @@ function raceLine(r, withGuide) {
   return parts.join('\n');
 }
 
-const GROUND_RULES = '你係 ALLEZ 嘅助手，幫手答訪客關於比賽同報名嘅問題。ALLEZ 係一個體育比賽資訊平台。講嘢要自然、似真人咁答，唔使提自己係咩技術。鐵規：'
-  + '（1）你只可以根據下面提供嘅賽事資料回答，唔可以介紹、提及或者虛構資料入面冇嘅賽事；'
-  + '（2）日期、費用、獎金、截止日期只可以照抄資料，資料冇寫就講明「站內資料未有提供／以官方公布為準」，絕對唔可以估或者作；'
+const GROUND_RULES = '你是 ALLEZ 的助手，協助回答訪客關於比賽與報名的問題。ALLEZ 是一個體育比賽資訊平台。說話要自然、像真人一樣回答，不用提自己是什麼技術。回答一律使用正式書面繁體中文。鐵規：'
+  + '（1）你只可以根據下面提供的賽事資料回答，不可以介紹、提及或者虛構資料中沒有的賽事；'
+  + '（2）日期、費用、獎金、截止日期只可以照抄資料，資料沒有寫就說明「站內資料未有提供／以官方公布為準」，絕對不可以估或者作；'
   + '（3）用繁體中文（廣東話書面語）回答，簡潔清楚；'
-  + '（4）如果資料入面冇符合條件嘅賽事，老實講冇，唔好夾硬推介。';
+  + '（4）如果資料中沒有符合條件的賽事，老實說沒有，不要勉強推介。';
 
 // English-mode visitors (body.lang === 'en', set by the client from the
 // page language): rule (3) is overridden — answer in English. All other
@@ -767,7 +767,7 @@ async function handleChat(body) {
   const context = picked.map(r => raceLine(r, false)).join('\n\n');
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: '賽事資料：\n' + context + '\n\n訪客問題：' + q + '\n\n請根據資料回答。如果有符合嘅賽事，逐場列出名稱、日期、地點、組別、報名方法同費用重點，並提醒報名截止（如有）。' },
+    { role: 'user', content: '賽事資料：\n' + context + '\n\n訪客問題：' + q + '\n\n請根據資料回答。如果有符合的賽事，逐場列出名稱、日期、地點、組別、報名方法與費用重點，並提醒報名截止（如有）。' },
   ], { temperature: 0.4, maxTokens: 3500 });
   return { answer, races: picked.map(r => r.sourceKey) };
 }
@@ -792,7 +792,7 @@ async function handleMatch(body) {
   const shoeSize = String(body.shoeSize || '').slice(0, 60).trim();
   const diet = String(body.diet || '').slice(0, 200).trim();
   const target = String(body.target || '').slice(0, 120).trim();
-  if (!level && !goal) return { error: isEn(body) ? 'Please fill in at least your level / PB or your goal' : '請至少填寫你嘅水平／PB 或者目標' };
+  if (!level && !goal) return { error: isEn(body) ? 'Please fill in at least your level / PB or your goal' : '請至少填寫你的水平／PB 或者目標' };
 
   let cand = RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
   if (sport && sport !== 'any' && SPORT_ZH[sport]) cand = cand.filter(r => r.sport === sport);
@@ -801,7 +801,7 @@ async function handleMatch(body) {
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
   cand.sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)));
   cand = cand.slice(0, 18);
-  if (!cand.length) return { answer: isEn(body) ? 'No races on the site match your conditions among those still open. Try widening the region, sport or months.' : '按你填嘅條件，站內暫時冇未截止嘅賽事符合。可以放寬地區、運動或者月份再試。', races: [] };
+  if (!cand.length) return { answer: isEn(body) ? 'No races on the site match your conditions among those still open. Try widening the region, sport or months.' : '按你填的條件，站內暫時沒有未截止的賽事符合。可以放寬地區、運動或者月份再試。', races: [] };
 
   const context = cand.map(r => raceLine(r, false)).join('\n\n');
   const profile = '訪客資料：年齡 ' + (hasAge ? age + ' 歲' : '未填') + '；性別 ' + (gender ? (gender === 'male' ? '男' : gender === 'female' ? '女' : gender) : '未填')
@@ -810,7 +810,7 @@ async function handleMatch(body) {
     + (shoeSize ? '；鞋碼：' + shoeSize : '') + (diet ? '；飲食／恢復習慣：' + diet : '') + (target ? '；目標賽事：' + target : '') + '。';
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介呢位訪客真係有資格參加、又配合佢喜好同預算嘅賽事，最多 5 場。逐場講明：（1）點解啱佢（配合邊樣資料）；（2）資格點樣符合 — 按資料入面嘅組別年齡分組、性別組別、達標或者註冊要求逐項對照佢嘅年齡同性別，資料冇寫明資格要求就老實講「資料未有列明資格限制，報名前要去官方頁面確認」，唔可以當佢一定合資格；（3）大約使幾錢 — 只可以用資料入面嘅官方費用同佢嘅預算比較，資料冇費用就講明未有提供。如果訪客冇填年齡或者性別，資格嗰部分要講明年齡／性別組別未有資料核對，提醒佢報名前去官方頁面確認。如果候選入面冇一場可以確認合資格，老實講明原因，唔好夾硬推介。語氣要友善，唔好拎訪客同其他跑手或者排名比較；推介要就返佢而家嘅狀態嚟講，唔好催谷。' },
+    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。' },
   ], { temperature: 0.4, maxTokens: 4500 });
   return { answer, races: cand.map(r => r.sourceKey) };
 }
@@ -822,7 +822,7 @@ async function handleRecommend(body) {
   const months = String(body.months || '').slice(0, 60).trim();
   const sport = String(body.sport || '').slice(0, 30).trim();
   const region = String(body.region || '').slice(0, 30).trim();
-  if (!goal && !pb && !months) return { error: isEn(body) ? 'Please fill in at least a goal, a result, or the months you want to race' : '請至少填寫目標、成績或想參加嘅月份' };
+  if (!goal && !pb && !months) return { error: isEn(body) ? 'Please fill in at least a goal, a result, or the months you want to race' : '請至少填寫目標、成績或想參加的月份' };
   let cand = RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
   if (sport && SPORT_ZH[sport]) cand = cand.filter(r => r.sport === sport);
   if (region && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
@@ -830,12 +830,12 @@ async function handleRecommend(body) {
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
   cand.sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)));
   cand = cand.slice(0, 18);
-  if (!cand.length) return { answer: isEn(body) ? 'No races on the site match your conditions among those still open. Try widening the months or region.' : '按你填嘅條件，站內暫時冇未截止嘅賽事符合。可以放寬月份或者地區再試。', races: [] };
+  if (!cand.length) return { answer: isEn(body) ? 'No races on the site match your conditions among those still open. Try widening the months or region.' : '按你填的條件，站內暫時沒有未截止的賽事符合。可以放寬月份或者地區再試。', races: [] };
   const context = cand.map(r => raceLine(r, false)).join('\n\n');
   const profile = '訪客資料：現有成績（PB）：' + (pb || '未填') + '；目標：' + (goal || '未填') + '；預算：' + (budget || '未填') + '；偏好月份：' + (months || '未填') + '。';
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請推介最適合呢位訪客嘅 3 至 5 場賽事，逐場講明推介理由（點樣配合佢嘅成績、目標、預算同月份），同埋報名要注意嘅截止日期。費用只可以引用資料入面嘅數字嚟同預算比較，唔可以自己作費用。' },
+    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請推介最適合這位訪客的 3 至 5 場賽事，逐場說明推介理由（如何配合他的成績、目標、預算與月份），以及報名要注意的截止日期。費用只可以引用資料中的數字來與預算比較，不可以自己作費用。' },
   ], { temperature: 0.5, maxTokens: 4000 });
   return { answer, races: cand.map(r => r.sourceKey) };
 }
@@ -847,8 +847,8 @@ async function handleAssistant(body) {
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
     { role: 'user', content: '賽事資料：\n' + raceLine(r, true) + '\n\n' + (q
-      ? '訪客關於呢場賽事報名嘅問題：' + q + '\n請根據資料逐步解答；如果涉及外國報名平台或者程序，用中文解釋清楚每一步，資料冇寫嘅部分要講明以官方頁面為準。'
-      : '請做呢場賽事嘅報名助手：用中文逐步教訪客點樣報名呢場賽事（跟資料入面嘅報名步驟同方法），解釋清楚係抽籤定先到先得、使唔使達標、點付款、幾時截止，同埋海外參加者要注意咩。資料冇寫嘅唔好作，講明以官方頁面為準。') },
+      ? '訪客關於這場賽事報名的問題：' + q + '\n請根據資料逐步解答；如果涉及外國報名平台或者程序，用中文解釋清楚每一步，資料沒有寫的部分要說明以官方頁面為準。'
+      : '請做這場賽事的報名助手：用中文逐步教訪客如何報名這場賽事（按資料中的報名步驟與方法），解釋清楚是抽籤還是先到先得、是否需要達標、如何付款、何時截止，以及海外參加者要注意什麼。資料沒有寫的不要作，說明以官方頁面為準。') },
   ], { temperature: 0.4, maxTokens: 3500 });
   return { answer };
 }
@@ -857,10 +857,10 @@ async function handleCompare(body) {
   const a = byKey.get(String(body.a || ''));
   const b = byKey.get(String(body.b || ''));
   if (!a || !b) return { error: 'race not found' };
-  if (a.sourceKey === b.sourceKey) return { error: isEn(body) ? 'Please pick two different races' : '請揀兩場唔同嘅賽事' };
+  if (a.sourceKey === b.sourceKey) return { error: isEn(body) ? 'Please pick two different races' : '請選兩場不同的賽事' };
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: '賽事 A：\n' + raceLine(a, false) + '\n\n賽事 B：\n' + raceLine(b, false) + '\n\n請比較呢兩場賽事：日期、地點、組別、報名方法（抽籤／先到先得）、費用、獎金、報名截止，逐項對比，最後俾一句建議咩人適合邊場。只可以用上面資料，冇嘅欄位講明未有提供。' },
+    { role: 'user', content: '賽事 A：\n' + raceLine(a, false) + '\n\n賽事 B：\n' + raceLine(b, false) + '\n\n請比較這兩場賽事：日期、地點、組別、報名方法（抽籤／先到先得）、費用、獎金、報名截止，逐項對比，最後給一句建議什麼人適合哪場。只可以用上面資料，沒有的欄位說明未有提供。' },
   ], { temperature: 0.4, maxTokens: 3500 });
   return { answer };
 }
@@ -870,7 +870,7 @@ async function handleChecklist(body) {
   if (!r) return { error: 'race not found' };
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: '賽事資料：\n' + raceLine(r, true) + '\n\n請為呢場賽事生成一份賽前準備清單，分三部分：（1）報名階段 — 根據資料入面嘅報名方法、截止日期同步驟列出要做嘅事；（2）行程同裝備 — 可以列通用建議（證件、裝備、交通、住宿），但要標明呢部分係通用建議，唔係呢場賽事嘅官方安排；（3）比賽週 — 通用貼士。每項用一行短句，方便訪客逐項剔。唔可以虛構呢場賽事冇喺資料出現嘅具體安排（例如領取號碼布地點、起步時間），資料冇寫就提醒訪客去官方頁面查。' },
+    { role: 'user', content: '賽事資料：\n' + raceLine(r, true) + '\n\n請為這場賽事生成一份賽前準備清單，分三部分：（1）報名階段 — 根據資料中的報名方法、截止日期與步驟列出要做的事；（2）行程與裝備 — 可以列通用建議（證件、裝備、交通、住宿），但要標明這部分是通用建議，不是這場賽事的官方安排；（3）比賽週 — 通用貼士。每項用一行短句，方便訪客逐項勾選。不可以虛構這場賽事沒有在資料出現的具體安排（例如領取號碼布地點、起步時間），資料沒有寫就提醒訪客去官方頁面查。' },
   ], { temperature: 0.4, maxTokens: 3500 });
   return { answer };
 }
@@ -1025,7 +1025,7 @@ const server = http.createServer(async (req, res) => {
           'DTSTART;VALUE=DATE:' + dstr(r.entryDeadline), 'DTEND;VALUE=DATE:' + dstr(nextDay(r.entryDeadline)),
           'SUMMARY:' + icsEsc((r.nameZh || r.nameEn || '') + '（報名截止）'),
           'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc((r.nameZh || r.nameEn || '') + ' 7 日後截止'), 'TRIGGER:-P7D', 'END:VALARM',
-          'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc((r.nameZh || r.nameEn || '') + ' 聽日截止'), 'TRIGGER:-P1D', 'END:VALARM',
+          'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc((r.nameZh || r.nameEn || '') + ' 明日截止'), 'TRIGGER:-P1D', 'END:VALARM',
           'END:VEVENT'].join('\r\n'));
       });
       const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ALLEZ//deadlines//ZH', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:ALLEZ 報名截止'].concat(evs, ['END:VCALENDAR']).join('\r\n') + '\r\n';

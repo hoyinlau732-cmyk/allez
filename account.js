@@ -36,16 +36,16 @@ function build(lang) {
     + '<div class="fgrid" style="margin-top:14px">'
     + pbRow(en, '5k', '5K') + pbRow(en, '10k', '10K') + pbRow(en, 'half', en ? 'Half marathon' : '半馬') + pbRow(en, 'marathon', en ? 'Marathon' : '全馬')
     + '</div>'
-    + '<div class="fitem" style="margin-top:14px"><label>' + (en ? 'Distances you want to run' : '主要想跑嘅距離') + '</label><div style="display:flex;gap:8px;flex-wrap:wrap">'
+    + '<div class="fitem" style="margin-top:14px"><label>' + (en ? 'Distances you want to run' : '主要想跑的距離') + '</label><div style="display:flex;gap:8px;flex-wrap:wrap">'
     + chip('pf-dists', '5k', '5K') + chip('pf-dists', '10k', '10K') + chip('pf-dists', 'half', en ? 'Half marathon' : '半馬') + chip('pf-dists', 'full', en ? 'Marathon' : '全馬') + chip('pf-dists', 'trail', en ? 'Trail' : '越野')
     + '</div></div>'
-    + '<div class="fitem" style="margin-top:14px"><label>' + (en ? 'Regions you are interested in' : '有興趣嘅地區') + '</label><div style="display:flex;gap:8px;flex-wrap:wrap">'
+    + '<div class="fitem" style="margin-top:14px"><label>' + (en ? 'Regions you are interested in' : '有興趣的地區') + '</label><div style="display:flex;gap:8px;flex-wrap:wrap">'
     + chip('pf-regions', 'hong_kong', en ? 'Hong Kong' : '香港') + chip('pf-regions', 'japan', en ? 'Japan' : '日本') + chip('pf-regions', 'taiwan', en ? 'Taiwan' : '台灣') + chip('pf-regions', 'other', en ? 'Other' : '其他')
     + '</div></div>'
     + '<div style="margin-top:16px"><label style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;cursor:pointer"><input type="checkbox" id="pf-emailrem" style="width:18px;height:18px">' + (en ? 'Email reminders' : '想收到電郵提醒') + '</label>'
     + '<p class="p-note">' + (en
       ? 'Entry-opening and deadline reminders by email — coming soon; this takes effect once it launches.'
-      : '報名開放同截止嘅電郵提醒 — 功能準備中，開通之後先生效。') + '</p></div>'
+      : '報名開放與截止的電郵提醒 — 功能準備中，開通之後才生效。') + '</p></div>'
     + '<div style="margin-top:14px"><button type="button" class="btn btn-red" id="pf-save">' + (en ? 'Save profile' : '儲存個人檔案') + '</button></div>'
     + '<div class="answer" id="pf-msg" style="display:none"></div>'
     + '<div class="answer" id="acct-msg" style="display:none"></div>'
@@ -70,7 +70,7 @@ function build(lang) {
     + '</div>'
     + '<p class="p-note" style="margin-top:10px">' + (en
       ? 'Your email is used only to log you in and to sync your list and profile across your devices.'
-      : '你嘅電郵只會用嚟登入，同埋喺你嘅裝置之間同步你嘅清單同個人檔案。') + '</p>'
+      : '你的電郵只會用於登入，以及在你的裝置之間同步你的清單與個人檔案。') + '</p>'
     + '<div style="margin-top:12px"><button type="button" class="btn btn-red" id="rg-btn">' + (en ? 'Register' : '登記') + '</button></div>'
     + '<div class="answer" id="rg-out" style="display:none"></div>'
     + '</div>'
@@ -80,7 +80,7 @@ function build(lang) {
     + '<p style="font-size:15px"><strong id="acct-who"></strong></p>'
     + '<p style="font-size:13.5px;color:var(--dim);margin-top:4px">' + (en
       ? 'Your list and profile sync across the devices you log in on.'
-      : '你嘅清單同個人檔案，會喺你登入嘅裝置之間同步。') + '</p>'
+      : '你的清單與個人檔案，會在你登入的裝置之間同步。') + '</p>'
     + '<div style="margin-top:12px"><button type="button" class="btn btn-line" id="lo-btn">' + (en ? 'Log out' : '登出') + '</button></div>'
     + '<p style="margin-top:12px"><a href="/my" style="color:var(--accent);font-weight:700">' + (en ? 'Go to My List →' : '去我的清單 →') + '</a></p>'
     + '</div>'

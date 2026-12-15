@@ -634,7 +634,7 @@ function dlChip(r) {
   if (!r.entryDeadline) return '<span class="dlchip dl-tbc">截止：待公佈</span>';
   var d = daysTo(r.entryDeadline);
   if (r.entryStatus === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + esc(r.entryDeadline) + '</span>';
-  if (d !== null && d <= 7) return '<span class="dlchip dl-warn">仲有 ' + d + ' 日截止</span>';
+  if (d !== null && d <= 7) return '<span class="dlchip dl-warn">還有 ' + d + ' 日截止</span>';
   var now = new Date(); var dl = new Date(r.entryDeadline + 'T12:00:00');
   if (!isNaN(dl) && dl.getFullYear() === now.getFullYear() && dl.getMonth() === now.getMonth()) return '<span class="dlchip dl-amber">今個月截止 · ' + esc(r.entryDeadline) + '</span>';
   return '<span class="dlchip">截止 ' + esc(r.entryDeadline) + '</span>';
@@ -662,9 +662,9 @@ function cmtBoxHtml(key) {
     + '<div class="starpick" id="cmtstars-' + key + '" data-val="0"><span class="lbl">整體評分（可選）</span>' + starBtns(key) + '</div>'
     + subPick(key, 'course', '場地') + subPick(key, 'water', '補給') + subPick(key, 'bags', '配套') + subPick(key, 'transport', '交通')
     + '<div class="rowin"><label class="btn btn-line photobtn">加相（可選）<input type="file" id="cmtphoto-' + key + '" accept="image/*" style="display:none"></label><span class="cmt-msg" id="cmtphotomsg-' + key + '"></span></div>'
-    + '<label class="consent"><input type="checkbox" id="cmtconsent-' + key + '"><span>上載相片嘅話，我授權 ALLEZ 使用呢張相（唔剔就唔好加相）。</span></label>'
+    + '<label class="consent"><input type="checkbox" id="cmtconsent-' + key + '"><span>上載相片的話，我授權 ALLEZ 使用這張相（不勾選就不要加相）。</span></label>'
     + '</div>'
-    + '<div class="hint">留言會即時公開，唔使開戶口。講你嘅經歷就得；唔好人身攻擊、粗口或者貼連結，唔好貼個人資料。</div></div>'
+    + '<div class="hint">留言會即時公開，不用開戶口。說你的經歷即可；不要人身攻擊、粗口或者貼連結，不要貼個人資料。</div></div>'
     + '<div id="cmtlist-' + key + '" style="margin-top:12px"><div class="cmt-empty">載入緊…</div></div></div>';
 }
 
@@ -690,17 +690,17 @@ function card(r) {
   if (r.entryDeadline) {
     var dleft = daysTo(r.entryDeadline);
     var cls = (dleft !== null && dleft >= 0 && dleft <= 14 && r.entryStatus !== 'closed') ? ' class="urgent"' : '';
-    dlHtml = '<span' + cls + '>' + esc(r.entryDeadline) + (dleft !== null && dleft >= 0 && r.entryStatus !== 'closed' ? '（仲有 ' + dleft + ' 日）' : '') + '</span>';
+    dlHtml = '<span' + cls + '>' + esc(r.entryDeadline) + (dleft !== null && dleft >= 0 && r.entryStatus !== 'closed' ? '（還有 ' + dleft + ' 日）' : '') + '</span>';
   }
   var guide = '';
   if (r.guideSteps && r.guideSteps.length) guide = '<ol>' + r.guideSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
-  else guide = '<p>請去官方頁面睇報名詳情。</p>';
+  else guide = '<p>請去官方頁面看報名詳情。</p>';
   if (r.sourceUrl) guide += '<p style="margin-top:8px"><a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方頁面 ↗</a></p>';
   var key = esc(r.sourceKey);
   var lst = listState(r.sourceKey);
   var wantOn = !!(lst && lst.st === 'want'), entOn = !!(lst && lst.st === 'entered');
-  if (entOn) { badges += '<span class="badge b-ok">你報咗</span>'; if (dd !== null && dd > 0) dateTxt += ' <span class="fromnow">· 你報咗，仲有 ' + dd + ' 日</span>'; }
-  else if (wantOn) badges += '<span class="badge b-tbc">我想報</span>';
+  if (entOn) { badges += '<span class="badge b-ok">你已報名</span>'; if (dd !== null && dd > 0) dateTxt += ' <span class="fromnow">· 你已報名，還有 ' + dd + ' 日</span>'; }
+  else if (wantOn) badges += '<span class="badge b-tbc">我想報名</span>';
   var fx = fxLine(r);
   var distChips = (r._dist && r._dist.length) ? '<div class="dchips">' + r._dist.map(function (b) { return '<span class="dchip">' + (DIST_LABEL[b] || b) + '</span>'; }).join('') + '</div>' : '';
   var deep = '';
@@ -747,15 +747,15 @@ function card(r) {
     + srcLine
     + '</div>'
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
-    + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問吓呢場比賽（例如：外國人報唔報到？）"><button class="btn btn-red" data-ask="' + key + '">問吓</button></div><div class="askans" id="askans-' + key + '"></div></div>'
+    + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問問這場比賽（例如：外國人能報名嗎？）"><button class="btn btn-red" data-ask="' + key + '">問問</button></div><div class="askans" id="askans-' + key + '"></div></div>'
     + cmtBoxHtml(key)
     + '<div class="card-actions">'
     + '<button class="btn btn-line" data-detail="' + key + '">詳情</button>'
-    + '<button class="btn btn-ink" data-guide="' + key + '">教我點報名</button>'
-    + '<button class="btn btn-line" data-asktoggle="' + key + '">問吓我哋</button>'
+    + '<button class="btn btn-ink" data-guide="' + key + '">教我如何報名</button>'
+    + '<button class="btn btn-line" data-asktoggle="' + key + '">問問我們</button>'
     + '<button class="btn btn-line" data-cmttoggle="' + key + '">留言</button>'
-    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 我想報' : '我想報') + '</button>'
-    + '<button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 我報咗' : '我報咗') + '</button>'
+    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 我想報名' : '我想報名') + '</button>'
+    + '<button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 已報名' : '已報名') + '</button>'
     + '<button class="btn btn-line" data-share="' + key + '">分享</button>'
     + (r.sourceKey === 'schkm-2027' ? '<a class="btn btn-red" href="/schkm" style="text-decoration:none">渣馬專頁 →</a>' : '')
     + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '">官方詳情 ↗</a>' : '')
@@ -782,7 +782,7 @@ function cardSlim(r) {
   var lst = listState(r.sourceKey);
   var wantOn = !!(lst && lst.st === 'want'), entOn = !!(lst && lst.st === 'entered');
   var badges = statusBadge(r) + dlChip(r)
-    + (entOn ? '<span class="badge b-ok">你報咗</span>' : (wantOn ? '<span class="badge b-tbc">我想報</span>' : ''));
+    + (entOn ? '<span class="badge b-ok">你已報名</span>' : (wantOn ? '<span class="badge b-tbc">我想報名</span>' : ''));
   var fact1 = (r._dist && r._dist.length)
     ? r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join('・')
     : ((SPORT_ZH[r.sport] || '') + (r.region ? ' · ' + (REGION_ZH[r.region] || '') : ''));
@@ -796,10 +796,10 @@ function cardSlim(r) {
     + (fact2 ? '<span class="s-fact s-fee">' + fact2 + '</span>' : '')
     + '</div>'
     + '<div class="card-actions">'
-    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 我想報' : '加入清單') + '</button>'
+    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 我想報名' : '加入清單') + '</button>'
     + (r.sourceUrl
       ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '" style="text-decoration:none">去報名 ↗</a>'
-      : '<a class="btn btn-red" href="/race/' + key + '" style="text-decoration:none">睇詳情</a>')
+      : '<a class="btn btn-red" href="/race/' + key + '" style="text-decoration:none">看詳情</a>')
     + '</div>'
     + '</div></div>';
 }
@@ -934,7 +934,7 @@ function cmtHtml(c, key) {
     return '<div class="cmt">' + cmtMetaHtml(r, false, key) + '<div class="tx">' + esc(r.text) + '</div></div>';
   }).join('');
   return '<div class="cmt">' + cmtMetaHtml(c, true, key) + '<div class="tx">' + esc(c.text) + '</div>' + subLine(c)
-    + (c.photo ? '<img class="cmt-photo" src="' + esc(c.photo) + '" alt="參賽者上載嘅相片" loading="lazy">' : '')
+    + (c.photo ? '<img class="cmt-photo" src="' + esc(c.photo) + '" alt="參賽者上載的相片" loading="lazy">' : '')
     + (reps ? '<div class="cmt-replies">' + reps + '</div>' : '')
     + '<div class="cmtreplybox" id="replybox-' + esc(c.id) + '"><textarea id="replytext-' + esc(c.id) + '" maxlength="300" placeholder="回覆一句就得"></textarea>'
     + '<div class="rowin"><input id="replyname-' + esc(c.id) + '" maxlength="30" placeholder="你的名字（不填則顯示「參加者」）"><button class="btn btn-red" data-replypost="' + esc(c.id) + '" data-replykey="' + esc(key) + '">回覆</button><span class="cmt-msg" id="replymsg-' + esc(c.id) + '"></span></div></div>'
@@ -974,7 +974,7 @@ function renderComments(key) {
     if (parts.length) aggHtml = '<div class="aggbox"><strong>分項評分總覽</strong>：' + parts.join(' · ') + '</div>';
   }
   var photos = d.comments.filter(function (c) { return c.photo; });
-  var stripHtml = photos.length ? '<div class="photostrip">' + photos.map(function (c) { return '<img src="' + esc(c.photo) + '" alt="參賽者上載嘅相片" loading="lazy">'; }).join('') + '</div><div class="cmt-subs" style="margin-bottom:8px">參賽者相片 — 由上載者授權 ALLEZ 使用</div>' : '';
+  var stripHtml = photos.length ? '<div class="photostrip">' + photos.map(function (c) { return '<img src="' + esc(c.photo) + '" alt="參賽者上載的相片" loading="lazy">'; }).join('') + '</div><div class="cmt-subs" style="margin-bottom:8px">參賽者相片 — 由上載者授權 ALLEZ 使用</div>' : '';
   var mode = cmtSortMode();
   var sortHtml = '<div class="cmtsort"><button type="button" data-cmtsort="top" data-sortkey="' + esc(key) + '"' + (mode === 'top' ? ' class="on"' : '') + '>熱門</button><button type="button" data-cmtsort="new" data-sortkey="' + esc(key) + '"' + (mode === 'new' ? ' class="on"' : '') + '>最新</button></div>';
   var items = d.comments.slice();
@@ -1012,7 +1012,7 @@ function bindCommentActions(list, key) {
     var msg = document.getElementById('replymsg-' + pid);
     var btn = this;
     var text = ta2 ? ta2.value : '';
-    if (!text.trim()) { msg.textContent = '寫低一句先啦。'; return; }
+    if (!text.trim()) { msg.textContent = '請先寫下一句。'; return; }
     var name = nm2 ? nm2.value : '';
     btn.disabled = true; msg.textContent = '刊登緊…';
     post('/api/comments', { raceId: rkey, name: name, text: text, parentId: pid }).then(function (d) {
@@ -1021,7 +1021,7 @@ function bindCommentActions(list, key) {
       try { if (name && name.trim()) localStorage.setItem('allez-cmtname', name.trim().slice(0, 30)); } catch (e) {}
       track('post_comment');
       loadComments(rkey);
-    }).catch(function () { btn.disabled = false; msg.textContent = '連線出咗問題，請再試。'; });
+    }).catch(function () { btn.disabled = false; msg.textContent = '連線出了問題，請再試。'; });
   };
 }
 function loadComments(key) {
@@ -1030,7 +1030,7 @@ function loadComments(key) {
   fetch('/api/comments?raceId=' + encodeURIComponent(key)).then(function (r) { return r.json(); }).then(function (d) {
     CMT_DATA[key] = d;
     renderComments(key);
-  }).catch(function () { list.innerHTML = '<div class="cmt-empty">留言暫時載入唔到，請遲啲再試。</div>'; });
+  }).catch(function () { list.innerHTML = '<div class="cmt-empty">留言暫時無法載入，請稍後再試。</div>'; });
 }
 
 function reminderDone(key) {
@@ -1039,7 +1039,7 @@ function reminderDone(key) {
 function reminderBox(key, source) {
   return '<div class="remindbox" id="remind-' + key + '">'
     + '<div class="rt">驚錯過截止？留 email，截止前 7 日同前 1 日提你。</div>'
-    + '<div class="rowin"><input type="email" id="remindemail-' + key + '" placeholder="你嘅 email" autocomplete="email">'
+    + '<div class="rowin"><input type="email" id="remindemail-' + key + '" placeholder="你的 email" autocomplete="email">'
     + '<input type="text" id="remindhp-' + key + '" tabindex="-1" autocomplete="off" style="display:none">'
     + '<button class="btn btn-red" data-remind="' + key + '" data-remindsrc="' + source + '">提我</button></div>'
     + '<div class="rmsg" id="remindmsg-' + key + '"></div></div>';
@@ -1053,7 +1053,7 @@ function bindReminderButtons() {
     var hp = document.getElementById('remindhp-' + key).value;
     var msg = document.getElementById('remindmsg-' + key);
     var btn = this;
-    if (!email) { msg.textContent = '填 email 先啦。'; return; }
+    if (!email) { msg.textContent = '請先填 email。'; return; }
     btn.disabled = true; msg.textContent = '記低緊…';
     post('/api/reminders', { email: email, raceKey: key, source: src, website: hp }).then(function (d) {
       if (d.error) { btn.disabled = false; msg.textContent = d.error; return; }
@@ -1063,7 +1063,7 @@ function bindReminderButtons() {
         localStorage.setItem('allez-reminders', JSON.stringify(done));
       } catch (e) {}
       document.getElementById('remind-' + key).innerHTML = '<div class="rt">好，截止前 7 日同前 1 日提你。</div>';
-    }).catch(function () { btn.disabled = false; msg.textContent = '連線出咗問題，請再試。'; });
+    }).catch(function () { btn.disabled = false; msg.textContent = '連線出了問題，請再試。'; });
   };
 }
 function bindCardButtons() {
@@ -1088,12 +1088,12 @@ function bindCardButtons() {
     var key = this.getAttribute('data-ask');
     var q = document.getElementById('askq-' + key).value.trim();
     var ans = document.getElementById('askans-' + key);
-    ans.style.display = 'block'; ans.textContent = '幫你搵緊，等一陣…';
+    ans.style.display = 'block'; ans.textContent = '正在為你搜尋，請稍候…';
     this.disabled = true; var btn = this;
     post('/api/assistant', { key: key, question: q }).then(function (d) {
-      ans.innerHTML = d.answer ? fmtAnswer(d.answer) : '出咗啲問題：' + esc(d.error || '未知錯誤');
+      ans.innerHTML = d.answer ? fmtAnswer(d.answer) : '出了問題：' + esc(d.error || '未知錯誤');
       btn.disabled = false;
-    }).catch(function () { ans.textContent = '連線出咗問題，請再試。'; btn.disabled = false; });
+    }).catch(function () { ans.textContent = '連線出了問題，請再試。'; btn.disabled = false; });
   };
   var cs = document.querySelectorAll('[data-cmttoggle]');
   for (var m = 0; m < cs.length; m++) cs[m].onclick = function () {
@@ -1159,7 +1159,7 @@ function bindCardButtons() {
       CMT_PHOTO[key] = cv.toDataURL('image/jpeg', 0.72);
       if (msg) msg.textContent = '已加相 — 記得剔授權格。';
     };
-    img.onerror = function () { URL.revokeObjectURL(url); if (msg) msg.textContent = '張相讀唔到，試另一張。'; };
+    img.onerror = function () { URL.revokeObjectURL(url); if (msg) msg.textContent = '這張相無法讀取，請試另一張。'; };
     img.src = url;
   });
   var chips = document.querySelectorAll('[data-cmtchip]');
@@ -1194,17 +1194,17 @@ function bindCardButtons() {
     var rating = starBox ? parseInt(starBox.getAttribute('data-val') || '0', 10) : 0;
     var msg = document.getElementById('cmtmsg-' + key);
     var btn = this;
-    if (!text.trim()) { msg.textContent = '寫低一句先啦。'; return; }
+    if (!text.trim()) { msg.textContent = '請先寫下一句。'; return; }
     var photo = CMT_PHOTO[key] || '';
     var consentEl = document.getElementById('cmtconsent-' + key);
     var consent = !!(consentEl && consentEl.checked);
-    if (photo && !consent) { msg.textContent = '上載咗相 — 剔埋授權格先刊登到，或者唔加相。'; return; }
+    if (photo && !consent) { msg.textContent = '已上載相片 — 勾選授權格才能刊登，或者不要加相。'; return; }
     var subs = { course: subVal(key, 'course'), water: subVal(key, 'water'), bags: subVal(key, 'bags'), transport: subVal(key, 'transport') };
     btn.disabled = true; msg.textContent = '刊登緊…';
     post('/api/comments', { raceId: key, name: name, tag: tag, band: band, text: text, rating: rating, subs: subs, photo: photo, photoConsent: consent }).then(function (d) {
       btn.disabled = false;
       if (d.error) { msg.textContent = d.error; return; }
-      msg.textContent = '多謝你嘅留言！';
+      msg.textContent = '多謝你的留言！';
       try { if (name && name.trim()) localStorage.setItem('allez-cmtname', name.trim().slice(0, 30)); } catch (e) {}
       document.getElementById('cmttext-' + key).value = '';
       delete CMT_PHOTO[key];
@@ -1215,7 +1215,7 @@ function bindCardButtons() {
       if (starBox) { starBox.setAttribute('data-val', '0'); var sbtns = starBox.querySelectorAll('[data-star]'); for (var r2 = 0; r2 < sbtns.length; r2++) sbtns[r2].className = ''; }
       track('post_comment');
       loadComments(key);
-    }).catch(function () { btn.disabled = false; msg.textContent = '連線出咗問題，請再試。'; });
+    }).catch(function () { btn.disabled = false; msg.textContent = '連線出了問題，請再試。'; });
   };
   bindReminderButtons();
   lazyStars();
@@ -1256,7 +1256,7 @@ function showSticky(key) {
   var lst = listState(key);
   var wantOn = !!(lst && lst.st === 'want');
   bar.innerHTML = '<span class="sb-name">' + esc(r.nameZh || r.nameEn || '') + '</span>'
-    + '<button class="btn btn-line" data-sb-want="' + esc(key) + '">' + (wantOn ? '✓ 我想報' : '加入清單') + '</button>'
+    + '<button class="btn btn-line" data-sb-want="' + esc(key) + '">' + (wantOn ? '✓ 我想報名' : '加入清單') + '</button>'
     + (r.sourceUrl ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(key) + '" style="text-decoration:none">去報名</a>' : '');
   bar.classList.add('show');
   var wb2 = bar.querySelector('[data-sb-want]');
@@ -1275,8 +1275,8 @@ function shareRace(key) {
   if (!r) return;
   track('share_click', key);
   var when = r.startDate ? fmtMDW(r.startDate) : '日期待公佈';
-  var hook = r.entryStatus === 'open' ? '仲報得切' : (r.entryStatus === 'closed' ? '報名已經截止，睇定下屆' : '報名詳情留意官方公布');
-  var text = '我睇中咗呢場比賽：' + (r.nameZh || r.nameEn || '') + '（' + when + (r.venue ? ' · ' + r.venue : '') + '）— ' + hook + '。一齊去？詳情喺 ALLEZ：';
+  var hook = r.entryStatus === 'open' ? '還來得及報名' : (r.entryStatus === 'closed' ? '報名已經截止，留意下屆' : '報名詳情留意官方公布');
+  var text = '我看中了這場比賽：' + (r.nameZh || r.nameEn || '') + '（' + when + (r.venue ? ' · ' + r.venue : '') + '）— ' + hook + '。一起去？詳情在 ALLEZ：';
   var url = location.origin + '/race/' + encodeURIComponent(key);
   if (navigator.share) { navigator.share({ title: 'ALLEZ', text: text, url: url }).catch(function () {}); }
   else { window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank'); }
@@ -1320,8 +1320,8 @@ function renderMine() {
     if (document.body.getAttribute('data-page') === 'my') {
       sec.style.display = '';
       var cur = RACES.filter(isCurated).slice(0, 6);
-      body.innerHTML = '<p style="font-size:14px">仲未記低賽事 — 㩒賽事卡上面嘅「加入清單」，或者入賽事頁㩒「我想報／我報咗」，就會記低喺呢度，幫你倒數同提你截止。</p>'
-        + (cur.length ? '<div class="mine-gt" style="margin-top:16px">編輯精選 — 㩒「加入清單」即刻加入清單</div><div class="grid" style="margin-top:10px">' + cur.map(cardSlim).join('') + '</div>' : '<p style="font-size:14px;margin-top:10px">去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>睇全部賽事。</p>');
+      body.innerHTML = '<p style="font-size:14px">尚未記錄賽事 — 點按賽事卡上的「加入清單」，或者進入賽事頁點按「我想報名／已報名」，就會記錄在這裡，幫你倒數並提醒你截止。</p>'
+        + (cur.length ? '<div class="mine-gt" style="margin-top:16px">編輯精選 — 點按「加入清單」即刻加入清單</div><div class="grid" style="margin-top:10px">' + cur.map(cardSlim).join('') + '</div>' : '<p style="font-size:14px;margin-top:10px">去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部賽事。</p>');
       bindCardButtons();
     } else { sec.style.display = 'none'; }
     return;
@@ -1333,7 +1333,7 @@ function renderMine() {
   entered.sort(byD); want.sort(byD);
   var h = '';
   if (entered.length) {
-    h += '<div class="mine-gt">已報名 — 你嘅倒數</div>' + entered.map(function (r) {
+    h += '<div class="mine-gt">已報名 — 你的倒數</div>' + entered.map(function (r) {
       var dd = daysToDate(r.startDate);
       var big = dd === null ? '待公佈' : (dd > 0 ? dd + '<small> 日後</small>' : (dd === 0 ? '今日' : '已完賽'));
       var tag = list[r.sourceKey].tag || '';
@@ -1346,14 +1346,14 @@ function renderMine() {
     h += '<div style="margin-top:12px"><button class="btn btn-ink" id="mine-ical">匯出行事曆（.ics）</button> <a class="btn btn-line" id="mine-subscribe" href="#" style="text-decoration:none">訂閱截止日曆</a></div>';
   }
   if (want.length) {
-    h += '<div class="mine-gt" style="margin-top:16px">我想報</div>' + want.map(function (r) {
+    h += '<div class="mine-gt" style="margin-top:16px">我想報名</div>' + want.map(function (r) {
       return '<div class="mine-item"><div class="mine-info"><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期待公佈') + '</div></div>'
         + '<button class="btn btn-line" data-toentered="' + esc(r.sourceKey) + '">轉做已報名</button>'
         + '<button class="btn btn-line" data-unlist="' + esc(r.sourceKey) + '">移除</button></div>';
     }).join('');
   }
   if (hasProf && !entered.length && !want.length) {
-    h += '<p style="font-size:14px">個人檔案記低咗。<a href="/match" style="color:var(--accent);font-weight:700">去個人篩選再揀過 →</a></p>';
+    h += '<p style="font-size:14px">個人檔案已記錄。<a href="/match" style="color:var(--accent);font-weight:700">去個人篩選重新選擇 →</a></p>';
   }
   body.innerHTML = h;
   var ic = document.getElementById('mine-ical');
@@ -1410,7 +1410,7 @@ function renderRaceDetail() {
   if (!host) return;
   var key = host.getAttribute('data-key');
   var r = RACE_BY_KEY[key];
-  if (!r) { host.innerHTML = '<p style="color:var(--dim);font-size:13.5px">搵唔到呢場賽事。</p>'; return; }
+  if (!r) { host.innerHTML = '<p style="color:var(--dim);font-size:13.5px">找不到這場賽事。</p>'; return; }
   if (r._full) { paintRaceDetail(host, key, r); return; }
   fetchFullRace(key).then(function (full) { paintRaceDetail(host, key, full || r); });
 }
@@ -1455,7 +1455,7 @@ function renderHubPreview() {
   var el = document.getElementById('hub-grid');
   if (!el) return;
   var list = RACES.filter(isCurated).slice(0, 6);
-  el.innerHTML = list.length ? list.map(cardSlim).join('') : '<p style="color:var(--dim);font-size:13.5px">暫時未有精選賽事，去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>睇全部。</p>';
+  el.innerHTML = list.length ? list.map(cardSlim).join('') : '<p style="color:var(--dim);font-size:13.5px">暫時未有精選賽事，去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部。</p>';
   bindCardButtons();
 }
 
@@ -1470,14 +1470,14 @@ function calcRun() {
   var goal, goalName;
   if (target === 'top100') { goal = TOP100[dist][sex]; goalName = '香港長跑百傑入榜門檻'; }
   else if (target === 'schkm') { goal = SCHKM_STD[dist][sex][parseInt(document.getElementById('calc-age').value || '0', 10)]; goalName = '渣打馬拉松 2027 挑戰組達標時間'; }
-  else { goal = rd('calc-t-h') * 3600 + rd('calc-t-m') * 60 + rd('calc-t-s'); goalName = '你嘅自訂目標'; }
+  else { goal = rd('calc-t-h') * 3600 + rd('calc-t-m') * 60 + rd('calc-t-s'); goalName = '你的自訂目標'; }
   out.style.display = 'block';
-  if (!pb || !goal) { out.textContent = '入返你嘅 PB 時間（同目標時間）先計到。'; return; }
+  if (!pb || !goal) { out.textContent = '輸入你的 PB 時間（與目標時間）才能計算。'; return; }
   var km = CALC_KM[dist];
   var distName = dist === 'marathon' ? '全馬' : (dist === 'half' ? '半馬' : '10K');
   var head = goalName + '（' + distName + '・' + (sex === 'male' ? '男子' : '女子') + '）：' + fmtTime(goal) + '，即係平均 ' + fmtPace(goal / km) + '。';
-  if (pb <= goal) out.innerHTML = '<strong>' + esc(head) + '</strong><br>你嘅 PB ' + fmtTime(pb) + ' 已經快過門檻 ' + fmtTime(goal - pb) + ' — 達標喇，恭喜！下一步：睇吓有邊場認可賽事啱你再刷快啲。';
-  else out.innerHTML = '<strong>' + esc(head) + '</strong><br>你嘅 PB ' + fmtTime(pb) + '，仲差 ' + fmtTime(pb - goal) + '，即係每公里要快約 ' + Math.round((pb - goal) / km) + ' 秒。唔使一次過追晒 — 逐季收窄，千里之行，始於足下。';
+  if (pb <= goal) out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + ' 已經快過門檻 ' + fmtTime(goal - pb) + ' — 達標了，恭喜！下一步：看看哪場認可賽事適合你再跑快一點。';
+  else out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + '，還差 ' + fmtTime(pb - goal) + '，即係每公里要快約 ' + Math.round((pb - goal) / km) + ' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。';
 }
 
 // Beginner list for the 第一次比賽 section: Hong Kong running races with a
@@ -1515,8 +1515,8 @@ function renderFirst() {
   }
   list = list.slice(0, 6);
   var note = document.getElementById('bq-note');
-  if (note) note.textContent = answered ? '按你嘅答案，呢幾場最啱你而家試：' : '';
-  if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (answered ? '按你嘅答案，暫時未有完全啱嘅比賽 — 試吓改一改答案，或者去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>慢慢揀。' : '暫時未有啱新手試嘅香港比賽，遲啲返嚟睇吓，或者去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>慢慢揀。') + '</p>'; return; }
+  if (note) note.textContent = answered ? '按你的答案，這幾場最適合你現在試：' : '';
+  if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (answered ? '按你的答案，暫時未有完全適合的比賽 — 試著改一改答案，或者去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>慢慢選。' : '暫時未有適合新手試的香港比賽，稍後回來看看，或者去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>慢慢選。') + '</p>'; return; }
   el.innerHTML = list.map(function (r) {
     var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(r.venue) : '');
     return '<div class="first-row"><div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">' + meta + '</div></div>'
@@ -1538,7 +1538,7 @@ function renderCountdown() {
   var ups = RACES.filter(function (r) { return r.entryDeadline && r.entryStatus !== 'closed' && daysTo(r.entryDeadline) !== null && daysTo(r.entryDeadline) >= 0; })
     .sort(function (a, b) { return String(a.entryDeadline).localeCompare(String(b.entryDeadline)); }).slice(0, 10);
   var el = document.getElementById('cd-list');
-  if (el) el.innerHTML = ups.length ? ups.map(cdRow).join('') : '<div class="empty">暫時冇已公布截止日期嘅賽事。</div>';
+  if (el) el.innerHTML = ups.length ? ups.map(cdRow).join('') : '<div class="empty">暫時沒有已公布截止日期的賽事。</div>';
   var hubEl = document.getElementById('hub-cd-list');
   if (hubEl) hubEl.innerHTML = ups.slice(0, 3).map(cdRow).join('');
 }
@@ -1609,11 +1609,11 @@ function gapRow(label, distZh, goal, pb, href) {
   var km = CALC_KM[distZh === '全馬' ? 'marathon' : (distZh === '半馬' ? 'half' : '10k')];
   var res;
   if (pb <= goal) res = '<span style="color:var(--ok,#1a7f37);font-weight:800">已達標</span>（快 ' + fmtTime(goal - pb) + '）';
-  else res = '<span style="font-weight:800">仲差 ' + fmtTime(pb - goal) + '</span>（每公里約快 ' + Math.round((pb - goal) / km) + ' 秒）';
+  else res = '<span style="font-weight:800">還差 ' + fmtTime(pb - goal) + '</span>（每公里約快 ' + Math.round((pb - goal) / km) + ' 秒）';
   return '<div style="display:flex;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--border)">'
     + '<div style="flex:1;min-width:0"><div style="font-size:var(--fs-3)"><strong>' + esc(label) + '</strong></div>'
     + '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">達標時間 ' + fmtTime(goal) + ' · 平均 ' + fmtPace(goal / km) + '</div></div>'
-    + '<div style="text-align:right"><div style="font-size:var(--fs-3)">你嘅 PB ' + fmtTime(pb) + '</div>'
+    + '<div style="text-align:right"><div style="font-size:var(--fs-3)">你的 PB ' + fmtTime(pb) + '</div>'
     + '<div style="font-size:var(--fs-2);margin-top:2px">' + res + '</div></div></div>';
 }
 function renderPbGap() {
@@ -1634,12 +1634,12 @@ function renderPbGap() {
     if (sex && typeof band === 'number' && SCHKM_STD[d.k] && SCHKM_STD[d.k][sex]) rows += gapRow('渣打香港馬拉松 2027 挑戰組（' + d.zh + '）', d.zh, SCHKM_STD[d.k][sex][band], pb, '/race/schkm-2027');
   });
   if (rows) {
-    h += '<div class="mine-gt">按你嘅 PB 對照</div>' + rows
-      + '<p class="p-note" style="margin-top:8px">門檻來源同「差幾多」計數機一樣：百傑門檻（hktop100.run 整理）、渣馬挑戰組（《渣打香港馬拉松 2027 條款及細則》，按你嘅年齡組別）。</p>';
+    h += '<div class="mine-gt">按你的 PB 對照</div>' + rows
+      + '<p class="p-note" style="margin-top:8px">門檻來源與「差多少」計數機一樣：百傑門檻（hktop100.run 整理）、渣馬挑戰組（《渣打香港馬拉松 2027 條款及細則》，按你的年齡組別）。</p>';
   } else if (Object.keys(pbs).length) {
-    h += '<p style="font-size:14px">讀到你嘅 PB，但要埋性別（同渣馬挑戰組嘅年齡組別）先對照到 — 喺下面補返。</p>';
+    h += '<p style="font-size:14px">讀到你的 PB，但還需要性別（與渣馬挑戰組的年齡組別）才能對照 — 在下面補上。</p>';
   } else {
-    h += '<p style="font-size:14px">未有可對照嘅 PB — 喺下面入返你嘅最佳時間，我哋即刻幫你對照百傑門檻同渣馬挑戰組達標線。未有 PB 住？去<a href="/match" style="color:var(--accent);font-weight:700">個人篩選</a>填返你嘅水平。</p>';
+    h += '<p style="font-size:14px">未有可對照的 PB — 在下面輸入你的最佳時間，我們即刻幫你對照百傑門檻與渣馬挑戰組達標線。還沒有 PB？去<a href="/match" style="color:var(--accent);font-weight:700">個人篩選</a>填寫你的水平。</p>';
   }
   // Entry form (structured PBs) — always available to add/correct.
   function tInputs(k) {
@@ -1651,7 +1651,7 @@ function renderPbGap() {
     return '<option value="' + i + '"' + (band === i ? ' selected' : '') + '>' + t + '</option>';
   }).join('');
   h += '<div class="fgrid" style="margin-top:14px">'
-    + '<div class="fitem"><label>組別</label><select id="pbg-sex"><option value="">揀組別</option><option value="male"' + (sex === 'male' ? ' selected' : '') + '>男子</option><option value="female"' + (sex === 'female' ? ' selected' : '') + '>女子</option></select></div>'
+    + '<div class="fitem"><label>組別</label><select id="pbg-sex"><option value="">選組別</option><option value="male"' + (sex === 'male' ? ' selected' : '') + '>男子</option><option value="female"' + (sex === 'female' ? ' selected' : '') + '>女子</option></select></div>'
     + '<div class="fitem"><label>年齡組別（比賽日歲數，渣馬挑戰組用）</label><select id="pbg-age">' + ageOpts + '</select></div></div>'
     + '<div class="fgrid" style="margin-top:10px">'
     + PB_DISTS.map(function (d) { return '<div class="fitem"><label>' + d.zh + ' PB（時／分／秒）</label>' + tInputs(d.k) + '</div>'; }).join('')
@@ -1811,8 +1811,8 @@ function renderPfHint() {
   if (!el || !MEMBER) return;
   var missing = 8 - pfFilledCount(loadProfile() || {});
   el.textContent = missing > 0
-    ? (EN ? 'Your profile has ' + missing + ' of 8 fields still empty — every field is optional.' : '個人檔案 8 項仲有 ' + missing + ' 項未填 — 填唔填都得，隨時返嚟補。')
-    : (EN ? 'Profile complete.' : '個人檔案填齊晒。');
+    ? (EN ? 'Your profile has ' + missing + ' of 8 fields still empty — every field is optional.' : '個人檔案 8 項還有 ' + missing + ' 項未填 — 填不填都可以，隨時回來補。')
+    : (EN ? 'Profile complete.' : '個人檔案已填齊。');
 }
 function fillAcctProfile() {
   if (!MEMBER || !document.getElementById('pf-save')) return;
@@ -1858,7 +1858,7 @@ function saveAcctProfile() {
   var rg = pfChipValues('pf-regions'); if (rg.length) cur.regions = rg; else delete cur.regions;
   cur.emailReminders = !!document.getElementById('pf-emailrem').checked;
   saveProfile(cur);
-  acctMsg('pf-msg', EN ? 'Saved.' : '儲存咗。');
+  acctMsg('pf-msg', EN ? 'Saved.' : '已儲存。');
   renderPfHint();
   renderPbGap();
 }
@@ -1884,7 +1884,7 @@ function wireRunningClass() {
     var missing = [];
     var email = rcVal('rc-email');
     if (!email) missing.push(EN ? 'email' : '電郵');
-    else if (!emailOk(email)) { acctMsg('rc-out', EN ? 'That email format looks wrong — please check it.' : '電郵格式唔啱，再檢查吓。'); return; }
+    else if (!emailOk(email)) { acctMsg('rc-out', EN ? 'That email format looks wrong — please check it.' : '電郵格式不正確，請再檢查。'); return; }
     if (!rcVal('rc-phone')) missing.push(EN ? 'phone (WhatsApp)' : '聯絡電話（WhatsApp）');
     if (!rcVal('rc-english_name')) missing.push(EN ? 'full name (English)' : '英文全名');
     if (!rcVal('rc-gender')) missing.push(EN ? 'gender' : '性別');
@@ -1894,7 +1894,7 @@ function wireRunningClass() {
     if (!rcVal('rc-target_race')) missing.push(EN ? 'target overseas race' : '目標海外賽事及項目');
     if (!exp.length) missing.push(EN ? 'races you have done' : '曾參與比賽');
     if (missing.length) {
-      acctMsg('rc-out', (EN ? 'Still missing: ' : '仲未填好：') + missing.join(EN ? ', ' : '、'));
+      acctMsg('rc-out', (EN ? 'Still missing: ' : '尚未填好：') + missing.join(EN ? ', ' : '、'));
       return;
     }
     var payload = {
@@ -1944,7 +1944,7 @@ function wireRunningClass() {
         o.innerHTML = '';
         o.appendChild(document.createTextNode(EN
           ? 'The submission did not go through — please register directly on WhatsApp 6796 0300 instead: '
-          : '提交唔成功 — 請直接用 WhatsApp 6796 0300 登記：'));
+          : '提交不成功 — 請直接用 WhatsApp 6796 0300 登記：'));
         var a = document.createElement('a');
         a.href = 'https://wa.me/85267960300';
         a.target = '_blank'; a.rel = 'noopener';
@@ -1974,26 +1974,26 @@ function wireAccountPage() {
     var email = document.getElementById('rg-email').value.trim();
     var pw = document.getElementById('rg-pass').value;
     var name = document.getElementById('rg-name').value.trim();
-    if (!email) { acctMsg('rg-out', EN ? 'Enter your email first.' : '填電郵先啦。'); return; }
+    if (!email) { acctMsg('rg-out', EN ? 'Enter your email first.' : '請先填電郵。'); return; }
     if (pw.length < 8) { acctMsg('rg-out', EN ? 'Password needs at least 8 characters.' : '密碼最少 8 個字。'); return; }
     rb.disabled = true;
     post('/api/auth/register', { email: email, password: pw, name: name }).then(function (d) {
       rb.disabled = false;
       if (d.error) { acctMsg('rg-out', d.error); return; }
       afterAuth(d);
-    }).catch(function () { rb.disabled = false; acctMsg('rg-out', EN ? 'Connection problem — please try again.' : '連線出咗問題，請再試。'); });
+    }).catch(function () { rb.disabled = false; acctMsg('rg-out', EN ? 'Connection problem — please try again.' : '連線出了問題，請再試。'); });
   };
   var lb = document.getElementById('li-btn');
   if (lb) lb.onclick = function () {
     var email = document.getElementById('li-email').value.trim();
     var pw = document.getElementById('li-pass').value;
-    if (!email || !pw) { acctMsg('li-out', EN ? 'Enter your email and password.' : '填埋電郵同密碼先啦。'); return; }
+    if (!email || !pw) { acctMsg('li-out', EN ? 'Enter your email and password.' : '請先填寫電郵與密碼。'); return; }
     lb.disabled = true;
     post('/api/auth/login', { email: email, password: pw }).then(function (d) {
       lb.disabled = false;
       if (d.error) { acctMsg('li-out', d.error); return; }
       afterAuth(d);
-    }).catch(function () { lb.disabled = false; acctMsg('li-out', EN ? 'Connection problem — please try again.' : '連線出咗問題，請再試。'); });
+    }).catch(function () { lb.disabled = false; acctMsg('li-out', EN ? 'Connection problem — please try again.' : '連線出了問題，請再試。'); });
   };
   var lo = document.getElementById('lo-btn');
   if (lo) lo.onclick = function () {
@@ -2003,9 +2003,9 @@ function wireAccountPage() {
   if (nb) nb.onclick = function () {
     var v = document.getElementById('acct-name').value.trim();
     post('/api/auth/name', { name: v }).then(function (d) {
-      if (d && d.user) { MEMBER = d.user; renderAcctBar(); acctMsg('acct-msg', EN ? 'Saved.' : '儲存咗。'); }
+      if (d && d.user) { MEMBER = d.user; renderAcctBar(); acctMsg('acct-msg', EN ? 'Saved.' : '已儲存。'); }
       else if (d && d.error) acctMsg('acct-msg', d.error);
-    }).catch(function () { acctMsg('acct-msg', EN ? 'Connection problem — please try again.' : '連線出咗問題，請再試。'); });
+    }).catch(function () { acctMsg('acct-msg', EN ? 'Connection problem — please try again.' : '連線出了問題，請再試。'); });
   };
   document.querySelectorAll('.pf-chip').forEach(function (c) {
     c.addEventListener('click', function () { c.classList.toggle('on'); });
@@ -2042,8 +2042,8 @@ function profileSummary(p) {
   if (p.budget) bits.push('預算：' + p.budget);
   if (p.region && p.region !== 'any') bits.push('地區：' + (REGION_ZH[p.region] || p.region));
   if (p.target) bits.push('目標：' + p.target);
-  if (p.coach === 'yes') bits.push('想搵教練／跑班' + (p.coachArea ? '（' + p.coachArea + '）' : ''));
-  return '我哋記低咗你嘅資料：' + bits.join(' · ');
+  if (p.coach === 'yes') bits.push('想找教練／跑班' + (p.coachArea ? '（' + p.coachArea + '）' : ''));
+  return '我們記錄了你的資料：' + bits.join(' · ');
 }
 function profilePayload(p) {
   return {
@@ -2062,16 +2062,16 @@ function profilePayload(p) {
 }
 function runProfileMatch(p) {
   var el = document.getElementById('p-answer');
-  el.style.display = 'block'; el.textContent = '幫你對照緊啱你而家狀態嘅比賽，等一陣…';
+  el.style.display = 'block'; el.textContent = '正在為你對照適合你現在狀態的比賽，請稍候…';
   post('/api/match', profilePayload(p)).then(function (d) { showAnswer(el, d); renderMatchShare(p, d); })
-    .catch(function () { el.textContent = '連線出咗問題，請再試。'; });
+    .catch(function () { el.textContent = '連線出了問題，請再試。'; });
 }
 function renderMatchShare(p, d) {
   var host = document.getElementById('p-share');
   if (!host) return;
   if (!d || !d.races || !d.races.length) { host.innerHTML = ''; return; }
   LAST_MATCH_SHARE = { p: p, keys: d.races.slice(0, 5) };
-  host.innerHTML = '<div style="margin-top:12px"><button class="btn btn-ink" id="p-share-btn">分享我嘅推介卡</button></div>';
+  host.innerHTML = '<div style="margin-top:12px"><button class="btn btn-ink" id="p-share-btn">分享我的推介卡</button></div>';
   document.getElementById('p-share-btn').onclick = shareMatchCard;
 }
 function shareMatchCard() {
@@ -2083,9 +2083,9 @@ function shareMatchCard() {
   x.fillStyle = '#10130e'; x.fillRect(0, 0, 1200, 630);
   x.fillStyle = '#d92323'; x.fillRect(0, 0, 1200, 10);
   x.fillStyle = '#f5f7f1'; x.font = '900 64px Archivo, sans-serif'; x.fillText('ALLEZ.', 56, 100);
-  x.font = '700 34px sans-serif'; x.fillText('個人篩選 — 啱我嘅比賽', 56, 162);
+  x.font = '700 34px sans-serif'; x.fillText('個人篩選 — 適合我的比賽', 56, 162);
   x.font = '400 25px sans-serif'; x.fillStyle = '#c9cdc2';
-  var sum = profileSummary(p).replace('我哋記低咗你嘅資料：', '');
+  var sum = profileSummary(p).replace('我們記錄了你的資料：', '');
   if (sum.length > 44) sum = sum.slice(0, 44) + '…';
   x.fillText(sum, 56, 206);
   var y = 292;
@@ -2101,7 +2101,7 @@ function shareMatchCard() {
   x.fillStyle = '#ff6b64'; x.font = '700 26px Archivo, sans-serif';
   x.fillText('allez-kc43.onrender.com/match', 56, 592);
   var done = function (blob) {
-    var text = 'ALLEZ 個人篩選幫我揀咗呢幾場，你都試吓：';
+    var text = 'ALLEZ 個人篩選幫我選了這幾場，你也試試：';
     var url = location.origin + '/match';
     if (blob && navigator.canShare) {
       var file = new File([blob], 'allez-match.png', { type: 'image/png' });
@@ -2161,7 +2161,7 @@ function refreshProfileUI() {
 }
 function showAnswer(el, data) {
   el.style.display = 'block';
-  el.innerHTML = data && data.answer ? fmtAnswer(data.answer) : '出咗啲問題：' + esc((data && data.error) || '未知錯誤');
+  el.innerHTML = data && data.answer ? fmtAnswer(data.answer) : '出了問題：' + esc((data && data.error) || '未知錯誤');
 }
 function wireAiButton(btnId, ansId, build) {
   var btn0 = document.getElementById(btnId);
@@ -2170,10 +2170,10 @@ function wireAiButton(btnId, ansId, build) {
     var el = document.getElementById(ansId);
     var payload = build();
     if (payload === null) return;
-    el.style.display = 'block'; el.textContent = '幫你搵緊，等一陣…';
+    el.style.display = 'block'; el.textContent = '正在為你搜尋，請稍候…';
     this.disabled = true; var btn = this;
     post(payload.path, payload.body).then(function (d) { showAnswer(el, d); btn.disabled = false; })
-      .catch(function () { el.textContent = '連線出咗問題，請再試。'; btn.disabled = false; });
+      .catch(function () { el.textContent = '連線出了問題，請再試。'; btn.disabled = false; });
   });
 }
 
@@ -2436,7 +2436,7 @@ function init(data) {
   });
   wireAiButton('chat-btn', 'chat-answer', function () {
     var q = document.getElementById('chat-q').value.trim();
-    if (!q) { alert('請先打你嘅問題'); return null; }
+    if (!q) { alert('請先輸入你的問題'); return null; }
     return { path: '/api/chat', body: { question: q } };
   });
   wireAiButton('cmp-btn', 'cmp-answer', function () {
@@ -2464,11 +2464,11 @@ function init(data) {
     var m = document.getElementById('p-more');
     var open = m.style.display !== 'block';
     m.style.display = open ? 'block' : 'none';
-    this.textContent = open ? '收起 ▴' : '加多幾樣，推介更準（可跳過）▾';
+    this.textContent = open ? '收起 ▴' : '多填幾項，推介更準（可跳過）▾';
   });
   document.getElementById('p-btn').addEventListener('click', function () {
     var level = document.getElementById('p-level').value.trim();
-    if (P_EXP === 'pb' && !level) { alert('請填你嘅 PB／水平，或者揀「未跑過／唔知」'); return; }
+    if (P_EXP === 'pb' && !level) { alert('請填你的 PB／水平，或者選「未跑過／不知道」'); return; }
     var prev = loadProfile() || {};
     var p = {
       sport: document.getElementById('p-sport').value,
@@ -2520,7 +2520,7 @@ function init(data) {
     var ans = document.getElementById('p-answer');
     ans.style.display = 'none'; ans.innerHTML = '';
     refreshProfileUI();
-    alert('已經清除晒你存喺呢部裝置嘅資料。');
+    alert('已清除你存在這部裝置的全部資料。');
   });
     var existingProfile = loadProfile();
     if (existingProfile) { fillProfileForm(existingProfile); prefillMatchForm(existingProfile); }
@@ -2572,7 +2572,7 @@ function init(data) {
         skCard.innerHTML = card(skRace);
         var skRemind = document.getElementById('schkm-remind');
         if (skRemind) {
-          if (reminderDone('schkm-2027')) skRemind.innerHTML = '<p style="font-size:14px">你已經登記咗渣馬提醒 — 有下屆報名消息，我哋會提你。</p>';
+          if (reminderDone('schkm-2027')) skRemind.innerHTML = '<p style="font-size:14px">你已經登記了渣馬提醒 — 有下屆報名消息，我們會通知你。</p>';
           else skRemind.innerHTML = reminderBox('schkm-2027', 'want');
         }
         bindCardButtons();
@@ -2649,12 +2649,12 @@ function renderCalendar() {
     document.getElementById('cal-next').onclick = function () { CAL.m++; if (CAL.m > 11) { CAL.m = 0; CAL.y++; } renderCalendar(); };
     var inv = document.getElementById('cal-invite');
     if (prof && (prof.sport || prof.level || prof.goal || prof.budget)) {
-      inv.innerHTML = '按你嘅個人檔案，高亮嗰啲係啱你嘅賽事。<a href="/match" style="color:var(--accent);font-weight:700">改檔案 →</a>';
+      inv.innerHTML = '按你的個人檔案，高亮的是適合你的賽事。<a href="/match" style="color:var(--accent);font-weight:700">改檔案 →</a>';
       post('/api/match', profilePayload(prof)).then(function (d) {
         if (d && d.races) { d.races.forEach(function (k) { CAL.matchKeys[k] = 1; }); CAL.matchLoaded = true; renderCalendar(); }
       }).catch(function () {});
     } else {
-      inv.innerHTML = '填低 3 樣個人資料，啱你嘅賽事會喺日曆亮起。<a href="/match" style="color:var(--accent);font-weight:700">去填 →</a>';
+      inv.innerHTML = '填寫 3 項個人資料，適合你的賽事會在日曆亮起。<a href="/match" style="color:var(--accent);font-weight:700">去填 →</a>';
     }
   }
   var swb = document.querySelectorAll('[data-calsport]');
@@ -2700,7 +2700,7 @@ function calShowDay(key) {
   var dls = RACES.filter(function (r) { return calSportMatch(r) && r.entryDeadline === key && r.entryStatus !== 'closed' && r.startDate !== key; });
   var p = key.split('-');
   var head = Number(p[1]) + '月' + Number(p[2]) + '日';
-  if (!rs.length && !dls.length) { box.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + head + ' — 冇賽事。</p>'; return; }
+  if (!rs.length && !dls.length) { box.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + head + ' — 沒有賽事。</p>'; return; }
   var rows = rs.map(function (r) {
     return '<a class="first-row" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">' + esc(calDistLabel(r)) + (r.venue ? ' · ' + esc(r.venue) : '') + '</div></div>' + statusBadge(r) + '</a>';
   }).join('');
@@ -2723,7 +2723,7 @@ function rkRenderRankings() {
   rkRenderSports();
   var body = document.getElementById('rk-body');
   var boards = (RK && RK.boards ? RK.boards : []).filter(function (b) { return b.sport === RK_SPORT; });
-  if (!boards.length) { body.innerHTML = '<p style="color:var(--dim);font-size:13.5px">呢個運動暫時未有榜單連結。</p>'; return; }
+  if (!boards.length) { body.innerHTML = '<p style="color:var(--dim);font-size:13.5px">這個運動暫時未有榜單連結。</p>'; return; }
   var found = false;
   boards.forEach(function (b) { if (b.id === RK_BOARD) found = true; });
   if (!found) RK_BOARD = boards[0].id;
@@ -2737,7 +2737,7 @@ function rkRenderRankings() {
   if (board.attribution) html += '<div class="rk-attr">' + esc(board.attribution) + '</div>';
   if (board.linkOnly) {
     var links = (board.links && board.links.length) ? board.links : [{ label: board.sourceName, url: board.sourceUrl }];
-    html += links.map(function (l) { return '<a class="rk-linkcard" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="t">' + esc(l.label) + '</span><br><span class="go">去官方來源睇 →</span></a>'; }).join('');
+    html += links.map(function (l) { return '<a class="rk-linkcard" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="t">' + esc(l.label) + '</span><br><span class="go">去官方來源查看 →</span></a>'; }).join('');
   } else {
     var evs = board.events || [];
     var evNames = [];
@@ -2771,7 +2771,7 @@ if (document.getElementById('rk-body')) fetch('/api/rankings').then(function (r)
   rkRenderRankings();
 }).catch(function () {
   var rb = document.getElementById('rk-body');
-  if (rb) rb.innerHTML = '<p style="color:var(--dim);font-size:13.5px">榜單暫時載入唔到，請遲啲再試。</p>';
+  if (rb) rb.innerHTML = '<p style="color:var(--dim);font-size:13.5px">榜單暫時無法載入，請稍後再試。</p>';
 });
 // count a rankings view once per page load, when the section scrolls into view
 try {
@@ -2785,7 +2785,7 @@ try {
 } catch (e) {}`;
 const NAV = [
   ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/leagues', '聯賽', 'Leagues', 'leagues'], ['/packages', '套票', 'Packages', 'packages'], ['/beginner', '新手', 'First race', 'beginner'],
-  ['/match', '幫我揀', 'Race Finder', 'match'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
+  ['/match', '幫我選', 'Race Finder', 'match'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
   ['/column', '專欄', 'Column', 'column'], ['/my', '我的清單', 'My List', 'my']
 ];
 // Phone-first navigation: 4 core sections live in the fixed bottom tab
@@ -2795,7 +2795,7 @@ const TABS = [
   ['/leagues', '聯賽', 'Leagues', 'leagues'], ['/my', '我的清單', 'My List', 'my']
 ];
 const MORE = [
-  ['/running-class', '跑班', 'Running Class', 'running-class'], ['/packages', '套票', 'Packages', 'packages'], ['/match', '幫我揀', 'Race Finder', 'match'],
+  ['/running-class', '跑班', 'Running Class', 'running-class'], ['/packages', '套票', 'Packages', 'packages'], ['/match', '幫我選', 'Race Finder', 'match'],
   ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
   ['/column', '專欄', 'Column', 'column'], ['/beginner', '新手', 'First race', 'beginner']
 ];
@@ -2830,10 +2830,10 @@ function head(title, page, lang, o) {
   o = o || {};
   const desc = o.desc || (en
     ? 'ALLEZ — a worldwide race calendar: races, entry deadlines, how to enter and runner reviews, all in one place.'
-    : 'ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法同參賽後感，一站睇晒。');
+    : 'ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法與參賽後感，一站盡覽。');
   const ogDesc = o.ogDesc || (en
     ? 'Races worldwide, in one place: deadline countdowns, entry guides and runner reviews.'
-    : '全世界比賽，一站睇晒：截止倒數、報名教學、參賽後感。');
+    : '全世界比賽，一站盡覽：截止倒數、報名教學、參賽後感。');
   const ogImage = o.ogImage || 'https://allez-kc43.onrender.com/og.svg';
   return '<!DOCTYPE html>\n<html lang="' + (en ? 'en' : 'zh-Hant') + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + title + '</title>\n'
     + '<meta name="description" content="' + desc + '">\n'
@@ -2850,11 +2850,11 @@ const FOOTER = `  <footer>
       <div>
         <div class="wm fd">ALLEZ<span style="color:var(--accent)">.</span></div>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽日曆。</div>
-        <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">睇合作方案 →</a></div>
-        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">資料點樣核實、錯咗點處理：<a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">我哋點核實資料・更正記錄 →</a></div>
-        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">去海外比賽，名額連酒店一齊搞掂：<a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">海外賽事套票 →</a></div>
+        <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">看合作方案 →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">資料如何核實、出錯如何處理：<a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">我們如何核實資料・更正記錄 →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">去海外比賽，名額連酒店一起辦妥：<a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">海外賽事套票 →</a></div>
       </div>
-      <div class="src">資料嚟自各賽事主辦單位官方頁面；日期、費用同名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用嘅港幣數字係估算，實際收費以付款時為準。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>
+      <div class="src">資料來自各賽事主辦單位官方頁面；日期、費用與名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用的港幣數字是估算，實際收費以付款時為準。排名與賽事資料引述自各官方及公開來源，版權屬原站所有，我們只做整理與連結，並不是官方來源。© 2026 ALLEZ。</div>
     </div>
   </footer>`;
 const FOOTER_EN = `  <footer>
@@ -2892,7 +2892,7 @@ function calcPanel(lang) {
 // 「差幾多」calculator panel — shared by /rankings and the /schkm hub
 // (single source; calcRun() + wiring live in the client script above).
 const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>差幾多先入到榜？</strong> 入 PB、揀目標，即刻計。</p>
+      <p style="font-size:15px"><strong>差多少才能入榜？</strong> 輸入 PB、選目標，即刻計算。</p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>距離</label><select id="calc-dist"><option value="marathon">全馬</option><option value="half">半馬</option><option value="10k">10K</option></select></div>
         <div class="fitem"><label>組別</label><select id="calc-sex"><option value="male">男子</option><option value="female">女子</option></select></div>
@@ -2900,12 +2900,12 @@ const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:
         <div class="fitem" id="calc-age-wrap" style="display:none"><label>年齡組別（比賽日歲數）</label><select id="calc-age"><option value="0">34 歲或以下</option><option value="1">35–39 歲</option><option value="2">40–44 歲</option><option value="3">45–49 歲</option><option value="4">50–54 歲</option><option value="5">55–59 歲</option><option value="6">60–64 歲</option><option value="7">65–69 歲</option><option value="8">70 歲或以上</option></select></div>
       </div>
       <div class="fgrid" style="margin-top:10px">
-        <div class="fitem"><label>你嘅 PB（時／分／秒）</label><div class="timerow"><input id="calc-pb-h" type="number" min="0" max="99" placeholder="時"><input id="calc-pb-m" type="number" min="0" max="59" placeholder="分"><input id="calc-pb-s" type="number" min="0" max="59" placeholder="秒"></div></div>
+        <div class="fitem"><label>你的 PB（時／分／秒）</label><div class="timerow"><input id="calc-pb-h" type="number" min="0" max="99" placeholder="時"><input id="calc-pb-m" type="number" min="0" max="59" placeholder="分"><input id="calc-pb-s" type="number" min="0" max="59" placeholder="秒"></div></div>
         <div class="fitem" id="calc-custom-wrap" style="display:none"><label>自訂目標（時／分／秒）</label><div class="timerow"><input id="calc-t-h" type="number" min="0" max="99" placeholder="時"><input id="calc-t-m" type="number" min="0" max="59" placeholder="分"><input id="calc-t-s" type="number" min="0" max="59" placeholder="秒"></div></div>
       </div>
-      <div style="margin-top:12px"><button type="button" class="btn btn-red" id="calc-btn">計吓差幾多</button></div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-red" id="calc-btn">計算差多少</button></div>
       <div class="answer" id="calc-out" style="display:none"></div>
-      <p class="p-note">百傑門檻係民間整理「香港長跑百傑」嘅入榜門檻（來源：hktop100.run）。渣馬挑戰組達標時間嚟自《渣打香港馬拉松 2027 條款及細則》：要喺 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，喺大會／世界田聯／AIMS 認可賽事以個人完成時間（Net Time）做到；半馬挑戰組另有比賽時限換算安排，一切以官方條款為準。</p>
+      <p class="p-note">百傑門檻是民間整理「香港長跑百傑」的入榜門檻（來源：hktop100.run）。渣馬挑戰組達標時間來自《渣打香港馬拉松 2027 條款及細則》：要在 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，於大會／世界田聯／AIMS 認可賽事以個人完成時間（Net Time）做到；半馬挑戰組另有比賽時限換算安排，一切以官方條款為準。</p>
     </div>`;
 function page(o) {
   const lang = o.lang === 'en' ? 'en' : 'zh';
@@ -2962,37 +2962,37 @@ const EN_SUBS = [
   ["'日期待公佈'", "'Date TBA'"],
   ["賽期<br>待公佈", "Date<br>TBA"],
   ["待公佈", "TBA"],
-  ["return '<span class=\"dlchip dl-warn\">仲有 ' + d + ' 日截止</span>';",
+  ["return '<span class=\"dlchip dl-warn\">還有 ' + d + ' 日截止</span>';",
    "return '<span class=\"dlchip dl-warn\">Closes in ' + d + (d === 1 ? ' day' : ' days') + '</span>';"],
   ["今個月截止 · '", "Closes this month · '"],
   ["'<span class=\"dlchip\">截止 '", "'<span class=\"dlchip\">Deadline '"],
   ["' · 截止 '", "' · deadline '"],
-  ["'（仲有 ' + dleft + ' 日）'", "' (' + dleft + ' days left)'"],
+  ["'（還有 ' + dleft + ' 日）'", "' (' + dleft + ' days left)'"],
   // card chrome
-  ["'<span class=\"badge b-ok\">你報咗</span>'", "'<span class=\"badge b-ok\">You entered</span>'"],
-  ["'<span class=\"badge b-tbc\">我想報</span>'", "'<span class=\"badge b-tbc\">On my list</span>'"],
-  ["· 你報咗，仲有 ' + dd + ' 日</span>", "· You entered — ' + dd + ' days to go</span>"],
+  ["'<span class=\"badge b-ok\">你已報名</span>'", "'<span class=\"badge b-ok\">You entered</span>'"],
+  ["'<span class=\"badge b-tbc\">我想報名</span>'", "'<span class=\"badge b-tbc\">On my list</span>'"],
+  ["· 你已報名，還有 ' + dd + ' 日</span>", "· You entered — ' + dd + ' days to go</span>"],
   ["· ' + dd + ' 日後</span>", "· in ' + dd + ' days</span>"],
   ["· 今日</span>", "· Today</span>"],
-  ["'<button class=\"btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '\" data-want=\"' + key + '\">' + (wantOn ? '✓ 我想報' : '我想報') + '</button>'",
+  ["'<button class=\"btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '\" data-want=\"' + key + '\">' + (wantOn ? '✓ 我想報名' : '我想報名') + '</button>'",
    "'<button class=\"btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '\" data-want=\"' + key + '\">' + (wantOn ? '✓ Saved' : 'Save') + '</button>'"],
-  ["(wantOn ? '✓ 我想報' : '加入清單')", "(wantOn ? '✓ Saved' : 'Add to list')"],
-  ["(entOn ? '✓ 我報咗' : '我報咗')", "(entOn ? '✓ Entered' : 'I entered')"],
+  ["(wantOn ? '✓ 我想報名' : '加入清單')", "(wantOn ? '✓ Saved' : 'Add to list')"],
+  ["(entOn ? '✓ 已報名' : '已報名')", "(entOn ? '✓ Entered' : 'I entered')"],
   ["data-detail=\"' + key + '\">詳情</button>", "data-detail=\"' + key + '\">Details</button>"],
-  [">教我點報名</button>", ">How to enter</button>"],
-  ["data-asktoggle=\"' + key + '\">問吓我哋</button>", "data-asktoggle=\"' + key + '\">Ask us</button>"],
+  [">教我如何報名</button>", ">How to enter</button>"],
+  ["data-asktoggle=\"' + key + '\">問問我們</button>", "data-asktoggle=\"' + key + '\">Ask us</button>"],
   ["data-cmttoggle=\"' + key + '\">留言</button>", "data-cmttoggle=\"' + key + '\">Comments</button>"],
   ["data-share=\"' + key + '\">分享</button>", "data-share=\"' + key + '\">Share</button>"],
   [">渣馬專頁 →</a>", ">SCHKM page →</a>"],
   ["官方詳情 ↗", "Official details ↗"],
   [">去報名 ↗</a>", ">Enter now ↗</a>"],
   ["style=\"text-decoration:none\">去報名</a>", "style=\"text-decoration:none\">Enter now</a>"],
-  [">睇詳情</a>", ">Details</a>"],
+  [">看詳情</a>", ">Details</a>"],
   // field labels via field()
   ["function field(k, v, raw) { if (!v) return ''; return '<div class=\"field ' + (FIELD_CLS[k] || '') + '\"><span class=\"k\">' + k + '</span>",
    "function field(k, v, raw) { if (!v) return ''; var LK = { '日期': 'Date', '地點': 'Venue', '主辦': 'Organiser', '組別': 'Categories', '費用': 'Entry fee', '報名': 'How to enter', '獎金': 'Prize money', '備註': 'Notes', '截止': 'Deadline', '上屆情況': 'Last edition', '認證': 'Certification', '達標': 'Qualifying', '爬升': 'Elevation gain', '氣溫': 'Weather' }; return '<div class=\"field ' + (FIELD_CLS[k] || '') + '\"><span class=\"k\">' + (EN ? (LK[k] || k) : k) + '</span>"],
   // detail / guide / sources
-  ["'<p>請去官方頁面睇報名詳情。</p>'", "'<p>See the official page for entry details.</p>'"],
+  ["'<p>請去官方頁面看報名詳情。</p>'", "'<p>See the official page for entry details.</p>'"],
   [">官方頁面 ↗</a>", ">Official page ↗</a>"],
   [">官方頁面 ' + (i + 1)", ">Official page ' + (i + 1)"],
   ["'來源：<a href=\"'", "'Source: <a href=\"'"],
@@ -3003,12 +3003,12 @@ const EN_SUBS = [
   [">深度資料</div>", ">In-depth</div>"],
   ["相片：", "Photo: "],
   // ask box
-  ["placeholder=\"問吓呢場比賽（例如：外國人報唔報到？）\"", "placeholder=\"Ask about this race (e.g. can overseas runners enter?)\""],
-  ["data-ask=\"' + key + '\">問吓</button>", "data-ask=\"' + key + '\">Ask</button>"],
-  ["幫你搵緊，等一陣…", "Working on it — one moment…"],
-  ["出咗啲問題：", "Something went wrong: "],
+  ["placeholder=\"問問這場比賽（例如：外國人能報名嗎？）\"", "placeholder=\"Ask about this race (e.g. can overseas runners enter?)\""],
+  ["data-ask=\"' + key + '\">問問</button>", "data-ask=\"' + key + '\">Ask</button>"],
+  ["正在為你搜尋，請稍候…", "Working on it — one moment…"],
+  ["出了問題：", "Something went wrong: "],
   ["未知錯誤", "unknown error"],
-  ["連線出咗問題，請再試。", "Connection problem — please try again."],
+  ["連線出了問題，請再試。", "Connection problem — please try again."],
   // reviews
   ["<div class=\"cmt-title\">留言</div>",
    "<div class=\"cmt-title\">Comments</div><p class=\"p-note\" style=\"margin-bottom:8px\">Comments are written by local participants in Chinese.</p>"],
@@ -3046,15 +3046,15 @@ const EN_SUBS = [
   ["{ course: '場地', water: '補給', bags: '配套', transport: '交通' }", "{ course: 'Venue', water: 'Refreshments', bags: 'Support & facilities', transport: 'Transport' }"],
   ["placeholder=\"最辛苦的部分、安排如何、下年會否再參加 — 一句即可\"", "placeholder=\"The toughest part, the arrangements, whether you would take part again — one line is enough\""],
   [">加相（可選）<input", ">Add a photo (optional)<input"],
-  ["上載相片嘅話，我授權 ALLEZ 使用呢張相（唔剔就唔好加相）。", "If I upload a photo, I give ALLEZ permission to use it. (If you do not tick this, do not add a photo.)"],
-  ["留言會即時公開，唔使開戶口。講你嘅經歷就得；唔好人身攻擊、粗口或者貼連結，唔好貼個人資料。",
+  ["上載相片的話，我授權 ALLEZ 使用這張相（不勾選就不要加相）。", "If I upload a photo, I give ALLEZ permission to use it. (If you do not tick this, do not add a photo.)"],
+  ["留言會即時公開，不用開戶口。說你的經歷即可；不要人身攻擊、粗口或者貼連結，不要貼個人資料。",
    "Comments are published immediately, no account needed. Just share your experience; no personal attacks, profanity or links, and please do not post personal details."],
-  ["'寫低一句先啦。'", "'Write a line first.'"],
-  ["'上載咗相 — 剔埋授權格先刊登到，或者唔加相。'", "'You added a photo — tick the permission box to publish, or remove the photo.'"],
+  ["'請先寫下一句。'", "'Write a line first.'"],
+  ["'已上載相片 — 勾選授權格才能刊登，或者不要加相。'", "'You added a photo — tick the permission box to publish, or remove the photo.'"],
   ["'刊登緊…'", "'Posting…'"],
-  ["'多謝你嘅留言！'", "'Thanks for your comment!'"],
+  ["'多謝你的留言！'", "'Thanks for your comment!'"],
   ["'已加相 — 記得剔授權格。'", "'Photo added — remember to tick the permission box.'"],
-  ["'張相讀唔到，試另一張。'", "'That photo could not be read — try another.'"],
+  ["'這張相無法讀取，請試另一張。'", "'That photo could not be read — try another.'"],
   ["尚無人留言 — 參加過這場？留第一句。", "No comments yet — took part in this one? Leave the first line."],
   ["參加者評分 <span class=\"stars\">", "Participant rating <span class=\"stars\">"],
   [" / 5（' + d.ratingCount + ' 個評分）", " / 5 (' + d.ratingCount + ' ratings)"],
@@ -3062,14 +3062,14 @@ const EN_SUBS = [
   ["分項評分總覽</strong>：", "Category averages</strong>: "],
   ["'（' + s.count + ' 人評）'", "' (' + s.count + ' ratings)'"],
   ["參賽者相片 — 由上載者授權 ALLEZ 使用", "Participant photos — used with the uploaders\\' permission"],
-  ["alt=\"參賽者上載嘅相片\"", "alt=\"Photo uploaded by a participant\""],
-  ["留言暫時載入唔到，請遲啲再試。", "Comments could not be loaded — please try later."],
+  ["alt=\"參賽者上載的相片\"", "alt=\"Photo uploaded by a participant\""],
+  ["留言暫時無法載入，請稍後再試。", "Comments could not be loaded — please try later."],
   ["載入緊…", "Loading…"],
   // reminder box
   ["驚錯過截止？留 email，截止前 7 日同前 1 日提你。", "Do not miss the deadline — leave your email and we will remind you 7 days and 1 day before it."],
-  ["placeholder=\"你嘅 email\"", "placeholder=\"Your email\""],
+  ["placeholder=\"你的 email\"", "placeholder=\"Your email\""],
   [">提我</button>", ">Remind me</button>"],
-  ["'填 email 先啦。'", "'Enter your email first.'"],
+  ["'請先填 email。'", "'Enter your email first.'"],
   ["'記低緊…'", "'Saving…'"],
   ["'<div class=\"rt\">好，截止前 7 日同前 1 日提你。</div>'", "'<div class=\"rt\">Done — we will remind you 7 days and 1 day before the deadline.</div>'"],
   // toolbar / list
@@ -3080,15 +3080,15 @@ const EN_SUBS = [
   ["'全部賽事 — 最新消息以官方公佈為準。'", "'All races — check official announcements for the latest.'"],
   ["document.getElementById('tb-toggle-label').textContent = open ? '收起' : '展開';",
    "document.getElementById('tb-toggle-label').textContent = open ? 'Collapse' : 'Expand';"],
-  ["this.textContent = open ? '收起 ▴' : '加多幾樣，推介更準（可跳過）▾';",
+  ["this.textContent = open ? '收起 ▴' : '多填幾項，推介更準（可跳過）▾';",
    "this.textContent = open ? 'Show less ▴' : 'Add more for better matches (optional) ▾';"],
   // my list
-  ["'<p style=\"font-size:14px\">仲未記低賽事 — 㩒賽事卡上面嘅「加入清單」，或者入賽事頁㩒「我想報／我報咗」，就會記低喺呢度，幫你倒數同提你截止。</p>'",
+  ["'<p style=\"font-size:14px\">尚未記錄賽事 — 點按賽事卡上的「加入清單」，或者進入賽事頁點按「我想報名／已報名」，就會記錄在這裡，幫你倒數並提醒你截止。</p>'",
    "'<p style=\"font-size:14px\">Nothing saved yet — tap \"Add to list\" on a race card, or \"Want to enter / I entered\" on a race page, and it will be saved here with countdowns and deadline reminders.</p>'"],
-  [">編輯精選 — 㩒「加入清單」即刻加入清單</div>", ">Editor\\'s picks — tap \"Add to list\" to save</div>"],
-  ["去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>睇全部賽事。",
+  [">編輯精選 — 點按「加入清單」即刻加入清單</div>", ">Editor\\'s picks — tap \"Add to list\" to save</div>"],
+  ["去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>看全部賽事。",
    "See all races on the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a>."],
-  ["'<div class=\"mine-gt\">已報名 — 你嘅倒數</div>'", "'<div class=\"mine-gt\">Entered — your countdown</div>'"],
+  ["'<div class=\"mine-gt\">已報名 — 你的倒數</div>'", "'<div class=\"mine-gt\">Entered — your countdown</div>'"],
   ["(dd === 0 ? '今日' : '已完賽')", "(dd === 0 ? 'Today' : 'Finished')"],
   ["dd + '<small> 日後</small>'", "dd + '<small> days to go</small>'"],
   [">未分級</option>", ">No grade</option>"],
@@ -3097,28 +3097,28 @@ const EN_SUBS = [
   [">C 賽事</option>", ">C race</option>"],
   ["匯出行事曆（.ics）", "Export calendar (.ics)"],
   ["訂閱截止日曆", "Subscribe to deadline calendar"],
-  ["'<div class=\"mine-gt\" style=\"margin-top:16px\">我想報</div>'", "'<div class=\"mine-gt\" style=\"margin-top:16px\">Want to enter</div>'"],
+  ["'<div class=\"mine-gt\" style=\"margin-top:16px\">我想報名</div>'", "'<div class=\"mine-gt\" style=\"margin-top:16px\">Want to enter</div>'"],
   [">轉做已報名</button>", ">Mark as entered</button>"],
   [">移除</button>", ">Remove</button>"],
-  ["個人檔案記低咗。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">去個人篩選再揀過 →</a>",
+  ["個人檔案已記錄。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">去個人篩選重新選擇 →</a>",
    "Your profile is saved. <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Pick again in Race Finder →</a>"],
   // PB gap panel
   ["'<span style=\"color:var(--ok,#1a7f37);font-weight:800\">已達標</span>（快 ' + fmtTime(goal - pb) + '）'",
    "'<span style=\"color:var(--ok,#1a7f37);font-weight:800\">Qualified</span> (by ' + fmtTime(goal - pb) + ')'"],
-  ["'<span style=\"font-weight:800\">仲差 ' + fmtTime(pb - goal) + '</span>（每公里約快 ' + Math.round((pb - goal) / km) + ' 秒）'",
+  ["'<span style=\"font-weight:800\">還差 ' + fmtTime(pb - goal) + '</span>（每公里約快 ' + Math.round((pb - goal) / km) + ' 秒）'",
    "'<span style=\"font-weight:800\">' + fmtTime(pb - goal) + ' to go</span> (about ' + Math.round((pb - goal) / km) + ' sec/km faster)'"],
   ["達標時間 '", "Standard '"],
   ["' · 平均 '", "' · avg pace '"],
-  ["你嘅 PB '", "Your PB '"],
-  ["門檻來源同「差幾多」計數機一樣：百傑門檻（hktop100.run 整理）、渣馬挑戰組（《渣打香港馬拉松 2027 條款及細則》，按你嘅年齡組別）。",
+  ["你的 PB '", "Your PB '"],
+  ["門檻來源與「差多少」計數機一樣：百傑門檻（hktop100.run 整理）、渣馬挑戰組（《渣打香港馬拉松 2027 條款及細則》，按你的年齡組別）。",
    "Standards are the same as the gap calculator: the Top 100 thresholds (compiled by hktop100.run) and the SCHKM Challenge Group standards (Standard Chartered Hong Kong Marathon 2027 Terms & Conditions), for your age group."],
-  ["讀到你嘅 PB，但要埋性別（同渣馬挑戰組嘅年齡組別）先對照到 — 喺下面補返。",
+  ["讀到你的 PB，但還需要性別（與渣馬挑戰組的年齡組別）才能對照 — 在下面補上。",
    "We have your PB — add your group (and age group for the SCHKM standards) below to compare."],
-  ["未有可對照嘅 PB — 喺下面入返你嘅最佳時間，我哋即刻幫你對照百傑門檻同渣馬挑戰組達標線。未有 PB 住？去<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">個人篩選</a>填返你嘅水平。",
+  ["未有可對照的 PB — 在下面輸入你的最佳時間，我們即刻幫你對照百傑門檻與渣馬挑戰組達標線。還沒有 PB？去<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">個人篩選</a>填寫你的水平。",
    "No PB to compare yet — enter your best times below and we will check them against the Top 100 thresholds and the SCHKM Challenge Group standards. No PB yet? Tell us your level in <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Race Finder</a>."],
-  [">按你嘅 PB 對照</div>", ">Against your PB</div>"],
+  [">按你的 PB 對照</div>", ">Against your PB</div>"],
   ["<label>組別</label><select id=\"pbg-sex\">", "<label>Group</label><select id=\"pbg-sex\">"],
-  [">揀組別</option>", ">Choose</option>"],
+  [">選組別</option>", ">Choose</option>"],
   [">男子</option>", ">Men</option>"],
   [">女子</option>", ">Women</option>"],
   [">年齡組別（比賽日歲數，渣馬挑戰組用）</label>", ">Age group (age on race day, for SCHKM standards)</label>"],
@@ -3142,41 +3142,41 @@ const EN_SUBS = [
   // gap calculator output
   ["goalName = '香港長跑百傑入榜門檻';", "goalName = 'Hong Kong Top 100 qualifying threshold';"],
   ["goalName = '渣打馬拉松 2027 挑戰組達標時間';", "goalName = 'SCHKM 2027 Challenge Group qualifying time';"],
-  ["goalName = '你嘅自訂目標';", "goalName = 'Your custom target';"],
+  ["goalName = '你的自訂目標';", "goalName = 'Your custom target';"],
   ["var head = goalName + '（' + distName + '・' + (sex === 'male' ? '男子' : '女子') + '）：' + fmtTime(goal) + '，即係平均 ' + fmtPace(goal / km) + '。';",
    "var head = goalName + ' (' + distName + ' · ' + (sex === 'male' ? 'Men' : 'Women') + '): ' + fmtTime(goal) + ', average pace ' + fmtPace(goal / km) + '.';"],
-  ["out.textContent = '入返你嘅 PB 時間（同目標時間）先計到。';", "out.textContent = 'Enter your PB (and target time) to calculate.';"],
+  ["out.textContent = '輸入你的 PB 時間（與目標時間）才能計算。';", "out.textContent = 'Enter your PB (and target time) to calculate.';"],
   ["' 已經快過門檻 '", "' is already inside the standard by '"],
-  ["' — 達標喇，恭喜！下一步：睇吓有邊場認可賽事啱你再刷快啲。'", "' — you qualify. Next: find a recognised race and push it further.'"],
-  ["'，仲差 '", "', gap '"],
+  ["' — 達標了，恭喜！下一步：看看哪場認可賽事適合你再跑快一點。'", "' — you qualify. Next: find a recognised race and push it further.'"],
+  ["'，還差 '", "', gap '"],
   ["'，即係每公里要快約 '", "', about '"],
-  ["' 秒。唔使一次過追晒 — 逐季收窄，千里之行，始於足下。'", "' sec/km faster. No need to close it all at once — narrow it season by season.'"],
+  ["' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。'", "' sec/km faster. No need to close it all at once — narrow it season by season.'"],
   // beginner wizard
-  ["? '按你嘅答案，呢幾場最啱你而家試：' : ''", "? 'Based on your answers, these suit you best right now:' : ''"],
-  ["按你嘅答案，暫時未有完全啱嘅比賽 — 試吓改一改答案，或者去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>慢慢揀。",
+  ["? '按你的答案，這幾場最適合你現在試：' : ''", "? 'Based on your answers, these suit you best right now:' : ''"],
+  ["按你的答案，暫時未有完全適合的比賽 — 試著改一改答案，或者去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>慢慢選。",
    "No race fully matches your answers yet — try changing an answer, or browse the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a> at your own pace."],
-  ["暫時未有啱新手試嘅香港比賽，遲啲返嚟睇吓，或者去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>慢慢揀。",
+  ["暫時未有適合新手試的香港比賽，稍後回來看看，或者去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>慢慢選。",
    "No beginner-friendly Hong Kong races right now — check back later, or browse the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a> at your own pace."],
   // countdown
   ["' · 比賽日 '", "' · race day '"],
   ["<div class=\"u\">日後截止</div>", "<div class=\"u\">days left</div>"],
-  ["暫時冇已公布截止日期嘅賽事。", "No published entry deadlines right now."],
+  ["暫時沒有已公布截止日期的賽事。", "No published entry deadlines right now."],
   // calendar
-  ["'按你嘅個人檔案，高亮嗰啲係啱你嘅賽事。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">改檔案 →</a>'",
+  ["'按你的個人檔案，高亮的是適合你的賽事。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">改檔案 →</a>'",
    "'Based on your profile, the highlighted races suit you. <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Edit profile →</a>'"],
-  ["'填低 3 樣個人資料，啱你嘅賽事會喺日曆亮起。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">去填 →</a>'",
+  ["'填寫 3 項個人資料，適合你的賽事會在日曆亮起。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">去填 →</a>'",
    "'Add a few profile details and the races that suit you will light up here. <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Add details →</a>'"],
   ["title=\"報名截止\"", "title=\"Entry deadline\""],
-  [" — 冇賽事。", " — no races."],
+  [" — 沒有賽事。", " — no races."],
   [">報名截止日 · 比賽 '", ">Entry deadline · race day '"],
   // rankings
-  ["呢個運動暫時未有榜單連結。", "No leaderboard links for this sport yet."],
+  ["這個運動暫時未有榜單連結。", "No leaderboard links for this sport yet."],
   ["<span class=\"tb-label\">項目</span>", "<span class=\"tb-label\">Event</span>"],
   ["<span class=\"tb-label\">組別</span>", "<span class=\"tb-label\">Group</span>"],
   ["<th>名次</th><th>運動員</th><th>成績</th><th>日期 · 賽事 · 地點</th>", "<th>Rank</th><th>Athlete</th><th>Result</th><th>Date · Race · Venue</th>"],
-  [">去官方來源睇 →</span>", ">View at the official source →</span>"],
+  [">去官方來源查看 →</span>", ">View at the official source →</span>"],
   ["'<p class=\"rk-src\">來源：<a href=\"'", "'<p class=\"rk-src\">Source: <a href=\"'"],
-  ["榜單暫時載入唔到，請遲啲再試。", "Leaderboards could not be loaded — please try later."],
+  ["榜單暫時無法載入，請稍後再試。", "Leaderboards could not be loaded — please try later."],
   // profile / match client
   ["'運動不限'", "'Any sport'"],
   ["(p.goal || '未跑過')", "(p.goal || 'Never raced')"],
@@ -3184,28 +3184,28 @@ const EN_SUBS = [
   ["bits.push('預算：' + p.budget);", "bits.push('Budget: ' + p.budget);"],
   ["bits.push('地區：' + (REGION_ZH[p.region] || p.region));", "bits.push('Region: ' + (REGION_ZH[p.region] || p.region));"],
   ["bits.push('目標：' + p.target);", "bits.push('Goal: ' + p.target);"],
-  ["'想搵教練／跑班'", "'Wants a coach / running class'"],
-  ["'我哋記低咗你嘅資料：'", "'Your saved details: '"],
-  [".replace('我哋記低咗你嘅資料：', '')", ".replace('Your saved details: ', '')"],
-  ["'幫你對照緊啱你而家狀態嘅比賽，等一陣…'", "'Matching races to where you are right now — one moment…'"],
-  ["'個人篩選 — 啱我嘅比賽'", "'Race Finder — races that suit me'"],
-  ["'ALLEZ 個人篩選幫我揀咗呢幾場，你都試吓：'", "'ALLEZ Race Finder picked these races for me — try it:'"],
+  ["'想找教練／跑班'", "'Wants a coach / running class'"],
+  ["'我們記錄了你的資料：'", "'Your saved details: '"],
+  [".replace('我們記錄了你的資料：', '')", ".replace('Your saved details: ', '')"],
+  ["'正在為你對照適合你現在狀態的比賽，請稍候…'", "'Matching races to where you are right now — one moment…'"],
+  ["'個人篩選 — 適合我的比賽'", "'Race Finder — races that suit me'"],
+  ["'ALLEZ 個人篩選幫我選了這幾場，你也試試：'", "'ALLEZ Race Finder picked these races for me — try it:'"],
   ["title: 'ALLEZ 個人篩選'", "title: 'ALLEZ Race Finder'"],
   // misc
-  ["你已經登記咗渣馬提醒 — 有下屆報名消息，我哋會提你。", "You are signed up for SCHKM reminders — we will email you when entries for the next edition open."],
+  ["你已經登記了渣馬提醒 — 有下屆報名消息，我們會通知你。", "You are signed up for SCHKM reminders — we will email you when entries for the next edition open."],
   [">全部運動</button>", ">All sports</button>"],
   ["(r.startDate || '待定')", "(r.startDate || 'TBA')"],
   ["'賽事資料載入失敗，請重新整理頁面。'", "'Race data failed to load — please refresh the page.'"],
-  ["搵唔到呢場賽事。", "Race not found."],
-  ["? '仲報得切' :", "? 'entries still open' :"],
-  ["? '報名已經截止，睇定下屆' :", "? 'entries have closed — look to the next edition' :"],
+  ["找不到這場賽事。", "Race not found."],
+  ["? '還來得及報名' :", "? 'entries still open' :"],
+  ["? '報名已經截止，留意下屆' :", "? 'entries have closed — look to the next edition' :"],
   [": '報名詳情留意官方公布');", ": 'see official announcements for entry details');"],
-  ["'我睇中咗呢場比賽：'", "'I have my eye on this race: '"],
-  ["'）— ' + hook + '。一齊去？詳情喺 ALLEZ：'", "') — ' + hook + '. Join me? Details on ALLEZ:'"],
+  ["'我看中了這場比賽：'", "'I have my eye on this race: '"],
+  ["'）— ' + hook + '。一起去？詳情在 ALLEZ：'", "') — ' + hook + '. Join me? Details on ALLEZ:'"],
   ["'（' + when +", "'(' + when +"],
   ["'（比賽日）'", "' (race day)'"],
   ["'（報名截止）'", "' (entry deadline)'"],
-  ["暫時未有精選賽事，去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>睇全部。",
+  ["暫時未有精選賽事，去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>看全部。",
    "No featured races right now — see all on the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a>."],
   ["searchEl.value = '接力'; F.q = '接力';", "searchEl.value = 'relay'; F.q = 'relay';"]
 ];
