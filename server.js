@@ -64,7 +64,7 @@ const RACE_JSON_BY_KEY = new Map(RACES.map(r => { const s = JSON.stringify(r); r
 // agents are read or stored). Persisted to stats.json in the store dir
 // (DATA_DIR when set — see above — so counters survive redeploys).
 const STATS_FILE = storeFile('stats.json');
-const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe', 'member_register', 'member_login', 'view_running_class', 'submit_running_class'];
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe', 'member_register', 'member_login', 'view_running_class', 'submit_running_class', 'calc_to_profile'];
 let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, outbound: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));

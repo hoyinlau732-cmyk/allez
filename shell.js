@@ -1480,7 +1480,50 @@ function calcRun() {
   var head = goalName + '（' + distName + '・' + (sex === 'male' ? '男子' : '女子') + '）：' + fmtTime(goal) + '，即是平均 ' + fmtPace(goal / km) + '。';
   if (pb <= goal) out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + ' 已經快過門檻 ' + fmtTime(goal - pb) + ' — 達標了，恭喜！下一步：看看哪場認可賽事適合你再跑快一點。';
   else out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + '，還差 ' + fmtTime(pb - goal) + '，即是每公里要快約 ' + Math.round((pb - goal) / km) + ' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。';
+  var cbm = {};
+  if (dist === 'marathon') cbm.marathon = pb; else if (dist === 'half') cbm.half = pb; else if (dist === '10k') cbm['10k'] = pb;
+  calcBridgeOffer('calc-out', cbm);
 }
+
+/* ---------- calculator → profile bridge ----------
+   After a calculator result, offer (never push) to carry the times the
+   visitor just typed into their personal profile. The times wait in
+   localStorage under CALC_BRIDGE_KEY; /account picks them up, prefills
+   the matching PB fields (5K / 10K / half / marathon only) and lets the
+   member review and save through the normal profile save. Dismissing
+   the card silences it for the rest of the browser session. */
+var CALC_BRIDGE_KEY = 'allez-calc-bridge';
+var PF_FROM_CALC = false;
+function calcBridgeOffer(anchorId, pb) {
+  var keys = [];
+  if (pb) for (var k in pb) if (pb[k] > 0) keys.push(k);
+  if (!keys.length) return;
+  try { if (sessionStorage.getItem('allez-bridge-no')) return; } catch (e) {}
+  var anchor = document.getElementById(anchorId);
+  if (!anchor || !anchor.parentNode) return;
+  var old = document.getElementById('calc-bridge-card');
+  if (old && old.parentNode) old.parentNode.removeChild(old);
+  var card = document.createElement('div');
+  card.id = 'calc-bridge-card';
+  card.className = 'answer';
+  card.style.display = 'block';
+  card.style.marginTop = '12px';
+  card.innerHTML = '<p style="font-size:14.5px"><strong>將你輸入的時間存入個人履歷</strong></p>'
+    + '<p style="font-size:13.5px;color:var(--dim);margin-top:4px">存入後，你的清單與推薦會按這些時間計算。</p>'
+    + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-red" id="calc-bridge-go">存入履歷</button><button type="button" class="btn btn-line" id="calc-bridge-no">不用了</button></div>';
+  anchor.parentNode.insertBefore(card, anchor.nextSibling);
+  document.getElementById('calc-bridge-go').addEventListener('click', function () {
+    try { localStorage.setItem(CALC_BRIDGE_KEY, JSON.stringify({ pb: pb, ts: Date.now() })); } catch (e) {}
+    track('calc_to_profile');
+    location.href = '/account';
+  });
+  document.getElementById('calc-bridge-no').addEventListener('click', function () {
+    try { sessionStorage.setItem('allez-bridge-no', '1'); } catch (e) {}
+    card.style.display = 'none';
+  });
+}
+function loadCalcBridge() { try { var o = JSON.parse(localStorage.getItem(CALC_BRIDGE_KEY) || 'null'); return (o && o.pb && typeof o.pb === 'object') ? o : null; } catch (e) { return null; } }
+function clearCalcBridge() { try { localStorage.removeItem(CALC_BRIDGE_KEY); } catch (e) {} }
 
 /* ---------- HYROX podium standards + gap calculator + predictor ---------- */
 // Standards: official HYROX results (results.hyrox.com), 3rd-place finishers
@@ -1617,6 +1660,9 @@ function hxPredRun() {
     html += '<p style="margin-top:8px;font-size:13.5px">' + (EN ? 'Gap to the podium standard for your group: ' : '與你組別的頒獎台標準相差：') + '<strong>' + hxGapTxt(g) + '</strong></p>';
   }
   out.innerHTML = html;
+  var hpb = {};
+  if (dist === 5000) hpb['5k'] = t; else if (dist === 10000) hpb['10k'] = t;
+  calcBridgeOffer('hx-p-out', hpb);
 }
 
 /* ---------- 成績預測 predictor ---------- */
@@ -1772,6 +1818,10 @@ function predRunA() {
   }
   PRED_LAST = 'A';
   predRender(sex, inputs, null, null, 1, false);
+  var pbm = {};
+  var evMap = { e5000: '5k', e10000: '10k', ehm: 'half', emar: 'marathon' };
+  for (var pi = 0; pi < inputs.length; pi++) if (evMap[inputs[pi].k]) pbm[evMap[inputs[pi].k]] = inputs[pi].t;
+  calcBridgeOffer('pred-out', pbm);
 }
 function predRunB() {
   var sex = document.getElementById('pred-sex').value;
@@ -2182,6 +2232,25 @@ function fillAcctProfile() {
     if (m) m.value = v ? Math.floor((v % 3600) / 60) : '';
     if (s) s.value = v ? (v % 60) : '';
   });
+  var brg = loadCalcBridge();
+  if (brg) {
+    var brgApplied = false;
+    PF_PB_DISTS.forEach(function (d) {
+      var v = brg.pb[d] || 0;
+      if (v > 0) {
+        var bh = document.getElementById('pf-pb-' + d + '-h'), bm2 = document.getElementById('pf-pb-' + d + '-m'), bs = document.getElementById('pf-pb-' + d + '-s');
+        if (bh && bm2 && bs) {
+          bh.value = Math.floor(v / 3600); bm2.value = Math.floor((v % 3600) / 60); bs.value = v % 60;
+          brgApplied = true;
+        }
+      }
+    });
+    if (brgApplied) {
+      PF_FROM_CALC = true;
+      var fc = document.getElementById('pf-from-calc');
+      if (fc) { fc.style.display = 'block'; fc.textContent = EN ? 'The times below were carried over from the calculator — check them, then save.' : '以下時間由計算機帶入 — 核對後按儲存即可。'; }
+    }
+  }
   var ry = document.getElementById('pf-runyears'); if (ry) ry.value = p.runYears || '';
   pfSetChips('pf-dists', p.distPrefs || []);
   pfSetChips('pf-regions', p.regions || []);
@@ -2214,7 +2283,14 @@ function saveAcctProfile() {
   var rg = pfChipValues('pf-regions'); if (rg.length) cur.regions = rg; else delete cur.regions;
   cur.emailReminders = !!document.getElementById('pf-emailrem').checked;
   saveProfile(cur);
+  track('profile_completed');
   acctMsg('pf-msg', EN ? 'Saved.' : '已儲存。');
+  if (PF_FROM_CALC) {
+    clearCalcBridge();
+    PF_FROM_CALC = false;
+    var pnx = document.getElementById('pf-next');
+    if (pnx) { pnx.style.display = 'block'; pnx.innerHTML = '下一步：<a href="/match" style="color:var(--accent);font-weight:700">看你的個人推薦 →</a>'; }
+  }
   renderPfHint();
   renderPbGap();
 }
@@ -2372,6 +2448,16 @@ function wireAccountPage() {
   if (rp2) rp2.addEventListener('keydown', function (e) { if (e.key === 'Enter' && rb) rb.click(); });
   var lp2 = document.getElementById('li-pass');
   if (lp2) lp2.addEventListener('keydown', function (e) { if (e.key === 'Enter' && lb) lb.click(); });
+  // profile_started: the first genuine edit of any /account profile field
+  // in this page view (focus alone does not count — input/change/click do).
+  if (document.getElementById('pf-save')) {
+    var pfEls = document.querySelectorAll('#acct-in input, #acct-in select, #acct-in .pf-chip');
+    pfEls.forEach(function (el) {
+      el.addEventListener('input', markProfileStarted);
+      el.addEventListener('change', markProfileStarted);
+      el.addEventListener('click', markProfileStarted);
+    });
+  }
 }
 function memberBoot() {
   wireAccountPage();
@@ -3853,7 +3939,14 @@ const EN_SUBS = [
   ["'（報名截止）'", "' (entry deadline)'"],
   ["暫時未有精選賽事，去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>看全部。",
    "No featured races right now — see all on the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a>."],
-  ["searchEl.value = '接力'; F.q = '接力';", "searchEl.value = 'relay'; F.q = 'relay';"]
+  ["searchEl.value = '接力'; F.q = '接力';", "searchEl.value = 'relay'; F.q = 'relay';"],
+  // calculator → profile bridge
+  ["將你輸入的時間存入個人履歷", "Save these times to your profile"],
+  ["存入後，你的清單與推薦會按這些時間計算。", "Once saved, your list and recommendations use these times."],
+  ["id=\"calc-bridge-go\">存入履歷</button>", "id=\"calc-bridge-go\">Save to profile</button>"],
+  ["id=\"calc-bridge-no\">不用了</button>", "id=\"calc-bridge-no\">Not now</button>"],
+  ["以下時間由計算機帶入 — 核對後按儲存即可。", "The times below were carried over from the calculator — check them, then save."],
+  ["下一步：<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">看你的個人推薦 →</a>", "Next step: <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">See your personal recommendations →</a>"]
 ];
 
 function buildScript(lang) {

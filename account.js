@@ -49,6 +49,7 @@ function build(lang, nextRaw) {
     + '<div class="fgrid" style="margin-top:14px">'
     + pbRow(en, '5k', '5K') + pbRow(en, '10k', '10K') + pbRow(en, 'half', en ? 'Half marathon' : '半馬') + pbRow(en, 'marathon', en ? 'Marathon' : '全馬')
     + '</div>'
+    + '<div class="answer" id="pf-from-calc" style="display:none"></div>'
     + '<div class="fitem" style="margin-top:14px"><label>' + (en ? 'Distances you want to run' : '主要想跑的距離') + '</label><div style="display:flex;gap:8px;flex-wrap:wrap">'
     + chip('pf-dists', '5k', '5K') + chip('pf-dists', '10k', '10K') + chip('pf-dists', 'half', en ? 'Half marathon' : '半馬') + chip('pf-dists', 'full', en ? 'Marathon' : '全馬') + chip('pf-dists', 'trail', en ? 'Trail' : '越野')
     + '</div></div>'
@@ -61,6 +62,7 @@ function build(lang, nextRaw) {
       : '報名開放與截止的電郵提醒 — 功能準備中，開通之後才生效。') + '</p></div>'
     + '<div style="margin-top:14px"><button type="button" class="btn btn-red" id="pf-save">' + (en ? 'Save profile' : '儲存個人檔案') + '</button></div>'
     + '<div class="answer" id="pf-msg" style="display:none"></div>'
+    + '<div class="answer" id="pf-next" style="display:none"></div>'
     + '<div class="answer" id="acct-msg" style="display:none"></div>'
     + '</div>';
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + (en ? 'Member account' : '會員帳戶') + '</h2><span class="line"></span></div>'
