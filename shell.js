@@ -1480,6 +1480,223 @@ function calcRun() {
   else out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + '，還差 ' + fmtTime(pb - goal) + '，即是每公里要快約 ' + Math.round((pb - goal) / km) + ' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。';
 }
 
+/* ---------- 成績預測 predictor ---------- */
+// Model stack (research notes: track-predictor-research-2026-12-16):
+// WA Scoring Tables 2025 equivalence as backbone; Daniels-Gilbert VDOT
+// (1979 equations) for endurance cross-check; personal Riegel exponent
+// and Critical Speed when two inputs exist. Predictions are estimates.
+var PRED_EVENTS = [
+  { k: 'e400', zh: '400 米', en: '400m', d: 400 },
+  { k: 'e800', zh: '800 米', en: '800m', d: 800 },
+  { k: 'e1500', zh: '1500 米', en: '1500m', d: 1500 },
+  { k: 'e5000', zh: '5000 米', en: '5000m', d: 5000 },
+  { k: 'e10000', zh: '10000 米', en: '10,000m', d: 10000 },
+  { k: 'ehm', zh: '半馬拉松', en: 'Half marathon', d: 21097.5 },
+  { k: 'emar', zh: '馬拉松', en: 'Marathon', d: 42195 }
+];
+var PRED_WA = {
+  male: { e400: [1.021, 79], e800: [0.198, 182], e1500: [0.04066, 385], e5000: [0.002778, 1440], e10000: [0.000524, 3150], ehm: [0.0000947089, 7139.8], emar: [0.0000201035, 15299] },
+  female: { e400: [0.33498, 110], e800: [0.068807, 250], e1500: [0.0134, 540], e5000: [0.00080799, 2100], e10000: [0.0001712, 4500], ehm: [0.0000259627, 10797.3], emar: [0.00000538981, 23399.7] }
+};
+var PRED_WX = null;
+var PRED_LAST = null;
+function predEv(k) { for (var i = 0; i < PRED_EVENTS.length; i++) if (PRED_EVENTS[i].k === k) return PRED_EVENTS[i]; return null; }
+function predEvName(ev) { return EN ? ev.en : ev.zh; }
+function predIsEnd(ev) { return ev.d >= 1500; }
+function predPts(sex, k, t) { var c = PRED_WA[sex][k]; var x = c[1] - t; return x > 0 ? c[0] * x * x : 0; }
+function predInv(sex, k, p) { var c = PRED_WA[sex][k]; return c[1] - Math.sqrt(p / c[0]); }
+function predVO2(v) { return -4.60 + 0.182258 * v + 0.000104 * v * v; }
+function predFrac(tmin) { return 0.8 + 0.1894393 * Math.exp(-0.012778 * tmin) + 0.2989558 * Math.exp(-0.1932605 * tmin); }
+function predVDOT(d, tsec) { var tm = tsec / 60; return predVO2(d / tm) / predFrac(tm); }
+function predVDOTTime(d, V) { var lo = 60, hi = 30000, mid; for (var i = 0; i < 60; i++) { mid = (lo + hi) / 2; if (predVDOT(d, mid) < V) hi = mid; else lo = mid; } return (lo + hi) / 2; }
+function predGeo(arr) { var s = 0; for (var i = 0; i < arr.length; i++) s += Math.log(arr[i]); return Math.exp(s / arr.length); }
+function predWBGT(ta, rh) { var es = 6.105 * Math.exp(17.27 * ta / (237.7 + ta)); var e = rh / 100 * es; return 0.567 * ta + 0.393 * e + 3.94; }
+function predWxFor(tSec, ev, base) {
+  if (!PRED_WX) return null;
+  var wbgt = Math.min(predWBGT(PRED_WX.ta, PRED_WX.rh), 25);
+  var marT = base.emar || tSec;
+  var slope;
+  if (marT <= 8400) slope = 0.19; else if (marT >= 13500) slope = 0.64; else slope = 0.19 + 0.45 * (marT - 8400) / 5100;
+  var heatMar = Math.min(0.07, slope * Math.max(0, wbgt - 10) / 100);
+  var exposure = Math.max(0.1, Math.min(1, tSec / marT));
+  var heat = heatMar * exposure;
+  var v = ev.d / tSec;
+  var w = PRED_WX.wind / 3.6;
+  var dragShare = Math.min(0.09, Math.max(0.01, 0.075 * Math.pow(v / 5.8, 2)));
+  var windPen = Math.min(0.05, dragShare * Math.pow(w / v, 2));
+  var total = (1 + heat) * (1 + windPen) - 1;
+  return { t: tSec * (1 + total), pct: total * 100 };
+}
+function predCompute(sex, inputs, vdotOpt, csOpt, bandMult) {
+  var vd = [];
+  for (var i = 0; i < inputs.length; i++) { var e0 = predEv(inputs[i].k); if (predIsEnd(e0)) vd.push(predVDOT(e0.d, inputs[i].t)); }
+  if (vdotOpt) vd.push(vdotOpt);
+  var V = vd.length ? predGeo(vd) : null;
+  var cs = csOpt || null;
+  if (!cs && inputs.length === 2) {
+    var a = inputs[0], b = inputs[1];
+    var ea = predEv(a.k), eb = predEv(b.k);
+    var s1 = a.t < b.t ? { e: ea, t: a.t } : { e: eb, t: b.t };
+    var s2 = a.t < b.t ? { e: eb, t: b.t } : { e: ea, t: a.t };
+    if (s1.e.d >= 1500 && s2.e.d <= 10000 && s1.t >= 120 && s2.t <= 1800 && s2.t > s1.t * 1.4) {
+      var csv = (s2.e.d - s1.e.d) / (s2.t - s1.t);
+      var dp = s1.e.d - csv * s1.t;
+      if (csv > 2 && dp >= 50 && dp <= 400) cs = { cs: csv, dp: dp };
+    }
+  }
+  var rk = null, rkBase = null;
+  if (inputs.length === 2) {
+    var i1 = inputs[0], i2 = inputs[1];
+    var d1 = predEv(i1.k).d, d2 = predEv(i2.k).d;
+    if (d1 !== d2 && predIsEnd(predEv(i1.k)) && predIsEnd(predEv(i2.k))) {
+      var lo = d1 < d2 ? { d: d1, t: i1.t } : { d: d2, t: i2.t };
+      var hi2 = d1 < d2 ? { d: d2, t: i2.t } : { d: d1, t: i1.t };
+      rk = Math.log(hi2.t / lo.t) / Math.log(hi2.d / lo.d);
+      rk = Math.max(1.02, Math.min(1.15, rk));
+      rkBase = hi2;
+    }
+  }
+  var out = {};
+  for (var j = 0; j < PRED_EVENTS.length; j++) {
+    var ev = PRED_EVENTS[j];
+    var pool = [];
+    var isInput = false;
+    for (var m = 0; m < inputs.length; m++) {
+      if (inputs[m].k === ev.k) isInput = true;
+      pool.push(predInv(sex, ev.k, predPts(sex, inputs[m].k, inputs[m].t)));
+    }
+    if (predIsEnd(ev)) {
+      if (V) pool.push(predVDOTTime(ev.d, V));
+      if (rk && rkBase) pool.push(rkBase.t * Math.pow(ev.d / rkBase.d, rk));
+      if (cs && ev.d <= 10000) pool.push((ev.d - cs.dp) / cs.cs);
+    }
+    var t = predGeo(pool);
+    var nearest = 99, cross = true;
+    for (var n = 0; n < inputs.length; n++) {
+      var ie = predEv(inputs[n].k);
+      var lr = Math.abs(Math.log(ev.d / ie.d));
+      if (lr < nearest) nearest = lr;
+      if (predIsEnd(ie) === predIsEnd(ev)) cross = false;
+    }
+    var half = 1.2 + 3.0 * nearest + (cross ? 2 : 0);
+    if (half > 9) half = 9;
+    if (inputs.length === 2) half *= 0.8;
+    half *= bandMult;
+    if (half > 12) half = 12;
+    if (isInput) { for (var q = 0; q < inputs.length; q++) if (inputs[q].k === ev.k) t = inputs[q].t; half = 0; }
+    out[ev.k] = { t: t, half: half, isInput: isInput };
+  }
+  return out;
+}
+function predReadTime(p) {
+  function rd(x) { var v = parseFloat(document.getElementById(p + x).value || '0'); return isNaN(v) ? 0 : v; }
+  return rd('-h') * 3600 + rd('-m') * 60 + rd('-s');
+}
+function predRender(sex, inputs, vdotOpt, csOpt, bandMult, workout) {
+  var out = document.getElementById('pred-out');
+  var res = predCompute(sex, inputs, vdotOpt, csOpt, bandMult);
+  var base = {};
+  for (var i = 0; i < PRED_EVENTS.length; i++) base[PRED_EVENTS[i].k] = res[PRED_EVENTS[i].k].t;
+  var wxOn = !!PRED_WX;
+  var html = '<div class="rk-tablewrap" style="margin-top:4px"><table class="rk"><thead><tr><th>項目</th><th>預測時間</th><th>合理範圍</th><th>平均配速</th>' + (wxOn ? '<th>天氣調整後</th><th>天氣影響</th>' : '') + '</tr></thead><tbody>';
+  for (var j = 0; j < PRED_EVENTS.length; j++) {
+    var ev = PRED_EVENTS[j];
+    var r = res[ev.k];
+    html += '<tr><td style="font-weight:700">' + esc(predEvName(ev)) + (r.isInput ? ' <span style="color:var(--accent);font-size:12px">' + (workout ? '估算基準' : '你的成績') + '</span>' : '') + '</td>'
+      + '<td class="rk-res fd">' + fmtTime(r.t) + '</td>'
+      + '<td class="fd">' + (r.half > 0 ? fmtTime(r.t * (1 - r.half / 100)) + ' – ' + fmtTime(r.t * (1 + r.half / 100)) : '—') + '</td>'
+      + '<td class="fd">' + fmtPace(r.t / (ev.d / 1000)) + '</td>';
+    if (wxOn) {
+      if (ev.d >= 5000) {
+        var adj = predWxFor(r.t, ev, base);
+        html += '<td class="rk-res fd">' + fmtTime(adj.t) + '</td><td class="fd">+' + adj.pct.toFixed(1) + '%</td>';
+      } else { html += '<td>—</td><td>—</td>'; }
+    }
+    html += '</tr>';
+  }
+  html += '</tbody></table></div>';
+  if (wxOn) html += '<p style="margin-top:8px;font-size:13px">天氣調整按所選天氣計算：氣溫 ' + PRED_WX.ta + '°C、相對濕度 ' + PRED_WX.rh + '%、風速 ' + PRED_WX.wind + ' km/h。一般天氣下以上面「預測時間」為準。</p>';
+  out.innerHTML = html;
+  out.style.display = 'block';
+}
+function predFail(msg) { var out = document.getElementById('pred-out'); out.style.display = 'block'; out.textContent = msg; }
+function predRunA() {
+  var sex = document.getElementById('pred-sex').value;
+  var k1 = document.getElementById('pred-ev1').value;
+  var t1 = predReadTime('pred-t1');
+  if (!t1 || t1 <= 0) { predFail('先輸入你的成績時間。'); return; }
+  var inputs = [{ k: k1, t: t1 }];
+  if (document.getElementById('pred-second').style.display !== 'none') {
+    var k2 = document.getElementById('pred-ev2').value;
+    var t2 = predReadTime('pred-t2');
+    if (t2 > 0 && k2 !== k1) inputs.push({ k: k2, t: t2 });
+  }
+  PRED_LAST = 'A';
+  predRender(sex, inputs, null, null, 1, false);
+}
+function predRunB() {
+  var sex = document.getElementById('pred-sex').value;
+  var tpl = document.getElementById('pred-w-tpl').value;
+  function num(id) { var v = parseFloat(document.getElementById(id).value || '0'); return isNaN(v) ? 0 : v; }
+  if (tpl === 'test') {
+    var d3 = num('pred-w-d3'), d12 = num('pred-w-d12');
+    if (d3 > 0 && d12 > 0) {
+      var csv = (d12 - d3) / 540, dp = d3 - csv * 180;
+      if (csv <= 2 || dp < 30 || dp > 500) { predFail('兩項測試的數字似乎不合常理，請確認輸入的是全力測試距離。'); return; }
+      var t5 = (5000 - dp) / csv;
+      PRED_LAST = 'B';
+      predRender(sex, [{ k: 'e5000', t: t5 }], null, { cs: csv, dp: dp }, 1.3, true);
+      return;
+    }
+    if (d12 > 0) {
+      var V = (d12 - 504.9) / 44.73;
+      if (V < 15 || V > 90) { predFail('12 分鐘測試距離似乎不合常理，請確認輸入。'); return; }
+      PRED_LAST = 'B';
+      predRender(sex, [{ k: 'e5000', t: predVDOTTime(5000, V) }], V, null, 1.4, true);
+      return;
+    }
+    predFail('只填 3 分鐘測試未能計算 — 請同時填上 12 分鐘測試的距離。');
+    return;
+  }
+  if (tpl === 'interval') {
+    var reps = num('pred-w-reps'), rd2 = num('pred-w-repd'), rest = num('pred-w-rest');
+    var repT = predReadTime('pred-w-rept');
+    if (reps < 3 || rd2 <= 0 || repT <= 0) { predFail('請填組數（至少 3 組）、每組距離與平均時間。'); return; }
+    var v = rd2 / repT * 60;
+    var frac = repT >= 150 ? 0.99 : (repT >= 90 ? 1.02 : 1.05);
+    var V2 = predVO2(v) / frac;
+    var bm = 1.6;
+    if (rest > repT && repT >= 150) bm *= 1.3;
+    PRED_LAST = 'B';
+    predRender(sex, [{ k: 'e5000', t: predVDOTTime(5000, V2) }], V2, null, bm, true);
+    return;
+  }
+  if (tpl === 'tempo') {
+    var km = num('pred-w-tkm');
+    var tt = predReadTime('pred-w-tt');
+    if (km <= 0 || tt < 900) { predFail('請輸入至少 15 分鐘的節奏跑距離與時間。'); return; }
+    var V3 = predVO2(km * 1000 / (tt / 60)) / 0.88;
+    PRED_LAST = 'B';
+    predRender(sex, [{ k: 'e5000', t: predVDOTTime(5000, V3) }], V3, null, 1.5, true);
+    return;
+  }
+}
+function predRun() { if (document.getElementById('pred-modeb').style.display !== 'none') predRunB(); else predRunA(); }
+function predWxRead() {
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; }
+  var ta = num('pred-wx-t'), rh = num('pred-wx-rh'), wind = num('pred-wx-w');
+  if (ta === null || rh === null || wind === null) { PRED_WX = null; return; }
+  PRED_WX = { ta: ta, rh: rh, wind: wind };
+}
+function predWxPreset(ta, rh, wind) {
+  document.getElementById('pred-wx-t').value = ta;
+  document.getElementById('pred-wx-rh').value = rh;
+  document.getElementById('pred-wx-w').value = wind;
+  predWxRead();
+  if (PRED_LAST) predRun();
+}
+
+
 // Beginner list for the 第一次比賽 section: Hong Kong running races with a
 // short-distance option (歡樂跑／短途／10K buckets from the race data itself),
 // entry not closed, soonest first. Status is shown with the usual badge so
@@ -2373,6 +2590,53 @@ function init(data) {
       document.getElementById('calc-custom-wrap').style.display = this.value === 'custom' ? '' : 'none';
     });
   }
+  // predictor wiring
+  if (document.getElementById('pred-btn')) {
+    document.getElementById('pred-btn').addEventListener('click', predRun);
+    document.getElementById('pred-tab-a').addEventListener('click', function () {
+      document.getElementById('pred-modea').style.display = '';
+      document.getElementById('pred-modeb').style.display = 'none';
+      this.classList.add('on'); document.getElementById('pred-tab-b').classList.remove('on');
+    });
+    document.getElementById('pred-tab-b').addEventListener('click', function () {
+      document.getElementById('pred-modeb').style.display = '';
+      document.getElementById('pred-modea').style.display = 'none';
+      this.classList.add('on'); document.getElementById('pred-tab-a').classList.remove('on');
+    });
+    document.getElementById('pred-add2').addEventListener('click', function () {
+      var s = document.getElementById('pred-second');
+      s.style.display = s.style.display === 'none' ? '' : 'none';
+      this.textContent = s.style.display === 'none' ? '＋ 加多一項成績（更準）' : '－ 收起第二項成績';
+    });
+    document.getElementById('pred-w-tpl').addEventListener('change', function () {
+      var v = this.value;
+      document.getElementById('pred-w-test').style.display = v === 'test' ? '' : 'none';
+      document.getElementById('pred-w-interval').style.display = v === 'interval' ? '' : 'none';
+      document.getElementById('pred-w-tempo').style.display = v === 'tempo' ? '' : 'none';
+    });
+    document.getElementById('pred-wx-toggle').addEventListener('click', function () {
+      var s = document.getElementById('pred-wx-body');
+      s.style.display = s.style.display === 'none' ? '' : 'none';
+      this.textContent = s.style.display === 'none' ? '＋ 天氣調整（5 公里或以上）' : '－ 收起天氣調整';
+    });
+    var wxc = document.querySelectorAll('[data-wxpreset]');
+    for (var wi = 0; wi < wxc.length; wi++) wxc[wi].addEventListener('click', function () {
+      var p = this.getAttribute('data-wxpreset').split(',');
+      predWxPreset(parseFloat(p[0]), parseFloat(p[1]), parseFloat(p[2]));
+    });
+    var wxInputs = ['pred-wx-t', 'pred-wx-rh', 'pred-wx-w'];
+    for (var wj = 0; wj < wxInputs.length; wj++) document.getElementById(wxInputs[wj]).addEventListener('change', function () { predWxRead(); if (PRED_LAST) predRun(); });
+    document.getElementById('pred-wx-hk').addEventListener('click', function () {
+      var st = document.getElementById('pred-wx-status');
+      st.textContent = '正在取得香港天氣…';
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=22.3193&longitude=114.1694&current=temperature_2m,relative_humidity_2m,wind_speed_10m').then(function (r) { return r.json(); }).then(function (d) {
+        if (d && d.current) {
+          predWxPreset(Math.round(d.current.temperature_2m * 10) / 10, Math.round(d.current.relative_humidity_2m), Math.round(d.current.wind_speed_10m));
+          st.textContent = '已填入香港目前天氣。';
+        } else { st.textContent = '未能取得天氣資料，可手動輸入。'; }
+      }).catch(function () { st.textContent = '未能取得天氣資料，可手動輸入。'; });
+    });
+  }
   // outbound official-entry clicks, tracked per race (delegated: covers all renders)
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -2907,6 +3171,143 @@ const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:
       <div class="answer" id="calc-out" style="display:none"></div>
       <p class="p-note">百傑門檻是民間整理「香港長跑百傑」的入榜門檻（來源：hktop100.run）。渣馬挑戰組達標時間來自《渣打香港馬拉松 2027 條款及細則》：要在 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，於大會／世界田聯／AIMS 認可賽事以個人完成時間（Net Time）做到；半馬挑戰組另有比賽時限換算安排，一切以官方條款為準。</p>
     </div>`;
+const PRED_PANEL = `    <div class="panel" id="pred-panel" style="margin-bottom:16px">
+      <p style="font-size:15px"><strong>成績預測：其他距離跑幾快？</strong> 輸入一項成績或一次訓練，預測各距離的時間。</p>
+      <div class="chips" style="margin-top:12px">
+        <button type="button" class="chip on" id="pred-tab-a">用比賽成績</button>
+        <button type="button" class="chip" id="pred-tab-b">用訓練預測</button>
+      </div>
+      <div class="fgrid" style="margin-top:12px">
+        <div class="fitem"><label>組別</label><select id="pred-sex"><option value="male">男子</option><option value="female">女子</option></select></div>
+      </div>
+      <div id="pred-modea">
+        <div class="fgrid" style="margin-top:10px">
+          <div class="fitem"><label>你的成績（項目）</label><select id="pred-ev1"><option value="e400">400 米</option><option value="e800">800 米</option><option value="e1500">1500 米</option><option value="e5000" selected>5000 米</option><option value="e10000">10000 米</option><option value="ehm">半馬拉松</option><option value="emar">馬拉松</option></select></div>
+          <div class="fitem"><label>時間（時／分／秒）</label><div class="timerow"><input id="pred-t1-h" type="number" min="0" max="99" placeholder="時"><input id="pred-t1-m" type="number" min="0" max="59" placeholder="分"><input id="pred-t1-s" type="number" min="0" max="59" placeholder="秒"></div></div>
+        </div>
+        <p style="margin-top:10px"><a href="javascript:void(0)" id="pred-add2" style="color:var(--accent);font-weight:700;font-size:13.5px">＋ 加多一項成績（更準）</a></p>
+        <div class="fgrid" id="pred-second" style="display:none;margin-top:6px">
+          <div class="fitem"><label>第二項成績（項目）</label><select id="pred-ev2"><option value="e400">400 米</option><option value="e800">800 米</option><option value="e1500">1500 米</option><option value="e5000">5000 米</option><option value="e10000" selected>10000 米</option><option value="ehm">半馬拉松</option><option value="emar">馬拉松</option></select></div>
+          <div class="fitem"><label>時間（時／分／秒）</label><div class="timerow"><input id="pred-t2-h" type="number" min="0" max="99" placeholder="時"><input id="pred-t2-m" type="number" min="0" max="59" placeholder="分"><input id="pred-t2-s" type="number" min="0" max="59" placeholder="秒"></div></div>
+        </div>
+      </div>
+      <div id="pred-modeb" style="display:none">
+        <div class="fgrid" style="margin-top:10px">
+          <div class="fitem"><label>訓練類型</label><select id="pred-w-tpl"><option value="test">全速測試（3 分鐘／12 分鐘）</option><option value="interval">間歇訓練</option><option value="tempo">閾值跑（節奏跑）</option></select></div>
+        </div>
+        <div id="pred-w-test">
+          <div class="fgrid" style="margin-top:10px">
+            <div class="fitem"><label>3 分鐘全力跑距離（米）</label><input id="pred-w-d3" type="number" min="0" placeholder="例如 950"></div>
+            <div class="fitem"><label>12 分鐘全力跑距離（米）</label><input id="pred-w-d12" type="number" min="0" placeholder="例如 3050"></div>
+          </div>
+          <p class="p-note">兩項都填會以臨界速度模型計算；只填 12 分鐘亦可。</p>
+        </div>
+        <div id="pred-w-interval" style="display:none">
+          <div class="fgrid" style="margin-top:10px">
+            <div class="fitem"><label>組數</label><input id="pred-w-reps" type="number" min="0" placeholder="例如 6"></div>
+            <div class="fitem"><label>每組距離（米）</label><input id="pred-w-repd" type="number" min="0" placeholder="例如 1000"></div>
+            <div class="fitem"><label>每組平均時間（分／秒）</label><div class="timerow"><input id="pred-w-rept-h" type="number" value="0" style="display:none"><input id="pred-w-rept-m" type="number" min="0" max="59" placeholder="分"><input id="pred-w-rept-s" type="number" min="0" max="59" placeholder="秒"></div></div>
+            <div class="fitem"><label>組間慢跑恢復（秒）</label><input id="pred-w-rest" type="number" min="0" placeholder="例如 90"></div>
+          </div>
+        </div>
+        <div id="pred-w-tempo" style="display:none">
+          <div class="fgrid" style="margin-top:10px">
+            <div class="fitem"><label>距離（公里）</label><input id="pred-w-tkm" type="number" min="0" step="0.1" placeholder="例如 8"></div>
+            <div class="fitem"><label>時間（時／分／秒）</label><div class="timerow"><input id="pred-w-tt-h" type="number" min="0" max="99" placeholder="時"><input id="pred-w-tt-m" type="number" min="0" max="59" placeholder="分"><input id="pred-w-tt-s" type="number" min="0" max="59" placeholder="秒"></div></div>
+          </div>
+          <p class="p-note">以「舒服地辛苦」的強度持續跑 15 分鐘以上，輸入距離與時間。</p>
+        </div>
+      </div>
+      <p style="margin-top:12px"><a href="javascript:void(0)" id="pred-wx-toggle" style="color:var(--accent);font-weight:700;font-size:13.5px">＋ 天氣調整（5 公里或以上）</a></p>
+      <div id="pred-wx-body" style="display:none">
+        <div class="chips" style="margin-top:8px">
+          <button type="button" class="chip" data-wxpreset="8,50,5">清涼乾燥</button>
+          <button type="button" class="chip" data-wxpreset="18,60,10">和暖</button>
+          <button type="button" class="chip" data-wxpreset="28,65,8">炎熱</button>
+          <button type="button" class="chip" data-wxpreset="30,85,6">炎熱潮濕</button>
+          <button type="button" class="chip" data-wxpreset="15,55,30">大風</button>
+        </div>
+        <div class="fgrid" style="margin-top:10px">
+          <div class="fitem"><label>氣溫（°C）</label><input id="pred-wx-t" type="number" placeholder="例如 28"></div>
+          <div class="fitem"><label>相對濕度（%）</label><input id="pred-wx-rh" type="number" min="0" max="100" placeholder="例如 80"></div>
+          <div class="fitem"><label>風速（km/h）</label><input id="pred-wx-w" type="number" min="0" placeholder="例如 10"></div>
+        </div>
+        <p style="margin-top:8px"><button type="button" class="btn btn-line" id="pred-wx-hk">使用香港目前天氣</button> <span id="pred-wx-status" style="font-size:13px;color:var(--dim)"></span></p>
+      </div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-red" id="pred-btn">預測成績</button></div>
+      <div class="answer" id="pred-out" style="display:none"></div>
+      <p class="p-note">預測按世界田徑評分表的等值成績與已發表的運動科學模型計算，屬估算範圍，不是保證成績。天氣調整按已發表的馬拉松天氣研究推算，只適用於 5000 米或以上項目。</p>
+    </div>`;
+function predPanel(lang) {
+  if (lang !== 'en') return PRED_PANEL;
+  return `    <div class="panel" id="pred-panel" style="margin-bottom:16px">
+      <p style="font-size:15px"><strong>Race predictor: how fast at other distances?</strong> Enter one result or one workout and get predicted times for every distance.</p>
+      <div class="chips" style="margin-top:12px">
+        <button type="button" class="chip on" id="pred-tab-a">From a race result</button>
+        <button type="button" class="chip" id="pred-tab-b">From a workout</button>
+      </div>
+      <div class="fgrid" style="margin-top:12px">
+        <div class="fitem"><label>Group</label><select id="pred-sex"><option value="male">Men</option><option value="female">Women</option></select></div>
+      </div>
+      <div id="pred-modea">
+        <div class="fgrid" style="margin-top:10px">
+          <div class="fitem"><label>Your result (event)</label><select id="pred-ev1"><option value="e400">400m</option><option value="e800">800m</option><option value="e1500">1500m</option><option value="e5000" selected>5000m</option><option value="e10000">10,000m</option><option value="ehm">Half marathon</option><option value="emar">Marathon</option></select></div>
+          <div class="fitem"><label>Time (h / m / s)</label><div class="timerow"><input id="pred-t1-h" type="number" min="0" max="99" placeholder="h"><input id="pred-t1-m" type="number" min="0" max="59" placeholder="m"><input id="pred-t1-s" type="number" min="0" max="59" placeholder="s"></div></div>
+        </div>
+        <p style="margin-top:10px"><a href="javascript:void(0)" id="pred-add2" style="color:var(--accent);font-weight:700;font-size:13.5px">+ Add a second result (more accurate)</a></p>
+        <div class="fgrid" id="pred-second" style="display:none;margin-top:6px">
+          <div class="fitem"><label>Second result (event)</label><select id="pred-ev2"><option value="e400">400m</option><option value="e800">800m</option><option value="e1500">1500m</option><option value="e5000">5000m</option><option value="e10000" selected>10,000m</option><option value="ehm">Half marathon</option><option value="emar">Marathon</option></select></div>
+          <div class="fitem"><label>Time (h / m / s)</label><div class="timerow"><input id="pred-t2-h" type="number" min="0" max="99" placeholder="h"><input id="pred-t2-m" type="number" min="0" max="59" placeholder="m"><input id="pred-t2-s" type="number" min="0" max="59" placeholder="s"></div></div>
+        </div>
+      </div>
+      <div id="pred-modeb" style="display:none">
+        <div class="fgrid" style="margin-top:10px">
+          <div class="fitem"><label>Workout type</label><select id="pred-w-tpl"><option value="test">All-out tests (3 min / 12 min)</option><option value="interval">Interval session</option><option value="tempo">Threshold (tempo) run</option></select></div>
+        </div>
+        <div id="pred-w-test">
+          <div class="fgrid" style="margin-top:10px">
+            <div class="fitem"><label>3-minute all-out distance (m)</label><input id="pred-w-d3" type="number" min="0" placeholder="e.g. 950"></div>
+            <div class="fitem"><label>12-minute all-out distance (m)</label><input id="pred-w-d12" type="number" min="0" placeholder="e.g. 3050"></div>
+          </div>
+          <p class="p-note">With both tests the critical-speed model is used; the 12-minute test alone also works.</p>
+        </div>
+        <div id="pred-w-interval" style="display:none">
+          <div class="fgrid" style="margin-top:10px">
+            <div class="fitem"><label>Reps</label><input id="pred-w-reps" type="number" min="0" placeholder="e.g. 6"></div>
+            <div class="fitem"><label>Distance per rep (m)</label><input id="pred-w-repd" type="number" min="0" placeholder="e.g. 1000"></div>
+            <div class="fitem"><label>Average rep time (m / s)</label><div class="timerow"><input id="pred-w-rept-h" type="number" value="0" style="display:none"><input id="pred-w-rept-m" type="number" min="0" max="59" placeholder="m"><input id="pred-w-rept-s" type="number" min="0" max="59" placeholder="s"></div></div>
+            <div class="fitem"><label>Jog recovery between reps (s)</label><input id="pred-w-rest" type="number" min="0" placeholder="e.g. 90"></div>
+          </div>
+        </div>
+        <div id="pred-w-tempo" style="display:none">
+          <div class="fgrid" style="margin-top:10px">
+            <div class="fitem"><label>Distance (km)</label><input id="pred-w-tkm" type="number" min="0" step="0.1" placeholder="e.g. 8"></div>
+            <div class="fitem"><label>Time (h / m / s)</label><div class="timerow"><input id="pred-w-tt-h" type="number" min="0" max="99" placeholder="h"><input id="pred-w-tt-m" type="number" min="0" max="59" placeholder="m"><input id="pred-w-tt-s" type="number" min="0" max="59" placeholder="s"></div></div>
+          </div>
+          <p class="p-note">Run at a comfortably hard effort for at least 15 minutes and enter the distance and time.</p>
+        </div>
+      </div>
+      <p style="margin-top:12px"><a href="javascript:void(0)" id="pred-wx-toggle" style="color:var(--accent);font-weight:700;font-size:13.5px">+ Weather adjustment (5K and up)</a></p>
+      <div id="pred-wx-body" style="display:none">
+        <div class="chips" style="margin-top:8px">
+          <button type="button" class="chip" data-wxpreset="8,50,5">Cool &amp; dry</button>
+          <button type="button" class="chip" data-wxpreset="18,60,10">Warm</button>
+          <button type="button" class="chip" data-wxpreset="28,65,8">Hot</button>
+          <button type="button" class="chip" data-wxpreset="30,85,6">Hot &amp; humid</button>
+          <button type="button" class="chip" data-wxpreset="15,55,30">Windy</button>
+        </div>
+        <div class="fgrid" style="margin-top:10px">
+          <div class="fitem"><label>Temperature (°C)</label><input id="pred-wx-t" type="number" placeholder="e.g. 28"></div>
+          <div class="fitem"><label>Relative humidity (%)</label><input id="pred-wx-rh" type="number" min="0" max="100" placeholder="e.g. 80"></div>
+          <div class="fitem"><label>Wind speed (km/h)</label><input id="pred-wx-w" type="number" min="0" placeholder="e.g. 10"></div>
+        </div>
+        <p style="margin-top:8px"><button type="button" class="btn btn-line" id="pred-wx-hk">Use current Hong Kong weather</button> <span id="pred-wx-status" style="font-size:13px;color:var(--dim)"></span></p>
+      </div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-red" id="pred-btn">Predict my times</button></div>
+      <div class="answer" id="pred-out" style="display:none"></div>
+      <p class="p-note">Predictions use World Athletics scoring-table equivalence and published sports-science models. They are estimates, not guaranteed times. Weather adjustment is based on published marathon weather research and applies to 5000m and above.</p>
+    </div>`;
+}
 function page(o) {
   const lang = o.lang === 'en' ? 'en' : 'zh';
   return head(o.title, o.page, lang, o) + sitebar(o.active, lang) + (o.hero || '')
@@ -3177,6 +3578,28 @@ const EN_SUBS = [
   [">去官方來源查看 →</span>", ">View at the official source →</span>"],
   ["'<p class=\"rk-src\">來源：<a href=\"'", "'<p class=\"rk-src\">Source: <a href=\"'"],
   ["榜單暫時無法載入，請稍後再試。", "Leaderboards could not be loaded — please try later."],
+  // predictor
+  ["<th>項目</th><th>預測時間</th><th>合理範圍</th><th>平均配速</th>", "<th>Event</th><th>Predicted time</th><th>Range</th><th>Avg pace</th>"],
+  ["<th>天氣調整後</th><th>天氣影響</th>", "<th>Weather-adjusted</th><th>Weather effect</th>"],
+  ["'你的成績'", "'Your result'"],
+  ["'估算基準'", "'Estimate base'"],
+  ["天氣調整按所選天氣計算：氣溫 ", "Weather adjustment uses your selected conditions: temperature "],
+  ["°C、相對濕度 ", "°C, humidity "],
+  ["%、風速 ", "%, wind "],
+  [" km/h。一般天氣下以上面「預測時間」為準。", " km/h. In neutral conditions, use the predicted times above."],
+  ["先輸入你的成績時間。", "Enter your race time first."],
+  ["兩項測試的數字似乎不合常理，請確認輸入的是全力測試距離。", "Those test numbers look implausible — check that you entered all-out test distances."],
+  ["12 分鐘測試距離似乎不合常理，請確認輸入。", "That 12-minute distance looks implausible — please check it."],
+  ["只填 3 分鐘測試未能計算 — 請同時填上 12 分鐘測試的距離。", "The 3-minute test alone is not enough — please also enter your 12-minute test distance."],
+  ["請填組數（至少 3 組）、每組距離與平均時間。", "Enter reps (at least 3), distance per rep and average rep time."],
+  ["請輸入至少 15 分鐘的節奏跑距離與時間。", "Enter a threshold run of at least 15 minutes (distance and time)."],
+  ["正在取得香港天氣…", "Fetching Hong Kong weather…"],
+  ["已填入香港目前天氣。", "Current Hong Kong weather filled in."],
+  ["未能取得天氣資料，可手動輸入。", "Could not fetch weather — enter it manually."],
+  ["'＋ 加多一項成績（更準）'", "'+ Add a second result (more accurate)'"],
+  ["'－ 收起第二項成績'", "'- Hide the second result'"],
+  ["'＋ 天氣調整（5 公里或以上）'", "'+ Weather adjustment (5K and up)'"],
+  ["'－ 收起天氣調整'", "'- Hide weather adjustment'"],
   // profile / match client
   ["'運動不限'", "'Any sport'"],
   ["(p.goal || '未跑過')", "(p.goal || 'Never raced')"],
@@ -3217,4 +3640,4 @@ function buildScript(lang) {
   return SCRIPT_PREFIX_EN + s + SCRIPT_TAIL_EN;
 }
 const SCRIPT = SCRIPT_PREFIX_ZH + SCRIPT_SRC;
-module.exports = { CSS: CSS, SCRIPT: SCRIPT, buildScript: buildScript, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER, footerFor: footerFor, CALC_PANEL: CALC_PANEL, calcPanel: calcPanel };
+module.exports = { CSS: CSS, SCRIPT: SCRIPT, buildScript: buildScript, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER, footerFor: footerFor, CALC_PANEL: CALC_PANEL, calcPanel: calcPanel, PRED_PANEL: PRED_PANEL, predPanel: predPanel };

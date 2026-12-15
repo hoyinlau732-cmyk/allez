@@ -278,7 +278,7 @@ function secRankings(lang) {
   return `  <section class="sec" id="sec-rankings">
     <div class="sec-head"><h2>達標計數機</h2><span class="line"></span></div>
     <p class="sec-sub">輸入你的成績，計算與各場達標線差多少；榜單連結在下面。</p>
-    ` + shell.calcPanel(lang) + `
+    ` + shell.calcPanel(lang) + shell.predPanel(lang) + `
     <div class="chips" id="rk-sports" style="margin-top:0"></div>
     <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>`;
