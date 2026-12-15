@@ -81,6 +81,9 @@ function build(lang, sport) {
     + '<p class="sec-sub">' + (en
       ? 'Entry information for Hong Kong basketball, football and handball leagues — deadlines, fees and how to enter. Anything not yet verified is marked as to be confirmed.'
       : '香港籃球、足球、手球聯賽嘅報名資訊：截止日期、費用、點樣報名。未核實到嘅欄位會標明待確認。') + '</p>'
+    + '<div class="rk-attr">' + (en
+      ? '<strong>Unofficial information page:</strong> This page is compiled by ALLEZ and is not affiliated with the leagues\' organisers, the event sponsors or any official body, and is not endorsed by them. The league names are used only to identify the leagues; information comes from official announcements, rewritten in our own words — for dates, fees and eligibility, the organiser\'s latest announcement prevails.'
+      : '<strong>非官方資訊頁：</strong>呢一頁係 ALLEZ 自行整理嘅資訊頁，同各聯賽嘅主辦單位、賽事贊助商同任何官方機構都冇關係，亦唔代表得到佢哋認可。聯賽名稱只用嚟講明係邊一項聯賽；資料嚟自官方公布，我哋用自己嘅文字重新整理 — 日期、費用同資格要求，一律以官方最新公布為準。') + '</div>'
     + chips
     + '<p style="font-size:13.5px;color:var(--dim);margin-top:10px">' + (en
       ? 'League entry deadlines also appear on the <a href="/calendar" style="color:var(--accent);font-weight:700">calendar</a> — pick the sport to see them.'
