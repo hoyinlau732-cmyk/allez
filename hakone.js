@@ -206,7 +206,7 @@ function buildBody() {
 
   <section class="sec" id="sec-hakone-strength">
     <div class="sec-head"><h2>戰力表</h2><span class="line"></span></div>
-    <p class="sec-sub">戰力點計：每隊 10000 米 PB 最快嘅 10 人平均。按大會規例，每隊只可派一名外籍跑手，所以每隊最多計一名外籍跑手嘅成績，同官方名單計法一致。</p>
+    <p class="sec-sub">戰力點計：每隊 10000 米 PB 最快嘅 10 人平均；按大會規例，每隊只計一名外籍跑手。</p>
     <div class="panel">
       ${strengthRows}
       <p style="font-size:var(--fs-2);color:var(--dim);margin:10px 0 0">留意早稻田大學排喺第 21 位：隊中有 3 名一年生仲未有 10000 米紀錄 — 包括 5000 米跑出 13 分 20 秒 35 嘅増子陽太 — 呢張表計唔到佢哋，平均數因而偏低，未完全反映成隊實力。</p>
@@ -264,8 +264,8 @@ const EN_SUMMARY = `
 const HAKONE_EN_SUBS = [
   ['<h2>第 103 回箱根駅伝</h2>', '<h2>The 103rd Hakone Ekiden</h2>'],
   ['<h2>戰力表</h2>', '<h2>Team strength</h2>'],
-  ['戰力點計：每隊 10000 米 PB 最快嘅 10 人平均。按大會規例，每隊只可派一名外籍跑手，所以每隊最多計一名外籍跑手嘅成績，同官方名單計法一致。',
-   'How the table is built: the average of each team\'s ten fastest 10,000m PBs. Under the race rules each team may field only one foreign student, so at most one foreign student\'s time counts per team — the same convention as the official entry lists.'],
+  ['戰力點計：每隊 10000 米 PB 最快嘅 10 人平均；按大會規例，每隊只計一名外籍跑手。',
+   'How the table is built: the average of each team\'s ten fastest 10,000m PBs; under the race rules, only one foreign student\'s time counts per team.'],
   ['最快跑手：', 'Fastest runner: '],
   ['上位 10 人平均', 'Top-10 average'],
   [' <span class="dchip">主將</span>', ' <span class="dchip">Captain</span>'],

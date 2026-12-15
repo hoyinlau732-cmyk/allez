@@ -42,7 +42,7 @@ const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 // agents are read or stored). Persisted to stats.json in the store dir
 // (DATA_DIR when set — see above — so counters survive redeploys).
 const STATS_FILE = storeFile('stats.json');
-const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe', 'member_register', 'member_login'];
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe', 'member_register', 'member_login', 'view_running_class', 'submit_running_class'];
 let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, outbound: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
@@ -1044,7 +1044,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'GET' && url.pathname === '/running-class') {
       bump('page');
-      return send(200, require('./runningclass').build(reqLangVal), 'text/html; charset=utf-8');
+      return send(200, require('./runningclass').build(reqLangVal, sessionUser(req)), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/partners') {
       bump('page');

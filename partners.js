@@ -75,7 +75,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
         <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽日曆。</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)"><a href="/" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">← 返回首頁</a></div>
       </div>
-      <div class="src">本站資料由人手核對同整理，只供參考之用。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>
+      <div class="src">本站資料只供參考之用。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>
     </div>
   </footer>
 </div>
@@ -103,7 +103,7 @@ const PARTNERS_EN_SUBS = [
   ['<a href="/rankings">達標計數機</a>', '<a href="/rankings">Standards Calculator</a>'],
   ['<h2>主辦方合作</h2>', '<h2>Organiser partnerships</h2>'],
   ['全世界比賽日曆。', 'A race calendar for the world.'],
-  ['本站資料由人手核對同整理，只供參考之用。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。',
-   'Data on this site is checked and compiled by hand, for reference only. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.']
+  ['本站資料只供參考之用。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。',
+   'Data on this site is for reference only. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.']
 ];
 module.exports = { build: buildPartners, html: buildPartners('zh') };

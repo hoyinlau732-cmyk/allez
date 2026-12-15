@@ -736,7 +736,6 @@ function card(r) {
     + '<button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 我報咗' : '我報咗') + '</button>'
     + '<button class="btn btn-line" data-share="' + key + '">分享</button>'
     + (r.sourceKey === 'schkm-2027' ? '<a class="btn btn-red" href="/schkm" style="text-decoration:none">渣馬專頁 →</a>' : '')
-    + (r.region && r.region !== 'hong_kong' ? '<a class="btn btn-pkg" href="https://sportiversehk.com" target="_blank" rel="noopener" data-pkg="' + key + '">參賽 Package：名額＋酒店＋訓練 ↗</a>' : '')
     + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '">官方詳情 ↗</a>' : '')
     + '</div>'
     + prompt
@@ -883,7 +882,7 @@ function setModeUI(m) {
   document.getElementById('mode-all').classList.toggle('on', m === 'all');
   document.getElementById('races-title').textContent = m === 'curated' ? '今季香港精選' : '賽事';
   document.getElementById('races-sub').textContent = m === 'curated'
-    ? '編輯精選：認可、報名中、日子近。'
+    ? ''
     : '全部賽事 — 最新消息以官方公佈為準。';
 }
 function applyFilter(scroll) { track('use_filters'); if (MODE === 'curated' && filtersActive()) setModeUI('all'); render(true); if (scroll) scrollToList(); }
@@ -950,7 +949,7 @@ function renderComments(key) {
     var L2 = { course: '賽道', water: '水站', bags: '寄袋', transport: '交通' };
     var parts = [];
     ['course', 'water', 'bags', 'transport'].forEach(function (f) { var s = d.subAvg[f]; if (s && s.count >= 3) parts.push(L2[f] + ' ' + Number(s.avg).toFixed(1) + '（' + s.count + ' 人評）'); });
-    if (parts.length) aggHtml = '<div class="aggbox"><strong>分項評分總覽</strong>（每項至少 3 人評先顯示）：' + parts.join(' · ') + '</div>';
+    if (parts.length) aggHtml = '<div class="aggbox"><strong>分項評分總覽</strong>：' + parts.join(' · ') + '</div>';
   }
   var photos = d.comments.filter(function (c) { return c.photo; });
   var stripHtml = photos.length ? '<div class="photostrip">' + photos.map(function (c) { return '<img src="' + esc(c.photo) + '" alt="參賽者上載嘅相片" loading="lazy">'; }).join('') + '</div><div class="cmt-subs" style="margin-bottom:8px">參賽者相片 — 由上載者授權 ALLEZ 使用</div>' : '';
@@ -1826,6 +1825,7 @@ function rcVal(id) { var el = document.getElementById(id); return el ? String(el
 function emailOk(em) { if (!em || em.indexOf(' ') >= 0) return false; var ep = em.split('@'); if (ep.length !== 2 || !ep[0] || !ep[1]) return false; var dot = ep[1].lastIndexOf('.'); return dot > 0 && ep[1].length - dot >= 3; }
 function wireRunningClass() {
   if (!document.getElementById('rc-form')) return;
+  track('view_running_class');
   document.querySelectorAll('.rc-exp-chip').forEach(function (c) {
     c.addEventListener('click', function () { c.classList.toggle('on'); });
   });
@@ -1881,6 +1881,7 @@ function wireRunningClass() {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     }).then(function () {
+      track('submit_running_class');
       var fields = document.getElementById('rc-fields');
       if (fields) fields.style.display = 'none';
       var done = document.getElementById('rc-done');
@@ -1913,6 +1914,12 @@ function afterAuth(d) {
   renderMine();
   renderPbGap();
   try { refreshProfileUI(); } catch (e) {}
+  // Return-to: /account?next=/running-class (and similar) sends a freshly
+  // signed-in member back to the page that sent them here.
+  try {
+    var nx = new URLSearchParams(location.search).get('next');
+    if (nx && nx.charAt(0) === '/' && nx.charAt(1) !== '/') { location.href = nx; return; }
+  } catch (e) {}
 }
 function wireAccountPage() {
   var rb = document.getElementById('rg-btn');
@@ -2890,7 +2897,6 @@ const EN_SUBS = [
   ["data-cmttoggle=\"' + key + '\">跑手留言</button>", "data-cmttoggle=\"' + key + '\">Comments</button>"],
   ["data-share=\"' + key + '\">分享</button>", "data-share=\"' + key + '\">Share</button>"],
   [">渣馬專頁 →</a>", ">SCHKM page →</a>"],
-  [">參賽 Package：名額＋酒店＋訓練 ↗</a>", ">Race package: entry + hotel + training ↗</a>"],
   ["官方詳情 ↗", "Official details ↗"],
   [">去報名 ↗</a>", ">Enter now ↗</a>"],
   ["style=\"text-decoration:none\">去報名</a>", "style=\"text-decoration:none\">Enter now</a>"],
@@ -2971,8 +2977,7 @@ const EN_SUBS = [
   ["跑手評分 <span class=\"stars\">", "Runner rating <span class=\"stars\">"],
   [" / 5（' + d.ratingCount + ' 個評分）", " / 5 (' + d.ratingCount + ' ratings)"],
   ["'（' + d.ratingCount + ' 則留言）'", "' (' + d.ratingCount + ' comments)'"],
-  ["分項評分總覽", "Category averages"],
-  ["（每項至少 3 人評先顯示）：", " (each shown only with 3+ ratings): "],
+  ["分項評分總覽</strong>：", "Category averages</strong>: "],
   ["'（' + s.count + ' 人評）'", "' (' + s.count + ' ratings)'"],
   ["參賽者相片 — 由上載者授權 ALLEZ 使用", "Runner photos — used with the uploaders\\' permission"],
   ["alt=\"參賽者上載嘅相片\"", "alt=\"Photo uploaded by a runner\""],
@@ -2990,7 +2995,6 @@ const EN_SUBS = [
   ["'顯示 '", "'Showing '"],
   ["document.getElementById('races-title').textContent = m === 'curated' ? '今季香港精選' : '賽事';",
    "document.getElementById('races-title').textContent = m === 'curated' ? 'Hong Kong picks this season' : 'Races';"],
-  ["'編輯精選：認可、報名中、日子近。'", "'Editor\\'s picks: recognised, entries open, coming soon.'"],
   ["'全部賽事 — 最新消息以官方公佈為準。'", "'All races — check official announcements for the latest.'"],
   ["document.getElementById('tb-toggle-label').textContent = open ? '收起' : '展開';",
    "document.getElementById('tb-toggle-label').textContent = open ? 'Collapse' : 'Expand';"],

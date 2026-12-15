@@ -92,7 +92,6 @@ const SEC_FIRST = `  <section class="sec" id="sec-first" style="margin-top:26px"
       </div>
       <p class="bq-note" id="bq-note"></p>
       <h3 style="margin-top:18px">啱新手試嘅比賽</h3>
-      <p style="font-size:13.5px;color:var(--dim)" id="first-intro">短途、冇達標要求、未截止 — 日子近嗰啲排先。</p>
       <div class="first-list" id="first-list"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
     </div>
   </section>`;
@@ -143,7 +142,7 @@ const TOOLBAR = `  <div class="toolbar" id="toolbar">
   </div>`;
 const SEC_RACES = `  <section class="sec" id="sec-races">
     <div class="sec-head"><h2 id="races-title">今季香港精選</h2><span class="line"></span><span class="view-toggle"><button class="vbtn on" id="mode-curated">精選</button><button class="vbtn" id="mode-all">全部賽事</button><button class="vbtn on" id="view-card">卡片</button><button class="vbtn" id="view-compact">緊湊</button></span></div>
-    <p class="sec-sub" id="races-sub">編輯精選：認可、報名中、日子近。</p>
+    <p class="sec-sub" id="races-sub"></p>
     <div class="grid" id="grid"></div>
     <div class="empty" id="grid-empty" style="display:none">冇符合篩選嘅賽事，試吓放寬條件或者清除篩選。</div>
     <div class="more"><button class="btn btn-line" id="more-btn" style="display:none;padding:11px 22px">顯示更多</button></div>
@@ -232,7 +231,7 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
           <div class="fitem"><label>地區</label><select id="m-region"><option value="any">不限</option></select></div>
           <div class="fitem"><label>PB／水平</label><input id="m-level" placeholder="例如：10K 55 分鐘／游水初學"></div>
           <div class="fitem"><label>目標</label><input id="m-goal" placeholder="例如：第一次跑全馬，想 sub 4"></div>
-          <div class="fitem"><label>預算（報名費上限）</label><input id="m-budget" placeholder="例如：HK$500 以內"><div class="note">只推介預算內嘅場；冇公布費用會講明。</div></div>
+          <div class="fitem"><label>預算（報名費上限）</label><input id="m-budget" placeholder="例如：HK$500 以內"><div class="note">只推介預算內嘅場。</div></div>
           <div class="fitem"><label>想參加嘅月份</label><input id="m-months" placeholder="例如：2027 年 1 至 3 月"></div>
         </div>
         <div style="margin-top:14px"><button class="btn btn-red" id="m-btn">幫我篩選</button></div>
@@ -432,7 +431,6 @@ const PAGES_EN_SUBS = [
   [">同朋友</button>", ">With friends</button>"],
   [">一家大細</button>", ">With family</button>"],
   [">啱新手試嘅比賽</h3>", ">Races suited to first-timers</h3>"],
-  ["短途、冇達標要求、未截止 — 日子近嗰啲排先。", "Short distances, no qualifying standard, entries still open — soonest first."],
   // toolbar
   ["<span class=\"bar\"></span>篩選</span>", "<span class=\"bar\"></span>Filters</span>"],
   ["<span id=\"tb-toggle-label\">展開</span>", "<span id=\"tb-toggle-label\">Expand</span>"],
@@ -468,7 +466,6 @@ const PAGES_EN_SUBS = [
   [">全部賽事</button>", ">All races</button>"],
   [">卡片</button>", ">Cards</button>"],
   [">緊湊</button>", ">Compact</button>"],
-  ["<p class=\"sec-sub\" id=\"races-sub\">編輯精選：認可、報名中、日子近。</p>", "<p class=\"sec-sub\" id=\"races-sub\">Editor's picks: recognised, entries open, coming soon.</p>"],
   ["冇符合篩選嘅賽事，試吓放寬條件或者清除篩選。", "No races match your filters — loosen them or clear the filters."],
   [">顯示更多</button>", ">Show more</button>"],
   // countdown section
@@ -531,7 +528,7 @@ const PAGES_EN_SUBS = [
   ["placeholder=\"例如：10K 55 分鐘／游水初學\"", "placeholder=\"e.g. 10K in 55 min / beginner swimmer\""],
   ["<label>目標</label>", "<label>Goal</label>"],
   ["placeholder=\"例如：第一次跑全馬，想 sub 4\"", "placeholder=\"e.g. first marathon, aiming for sub-4\""],
-  ["<div class=\"note\">只推介預算內嘅場；冇公布費用會講明。</div>", "<div class=\"note\">Only races within budget; races without a published fee are flagged.</div>"],
+  ["<div class=\"note\">只推介預算內嘅場。</div>", "<div class=\"note\">Only races within budget.</div>"],
   ["<label>想參加嘅月份</label>", "<label>Months you want to race</label>"],
   ["placeholder=\"例如：2027 年 1 至 3 月\"", "placeholder=\"e.g. Jan to Mar 2027\""],
   [">幫我篩選</button>", ">Filter for me</button>"],
