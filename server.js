@@ -910,7 +910,12 @@ const server = http.createServer(async (req, res) => {
   // all re-request these payloads, skip the download entirely.
   const sendCachedJson = (str, etag) => {
     const headers = { 'Content-Type': 'application/json; charset=utf-8', 'ETag': etag, 'Cache-Control': 'public, max-age=600' };
-    if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); return res.end(); }
+    // If-None-Match uses the WEAK comparison function (RFC 9110): the
+    // CDN in front of this server re-serves the ETag with a W/ prefix,
+    // so strip it (and honour lists / *) before comparing.
+    const inm = String(req.headers['if-none-match'] || '');
+    const hit = inm.trim() === '*' || inm.split(',').some(t => t.trim().replace(/^W\//, '') === etag);
+    if (hit) { res.writeHead(304, headers); return res.end(); }
     headers['Content-Length'] = Buffer.byteLength(str);
     res.writeHead(200, headers);
     return res.end(str);
