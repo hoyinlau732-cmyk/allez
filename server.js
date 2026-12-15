@@ -553,21 +553,28 @@ function postRaceSection(r, lang) {
 // race (entry + hotel), link out to it. The entry claim is the provider's,
 // not ALLEZ's — copy attributes it, and no price is shown (prices live on
 // the provider's page). Renders only when r.travelPackage is in the data.
+// Two destinations, kept clearly separate (Bryan, 15 Dec): the entry
+// package is Holication's; race training is Sportiverse's running class
+// (URL verified live on sportiversehk.com, 15 Dec 2026).
+const TRAINING_URL = 'https://sportiversehk.com/running-class/';
+function trainingBtn(en) {
+  return '<a class="btn btn-line" href="' + TRAINING_URL + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Race training — Sportiverse ↗' : '比賽訓練 — Sportiverse ↗') + '</a>';
+}
 function packageSection(r, lang) {
   const tp = r.travelPackage;
   if (!tp || !tp.url) return '';
   const en = lang === 'en';
   const provider = tp.provider || 'Holication';
   if (tp.soldOut) {
-    const sbtn = '<a class="btn btn-line" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'See details on ' + provider + ' ↗' : '去 ' + provider + ' 睇詳情 ↗') + '</a>';
+    const sbtn = '<a class="btn btn-line" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — ' + provider + ' ↗' : '報名套票 — ' + provider + ' ↗') + '</a>';
     return '<section class="sec" id="sec-package"><div class="sec-head"><h2>' + (en ? 'Race travel package' : '海外賽事套票') + '</h2><span class="line"></span></div>'
       + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. This package is sold out.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。呢個套票已經售罄。') + '</p>'
-      + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="badge b-closed">' + (en ? 'Package sold out' : '套票已售罄') + '</span>' + sbtn + '</div></div></section>';
+      + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="badge b-closed">' + (en ? 'Package sold out' : '套票已售罄') + '</span>' + sbtn + trainingBtn(en) + '</div></div></section>';
   }
-  const btn = '<a class="btn btn-red" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'View the package on ' + provider + ' ↗' : '去 ' + provider + ' 睇套票 ↗') + '</a>';
+  const btn = '<a class="btn btn-red" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — ' + provider + ' ↗' : '報名套票 — ' + provider + ' ↗') + '</a>';
   return '<section class="sec" id="sec-package"><div class="sec-head"><h2>' + (en ? 'Race travel package' : '海外賽事套票') + '</h2><span class="line"></span></div>'
     + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. See Holication for prices.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。價錢以 Holication 為準。') + '</p>'
-    + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">' + btn + '</div></div></section>';
+    + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">' + btn + trainingBtn(en) + '</div></div></section>';
 }
 // Ballot cross-link strip: on race pages whose entry runs by ballot
 // (entryMethodType in the data), point to the /packages hub as another

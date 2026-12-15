@@ -66,6 +66,8 @@ function card(r, en) {
     + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">'
     + (tp.soldOut ? '<span class="badge b-closed">' + (en ? 'Package sold out' : '套票已售罄') + '</span>' : '')
     + '<a class="btn btn-red" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none">' + (en ? 'Race & package details →' : '賽事同套票詳情 →') + '</a>'
+    + '<a class="btn btn-line" href="' + esc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — Holication ↗' : '報名套票 — Holication ↗') + '</a>'
+    + '<a class="btn btn-line" href="https://sportiversehk.com/running-class/" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Race training — Sportiverse ↗' : '比賽訓練 — Sportiverse ↗') + '</a>'
     + '</div></div>';
 }
 
