@@ -196,7 +196,14 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/products/2026-taipei-marathon-package",
+    "soldOut": true,
+    "contentsZh": "參賽名額（全馬／半馬）＋3 晚酒店連早餐",
+    "contentsEn": "Race entry (marathon / half) + 3 nights' hotel with breakfast"
+   }
   },
   {
    "sourceKey": "chiang-mai-marathon-2026",
@@ -752,7 +759,14 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/products/2027-富邦人壽高雄馬拉松-保證參賽名額-兩晚酒店住宿",
+    "soldOut": true,
+    "contentsZh": "參賽名額（半馬／全馬）＋2 晚酒店",
+    "contentsEn": "Race entry (half / marathon) + 2 nights' hotel"
+   }
   },
   {
    "sourceKey": "disney-world-marathon-2027",
@@ -947,7 +961,14 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/products/2027-standard-chartered-taipei-charity-marathon-package",
+    "soldOut": true,
+    "contentsZh": "參賽名額（12K／半馬／全馬）＋2 晚或 3 晚酒店",
+    "contentsEn": "Race entry (12K / half / marathon) + 2 or 3 nights' hotel"
+   }
   },
   {
    "sourceKey": "im703-pucon-2027",
@@ -3133,7 +3154,14 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/products/2027-osaka-marathon-package",
+    "soldOut": true,
+    "contentsZh": "全馬參賽名額＋2 晚或 3 晚酒店",
+    "contentsEn": "Marathon entry + 2 or 3 nights' hotel"
+   }
   },
   {
    "sourceKey": "daegu-marathon-2027",
@@ -3957,7 +3985,14 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/products/shizuoka-marathon-package",
+    "soldOut": true,
+    "contentsZh": "全馬參賽名額＋2 晚酒店",
+    "contentsEn": "Marathon entry + 2 nights' hotel"
+   }
   },
   {
    "sourceKey": "barcelona-marathon-2027",
@@ -4432,7 +4467,14 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/products/seoul-marathon",
+    "soldOut": true,
+    "contentsZh": "參賽名額（全馬／10K）＋2 晚或 4 晚酒店",
+    "contentsEn": "Race entry (marathon / 10K) + 2 or 4 nights' hotel"
+   }
   },
   {
    "sourceKey": "nyc-half-2027",
@@ -7208,7 +7250,14 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/products/sendai-international-half-marathon",
+    "soldOut": true,
+    "contentsZh": "半馬參賽名額＋2 晚酒店",
+    "contentsEn": "Half marathon entry + 2 nights' hotel"
+   }
   },
   {
    "sourceKey": "ultra-trail-australia-2027",
