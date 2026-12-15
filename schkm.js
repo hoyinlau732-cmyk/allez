@@ -118,7 +118,7 @@ const BODY = `
   <section class="sec" id="sec-schkm-card">
     <div class="sec-head"><h2>賽事一覽</h2><span class="line"></span></div>
     <p class="sec-sub">日期、費用、報名方法與逐步教學，都在這張卡內。</p>
-    <div class="grid" id="schkm-card"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
+    <div class="grid" id="schkm-card"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>
 ${COURSE_SECTION}
   <section class="sec" id="sec-schkm-calc">
@@ -185,7 +185,7 @@ const SCHKM_EN_SUBS = [
   ['看形勢 →', 'See the form guide →'],
   ['台北馬拉松 2026 形勢', 'Taipei Marathon 2026 — form guide'],
   ['2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道看點。', '20 December 2026 — elite field, course records, course guide.'],
-  ['載入緊…', 'Loading…']
+  ['載入中…', 'Loading…']
 ];
 const _schkmCache = {};
 function buildSchkm(lang) {

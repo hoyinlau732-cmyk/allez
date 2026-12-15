@@ -139,7 +139,7 @@ function fmtDate(iso) {
 const HAKONE_LAZY_SCRIPT = `<script>
 (function () {
   var lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
-  var loadingTxt = lang === 'en' ? 'Loading…' : '載入緊…';
+  var loadingTxt = lang === 'en' ? 'Loading…' : '載入中…';
   var failTxt = lang === 'en' ? 'The list could not load — close and open again to retry.' : '名單無法載入，關閉後重新打開即會再試。';
   var ds = document.querySelectorAll('details[data-hakone-team]');
   for (var i = 0; i < ds.length; i++) (function (d) {
@@ -187,7 +187,7 @@ function buildBody() {
     return '<details data-hakone-team="' + s.team.team_no + '" style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:10px;background:var(--surface)">'
       + '<summary style="cursor:pointer;font-size:var(--fs-3)"><strong>' + (i + 1) + '. ' + esc(tcName(s.team.team)) + '</strong>'
       + ' <span style="font-size:var(--fs-2);color:var(--dim)">上位 10 人平均 ' + fmtAvg(s.avg) + ' · ' + esc(qualLabel(s.team)) + '</span></summary>'
-      + '<div class="hk-team-body" style="margin-top:8px"><p style="font-size:var(--fs-2);color:var(--dim);margin:0">載入緊…</p></div></details>';
+      + '<div class="hk-team-body" style="margin-top:8px"><p style="font-size:var(--fs-2);color:var(--dim);margin:0">載入中…</p></div></details>';
   }).join('');
 
   const d1 = DATA.race_dates && DATA.race_dates[0] ? fmtDate(DATA.race_dates[0]) : '2027 年 1 月 2 日';
@@ -298,7 +298,7 @@ const HAKONE_EN_SUBS = [
   ['<h2>留言</h2>', '<h2>Comments</h2>'],
   ['新年看箱根，你支持哪一隊？哪一區最難忘，留一句，與其他跑手交流。', 'Watching Hakone this New Year? Which team are you backing, and which leg stays with you? Leave a line and talk it over with other runners.'],
   ['各隊名單要開啓 JavaScript 先載入到。', 'Team lists load with JavaScript enabled.'],
-  ['>載入緊…</p>', '>Loading…</p>']
+  ['>載入中…</p>', '>Loading…</p>']
 ];
 const _hakoneCache = {};
 function buildHakone(lang) {

@@ -662,7 +662,7 @@ function raceLanding(r, lang) {
   const formCard = fl ? '<a class="rk-linkcard" href="' + fl.href + '"><span class="t">' + svgEsc(fl.title) + '</span><br><span style="color:var(--dim);font-size:13.5px">' + svgEsc(fl.sub) + '</span><br><span class="go">' + svgEsc(fl.go) + '</span></a>' : '';
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + svgEsc(name) + '</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">' + (en ? '← All races' : '← 全部賽事') + '</a></div>'
     + '<p class="sec-sub">' + svgEsc([dateTxt, r.venue || '', r.organiser || ''].filter(Boolean).join(' · ')) + '</p>'
-    + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><p style="color:var(--dim);font-size:13.5px">' + (en ? 'Loading…' : '載入緊…') + '</p></div>' + formCard + '</section>'
+    + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><p style="color:var(--dim);font-size:13.5px">' + (en ? 'Loading…' : '載入中…') + '</p></div>' + formCard + '</section>'
     + packageSection(r, lang)
     + ballotStrip(r, lang)
     + postRaceSection(r, lang);

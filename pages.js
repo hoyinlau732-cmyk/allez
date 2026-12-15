@@ -71,7 +71,7 @@ const SEC_FIRST = `  <section class="sec" id="sec-first" style="margin-top:26px"
     <div class="first-panel">
       <h3 style="margin-top:18px">第一次參賽是怎樣的？</h3>
       <ol class="first-steps">
-        <li><strong>報名：</strong>去官方頁面填資料、付款，收好確認電郵。不懂報名？賽事卡有「教我如何報名」。</li>
+        <li><strong>報名：</strong>去官方頁面填資料、付款，收好確認電郵。不懂報名？賽事卡的「報名」有逐步說明。</li>
         <li><strong>賽前幾天：</strong>主辦會通知你去哪裡領取號碼布（扣在衣服上的那一塊）。前一晚收拾好衣物鞋履，早點休息。</li>
         <li><strong>比賽早上：</strong>早點到，先寄袋、熱身，再去起點等開跑。</li>
         <li><strong>跑的時候：</strong>按自己的節奏，累了就走一會，沒有人會笑你。沿途有水站。走到終點也有完賽牌。</li>
@@ -92,7 +92,7 @@ const SEC_FIRST = `  <section class="sec" id="sec-first" style="margin-top:26px"
       </div>
       <p class="bq-note" id="bq-note"></p>
       <h3 style="margin-top:18px">適合新手試的比賽</h3>
-      <div class="first-list" id="first-list"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
+      <div class="first-list" id="first-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
     </div>
   </section>`;
 const TOOLBAR = `  <div class="toolbar" id="toolbar">
@@ -158,7 +158,7 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
     <p class="sec-sub">對照資格與預算，幫你篩選真正能參加的賽事。</p>
     <div class="panel" id="ai-default" style="margin-bottom:14px">
       <p style="font-size:14.5px"><strong>未填資料也可看</strong> — 接下來幾場香港賽事，日子最近、還能報名。</p>
-      <div class="first-list" id="def-list"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
+      <div class="first-list" id="def-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
     </div>
     <div class="panel" id="profile-panel" style="margin-bottom:14px">
       <div id="p-view" style="display:none">
@@ -280,7 +280,7 @@ function secRankings(lang) {
     <p class="sec-sub">輸入你的成績，計算與各場達標線差多少；榜單連結在下面。</p>
     ` + shell.calcPanel(lang) + `
     <div class="chips" id="rk-sports" style="margin-top:0"></div>
-    <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
+    <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>`;
 }
 const SEC_RANKINGS = secRankings('zh');
@@ -323,7 +323,7 @@ const HUB_PACKAGES = `  <section class="sec" id="sec-hub-packages">
 `;
 const HUB_RACES = `  <section class="sec" id="sec-hub-races">
     <div class="sec-head"><h2>今季香港精選</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">看全部 →</a></div>
-    <div class="grid" id="hub-grid"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
+    <div class="grid" id="hub-grid"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>
 `;
 const HUB_CD = `  <section class="sec" id="sec-hub-cd" style="margin-top:26px">
@@ -408,8 +408,8 @@ const PAGES_EN_SUBS = [
   ["<h2>第一次比賽</h2>", "<h2>Your first race</h2>"],
   ["沒有難懂的用字，一步一步來。", "No jargon — one step at a time."],
   [">第一次參賽是怎樣的？</h3>", ">What happens at your first race?</h3>"],
-  ["<li><strong>報名：</strong>去官方頁面填資料、付款，收好確認電郵。不懂報名？賽事卡有「教我如何報名」。</li>",
-   "<li><strong>Enter:</strong> fill in your details and pay on the official page, and keep the confirmation email. Not sure how? Every race card has a \"How to enter\" guide.</li>"],
+  ["<li><strong>報名：</strong>去官方頁面填資料、付款，收好確認電郵。不懂報名？賽事卡的「報名」有逐步說明。</li>",
+   "<li><strong>Enter:</strong> fill in your details and pay on the official page, and keep the confirmation email. Not sure how? The \"Enter\" button on every race card shows the steps.</li>"],
   ["<li><strong>賽前幾天：</strong>主辦會通知你去哪裡領取號碼布（扣在衣服上的那一塊）。前一晚收拾好衣物鞋履，早點休息。</li>",
    "<li><strong>A few days before:</strong> the organiser will tell you where to collect your bib (the number you pin to your top). Pack your kit the night before and sleep early.</li>"],
   ["<li><strong>比賽早上：</strong>早點到，先寄袋、熱身，再去起點等開跑。</li>",
@@ -613,7 +613,7 @@ const PAGES_EN_SUBS = [
   ["不用開戶口、不用留電郵。", "No account, no email needed. "],
   ["href=\"/races?q=接力\"", "href=\"/races?q=relay\""],
   // shared
-  ["載入緊…", "Loading…"]
+  ["載入中…", "Loading…"]
 ];
 const PAGES_EN_REGEX = [
   [/<option value="track">[^<]*<\/option>/, '<option value="track">Track</option>']

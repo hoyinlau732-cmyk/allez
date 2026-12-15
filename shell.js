@@ -665,7 +665,7 @@ function cmtBoxHtml(key) {
     + '<label class="consent"><input type="checkbox" id="cmtconsent-' + key + '"><span>上載相片的話，我授權 ALLEZ 使用這張相（不勾選就不要加相）。</span></label>'
     + '</div>'
     + '<div class="hint">留言會即時公開，不用開戶口。說你的經歷即可；不要人身攻擊、粗口或者貼連結，不要貼個人資料。</div></div>'
-    + '<div id="cmtlist-' + key + '" style="margin-top:12px"><div class="cmt-empty">載入緊…</div></div></div>';
+    + '<div id="cmtlist-' + key + '" style="margin-top:12px"><div class="cmt-empty">載入中…</div></div></div>';
 }
 
 function card(r) {
@@ -700,7 +700,7 @@ function card(r) {
   var lst = listState(r.sourceKey);
   var wantOn = !!(lst && lst.st === 'want'), entOn = !!(lst && lst.st === 'entered');
   if (entOn) { badges += '<span class="badge b-ok">你已報名</span>'; if (dd !== null && dd > 0) dateTxt += ' <span class="fromnow">· 你已報名，還有 ' + dd + ' 日</span>'; }
-  else if (wantOn) badges += '<span class="badge b-tbc">我想報名</span>';
+  else if (wantOn) badges += '<span class="badge b-tbc">想報名</span>';
   var fx = fxLine(r);
   var distChips = (r._dist && r._dist.length) ? '<div class="dchips">' + r._dist.map(function (b) { return '<span class="dchip">' + (DIST_LABEL[b] || b) + '</span>'; }).join('') + '</div>' : '';
   var deep = '';
@@ -747,14 +747,14 @@ function card(r) {
     + srcLine
     + '</div>'
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
-    + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問問這場比賽（例如：外國人能報名嗎？）"><button class="btn btn-red" data-ask="' + key + '">問問</button></div><div class="askans" id="askans-' + key + '"></div></div>'
+    + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問問這場比賽（例如：外國人能報名嗎？）"><button class="btn btn-red" data-ask="' + key + '">提問</button></div><div class="askans" id="askans-' + key + '"></div></div>'
     + cmtBoxHtml(key)
     + '<div class="card-actions">'
     + '<button class="btn btn-line" data-detail="' + key + '">詳情</button>'
-    + '<button class="btn btn-ink" data-guide="' + key + '">教我如何報名</button>'
-    + '<button class="btn btn-line" data-asktoggle="' + key + '">問問我們</button>'
+    + '<button class="btn btn-ink" data-guide="' + key + '">報名</button>'
+    + '<button class="btn btn-line" data-asktoggle="' + key + '">提問</button>'
     + '<button class="btn btn-line" data-cmttoggle="' + key + '">留言</button>'
-    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 我想報名' : '我想報名') + '</button>'
+    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
     + '<button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 已報名' : '已報名') + '</button>'
     + '<button class="btn btn-line" data-share="' + key + '">分享</button>'
     + (r.sourceKey === 'schkm-2027' ? '<a class="btn btn-red" href="/schkm" style="text-decoration:none">渣馬專頁 →</a>' : '')
@@ -782,7 +782,7 @@ function cardSlim(r) {
   var lst = listState(r.sourceKey);
   var wantOn = !!(lst && lst.st === 'want'), entOn = !!(lst && lst.st === 'entered');
   var badges = statusBadge(r) + dlChip(r)
-    + (entOn ? '<span class="badge b-ok">你已報名</span>' : (wantOn ? '<span class="badge b-tbc">我想報名</span>' : ''));
+    + (entOn ? '<span class="badge b-ok">你已報名</span>' : (wantOn ? '<span class="badge b-tbc">想報名</span>' : ''));
   var fact1 = (r._dist && r._dist.length)
     ? r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join('・')
     : ((SPORT_ZH[r.sport] || '') + (r.region ? ' · ' + (REGION_ZH[r.region] || '') : ''));
@@ -796,7 +796,7 @@ function cardSlim(r) {
     + (fact2 ? '<span class="s-fact s-fee">' + fact2 + '</span>' : '')
     + '</div>'
     + '<div class="card-actions">'
-    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 我想報名' : '加入清單') + '</button>'
+    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
     + (r.sourceUrl
       ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '" style="text-decoration:none">去報名 ↗</a>'
       : '<a class="btn btn-red" href="/race/' + key + '" style="text-decoration:none">看詳情</a>')
@@ -1014,7 +1014,7 @@ function bindCommentActions(list, key) {
     var text = ta2 ? ta2.value : '';
     if (!text.trim()) { msg.textContent = '請先寫下一句。'; return; }
     var name = nm2 ? nm2.value : '';
-    btn.disabled = true; msg.textContent = '刊登緊…';
+    btn.disabled = true; msg.textContent = '刊登中…';
     post('/api/comments', { raceId: rkey, name: name, text: text, parentId: pid }).then(function (d) {
       btn.disabled = false;
       if (d.error) { msg.textContent = d.error; return; }
@@ -1054,7 +1054,7 @@ function bindReminderButtons() {
     var msg = document.getElementById('remindmsg-' + key);
     var btn = this;
     if (!email) { msg.textContent = '請先填 email。'; return; }
-    btn.disabled = true; msg.textContent = '記低緊…';
+    btn.disabled = true; msg.textContent = '儲存中…';
     post('/api/reminders', { email: email, raceKey: key, source: src, website: hp }).then(function (d) {
       if (d.error) { btn.disabled = false; msg.textContent = d.error; return; }
       try {
@@ -1200,7 +1200,7 @@ function bindCardButtons() {
     var consent = !!(consentEl && consentEl.checked);
     if (photo && !consent) { msg.textContent = '已上載相片 — 勾選授權格才能刊登，或者不要加相。'; return; }
     var subs = { course: subVal(key, 'course'), water: subVal(key, 'water'), bags: subVal(key, 'bags'), transport: subVal(key, 'transport') };
-    btn.disabled = true; msg.textContent = '刊登緊…';
+    btn.disabled = true; msg.textContent = '刊登中…';
     post('/api/comments', { raceId: key, name: name, tag: tag, band: band, text: text, rating: rating, subs: subs, photo: photo, photoConsent: consent }).then(function (d) {
       btn.disabled = false;
       if (d.error) { msg.textContent = d.error; return; }
@@ -1256,7 +1256,7 @@ function showSticky(key) {
   var lst = listState(key);
   var wantOn = !!(lst && lst.st === 'want');
   bar.innerHTML = '<span class="sb-name">' + esc(r.nameZh || r.nameEn || '') + '</span>'
-    + '<button class="btn btn-line" data-sb-want="' + esc(key) + '">' + (wantOn ? '✓ 我想報名' : '加入清單') + '</button>'
+    + '<button class="btn btn-line" data-sb-want="' + esc(key) + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
     + (r.sourceUrl ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(key) + '" style="text-decoration:none">去報名</a>' : '');
   bar.classList.add('show');
   var wb2 = bar.querySelector('[data-sb-want]');
@@ -1320,8 +1320,8 @@ function renderMine() {
     if (document.body.getAttribute('data-page') === 'my') {
       sec.style.display = '';
       var cur = RACES.filter(isCurated).slice(0, 6);
-      body.innerHTML = '<p style="font-size:14px">尚未記錄賽事 — 點按賽事卡上的「加入清單」，或者進入賽事頁點按「我想報名／已報名」，就會記錄在這裡，幫你倒數並提醒你截止。</p>'
-        + (cur.length ? '<div class="mine-gt" style="margin-top:16px">編輯精選 — 點按「加入清單」即刻加入清單</div><div class="grid" style="margin-top:10px">' + cur.map(cardSlim).join('') + '</div>' : '<p style="font-size:14px;margin-top:10px">去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部賽事。</p>');
+      body.innerHTML = '<p style="font-size:14px">尚未記錄賽事 — 在賽事卡或賽事頁點按「想報名／已報名」，就會記錄在這裡，幫你倒數並提醒你截止。</p>'
+        + (cur.length ? '<div class="mine-gt" style="margin-top:16px">編輯精選 — 點按「想報名」加入清單</div><div class="grid" style="margin-top:10px">' + cur.map(cardSlim).join('') + '</div>' : '<p style="font-size:14px;margin-top:10px">去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部賽事。</p>');
       bindCardButtons();
     } else { sec.style.display = 'none'; }
     return;
@@ -1346,7 +1346,7 @@ function renderMine() {
     h += '<div style="margin-top:12px"><button class="btn btn-ink" id="mine-ical">匯出行事曆（.ics）</button> <a class="btn btn-line" id="mine-subscribe" href="#" style="text-decoration:none">訂閱截止日曆</a></div>';
   }
   if (want.length) {
-    h += '<div class="mine-gt" style="margin-top:16px">我想報名</div>' + want.map(function (r) {
+    h += '<div class="mine-gt" style="margin-top:16px">想報名</div>' + want.map(function (r) {
       return '<div class="mine-item"><div class="mine-info"><div class="nm">' + esc(r.nameZh || r.nameEn || '') + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期待公佈') + '</div></div>'
         + '<button class="btn btn-line" data-toentered="' + esc(r.sourceKey) + '">轉做已報名</button>'
         + '<button class="btn btn-line" data-unlist="' + esc(r.sourceKey) + '">移除</button></div>';
@@ -1475,9 +1475,9 @@ function calcRun() {
   if (!pb || !goal) { out.textContent = '輸入你的 PB 時間（與目標時間）才能計算。'; return; }
   var km = CALC_KM[dist];
   var distName = dist === 'marathon' ? '全馬' : (dist === 'half' ? '半馬' : '10K');
-  var head = goalName + '（' + distName + '・' + (sex === 'male' ? '男子' : '女子') + '）：' + fmtTime(goal) + '，即係平均 ' + fmtPace(goal / km) + '。';
+  var head = goalName + '（' + distName + '・' + (sex === 'male' ? '男子' : '女子') + '）：' + fmtTime(goal) + '，即是平均 ' + fmtPace(goal / km) + '。';
   if (pb <= goal) out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + ' 已經快過門檻 ' + fmtTime(goal - pb) + ' — 達標了，恭喜！下一步：看看哪場認可賽事適合你再跑快一點。';
-  else out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + '，還差 ' + fmtTime(pb - goal) + '，即係每公里要快約 ' + Math.round((pb - goal) / km) + ' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。';
+  else out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + '，還差 ' + fmtTime(pb - goal) + '，即是每公里要快約 ' + Math.round((pb - goal) / km) + ' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。';
 }
 
 // Beginner list for the 第一次比賽 section: Hong Kong running races with a
@@ -2970,17 +2970,17 @@ const EN_SUBS = [
   ["'（還有 ' + dleft + ' 日）'", "' (' + dleft + ' days left)'"],
   // card chrome
   ["'<span class=\"badge b-ok\">你已報名</span>'", "'<span class=\"badge b-ok\">You entered</span>'"],
-  ["'<span class=\"badge b-tbc\">我想報名</span>'", "'<span class=\"badge b-tbc\">On my list</span>'"],
+  ["'<span class=\"badge b-tbc\">想報名</span>'", "'<span class=\"badge b-tbc\">On my list</span>'"],
   ["· 你已報名，還有 ' + dd + ' 日</span>", "· You entered — ' + dd + ' days to go</span>"],
   ["· ' + dd + ' 日後</span>", "· in ' + dd + ' days</span>"],
   ["· 今日</span>", "· Today</span>"],
-  ["'<button class=\"btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '\" data-want=\"' + key + '\">' + (wantOn ? '✓ 我想報名' : '我想報名') + '</button>'",
+  ["'<button class=\"btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '\" data-want=\"' + key + '\">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'",
    "'<button class=\"btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '\" data-want=\"' + key + '\">' + (wantOn ? '✓ Saved' : 'Save') + '</button>'"],
-  ["(wantOn ? '✓ 我想報名' : '加入清單')", "(wantOn ? '✓ Saved' : 'Add to list')"],
+  ["(wantOn ? '✓ 想報名' : '想報名')", "(wantOn ? '✓ Saved' : 'Save')"],
   ["(entOn ? '✓ 已報名' : '已報名')", "(entOn ? '✓ Entered' : 'I entered')"],
   ["data-detail=\"' + key + '\">詳情</button>", "data-detail=\"' + key + '\">Details</button>"],
-  [">教我如何報名</button>", ">How to enter</button>"],
-  ["data-asktoggle=\"' + key + '\">問問我們</button>", "data-asktoggle=\"' + key + '\">Ask us</button>"],
+  [">報名</button>", ">Enter</button>"],
+  ["data-asktoggle=\"' + key + '\">提問</button>", "data-asktoggle=\"' + key + '\">Ask</button>"],
   ["data-cmttoggle=\"' + key + '\">留言</button>", "data-cmttoggle=\"' + key + '\">Comments</button>"],
   ["data-share=\"' + key + '\">分享</button>", "data-share=\"' + key + '\">Share</button>"],
   [">渣馬專頁 →</a>", ">SCHKM page →</a>"],
@@ -3004,7 +3004,7 @@ const EN_SUBS = [
   ["相片：", "Photo: "],
   // ask box
   ["placeholder=\"問問這場比賽（例如：外國人能報名嗎？）\"", "placeholder=\"Ask about this race (e.g. can overseas runners enter?)\""],
-  ["data-ask=\"' + key + '\">問問</button>", "data-ask=\"' + key + '\">Ask</button>"],
+  ["data-ask=\"' + key + '\">提問</button>", "data-ask=\"' + key + '\">Ask</button>"],
   ["正在為你搜尋，請稍候…", "Working on it — one moment…"],
   ["出了問題：", "Something went wrong: "],
   ["未知錯誤", "unknown error"],
@@ -3051,7 +3051,7 @@ const EN_SUBS = [
    "Comments are published immediately, no account needed. Just share your experience; no personal attacks, profanity or links, and please do not post personal details."],
   ["'請先寫下一句。'", "'Write a line first.'"],
   ["'已上載相片 — 勾選授權格才能刊登，或者不要加相。'", "'You added a photo — tick the permission box to publish, or remove the photo.'"],
-  ["'刊登緊…'", "'Posting…'"],
+  ["'刊登中…'", "'Posting…'"],
   ["'多謝你的留言！'", "'Thanks for your comment!'"],
   ["'已加相 — 記得剔授權格。'", "'Photo added — remember to tick the permission box.'"],
   ["'這張相無法讀取，請試另一張。'", "'That photo could not be read — try another.'"],
@@ -3064,13 +3064,13 @@ const EN_SUBS = [
   ["參賽者相片 — 由上載者授權 ALLEZ 使用", "Participant photos — used with the uploaders\\' permission"],
   ["alt=\"參賽者上載的相片\"", "alt=\"Photo uploaded by a participant\""],
   ["留言暫時無法載入，請稍後再試。", "Comments could not be loaded — please try later."],
-  ["載入緊…", "Loading…"],
+  ["載入中…", "Loading…"],
   // reminder box
   ["驚錯過截止？留 email，截止前 7 日同前 1 日提你。", "Do not miss the deadline — leave your email and we will remind you 7 days and 1 day before it."],
   ["placeholder=\"你的 email\"", "placeholder=\"Your email\""],
   [">提我</button>", ">Remind me</button>"],
   ["'請先填 email。'", "'Enter your email first.'"],
-  ["'記低緊…'", "'Saving…'"],
+  ["'儲存中…'", "'Saving…'"],
   ["'<div class=\"rt\">好，截止前 7 日同前 1 日提你。</div>'", "'<div class=\"rt\">Done — we will remind you 7 days and 1 day before the deadline.</div>'"],
   // toolbar / list
   ["+ ' / ' + RACES.length + ' 場'", "+ ' / ' + RACES.length + ' races'"],
@@ -3083,9 +3083,9 @@ const EN_SUBS = [
   ["this.textContent = open ? '收起 ▴' : '多填幾項，推介更準（可跳過）▾';",
    "this.textContent = open ? 'Show less ▴' : 'Add more for better matches (optional) ▾';"],
   // my list
-  ["'<p style=\"font-size:14px\">尚未記錄賽事 — 點按賽事卡上的「加入清單」，或者進入賽事頁點按「我想報名／已報名」，就會記錄在這裡，幫你倒數並提醒你截止。</p>'",
-   "'<p style=\"font-size:14px\">Nothing saved yet — tap \"Add to list\" on a race card, or \"Want to enter / I entered\" on a race page, and it will be saved here with countdowns and deadline reminders.</p>'"],
-  [">編輯精選 — 點按「加入清單」即刻加入清單</div>", ">Editor\\'s picks — tap \"Add to list\" to save</div>"],
+  ["'<p style=\"font-size:14px\">尚未記錄賽事 — 在賽事卡或賽事頁點按「想報名／已報名」，就會記錄在這裡，幫你倒數並提醒你截止。</p>'",
+   "'<p style=\"font-size:14px\">Nothing saved yet — tap \"Want to enter / I entered\" on a race card or race page, and it will be saved here with countdowns and deadline reminders.</p>'"],
+  [">編輯精選 — 點按「想報名」加入清單</div>", ">Editor\\'s picks — tap \"Want to enter\" to save</div>"],
   ["去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>看全部賽事。",
    "See all races on the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a>."],
   ["'<div class=\"mine-gt\">已報名 — 你的倒數</div>'", "'<div class=\"mine-gt\">Entered — your countdown</div>'"],
@@ -3097,7 +3097,7 @@ const EN_SUBS = [
   [">C 賽事</option>", ">C race</option>"],
   ["匯出行事曆（.ics）", "Export calendar (.ics)"],
   ["訂閱截止日曆", "Subscribe to deadline calendar"],
-  ["'<div class=\"mine-gt\" style=\"margin-top:16px\">我想報名</div>'", "'<div class=\"mine-gt\" style=\"margin-top:16px\">Want to enter</div>'"],
+  ["'<div class=\"mine-gt\" style=\"margin-top:16px\">想報名</div>'", "'<div class=\"mine-gt\" style=\"margin-top:16px\">Want to enter</div>'"],
   [">轉做已報名</button>", ">Mark as entered</button>"],
   [">移除</button>", ">Remove</button>"],
   ["個人檔案已記錄。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">去個人篩選重新選擇 →</a>",
@@ -3143,13 +3143,13 @@ const EN_SUBS = [
   ["goalName = '香港長跑百傑入榜門檻';", "goalName = 'Hong Kong Top 100 qualifying threshold';"],
   ["goalName = '渣打馬拉松 2027 挑戰組達標時間';", "goalName = 'SCHKM 2027 Challenge Group qualifying time';"],
   ["goalName = '你的自訂目標';", "goalName = 'Your custom target';"],
-  ["var head = goalName + '（' + distName + '・' + (sex === 'male' ? '男子' : '女子') + '）：' + fmtTime(goal) + '，即係平均 ' + fmtPace(goal / km) + '。';",
+  ["var head = goalName + '（' + distName + '・' + (sex === 'male' ? '男子' : '女子') + '）：' + fmtTime(goal) + '，即是平均 ' + fmtPace(goal / km) + '。';",
    "var head = goalName + ' (' + distName + ' · ' + (sex === 'male' ? 'Men' : 'Women') + '): ' + fmtTime(goal) + ', average pace ' + fmtPace(goal / km) + '.';"],
   ["out.textContent = '輸入你的 PB 時間（與目標時間）才能計算。';", "out.textContent = 'Enter your PB (and target time) to calculate.';"],
   ["' 已經快過門檻 '", "' is already inside the standard by '"],
   ["' — 達標了，恭喜！下一步：看看哪場認可賽事適合你再跑快一點。'", "' — you qualify. Next: find a recognised race and push it further.'"],
   ["'，還差 '", "', gap '"],
-  ["'，即係每公里要快約 '", "', about '"],
+  ["'，即是每公里要快約 '", "', about '"],
   ["' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。'", "' sec/km faster. No need to close it all at once — narrow it season by season.'"],
   // beginner wizard
   ["? '按你的答案，這幾場最適合你現在試：' : ''", "? 'Based on your answers, these suit you best right now:' : ''"],
