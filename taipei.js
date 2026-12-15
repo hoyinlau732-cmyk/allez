@@ -104,7 +104,7 @@ function intlSection() {
   return `
   <section class="sec" id="sec-taipei-intl">
     <div class="sec-head"><h2>國際組形勢</h2><span class="line"></span></div>
-    <p class="sec-sub">金標賽事按世界田徑總會規例，會邀請標籤精英出賽；台北馬嘅完整邀請名單，按慣例由大會喺賽前記者會公佈。上屆嘅陣容深度，已經寫清楚呢場比賽嘅競爭水平 — 以下係上屆頒獎台成績，係今年形勢嘅對照基準。</p>
+    <p class="sec-sub">以下係上屆頒獎台成績 — 今年形勢嘅對照基準。</p>
     <div class="panel">
       <h3 style="margin:4px 0 2px;font-size:var(--fs-3)">上屆男子組前列</h3>
       ${benchRows(b.men)}

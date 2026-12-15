@@ -672,7 +672,7 @@ function card(r) {
   }
   var guide = '';
   if (r.guideSteps && r.guideSteps.length) guide = '<ol>' + r.guideSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
-  else guide = '<p>呢場暫時未有逐步教學，請去官方頁面睇報名詳情。</p>';
+  else guide = '<p>請去官方頁面睇報名詳情。</p>';
   if (r.sourceUrl) guide += '<p style="margin-top:8px"><a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方頁面 ↗</a></p>';
   var key = esc(r.sourceKey);
   var lst = listState(r.sourceKey);
@@ -1574,7 +1574,7 @@ function renderPbGap() {
     if (sex && typeof band === 'number' && SCHKM_STD[d.k] && SCHKM_STD[d.k][sex]) rows += gapRow('渣打香港馬拉松 2027 挑戰組（' + d.zh + '）', d.zh, SCHKM_STD[d.k][sex][band], pb, '/race/schkm-2027');
   });
   if (rows) {
-    h += '<div class="mine-gt">按你嘅 PB 自動對照</div>' + rows
+    h += '<div class="mine-gt">按你嘅 PB 對照</div>' + rows
       + '<p class="p-note" style="margin-top:8px">門檻來源同「差幾多」計數機一樣：百傑門檻（hktop100.run 整理）、渣馬挑戰組（《渣打香港馬拉松 2027 條款及細則》，按你嘅年齡組別）。</p>';
   } else if (Object.keys(pbs).length) {
     h += '<p style="font-size:14px">讀到你嘅 PB，但要埋性別（同渣馬挑戰組嘅年齡組別）先對照到 — 喺下面補返。</p>';
@@ -2407,7 +2407,7 @@ const FOOTER = `  <footer>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">資料點樣核實、錯咗點處理：<a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">我哋點核實資料・更正記錄 →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">去海外比賽，名額連酒店一齊搞掂：<a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">海外賽事套票 →</a></div>
       </div>
-      <div class="src">資料嚟自各賽事主辦單位官方頁面；日期、費用同名額隨時可能改動，報名前以主辦單位最新公布為準。未公布嘅資料會如實標明。外幣費用嘅港幣數字係估算，實際收費以付款時為準。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>
+      <div class="src">資料嚟自各賽事主辦單位官方頁面；日期、費用同名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用嘅港幣數字係估算，實際收費以付款時為準。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>
     </div>
   </footer>`;
 const FOOTER_EN = `  <footer>
@@ -2419,7 +2419,7 @@ const FOOTER_EN = `  <footer>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">How data is verified and corrected: <a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">How we check our data · correction log →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">Racing overseas? Entry and hotel together: <a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Overseas race packages →</a></div>
       </div>
-      <div class="src">Race information comes from each event organiser's official pages; dates, fees and quotas can change — check the organiser's latest announcement before entering. Figures not yet announced are marked as such. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.</div>
+      <div class="src">Race information comes from each event organiser's official pages; dates, fees and quotas can change — check the organiser's latest announcement before entering. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.</div>
     </div>
   </footer>`;
 function footerFor(lang) { return lang === 'en' ? FOOTER_EN : FOOTER; }
@@ -2546,7 +2546,7 @@ const EN_SUBS = [
   ["function field(k, v, raw) { if (!v) return ''; return '<div class=\"field ' + (FIELD_CLS[k] || '') + '\"><span class=\"k\">' + k + '</span>",
    "function field(k, v, raw) { if (!v) return ''; var LK = { '日期': 'Date', '地點': 'Venue', '主辦': 'Organiser', '組別': 'Categories', '費用': 'Entry fee', '報名': 'How to enter', '獎金': 'Prize money', '備註': 'Notes', '截止': 'Deadline', '上屆情況': 'Last edition', '認證': 'Certification', '達標': 'Qualifying', '爬升': 'Elevation gain', '氣溫': 'Weather' }; return '<div class=\"field ' + (FIELD_CLS[k] || '') + '\"><span class=\"k\">' + (EN ? (LK[k] || k) : k) + '</span>"],
   // detail / guide / sources
-  ["'<p>呢場暫時未有逐步教學，請去官方頁面睇報名詳情。</p>'", "'<p>No step-by-step guide for this race yet — see the official page for entry details.</p>'"],
+  ["'<p>請去官方頁面睇報名詳情。</p>'", "'<p>See the official page for entry details.</p>'"],
   [">官方頁面 ↗</a>", ">Official page ↗</a>"],
   [">官方頁面 ' + (i + 1)", ">Official page ' + (i + 1)"],
   ["'來源：<a href=\"'", "'Source: <a href=\"'"],
@@ -2675,7 +2675,7 @@ const EN_SUBS = [
    "We have your PB — add your group (and age group for the SCHKM standards) below to compare."],
   ["未有可對照嘅 PB — 喺下面入返你嘅最佳時間，我哋即刻幫你對照百傑門檻同渣馬挑戰組達標線。未有 PB 住？去<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">個人篩選</a>填返你嘅水平。",
    "No PB to compare yet — enter your best times below and we will check them against the Top 100 thresholds and the SCHKM Challenge Group standards. No PB yet? Tell us your level in <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Race Finder</a>."],
-  [">按你嘅 PB 自動對照</div>", ">Matched against your PB automatically</div>"],
+  [">按你嘅 PB 對照</div>", ">Against your PB</div>"],
   ["<label>組別</label><select id=\"pbg-sex\">", "<label>Group</label><select id=\"pbg-sex\">"],
   [">揀組別</option>", ">Choose</option>"],
   [">男子</option>", ">Men</option>"],

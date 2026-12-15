@@ -104,7 +104,7 @@ const TOOLBAR = `  <div class="toolbar" id="toolbar">
       <button class="tb-clear" id="tb-clear">✕ 清除篩選</button>
     </div>
     <div id="filter-body">
-    <div class="searchrow"><input id="f-search" type="search" placeholder="搜尋賽事名、地點、主辦 — 打錯少少都搵到" autocomplete="off"></div>
+    <div class="searchrow"><input id="f-search" type="search" placeholder="搜尋賽事名、地點、主辦" autocomplete="off"></div>
     <div class="chips" id="chips-quick">
       <span class="tb-label">熱門</span>
       <button class="chip" data-quick="half">半馬</button>
@@ -208,7 +208,7 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
                 <div class="fitem"><label>目標係咩？</label><input id="p-coach-goal" placeholder="例如：完成第一個半馬／10K 入 50 分"></div>
               </div>
             </div>
-            <div class="note">資料只存喺你部裝置；我哋只會記低「有人想搵教練」呢個不記名數字，用嚟睇需求。</div>
+            <div class="note">資料只存喺你部裝置。</div>
           </div>
         </div>
         <div style="margin-top:14px"><button class="btn btn-red" id="p-btn">即刻幫我揀</button></div>
@@ -236,12 +236,12 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
           <div class="fitem"><label>想參加嘅月份</label><input id="m-months" placeholder="例如：2027 年 1 至 3 月"></div>
         </div>
         <div style="margin-top:14px"><button class="btn btn-red" id="m-btn">幫我篩選</button></div>
-        <p class="p-note">資料會記喺呢部裝置，下次自動填返；唔想留，喺上面個人檔案清除。</p>
+        <p class="p-note">資料只記喺呢部裝置；唔想留，喺上面個人檔案清除。</p>
         <div class="answer" id="m-answer"></div>
       </div>
 
       <div id="tab-chat" style="display:none">
-        <p style="color:var(--dim);font-size:13.5px;margin-bottom:10px">點問都得 — 我哋只用本站核實過嘅資料答。例如：「我想 3 月去日本跑半馬」</p>
+        <p style="color:var(--dim);font-size:13.5px;margin-bottom:10px">點問都得。例如：「我想 3 月去日本跑半馬」</p>
         <textarea id="chat-q" placeholder="我想…"></textarea>
         <div style="margin-top:10px"><button class="btn btn-red" id="chat-btn">問吓我哋</button></div>
         <div class="answer" id="chat-answer"></div>
@@ -363,7 +363,7 @@ const MATCH_CTA = '<div style="margin-top:14px"><a class="btn btn-ink" href="/ca
 
 const SEC_PBGAP = `  <section class="sec" id="sec-pbgap" style="margin-top:26px">
     <div class="sec-head"><h2>你差幾多</h2><span class="line"></span></div>
-    <p class="sec-sub">用你記低嘅 PB，自動對照百傑門檻同渣馬挑戰組達標線，唔使逐場㩒計數機。</p>
+    <p class="sec-sub">用你記低嘅 PB，對照百傑門檻同渣馬挑戰組達標線，睇吓差幾多。</p>
     <div class="mine-panel" id="pbgap-body"></div>
   </section>`;
 
@@ -424,7 +424,7 @@ const PAGES_EN_SUBS = [
   ["<span class=\"bar\"></span>篩選</span>", "<span class=\"bar\"></span>Filters</span>"],
   ["<span id=\"tb-toggle-label\">展開</span>", "<span id=\"tb-toggle-label\">Expand</span>"],
   ["✕ 清除篩選", "✕ Clear filters"],
-  ["placeholder=\"搜尋賽事名、地點、主辦 — 打錯少少都搵到\"", "placeholder=\"Search race name, venue, organiser — typos OK\""],
+  ["placeholder=\"搜尋賽事名、地點、主辦\"", "placeholder=\"Search race name, venue, organiser\""],
   ["<span class=\"tb-label\">熱門</span>", "<span class=\"tb-label\">Popular</span>"],
   [">半馬</button>", ">Half marathon</button>"],
   [">全馬</button>", ">Marathon</button>"],
@@ -502,7 +502,7 @@ const PAGES_EN_SUBS = [
   ["placeholder=\"例如：港島東／沙田／觀塘\"", "placeholder=\"e.g. Hong Kong Island East / Sha Tin / Kwun Tong\""],
   ["<label>目標係咩？</label>", "<label>What is your goal?</label>"],
   ["placeholder=\"例如：完成第一個半馬／10K 入 50 分\"", "placeholder=\"e.g. finish my first half marathon / 10K under 50 min\""],
-  ["資料只存喺你部裝置；我哋只會記低「有人想搵教練」呢個不記名數字，用嚟睇需求。", "Stored only on this device; we only record an anonymous count of \"someone wants a coach\" to gauge demand."],
+  ["資料只存喺你部裝置。", "Stored only on this device."],
   [">即刻幫我揀</button>", ">Pick for me</button>"],
   [">個人篩選</button>", ">Race Finder</button>"],
   [">問賽事</button>", ">Ask about races</button>"],
@@ -522,8 +522,8 @@ const PAGES_EN_SUBS = [
   ["<label>想參加嘅月份</label>", "<label>Months you want to race</label>"],
   ["placeholder=\"例如：2027 年 1 至 3 月\"", "placeholder=\"e.g. Jan to Mar 2027\""],
   [">幫我篩選</button>", ">Filter for me</button>"],
-  ["資料會記喺呢部裝置，下次自動填返；唔想留，喺上面個人檔案清除。", "Details are kept on this device and filled in automatically next time; clear them any time in the profile above."],
-  ["點問都得 — 我哋只用本站核實過嘅資料答。例如：「我想 3 月去日本跑半馬」", "Ask any way you like — answers use only data verified on this site. For example: \"I want to run a half marathon in Japan in March\""],
+  ["資料只記喺呢部裝置；唔想留，喺上面個人檔案清除。", "Details are kept only on this device; clear them any time in the profile above."],
+  ["點問都得。例如：「我想 3 月去日本跑半馬」", "Ask any way you like. For example: \"I want to run a half marathon in Japan in March\""],
   ["placeholder=\"我想…\"", "placeholder=\"I want to…\""],
   [">問吓我哋</button>", ">Ask us</button>"],
   ["<label>賽事 A</label>", "<label>Race A</label>"],
@@ -594,7 +594,7 @@ const PAGES_EN_SUBS = [
   // match CTA + PB gap
   ["睇你嘅賽事日曆 →", "See your race calendar →"],
   ["<h2>你差幾多</h2>", "<h2>Your gap</h2>"],
-  ["用你記低嘅 PB，自動對照百傑門檻同渣馬挑戰組達標線，唔使逐場㩒計數機。", "Your saved PB, checked automatically against the Top 100 thresholds and the SCHKM Challenge Group standards — no need to run the calculator race by race."],
+  ["用你記低嘅 PB，對照百傑門檻同渣馬挑戰組達標線，睇吓差幾多。", "See how your saved PB compares with the Top 100 thresholds and the SCHKM Challenge Group standards."],
   // repairs / functional links
   ["唔使開戶口、唔使留電郵。", "No account, no email needed. "],
   ["href=\"/races?q=接力\"", "href=\"/races?q=relay\""],
