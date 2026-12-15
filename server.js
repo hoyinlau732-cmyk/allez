@@ -890,7 +890,7 @@ const server = http.createServer(async (req, res) => {
   const langCookie = (langParam === 'en' || langParam === 'zh')
     ? 'allez_lang=' + langParam + '; Path=/; Max-Age=31536000; SameSite=Lax' : null;
   const send = (code, obj, type) => {
-    const body = (type && typeof obj === 'string') ? obj : JSON.stringify(obj);
+    const body = Buffer.isBuffer(obj) ? obj : (type && typeof obj === 'string') ? obj : JSON.stringify(obj);
     const headers = { 'Content-Type': type || 'application/json; charset=utf-8' };
     if (langCookie && String(headers['Content-Type']).indexOf('text/html') === 0) headers['Set-Cookie'] = langCookie;
     res.writeHead(code, headers);
@@ -1072,6 +1072,19 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/trust') {
       bump('page');
       return send(200, require('./trust').build(reqLangVal), 'text/html; charset=utf-8');
+    }
+    if (req.method === 'GET' && url.pathname.startsWith('/img/')) {
+      // Running-class photos: serve the on-disk file when one exists,
+      // else the embedded copy in rcimages.js (the GitHub push path for
+      // this package is text-only, so the binaries cannot travel as
+      // files — see the header of rcimages.js).
+      const imgKey = decodeURIComponent(url.pathname.slice('/img/'.length));
+      const imgFile = path.join(PUBLIC_DIR, 'img', imgKey);
+      if (imgFile.startsWith(PUBLIC_DIR) && fs.existsSync(imgFile) && fs.statSync(imgFile).isFile()) {
+        return send(200, fs.readFileSync(imgFile), MIME[path.extname(imgFile)] || 'application/octet-stream');
+      }
+      const imgB64 = require('./rcimages')[imgKey];
+      if (imgB64) return send(200, Buffer.from(imgB64, 'base64'), 'image/jpeg');
     }
     if (req.method === 'GET') {
       if (url.pathname === '/' || url.pathname === '/index.html') {

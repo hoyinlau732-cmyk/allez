@@ -42,6 +42,7 @@ function build(lang) {
   ];
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + L('Sportiverse 跑步訓練班 2027 新一期', 'Sportiverse Running Class — 2027 New Term') + '</h2><span class="line"></span></div>'
     + '<p class="sec-sub">' + L('為海外馬拉松做好準備 — 由前香港田徑代表隊教練尹焯熙親自指導，助教劉晧賢從旁協助。12 堂系統訓練，幫你打好基礎、改善跑姿，安心站上起跑線。', 'Get ready for an overseas marathon — coached by former Hong Kong team coach Hei Sir Wan, assisted by Bryan Lau. Twelve structured sessions to build your base, improve your form and reach the start line with confidence.') + '</p>'
+    + '<figure class="racephoto" style="margin:0 0 16px"><img src="/img/rc-hero.jpg" alt="' + L('跑步訓練班學員黃昏時在深水埗運動場跑道上合照', 'Running-class students in a group photo at dusk on the track at Sham Shui Po Sports Ground') + '" width="900" height="675" style="width:100%;height:auto"><figcaption>' + L('相片：Sportiverse', 'Photo: Sportiverse') + '</figcaption></figure>'
     + '<div class="panel"><div class="fgrid">'
     + factCell(L('日期', 'Dates'), L('2027 年 1 月 30 日至 4 月 24 日（全期 12 堂）', '30 Jan – 24 Apr 2027 (12 sessions)'))
     + factCell(L('時間', 'Time'), L('逢星期六 16:00–18:00', 'Saturdays 16:00–18:00'))
@@ -53,16 +54,18 @@ function build(lang) {
     + highlights.map(function (h) {
       return '<div class="panel" style="margin:0"><div style="font-weight:900;font-size:15.5px">' + (en ? h[1] : h[0]) + '</div><div style="font-size:13.5px;margin-top:4px">' + (en ? h[3] : h[2]) + '</div></div>';
     }).join('')
-    + '</div></section>'
+    + '</div>'
+    + '<figure class="racephoto" style="margin:14px auto 0;max-width:480px"><img src="/img/rc-session.jpg" alt="' + L('跑步訓練班學員在運動場跑道上熱身', 'Running-class students warming up on the track') + '" width="720" height="960" loading="lazy" style="width:100%;height:auto"><figcaption>' + L('相片：Sportiverse', 'Photo: Sportiverse') + '</figcaption></figure>'
+    + '</section>'
     + '<section class="sec"><div class="sec-head"><h2>' + L('上課日期（全期 12 堂）', 'Session dates (12 sessions)') + '</h2><span class="line"></span></div>'
     + '<div class="panel"><div style="display:flex;gap:8px;flex-wrap:wrap">'
     + (en ? datesEn : dates).map(function (d) { return '<span class="chip" style="cursor:default">' + (en ? d + ' (Sat)' : d + '（六）') + '</span>'; }).join('')
     + '</div><p class="p-note">' + L('註：2 月 6 日（星期六）為農曆年初一假期，當日停課一天，所以該週沒有課堂。', 'Note: Sat 6 Feb is the Lunar New Year holiday — no session that week.') + '</p></div></section>'
     + '<section class="sec"><div class="sec-head"><h2>' + L('教練團隊', 'Coaches') + '</h2><span class="line"></span></div><div class="grid">'
-    + '<div class="panel" style="margin:0"><div style="font-weight:900;font-size:16px">' + L('尹焯熙 Hei Sir（主教練）', 'Hei Sir Wan (Head coach)') + '</div>'
+    + '<div class="panel" style="margin:0"><img src="/img/rc-coach-hei.jpg" alt="' + L('主教練尹焯熙比賽中', 'Head coach Hei Wan in a race') + '" width="900" height="600" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 36%;border-radius:8px;display:block;margin-bottom:10px"><div style="font-weight:900;font-size:16px">' + L('尹焯熙 Hei Sir（主教練）', 'Hei Sir Wan (Head coach)') + '</div>'
     + '<div style="font-size:13.5px;margin-top:6px">' + L('Forza 跑會總教練、前香港田徑代表隊、2018 年男子馬拉松香港排名第二。', 'Head coach of Forza Running Club, former Hong Kong athletics team member, Hong Kong men\'s marathon No. 2 in 2018.') + '</div>'
     + '<div style="font-size:13.5px;margin-top:4px">' + L('個人最佳：半馬 1’07’50 · 馬拉松 2’27’26', 'PBs: half marathon 1’07’50 · marathon 2’27’26') + '</div></div>'
-    + '<div class="panel" style="margin:0"><div style="font-weight:900;font-size:16px">' + L('劉晧賢 Bryan Sir（助教）', 'Bryan Lau (Assistant coach)') + '</div>'
+    + '<div class="panel" style="margin:0"><img src="/img/rc-coach-bryan.jpg" alt="' + L('助教劉晧賢在肯亞公路跑步', 'Assistant coach Bryan Lau running on a road in Kenya') + '" width="420" height="560" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 25%;border-radius:8px;display:block;margin-bottom:10px"><div style="font-weight:900;font-size:16px">' + L('劉晧賢 Bryan Sir（助教）', 'Bryan Lau (Assistant coach)') + '</div>'
     + '<div style="font-size:13.5px;margin-top:6px">' + L('Sportiverse 形象大使｜跑步教練。', 'Sportiverse ambassador | running coach.') + '</div>'
     + '<div style="font-size:13.5px;margin-top:4px">' + L('新晉中長跑運動員，專項 800 米、1,500 米。', 'Middle-distance runner specialising in the 800m and 1,500m.') + '</div></div>'
     + '</div>'
