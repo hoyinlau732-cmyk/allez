@@ -121,15 +121,12 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .tb-title { font-weight: 900; font-size: 15px; display: flex; align-items: center; gap: 7px; }
   .tb-title .bar { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); display: inline-block; }
   .tb-count { color: var(--dim); font-size: 13.5px; }
-  .tb-clear { margin-left: auto; background: none; border: none; color: var(--brand-text); font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; display: none; }
-  #tb-toggle { display: none; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .tb-clear { margin-left: 6px; background: none; border: none; color: var(--brand-text); font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; display: none; }
+  #tb-toggle { display: inline-flex; margin-left: auto; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; }
   .tb-badge { display: none; background: var(--accent); color: var(--on-accent); border-radius: 999px; font-size: 11px; font-weight: 800; min-width: 18px; height: 18px; padding: 0 5px; align-items: center; justify-content: center; }
-  @media (max-width: 760px) {
-    #tb-toggle { display: inline-flex; margin-left: auto; }
-    .tb-clear { margin-left: 6px; }
-    #filter-body { display: none; }
-    .toolbar.open #filter-body { display: block; }
-  }
+  #filter-body { display: none; }
+  .toolbar.open #filter-body { display: block; }
+  .toolbar:not(.open) { padding: 8px 0 10px; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .chip { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px; }
   .chip .cdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
@@ -841,6 +838,20 @@ function updateBadge() {
   var open = document.getElementById('toolbar').classList.contains('open');
   badge.textContent = n;
   badge.style.display = (n && !open) ? 'inline-flex' : 'none';
+}
+/* Filter panel open/close. The panel stays folded to the slim bar; opening
+   records the scroll position and the scroll watcher below folds it away
+   again once the visitor scrolls down into the list. */
+var tbOpenY = null;
+function setToolbarOpen(open) {
+  var tb = document.getElementById('toolbar');
+  if (!tb) return;
+  tb.classList.toggle('open', open);
+  document.getElementById('tb-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.getElementById('tb-toggle-label').textContent = open ? '收起' : '展開';
+  document.getElementById('tb-chev').textContent = open ? '▴' : '▾';
+  tbOpenY = open ? window.scrollY : null;
+  updateBadge();
 }
 function setView(mode) {
   if (!document.getElementById('grid')) return;
@@ -1893,15 +1904,20 @@ function init(data) {
   document.getElementById('f-type').addEventListener('change', function () { F.type = this.value; applyFilter(true); });
   document.getElementById('f-month').addEventListener('change', function () { F.month = this.value; applyFilter(true); });
   document.getElementById('f-method').addEventListener('change', function () { F.method = this.value; applyFilter(true); });
-  // mobile filter collapse toggle (button only rendered at <=760px)
+  // filter collapse toggle: slim sticky bar stays reachable; the panel folds
+  // itself away once the visitor scrolls down into the list.
   document.getElementById('tb-toggle').addEventListener('click', function () {
-    var tb = document.getElementById('toolbar');
-    var open = tb.classList.toggle('open');
-    this.setAttribute('aria-expanded', open ? 'true' : 'false');
-    document.getElementById('tb-toggle-label').textContent = open ? '收起' : '展開';
-    document.getElementById('tb-chev').textContent = open ? '▴' : '▾';
-    updateBadge();
+    setToolbarOpen(!document.getElementById('toolbar').classList.contains('open'));
   });
+  var tbTicking = false;
+  window.addEventListener('scroll', function () {
+    if (tbOpenY === null || tbTicking) return;
+    tbTicking = true;
+    requestAnimationFrame(function () {
+      tbTicking = false;
+      if (tbOpenY !== null && window.scrollY - tbOpenY > 200) setToolbarOpen(false);
+    });
+  }, { passive: true });
   // list view toggle (card / compact), persisted across visits
   var savedView = 'card';
   try { savedView = localStorage.getItem('allez-view') || 'card'; } catch (e) {}
@@ -2639,6 +2655,8 @@ const EN_SUBS = [
    "document.getElementById('races-title').textContent = m === 'curated' ? 'Hong Kong picks this season' : 'Races';"],
   ["'編輯精選：認可、報名中、日子近。'", "'Editor\\'s picks: recognised, entries open, coming soon.'"],
   ["'全部賽事 — 最新消息以官方公佈為準。'", "'All races — check official announcements for the latest.'"],
+  ["document.getElementById('tb-toggle-label').textContent = open ? '收起' : '展開';",
+   "document.getElementById('tb-toggle-label').textContent = open ? 'Collapse' : 'Expand';"],
   ["this.textContent = open ? '收起 ▴' : '加多幾樣，推介更準（可跳過）▾';",
    "this.textContent = open ? 'Show less ▴' : 'Add more for better matches (optional) ▾';"],
   // my list
