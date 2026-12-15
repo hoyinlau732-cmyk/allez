@@ -74,6 +74,9 @@ function card(r, en) {
 function build(lang) {
   const en = lang === 'en';
   const list = PKGS.slice().sort(function (a, b) {
+    const aso = a.travelPackage && a.travelPackage.soldOut ? 1 : 0;
+    const bso = b.travelPackage && b.travelPackage.soldOut ? 1 : 0;
+    if (aso !== bso) return aso - bso;
     const ad = a.startDate || '9999', bd = b.startDate || '9999';
     if (ad !== bd) return ad < bd ? -1 : 1;
     return String(a.sourceKey).localeCompare(String(b.sourceKey));
