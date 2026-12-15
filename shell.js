@@ -423,6 +423,28 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .sb-acct { display: flex; align-items: center; margin-left: 10px; flex: none; }
   .sb-acct a { color: var(--on-ink); text-decoration: none; font-size: 13px; font-weight: 700; padding: 6px 10px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; white-space: nowrap; max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
   .toolbar { top: 51px; }
+  /* ---------- bottom tab bar + more sheet (phone-first nav) ----------
+     Mobile (<= 900px): the scrolling top nav row is replaced by a fixed
+     bottom tab bar (4 core sections + More) and a bottom sheet listing
+     every other destination. Desktop keeps the top nav row; the tab bar
+     and sheet stay hidden there, so nothing is duplicated. */
+  .tabbar, .moresheet { display: none; }
+  @media (max-width: 900px) {
+    .sb-nav { display: none; }
+    body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+    .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: var(--ink); color: var(--on-ink); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -6px 24px rgba(16,19,14,.22); }
+    .tabbar a, .tabbar button { flex: 1 1 0; min-width: 0; height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--on-ink); opacity: .62; text-decoration: none; font-size: 11.5px; font-weight: 700; font-family: inherit; background: none; border: none; cursor: pointer; padding: 0; }
+    .tabbar a.on, .tabbar button.on, .tabbar button[aria-expanded="true"] { opacity: 1; box-shadow: inset 0 3px 0 var(--accent); }
+    .tabbar svg { width: 22px; height: 22px; flex: none; }
+    #stickybar.show { bottom: calc(58px + env(safe-area-inset-bottom)); }
+    .moresheet.open { display: block; position: fixed; inset: 0; z-index: 90; }
+    .ms-back { position: absolute; inset: 0; background: rgba(10,12,9,.55); }
+    .ms-panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 78vh; overflow-y: auto; background: var(--surface); color: var(--text); border-radius: 16px 16px 0 0; padding: 8px 16px calc(14px + env(safe-area-inset-bottom)); box-shadow: var(--shadow-pop); }
+    .ms-panel a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 4px; color: var(--text); text-decoration: none; font-size: 15.5px; font-weight: 700; border-bottom: 1px solid var(--border); }
+    .ms-panel a.on { color: var(--brand-text); }
+    .ms-panel a .ms-go { color: var(--dim); font-size: 14px; }
+    .ms-close { display: block; width: 100%; margin-top: 12px; padding: 12px; font-family: inherit; font-size: 15px; font-weight: 800; color: var(--text); background: var(--surface-alt); border: none; border-radius: 999px; cursor: pointer; }
+  }
   /* ---------- card detail (progressive disclosure) ---------- */
   .detail { display: none; }
   .dchips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
@@ -2732,11 +2754,42 @@ const NAV = [
   ['/match', '幫我揀', 'Race Finder', 'match'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
   ['/column', '專欄', 'Column', 'column'], ['/my', '我的清單', 'My List', 'my']
 ];
+// Phone-first navigation: 4 core sections live in the fixed bottom tab
+// bar; every other destination lives in the More sheet it opens.
+const TABS = [
+  ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'],
+  ['/leagues', '聯賽', 'Leagues', 'leagues'], ['/my', '我的清單', 'My List', 'my']
+];
+const MORE = [
+  ['/', '首頁', 'Home', 'home'], ['/packages', '套票', 'Packages', 'packages'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'],
+  ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'], ['/match', '幫我揀', 'Race Finder', 'match'],
+  ['/column', '專欄', 'Column', 'column'], ['/running-class', '跑班', 'Running Class', 'running-class'], ['/beginner', '新手', 'First race', 'beginner']
+];
+const TB_ICONS = {
+  races: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21.5v-17"/><path d="M6 4.8h10.2l-2.4 3.2 2.4 3.2H6"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  leagues: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4z"/><path d="M8 5.5H4.8a3.3 3.3 0 0 0 3.4 4M16 5.5h3.2a3.3 3.3 0 0 1-3.4 4"/><path d="M12 12.5v2.7M9.4 20h5.2M10.2 15.2h3.6l.6 4.8H9.6z"/></svg>',
+  my: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10V21l-5-3.8L7 21z"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.1"/><circle cx="17.5" cy="6.5" r="2.1"/><circle cx="6.5" cy="17.5" r="2.1"/><circle cx="17.5" cy="17.5" r="2.1"/></svg>'
+};
+function tabbar(active, lang) {
+  const en = lang === 'en';
+  const moreOn = MORE.some(function (n) { return n[3] === active; });
+  let h = '<nav class="tabbar" aria-label="' + (en ? 'Main sections' : '主要欄目') + '">'
+    + TABS.map(function (n) { return '<a href="' + n[0] + '"' + (n[3] === active ? ' class="on" aria-current="page"' : '') + '>' + TB_ICONS[n[3]] + '<span>' + (en ? n[2] : n[1]) + '</span></a>'; }).join('')
+    + '<button type="button" id="tb-more" aria-haspopup="true" aria-expanded="false"' + (moreOn ? ' class="on"' : '') + '>' + TB_ICONS.more + '<span>' + (en ? 'More' : '更多') + '</span></button></nav>'
+    + '<div class="moresheet" id="moresheet" aria-hidden="true"><div class="ms-back" data-ms-close></div><div class="ms-panel" role="menu">'
+    + MORE.map(function (n) { return '<a href="' + n[0] + '" role="menuitem"' + (n[3] === active ? ' class="on"' : '') + '><span>' + (en ? n[2] : n[1]) + '</span><span class="ms-go" aria-hidden="true">→</span></a>'; }).join('')
+    + '<button type="button" class="ms-close" data-ms-close>' + (en ? 'Close' : '關閉') + '</button></div></div>'
+    + '<script>(function(){var b=document.getElementById("tb-more"),s=document.getElementById("moresheet");if(!b||!s)return;function open(){s.classList.add("open");s.setAttribute("aria-hidden","false");b.setAttribute("aria-expanded","true");}function close(){s.classList.remove("open");s.setAttribute("aria-hidden","true");b.setAttribute("aria-expanded","false");}b.addEventListener("click",function(){if(s.classList.contains("open"))close();else open();});var c=s.querySelectorAll("[data-ms-close]");for(var i=0;i<c.length;i++)c[i].addEventListener("click",close);document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script>';
+  return h;
+}
 function sitebar(active, lang) {
   const en = lang === 'en';
   return '<header class="sitebar"><div class="wrap sb-in"><a class="sb-logo" href="/">ALLEZ<span>.</span></a><nav class="sb-nav">'
     + NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[3] === active ? ' class="on"' : '') + '>' + (en ? n[2] : n[1]) + '</a>'; }).join('')
-    + '</nav><span class="sb-acct" id="sb-acct"><a href="/account">' + (en ? 'Log in' : '登入') + '</a></span><span class="sb-lang"><a data-langset="zh" href="?lang=zh"' + (en ? '' : ' class="on"') + '>繁</a><a data-langset="en" href="?lang=en"' + (en ? ' class="on"' : '') + '>EN</a></span></div></header>';
+    + '</nav><span class="sb-acct" id="sb-acct"><a href="/account">' + (en ? 'Log in' : '登入') + '</a></span><span class="sb-lang"><a data-langset="zh" href="?lang=zh"' + (en ? '' : ' class="on"') + '>繁</a><a data-langset="en" href="?lang=en"' + (en ? ' class="on"' : '') + '>EN</a></span></div></header>'
+    + tabbar(active, lang);
 }
 function head(title, page, lang, o) {
   const en = lang === 'en';
