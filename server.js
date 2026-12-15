@@ -13,17 +13,34 @@ const API_KEY = process.env.DEEPSEEK_API_KEY || '';
 const MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-flash';
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
+// --- durable store directory. When DATA_DIR is set (on Render it points
+// at the Persistent Disk mount, e.g. /var/data), the mutable JSON stores
+// (stats, comments, reminders) live there so they survive redeploys and
+// restarts. When unset, they stay beside this file as before. On boot, if
+// a store file is missing in DATA_DIR but a legacy copy exists beside this
+// file, the legacy copy is migrated over once (existing DATA_DIR files are
+// never overwritten).
+const DATA_DIR = process.env.DATA_DIR || '';
+const STORE_DIR = DATA_DIR || __dirname;
+if (DATA_DIR) { try { fs.mkdirSync(DATA_DIR, { recursive: true }); } catch (e) { /* store writes are best-effort anyway */ } }
+function storeFile(name) {
+  const target = path.join(STORE_DIR, name);
+  if (DATA_DIR && !fs.existsSync(target)) {
+    const legacy = path.join(__dirname, name);
+    if (fs.existsSync(legacy)) { try { fs.copyFileSync(legacy, target); } catch (e) { /* start fresh if the copy fails */ } }
+  }
+  return target;
+}
+
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'races.json'), 'utf8'));
 const RACES = DATA.races || [];
 const RANKINGS = JSON.parse(fs.readFileSync(path.join(__dirname, 'rankings.json'), 'utf8'));
 const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 
 // --- lightweight usage counters (aggregate counts only; no IPs or user
-// agents are read or stored). Persisted to stats.json beside this file.
-// NOTE: Render's filesystem is ephemeral, so counters reset whenever the
-// service redeploys or restarts — they measure usage since the current
-// deploy, which is what the 3-day review cycle needs.
-const STATS_FILE = path.join(__dirname, 'stats.json');
+// agents are read or stored). Persisted to stats.json in the store dir
+// (DATA_DIR when set — see above — so counters survive redeploys).
+const STATS_FILE = storeFile('stats.json');
 const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe'];
 let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, outbound: {}, days: {} };
 try {
@@ -62,12 +79,12 @@ function bump(bucket, name) {
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 
 // --- participant comments （參賽後感）, one list per race. Persisted to
-// comments.json beside this file with the same best-effort pattern as
-// stats.json (debounced write; storage failures never break a request).
-// NOTE: Render's filesystem is ephemeral, so the store resets whenever the
-// service redeploys or restarts. Each comment carries an id + timestamp so
-// individual comments can be removed later (no moderation UI in v1).
-const COMMENTS_FILE = path.join(__dirname, 'comments.json');
+// comments.json in the store dir (DATA_DIR when set, so comments survive
+// redeploys) with the same best-effort pattern as stats.json (debounced
+// write; storage failures never break a request). Each comment carries an
+// id + timestamp so individual comments can be removed later (no
+// moderation UI in v1).
+const COMMENTS_FILE = storeFile('comments.json');
 const COMMENT_TAGS = ['完賽', 'PB', '第一次參賽', '志願者'];
 // Optional self-reported finish-time band, shown beside the commenter's name
 // so star ratings carry the reviewer's level as context. Free text is never
@@ -90,13 +107,14 @@ function markCommentsDirty() {
 }
 
 // --- deadline-reminder signups: email + the race they want reminding about.
-// Persisted to reminders.json with the same best-effort pattern as comments.
-// IMPORTANT: Render's filesystem is ephemeral, so this file alone is NOT
-// durable storage. Set REMINDER_WEBHOOK_URL to forward every signup to a
-// durable service (mailing-list provider / sheet webhook) the moment it
-// arrives, and/or harvest via GET /api/reminders/export (ADMIN_TOKEN)
-// before every redeploy. Signups are never exposed by /api/stats (count only).
-const REMINDERS_FILE = path.join(__dirname, 'reminders.json');
+// Persisted to reminders.json in the store dir (DATA_DIR when set, so
+// signups survive redeploys) with the same best-effort pattern as comments.
+// As a belt-and-braces measure, set REMINDER_WEBHOOK_URL to forward every
+// signup to a durable service (mailing-list provider / sheet webhook) the
+// moment it arrives; signups can also be harvested via
+// GET /api/reminders/export (ADMIN_TOKEN). Signups are never exposed by
+// /api/stats (count only).
+const REMINDERS_FILE = storeFile('reminders.json');
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
 const REMINDER_WEBHOOK_URL = process.env.REMINDER_WEBHOOK_URL || '';
 let remindersStore = { signups: [] };
