@@ -420,6 +420,8 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .sb-lang { display: flex; gap: 2px; align-items: center; margin-left: 10px; flex: none; }
   .sb-lang a { color: var(--on-ink); text-decoration: none; font-size: 13px; font-weight: 700; padding: 6px 9px; border-radius: 999px; opacity: .55; white-space: nowrap; }
   .sb-lang a.on { opacity: 1; background: rgba(255,255,255,.16); }
+  .sb-acct { display: flex; align-items: center; margin-left: 10px; flex: none; }
+  .sb-acct a { color: var(--on-ink); text-decoration: none; font-size: 13px; font-weight: 700; padding: 6px 10px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; white-space: nowrap; max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
   .toolbar { top: 51px; }
   /* ---------- card detail (progressive disclosure) ---------- */
   .detail { display: none; }
@@ -466,6 +468,7 @@ function setListState(key, st, tag) {
   if (!st) { delete o[key]; }
   else { o[key] = { st: st, tag: tag !== undefined ? tag : ((o[key] && o[key].tag) || ''), ts: Date.now() }; }
   saveList(o);
+  pushListToServer();
 }
 
 /* ---------- FX estimates (rates checked 2026-12-13, exchangerate-api.com) ---------- */
@@ -1640,8 +1643,155 @@ var LAST_MATCH_SHARE = null;
 function loadProfile() {
   try { var p = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); return (p && typeof p === 'object') ? p : null; } catch (e) { return null; }
 }
-function saveProfile(p) { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (e) {} }
-function wipeProfile() { try { localStorage.removeItem(PROFILE_KEY); } catch (e) {} }
+function saveProfile(p) { try { if (p && typeof p === 'object') p.updatedAt = Date.now(); localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (e) {} pushProfileToServer(); }
+function wipeProfile() { try { localStorage.removeItem(PROFILE_KEY); } catch (e) {} if (MEMBER) memberFetch('/api/auth/profile', { profile: null }).catch(function () {}); }
+/* ---------- member accounts (optional sync layer) ----------
+   An account only ADDS sync: when signed in, the list and profile also
+   save to the account, so they follow the member across devices. On
+   sign-in the device copy and the account copy are merged (list: union,
+   newest entry wins per race; profile: the later updatedAt wins) and the
+   merged result is written back both ways — nothing is lost either side.
+   Signed out, everything below is inert and the site behaves exactly as
+   before: localStorage only. */
+var MEMBER = null;
+var memberListTimer = null, memberProfileTimer = null;
+function memberFetch(path, body) {
+  var opt = { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json' } };
+  if (body) opt.body = JSON.stringify(body);
+  return fetch(path, opt).then(function (r) { return r.json(); });
+}
+function pushListToServer() {
+  if (!MEMBER) return;
+  if (memberListTimer) clearTimeout(memberListTimer);
+  memberListTimer = setTimeout(function () {
+    memberFetch('/api/auth/list', { list: loadList() }).catch(function () {});
+  }, 600);
+}
+function pushProfileToServer() {
+  if (!MEMBER) return;
+  if (memberProfileTimer) clearTimeout(memberProfileTimer);
+  memberProfileTimer = setTimeout(function () {
+    memberFetch('/api/auth/profile', { profile: loadProfile() }).catch(function () {});
+  }, 600);
+}
+function mergeServerState(d) {
+  if (!d) return;
+  var local = loadList();
+  var remote = (d.list && typeof d.list === 'object') ? d.list : {};
+  var merged = {};
+  Object.keys(remote).forEach(function (k) { merged[k] = remote[k]; });
+  Object.keys(local).forEach(function (k) {
+    if (!merged[k] || (local[k].ts || 0) >= (merged[k].ts || 0)) merged[k] = local[k];
+  });
+  saveList(merged);
+  var lp = loadProfile();
+  var rp = (d.profile && typeof d.profile === 'object') ? d.profile : null;
+  if (rp && (!lp || (rp.updatedAt || 0) >= (lp.updatedAt || 0))) {
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(rp)); } catch (e) {}
+  }
+  memberFetch('/api/auth/list', { list: merged }).catch(function () {});
+  var fp = loadProfile();
+  if (fp) memberFetch('/api/auth/profile', { profile: fp }).catch(function () {});
+}
+function renderAcctBar() {
+  var el = document.getElementById('sb-acct');
+  if (!el) return;
+  if (MEMBER) el.innerHTML = '<a href="/account">' + esc(MEMBER.name || MEMBER.email) + '</a>';
+  else el.innerHTML = '<a href="/account">' + (EN ? 'Log in' : '登入') + '</a>';
+}
+function acctMsg(id, txt) {
+  var o = document.getElementById(id);
+  if (!o) return;
+  o.style.display = 'block';
+  o.textContent = txt;
+}
+function renderAccountPage() {
+  var out = document.getElementById('acct-out'), inn = document.getElementById('acct-in');
+  if (!out || !inn) return;
+  if (MEMBER) {
+    out.style.display = 'none';
+    inn.style.display = '';
+    var who = document.getElementById('acct-who');
+    if (who) who.textContent = MEMBER.email;
+    var nm = document.getElementById('acct-name');
+    if (nm && document.activeElement !== nm) nm.value = MEMBER.name || '';
+  } else {
+    out.style.display = '';
+    inn.style.display = 'none';
+  }
+}
+function setMember(d) {
+  MEMBER = (d && d.user) ? d.user : null;
+  renderAcctBar();
+  renderAccountPage();
+}
+function afterAuth(d) {
+  MEMBER = d.user;
+  mergeServerState(d);
+  setMember(d);
+  renderMine();
+  renderPbGap();
+  try { refreshProfileUI(); } catch (e) {}
+}
+function wireAccountPage() {
+  var rb = document.getElementById('rg-btn');
+  if (rb) rb.onclick = function () {
+    var email = document.getElementById('rg-email').value.trim();
+    var pw = document.getElementById('rg-pass').value;
+    var name = document.getElementById('rg-name').value.trim();
+    if (!email) { acctMsg('rg-out', EN ? 'Enter your email first.' : '填電郵先啦。'); return; }
+    if (pw.length < 8) { acctMsg('rg-out', EN ? 'Password needs at least 8 characters.' : '密碼最少 8 個字。'); return; }
+    rb.disabled = true;
+    post('/api/auth/register', { email: email, password: pw, name: name }).then(function (d) {
+      rb.disabled = false;
+      if (d.error) { acctMsg('rg-out', d.error); return; }
+      afterAuth(d);
+    }).catch(function () { rb.disabled = false; acctMsg('rg-out', EN ? 'Connection problem — please try again.' : '連線出咗問題，請再試。'); });
+  };
+  var lb = document.getElementById('li-btn');
+  if (lb) lb.onclick = function () {
+    var email = document.getElementById('li-email').value.trim();
+    var pw = document.getElementById('li-pass').value;
+    if (!email || !pw) { acctMsg('li-out', EN ? 'Enter your email and password.' : '填埋電郵同密碼先啦。'); return; }
+    lb.disabled = true;
+    post('/api/auth/login', { email: email, password: pw }).then(function (d) {
+      lb.disabled = false;
+      if (d.error) { acctMsg('li-out', d.error); return; }
+      afterAuth(d);
+    }).catch(function () { lb.disabled = false; acctMsg('li-out', EN ? 'Connection problem — please try again.' : '連線出咗問題，請再試。'); });
+  };
+  var lo = document.getElementById('lo-btn');
+  if (lo) lo.onclick = function () {
+    post('/api/auth/logout', {}).then(function () { setMember(null); }).catch(function () { setMember(null); });
+  };
+  var nb = document.getElementById('acct-name-btn');
+  if (nb) nb.onclick = function () {
+    var v = document.getElementById('acct-name').value.trim();
+    post('/api/auth/name', { name: v }).then(function (d) {
+      if (d && d.user) { MEMBER = d.user; renderAcctBar(); acctMsg('acct-msg', EN ? 'Saved.' : '儲存咗。'); }
+      else if (d && d.error) acctMsg('acct-msg', d.error);
+    }).catch(function () { acctMsg('acct-msg', EN ? 'Connection problem — please try again.' : '連線出咗問題，請再試。'); });
+  };
+  var rp2 = document.getElementById('rg-pass');
+  if (rp2) rp2.addEventListener('keydown', function (e) { if (e.key === 'Enter' && rb) rb.click(); });
+  var lp2 = document.getElementById('li-pass');
+  if (lp2) lp2.addEventListener('keydown', function (e) { if (e.key === 'Enter' && lb) lb.click(); });
+}
+function memberBoot() {
+  wireAccountPage();
+  memberFetch('/api/auth/me').then(function (d) {
+    if (d && d.user) {
+      MEMBER = d.user;
+      mergeServerState(d);
+      renderMine();
+      renderPbGap();
+      try { refreshProfileUI(); } catch (e) {}
+    }
+    setMember(d);
+  }).catch(function () {});
+}
+memberBoot();
+
 function markProfileStarted() { if (!profileStarted) { profileStarted = true; track('profile_started'); } }
 function profileSummary(p) {
   var bits = [];
@@ -2392,7 +2542,7 @@ function sitebar(active, lang) {
   const en = lang === 'en';
   return '<header class="sitebar"><div class="wrap sb-in"><a class="sb-logo" href="/">ALLEZ<span>.</span></a><nav class="sb-nav">'
     + NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[3] === active ? ' class="on"' : '') + '>' + (en ? n[2] : n[1]) + '</a>'; }).join('')
-    + '</nav><span class="sb-lang"><a data-langset="zh" href="?lang=zh"' + (en ? '' : ' class="on"') + '>繁</a><a data-langset="en" href="?lang=en"' + (en ? ' class="on"' : '') + '>EN</a></span></div></header>';
+    + '</nav><span class="sb-acct" id="sb-acct"><a href="/account">' + (en ? 'Log in' : '登入') + '</a></span><span class="sb-lang"><a data-langset="zh" href="?lang=zh"' + (en ? '' : ' class="on"') + '>繁</a><a data-langset="en" href="?lang=en"' + (en ? ' class="on"' : '') + '>EN</a></span></div></header>';
 }
 function head(title, page, lang, o) {
   const en = lang === 'en';

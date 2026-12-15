@@ -7,6 +7,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
 const API_KEY = process.env.DEEPSEEK_API_KEY || '';
@@ -41,7 +42,7 @@ const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 // agents are read or stored). Persisted to stats.json in the store dir
 // (DATA_DIR when set — see above — so counters survive redeploys).
 const STATS_FILE = storeFile('stats.json');
-const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe'];
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe', 'member_register', 'member_login'];
 let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, outbound: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
@@ -161,6 +162,208 @@ function handleRemindersExport(url) {
   for (const x of remindersStore.signups) rows.push([x.email, x.raceKey, x.raceName, x.entryDeadline, x.source, new Date(x.ts).toISOString()]);
   return rows.map(r => r.map(escCsv).join(',')).join('\n') + '\n';
 }
+// --- member accounts (v1, OPTIONAL — guests keep full access to
+// everything; nothing on the site is gated by an account). Persisted to
+// users.json in the store dir (DATA_DIR when set, so accounts survive
+// redeploys) with the same best-effort debounced-write pattern as
+// comments. Passwords are NEVER stored in plaintext: scrypt hashes with
+// per-user random salts (node:crypto, no new dependencies). Sessions are
+// random tokens in an httpOnly cookie; the token map is in-memory, so a
+// restart simply logs everyone out (they log in again — acceptable v1).
+// Member emails are personal data: they are never exposed by any public
+// endpoint (only counts via /api/stats) and never shared with partners.
+// There is NO password reset in v1 — email sending is not live yet, and
+// no copy anywhere promises one.
+const USERS_FILE = storeFile('users.json');
+let usersStore = { users: [] };
+try {
+  const loadedU = JSON.parse(fs.readFileSync(USERS_FILE, 'utf8'));
+  if (loadedU && Array.isArray(loadedU.users)) usersStore = loadedU;
+} catch (e) { /* first run or unreadable file: start empty */ }
+let usersDirty = false, usersTimer = null;
+function saveUsers() {
+  if (!usersDirty) return;
+  usersDirty = false;
+  try { fs.writeFileSync(USERS_FILE, JSON.stringify(usersStore)); } catch (e) { /* ephemeral fs: ignore */ }
+}
+function markUsersDirty() {
+  usersDirty = true;
+  if (!usersTimer) { usersTimer = setTimeout(() => { usersTimer = null; saveUsers(); }, 500); if (usersTimer.unref) usersTimer.unref(); }
+}
+function hashPassword(pw) {
+  const salt = crypto.randomBytes(16);
+  const hash = crypto.scryptSync(String(pw), salt, 64);
+  return 'scrypt$' + salt.toString('hex') + '$' + hash.toString('hex');
+}
+function verifyPassword(pw, stored) {
+  try {
+    const parts = String(stored || '').split('$');
+    if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
+    const salt = Buffer.from(parts[1], 'hex');
+    const expect = Buffer.from(parts[2], 'hex');
+    if (!salt.length || !expect.length) return false;
+    const got = crypto.scryptSync(String(pw), salt, expect.length);
+    return got.length === expect.length && crypto.timingSafeEqual(got, expect);
+  } catch (e) { return false; }
+}
+const sessions = new Map(); // token -> { email, exp }
+const SESSION_TTL_MS = 30 * 24 * 3600 * 1000;
+function newSession(email) {
+  if (sessions.size > 5000) { const now = Date.now(); for (const [k, v] of sessions) if (v.exp < now) sessions.delete(k); }
+  const tok = crypto.randomBytes(32).toString('hex');
+  sessions.set(tok, { email: email, exp: Date.now() + SESSION_TTL_MS });
+  return tok;
+}
+function parseCookies(req) {
+  const out = {};
+  String((req.headers && req.headers.cookie) || '').split(';').forEach(function (p) {
+    const i = p.indexOf('=');
+    if (i > 0) out[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+  });
+  return out;
+}
+function sessionUser(req) {
+  const tok = parseCookies(req).allez_session;
+  if (!tok) return null;
+  const s = sessions.get(tok);
+  if (!s) return null;
+  if (Date.now() > s.exp) { sessions.delete(tok); return null; }
+  return usersStore.users.find(u => u.email === s.email) || null;
+}
+function sessionSetCookie(req, tok) {
+  const secure = String((req.headers && req.headers['x-forwarded-proto']) || '') === 'https' ? '; Secure' : '';
+  return 'allez_session=' + tok + '; Path=/; Max-Age=' + Math.floor(SESSION_TTL_MS / 1000) + '; HttpOnly; SameSite=Lax' + secure;
+}
+function sessionClearCookie(req) {
+  const secure = String((req.headers && req.headers['x-forwarded-proto']) || '') === 'https' ? '; Secure' : '';
+  return 'allez_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax' + secure;
+}
+// Auth rate limit, same in-memory pattern as comments/reminders: at most
+// 10 register/login attempts per minute per client.
+const authAttempts = new Map();
+function authRateLimited(req) {
+  const clientKey = String((req.socket && req.socket.remoteAddress) || 'unknown');
+  const now = Date.now();
+  const arr = (authAttempts.get(clientKey) || []).filter(t => now - t < 60000);
+  if (arr.length >= 10) { authAttempts.set(clientKey, arr); return true; }
+  arr.push(now);
+  if (authAttempts.size > 1000) authAttempts.clear();
+  authAttempts.set(clientKey, arr);
+  return false;
+}
+// Whitelist-clean a member profile before storing: only the fields the
+// /match + /my UI actually uses, strings length-capped, pb values numeric.
+function cleanProfile(p) {
+  if (p === null || p === undefined) return null;
+  if (typeof p !== 'object' || Array.isArray(p)) return null;
+  const out = {};
+  const strKeys = ['gender', 'sport', 'region', 'level', 'goal', 'budget', 'months', 'shoe', 'diet', 'target', 'expMode', 'coach', 'coachArea'];
+  strKeys.forEach(function (k) {
+    const v = p[k];
+    if (typeof v === 'string' && v) out[k] = v.slice(0, 200);
+    else if (typeof v === 'number' && isFinite(v)) out[k] = String(v).slice(0, 200);
+  });
+  if (p.age !== undefined && p.age !== null && p.age !== '') {
+    const a = Number(p.age);
+    if (isFinite(a) && a >= 0 && a <= 120) out.age = a;
+  }
+  if (p.pb && typeof p.pb === 'object' && !Array.isArray(p.pb)) {
+    const pb = {};
+    if (p.pb.sex === 'male' || p.pb.sex === 'female') pb.sex = p.pb.sex;
+    const band = Number(p.pb.ageBand);
+    if (Number.isInteger(band) && band >= 0 && band <= 8) pb.ageBand = band;
+    ['marathon', 'half', '10k'].forEach(function (d) {
+      const v = Number(p.pb[d]);
+      if (isFinite(v) && v > 0 && v < 30000) pb[d] = Math.round(v);
+    });
+    if (Object.keys(pb).length) out.pb = pb;
+  }
+  const upd = Number(p.updatedAt);
+  if (isFinite(upd) && upd > 0) out.updatedAt = upd;
+  if (JSON.stringify(out).length > 8000) return null;
+  return out;
+}
+// Whitelist-clean a member list: keys must be real race keys, states must
+// be the two the UI uses, tags the four grade values.
+function cleanList(o) {
+  const out = {};
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return out;
+  Object.keys(o).slice(0, 500).forEach(function (k) {
+    if (!byKey.has(k)) return;
+    const v = o[k];
+    if (!v || typeof v !== 'object') return;
+    if (v.st !== 'want' && v.st !== 'entered') return;
+    const tag = ['A', 'B', 'C'].includes(v.tag) ? v.tag : '';
+    const ts = Number(v.ts);
+    out[k] = { st: v.st, tag: tag, ts: isFinite(ts) && ts > 0 ? ts : Date.now() };
+  });
+  return out;
+}
+function publicUser(u) { return { email: u.email, name: u.name || '' }; }
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function handleRegister(body, req) {
+  if (authRateLimited(req)) return { status: 429, error: isEn(body) ? 'Too many attempts — wait a minute and try again.' : '試得太多次喇，等一分鐘再試。' };
+  const email = String(body.email || '').trim().toLowerCase();
+  const pw = String(body.password || '');
+  const name = stripUrls(body.name).replace(/\s+/g, ' ').trim().slice(0, 30);
+  if (!EMAIL_RE.test(email) || email.length > 254) return { error: isEn(body) ? 'That email format looks wrong — please check it.' : 'email 格式唔啱，再檢查吓。' };
+  if (pw.length < 8) return { error: isEn(body) ? 'Password needs at least 8 characters.' : '密碼最少 8 個字。' };
+  if (pw.length > 200) return { error: isEn(body) ? 'Password is too long — keep it under 200 characters.' : '密碼太長，最多 200 個字。' };
+  if (usersStore.users.some(u => u.email === email)) return { error: isEn(body) ? 'This email is already registered — try logging in.' : '呢個電郵已經登記咗 — 試吓登入。' };
+  const u = { email: email, pass: hashPassword(pw), name: name, createdAt: Date.now(), profile: null, list: {} };
+  usersStore.users.push(u);
+  markUsersDirty();
+  bump('event', 'member_register');
+  return { ok: true, user: publicUser(u), profile: null, list: {}, setCookie: sessionSetCookie(req, newSession(email)) };
+}
+function handleLogin(body, req) {
+  if (authRateLimited(req)) return { status: 429, error: isEn(body) ? 'Too many attempts — wait a minute and try again.' : '試得太多次喇，等一分鐘再試。' };
+  const email = String(body.email || '').trim().toLowerCase();
+  const pw = String(body.password || '');
+  const u = usersStore.users.find(x => x.email === email);
+  // One generic error either way — never reveal which part was wrong.
+  if (!u || !verifyPassword(pw, u.pass)) return { error: isEn(body) ? 'Email or password is not correct.' : '電郵或者密碼唔啱。' };
+  bump('event', 'member_login');
+  return { ok: true, user: publicUser(u), profile: u.profile || null, list: u.list || {}, setCookie: sessionSetCookie(req, newSession(email)) };
+}
+function handleLogout(req) {
+  const tok = parseCookies(req).allez_session;
+  if (tok) sessions.delete(tok);
+  return { ok: true, setCookie: sessionClearCookie(req) };
+}
+function handleMe(req) {
+  const u = sessionUser(req);
+  if (!u) return { user: null };
+  return { user: publicUser(u), profile: u.profile || null, list: u.list || {} };
+}
+function handleListSave(body, req) {
+  const u = sessionUser(req);
+  if (!u) return { status: 401, error: 'not logged in' };
+  u.list = cleanList(body.list);
+  markUsersDirty();
+  return { ok: true };
+}
+function handleProfileSave(body, req) {
+  const u = sessionUser(req);
+  if (!u) return { status: 401, error: 'not logged in' };
+  if (body.profile !== null && body.profile !== undefined) {
+    const cleaned = cleanProfile(body.profile);
+    if (cleaned === null) return { error: isEn(body) ? 'That profile could not be saved.' : '個人檔案儲存唔到。' };
+    u.profile = cleaned;
+  } else {
+    u.profile = null;
+  }
+  markUsersDirty();
+  return { ok: true };
+}
+function handleNameSave(body, req) {
+  const u = sessionUser(req);
+  if (!u) return { status: 401, error: 'not logged in' };
+  u.name = stripUrls(body.name).replace(/\s+/g, ' ').trim().slice(0, 30);
+  markUsersDirty();
+  return { ok: true, user: publicUser(u) };
+}
+
 function stripUrls(s) {
   return String(s || '').replace(/https?:\/\/\S+/gi, '').replace(/\bwww\.\S+/gi, '');
 }
@@ -368,7 +571,7 @@ function packageSection(r, lang) {
 }
 function sitemapXml() {
   const base = 'https://allez-kc43.onrender.com';
-  const routes = ['/', '/races', '/calendar', '/leagues', '/packages', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
+  const routes = ['/', '/races', '/calendar', '/leagues', '/packages', '/account', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
   const urls = routes.map(p => base + p).concat(RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
@@ -666,6 +869,35 @@ const server = http.createServer(async (req, res) => {
       return send(200, admH);
     }
     if (req.method === 'POST' && url.pathname === '/api/reminders') return send(200, handleReminderPost(await readBody(req), req));
+    // --- member accounts (all optional; guests are never gated) ---
+    if (req.method === 'POST' && url.pathname === '/api/auth/register') {
+      const rr = handleRegister(await readBody(req), req);
+      if (rr.setCookie) { res.setHeader('Set-Cookie', rr.setCookie); delete rr.setCookie; }
+      return send(rr.status || 200, rr);
+    }
+    if (req.method === 'POST' && url.pathname === '/api/auth/login') {
+      const rl = handleLogin(await readBody(req), req);
+      if (rl.setCookie) { res.setHeader('Set-Cookie', rl.setCookie); delete rl.setCookie; }
+      return send(rl.status || 200, rl);
+    }
+    if (req.method === 'POST' && url.pathname === '/api/auth/logout') {
+      const ro = handleLogout(req);
+      if (ro.setCookie) { res.setHeader('Set-Cookie', ro.setCookie); delete ro.setCookie; }
+      return send(200, ro);
+    }
+    if (req.method === 'GET' && url.pathname === '/api/auth/me') return send(200, handleMe(req));
+    if (req.method === 'POST' && url.pathname === '/api/auth/list') {
+      const rs = handleListSave(await readBody(req), req);
+      return send(rs.status || 200, rs);
+    }
+    if (req.method === 'POST' && url.pathname === '/api/auth/profile') {
+      const rp = handleProfileSave(await readBody(req), req);
+      return send(rp.status || 200, rp);
+    }
+    if (req.method === 'POST' && url.pathname === '/api/auth/name') {
+      const rn = handleNameSave(await readBody(req), req);
+      return send(rn.status || 200, rn);
+    }
     if (req.method === 'GET' && url.pathname === '/api/reminders/export') {
       const csv = handleRemindersExport(url);
       if (csv === null) return send(403, { error: 'forbidden' });
@@ -759,6 +991,10 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/packages') {
       bump('page');
       return send(200, require('./packages').build(reqLangVal), 'text/html; charset=utf-8');
+    }
+    if (req.method === 'GET' && url.pathname === '/account') {
+      bump('page');
+      return send(200, require('./account').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/partners') {
       bump('page');
