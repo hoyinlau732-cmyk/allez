@@ -1623,6 +1623,7 @@ function renderPbGap() {
       return hh * 3600 + mm * 60 + ss;
     }
     var npb = { sex: document.getElementById('pbg-sex').value, ageBand: parseInt(document.getElementById('pbg-age').value || '0', 10) };
+    if (cur.pb && cur.pb['5k'] > 0) npb['5k'] = cur.pb['5k']; // 5K PB is kept on the account Profile page; never drop it here
     PB_DISTS.forEach(function (d) { var v = rd(d.k); if (v > 0) npb[d.k] = v; });
     cur.pb = npb;
     if (npb.sex && !cur.gender) cur.gender = npb.sex;
@@ -1631,10 +1632,11 @@ function renderPbGap() {
   });
 }
 
-/* ---------- personal profile (browser-only storage) ----------
-   The profile lives ONLY in this browser's localStorage. No account, no
-   email; nothing personal is stored server-side — the fields are only sent
-   per-query to /api/match, same as the plain match form always did. */
+/* ---------- personal profile (browser storage + optional sync) ----
+   The profile lives in this browser's localStorage and is only sent
+   per-query to /api/match, same as the plain match form always did.
+   Signed-in members additionally sync it to their account (see the
+   member section below); guests are unaffected. */
 var PROFILE_KEY = 'allez-profile';
 var profileStarted = false;
 var P_EXP = 'pb';
@@ -1715,6 +1717,7 @@ function renderAccountPage() {
     if (who) who.textContent = MEMBER.email;
     var nm = document.getElementById('acct-name');
     if (nm && document.activeElement !== nm) nm.value = MEMBER.name || '';
+    fillAcctProfile();
   } else {
     out.style.display = '';
     inn.style.display = 'none';
@@ -1724,6 +1727,94 @@ function setMember(d) {
   MEMBER = (d && d.user) ? d.user : null;
   renderAcctBar();
   renderAccountPage();
+}
+/* ---------- member Profile section on /account ----------
+   Eight optional fields, one shared profile object: gender, birth year
+   (age + the calculator's age band are derived from it with the SAME
+   pbAgeBandFromAge the /my panel uses), PBs (the same p.pb the /my
+   panel reads and writes — plus 5K, which only lives here), running
+   years, preferred distances, interested regions, and the email-
+   reminder opt-in (a preference only; sending is not live yet).
+   Saving goes through saveProfile, so a signed-in member's copy syncs
+   to the account exactly like every other profile save. */
+var PF_PB_DISTS = ['5k', '10k', 'half', 'marathon'];
+function pfSetChips(group, vals) {
+  document.querySelectorAll('.pf-chip[data-g="' + group + '"]').forEach(function (c) {
+    c.classList.toggle('on', (vals || []).indexOf(c.getAttribute('data-v')) >= 0);
+  });
+}
+function pfChipValues(group) {
+  var out = [];
+  document.querySelectorAll('.pf-chip[data-g="' + group + '"].on').forEach(function (c) { out.push(c.getAttribute('data-v')); });
+  return out;
+}
+function pfFilledCount(p) {
+  var n = 0;
+  if (MEMBER && MEMBER.name) n++;
+  if (p.gender || (p.pb && p.pb.sex)) n++;
+  if (p.birthYear) n++;
+  if (p.pb && PF_PB_DISTS.some(function (d) { return p.pb[d] > 0; })) n++;
+  if (p.runYears) n++;
+  if (p.distPrefs && p.distPrefs.length) n++;
+  if (p.regions && p.regions.length) n++;
+  if (typeof p.emailReminders === 'boolean') n++;
+  return n;
+}
+function renderPfHint() {
+  var el = document.getElementById('pf-hint');
+  if (!el || !MEMBER) return;
+  var missing = 8 - pfFilledCount(loadProfile() || {});
+  el.textContent = missing > 0
+    ? (EN ? 'Your profile has ' + missing + ' of 8 fields still empty — every field is optional.' : '個人檔案 8 項仲有 ' + missing + ' 項未填 — 填唔填都得，隨時返嚟補。')
+    : (EN ? 'Profile complete.' : '個人檔案填齊晒。');
+}
+function fillAcctProfile() {
+  if (!MEMBER || !document.getElementById('pf-save')) return;
+  var p = loadProfile() || {};
+  var g = document.getElementById('pf-gender'); if (g) g.value = p.gender || (p.pb && p.pb.sex) || '';
+  var by = document.getElementById('pf-birthyear'); if (by) by.value = p.birthYear || '';
+  PF_PB_DISTS.forEach(function (d) {
+    var v = (p.pb && p.pb[d]) || 0;
+    var h = document.getElementById('pf-pb-' + d + '-h'), m = document.getElementById('pf-pb-' + d + '-m'), s = document.getElementById('pf-pb-' + d + '-s');
+    if (h) h.value = v ? Math.floor(v / 3600) : '';
+    if (m) m.value = v ? Math.floor((v % 3600) / 60) : '';
+    if (s) s.value = v ? (v % 60) : '';
+  });
+  var ry = document.getElementById('pf-runyears'); if (ry) ry.value = p.runYears || '';
+  pfSetChips('pf-dists', p.distPrefs || []);
+  pfSetChips('pf-regions', p.regions || []);
+  var er = document.getElementById('pf-emailrem'); if (er) er.checked = p.emailReminders === true;
+  renderPfHint();
+}
+function saveAcctProfile() {
+  var cur = loadProfile() || {};
+  var gender = document.getElementById('pf-gender').value;
+  if (gender) cur.gender = gender; else delete cur.gender;
+  var npb = (cur.pb && typeof cur.pb === 'object') ? Object.assign({}, cur.pb) : {};
+  if (gender) npb.sex = gender;
+  var byv = parseInt(document.getElementById('pf-birthyear').value || '', 10);
+  var yr = new Date().getFullYear();
+  if (byv && byv >= 1900 && byv <= yr) {
+    cur.birthYear = byv;
+    cur.age = yr - byv;
+    var band = pbAgeBandFromAge(cur.age);
+    if (typeof band === 'number') npb.ageBand = band;
+  } else { delete cur.birthYear; }
+  PF_PB_DISTS.forEach(function (d) {
+    function rd(part) { return parseInt(document.getElementById('pf-pb-' + d + '-' + part).value || '0', 10) || 0; }
+    var t = rd('h') * 3600 + rd('m') * 60 + rd('s');
+    if (t > 0) npb[d] = t; else delete npb[d];
+  });
+  if (Object.keys(npb).length) cur.pb = npb; else delete cur.pb;
+  var ry = document.getElementById('pf-runyears').value;
+  if (ry) cur.runYears = ry; else delete cur.runYears;
+  var dp = pfChipValues('pf-dists'); if (dp.length) cur.distPrefs = dp; else delete cur.distPrefs;
+  var rg = pfChipValues('pf-regions'); if (rg.length) cur.regions = rg; else delete cur.regions;
+  cur.emailReminders = !!document.getElementById('pf-emailrem').checked;
+  saveProfile(cur);
+  acctMsg('pf-msg', EN ? 'Saved.' : '儲存咗。');
+  renderPfHint();
+  renderPbGap();
 }
 function afterAuth(d) {
   MEMBER = d.user;
@@ -1772,6 +1863,11 @@ function wireAccountPage() {
       else if (d && d.error) acctMsg('acct-msg', d.error);
     }).catch(function () { acctMsg('acct-msg', EN ? 'Connection problem — please try again.' : '連線出咗問題，請再試。'); });
   };
+  document.querySelectorAll('.pf-chip').forEach(function (c) {
+    c.addEventListener('click', function () { c.classList.toggle('on'); });
+  });
+  var ps = document.getElementById('pf-save');
+  if (ps) ps.onclick = saveAcctProfile;
   var rp2 = document.getElementById('rg-pass');
   if (rp2) rp2.addEventListener('keydown', function (e) { if (e.key === 'Enter' && rb) rb.click(); });
   var lp2 = document.getElementById('li-pass');

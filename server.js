@@ -252,27 +252,48 @@ function authRateLimited(req) {
   return false;
 }
 // Whitelist-clean a member profile before storing: only the fields the
-// /match + /my UI actually uses, strings length-capped, pb values numeric.
+// /match + /my UI and the /account Profile section actually use, strings
+// length-capped, pb values numeric, enum fields checked.
 function cleanProfile(p) {
   if (p === null || p === undefined) return null;
   if (typeof p !== 'object' || Array.isArray(p)) return null;
   const out = {};
-  const strKeys = ['gender', 'sport', 'region', 'level', 'goal', 'budget', 'months', 'shoe', 'diet', 'target', 'expMode', 'coach', 'coachArea'];
+  const strKeys = ['sport', 'region', 'level', 'goal', 'budget', 'months', 'shoe', 'diet', 'target', 'expMode', 'coach', 'coachArea'];
   strKeys.forEach(function (k) {
     const v = p[k];
     if (typeof v === 'string' && v) out[k] = v.slice(0, 200);
     else if (typeof v === 'number' && isFinite(v)) out[k] = String(v).slice(0, 200);
   });
+  // Gender uses the same two values as the /match form and p.pb.sex.
+  if (p.gender === 'male' || p.gender === 'female') out.gender = p.gender;
   if (p.age !== undefined && p.age !== null && p.age !== '') {
     const a = Number(p.age);
     if (isFinite(a) && a >= 0 && a <= 120) out.age = a;
   }
+  // Profile-page fields (all optional): birth year (year only), running
+  // years band, preferred distances, interested regions, and the
+  // email-reminder opt-in preference (a stored preference only — email
+  // sending is not live yet).
+  const by = Number(p.birthYear);
+  if (Number.isInteger(by) && by >= 1900 && by <= new Date().getFullYear()) out.birthYear = by;
+  if (['lt1', 'y1-3', 'y3-5', 'y5p'].indexOf(p.runYears) >= 0) out.runYears = p.runYears;
+  function cleanEnumArray(v, allowed, cap) {
+    if (!Array.isArray(v)) return null;
+    const seen = [];
+    v.forEach(function (x) { if (allowed.indexOf(x) >= 0 && seen.indexOf(x) < 0) seen.push(x); });
+    return seen.length ? seen.slice(0, cap) : null;
+  }
+  const dp = cleanEnumArray(p.distPrefs, ['5k', '10k', 'half', 'full', 'trail'], 5);
+  if (dp) out.distPrefs = dp;
+  const rg = cleanEnumArray(p.regions, ['hong_kong', 'japan', 'taiwan', 'other'], 4);
+  if (rg) out.regions = rg;
+  if (typeof p.emailReminders === 'boolean') out.emailReminders = p.emailReminders;
   if (p.pb && typeof p.pb === 'object' && !Array.isArray(p.pb)) {
     const pb = {};
     if (p.pb.sex === 'male' || p.pb.sex === 'female') pb.sex = p.pb.sex;
     const band = Number(p.pb.ageBand);
     if (Number.isInteger(band) && band >= 0 && band <= 8) pb.ageBand = band;
-    ['marathon', 'half', '10k'].forEach(function (d) {
+    ['5k', 'marathon', 'half', '10k'].forEach(function (d) {
       const v = Number(p.pb[d]);
       if (isFinite(v) && v > 0 && v < 30000) pb[d] = Math.round(v);
     });
