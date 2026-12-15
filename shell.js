@@ -2534,7 +2534,7 @@ try {
   }
 } catch (e) {}`;
 const NAV = [
-  ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/leagues', '聯賽', 'Leagues', 'leagues'], ['/beginner', '新手', 'First race', 'beginner'],
+  ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/leagues', '聯賽', 'Leagues', 'leagues'], ['/packages', '套票', 'Packages', 'packages'], ['/beginner', '新手', 'First race', 'beginner'],
   ['/match', '幫我揀', 'Race Finder', 'match'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
   ['/column', '專欄', 'Column', 'column'], ['/my', '我的清單', 'My List', 'my']
 ];

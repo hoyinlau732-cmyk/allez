@@ -309,6 +309,14 @@ const HUB_SCHKM = `  <section class="sec">
     </a>
   </section>
 `;
+const HUB_PACKAGES = `  <section class="sec" id="sec-hub-packages">
+    <a class="rk-linkcard" href="/packages" style="background:var(--brand-tint);border-color:var(--accent);margin-bottom:0">
+      <span class="t">海外賽事套票</span><br>
+      <span style="color:var(--dim);font-size:13.5px">參賽名額＋酒店 — 由持牌旅行社 Holication 提供，悉尼、黃金海岸、大邱、名古屋等賽事。</span><br>
+      <span class="go">睇套票 →</span>
+    </a>
+  </section>
+`;
 const HUB_RACES = `  <section class="sec" id="sec-hub-races">
     <div class="sec-head"><h2>今季香港精選</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">睇全部 →</a></div>
     <div class="grid" id="hub-grid"><p style="color:var(--dim);font-size:13.5px">載入緊…</p></div>
@@ -566,6 +574,7 @@ const PAGES_EN_SUBS = [
   ["台北馬拉松 2026 形勢", "Taipei Marathon 2026 — form guide"],
   ["2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。", "20 December 2026 — elite field, course records, course guide."],
   ["<span class=\"t\">海外賽事套票</span>", "<span class=\"t\">Overseas race packages</span>"],
+  ["參賽名額＋酒店 — 由持牌旅行社 Holication 提供，悉尼、黃金海岸、大邱、名古屋等賽事。", "Race entry + hotel — provided by Holication, a licensed travel agency. Sydney, Gold Coast, Daegu, Nagoya and more."],
   ["參賽名額＋酒店一次過搞掂 — 悉尼、大邱、名古屋等海外賽事。", "Race entry and hotel in one package — Sydney, Daegu, Nagoya and more."],
   ["睇套票 →", "See the packages →"],
   ["<h2>今季香港精選</h2>", "<h2>Hong Kong picks this season</h2>"],
@@ -628,7 +637,7 @@ function build(name, lang) {
   const ck = name + ':' + lang;
   if (_cache[ck]) return _cache[ck];
   let out;
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: '', lang: lang, hero: T(HERO, lang), body: T(SEC_MINE + HUB_CD + HUB_RACES + HUB_SCHKM + HUB_TILES + HUB_LEAGUES + hubRegions(lang), lang) });
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: '', lang: lang, hero: T(HERO, lang), body: T(SEC_MINE + HUB_CD + HUB_PACKAGES + HUB_RACES + HUB_SCHKM + HUB_TILES + HUB_LEAGUES + hubRegions(lang), lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });
