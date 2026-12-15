@@ -1383,6 +1383,27 @@ function gotoComment(key) {
   location.href = '/race/' + encodeURIComponent(key) + '?cmt=1';
 }
 
+/* The bootstrap payload (/api/races/slim) carries only the fields the
+   list/search/filter UI needs. The full card (detail page + SCHKM hub)
+   also renders the heavy detail fields, so it fetches its one race in
+   full from /api/race/<key> and swaps it into the shared stores. When
+   the bootstrap fell back to the full payload, races arrive with
+   _full=1 and no fetch happens. */
+function fetchFullRace(key) {
+  var slim = RACE_BY_KEY[key];
+  if (!slim || slim._full) return Promise.resolve(slim || null);
+  return fetch('/api/race/' + encodeURIComponent(key)).then(function (r) { return r.ok ? r.json() : null; }).then(function (full) {
+    if (!full || !full.sourceKey) return slim;
+    full._full = 1;
+    full._dist = distBuckets(full);
+    full._method = entryMethodKind(full);
+    RACE_BY_KEY[key] = full;
+    var ix = RACES.indexOf(slim);
+    if (ix >= 0) RACES[ix] = full;
+    return full;
+  }).catch(function () { return slim; });
+}
+
 /* ---------- race detail page (/race/<key>): the full card lives here ---------- */
 function renderRaceDetail() {
   var host = document.getElementById('race-detail');
@@ -1390,6 +1411,10 @@ function renderRaceDetail() {
   var key = host.getAttribute('data-key');
   var r = RACE_BY_KEY[key];
   if (!r) { host.innerHTML = '<p style="color:var(--dim);font-size:13.5px">搵唔到呢場賽事。</p>'; return; }
+  if (r._full) { paintRaceDetail(host, key, r); return; }
+  fetchFullRace(key).then(function (full) { paintRaceDetail(host, key, full || r); });
+}
+function paintRaceDetail(host, key, r) {
   host.innerHTML = card(r);
   bindCardButtons();
   try {
@@ -2540,23 +2565,26 @@ function init(data) {
   // section, opened, so the reviews are the showcase the hub promises.
   var skCard = document.getElementById('schkm-card');
   if (skCard) {
-    var skRace = RACE_BY_KEY['schkm-2027'];
-    if (skRace) {
-      skCard.innerHTML = card(skRace);
-      var skRemind = document.getElementById('schkm-remind');
-      if (skRemind) {
-        if (reminderDone('schkm-2027')) skRemind.innerHTML = '<p style="font-size:14px">你已經登記咗渣馬提醒 — 有下屆報名消息，我哋會提你。</p>';
-        else skRemind.innerHTML = reminderBox('schkm-2027', 'want');
-      }
-      bindCardButtons();
-      var skBox = document.getElementById('cmt-schkm-2027');
-      var skSlot = document.getElementById('schkm-cmt-slot');
-      if (skBox && skSlot) {
-        skSlot.appendChild(skBox);
-        skBox.style.display = 'block';
-        skBox.setAttribute('data-loaded', '1');
-        loadComments('schkm-2027');
-      }
+    var skSlim = RACE_BY_KEY['schkm-2027'];
+    if (skSlim) {
+      fetchFullRace('schkm-2027').then(function (skRace) {
+        if (!skRace) return;
+        skCard.innerHTML = card(skRace);
+        var skRemind = document.getElementById('schkm-remind');
+        if (skRemind) {
+          if (reminderDone('schkm-2027')) skRemind.innerHTML = '<p style="font-size:14px">你已經登記咗渣馬提醒 — 有下屆報名消息，我哋會提你。</p>';
+          else skRemind.innerHTML = reminderBox('schkm-2027', 'want');
+        }
+        bindCardButtons();
+        var skBox = document.getElementById('cmt-schkm-2027');
+        var skSlot = document.getElementById('schkm-cmt-slot');
+        if (skBox && skSlot) {
+          skSlot.appendChild(skBox);
+          skBox.style.display = 'block';
+          skBox.setAttribute('data-loaded', '1');
+          loadComments('schkm-2027');
+        }
+      });
     }
   }
   // /hakone hub: the page has no race card, so mount the shared comment
@@ -2575,7 +2603,13 @@ function init(data) {
   }
 }
 
-fetch('/api/races').then(function (r) { return r.json(); }).then(init).catch(function () {
+function bootData(url, full) {
+  return fetch(url).then(function (r) { if (!r.ok) throw new Error('boot'); return r.json(); }).then(function (data) {
+    if (full) (data.races || []).forEach(function (r) { r._full = 1; });
+    return data;
+  });
+}
+bootData('/api/races/slim', false).catch(function () { return bootData('/api/races', true); }).then(init).catch(function () {
   var tc = document.getElementById('tb-count');
   if (tc) tc.textContent = '賽事資料載入失敗，請重新整理頁面。';
 });

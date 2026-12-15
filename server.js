@@ -38,6 +38,28 @@ const RACES = DATA.races || [];
 const RANKINGS = JSON.parse(fs.readFileSync(path.join(__dirname, 'rankings.json'), 'utf8'));
 const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 
+// --- race payload variants, built once at boot (races.json is static
+// for the life of the process, and every data change ships with a
+// redeploy, so the JSON strings and ETags below are stable per boot).
+// SLIM_FIELDS is the exact field set the client bootstrap consumes —
+// list cards, fuzzy search, filters, calendar, countdowns, beginner
+// list, /my — audited field-by-field against shell.js. Heavy
+// detail-only fields (guideSteps, organiser notes, ballot dates,
+// post-race URLs…) stay out of the slim payload; the full card on the
+// detail page / SCHKM hub fetches its one race from /api/race/<key>.
+// races.json itself is never modified here — only what is served.
+const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl'];
+function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; return o; }
+function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
+const RACES_JSON = JSON.stringify(DATA);
+const RACES_ETAG = etagFor(RACES_JSON);
+const DATA_SLIM = Object.assign({}, DATA, { races: RACES.map(slimRace) });
+const RACES_SLIM_JSON = JSON.stringify(DATA_SLIM);
+const RACES_SLIM_ETAG = etagFor(RACES_SLIM_JSON);
+const RANKINGS_JSON = JSON.stringify(RANKINGS);
+const RANKINGS_ETAG = etagFor(RANKINGS_JSON);
+const RACE_JSON_BY_KEY = new Map(RACES.map(r => { const s = JSON.stringify(r); return [r.sourceKey, { json: s, etag: etagFor(s) }]; }));
+
 // --- lightweight usage counters (aggregate counts only; no IPs or user
 // agents are read or stored). Persisted to stats.json in the store dir
 // (DATA_DIR when set — see above — so counters survive redeploys).
@@ -881,6 +903,18 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(code, headers);
     res.end(body);
   };
+  // Cacheable JSON for the static datasets: ETag + a short public
+  // max-age, 304 on revalidation. The data changes at most a few times
+  // a day and always via a redeploy (which rebuilds the ETags), so a
+  // 10-minute freshness window is safe — and repeat page views, which
+  // all re-request these payloads, skip the download entirely.
+  const sendCachedJson = (str, etag) => {
+    const headers = { 'Content-Type': 'application/json; charset=utf-8', 'ETag': etag, 'Cache-Control': 'public, max-age=600' };
+    if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); return res.end(); }
+    headers['Content-Length'] = Buffer.byteLength(str);
+    res.writeHead(200, headers);
+    return res.end(str);
+  };
   try {
     if (url.pathname.startsWith('/api/') && url.pathname !== '/api/health' && url.pathname !== '/api/stats' && url.pathname !== '/api/track') bump('api', url.pathname);
     if (req.method === 'GET' && url.pathname === '/api/health') return send(200, { ok: true, keySet: !!API_KEY, model: MODEL, races: RACES.length, rankingsBoards: (RANKINGS.boards || []).length });
@@ -899,8 +933,14 @@ const server = http.createServer(async (req, res) => {
       } catch (e) { /* fire-and-forget beacon: ignore bad bodies */ }
       return send(200, { ok: true });
     }
-    if (req.method === 'GET' && url.pathname === '/api/races') return send(200, DATA, 'application/json; charset=utf-8');
-    if (req.method === 'GET' && url.pathname === '/api/rankings') return send(200, RANKINGS, 'application/json; charset=utf-8');
+    if (req.method === 'GET' && url.pathname === '/api/races') return sendCachedJson(RACES_JSON, RACES_ETAG);
+    if (req.method === 'GET' && url.pathname === '/api/races/slim') return sendCachedJson(RACES_SLIM_JSON, RACES_SLIM_ETAG);
+    if (req.method === 'GET' && url.pathname.startsWith('/api/race/')) {
+      const rp = RACE_JSON_BY_KEY.get(decodeURIComponent(url.pathname.slice('/api/race/'.length)));
+      if (!rp) return send(404, { error: 'not found' });
+      return sendCachedJson(rp.json, rp.etag);
+    }
+    if (req.method === 'GET' && url.pathname === '/api/rankings') return sendCachedJson(RANKINGS_JSON, RANKINGS_ETAG);
     if (req.method === 'GET' && url.pathname === '/api/comments') return send(200, handleCommentsGet(url));
     if (req.method === 'POST' && url.pathname === '/api/comments') return send(200, handleCommentsPost(await readBody(req), req));
     if (req.method === 'POST' && url.pathname === '/api/comments/useful') return send(200, handleCommentUseful(await readBody(req), req));
