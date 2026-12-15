@@ -1826,6 +1826,7 @@ function saveAcctProfile() {
    the code is unset server-side, members see the placeholder wording. */
 var RC_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzaXvCXYLG-SmbNKgspywFWfnuMxMu3CAMq1BkJbxETU5REjNgi4DDQkchxCNKvM4I-/exec';
 function rcVal(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+function emailOk(em) { if (!em || em.indexOf(' ') >= 0) return false; var ep = em.split('@'); if (ep.length !== 2 || !ep[0] || !ep[1]) return false; var dot = ep[1].lastIndexOf('.'); return dot > 0 && ep[1].length - dot >= 3; }
 function wireRunningClass() {
   if (!document.getElementById('rc-form')) return;
   memberFetch('/api/member/promo').then(function (d) {
@@ -1862,7 +1863,7 @@ function wireRunningClass() {
     var missing = [];
     var email = rcVal('rc-email');
     if (!email) missing.push(EN ? 'email' : '電郵');
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { acctMsg('rc-out', EN ? 'That email format looks wrong — please check it.' : '電郵格式唔啱，再檢查吓。'); return; }
+    else if (!emailOk(email)) { acctMsg('rc-out', EN ? 'That email format looks wrong — please check it.' : '電郵格式唔啱，再檢查吓。'); return; }
     if (!rcVal('rc-phone')) missing.push(EN ? 'phone (WhatsApp)' : '聯絡電話（WhatsApp）');
     if (!rcVal('rc-english_name')) missing.push(EN ? 'full name (English)' : '英文全名');
     if (!rcVal('rc-gender')) missing.push(EN ? 'gender' : '性別');
