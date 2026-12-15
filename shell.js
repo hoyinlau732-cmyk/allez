@@ -2761,9 +2761,9 @@ const TABS = [
   ['/leagues', '聯賽', 'Leagues', 'leagues'], ['/my', '我的清單', 'My List', 'my']
 ];
 const MORE = [
-  ['/', '首頁', 'Home', 'home'], ['/packages', '套票', 'Packages', 'packages'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'],
-  ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'], ['/match', '幫我揀', 'Race Finder', 'match'],
-  ['/column', '專欄', 'Column', 'column'], ['/running-class', '跑班', 'Running Class', 'running-class'], ['/beginner', '新手', 'First race', 'beginner']
+  ['/running-class', '跑班', 'Running Class', 'running-class'], ['/packages', '套票', 'Packages', 'packages'], ['/match', '幫我揀', 'Race Finder', 'match'],
+  ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
+  ['/column', '專欄', 'Column', 'column'], ['/beginner', '新手', 'First race', 'beginner']
 ];
 const TB_ICONS = {
   races: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21.5v-17"/><path d="M6 4.8h10.2l-2.4 3.2 2.4 3.2H6"/></svg>',
