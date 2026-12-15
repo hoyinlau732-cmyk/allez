@@ -128,7 +128,7 @@ ${COURSE_SECTION}
   </section>
 
   <section class="sec" id="sec-schkm-reviews">
-    <div class="sec-head"><h2>跑手留言</h2><span class="line"></span></div>
+    <div class="sec-head"><h2>留言</h2><span class="line"></span></div>
     <p class="sec-sub">跑過渣馬嘅人留低嘅一句兩句 — 最甘邊段、水站點、下年再唔再跑。未跑過嘅，睇人哋點講先決定下屆報唔報。</p>
     <div class="panel">
       <div class="card-stars" data-starsfor="schkm-2027"></div>
@@ -175,7 +175,7 @@ const SCHKM_EN_SUBS = [
   ['<h2>挑戰組・差幾多</h2>', '<h2>Challenge Group — the gap</h2>'],
   ['挑戰組按年齡組別設定達標時間，要喺大會指定期間內、喺認可賽事以淨時間（Net Time）做到先算。入返你嘅 PB，揀返距離、組別同年齡組別，即刻知差幾多。',
    'Challenge Group qualifying times are set by age group and must be run as a net time at a recognised event within the organiser\'s qualifying window. Enter your PB and pick your distance, group and age group to see your gap.'],
-  ['<h2>跑手留言</h2>', '<h2>Runner comments</h2>'],
+  ['<h2>留言</h2>', '<h2>Comments</h2>'],
   ['跑過渣馬嘅人留低嘅一句兩句 — 最甘邊段、水站點、下年再唔再跑。未跑過嘅，睇人哋點講先決定下屆報唔報。',
    'A line or two from runners who have run SCHKM — the toughest stretch, the water stations, whether they would run it again. Not run it yet? Read these before deciding on the next edition.</p><p class="sec-sub">Comments are written by local runners in Chinese.'],
   ['<h2>下屆提提你</h2>', '<h2>Next edition reminders</h2>'],

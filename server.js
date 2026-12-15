@@ -108,11 +108,11 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
 // id + timestamp so individual comments can be removed later (no
 // moderation UI in v1).
 const COMMENTS_FILE = storeFile('comments.json');
-const COMMENT_TAGS = ['完賽', 'PB', '第一次參賽', '志願者'];
+const COMMENT_TAGS = ['完成', 'PB', '第一次參加', '志願者', '完賽', '第一次參賽'];
 // Optional self-reported finish-time band, shown beside the commenter's name
 // so star ratings carry the reviewer's level as context. Free text is never
 // accepted — only these fixed bands.
-const COMMENT_BANDS = ['全馬 3 小時內', '全馬 3–4 小時', '全馬 4–5 小時', '全馬 5 小時以上', '半馬 2 小時內', '半馬 2 小時以上', '10K 1 小時內', '10K 1 小時以上', '其他距離／項目', '唔方便講'];
+const COMMENT_BANDS = ['前三名', '前十名', '前 50 名', '順利完成', '不便透露', '全馬 3 小時內', '全馬 3–4 小時', '全馬 4–5 小時', '全馬 5 小時以上', '半馬 2 小時內', '半馬 2 小時以上', '10K 1 小時內', '10K 1 小時以上', '其他距離／項目'];
 let commentsStore = { comments: [] };
 try {
   const loadedC = JSON.parse(fs.readFileSync(COMMENTS_FILE, 'utf8'));
@@ -461,7 +461,7 @@ function handleCommentsPost(body, req) {
   const text = stripUrls(body.text).replace(/\s+/g, ' ').trim();
   if (!text) return { error: isEn(body) ? 'Write a line first.' : '寫低一句先啦。' };
   if (text.length > 300) return { error: isEn(body) ? 'Comments are limited to 300 characters' : '留言最長 300 字' };
-  const name = stripUrls(body.name).replace(/\s+/g, ' ').trim().slice(0, 30) || (isEn(body) ? 'Runner' : '跑手');
+  const name = stripUrls(body.name).replace(/\s+/g, ' ').trim().slice(0, 30) || (isEn(body) ? 'Participant' : '參加者');
   if (commentBlocked(text) || commentBlocked(name)) return { error: isEn(body) ? 'Some words in that comment cannot go up — try rephrasing.' : '留言入面有啲字眼出唔到，改一改再試吓。' };
   // Replies (YouTube-style, one level only): parentId must name a visible
   // top-level comment on the same race. A reply is plain text — ratings,
@@ -586,7 +586,7 @@ function postRaceSection(r, lang) {
   if (r.certUrl) links.push([en ? 'Finisher certificate' : '完賽證書', r.certUrl]);
   if (!links.length) return '';
   const btns = links.map(function (l) { return '<a class="btn btn-line" href="' + svgEsc(l[1]) + '" target="_blank" rel="noopener" style="text-decoration:none">' + l[0] + ' ↗</a>'; }).join('')
-    + '<a class="btn btn-red" href="/race/' + encodeURIComponent(r.sourceKey) + '?cmt=1" style="text-decoration:none">' + (en ? 'Ran it? Leave a line' : '跑完？留一句就得') + '</a>';
+    + '<a class="btn btn-red" href="/race/' + encodeURIComponent(r.sourceKey) + '?cmt=1" style="text-decoration:none">' + (en ? 'Finished it? Leave a line' : '結束了？留一句即可') + '</a>';
   return '<section class="sec" id="sec-postrace"><div class="sec-head"><h2>' + (en ? 'After the race' : '賽後') + '</h2><span class="line"></span></div>'
     + '<p class="sec-sub">' + (en ? 'The race is over — results, photos and certificates are on the official pages.' : '比賽已經完結 — 成績、相片同證書去返官方度攞。') + '</p>'
     + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">' + btns + '</div></div></section>';

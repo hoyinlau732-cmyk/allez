@@ -222,7 +222,7 @@ function buildBody() {
   </section>
 
   <section class="sec" id="sec-hakone-comments">
-    <div class="sec-head"><h2>跑手留言</h2><span class="line"></span></div>
+    <div class="sec-head"><h2>留言</h2><span class="line"></span></div>
     <p class="sec-sub">新年睇箱根，你撐邊隊？邊一區最難忘，留一句，同其他跑手傾吓。</p>
     <div class="panel">
       <div id="hakone-cmt-slot"></div>
@@ -295,7 +295,7 @@ const HAKONE_EN_SUBS = [
   ['呢一頁係 ALLEZ 自行整理嘅資訊頁，同主辦單位（', 'This page is compiled by ALLEZ and is not affiliated with the organiser ('],
   ['）、賽事贊助商同任何官方機構都冇關係，亦唔代表得到佢哋認可。賽事名稱只用嚟講明係邊一場比賽；資料嚟自官方公布，我哋用自己嘅文字重新整理，一律以官方最新公布為準。',
    '), the event sponsors or any official body, and is not endorsed by them. The event name is used only to identify the race; information comes from official announcements, rewritten in our own words — the organiser\'s latest announcement prevails.'],
-  ['<h2>跑手留言</h2>', '<h2>Runner comments</h2>'],
+  ['<h2>留言</h2>', '<h2>Comments</h2>'],
   ['新年睇箱根，你撐邊隊？邊一區最難忘，留一句，同其他跑手傾吓。', 'Watching Hakone this New Year? Which team are you backing, and which leg stays with you? Leave a line and talk it over with other runners.'],
   ['各隊名單要開啓 JavaScript 先載入到。', 'Team lists load with JavaScript enabled.'],
   ['>載入緊…</p>', '>Loading…</p>']

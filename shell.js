@@ -651,16 +651,16 @@ function field(k, v, raw) { if (!v) return ''; return '<div class="field ' + (FI
 
 var DIST_LABEL = { full: '全馬', half: '半馬', '10k': '10K', short: '短途・歡樂跑', ultra: '超馬・越野' };
 function cmtBoxHtml(key) {
-  return '<div class="cmtbox" id="cmt-' + key + '"><div class="cmt-title">跑手留言</div>'
-    + '<div class="cmtform"><div class="cmt-lead">跑過？留一句就得</div>'
-    + '<div class="cmtchips"><button type="button" class="cmtchip" data-cmtchip="最甘係" data-cmtkey="' + key + '">最甘係…</button><button type="button" class="cmtchip" data-cmtchip="水站／寄袋" data-cmtkey="' + key + '">水站／寄袋…</button><button type="button" class="cmtchip" data-cmtchip="下年會／唔會再跑，因為" data-cmtkey="' + key + '">下年再唔再跑…</button></div>'
-    + '<textarea id="cmttext-' + key + '" maxlength="300" placeholder="邊段最甘、水站點、下年再唔再跑 — 一句講晒就得"></textarea>'
-    + '<div class="rowin"><input id="cmtname-' + key + '" maxlength="30" placeholder="你嘅名（唔填就顯示「跑手」）"><button class="btn btn-red" data-cmtpost="' + key + '">留言</button><span class="cmt-msg" id="cmtmsg-' + key + '"></span></div>'
+  return '<div class="cmtbox" id="cmt-' + key + '"><div class="cmt-title">留言</div>'
+    + '<div class="cmtform"><div class="cmt-lead">參加過？留一句即可</div>'
+    + '<div class="cmtchips"><button type="button" class="cmtchip" data-cmtchip="最辛苦的是" data-cmtkey="' + key + '">最辛苦的是…</button><button type="button" class="cmtchip" data-cmtchip="大會安排" data-cmtkey="' + key + '">大會安排…</button><button type="button" class="cmtchip" data-cmtchip="下年會／不會再參加，因為" data-cmtkey="' + key + '">下年會否再參加…</button></div>'
+    + '<textarea id="cmttext-' + key + '" maxlength="300" placeholder="最辛苦的部分、安排如何、下年會否再參加 — 一句即可"></textarea>'
+    + '<div class="rowin"><input id="cmtname-' + key + '" maxlength="30" placeholder="你的名字（不填則顯示「參加者」）"><button class="btn btn-red" data-cmtpost="' + key + '">留言</button><span class="cmt-msg" id="cmtmsg-' + key + '"></span></div>'
     + '<div class="rowin"><button type="button" class="btn btn-line" data-cmtrate="' + key + '">加評分／相（可選）▾</button></div>'
     + '<div class="cmtmore" id="cmtmore-' + key + '">'
-    + '<div class="rowin"><select id="cmttag-' + key + '"><option value="">標籤（可選）</option><option value="完賽">完賽</option><option value="PB">PB</option><option value="第一次參賽">第一次參賽</option><option value="志願者">志願者</option></select><select id="cmtband-' + key + '"><option value="">你嘅完成時間（可選，俾其他人參考）</option><option value="全馬 3 小時內">全馬 3 小時內</option><option value="全馬 3–4 小時">全馬 3–4 小時</option><option value="全馬 4–5 小時">全馬 4–5 小時</option><option value="全馬 5 小時以上">全馬 5 小時以上</option><option value="半馬 2 小時內">半馬 2 小時內</option><option value="半馬 2 小時以上">半馬 2 小時以上</option><option value="10K 1 小時內">10K 1 小時內</option><option value="10K 1 小時以上">10K 1 小時以上</option><option value="其他距離／項目">其他距離／項目</option><option value="唔方便講">唔方便講</option></select></div>'
+    + '<div class="rowin"><select id="cmttag-' + key + '"><option value="">標籤（可選）</option><option value="完成">完成</option><option value="PB">PB</option><option value="第一次參加">第一次參加</option><option value="志願者">志願者</option></select><select id="cmtband-' + key + '"><option value="">你的成績（可選，供其他人參考）</option><option value="前三名">前三名</option><option value="前十名">前十名</option><option value="前 50 名">前 50 名</option><option value="順利完成">順利完成</option><option value="不便透露">不便透露</option></select></div>'
     + '<div class="starpick" id="cmtstars-' + key + '" data-val="0"><span class="lbl">整體評分（可選）</span>' + starBtns(key) + '</div>'
-    + subPick(key, 'course', '賽道') + subPick(key, 'water', '水站') + subPick(key, 'bags', '寄袋') + subPick(key, 'transport', '交通')
+    + subPick(key, 'course', '場地') + subPick(key, 'water', '補給') + subPick(key, 'bags', '配套') + subPick(key, 'transport', '交通')
     + '<div class="rowin"><label class="btn btn-line photobtn">加相（可選）<input type="file" id="cmtphoto-' + key + '" accept="image/*" style="display:none"></label><span class="cmt-msg" id="cmtphotomsg-' + key + '"></span></div>'
     + '<label class="consent"><input type="checkbox" id="cmtconsent-' + key + '"><span>上載相片嘅話，我授權 ALLEZ 使用呢張相（唔剔就唔好加相）。</span></label>'
     + '</div>'
@@ -718,7 +718,7 @@ function card(r) {
     + '</div>';
   var photoCc = (r.photoCc && r.photoCc.src) ? '<figure class="racephoto"><img src="' + esc(r.photoCc.src) + '" alt="" loading="lazy"><figcaption>相片：' + esc(r.photoCc.credit || '') + (r.photoCc.license ? '（' + esc(r.photoCc.license) + '）' : '') + '</figcaption></figure>' : '';
   var prompt = '';
-  if (entOn && dd !== null && dd < 0) prompt = '<div class="promptline"><span>呢場已經完咗 — 你跑成點？</span><button class="btn btn-ink" data-cmttoggle="' + key + '">留一句</button></div>';
+  if (entOn && dd !== null && dd < 0) prompt = '<div class="promptline"><span>這場已經結束 — 感覺如何？</span><button class="btn btn-ink" data-cmttoggle="' + key + '">留一句</button></div>';
   else if (wantOn && r.entryDeadline && daysTo(r.entryDeadline) !== null && daysTo(r.entryDeadline) >= 0 && !reminderDone(r.sourceKey)) prompt = reminderBox(key, 'want');
   return '<div class="card" id="card-' + key + '">' + db + '<div class="card-main">'
     + '<h3>' + esc(r.nameZh || r.nameEn || '') + '</h3>'
@@ -753,7 +753,7 @@ function card(r) {
     + '<button class="btn btn-line" data-detail="' + key + '">詳情</button>'
     + '<button class="btn btn-ink" data-guide="' + key + '">教我點報名</button>'
     + '<button class="btn btn-line" data-asktoggle="' + key + '">問吓我哋</button>'
-    + '<button class="btn btn-line" data-cmttoggle="' + key + '">跑手留言</button>'
+    + '<button class="btn btn-line" data-cmttoggle="' + key + '">留言</button>'
     + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 我想報' : '我想報') + '</button>'
     + '<button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 我報咗' : '我報咗') + '</button>'
     + '<button class="btn btn-line" data-share="' + key + '">分享</button>'
@@ -914,7 +914,7 @@ function starsStr(n) { var s = ''; for (var i = 1; i <= 5; i++) s += i <= n ? '�
 function starBtns(key) { var s = ''; for (var i = 1; i <= 5; i++) s += '<button type="button" data-star="' + i + '" data-starkey="' + key + '" aria-label="' + i + ' 星">★</button>'; return s; }
 function subLine(c) {
   if (!c.subs) return '';
-  var L = { course: '賽道', water: '水站', bags: '寄袋', transport: '交通' };
+  var L = { course: '場地', water: '補給', bags: '配套', transport: '交通' };
   var parts = [];
   ['course', 'water', 'bags', 'transport'].forEach(function (f) { if (c.subs[f]) parts.push(L[f] + ' ' + c.subs[f] + '★'); });
   return parts.length ? '<div class="cmt-subs">' + parts.join(' · ') + '</div>' : '';
@@ -937,7 +937,7 @@ function cmtHtml(c, key) {
     + (c.photo ? '<img class="cmt-photo" src="' + esc(c.photo) + '" alt="參賽者上載嘅相片" loading="lazy">' : '')
     + (reps ? '<div class="cmt-replies">' + reps + '</div>' : '')
     + '<div class="cmtreplybox" id="replybox-' + esc(c.id) + '"><textarea id="replytext-' + esc(c.id) + '" maxlength="300" placeholder="回覆一句就得"></textarea>'
-    + '<div class="rowin"><input id="replyname-' + esc(c.id) + '" maxlength="30" placeholder="你嘅名（唔填就顯示「跑手」）"><button class="btn btn-red" data-replypost="' + esc(c.id) + '" data-replykey="' + esc(key) + '">回覆</button><span class="cmt-msg" id="replymsg-' + esc(c.id) + '"></span></div></div>'
+    + '<div class="rowin"><input id="replyname-' + esc(c.id) + '" maxlength="30" placeholder="你的名字（不填則顯示「參加者」）"><button class="btn btn-red" data-replypost="' + esc(c.id) + '" data-replykey="' + esc(key) + '">回覆</button><span class="cmt-msg" id="replymsg-' + esc(c.id) + '"></span></div></div>'
     + '</div>';
 }
 function usefulVotedSet() { try { return JSON.parse(localStorage.getItem('allez-useful') || '[]'); } catch (e) { return []; } }
@@ -964,11 +964,11 @@ function renderComments(key) {
   var list = document.getElementById('cmtlist-' + key);
   var d = CMT_DATA[key];
   if (!list || !d) return;
-  if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">仲未有人留言 — 跑過呢場？留第一句。</div>'; return; }
-  var avgHtml = (d.ratingCount && d.ratingAvg) ? '<div class="cmt-avg">跑手評分 <span class="stars">' + starsStr(Math.round(d.ratingAvg)) + '</span> ' + Number(d.ratingAvg).toFixed(1) + ' / 5（' + d.ratingCount + ' 個評分）</div>' : '';
+  if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">尚無人留言 — 參加過這場？留第一句。</div>'; return; }
+  var avgHtml = (d.ratingCount && d.ratingAvg) ? '<div class="cmt-avg">參加者評分 <span class="stars">' + starsStr(Math.round(d.ratingAvg)) + '</span> ' + Number(d.ratingAvg).toFixed(1) + ' / 5（' + d.ratingCount + ' 個評分）</div>' : '';
   var aggHtml = '';
   if (d.subAvg) {
-    var L2 = { course: '賽道', water: '水站', bags: '寄袋', transport: '交通' };
+    var L2 = { course: '場地', water: '補給', bags: '配套', transport: '交通' };
     var parts = [];
     ['course', 'water', 'bags', 'transport'].forEach(function (f) { var s = d.subAvg[f]; if (s && s.count >= 3) parts.push(L2[f] + ' ' + Number(s.avg).toFixed(1) + '（' + s.count + ' 人評）'); });
     if (parts.length) aggHtml = '<div class="aggbox"><strong>分項評分總覽</strong>：' + parts.join(' · ') + '</div>';
@@ -2981,7 +2981,7 @@ const EN_SUBS = [
   ["data-detail=\"' + key + '\">詳情</button>", "data-detail=\"' + key + '\">Details</button>"],
   [">教我點報名</button>", ">How to enter</button>"],
   ["data-asktoggle=\"' + key + '\">問吓我哋</button>", "data-asktoggle=\"' + key + '\">Ask us</button>"],
-  ["data-cmttoggle=\"' + key + '\">跑手留言</button>", "data-cmttoggle=\"' + key + '\">Comments</button>"],
+  ["data-cmttoggle=\"' + key + '\">留言</button>", "data-cmttoggle=\"' + key + '\">Comments</button>"],
   ["data-share=\"' + key + '\">分享</button>", "data-share=\"' + key + '\">Share</button>"],
   [">渣馬專頁 →</a>", ">SCHKM page →</a>"],
   ["官方詳情 ↗", "Official details ↗"],
@@ -3010,11 +3010,11 @@ const EN_SUBS = [
   ["未知錯誤", "unknown error"],
   ["連線出咗問題，請再試。", "Connection problem — please try again."],
   // reviews
-  ["<div class=\"cmt-title\">跑手留言</div>",
-   "<div class=\"cmt-title\">Runner comments</div><p class=\"p-note\" style=\"margin-bottom:8px\">Comments are written by local runners in Chinese.</p>"],
-  [">跑過？留一句就得</div>", ">Ran it? Leave a line.</div>"],
-  ["<div class=\"cmtchips\"><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"最甘係\" data-cmtkey=\"' + key + '\">最甘係…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"水站／寄袋\" data-cmtkey=\"' + key + '\">水站／寄袋…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"下年會／唔會再跑，因為\" data-cmtkey=\"' + key + '\">下年再唔再跑…</button></div>",
-   "<div class=\"cmtchips\"><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"The toughest part was\" data-cmtkey=\"' + key + '\">The toughest part…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"Water stations / bag drop\" data-cmtkey=\"' + key + '\">Water / bag drop…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"I would / would not run it again next year, because\" data-cmtkey=\"' + key + '\">Again next year?…</button></div>"],
+  ["<div class=\"cmt-title\">留言</div>",
+   "<div class=\"cmt-title\">Comments</div><p class=\"p-note\" style=\"margin-bottom:8px\">Comments are written by local participants in Chinese.</p>"],
+  [">參加過？留一句即可</div>", ">Took part? Leave a line.</div>"],
+  ["<div class=\"cmtchips\"><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"最辛苦的是\" data-cmtkey=\"' + key + '\">最辛苦的是…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"大會安排\" data-cmtkey=\"' + key + '\">大會安排…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"下年會／不會再參加，因為\" data-cmtkey=\"' + key + '\">下年會否再參加…</button></div>",
+   "<div class=\"cmtchips\"><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"The toughest part was\" data-cmtkey=\"' + key + '\">The toughest part…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"Event arrangements\" data-cmtkey=\"' + key + '\">Arrangements…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"I would / would not take part again next year, because\" data-cmtkey=\"' + key + '\">Again next year?…</button></div>"],
   ["data-cmtpost=\"' + key + '\">留言</button>", "data-cmtpost=\"' + key + '\">Post</button>"],
   [">加評分／相（可選）▾</button>", ">Add ratings / a photo (optional) ▾</button>"],
   ["data-useful=\"' + esc(c.id) + '\">推'", "data-useful=\"' + esc(c.id) + '\">Useful'"],
@@ -3024,32 +3024,27 @@ const EN_SUBS = [
   ["placeholder=\"回覆一句就得\"", "placeholder=\"Write a one-line reply\""],
   ["(mode === 'top' ? ' class=\"on\"' : '') + '>熱門</button>", "(mode === 'top' ? ' class=\"on\"' : '') + '>Top</button>"],
   ["(mode === 'new' ? ' class=\"on\"' : '') + '>最新</button>", "(mode === 'new' ? ' class=\"on\"' : '') + '>Newest</button>"],
-  ["呢場已經完咗 — 你跑成點？", "This race is over — how did it go?"],
+  ["這場已經結束 — 感覺如何？", "This one is over — how was it?"],
   [">留一句</button>", ">Leave a line</button>"],
-  ["placeholder=\"你嘅名（唔填就顯示「跑手」）\"", "placeholder=\"Your name (shown as Runner if left blank)\""],
+  ["placeholder=\"你的名字（不填則顯示「參加者」）\"", "placeholder=\"Your name (shown as Participant if left blank)\""],
   [">標籤（可選）</option>", ">Tag (optional)</option>"],
-  [">完賽</option>", ">Finished</option>"],
-  [">第一次參賽</option>", ">First race</option>"],
+  [">完成</option>", ">Finished</option>"],
+  [">第一次參加</option>", ">First time taking part</option>"],
   [">志願者</option>", ">Volunteer</option>"],
-  [">你嘅完成時間（可選，俾其他人參考）</option>", ">Your finish time (optional, helps other runners)</option>"],
-  [">全馬 3 小時內</option>", ">Marathon under 3h</option>"],
-  [">全馬 3–4 小時</option>", ">Marathon 3–4h</option>"],
-  [">全馬 4–5 小時</option>", ">Marathon 4–5h</option>"],
-  [">全馬 5 小時以上</option>", ">Marathon over 5h</option>"],
-  [">半馬 2 小時內</option>", ">Half marathon under 2h</option>"],
-  [">半馬 2 小時以上</option>", ">Half marathon over 2h</option>"],
-  [">10K 1 小時內</option>", ">10K under 1h</option>"],
-  [">10K 1 小時以上</option>", ">10K over 1h</option>"],
-  [">其他距離／項目</option>", ">Other distance / event</option>"],
-  [">唔方便講</option>", ">Prefer not to say</option>"],
+  [">你的成績（可選，供其他人參考）</option>", ">Your result (optional, helps other participants)</option>"],
+  [">前三名</option>", ">Top 3</option>"],
+  [">前十名</option>", ">Top 10</option>"],
+  [">前 50 名</option>", ">Top 50</option>"],
+  [">順利完成</option>", ">Finished</option>"],
+  [">不便透露</option>", ">Prefer not to say</option>"],
   [">整體評分（可選）</span>", ">Overall rating (optional)</span>"],
   ["' 星\">★</button>'", "' stars\">★</button>'"],
-  ["subPick(key, 'course', '賽道')", "subPick(key, 'course', 'Course')"],
-  ["subPick(key, 'water', '水站')", "subPick(key, 'water', 'Water stations')"],
-  ["subPick(key, 'bags', '寄袋')", "subPick(key, 'bags', 'Bag drop')"],
+  ["subPick(key, 'course', '場地')", "subPick(key, 'course', 'Venue')"],
+  ["subPick(key, 'water', '補給')", "subPick(key, 'water', 'Refreshments')"],
+  ["subPick(key, 'bags', '配套')", "subPick(key, 'bags', 'Support & facilities')"],
   ["subPick(key, 'transport', '交通')", "subPick(key, 'transport', 'Transport')"],
-  ["{ course: '賽道', water: '水站', bags: '寄袋', transport: '交通' }", "{ course: 'Course', water: 'Water stations', bags: 'Bag drop', transport: 'Transport' }"],
-  ["placeholder=\"邊段最甘、水站點、下年再唔再跑 — 一句講晒就得\"", "placeholder=\"The toughest stretch, the water stations, whether you would run it again — one line is enough\""],
+  ["{ course: '場地', water: '補給', bags: '配套', transport: '交通' }", "{ course: 'Venue', water: 'Refreshments', bags: 'Support & facilities', transport: 'Transport' }"],
+  ["placeholder=\"最辛苦的部分、安排如何、下年會否再參加 — 一句即可\"", "placeholder=\"The toughest part, the arrangements, whether you would take part again — one line is enough\""],
   [">加相（可選）<input", ">Add a photo (optional)<input"],
   ["上載相片嘅話，我授權 ALLEZ 使用呢張相（唔剔就唔好加相）。", "If I upload a photo, I give ALLEZ permission to use it. (If you do not tick this, do not add a photo.)"],
   ["留言會即時公開，唔使開戶口。講你嘅經歷就得；唔好人身攻擊、粗口或者貼連結，唔好貼個人資料。",
@@ -3060,14 +3055,14 @@ const EN_SUBS = [
   ["'多謝你嘅留言！'", "'Thanks for your comment!'"],
   ["'已加相 — 記得剔授權格。'", "'Photo added — remember to tick the permission box.'"],
   ["'張相讀唔到，試另一張。'", "'That photo could not be read — try another.'"],
-  ["仲未有人留言 — 跑過呢場？留第一句。", "No comments yet — ran this race? Leave the first line."],
-  ["跑手評分 <span class=\"stars\">", "Runner rating <span class=\"stars\">"],
+  ["尚無人留言 — 參加過這場？留第一句。", "No comments yet — took part in this one? Leave the first line."],
+  ["參加者評分 <span class=\"stars\">", "Participant rating <span class=\"stars\">"],
   [" / 5（' + d.ratingCount + ' 個評分）", " / 5 (' + d.ratingCount + ' ratings)"],
   ["'（' + d.ratingCount + ' 則留言）'", "' (' + d.ratingCount + ' comments)'"],
   ["分項評分總覽</strong>：", "Category averages</strong>: "],
   ["'（' + s.count + ' 人評）'", "' (' + s.count + ' ratings)'"],
-  ["參賽者相片 — 由上載者授權 ALLEZ 使用", "Runner photos — used with the uploaders\\' permission"],
-  ["alt=\"參賽者上載嘅相片\"", "alt=\"Photo uploaded by a runner\""],
+  ["參賽者相片 — 由上載者授權 ALLEZ 使用", "Participant photos — used with the uploaders\\' permission"],
+  ["alt=\"參賽者上載嘅相片\"", "alt=\"Photo uploaded by a participant\""],
   ["留言暫時載入唔到，請遲啲再試。", "Comments could not be loaded — please try later."],
   ["載入緊…", "Loading…"],
   // reminder box
