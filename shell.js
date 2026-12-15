@@ -759,6 +759,7 @@ function card(r) {
     + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
     + '<button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 已報名' : '已報名') + '</button>'
     + '<button class="btn btn-line" data-share="' + key + '">分享</button>'
+    + '<button class="btn btn-line" data-washare="' + key + '">WhatsApp 分享</button>'
     + (r.sourceKey === 'schkm-2027' ? '<a class="btn btn-red" href="/schkm" style="text-decoration:none">渣馬專頁 →</a>' : '')
     + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '">官方詳情 ↗</a>' : '')
     + '</div>'
@@ -1125,6 +1126,8 @@ function bindCardButtons() {
   };
   var shb = document.querySelectorAll('[data-share]');
   for (var h2 = 0; h2 < shb.length; h2++) shb[h2].onclick = function () { shareRace(this.getAttribute('data-share')); };
+  var wab = document.querySelectorAll('[data-washare]');
+  for (var w2 = 0; w2 < wab.length; w2++) wab[w2].onclick = function () { shareWhatsApp(this.getAttribute('data-washare')); };
   var sb = document.querySelectorAll('[data-star]');
   for (var s2 = 0; s2 < sb.length; s2++) sb[s2].onclick = function () {
     var k2 = this.getAttribute('data-starkey');
@@ -1272,16 +1275,27 @@ function showSticky(key) {
 function hideSticky() { var bar = document.getElementById('stickybar'); if (bar) bar.classList.remove('show'); }
 
 /* ---------- share (Web Share API, WhatsApp fallback) ---------- */
-function shareRace(key) {
+function shareParts(key) {
   var r = RACE_BY_KEY[key];
-  if (!r) return;
-  track('share_click', key);
+  if (!r) return null;
   var when = r.startDate ? fmtMDW(r.startDate) : '日期待公佈';
   var hook = r.entryStatus === 'open' ? '還來得及報名' : (r.entryStatus === 'closed' ? '報名已經截止，留意下屆' : '報名詳情留意官方公布');
   var text = '我看中了這場比賽：' + (r.nameZh || r.nameEn || '') + '（' + when + (r.venue ? ' · ' + r.venue : '') + '）— ' + hook + '。一起去？詳情在 ALLEZ：';
   var url = location.origin + '/race/' + encodeURIComponent(key);
-  if (navigator.share) { navigator.share({ title: 'ALLEZ', text: text, url: url }).catch(function () {}); }
-  else { window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank'); }
+  return { text: text, url: url };
+}
+function shareRace(key) {
+  var p = shareParts(key);
+  if (!p) return;
+  track('share_click', key);
+  if (navigator.share) { navigator.share({ title: 'ALLEZ', text: p.text, url: p.url }).catch(function () {}); }
+  else { window.open('https://wa.me/?text=' + encodeURIComponent(p.text + ' ' + p.url), '_blank'); }
+}
+function shareWhatsApp(key) {
+  var p = shareParts(key);
+  if (!p) return;
+  track('share_whatsapp', key);
+  window.open('https://wa.me/?text=' + encodeURIComponent(p.text + ' ' + p.url), '_blank');
 }
 
 /* ---------- my list: personal strip ---------- */
@@ -3693,6 +3707,7 @@ const EN_SUBS = [
   ["data-asktoggle=\"' + key + '\">提問</button>", "data-asktoggle=\"' + key + '\">Ask</button>"],
   ["data-cmttoggle=\"' + key + '\">留言</button>", "data-cmttoggle=\"' + key + '\">Comments</button>"],
   ["data-share=\"' + key + '\">分享</button>", "data-share=\"' + key + '\">Share</button>"],
+  ["data-washare=\"' + key + '\">WhatsApp 分享</button>", "data-washare=\"' + key + '\">WhatsApp Share</button>"],
   [">渣馬專頁 →</a>", ">SCHKM page →</a>"],
   ["官方詳情 ↗", "Official details ↗"],
   [">去報名 ↗</a>", ">Enter now ↗</a>"],

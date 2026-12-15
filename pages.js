@@ -242,7 +242,7 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
       <div id="tab-chat" style="display:none">
         <p style="color:var(--dim);font-size:13.5px;margin-bottom:10px">怎樣問都可以。例如：「我想 3 月去日本跑半馬」</p>
         <textarea id="chat-q" placeholder="我想…"></textarea>
-        <div style="margin-top:10px"><button class="btn btn-red" id="chat-btn">問問我們</button></div>
+        <div style="margin-top:10px"><button class="btn btn-red" id="chat-btn">提問</button></div>
         <div class="answer" id="chat-answer"></div>
       </div>
 
@@ -535,7 +535,7 @@ const PAGES_EN_SUBS = [
   ["資料只記在這部裝置；不想保留，可在上面個人檔案清除。", "Details are kept only on this device; clear them any time in the profile above."],
   ["怎樣問都可以。例如：「我想 3 月去日本跑半馬」", "Ask any way you like. For example: \"I want to run a half marathon in Japan in March\""],
   ["placeholder=\"我想…\"", "placeholder=\"I want to…\""],
-  [">問問我們</button>", ">Ask us</button>"],
+  [">提問</button>", ">Ask</button>"],
   ["<label>賽事 A</label>", "<label>Race A</label>"],
   ["<label>賽事 B</label>", "<label>Race B</label>"],
   [">比較這兩場</button>", ">Compare these two</button>"],
