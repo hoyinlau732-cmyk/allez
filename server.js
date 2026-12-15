@@ -374,6 +374,119 @@ function handleLogout(req) {
   if (tok) sessions.delete(tok);
   return { ok: true, setCookie: sessionClearCookie(req) };
 }
+// --- "Sign in with Google" (OAuth 2.0 authorization-code flow,
+// server-side, hand-rolled on the global fetch — no new dependencies).
+// OPTIONAL and dark-launched: unless BOTH GOOGLE_CLIENT_ID and
+// GOOGLE_CLIENT_SECRET are set in the host environment, the routes 404
+// and the /account page does not render the button at all. A Google
+// sign-in lands on the SAME account store and the SAME session cookie
+// as the password flow: an existing account with that email is signed
+// in as-is; a new email creates an account with provider 'google' and
+// NO password hash (pass stays null — verifyPassword already fails
+// closed on a non-scrypt value, so the password form can never sign
+// such an account in, and no password UI anywhere assumes one exists).
+// The redirect URI is derived from the request host, so both allez.hk
+// and the onrender.com host work once each is whitelisted in the
+// Google Cloud Console.
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || '';
+const GOOGLE_ENABLED = !!(GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET);
+function googleRedirectUri(req) {
+  const proto = String((req.headers && req.headers['x-forwarded-proto']) || 'https').split(',')[0].trim() || 'https';
+  const host = String((req.headers && req.headers.host) || 'allez.hk');
+  return proto + '://' + host + '/api/auth/google/callback';
+}
+function safeNextPath(v) {
+  const s = String(v || '');
+  return (s.charAt(0) === '/' && s.charAt(1) !== '/' && s.indexOf('\\') < 0 && s.length <= 200) ? s : '/account';
+}
+function googleStateSign(payloadB64) {
+  return crypto.createHmac('sha256', GOOGLE_CLIENT_SECRET).update(payloadB64).digest('base64url');
+}
+function handleGoogleStart(req, url) {
+  if (!GOOGLE_ENABLED) return null;
+  const next = safeNextPath(url.searchParams.get('next'));
+  const nonce = crypto.randomBytes(16).toString('hex');
+  const payloadB64 = Buffer.from(JSON.stringify({ n: nonce, next: next, exp: Date.now() + 10 * 60 * 1000 })).toString('base64url');
+  const state = payloadB64 + '.' + googleStateSign(payloadB64);
+  const qs = new URLSearchParams({
+    client_id: GOOGLE_CLIENT_ID,
+    redirect_uri: googleRedirectUri(req),
+    response_type: 'code',
+    scope: 'openid email profile',
+    state: state,
+    access_type: 'online',
+    prompt: 'select_account'
+  });
+  const secure = String((req.headers && req.headers['x-forwarded-proto']) || '') === 'https' ? '; Secure' : '';
+  return {
+    location: 'https://accounts.google.com/o/oauth2/v2/auth?' + qs.toString(),
+    cookie: 'allez_gstate=' + nonce + '; Path=/; Max-Age=600; HttpOnly; SameSite=Lax' + secure
+  };
+}
+async function handleGoogleCallback(req, url) {
+  const fail = { location: '/account', cookies: ['allez_gstate=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax'] };
+  if (!GOOGLE_ENABLED) return null;
+  try {
+    if (authRateLimited(req)) return fail;
+    const code = String(url.searchParams.get('code') || '');
+    const state = String(url.searchParams.get('state') || '');
+    if (!code || !state || url.searchParams.get('error')) return fail;
+    // State: HMAC-signed payload (nonce + return path + expiry), and the
+    // nonce must also match the cookie set at flow start (CSRF binding).
+    const dot = state.lastIndexOf('.');
+    if (dot <= 0) return fail;
+    const payloadB64 = state.slice(0, dot);
+    const gotSig = Buffer.from(state.slice(dot + 1));
+    const expSig = Buffer.from(googleStateSign(payloadB64));
+    if (gotSig.length !== expSig.length || !crypto.timingSafeEqual(gotSig, expSig)) return fail;
+    let payload;
+    try { payload = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8')); } catch (e) { return fail; }
+    if (!payload || !payload.n || !payload.exp || Date.now() > payload.exp) return fail;
+    if (parseCookies(req).allez_gstate !== payload.n) return fail;
+    const next = safeNextPath(payload.next);
+    // Exchange the code, then read the profile from Google's userinfo
+    // endpoint with the access token — server-side, so the identity is
+    // Google-verified, never taken from the browser.
+    const tokRes = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        code: code,
+        client_id: GOOGLE_CLIENT_ID,
+        client_secret: GOOGLE_CLIENT_SECRET,
+        redirect_uri: googleRedirectUri(req),
+        grant_type: 'authorization_code'
+      }).toString()
+    });
+    if (!tokRes.ok) return fail;
+    const tok = await tokRes.json();
+    if (!tok || !tok.access_token) return fail;
+    const uiRes = await fetch('https://openidconnect.googleapis.com/v1/userinfo', {
+      headers: { 'Authorization': 'Bearer ' + tok.access_token }
+    });
+    if (!uiRes.ok) return fail;
+    const ui = await uiRes.json();
+    const email = String((ui && ui.email) || '').trim().toLowerCase();
+    if (!ui || ui.email_verified !== true || !EMAIL_RE.test(email) || email.length > 254) return fail;
+    let u = usersStore.users.find(x => x.email === email);
+    if (!u) {
+      const gname = stripUrls(String(ui.name || '')).replace(/\s+/g, ' ').trim().slice(0, 30);
+      u = { email: email, pass: null, provider: 'google', name: gname, createdAt: Date.now(), profile: null, list: {} };
+      usersStore.users.push(u);
+      markUsersDirty();
+      bump('event', 'member_register');
+    } else if (!u.name && ui.name) {
+      u.name = stripUrls(String(ui.name)).replace(/\s+/g, ' ').trim().slice(0, 30);
+      markUsersDirty();
+    }
+    bump('event', 'member_google_login');
+    return {
+      location: next,
+      cookies: [sessionSetCookie(req, newSession(email)), 'allez_gstate=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax']
+    };
+  } catch (e) { return fail; }
+}
 function handleMe(req) {
   const u = sessionUser(req);
   if (!u) return { user: null };
@@ -989,6 +1102,21 @@ const server = http.createServer(async (req, res) => {
       const rn = handleNameSave(await readBody(req), req);
       return send(rn.status || 200, rn);
     }
+    if (req.method === 'GET' && url.pathname === '/api/auth/google') {
+      const gs = handleGoogleStart(req, url);
+      if (!gs) return send(404, { error: 'not found' });
+      res.writeHead(302, { 'Location': gs.location, 'Set-Cookie': gs.cookie });
+      return res.end();
+    }
+    if (req.method === 'GET' && url.pathname === '/api/auth/google/callback') {
+      const gc = await handleGoogleCallback(req, url);
+      if (!gc) return send(404, { error: 'not found' });
+      const gh = { 'Location': gc.location };
+      if (gc.cookies) gh['Set-Cookie'] = gc.cookies;
+      if (gc.setCookie) gh['Set-Cookie'] = gc.setCookie;
+      res.writeHead(302, gh);
+      return res.end();
+    }
     if (req.method === 'GET' && url.pathname === '/api/reminders/export') {
       const csv = handleRemindersExport(url);
       if (csv === null) return send(403, { error: 'forbidden' });
@@ -1085,7 +1213,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'GET' && url.pathname === '/account') {
       bump('page');
-      return send(200, require('./account').build(reqLangVal), 'text/html; charset=utf-8');
+      return send(200, require('./account').build(reqLangVal, url.searchParams.get('next')), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/running-class') {
       bump('page');

@@ -10,6 +10,17 @@
 // live yet) and nothing on this page promises one.
 const shell = require('./shell');
 
+// "Sign in with Google" is dark-launched: the button renders ONLY when
+// both OAuth env vars are set on the host (server.js holds the flow).
+const GOOGLE_ON = !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+const GOOGLE_G_SVG = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" style="flex:none"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>';
+function googleBtn(en, label, href) {
+  if (!GOOGLE_ON) return '';
+  return '<div style="margin-top:12px"><a class="btn" href="' + href + '" style="background:#fff;color:#1f1f1f;border:1px solid var(--border-strong);padding:11px 20px;font-size:14.5px;display:inline-flex;align-items:center;gap:10px">'
+    + GOOGLE_G_SVG + label + '</a></div>'
+    + '<div style="display:flex;align-items:center;gap:10px;margin:14px 0 2px"><span style="flex:1;border-top:1px solid var(--border)"></span><span style="font-size:12.5px;color:var(--dim)">' + (en ? 'or' : '或') + '</span><span style="flex:1;border-top:1px solid var(--border)"></span></div>';
+}
+
 function pbRow(en, k, label) {
   return '<div class="fitem"><label>' + label + (en ? ' PB (h/m/s)' : ' PB（時／分／秒）') + '</label><div class="timerow">'
     + '<input id="pf-pb-' + k + '-h" type="number" min="0" max="99" placeholder="' + (en ? 'h' : '時') + '">'
@@ -20,8 +31,10 @@ function chip(id, v, label) {
   return '<button type="button" class="chip pf-chip" data-g="' + id + '" data-v="' + v + '">' + label + '</button>';
 }
 
-function build(lang) {
+function build(lang, nextRaw) {
   const en = lang === 'en';
+  const nx = (typeof nextRaw === 'string' && nextRaw.charAt(0) === '/' && nextRaw.charAt(1) !== '/' && nextRaw.indexOf('\\') < 0 && nextRaw.length <= 200) ? nextRaw : '';
+  const gHref = '/api/auth/google' + (nx ? '?next=' + encodeURIComponent(nx) : '');
   const thisYear = new Date().getFullYear();
   const profile = '<div class="panel" style="margin-top:16px">'
     + '<p style="font-size:15px"><strong>' + (en ? 'Profile' : '個人檔案') + '</strong></p>'
@@ -54,6 +67,7 @@ function build(lang) {
     + '<div id="acct-out">'
     + '<div class="panel">'
     + '<p style="font-size:15px"><strong>' + (en ? 'Log in' : '登入') + '</strong></p>'
+    + googleBtn(en, en ? 'Continue with Google' : '使用 Google 登入', gHref)
     + '<div class="fgrid" style="margin-top:10px">'
     + '<div class="fitem"><label>' + (en ? 'Email' : '電郵') + '</label><input id="li-email" type="email" autocomplete="email"></div>'
     + '<div class="fitem"><label>' + (en ? 'Password' : '密碼') + '</label><input id="li-pass" type="password" autocomplete="current-password"></div>'
@@ -63,6 +77,7 @@ function build(lang) {
     + '</div>'
     + '<div class="panel" style="margin-top:16px">'
     + '<p style="font-size:15px"><strong>' + (en ? 'No account yet? Register' : '未有帳戶？登記') + '</strong></p>'
+    + googleBtn(en, en ? 'Continue with Google' : '使用 Google 註冊', gHref)
     + '<div class="fgrid" style="margin-top:10px">'
     + '<div class="fitem"><label>' + (en ? 'Email' : '電郵') + '</label><input id="rg-email" type="email" autocomplete="email"></div>'
     + '<div class="fitem"><label>' + (en ? 'Password (at least 8 characters)' : '密碼（最少 8 個字）') + '</label><input id="rg-pass" type="password" autocomplete="new-password"></div>'
