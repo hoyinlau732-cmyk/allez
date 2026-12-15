@@ -2405,6 +2405,7 @@ const FOOTER = `  <footer>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽日曆。</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">睇合作方案 →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">資料點樣核實、錯咗點處理：<a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">我哋點核實資料・更正記錄 →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">去海外比賽，名額連酒店一齊搞掂：<a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">海外賽事套票 →</a></div>
       </div>
       <div class="src">資料嚟自各賽事主辦單位官方頁面；日期、費用同名額隨時可能改動，報名前以主辦單位最新公布為準。未公布嘅資料會如實標明。外幣費用嘅港幣數字係估算，實際收費以付款時為準。排名同賽事資料引述自各官方及公開來源，版權屬原站所有，我哋只做整理同連結，並唔係官方來源。© 2026 ALLEZ。</div>
     </div>
@@ -2416,6 +2417,7 @@ const FOOTER_EN = `  <footer>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">A race calendar for the world.</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">Organisers &amp; brands: <a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">See partnership options →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">How data is verified and corrected: <a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">How we check our data · correction log →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">Racing overseas? Entry and hotel together: <a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Overseas race packages →</a></div>
       </div>
       <div class="src">Race information comes from each event organiser's official pages; dates, fees and quotas can change — check the organiser's latest announcement before entering. Figures not yet announced are marked as such. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.</div>
     </div>

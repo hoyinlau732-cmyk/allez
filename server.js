@@ -355,6 +355,12 @@ function packageSection(r, lang) {
   if (!tp || !tp.url) return '';
   const en = lang === 'en';
   const provider = tp.provider || 'Holication';
+  if (tp.soldOut) {
+    const sbtn = '<a class="btn btn-line" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'See details on ' + provider + ' ↗' : '去 ' + provider + ' 睇詳情 ↗') + '</a>';
+    return '<section class="sec" id="sec-package"><div class="sec-head"><h2>' + (en ? 'Race travel package' : '海外賽事套票') + '</h2><span class="line"></span></div>'
+      + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. This package is sold out.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。呢個套票已經售罄。') + '</p>'
+      + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="badge b-closed">' + (en ? 'Package sold out' : '套票已售罄') + '</span>' + sbtn + '</div></div></section>';
+  }
   const btn = '<a class="btn btn-red" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'View the package on ' + provider + ' ↗' : '去 ' + provider + ' 睇套票 ↗') + '</a>';
   return '<section class="sec" id="sec-package"><div class="sec-head"><h2>' + (en ? 'Race travel package' : '海外賽事套票') + '</h2><span class="line"></span></div>'
     + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. See Holication for prices.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。價錢以 Holication 為準。') + '</p>'
@@ -362,7 +368,7 @@ function packageSection(r, lang) {
 }
 function sitemapXml() {
   const base = 'https://allez-kc43.onrender.com';
-  const routes = ['/', '/races', '/calendar', '/leagues', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
+  const routes = ['/', '/races', '/calendar', '/leagues', '/packages', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
   const urls = routes.map(p => base + p).concat(RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
@@ -749,6 +755,10 @@ const server = http.createServer(async (req, res) => {
       bump('page');
       const sp = String(url.searchParams.get('sport') || '');
       return send(200, require('./leagues').build(reqLangVal, ['basketball', 'football', 'handball'].indexOf(sp) >= 0 ? sp : ''), 'text/html; charset=utf-8');
+    }
+    if (req.method === 'GET' && url.pathname === '/packages') {
+      bump('page');
+      return send(200, require('./packages').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/partners') {
       bump('page');

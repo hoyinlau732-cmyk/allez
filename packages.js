@@ -1,0 +1,96 @@
+// ALLEZ packages — overseas race travel packages (entry + hotel) sold by
+// the licensed travel agency Holication. The packages live in races.json
+// as a travelPackage field on each race; the full block (with the booking
+// link) renders on the race's own /race/<key> page via packageSection in
+// server.js. This module is only the index of all package races.
+// Wording rule: the entry claim is Holication's, not ALLEZ's — copy
+// attributes the packages to Holication, and no price is ever shown
+// (Holication's own pages disagree on prices; prices live there).
+const shell = require('./shell');
+const fs = require('fs');
+const path = require('path');
+
+let PKGS = [];
+try {
+  const d = JSON.parse(fs.readFileSync(path.join(__dirname, 'races.json'), 'utf8'));
+  PKGS = (d.races || []).filter(function (r) { return r.travelPackage && r.travelPackage.url; });
+} catch (e) { PKGS = []; }
+
+// City-level location labels (from the race names / verified package
+// pages); the catalogue itself carries no venue for most of these.
+const LOC = {
+  'sydney-marathon-2027': ['悉尼，澳洲', 'Sydney, Australia'],
+  'gold-coast-marathon-2027': ['黃金海岸，澳洲', 'Gold Coast, Australia'],
+  'daegu-marathon-2027': ['大邱，韓國', 'Daegu, South Korea'],
+  'nagoya-womens-marathon-2027': ['名古屋，日本', 'Nagoya, Japan'],
+  'sapporo-marathon-2027': ['札幌，日本', 'Sapporo, Japan'],
+  'tottori-marathon-2027': ['鳥取，日本', 'Tottori, Japan'],
+  'gaomei-wetland-marathon-2027': ['台中，台灣', 'Taichung, Taiwan'],
+  'gifu-seiryu-half-marathon-2027': ['岐阜，日本', 'Gifu, Japan'],
+  'huangyaguan-great-wall-marathon-2027': ['天津黃崖關，中國', 'Huangyaguan, Tianjin, China']
+};
+// Distances covered by each package (verified package pages).
+const DIST = {
+  'sydney-marathon-2027': ['全程馬拉松', 'Marathon'],
+  'gold-coast-marathon-2027': ['全程馬拉松／半程馬拉松／10K', 'Marathon / half marathon / 10K'],
+  'daegu-marathon-2027': ['全程馬拉松／10K／5K', 'Marathon / 10K / 5K'],
+  'nagoya-womens-marathon-2027': ['全程馬拉松', 'Marathon'],
+  'sapporo-marathon-2027': ['半程馬拉松／10K', 'Half marathon / 10K'],
+  'tottori-marathon-2027': ['全程馬拉松', 'Marathon'],
+  'gaomei-wetland-marathon-2027': ['全程馬拉松／半程馬拉松／10K', 'Marathon / half marathon / 10K'],
+  'gifu-seiryu-half-marathon-2027': ['半程馬拉松', 'Half marathon'],
+  'huangyaguan-great-wall-marathon-2027': ['全程馬拉松／半程馬拉松／8.5K', 'Marathon / half marathon / 8.5K']
+};
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+function dateTxt(r, en) {
+  if (!r.startDate) return en ? 'Date to be confirmed' : '日期待確認';
+  let t = r.startDate;
+  if (r.endDate && r.endDate !== r.startDate) t += ' – ' + r.endDate;
+  return t;
+}
+
+function card(r, en) {
+  const tp = r.travelPackage;
+  const name = en ? (r.nameEn || r.nameZh || '') : (r.nameZh || r.nameEn || '');
+  const loc = LOC[r.sourceKey] ? LOC[r.sourceKey][en ? 1 : 0] : '';
+  const dist = DIST[r.sourceKey] ? DIST[r.sourceKey][en ? 1 : 0] : '';
+  const contents = en ? (tp.contentsEn || '') : (tp.contentsZh || '');
+  const meta = [dateTxt(r, en), loc].filter(Boolean).map(esc).join(' · ');
+  return '<div class="panel" style="margin:0">'
+    + '<div style="font-weight:900;font-size:16.5px">' + esc(name) + '</div>'
+    + (meta ? '<div style="color:var(--dim);font-size:13px;margin-top:3px">' + meta + '</div>' : '')
+    + (dist ? '<div style="font-size:13.5px;margin-top:8px">' + (en ? 'Distances: ' : '距離：') + esc(dist) + '</div>' : '')
+    + (contents ? '<div style="font-size:13.5px;margin-top:2px">' + (en ? 'Package: ' : '套票：') + esc(contents) + '</div>' : '')
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">'
+    + (tp.soldOut ? '<span class="badge b-closed">' + (en ? 'Package sold out' : '套票已售罄') + '</span>' : '')
+    + '<a class="btn btn-red" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none">' + (en ? 'Race & package details →' : '賽事同套票詳情 →') + '</a>'
+    + '</div></div>';
+}
+
+function build(lang) {
+  const en = lang === 'en';
+  const list = PKGS.slice().sort(function (a, b) {
+    const ad = a.startDate || '9999', bd = b.startDate || '9999';
+    if (ad !== bd) return ad < bd ? -1 : 1;
+    return String(a.sourceKey).localeCompare(String(b.sourceKey));
+  });
+  const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + (en ? 'Overseas race packages' : '海外賽事套票') + '</h2><span class="line"></span></div>'
+    + '<p class="sec-sub">' + (en
+      ? 'Racing overseas and want entry and hotel sorted together? These races have a package (race entry + hotel) from Holication, a licensed travel agency — open a race page for the details and the booking link.'
+      : '想去海外比賽，參賽名額同酒店一次過搞掂？以下賽事有持牌旅行社 Holication 嘅套票（參賽名額＋酒店），入賽事頁睇詳情同訂購連結。') + '</p>'
+    + '<div class="rk-attr">' + (en
+      ? '<strong>About these packages:</strong> The packages are provided and sold by Holication Travel Service Limited, a licensed travel agency (licence no. 354708). ALLEZ only compiles this information — we are not the seller and not Holication\'s agent. Prices, availability and terms are as published by Holication.'
+      : '<strong>關於套票：</strong>套票由持牌旅行社 Holication Travel Service Limited（牌照編號 354708）提供及售賣，ALLEZ 只係整理資訊，唔係賣家，亦唔係 Holication 嘅代理。價錢、供應同條款，一律以 Holication 公布為準。') + '</div>'
+    + (list.length
+      ? '<div class="grid">' + list.map(function (r) { return card(r, en); }).join('') + '</div>'
+      : '<p style="color:var(--dim);font-size:13.5px">' + (en ? 'No packages yet.' : '暫時未有套票。') + '</p>')
+    + '</section>';
+  return shell.page({
+    title: en ? 'ALLEZ — Overseas race packages' : 'ALLEZ — 海外賽事套票',
+    page: 'packages', active: '', lang: en ? 'en' : 'zh', body: body
+  });
+}
+
+exports.build = build;

@@ -302,6 +302,11 @@ const HUB_SCHKM = `  <section class="sec">
       <span style="color:var(--dim);font-size:13.5px">2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。</span><br>
       <span class="go">睇形勢 →</span>
     </a>
+    <a class="rk-linkcard" href="/packages">
+      <span class="t">海外賽事套票</span><br>
+      <span style="color:var(--dim);font-size:13.5px">參賽名額＋酒店一次過搞掂 — 悉尼、大邱、名古屋等海外賽事。</span><br>
+      <span class="go">睇套票 →</span>
+    </a>
   </section>
 `;
 const HUB_RACES = `  <section class="sec" id="sec-hub-races">
@@ -560,6 +565,9 @@ const PAGES_EN_SUBS = [
   ["睇形勢 →", "See the form guide →"],
   ["台北馬拉松 2026 形勢", "Taipei Marathon 2026 — form guide"],
   ["2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道睇點。", "20 December 2026 — elite field, course records, course guide."],
+  ["<span class=\"t\">海外賽事套票</span>", "<span class=\"t\">Overseas race packages</span>"],
+  ["參賽名額＋酒店一次過搞掂 — 悉尼、大邱、名古屋等海外賽事。", "Race entry and hotel in one package — Sydney, Daegu, Nagoya and more."],
+  ["睇套票 →", "See the packages →"],
   ["<h2>今季香港精選</h2>", "<h2>Hong Kong picks this season</h2>"],
   [">睇全部 →</a>", ">See all →</a>"],
   ["<h2>即將截止</h2>", "<h2>Closing soon</h2>"],

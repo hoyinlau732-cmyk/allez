@@ -1,7 +1,7 @@
 {
  "generatedAt": "2026-12-13",
  "sourceLastCheckedAt": "2026-12-12T16:17:35.711Z",
- "count": 328,
+ "count": 333,
  "races": [
   {
    "sourceKey": "honolulu-marathon-2026",
@@ -3175,7 +3175,9 @@
    "certUrl": null,
    "travelPackage": {
     "provider": "Holication",
-    "url": "https://holication.hk/pages/daegu-marathon"
+    "url": "https://holication.hk/pages/daegu-marathon",
+    "contentsZh": "參賽名額（全馬／10K／5K）＋2 晚酒店＋新世界百貨餐飲券",
+    "contentsEn": "Race entry (marathon / 10K / 5K) + 2 nights' hotel + Shinsegae dining voucher"
    }
   },
   {
@@ -3913,7 +3915,9 @@
    "certUrl": null,
    "travelPackage": {
     "provider": "Holication",
-    "url": "https://holication.hk/pages/nagoya-women-marathon-package"
+    "url": "https://holication.hk/pages/nagoya-women-marathon-package",
+    "contentsZh": "全馬參賽名額（只限 19 歲或以上女性）＋2 晚酒店＋代辦報名",
+    "contentsEn": "Marathon entry (women aged 19+) + 2 nights' hotel + entry assistance"
    }
   },
   {
@@ -9217,7 +9221,9 @@
    "certUrl": null,
    "travelPackage": {
     "provider": "Holication",
-    "url": "https://holication.hk/pages/gold-coast-marathon-package"
+    "url": "https://holication.hk/pages/gold-coast-marathon-package",
+    "contentsZh": "參賽名額（全馬／半馬／10K）＋3 晚酒店",
+    "contentsEn": "Race entry (marathon / half / 10K) + 3 nights' hotel"
    }
   },
   {
@@ -10355,7 +10361,9 @@
    "certUrl": null,
    "travelPackage": {
     "provider": "Holication",
-    "url": "https://holication.hk/pages/sydney-marathon-package"
+    "url": "https://holication.hk/pages/sydney-marathon-package",
+    "contentsZh": "全馬參賽名額＋3 晚酒店＋悉尼港遊船下午茶",
+    "contentsEn": "Marathon entry + 3 nights' hotel + Sydney Harbour cruise afternoon tea"
    }
   },
   {
@@ -13073,6 +13081,207 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null
+  },
+  {
+   "sourceKey": "sapporo-marathon-2027",
+   "nameZh": "札幌馬拉松 2027",
+   "nameEn": "Sapporo Marathon 2027",
+   "region": "japan",
+   "sport": "running",
+   "raceType": "road",
+   "startDate": "2027-10-03",
+   "endDate": null,
+   "dateLabel": null,
+   "venue": null,
+   "organiser": null,
+   "eventsNote": "半程馬拉松、10K",
+   "entryMethod": null,
+   "feeNote": null,
+   "entryDeadline": null,
+   "entryOpenDate": null,
+   "ballotOpenDate": null,
+   "ballotCloseDate": null,
+   "ballotResultDate": null,
+   "entryMethodType": null,
+   "entryStatus": "tbc",
+   "prizeNote": null,
+   "certNote": null,
+   "guideSteps": null,
+   "sourceUrl": null,
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null,
+   "resultsUrl": null,
+   "photosUrl": null,
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/pages/sapporo-marathon-package",
+    "contentsZh": "參賽名額（半馬／10K）＋2 晚酒店＋賽事紀念品",
+    "contentsEn": "Race entry (half marathon / 10K) + 2 nights' hotel + race souvenir"
+   }
+  },
+  {
+   "sourceKey": "tottori-marathon-2027",
+   "nameZh": "鳥取馬拉松 2027",
+   "nameEn": "Tottori Marathon 2027",
+   "region": "japan",
+   "sport": "running",
+   "raceType": "road",
+   "startDate": "2027-03-14",
+   "endDate": null,
+   "dateLabel": null,
+   "venue": null,
+   "organiser": null,
+   "eventsNote": "全程馬拉松",
+   "entryMethod": null,
+   "feeNote": null,
+   "entryDeadline": null,
+   "entryOpenDate": null,
+   "ballotOpenDate": null,
+   "ballotCloseDate": null,
+   "ballotResultDate": null,
+   "entryMethodType": null,
+   "entryStatus": "tbc",
+   "prizeNote": null,
+   "certNote": null,
+   "guideSteps": null,
+   "sourceUrl": null,
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null,
+   "resultsUrl": null,
+   "photosUrl": null,
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/pages/tottori-marathon-package",
+    "soldOut": true,
+    "contentsZh": "全馬參賽名額＋2 晚酒店",
+    "contentsEn": "Marathon entry + 2 nights' hotel"
+   }
+  },
+  {
+   "sourceKey": "gaomei-wetland-marathon-2027",
+   "nameZh": "高美濕地馬拉松 2027",
+   "nameEn": "Gaomei Wetland Marathon 2027",
+   "region": "taiwan",
+   "sport": "running",
+   "raceType": "road",
+   "startDate": "2027-03-14",
+   "endDate": null,
+   "dateLabel": null,
+   "venue": null,
+   "organiser": null,
+   "eventsNote": "全程馬拉松、半程馬拉松、10K",
+   "entryMethod": null,
+   "feeNote": null,
+   "entryDeadline": null,
+   "entryOpenDate": null,
+   "ballotOpenDate": null,
+   "ballotCloseDate": null,
+   "ballotResultDate": null,
+   "entryMethodType": null,
+   "entryStatus": "tbc",
+   "prizeNote": null,
+   "certNote": null,
+   "guideSteps": null,
+   "sourceUrl": null,
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null,
+   "resultsUrl": null,
+   "photosUrl": null,
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/pages/gaomei-wetlands-marathon",
+    "contentsZh": "參賽名額（全馬／半馬／10K）＋2 晚酒店＋比賽日接駁",
+    "contentsEn": "Race entry (marathon / half / 10K) + 2 nights' hotel + race-day shuttle"
+   }
+  },
+  {
+   "sourceKey": "gifu-seiryu-half-marathon-2027",
+   "nameZh": "岐阜清流半程馬拉松 2027",
+   "nameEn": "Gifu Seiryu Half Marathon 2027",
+   "region": "japan",
+   "sport": "running",
+   "raceType": "road",
+   "startDate": "2027-04-25",
+   "endDate": null,
+   "dateLabel": null,
+   "venue": null,
+   "organiser": null,
+   "eventsNote": "半程馬拉松",
+   "entryMethod": null,
+   "feeNote": null,
+   "entryDeadline": null,
+   "entryOpenDate": null,
+   "ballotOpenDate": null,
+   "ballotCloseDate": null,
+   "ballotResultDate": null,
+   "entryMethodType": null,
+   "entryStatus": "tbc",
+   "prizeNote": null,
+   "certNote": null,
+   "guideSteps": null,
+   "sourceUrl": null,
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null,
+   "resultsUrl": null,
+   "photosUrl": null,
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/pages/gifu-seiryu-half-marathon",
+    "contentsZh": "半馬參賽名額＋2 晚酒店連早餐",
+    "contentsEn": "Half marathon entry + 2 nights' hotel with breakfast"
+   }
+  },
+  {
+   "sourceKey": "huangyaguan-great-wall-marathon-2027",
+   "nameZh": "黃崖關長城國際馬拉松 2027",
+   "nameEn": "Huangyaguan Great Wall Marathon 2027",
+   "region": "china",
+   "sport": "running",
+   "raceType": "road",
+   "startDate": "2027-05-15",
+   "endDate": null,
+   "dateLabel": null,
+   "venue": "黃崖關長城",
+   "organiser": "Albatros",
+   "eventsNote": "全程馬拉松、半程馬拉松、8.5K",
+   "entryMethod": null,
+   "feeNote": null,
+   "entryDeadline": null,
+   "entryOpenDate": null,
+   "ballotOpenDate": null,
+   "ballotCloseDate": null,
+   "ballotResultDate": null,
+   "entryMethodType": null,
+   "entryStatus": "tbc",
+   "prizeNote": null,
+   "certNote": null,
+   "guideSteps": null,
+   "sourceUrl": null,
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": null,
+   "photoCc": null,
+   "resultsUrl": null,
+   "photosUrl": null,
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/pages/great-wall-marathon",
+    "contentsZh": "參賽名額（全馬／半馬／8.5K）＋2 晚北京酒店＋比賽日接駁",
+    "contentsEn": "Race entry (marathon / half / 8.5K) + 2 nights' Beijing hotel + race-day shuttle"
+   }
   }
  ]
 }
