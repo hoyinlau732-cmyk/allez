@@ -131,6 +131,8 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .chip { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px; }
   .chip .cdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
   .chip.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .fitem.hx-hot label { color: var(--accent); }
+  .fitem.hx-hot input { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
   .toggles { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .toggle { padding: 7px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
   .toggle.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
@@ -1562,6 +1564,18 @@ function hxGapRun() {
   }
   out.innerHTML = html;
 }
+function hxChipToggle(i, btn) {
+  var body = document.getElementById('hx-splits-body');
+  if (body && body.style.display === 'none') {
+    body.style.display = '';
+    var tg = document.getElementById('hx-splits-toggle');
+    if (tg) tg.textContent = EN ? '- Hide split times' : '－ 收起分站時間';
+  }
+  var on = btn.classList.toggle('on');
+  var wrap = document.getElementById('hx-stwrap' + i);
+  if (wrap) { if (on) wrap.classList.add('hx-hot'); else wrap.classList.remove('hx-hot'); }
+  if (on) { var inp = document.getElementById('hx-my-st' + i + '-m'); if (inp) inp.focus(); }
+}
 function hxPredRun() {
   var out = document.getElementById('hx-p-out');
   out.style.display = 'block';
@@ -2714,6 +2728,10 @@ function init(data) {
       s.style.display = s.style.display === 'none' ? '' : 'none';
       this.textContent = s.style.display === 'none' ? (EN ? '+ Add split times (optional)' : '＋ 填入分站時間（選填）') : (EN ? '- Hide split times' : '－ 收起分站時間');
     });
+    var hxchips = document.querySelectorAll('[data-hxchip]');
+    for (var hci = 0; hci < hxchips.length; hci++) (function (b) {
+      b.addEventListener('click', function () { hxChipToggle(parseInt(b.getAttribute('data-hxchip'), 10), b); });
+    })(hxchips[hci]);
     document.getElementById('hx-p-ergs-toggle').addEventListener('click', function () {
       var s = document.getElementById('hx-p-ergs-body');
       s.style.display = s.style.display === 'none' ? '' : 'none';
@@ -3474,11 +3492,17 @@ function hxAgeOpts(lang) {
   for (let i = 0; i < HX_AGE_VALS.length; i++) s += '<option value="' + HX_AGE_VALS[i] + '"' + (HX_AGE_VALS[i] === '30' ? ' selected' : '') + '>' + (lang === 'en' ? HX_AGE_EN[i] : HX_AGE_ZH[i]) + '</option>';
   return s;
 }
+const HX_POP_IDX = [1, 2, 7, 0, 4];
+const HX_POP_ZH = ['推雪橇', '拉雪橇', '藥球', '滑雪機', '划船機'];
+const HX_POP_EN = ['Sled Push', 'Sled Pull', 'Wall Balls', 'SkiErg', 'Rowing'];
 function hxSplitInputs(lang) {
   const lbl = lang === 'en' ? HX_ST_LBL_EN : HX_ST_LBL_ZH;
-  let s = '<div class="fitem"><label>' + (lang === 'en' ? 'Running total (h / m / s)' : '跑步總時間（時／分／秒）') + '</label><div class="timerow"><input id="hx-my-run-h" type="number" min="0" max="99" placeholder="' + (lang === 'en' ? 'h' : '時') + '"><input id="hx-my-run-m" type="number" min="0" max="59" placeholder="' + (lang === 'en' ? 'm' : '分') + '"><input id="hx-my-run-s" type="number" min="0" max="59" placeholder="' + (lang === 'en' ? 's' : '秒') + '"></div></div>';
+  let s = '<div style="grid-column:1/-1"><div style="font-size:12.5px;font-weight:800;color:var(--dim)">' + (lang === 'en' ? 'Popular stations' : '熱門分站') + '</div><div class="chips" style="margin-top:6px">';
+  for (let j = 0; j < HX_POP_IDX.length; j++) s += '<button type="button" class="chip" data-hxchip="' + HX_POP_IDX[j] + '">' + (lang === 'en' ? HX_POP_EN[j] : HX_POP_ZH[j]) + '</button>';
+  s += '</div></div>';
+  s += '<div class="fitem"><label>' + (lang === 'en' ? 'Running total (h / m / s)' : '跑步總時間（時／分／秒）') + '</label><div class="timerow"><input id="hx-my-run-h" type="number" min="0" max="99" placeholder="' + (lang === 'en' ? 'h' : '時') + '"><input id="hx-my-run-m" type="number" min="0" max="59" placeholder="' + (lang === 'en' ? 'm' : '分') + '"><input id="hx-my-run-s" type="number" min="0" max="59" placeholder="' + (lang === 'en' ? 's' : '秒') + '"></div></div>';
   for (let i = 0; i < 8; i++) {
-    s += '<div class="fitem"><label>' + lbl[i] + (lang === 'en' ? ' (m / s)' : '（分／秒）') + '</label><div class="timerow"><input id="hx-my-st' + i + '-m" type="number" min="0" max="99" placeholder="' + (lang === 'en' ? 'm' : '分') + '"><input id="hx-my-st' + i + '-s" type="number" min="0" max="59" placeholder="' + (lang === 'en' ? 's' : '秒') + '"></div></div>';
+    s += '<div class="fitem" id="hx-stwrap' + i + '"><label>' + lbl[i] + (lang === 'en' ? ' (m / s)' : '（分／秒）') + '</label><div class="timerow"><input id="hx-my-st' + i + '-m" type="number" min="0" max="99" placeholder="' + (lang === 'en' ? 'm' : '分') + '"><input id="hx-my-st' + i + '-s" type="number" min="0" max="59" placeholder="' + (lang === 'en' ? 's' : '秒') + '"></div></div>';
   }
   return s;
 }
