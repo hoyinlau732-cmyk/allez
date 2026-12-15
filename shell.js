@@ -1480,6 +1480,131 @@ function calcRun() {
   else out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + '，還差 ' + fmtTime(pb - goal) + '，即是每公里要快約 ' + Math.round((pb - goal) / km) + ' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。';
 }
 
+/* ---------- HYROX podium standards + gap calculator + predictor ---------- */
+// Standards: official HYROX results (results.hyrox.com), 3rd-place finishers
+// at the 2026 World Championships + major races, median across races.
+// Predictor: published models only (Riegel 1978; Rappelt et al. 2026;
+// Yustres Amores et al. 2026; Gutierrez-Hellin et al. 2026). Strength
+// inputs (squat/deadlift 1RM) are NOT used: no published link to HYROX
+// station performance exists (Brandt et al. 2025). Research notes:
+// hyrox-standards-research-2026-12-16.
+var HYROX_STD = {"pro|M|U24":[3730,1701,256,236,203,221,183,243,99,187,236,3],"pro|M|25":[3378,1722,236,231,155,195,156,242,95,186,258,3],"pro|M|30":[3416,1727,253,232,182,192,157,241,82,174,221,3],"pro|M|35":[3687,1736,228,236,198,208,145,249,96,167,268,3],"pro|M|40":[3579,1676,232,234,192,231,151,245,107,199,306,3],"pro|M|45":[4075,1707,282,251,192,258,199,264,108,260,358,3],"pro|M|50":[4670,2097,343,262,249,267,261,260,110,280,403,3],"pro|M|55":[4367,1965,324,254,243,325,247,263,127,285,392,3],"pro|M|60":[7074,2489,1001,314,474,472,443,319,252,491,823,1],"pro|W|U24":[4061,1847,246,270,202,217,218,266,120,209,247,3],"pro|W|25":[3855,1735,247,255,158,231,263,268,109,218,250,3],"pro|W|30":[3827,1790,282,265,177,225,212,282,113,221,274,3],"pro|W|35":[3958,1813,248,274,177,214,226,274,117,197,242,3],"pro|W|40":[4248,1974,277,266,198,266,217,283,107,204,265,3],"pro|W|45":[4868,2040,302,288,199,244,291,308,140,290,319,3],"pro|W|50":[5044,2090,393,290,257,264,349,308,156,300,356,3],"pro|W|55":[5040,2007,580,294,280,335,330,306,166,340,404,2],"open|M|U24":[3538,1772,266,246,136,169,174,250,92,167,226,4],"open|M|25":[3586,1753,247,238,131,180,186,251,96,184,224,4],"open|M|30":[3528,1734,247,238,126,178,181,246,94,198,230,4],"open|M|35":[3520,1695,262,243,120,186,172,253,98,184,242,4],"open|M|40":[3678,1734,280,242,134,199,182,252,90,193,250,4],"open|M|45":[3866,1862,350,248,140,205,224,252,98,209,284,4],"open|M|50":[4116,1997,299,250,142,202,234,264,104,272,334,4],"open|M|55":[4414,2052,305,252,168,247,266,262,107,276,338,4],"open|M|60":[4969,2231,339,268,172,218,309,275,110,313,431,5],"open|M|65":[5656,2507,395,278,196,286,356,300,138,366,584,4],"open|M|70+":[5727,2883,375,276,219,299,344,313,117,361,545,1],"open|W|U24":[3978,1944,284,282,130,230,218,290,108,182,254,4],"open|W|25":[3986,1948,274,286,128,220,205,296,111,181,241,4],"open|W|30":[4048,1926,284,280,124,218,264,288,98,198,248,4],"open|W|35":[4069,1918,336,280,146,226,230,280,107,188,224,4],"open|W|40":[4022,1900,302,280,120,214,224,284,103,216,270,4],"open|W|45":[4340,2002,374,278,149,270,266,296,115,199,272,4],"open|W|50":[4626,2230,324,297,150,264,302,302,115,245,298,4],"open|W|55":[4848,2368,452,301,146,276,287,315,118,258,251,4],"open|W|60":[5042,2358,343,311,152,315,305,324,135,266,323,5],"open|W|65":[6783,2745,520,342,217,415,530,372,133,411,505,3],"open|W|70+":[5939,2666,567,348,247,471,428,373,143,288,412,1],"doubles|M|U24":[3565,1928,318,215,86,151,152,235,85,169,224,3],"doubles|M|25":[3348,1661,272,233,97,141,137,249,80,158,228,3],"doubles|M|30":[3385,1736,279,229,100,144,127,248,82,167,225,3],"doubles|M|35":[3453,1789,281,217,90,135,151,242,85,175,216,3],"doubles|M|40":[3683,2033,342,214,104,129,157,243,92,173,223,3],"doubles|M|45":[4018,2141,369,235,98,174,203,266,100,223,249,3],"doubles|M|50":[4092,2240,368,236,109,185,141,264,106,181,250,3],"doubles|M|55":[4552,2333,560,240,108,216,231,262,105,222,280,2],"doubles|M|60":[5568,2968,684,250,134,210,250,292,142,325,318,2],"doubles|W|U24":[4052,2115,344,271,95,174,198,289,89,168,210,3],"doubles|W|25":[3864,2221,335,252,88,151,167,274,90,170,209,3],"doubles|W|30":[3857,2135,345,249,84,158,199,275,100,174,235,3],"doubles|W|35":[3976,2063,366,268,97,218,194,281,94,184,238,3],"doubles|W|40":[4078,2379,355,259,80,183,193,276,90,181,217,3],"doubles|W|45":[4504,2385,378,271,109,247,256,299,111,220,249,3],"doubles|W|50":[4651,2401,408,274,103,217,261,309,106,229,269,3],"doubles|W|55":[5223,2839,547,304,132,283,278,320,130,240,293,3],"doubles|W|60":[6272,3034,864,308,166,291,326,344,172,346,428,2],"doubles|X|U24":[3726,2061,362,235,115,191,138,251,92,172,230,3],"doubles|X|25":[3559,1945,306,225,98,189,130,252,87,164,222,3],"doubles|X|30":[3461,1862,298,224,104,160,139,243,93,160,210,3],"doubles|X|35":[3698,1951,433,230,104,159,166,250,94,164,227,3],"doubles|X|40":[3825,2065,325,227,112,185,151,240,79,156,230,3],"doubles|X|45":[4072,2179,473,248,121,193,168,257,90,197,246,3],"doubles|X|50":[4353,2496,463,248,134,199,173,270,119,206,244,3],"doubles|X|55":[4509,2185,518,250,137,233,228,286,122,252,301,2],"doubles|X|60":[7522,4146,854,277,185,282,370,340,166,429,476,2],"prodoubles|M|U24":[3198,1663,222,215,98,162,138,233,83,143,214,3],"prodoubles|M|25":[3095,1605,220,212,108,151,104,225,82,147,207,3],"prodoubles|M|30":[3186,1651,221,208,112,159,111,227,84,140,223,3],"prodoubles|M|35":[3239,1697,241,209,107,174,108,232,85,147,218,3],"prodoubles|M|40":[3474,1637,220,210,116,174,115,230,89,167,232,3],"prodoubles|M|45":[3637,1799,273,223,117,179,161,250,90,191,245,3],"prodoubles|M|50":[3825,1961,286,224,130,229,143,252,104,192,260,3],"prodoubles|M|55":[4096,1904,483,232,155,234,188,256,98,237,312,2],"prodoubles|W|U24":[3624,1888,308,254,115,199,151,269,98,167,203,3],"prodoubles|W|25":[3528,1815,245,241,109,194,166,261,96,167,216,3],"prodoubles|W|30":[3653,1871,282,235,125,194,136,264,95,159,208,3],"prodoubles|W|35":[3771,1856,254,240,124,201,146,262,96,185,214,3],"prodoubles|W|40":[3962,1948,262,264,136,219,163,281,101,189,223,3],"prodoubles|W|45":[4206,1980,271,265,151,253,216,287,115,269,232,3],"prodoubles|W|50":[4515,2182,418,267,164,275,183,287,114,225,266,3],"prodoubles|W|55":[6038,2890,876,299,188,312,334,328,132,356,327,2]};
+var HYROX_CAL = {"open|M":{"rs":0.4986,"xs":0.0685,"sh":[0.063,0.0362,0.0498,0.0545,0.066,0.026,0.0562,0.0734],"lap":[0.114,0.1157,0.1199,0.1202,0.1229,0.1225,0.1237,0.1627]},"open|W":{"rs":0.4914,"xs":0.0736,"sh":[0.0676,0.0311,0.0564,0.0598,0.0693,0.0264,0.0494,0.0639],"lap":[0.113,0.117,0.1203,0.12,0.1246,0.1221,0.1231,0.1587]},"pro|M":{"rs":0.485,"xs":0.073,"sh":[0.048,0.0456,0.0816,0.054,0.0525,0.0268,0.0624,0.0842],"lap":[0.1037,0.1162,0.1211,0.1217,0.1227,0.1228,0.1238,0.1546]},"pro|W":{"rs":0.479,"xs":0.072,"sh":[0.0641,0.0463,0.0588,0.0584,0.0672,0.0293,0.0565,0.0662],"lap":[0.1057,0.1159,0.121,0.1216,0.1251,0.1233,0.1262,0.1524]}};
+var HX_ST_ZH = ['滑雪機 1000 米', '推雪橇 50 米', '拉雪橇 50 米', '波比跳遠 80 米', '划船機 1000 米', '農夫走路 200 米', '沙袋弓步 100 米', '藥球 100 次'];
+var HX_ST_EN = ['SkiErg 1000m', 'Sled Push 50m', 'Sled Pull 50m', 'Burpee Broad Jump 80m', 'Rowing 1000m', 'Farmers Carry 200m', 'Sandbag Lunges 100m', 'Wall Balls 100'];
+function hxStLbl(i) { return EN ? HX_ST_EN[i] : HX_ST_ZH[i]; }
+function hxGapTxt(sec) { return (sec > 0 ? '+' : (sec < 0 ? '-' : '')) + fmtTime(sec); }
+function hxStdKey() { return document.getElementById('hx-cat').value + '|' + document.getElementById('hx-age').value; }
+function hxRenderStd() {
+  var body = document.getElementById('hx-std-body');
+  if (!body) return;
+  var d = HYROX_STD[hxStdKey()];
+  if (!d) {
+    body.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (EN ? 'No verified official standard is available for this group yet.' : '此組別暫時未有已核實的官方標準。') + '</p>';
+    return;
+  }
+  var rows = '';
+  rows += '<tr><td style="font-weight:700">' + (EN ? 'Total time' : '總時間') + '</td><td class="rk-res fd">' + fmtTime(d[0]) + '</td></tr>';
+  rows += '<tr><td>' + (EN ? 'Running total (8 x 1 km)' : '跑步總時間（8 × 1 公里）') + '</td><td class="fd">' + fmtTime(d[1]) + '</td></tr>';
+  rows += '<tr><td>' + (EN ? 'Average per run' : '每圈平均') + '</td><td class="fd">' + fmtTime(d[1] / 8) + '</td></tr>';
+  rows += '<tr><td>' + (EN ? 'Roxzone time' : '轉換區時間') + '</td><td class="fd">' + fmtTime(d[2]) + '</td></tr>';
+  for (var i = 0; i < 8; i++) rows += '<tr><td>' + hxStLbl(i) + '</td><td class="fd">' + fmtTime(d[3 + i]) + '</td></tr>';
+  body.innerHTML = '<div class="rk-tablewrap"><table class="rk"><tbody>' + rows + '</tbody></table></div>';
+}
+function hxReadHMS(p) {
+  function rd(x) { var v = parseInt(document.getElementById(p + x).value || '0', 10); return isNaN(v) ? 0 : v; }
+  return rd('-h') * 3600 + rd('-m') * 60 + rd('-s');
+}
+function hxReadMS(p) {
+  function rd(x) { var v = parseInt(document.getElementById(p + x).value || '0', 10); return isNaN(v) ? 0 : v; }
+  return rd('-m') * 60 + rd('-s');
+}
+function hxGapRun() {
+  var out = document.getElementById('hx-out');
+  out.style.display = 'block';
+  var d = HYROX_STD[hxStdKey()];
+  if (!d) { out.textContent = EN ? 'No verified official standard is available for this group yet.' : '此組別暫時未有已核實的官方標準。'; return; }
+  var mine = hxReadHMS('hx-my');
+  if (!mine) { out.textContent = EN ? 'Enter your total time first.' : '請先輸入你的總時間。'; return; }
+  var rows = '';
+  var losses = [];
+  rows += '<tr><td style="font-weight:700">' + (EN ? 'Total time' : '總時間') + '</td><td class="fd">' + fmtTime(mine) + '</td><td class="fd">' + fmtTime(d[0]) + '</td><td class="rk-res fd">' + hxGapTxt(mine - d[0]) + '</td></tr>';
+  var myRun = hxReadHMS('hx-my-run');
+  if (myRun > 0) {
+    rows += '<tr><td>' + (EN ? 'Running total' : '跑步總時間') + '</td><td class="fd">' + fmtTime(myRun) + '</td><td class="fd">' + fmtTime(d[1]) + '</td><td class="rk-res fd">' + hxGapTxt(myRun - d[1]) + '</td></tr>';
+    losses.push([myRun - d[1], EN ? 'Running' : '跑步']);
+  }
+  var anySplit = myRun > 0;
+  for (var i = 0; i < 8; i++) {
+    var v = hxReadMS('hx-my-st' + i);
+    if (v > 0) {
+      anySplit = true;
+      rows += '<tr><td>' + hxStLbl(i) + '</td><td class="fd">' + fmtTime(v) + '</td><td class="fd">' + fmtTime(d[3 + i]) + '</td><td class="rk-res fd">' + hxGapTxt(v - d[3 + i]) + '</td></tr>';
+      losses.push([v - d[3 + i], hxStLbl(i)]);
+    }
+  }
+  var html = '<div class="rk-tablewrap" style="margin-top:4px"><table class="rk"><thead><tr><th>' + (EN ? 'Segment' : '項目') + '</th><th>' + (EN ? 'You' : '你的時間') + '</th><th>' + (EN ? 'Standard' : '標準') + '</th><th>' + (EN ? 'Gap' : '差多少') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  var g = mine - d[0];
+  if (g <= 0) {
+    html += '<p style="margin-top:8px;font-size:13.5px">' + (EN ? 'Your total is inside the podium standard for this group. ' : '你的總時間已達到此組別的頒獎台標準。') + '</p>';
+  } else {
+    html += '<p style="margin-top:8px;font-size:13.5px">' + (EN ? 'Total gap: ' : '總差距：') + '<strong>' + fmtTime(g) + '</strong></p>';
+  }
+  losses.sort(function (a, b) { return b[0] - a[0]; });
+  var big = [];
+  for (var j = 0; j < losses.length && big.length < 2; j++) if (losses[j][0] > 0) big.push(losses[j]);
+  if (big.length) {
+    var parts = [];
+    for (var k = 0; k < big.length; k++) parts.push(big[k][1] + '（' + hxGapTxt(big[k][0]) + '）');
+    html += '<p style="margin-top:6px;font-size:13.5px">' + (EN ? 'Biggest time losses: ' : '最值得練：') + '<strong>' + parts.join(EN ? ', ' : '、') + '</strong></p>';
+  } else if (!anySplit) {
+    html += '<p style="margin-top:6px;font-size:13.5px;color:var(--dim)">' + (EN ? 'Add your split times to see the gap segment by segment.' : '填入分站時間，可逐站計算差距。') + '</p>';
+  }
+  out.innerHTML = html;
+}
+function hxPredRun() {
+  var out = document.getElementById('hx-p-out');
+  out.style.display = 'block';
+  var sex = document.getElementById('hx-p-sex').value;
+  var div = document.getElementById('hx-p-div').value;
+  var age = document.getElementById('hx-p-age').value;
+  var dist = parseInt(document.getElementById('hx-p-dist').value, 10);
+  var t = hxReadHMS('hx-p-t');
+  if (!t || t < 600 || t > 10800) { out.textContent = EN ? 'Enter your 5K or 10K time.' : '請輸入你的 5 公里或 10 公里時間。'; return; }
+  var cal = HYROX_CAL[div + '|' + sex];
+  var t10 = dist === 10000 ? t : t * Math.pow(2, 1.06);
+  var vRun1 = 0.98 * (10000 / t10);
+  var run1 = 1000 / vRun1;
+  var lapSum = 0, shSum = 0, i;
+  for (i = 0; i < 8; i++) { lapSum += cal.lap[i]; shSum += cal.sh[i]; }
+  var runTotal = run1 / (cal.lap[0] / lapSum);
+  var total = runTotal / cal.rs;
+  var rox = total * cal.xs;
+  var stTotal = total - runTotal - rox;
+  var sts = [];
+  for (i = 0; i < 8; i++) sts.push(stTotal * cal.sh[i] / shSum);
+  var skiT = hxReadMS('hx-p-ski');
+  var rowT = hxReadMS('hx-p-row');
+  if (skiT > 0) { total += skiT - sts[0]; sts[0] = skiT; }
+  if (rowT > 0) { total += rowT - sts[4]; sts[4] = rowT; }
+  var band = div === 'pro' ? (skiT > 0 && rowT > 0 ? 0.07 : 0.09) : 0.13;
+  var lo = total * (1 - band), hi = total * (1 + band);
+  var d = HYROX_STD[div + '|' + sex + '|' + age];
+  var html = '<p style="font-size:14.5px">' + (EN ? 'Predicted total: ' : '預測總時間：') + '<strong>' + fmtTime(total) + '</strong>' + (EN ? ' (' : '（') + fmtTime(lo) + ' – ' + fmtTime(hi) + (EN ? ')' : '）') + '</p>';
+  var rows = '';
+  rows += '<tr><td>' + (EN ? 'Running total' : '跑步總時間') + '</td><td class="rk-res fd">' + fmtTime(runTotal) + '</td>' + (d ? '<td class="fd">' + fmtTime(d[1]) + '</td><td class="fd">' + hxGapTxt(runTotal - d[1]) + '</td>' : '') + '</tr>';
+  rows += '<tr><td>' + (EN ? 'Roxzone time' : '轉換區時間') + '</td><td class="rk-res fd">' + fmtTime(rox) + '</td>' + (d ? '<td class="fd">' + fmtTime(d[2]) + '</td><td class="fd">' + hxGapTxt(rox - d[2]) + '</td>' : '') + '</tr>';
+  for (i = 0; i < 8; i++) {
+    rows += '<tr><td>' + hxStLbl(i) + '</td><td class="rk-res fd">' + fmtTime(sts[i]) + '</td>' + (d ? '<td class="fd">' + fmtTime(d[3 + i]) + '</td><td class="fd">' + hxGapTxt(sts[i] - d[3 + i]) + '</td>' : '') + '</tr>';
+  }
+  html += '<div class="rk-tablewrap" style="margin-top:8px"><table class="rk"><thead><tr><th>' + (EN ? 'Segment' : '項目') + '</th><th>' + (EN ? 'Predicted' : '預測') + '</th>' + (d ? '<th>' + (EN ? 'Standard' : '標準') + '</th><th>' + (EN ? 'Gap' : '差多少') + '</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  if (d) {
+    var g = total - d[0];
+    html += '<p style="margin-top:8px;font-size:13.5px">' + (EN ? 'Gap to the podium standard for your group: ' : '與你組別的頒獎台標準相差：') + '<strong>' + hxGapTxt(g) + '</strong></p>';
+  }
+  out.innerHTML = html;
+}
+
 /* ---------- 成績預測 predictor ---------- */
 // Model stack (research notes: track-predictor-research-2026-12-16):
 // WA Scoring Tables 2025 equivalence as backbone; Daniels-Gilbert VDOT
@@ -2577,6 +2702,24 @@ function init(data) {
       renderFirst();
     };
   })(bqs[bq]);
+  // HYROX wiring
+  if (document.getElementById('hx-btn')) {
+    hxRenderStd();
+    document.getElementById('hx-cat').addEventListener('change', hxRenderStd);
+    document.getElementById('hx-age').addEventListener('change', hxRenderStd);
+    document.getElementById('hx-btn').addEventListener('click', hxGapRun);
+    document.getElementById('hx-p-btn').addEventListener('click', hxPredRun);
+    document.getElementById('hx-splits-toggle').addEventListener('click', function () {
+      var s = document.getElementById('hx-splits-body');
+      s.style.display = s.style.display === 'none' ? '' : 'none';
+      this.textContent = s.style.display === 'none' ? (EN ? '+ Add split times (optional)' : '＋ 填入分站時間（選填）') : (EN ? '- Hide split times' : '－ 收起分站時間');
+    });
+    document.getElementById('hx-p-ergs-toggle').addEventListener('click', function () {
+      var s = document.getElementById('hx-p-ergs-body');
+      s.style.display = s.style.display === 'none' ? '' : 'none';
+      this.textContent = s.style.display === 'none' ? (EN ? '+ Add erg best times (optional)' : '＋ 填入划船機／滑雪機最佳時間（選填）') : (EN ? '- Hide erg best times' : '－ 收起划船機／滑雪機最佳時間');
+    });
+  }
   // calculator wiring
   if (document.getElementById('calc-btn')) {
     // on the /schkm hub the calculator's centrepiece is the 挑戰組 standard
@@ -3319,6 +3462,62 @@ function page(o) {
 // substitutions plus a tail that swaps the lookup maps to English values.
 // Data-matching logic strings (entry methods, level parsing, tag values)
 // are deliberately NOT substituted.
+// HYROX podium standards panel for /rankings (standards + gap calculator + predictor).
+// Data and model notes: hyrox-standards-research-2026-12-16.
+const HX_ST_LBL_ZH = ['滑雪機 1000 米', '推雪橇 50 米', '拉雪橇 50 米', '波比跳遠 80 米', '划船機 1000 米', '農夫走路 200 米', '沙袋弓步 100 米', '藥球 100 次'];
+const HX_ST_LBL_EN = ['SkiErg 1000m', 'Sled Push 50m', 'Sled Pull 50m', 'Burpee Broad Jump 80m', 'Rowing 1000m', 'Farmers Carry 200m', 'Sandbag Lunges 100m', 'Wall Balls 100'];
+const HX_AGE_VALS = ['U24', '25', '30', '35', '40', '45', '50', '55', '60', '65', '70+'];
+const HX_AGE_ZH = ['16–24 歲', '25–29 歲', '30–34 歲', '35–39 歲', '40–44 歲', '45–49 歲', '50–54 歲', '55–59 歲', '60–64 歲', '65–69 歲', '70 歲或以上'];
+const HX_AGE_EN = ['16–24', '25–29', '30–34', '35–39', '40–44', '45–49', '50–54', '55–59', '60–64', '65–69', '70+'];
+function hxAgeOpts(lang) {
+  let s = '';
+  for (let i = 0; i < HX_AGE_VALS.length; i++) s += '<option value="' + HX_AGE_VALS[i] + '"' + (HX_AGE_VALS[i] === '30' ? ' selected' : '') + '>' + (lang === 'en' ? HX_AGE_EN[i] : HX_AGE_ZH[i]) + '</option>';
+  return s;
+}
+function hxSplitInputs(lang) {
+  const lbl = lang === 'en' ? HX_ST_LBL_EN : HX_ST_LBL_ZH;
+  let s = '<div class="fitem"><label>' + (lang === 'en' ? 'Running total (h / m / s)' : '跑步總時間（時／分／秒）') + '</label><div class="timerow"><input id="hx-my-run-h" type="number" min="0" max="99" placeholder="' + (lang === 'en' ? 'h' : '時') + '"><input id="hx-my-run-m" type="number" min="0" max="59" placeholder="' + (lang === 'en' ? 'm' : '分') + '"><input id="hx-my-run-s" type="number" min="0" max="59" placeholder="' + (lang === 'en' ? 's' : '秒') + '"></div></div>';
+  for (let i = 0; i < 8; i++) {
+    s += '<div class="fitem"><label>' + lbl[i] + (lang === 'en' ? ' (m / s)' : '（分／秒）') + '</label><div class="timerow"><input id="hx-my-st' + i + '-m" type="number" min="0" max="99" placeholder="' + (lang === 'en' ? 'm' : '分') + '"><input id="hx-my-st' + i + '-s" type="number" min="0" max="59" placeholder="' + (lang === 'en' ? 's' : '秒') + '"></div></div>';
+  }
+  return s;
+}
+function hyroxPanel(lang) {
+  const en = lang === 'en';
+  return `    <div class="panel" id="hyrox-panel" style="margin-bottom:16px">
+      <p style="font-size:15px"><strong>${en ? 'HYROX podium standards' : 'HYROX 頒獎台標準'}</strong> ${en ? 'The running and station times it takes to reach the podium in each group, and how far you are from them.' : '各組別登上頒獎台所需的跑步與分站時間標準，以及你與標準的差距。'}</p>
+      <div class="fgrid" style="margin-top:12px">
+        <div class="fitem"><label>${en ? 'Category' : '組別'}</label><select id="hx-cat"><option value="pro|M">${en ? 'Men Pro' : '男子單人 Pro'}</option><option value="open|M">${en ? 'Men Open' : '男子單人 Open'}</option><option value="pro|W">${en ? 'Women Pro' : '女子單人 Pro'}</option><option value="open|W">${en ? 'Women Open' : '女子單人 Open'}</option><option value="doubles|M">${en ? 'Men Doubles' : '男子雙人'}</option><option value="doubles|W">${en ? 'Women Doubles' : '女子雙人'}</option><option value="doubles|X">${en ? 'Mixed Doubles' : '混合雙人'}</option><option value="prodoubles|M">${en ? 'Men Pro Doubles' : '男子雙人 Pro'}</option><option value="prodoubles|W">${en ? 'Women Pro Doubles' : '女子雙人 Pro'}</option></select></div>
+        <div class="fitem"><label>${en ? 'Age group' : '年齡組'}</label><select id="hx-age">${hxAgeOpts(lang)}</select></div>
+      </div>
+      <div id="hx-std-body" style="margin-top:12px"></div>
+      <p class="p-note">${en ? 'Standards source: official HYROX results.' : '標準來源：HYROX 官方賽果。'}</p>
+      <p style="font-size:15px;margin-top:18px"><strong>${en ? 'How far off are you?' : '計算差多少'}</strong></p>
+      <div class="fgrid" style="margin-top:10px">
+        <div class="fitem"><label>${en ? 'Your total time (h / m / s)' : '你的總時間（時／分／秒）'}</label><div class="timerow"><input id="hx-my-h" type="number" min="0" max="99" placeholder="${en ? 'h' : '時'}"><input id="hx-my-m" type="number" min="0" max="59" placeholder="${en ? 'm' : '分'}"><input id="hx-my-s" type="number" min="0" max="59" placeholder="${en ? 's' : '秒'}"></div></div>
+      </div>
+      <p style="margin-top:10px"><a href="javascript:void(0)" id="hx-splits-toggle" style="color:var(--accent);font-weight:700;font-size:13.5px">${en ? '+ Add split times (optional)' : '＋ 填入分站時間（選填）'}</a></p>
+      <div class="fgrid" id="hx-splits-body" style="display:none;margin-top:6px">${hxSplitInputs(lang)}</div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-red" id="hx-btn">${en ? 'Calculate the gap' : '計算差多少'}</button></div>
+      <div class="answer" id="hx-out" style="display:none"></div>
+      <p style="font-size:15px;margin-top:18px"><strong>${en ? 'Predict my time' : '預測我的時間'}</strong> ${en ? 'Estimate your HYROX total and station times from a running result.' : '以你的跑步成績推算 HYROX 總時間與分站時間。'}</p>
+      <div class="fgrid" style="margin-top:10px">
+        <div class="fitem"><label>${en ? 'Group' : '組別'}</label><select id="hx-p-sex"><option value="M">${en ? 'Men' : '男子'}</option><option value="W">${en ? 'Women' : '女子'}</option></select></div>
+        <div class="fitem"><label>${en ? 'Division' : '級別'}</label><select id="hx-p-div"><option value="pro">Pro</option><option value="open">Open</option></select></div>
+        <div class="fitem"><label>${en ? 'Age group' : '年齡組'}</label><select id="hx-p-age">${hxAgeOpts(lang)}</select></div>
+        <div class="fitem"><label>${en ? 'Running result' : '跑步成績'}</label><select id="hx-p-dist"><option value="5000">${en ? '5K' : '5 公里'}</option><option value="10000">${en ? '10K' : '10 公里'}</option></select></div>
+        <div class="fitem"><label>${en ? 'Time (h / m / s)' : '時間（時／分／秒）'}</label><div class="timerow"><input id="hx-p-t-h" type="number" min="0" max="99" placeholder="${en ? 'h' : '時'}"><input id="hx-p-t-m" type="number" min="0" max="59" placeholder="${en ? 'm' : '分'}"><input id="hx-p-t-s" type="number" min="0" max="59" placeholder="${en ? 's' : '秒'}"></div></div>
+      </div>
+      <p style="margin-top:10px"><a href="javascript:void(0)" id="hx-p-ergs-toggle" style="color:var(--accent);font-weight:700;font-size:13.5px">${en ? '+ Add erg best times (optional)' : '＋ 填入划船機／滑雪機最佳時間（選填）'}</a></p>
+      <div class="fgrid" id="hx-p-ergs-body" style="display:none;margin-top:6px">
+        <div class="fitem"><label>${en ? 'Rowing 1000m best (m / s)' : '划船機 1000 米最佳時間（分／秒）'}</label><div class="timerow"><input id="hx-p-row-m" type="number" min="0" max="99" placeholder="${en ? 'm' : '分'}"><input id="hx-p-row-s" type="number" min="0" max="59" placeholder="${en ? 's' : '秒'}"></div></div>
+        <div class="fitem"><label>${en ? 'SkiErg 1000m best (m / s)' : '滑雪機 1000 米最佳時間（分／秒）'}</label><div class="timerow"><input id="hx-p-ski-m" type="number" min="0" max="99" placeholder="${en ? 'm' : '分'}"><input id="hx-p-ski-s" type="number" min="0" max="59" placeholder="${en ? 's' : '秒'}"></div></div>
+      </div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-red" id="hx-p-btn">${en ? 'Predict my time' : '預測時間'}</button></div>
+      <div class="answer" id="hx-p-out" style="display:none"></div>
+      <p class="p-note">${en ? 'Predictions are calculated by a quantitative model and are estimates for reference only.' : '預測由計量模型計算，僅供參考。'}</p>
+    </div>`;
+}
 const SCRIPT_PREFIX_ZH = "var LANG = 'zh'; var EN = false;\n"
   + "try { var _lq = document.querySelectorAll('[data-langset]'); for (var _li = 0; _li < _lq.length; _li++) { (function (a) { try { var _u = new URL(location.href); _u.searchParams.set('lang', a.getAttribute('data-langset')); a.setAttribute('href', _u.pathname + _u.search + _u.hash); } catch (e) {} })(_lq[_li]); } } catch (e) {}\n"
   + "function NM(r) { return (r.nameZh || r.nameEn || ''); }\n";
@@ -3640,4 +3839,4 @@ function buildScript(lang) {
   return SCRIPT_PREFIX_EN + s + SCRIPT_TAIL_EN;
 }
 const SCRIPT = SCRIPT_PREFIX_ZH + SCRIPT_SRC;
-module.exports = { CSS: CSS, SCRIPT: SCRIPT, buildScript: buildScript, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER, footerFor: footerFor, CALC_PANEL: CALC_PANEL, calcPanel: calcPanel, PRED_PANEL: PRED_PANEL, predPanel: predPanel };
+module.exports = { CSS: CSS, SCRIPT: SCRIPT, buildScript: buildScript, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER, footerFor: footerFor, CALC_PANEL: CALC_PANEL, calcPanel: calcPanel, PRED_PANEL: PRED_PANEL, predPanel: predPanel, hyroxPanel: hyroxPanel };
