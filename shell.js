@@ -1820,38 +1820,12 @@ function saveAcctProfile() {
    The form posts DIRECTLY to Sportiverse's Apps Script backend (the
    same endpoint their own site uses) — ALLEZ stores no copy of any
    submission. source is hard-coded 'ALLEZ'; the website field is the
-   honeypot (always empty for real visitors). The member promo code is
-   fetched from /api/member/promo, which answers only a logged-in
-   session; the code is never in this script or the page source. While
-   the code is unset server-side, members see the placeholder wording. */
+   honeypot (always empty for real visitors). */
 var RC_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzaXvCXYLG-SmbNKgspywFWfnuMxMu3CAMq1BkJbxETU5REjNgi4DDQkchxCNKvM4I-/exec';
 function rcVal(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
 function emailOk(em) { if (!em || em.indexOf(' ') >= 0) return false; var ep = em.split('@'); if (ep.length !== 2 || !ep[0] || !ep[1]) return false; var dot = ep[1].lastIndexOf('.'); return dot > 0 && ep[1].length - dot >= 3; }
 function wireRunningClass() {
   if (!document.getElementById('rc-form')) return;
-  memberFetch('/api/member/promo').then(function (d) {
-    if (!d || !d.ok) return;
-    var out = document.getElementById('rc-promo-out'), inn = document.getElementById('rc-promo-in'), body = document.getElementById('rc-promo-body');
-    if (!out || !inn || !body) return;
-    out.style.display = 'none';
-    inn.style.display = '';
-    if (d.code) {
-      body.textContent = '';
-      body.appendChild(document.createTextNode(EN ? 'Your ALLEZ promo code: ' : '你嘅 ALLEZ 專屬優惠碼：'));
-      var s = document.createElement('strong');
-      s.textContent = d.code;
-      body.appendChild(s);
-      body.appendChild(document.createTextNode(EN
-        ? ' — it is filled into the promo-code field below; Sportiverse checks it on WhatsApp when confirming your place.'
-        : ' — 已經幫你填咗入下面表格嘅「優惠碼」欄；Sportiverse 會喺 WhatsApp 確認名額時核對。'));
-      var pc = document.getElementById('rc-promo_code');
-      if (pc && !pc.value) pc.value = d.code;
-    } else {
-      body.textContent = EN
-        ? 'ALLEZ member perk — you are registered. The promo code is coming soon; you can submit the form as usual, and Sportiverse will confirm your place, the perk and payment by WhatsApp.'
-        : 'ALLEZ 登記者專屬優惠 — 你已經登記咗。優惠碼即將公布；報名可以照常提交，Sportiverse 會以 WhatsApp 確認名額、優惠及付款安排。';
-    }
-  }).catch(function () {});
   document.querySelectorAll('.rc-exp-chip').forEach(function (c) {
     c.addEventListener('click', function () { c.classList.toggle('on'); });
   });
@@ -1895,7 +1869,6 @@ function wireRunningClass() {
       goal: rcVal('rc-goal'),
       injury: rcVal('rc-injury'),
       other: rcVal('rc-other'),
-      promo_code: rcVal('rc-promo_code'),
       source: 'ALLEZ',
       website: rcVal('rc-website')
     };
