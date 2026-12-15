@@ -3172,7 +3172,11 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/pages/daegu-marathon"
+   }
   },
   {
    "sourceKey": "metasprint-duathlon-2027",
@@ -3906,7 +3910,11 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/pages/nagoya-women-marathon-package"
+   }
   },
   {
    "sourceKey": "shizuoka-marathon-2027",
@@ -9206,7 +9214,11 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/pages/gold-coast-marathon-package"
+   }
   },
   {
    "sourceKey": "granfondo-kazakhstan-2027",
@@ -10340,7 +10352,11 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "travelPackage": {
+    "provider": "Holication",
+    "url": "https://holication.hk/pages/sydney-marathon-package"
+   }
   },
   {
    "sourceKey": "im703-duisburg-2027",

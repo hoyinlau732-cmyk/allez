@@ -346,6 +346,20 @@ function postRaceSection(r, lang) {
     + '<p class="sec-sub">' + (en ? 'The race is over — results, photos and certificates are on the official pages.' : '比賽已經完結 — 成績、相片同證書去返官方度攞。') + '</p>'
     + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">' + btns + '</div></div></section>';
 }
+// Travel package: where a licensed travel agency sells a package for this
+// race (entry + hotel), link out to it. The entry claim is the provider's,
+// not ALLEZ's — copy attributes it, and no price is shown (prices live on
+// the provider's page). Renders only when r.travelPackage is in the data.
+function packageSection(r, lang) {
+  const tp = r.travelPackage;
+  if (!tp || !tp.url) return '';
+  const en = lang === 'en';
+  const provider = tp.provider || 'Holication';
+  const btn = '<a class="btn btn-red" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'View the package on ' + provider + ' ↗' : '去 ' + provider + ' 睇套票 ↗') + '</a>';
+  return '<section class="sec" id="sec-package"><div class="sec-head"><h2>' + (en ? 'Race travel package' : '海外賽事套票') + '</h2><span class="line"></span></div>'
+    + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. See Holication for prices.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。價錢以 Holication 為準。') + '</p>'
+    + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">' + btn + '</div></div></section>';
+}
 function sitemapXml() {
   const base = 'https://allez-kc43.onrender.com';
   const routes = ['/', '/races', '/calendar', '/leagues', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
@@ -373,6 +387,7 @@ function raceLanding(r, lang) {
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + svgEsc(name) + '</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">' + (en ? '← All races' : '← 全部賽事') + '</a></div>'
     + '<p class="sec-sub">' + svgEsc([dateTxt, r.venue || '', r.organiser || ''].filter(Boolean).join(' · ')) + '</p>'
     + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><p style="color:var(--dim);font-size:13.5px">' + (en ? 'Loading…' : '載入緊…') + '</p></div>' + formCard + '</section>'
+    + packageSection(r, lang)
     + postRaceSection(r, lang);
   return shell.page({ title: 'ALLEZ — ' + name, page: 'race', active: 'races', lang: en ? 'en' : 'zh', body }).replace('</title>', '</title>\n' + meta);
 }
