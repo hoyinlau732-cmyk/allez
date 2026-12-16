@@ -13329,7 +13329,8 @@
     "provider": "Holication",
     "url": "https://holication.hk/products/great-wall-marathon",
     "contentsZh": "參賽名額（全馬／半馬／8.5K）＋2 晚北京酒店＋比賽日接駁",
-    "contentsEn": "Race entry (marathon / half / 8.5K) + 2 nights' Beijing hotel + race-day shuttle"
+    "contentsEn": "Race entry (marathon / half / 8.5K) + 2 nights' Beijing hotel + race-day shuttle",
+    "soldOut": true
    }
   }
  ]
