@@ -404,6 +404,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .remindbox .rmsg { font-size: 13px; margin-top: 6px; }
   .lifecycle { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
   .lifecycle .lc-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+  .docs-list { margin: 6px 0 2px; padding-left: 18px; font-size: 13px; color: var(--ink2); line-height: 1.65; }
   .lc-steps { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
   .lc-step { display: flex; flex-direction: column; background: var(--accent-soft); border-radius: 8px; padding: 6px 10px; min-width: 0; }
   .lc-step.past { background: #eef0ea; color: var(--dim); }
@@ -863,6 +864,7 @@ function card(r) {
     + photoCc
     + srcLine
     + lifecycleHtml(r)
+    + docsHtml(r)
     + '</div>'
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
     + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問問這場比賽（例如：外國人能報名嗎？）"><button class="btn btn-red" data-ask="' + key + '">提問</button></div><div class="askans" id="askans-' + key + '"></div></div>'
@@ -1260,6 +1262,12 @@ function lifecycleStages(r) {
   if (r.payDeadline) stages.push({ k: 'payment', label: EN ? 'Payment deadline' : '繳費期限', date: r.payDeadline });
   else if (r.payNote || r.payNoteEn) stages.push({ k: 'payment', label: EN ? 'Payment' : '繳費', note: EN ? (r.payNoteEn || r.payNote) : r.payNote });
   return stages;
+}
+function docsHtml(r) {
+  var list = EN ? (r.docsListEn || r.docsList) : r.docsList;
+  if (!list || !list.length) return '';
+  var items = list.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('');
+  return '<div class="lifecycle"><div class="lc-title">' + (EN ? 'Entry documents checklist' : '報名文件清單') + '</div><ul class="docs-list">' + items + '</ul></div>';
 }
 function lifecycleHtml(r) {
   if (!r.ballotOpenDate && !r.ballotResultDate) return '';
