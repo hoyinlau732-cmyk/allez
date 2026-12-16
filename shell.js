@@ -1035,42 +1035,58 @@ function card(r) {
   anch = '<div class="anchorrow">' + anch + '</div>';
   var prompt = '';
   if (entOn && dd !== null && dd < 0) prompt = '<div class="promptline"><span>這場已經結束 — 感覺如何？</span><button class="btn btn-ink" data-cmttoggle="' + key + '">留一句</button></div>';
+  else if (wantOn && MEMBER && !reminderDone(r.sourceKey) && oneTapStages(r).length) prompt = oneTapHtml(key, r, 'p');
   else if (wantOn && r.entryDeadline && daysTo(r.entryDeadline) !== null && daysTo(r.entryDeadline) >= 0 && !reminderDone(r.sourceKey)) prompt = reminderBox(key, 'want');
   else if (notifyPhase(r)) prompt = notifyBlockHtml(key);
-  // Action hierarchy (2026-12-17): ONE primary action, then one compact
-  // secondary row — the list toggle as a single segmented control, the
-  // share menu, and a More sheet grouping everything else. Nothing that
-  // existed is removed: reminder signup, the entry-pack email, the
-  // official site, the requirements anchor, details, ask and comments
-  // all stay reachable from the sheet.
-  var primaryHtml;
-  if (entryLive(r) && r.sourceUrl) {
-    primaryHtml = '<a class="btn btn-red act-primary" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '" style="text-decoration:none">' + (entryPhase(r) === 'ballot-open' ? '去抽籤 ↗' : '去報名 ↗') + '</a>';
-  } else if (notifyPhase(r)) {
-    primaryHtml = '<button type="button" class="btn btn-red act-primary" data-primarynotify="' + key + '">' + (EN ? 'Notify me — next edition' : '下屆開報通知我') + '</button>';
+  // Action hierarchy (2026-12-17, Lau's approved design): the visible
+  // card carries TWO controls — the 報名 button and the 想報名 toggle.
+  // The 報名 button opens the entry action sheet (bottom sheet on
+  // mobile, centred on desktop): four main rows by race state
+  // (official entry / email me the entry details / reminder signup /
+  // my list), then a secondary group holding everything that used to
+  // crowd the card tail (guide, entered toggle, requirements,
+  // details, share, ask, comments, official site). Nothing is
+  // removed — only regrouped into the sheet.
+  var primaryHtml = '<button type="button" class="btn btn-red act-primary" data-esheet="' + key + '">' + (EN ? (entryLive(r) ? 'Enter' : 'Entry details') : (entryLive(r) ? '報名' : '報名詳情')) + '</button>';
+  var ddE = daysTo(r.startDate);
+  var isFinished = ddE !== null && ddE < 0;
+  var officialRow = r.sourceUrl ? '<a class="es-row" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '"><span>' + (EN ? 'Official site' : '官方網站') + '</span><span aria-hidden="true">↗</span></a>' : '';
+  var esRows = '';
+  if (isFinished) {
+    if (postRaceHtml) esRows += '<button type="button" class="es-row es-primary" data-esgoto="rs-post">' + (EN ? 'Results, photos & certificate' : '賽後：成績・相片・證書') + '</button>';
+    else if (nextEditionOf(r)) esRows += '<a class="es-row es-primary" href="/race/' + nextEditionOf(r).sourceKey + '">' + (EN ? 'Next edition →' : '下屆賽事 →') + '</a>';
+    else esRows += '<button type="button" class="es-row es-primary es-nav" data-guide="' + key + '" data-esgoto="g-' + key + '">' + (EN ? 'Entry guide' : '報名指南') + '</button>';
+  } else if (entryLive(r) && r.sourceUrl) {
+    esRows += '<a class="es-row es-primary" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '">' + (entryPhase(r) === 'ballot-open' ? (EN ? 'Official ballot ↗' : '去官方抽籤 ↗') : (EN ? 'Official entry ↗' : '去官方報名 ↗')) + '</a>';
   } else {
-    primaryHtml = '<button type="button" class="btn btn-red act-primary" data-guide="' + key + '">' + (EN ? (entryLive(r) ? 'Enter' : 'Entry details') : (entryLive(r) ? '報名' : '報名詳情')) + '</button>';
+    esRows += '<button type="button" class="es-row es-primary" data-esremind="' + key + '">' + (entryPhase(r) === 'closed' ? (EN ? 'Notify me — next edition' : '登記下屆開報提醒') : (EN ? 'Notify me when entries open' : '登記開報提醒')) + '</button>';
   }
-  var moreItems = '';
-  moreItems += '<button type="button" class="more-item" data-guide="' + key + '">' + (EN ? 'Entry guide' : '報名指南') + '</button>';
-  moreItems += '<button type="button" class="more-item" data-moreremind="' + key + '">' + (EN ? 'Email reminders' : '登記提醒') + '</button>';
-  moreItems += '<div class="ep-area" id="mremind-' + key + '" style="display:none"></div>';
-  moreItems += '<button type="button" class="more-item" data-entrypack="' + key + '">' + (EN ? 'Email me the entry details' : '電郵我報名詳情') + '</button>';
-  moreItems += '<div class="ep-area" id="ep-' + key + '"></div>';
-  if (r.sourceUrl) moreItems += '<a class="more-item" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '">' + (EN ? 'Official site ↗' : '官方網站 ↗') + '</a>';
-  if (eligHtml(r)) moreItems += '<button type="button" class="more-item" data-scrollto="rs-elig">' + (EN ? 'Entry requirements' : '資格清單') + '</button>';
-  moreItems += '<button type="button" class="more-item" data-detail="' + key + '">' + (EN ? 'Race details' : '賽事詳情') + '</button>';
-  moreItems += '<button type="button" class="more-item" data-asktoggle="' + key + '">' + (EN ? 'Ask a question' : '提問') + '</button>';
-  moreItems += '<button type="button" class="more-item" data-cmttoggle="' + key + '">' + (EN ? 'Comments' : '留言') + '</button>';
-  if (r.sourceKey === 'schkm-2027' && location.pathname !== '/schkm') moreItems += '<a class="more-item" href="/schkm">' + (EN ? 'SCHKM page →' : '渣馬專頁 →') + '</a>';
-  var actionsHtml = '<div class="card-actions main-actions">' + primaryHtml + '</div>'
-    + '<div class="card-actions sub-actions">'
-    + '<span class="segact"><button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button><button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 已報名' : '已報名') + '</button></span>'
-    + '<button class="btn btn-line" data-sharemenu="' + key + '">分享 ▾</button>'
-    + '<span class="sharemenu" id="sm-' + key + '" style="display:none"><button class="btn btn-line" data-share="' + key + '">分享連結</button><button class="btn btn-line" data-sharecard="' + key + '">分享圖卡</button></span>'
-    + '<button class="btn btn-line" data-moremenu="' + key + '">' + (EN ? 'More ▾' : '更多 ▾') + '</button>'
-    + '</div>'
-    + '<div class="moresheet" id="more-' + key + '" style="display:none">' + moreItems + '</div>';
+  esRows += '<div class="ep-area" id="mremind-' + key + '" style="display:none"></div>';
+  esRows += '<button type="button" class="es-row" data-entrypack="' + key + '"><span>' + (EN ? 'Email me the entry details' : '電郵我報名詳情') + '</span><span class="es-tag">' + (EN ? 'Members' : '會員') + '</span></button>'
+    + '<div class="ep-area" id="ep-' + key + '"></div>';
+  if (!isFinished && entryLive(r)) esRows += '<button type="button" class="es-row" data-esremind="' + key + '">' + (EN ? 'Email reminders' : '登記提醒') + '</button>';
+  else if (!entryLive(r) || isFinished) esRows += officialRow;
+  esRows += '<button type="button" class="es-row" data-want="' + key + '">' + (wantOn ? (EN ? '✓ In my list' : '✓ 已加入清單') : (EN ? 'Add to my list' : '加入我的清單')) + '</button>';
+  var esSec = '';
+  esSec += '<button type="button" class="es-row es-nav" data-guide="' + key + '" data-esgoto="g-' + key + '">' + (EN ? 'Entry guide' : '報名指南') + '</button>';
+  esSec += '<button type="button" class="es-row" data-entered="' + key + '">' + (entOn ? (EN ? '✓ Entered' : '✓ 已報名') : (EN ? 'Mark as entered' : '標記已報名')) + '</button>';
+  if (eligHtml(r)) esSec += '<button type="button" class="es-row es-nav" data-scrollto="rs-elig" data-esgoto="rs-elig">' + (EN ? 'Entry requirements' : '資格清單') + '</button>';
+  esSec += '<button type="button" class="es-row es-nav" data-detail="' + key + '" data-esgoto="d-' + key + '">' + (EN ? 'Race details' : '賽事詳情') + '</button>';
+  esSec += '<button type="button" class="es-row" data-esshare="' + key + '">' + (EN ? 'Share ▾' : '分享 ▾') + '</button>'
+    + '<span class="sharemenu" id="esm-' + key + '" style="display:none"><button class="btn btn-line" data-share="' + key + '">' + (EN ? 'Copy link' : '分享連結') + '</button><button class="btn btn-line" data-sharecard="' + key + '">' + (EN ? 'Share card' : '分享圖卡') + '</button></span>';
+  esSec += '<button type="button" class="es-row es-nav" data-asktoggle="' + key + '" data-esgoto="ask-' + key + '">' + (EN ? 'Ask a question' : '提問') + '</button>';
+  esSec += '<button type="button" class="es-row es-nav" data-cmttoggle="' + key + '" data-esgoto="cmt-' + key + '">' + (EN ? 'Comments' : '留言') + '</button>';
+  if (!isFinished && entryLive(r)) esSec += officialRow;
+  if (r.sourceKey === 'schkm-2027' && location.pathname !== '/schkm') esSec += '<a class="es-row" href="/schkm">' + (EN ? 'SCHKM page →' : '渣馬專頁 →') + '</a>';
+  var sheetHtml = '<div class="esheet" id="es-' + key + '" aria-hidden="true"><div class="es-back" data-esclose="' + key + '"></div>'
+    + '<div class="es-panel" role="dialog" aria-modal="true" aria-label="' + (EN ? 'Entry options' : '報名選項') + '">'
+    + '<div class="es-head"><span class="es-title">' + esc(dispName(r)) + '</span><button type="button" class="es-x" data-esclose="' + key + '" aria-label="' + (EN ? 'Close' : '關閉') + '">✕</button></div>'
+    + esRows
+    + '<div class="es-sec">' + esSec + '</div>'
+    + '</div></div>';
+  var actionsHtml = '<div class="card-actions main-actions">' + primaryHtml
+    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button></div>'
+    + sheetHtml;
   return '<div class="card" id="card-' + key + '">' + db + '<div class="card-main">'
     + '<h3>' + esc(dispName(r)) + '</h3>'
     + (r.nameEn && r.nameZh ? '<div class="en">' + esc(r.nameEn) + '</div>' : '')
@@ -2008,40 +2024,150 @@ function bindCardButtons() {
   bindLifecycleButtons();
   bindNotifyButtons();
   bindActionExtras();
+  bindOneTapButtons();
   lazyStars();
 }
 
-/* ---------- consolidated card actions: More sheet, primary notify,
-   sheet reminder form and the entry-pack email ----------
-   The More sheet groups what used to be a second row of buttons.
-   Its reminder item never opens a duplicate form: when the page
-   already carries a reminder form for the race (the want prompt,
-   the ballot-cycle form or the next-edition block) it scrolls
-   there; only otherwise does it open its own inline form. */
+/* ---------- entry action sheet (2026-12-17) ----------
+   The 報名 button opens the sheet; backdrop / ✕ / Esc close it and
+   focus returns to the opener. The sheet's reminder row never forks
+   the signup: when the page already carries a reminder form for
+   the race (the want prompt, the ballot-cycle form or the
+   next-edition block) it closes the sheet and scrolls there; only
+   otherwise does it open its own inline form in the sheet. */
+var ES_LAST_FOCUS = null;
+var ES_KEYS_BOUND = false;
+function esheetOpen(key, opener) {
+  var sh = document.getElementById('es-' + key);
+  if (!sh) return;
+  ES_LAST_FOCUS = opener || document.activeElement || null;
+  sh.classList.add('open');
+  sh.setAttribute('aria-hidden', 'false');
+  var x = sh.querySelector('.es-x');
+  if (x) { try { x.focus(); } catch (e) {} }
+}
+function esheetClose(key) {
+  var sh = document.getElementById('es-' + key);
+  if (!sh) return;
+  sh.classList.remove('open');
+  sh.setAttribute('aria-hidden', 'true');
+  if (ES_LAST_FOCUS) { try { ES_LAST_FOCUS.focus(); } catch (e) {} ES_LAST_FOCUS = null; }
+}
+function esheetOpenKey() {
+  var open = document.querySelector('.esheet.open');
+  return open ? open.id.replace('es-', '') : '';
+}
 function bindActionExtras() {
-  var mm = document.querySelectorAll('[data-moremenu]');
-  for (var i = 0; i < mm.length; i++) mm[i].onclick = function () {
-    var sh = document.getElementById('more-' + this.getAttribute('data-moremenu'));
-    if (sh) sh.style.display = sh.style.display === 'block' ? 'none' : 'block';
-  };
-  var pn = document.querySelectorAll('[data-primarynotify]');
-  for (var j = 0; j < pn.length; j++) pn[j].onclick = function () {
-    var key = this.getAttribute('data-primarynotify');
-    var slot = document.getElementById('notifyform-' + key);
-    if (slot) slot.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    var btn = document.querySelector('[data-notify="' + key + '"]');
-    if (btn) btn.click();
-  };
-  var mr = document.querySelectorAll('[data-moreremind]');
-  for (var k = 0; k < mr.length; k++) mr[k].onclick = function () { moreRemindOpen(this.getAttribute('data-moreremind')); };
+  var op = document.querySelectorAll('[data-esheet]');
+  for (var i = 0; i < op.length; i++) op[i].onclick = function () { esheetOpen(this.getAttribute('data-esheet'), this); };
+  var cl = document.querySelectorAll('[data-esclose]');
+  for (var j = 0; j < cl.length; j++) cl[j].onclick = function () { esheetClose(this.getAttribute('data-esclose')); };
+  var rm = document.querySelectorAll('[data-esremind]');
+  for (var k = 0; k < rm.length; k++) rm[k].onclick = function () { esRemindOpen(this.getAttribute('data-esremind')); };
   var ep = document.querySelectorAll('[data-entrypack]');
   for (var n = 0; n < ep.length; n++) ep[n].onclick = function () { entryPackSend(this); };
+  var sh2 = document.querySelectorAll('[data-esshare]');
+  for (var s = 0; s < sh2.length; s++) sh2[s].onclick = function () {
+    var m = document.getElementById('esm-' + this.getAttribute('data-esshare'));
+    if (m) m.style.display = m.style.display === 'inline-flex' ? 'none' : 'inline-flex';
+  };
+  var gt = document.querySelectorAll('.esheet [data-esgoto]');
+  for (var g = 0; g < gt.length; g++) gt[g].addEventListener('click', function () {
+    var target = this.getAttribute('data-esgoto');
+    var key = esheetOpenKey();
+    if (key) esheetClose(key);
+    if (target) setTimeout(function () { var t = document.getElementById(target); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
+  });
+  if (!ES_KEYS_BOUND) {
+    ES_KEYS_BOUND = true;
+    document.addEventListener('keydown', function (e) {
+      var key = esheetOpenKey();
+      if (!key) return;
+      if (e.key === 'Escape') { esheetClose(key); return; }
+      if (e.key !== 'Tab') return;
+      var panel = document.querySelector('#es-' + key + ' .es-panel');
+      if (!panel) return;
+      var f = panel.querySelectorAll('button, a[href], input, [tabindex]');
+      var vis = [];
+      for (var q = 0; q < f.length; q++) if (f[q].offsetParent !== null || f[q] === document.activeElement) vis.push(f[q]);
+      if (!vis.length) return;
+      var first = vis[0], last = vis[vis.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); try { last.focus(); } catch (err) {} }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); try { first.focus(); } catch (err) {} }
+    });
+  }
 }
-function moreRemindOpen(key) {
+/* ---------- one-tap reminder signup for members (2026-12-17,
+   addition 3) ----------
+   A signed-in member never re-types their email: the signup posts
+   the account email to the existing reminder endpoint with the
+   race's applicable future stages (same stage names the lifecycle
+   form uses; the server derives the dates). Offered in the card
+   prompt right after a member adds the race to their list, and in
+   the action sheet's reminder row. Guests keep the email form. */
+function oneTapStages(r) {
+  var out = [];
+  var seen = {};
+  lifecycleStages(r).forEach(function (s) {
+    if (s.date && daysToDate(s.date) !== null && daysToDate(s.date) >= 0 && !seen[s.k]) { seen[s.k] = 1; out.push(s.k); }
+  });
+  if (r.entryDeadline && r.entryDeadline !== r.ballotCloseDate && daysToDate(r.entryDeadline) !== null && daysToDate(r.entryDeadline) >= 0 && !seen['deadline']) out.push('deadline');
+  return out;
+}
+function oneTapLabel(stages) {
+  if (stages.length === 1 && stages[0] === 'deadline') return EN ? 'Remind me 7 and 1 days before the deadline' : '截止前 7 日同 1 日提我';
+  if (stages.length === 1 && stages[0] === 'open') return EN ? 'Remind me 7 and 1 days before entries open' : '開報前 7 日同 1 日提我';
+  return EN ? 'Remind me 7 and 1 days before each stage' : '各階段前 7 日同 1 日提我';
+}
+function oneTapHtml(key, r, suffix) {
+  var boxId = 'onetap-' + key + '-' + suffix;
+  return '<div class="remindbox" id="' + boxId + '"><div class="rt">' + (EN ? 'Reminders to ' + esc(MEMBER.email) + ' — one tap, no typing:' : '提醒寄到 ' + esc(MEMBER.email) + '，一撳登記，唔使打字：') + '</div>'
+    + '<div class="rowin"><button type="button" class="btn btn-red" data-onetap="' + key + '" data-otbox="' + boxId + '">' + oneTapLabel(oneTapStages(r)) + '</button></div>'
+    + '<div class="rmsg" id="' + boxId + 'msg"></div></div>';
+}
+function bindOneTapButtons() {
+  var bs = document.querySelectorAll('[data-onetap]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () { oneTapSubmit(this); };
+}
+function oneTapSubmit(btn) {
+  var key = btn.getAttribute('data-onetap');
+  var boxId = btn.getAttribute('data-otbox');
+  var r = RACE_BY_KEY[key];
+  if (!r || typeof MEMBER === 'undefined' || !MEMBER) return;
+  var stages = oneTapStages(r);
+  if (!stages.length) return;
+  var msg = document.getElementById(boxId + 'msg');
+  btn.disabled = true;
+  if (msg) msg.textContent = EN ? 'Saving…' : '儲存中…';
+  var src = (stages.indexOf('ballotClose') >= 0 || stages.indexOf('results') >= 0) ? 'lifecycle' : 'want';
+  post('/api/reminders', { email: MEMBER.email, raceKey: key, source: src, stages: stages }).then(function (d) {
+    if (d && d.error) { btn.disabled = false; if (msg) msg.textContent = d.error; return; }
+    try { var done = JSON.parse(localStorage.getItem('allez-reminders') || '[]'); if (done.indexOf(key) < 0) done.push(key); if (src === 'lifecycle' && done.indexOf(key + ':lc') < 0) done.push(key + ':lc'); localStorage.setItem('allez-reminders', JSON.stringify(done)); } catch (e) {}
+    track('reminder_signup', key);
+    var conf = '<p>' + (EN ? '✓ Reminders on — we will email ' + esc(MEMBER.email) + ' 7 days and 1 day before each stage.' : '✓ 已登記 — 會於每個階段前 7 日及前 1 日電郵到 ' + esc(MEMBER.email) + '。') + '</p>';
+    var box = document.getElementById(boxId);
+    if (box) box.innerHTML = conf;
+    var area = document.getElementById('mremind-' + key);
+    if (area && area.style.display !== 'none' && boxId !== 'onetap-' + key + '-s') area.innerHTML = conf;
+  }).catch(function () { btn.disabled = false; if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
+}
+function esRemindOpen(key) {
+  var rr = RACE_BY_KEY[key];
+  if (typeof MEMBER !== 'undefined' && MEMBER && rr && !reminderDone(key) && oneTapStages(rr).length) {
+    var marea = document.getElementById('mremind-' + key);
+    if (marea) {
+      if (marea.style.display !== 'none' && marea.innerHTML) { marea.style.display = 'none'; return; }
+      marea.style.display = 'block';
+      marea.innerHTML = oneTapHtml(key, rr, 's');
+      bindOneTapButtons();
+      return;
+    }
+  }
   var ids = ['remind-' + key, 'lc-' + key, 'notifyform-' + key];
   for (var i = 0; i < ids.length; i++) {
     var el = document.getElementById(ids[i]);
     if (el) {
+      esheetClose(key);
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (ids[i] === 'notifyform-' + key) { var nb = document.querySelector('[data-notify="' + key + '"]'); if (nb) nb.click(); }
       return;
@@ -2051,6 +2177,11 @@ function moreRemindOpen(key) {
   if (!area) return;
   if (area.style.display !== 'none') { area.style.display = 'none'; return; }
   area.style.display = 'block';
+  if (reminderDone(key)) {
+    var rr0 = RACE_BY_KEY[key];
+    area.innerHTML = '<p>' + (EN ? '✓ Reminders already on for ' + (rr0 ? esc(dispName(rr0)) : '') + '.' : '✓ 已登記「' + (rr0 ? esc(dispName(rr0)) : '') + '」的提醒。') + '</p>';
+    return;
+  }
   area.innerHTML = '<div class="rowin"><input type="email" id="mremindemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
     + '<button type="button" class="btn btn-red" data-mremindsend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
     + '<div class="rmsg" id="mremindmsg-' + key + '"></div>';
@@ -2077,21 +2208,32 @@ function moreRemindSubmit(key) {
   }).catch(function () { if (btn) btn.disabled = false; if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
 }
 /* Entry pack by email: members only. A guest tap shows the sign-in
-   prompt in place and sends NO request; a member tap posts once and
-   the confirmation line reports exactly what the server answered
-   (sent / rate-limited / mail unavailable), never a fake success. */
+   prompt in place and sends NO request; the sign-in link returns to
+   this race with the sheet reopened (?esheet=1). A member tap posts
+   once and the confirmation line reports exactly what the server
+   answered (sent / rate-limited / mail unavailable), never a fake
+   success. The server counts successful sends (entry_pack_sent);
+   the client does not beacon its own count. */
 function entryPackSend(btn) {
   var key = btn.getAttribute('data-entrypack');
   var area = document.getElementById('ep-' + key);
   if (!area) return;
-  var loginHtml = '<p>' + (EN ? 'Members only — sign in and the entry details will be emailed to your account email. ' : '此功能供會員使用 — 登入後，報名詳情會寄到你的帳戶電郵。') + '<a href="/account?next=' + encodeURIComponent('/race/' + key) + '" style="color:var(--accent);font-weight:700">' + (EN ? 'Sign in / Register' : '登入／登記') + '</a></p>';
-  if (typeof MEMBER === 'undefined' || !MEMBER) { area.innerHTML = loginHtml; return; }
+  var loginHtml = '<p>' + (EN ? 'Members only — sign in and the entry details will be emailed to your account email. ' : '登入後可用 — 登入後，報名詳情會寄到你的帳戶電郵。') + '<a href="/account?next=' + encodeURIComponent('/race/' + key + '?esheet=1') + '" style="color:var(--accent);font-weight:700">' + (EN ? 'Sign in / Register' : '登入／註冊') + '</a></p>';
+  if (typeof MEMBER !== 'undefined' && MEMBER) { entryPackPost(btn, key, area, loginHtml); return; }
+  // MEMBER resolves asynchronously at boot; confirm once before
+  // treating the visitor as a guest.
+  area.innerHTML = '<p>' + (EN ? 'Checking…' : '確認中…') + '</p>';
+  memberFetch('/api/auth/me').then(function (d) {
+    if (d && d.user) { MEMBER = d.user; entryPackPost(btn, key, area, loginHtml); }
+    else area.innerHTML = loginHtml;
+  }).catch(function () { area.innerHTML = loginHtml; });
+}
+function entryPackPost(btn, key, area, loginHtml) {
   btn.disabled = true;
   area.innerHTML = '<p>' + (EN ? 'Sending…' : '傳送中…') + '</p>';
   post('/api/entry-pack', { raceKey: key }).then(function (d) {
     btn.disabled = false;
     if (d && d.ok && d.sent) {
-      track('entry_pack', key);
       area.innerHTML = '<p>' + (EN ? '✓ Entry details sent to ' + esc(MEMBER.email) + ' — check your inbox.' : '✓ 報名詳情已寄到 ' + esc(MEMBER.email) + '，請查看收件箱。') + '</p>';
     } else if (d && d.error === 'not_logged_in') {
       area.innerHTML = loginHtml;
@@ -2714,6 +2856,14 @@ function paintRaceDetail(host, key, r) {
           if (ta) { try { ta.focus({ preventScroll: true }); } catch (e) {} }
         }, 80);
       }
+    }
+  } catch (e) {}
+  try {
+    // Returning from sign-in for the entry pack: reopen the sheet
+    // once, so the member lands where they left off.
+    if (new URLSearchParams(location.search).get('esheet') && !window.__esAutoOpened) {
+      window.__esAutoOpened = true;
+      esheetOpen(key, null);
     }
   } catch (e) {}
 }
