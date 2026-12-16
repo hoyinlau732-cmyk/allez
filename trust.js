@@ -51,7 +51,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
     <div class="sec-head"><span class="sec-no fd">✦</span><h2>我們如何核實資料</h2><span class="line"></span></div>
     <div class="howgrid">
       <div class="howcard"><h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。每張賽事卡展開詳情後，底部都有資料來源與官方網站連結，你可以自己點入去核對。</p></div>
-      <div class="howcard"><h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，逐場按香港跑手的需求次序重新核對，再加人手抽查；每場賽事卡都標明最後核實日期，未核實的會如實標明。主辦方改了日期或者費用，我們即刻跟著改。</p></div>
+      <div class="howcard"><h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或者費用，我們即刻跟著改。</p></div>
       <div class="howcard"><h3>未公布就寫未公布</h3><p>官方未公布的欄位，我們會如實標明「待公佈」，不會估、不會作。費用是外幣的，我們會一併列出港幣估算與匯率日期，估算還估算，不會假裝是官方數字。</p></div>
       <div class="howcard"><h3>排名只做連結</h3><p>各榜單的名單與成績屬於原作者與官方機構。我們只做整理與連結，點入去即回到原站看原文，不會將別人的名單搬過來當成自己的。</p></div>
     </div>
@@ -64,6 +64,22 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
     <div class="sec-head"><span class="sec-no fd">✎</span><h2>更正記錄</h2><span class="line"></span></div>
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — SKY HUNTER 奇岩連峰越野挑戰賽：早鳥註腳移除</div>
+        <div class="meta" style="white-space:normal">這場賽事的費用註腳早前寫有「早鳥價較平，至 2026 年 12 月 15 日」。按大會官方費用表，早鳥優惠（九折）已於 12 月 15 日結束；本站列出的費用一直是一般價（30K NT$3,100／13K NT$2,300／6K NT$1,400／3K NT$650），我們已移除過期的早鳥註腳。全站亦已加上檢查：註明結束日期的限時價格，過期後不會再顯示。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 距離標籤顯示修正</div>
+        <div class="meta" style="white-space:normal">渣打香港馬拉松的賽事卡早前未有顯示 10 公里標籤，Garmin Run 2026 的距離標籤亦未有顯示（應為半馬、10 公里與短途）。兩場的組別與費用資料一直正確，是標籤的顯示問題；我們已修正，並逐場核對了全站賽事的距離標籤與費用表。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 台北馬拉松形勢頁：標題更正</div>
+        <div class="meta" style="white-space:normal">形勢頁早前將上屆受邀精英跑手的成績稱為「頒獎台成績」，但男子組名單包括實際名次第 6 名的跑手（第 4、5 名並非受邀精英），標題容易誤導。我們已改稱「上屆受邀精英成績」，並註明名次為上屆實際名次。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 合作旅行社名稱統一</div>
+        <div class="meta" style="white-space:normal">本站兩個頁面早前將套票旅行社的英文名稱寫成兩個版本。按旅行社官方網站，其名稱為 Holication Travel Service Limited（牌照編號 354708），我們已統一。</div></div>
+      </div></div>
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 16 日 — 阿姆斯特丹馬拉松：報名狀態更正</div>
         <div class="meta" style="white-space:normal">阿姆斯特丹馬拉松 2027 早前顯示為「接受報名」。按大會官方公布，一般報名於 2026 年 12 月 19 日才開始（主辦機構會員可提前優先報名），我們已更正為「尚未開報」，並標明開報日期。</div></div>
@@ -147,8 +163,8 @@ const TRUST_EN_SUBS = [
   ['<h2>我們如何核實資料</h2>', '<h2>How we verify our data</h2>'],
   ['<h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。每張賽事卡展開詳情後，底部都有資料來源與官方網站連結，你可以自己點入去核對。</p>',
    '<h3>Official sources only</h3><p>Every race\'s date, venue, fees, entry deadline and entry method come from the organiser\'s official pages. Open a race card\'s details and you will find its data source and a link to the official site at the bottom — check it yourself.</p>'],
-  ['<h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，逐場按香港跑手的需求次序重新核對，再加人手抽查；每場賽事卡都標明最後核實日期，未核實的會如實標明。主辦方改了日期或者費用，我們即刻跟著改。</p>',
-   '<h3>Checked daily, race by race</h3><p>The race database is patrolled twice a day and re-verified race by race in the order Hong Kong runners need them, with manual spot checks on top; every race card shows its last-verified date, and anything not yet verified is marked as such. If an organiser changes a date or a fee, we follow.</p>'],
+  ['<h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或者費用，我們即刻跟著改。</p>',
+   '<h3>Checked daily, race by race</h3><p>The race database is checked twice a day; each check works through a batch of races in the order Hong Kong runners need them, re-verifying them one by one, with manual spot checks on top — not every race is re-verified every day. Races that have been verified show their last-verified date on the card, and the rest are added as the checks proceed. If an organiser changes a date or a fee, we follow.</p>'],
   ['<h3>未公布就寫未公布</h3><p>官方未公布的欄位，我們會如實標明「待公佈」，不會估、不會作。費用是外幣的，我們會一併列出港幣估算與匯率日期，估算還估算，不會假裝是官方數字。</p>',
    '<h3>Not announced means marked as such</h3><p>Fields the organiser has not announced are marked "TBA" — never guessed, never invented. For foreign-currency fees we show a Hong Kong dollar estimate with the rate date; an estimate is labelled as one, never dressed up as an official figure.</p>'],
   ['<h3>排名只做連結</h3><p>各榜單的名單與成績屬於原作者與官方機構。我們只做整理與連結，點入去即回到原站看原文，不會將別人的名單搬過來當成自己的。</p>',
@@ -201,6 +217,19 @@ const TRUST_EN_SUBS = [
   ['Beta 版 — 賽事資料持續核實更新中', 'Beta — race data is being verified and updated continuously'],
   ['全世界比賽日曆。', 'A race calendar for the world.'],
   ['本站資料由人手核對與整理，只供參考之用。排名與賽事資料引述自各官方及公開來源，版權屬原站所有，我們只做整理與連結，並不是官方來源。© 2026 ALLEZ。',
-   'Data on this site is checked and compiled by hand, for reference only. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.']
+   'Data on this site is checked and compiled by hand, for reference only. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.'],
+  ['2026 年 12 月 16 日 — SKY HUNTER 奇岩連峰越野挑戰賽：早鳥註腳移除', '16 December 2026 — SKY HUNTER Qiyan Ridge Trail Challenge: early-bird note removed'],
+  ['這場賽事的費用註腳早前寫有「早鳥價較平，至 2026 年 12 月 15 日」。按大會官方費用表，早鳥優惠（九折）已於 12 月 15 日結束；本站列出的費用一直是一般價（30K NT$3,100／13K NT$2,300／6K NT$1,400／3K NT$650），我們已移除過期的早鳥註腳。全站亦已加上檢查：註明結束日期的限時價格，過期後不會再顯示。',
+   'The fee note for this race mentioned an early-bird discount ending 15 December 2026. Under the organiser\'s official fee table, the early bird (10% off) has ended; the fees we list have always been the regular prices (30K NT$3,100 / 13K NT$2,300 / 6K NT$1,400 / 3K NT$650), and the expired note has been removed. A site-wide check has also been added: a time-limited price with a stated end date is no longer shown after that date.'],
+  ['2026 年 12 月 16 日 — 距離標籤顯示修正', '16 December 2026 — Distance tags display fixed'],
+  ['渣打香港馬拉松的賽事卡早前未有顯示 10 公里標籤，Garmin Run 2026 的距離標籤亦未有顯示（應為半馬、10 公里與短途）。兩場的組別與費用資料一直正確，是標籤的顯示問題；我們已修正，並逐場核對了全站賽事的距離標籤與費用表。',
+   'The Standard Chartered Hong Kong Marathon card was not showing its 10K distance tag, and Garmin Run 2026 showed no distance tags (they should be half marathon, 10K and short distances). The events and fee data were always correct — this was a tag display fault. It is fixed, and every race\'s distance tags have been checked against its fee table.'],
+  ['2026 年 12 月 16 日 — 台北馬拉松形勢頁：標題更正', '16 December 2026 — Taipei Marathon form page: heading corrected'],
+  ['形勢頁早前將上屆受邀精英跑手的成績稱為「頒獎台成績」，但男子組名單包括實際名次第 6 名的跑手（第 4、5 名並非受邀精英），標題容易誤導。我們已改稱「上屆受邀精英成績」，並註明名次為上屆實際名次。',
+   'The form page called last year\'s invited-elite results "podium results", but the men\'s list includes the runner who actually finished 6th (4th and 5th were not invited elites), which was misleading. It is now headed "last year\'s invited elites", with a note that the places are the actual finishing places.'],
+  ['2026 年 12 月 16 日 — 合作旅行社名稱統一', '16 December 2026 — Partner travel agency name unified'],
+  ['本站兩個頁面早前將套票旅行社的英文名稱寫成兩個版本。按旅行社官方網站，其名稱為 Holication Travel Service Limited（牌照編號 354708），我們已統一。',
+   'Two pages on this site wrote the package travel agency\'s English name in two different ways. Under the agency\'s official website, its name is Holication Travel Service Limited (licence no. 354708); it has been unified.'],
+
 ];
 module.exports = { build: buildTrust, html: buildTrust('zh') };

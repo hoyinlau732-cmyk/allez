@@ -206,7 +206,7 @@ function buildBody() {
 
   <section class="sec" id="sec-hakone-strength">
     <div class="sec-head"><h2>戰力表</h2><span class="line"></span></div>
-    <p class="sec-sub">戰力如何計算：每隊 10000 米 PB 最快的 10 人平均；按大會規例，每隊只計一名外籍跑手。</p>
+    <p class="sec-sub">戰力如何計算：每隊 10000 米 PB 最快的 10 人平均；按大會規例，每隊只計一名外籍跑手。未有 10000 米紀錄的跑手不計入平均 — 個別隊伍的平均數因此可能偏低（見下方早稻田的說明）。</p>
     <div class="panel">
       ${strengthRows}
       <p style="font-size:var(--fs-2);color:var(--dim);margin:10px 0 0">留意早稻田大學排在第 21 位：隊中有 3 名一年生尚未有 10000 米紀錄 — 包括 5000 米跑出 13 分 20 秒 35 的増子陽太 — 這張表計算不到他們，平均數因而偏低，未完全反映全隊實力。</p>
@@ -264,8 +264,8 @@ const EN_SUMMARY = `
 const HAKONE_EN_SUBS = [
   ['<h2>第 103 回箱根駅伝</h2>', '<h2>The 103rd Hakone Ekiden</h2>'],
   ['<h2>戰力表</h2>', '<h2>Team strength</h2>'],
-  ['戰力如何計算：每隊 10000 米 PB 最快的 10 人平均；按大會規例，每隊只計一名外籍跑手。',
-   'How the table is built: the average of each team\'s ten fastest 10,000m PBs; under the race rules, only one foreign student\'s time counts per team.'],
+  ['戰力如何計算：每隊 10000 米 PB 最快的 10 人平均；按大會規例，每隊只計一名外籍跑手。未有 10000 米紀錄的跑手不計入平均 — 個別隊伍的平均數因此可能偏低（見下方早稻田的說明）。',
+   'How the table is built: the average of each team\'s ten fastest 10,000m PBs; under the race rules, only one foreign student\'s time counts per team. Runners without a 10,000m mark are not counted in the average — some teams\' averages therefore run low (see the Waseda note below).'],
   ['最快跑手：', 'Fastest runner: '],
   ['上位 10 人平均', 'Top-10 average'],
   [' <span class="dchip">主將</span>', ' <span class="dchip">Captain</span>'],

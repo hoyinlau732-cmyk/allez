@@ -35,6 +35,24 @@ function storeFile(name) {
 
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'races.json'), 'utf8'));
 const RACES = DATA.races || [];
+// Time-limited price notes (early bird etc.) must not outlive their
+// stated end date: a dated early-bird parenthetical is stripped in
+// memory once its date has passed, so cards, search and the assistant
+// context never show an expired offer. races.json on disk is untouched
+// here (data corrections land in the file itself via the patrol).
+(function stripExpiredEarlyBird() {
+  const today = hkToday();
+  const re = /[（(][^）)]*(?:早鳥|early bird)[^）)]*?(\d{4})[ 年\-/](\d{1,2})[ 月\-/](\d{1,2})[^）)]*[）)]/gi;
+  for (const r of RACES) {
+    for (const k of ['feeNote', 'feeNoteEn']) {
+      if (!r[k]) continue;
+      r[k] = r[k].replace(re, function (m, y, mo, d) {
+        const end = y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        return end < today ? '' : m;
+      }).replace(/\s{2,}/g, ' ').trim();
+    }
+  }
+})();
 const RANKINGS = JSON.parse(fs.readFileSync(path.join(__dirname, 'rankings.json'), 'utf8'));
 const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 
@@ -737,6 +755,8 @@ function partnerNote(en) {
 function packageSection(r, lang) {
   const tp = r.travelPackage;
   if (!tp || !tp.url) return '';
+  const raceDay = r.endDate || r.startDate;
+  if (raceDay && raceDay < hkToday()) return '';
   const en = lang === 'en';
   const provider = tp.provider || 'Holication';
   if (tp.soldOut) {
@@ -758,6 +778,13 @@ function packageSection(r, lang) {
 function ballotStrip(r, lang) {
   if (!r || r.entryMethodType !== 'ballot') return '';
   if (r.travelPackage && r.travelPackage.url) return '';
+  // No package upsell where it cannot help: the race is over, its entry
+  // has closed, or it is a Hong Kong race (the strip sells overseas
+  // packages).
+  const raceDay2 = r.endDate || r.startDate;
+  if (raceDay2 && raceDay2 < hkToday()) return '';
+  if (r.entryStatus === 'closed') return '';
+  if (r.region === 'hong_kong') return '';
   const en = lang === 'en';
   return '<section class="sec"><a class="rk-linkcard" href="/packages">'
     + '<span class="t">' + (en ? 'Rather not wait for the ballot?' : '不想等抽籤？') + '</span><br>'
@@ -822,6 +849,62 @@ async function deepseek(messages, { temperature = 0.4, maxTokens = 3000 } = {}) 
 const REGION_ZH = { hong_kong: '香港', japan: '日本', taiwan: '台灣', korea: '韓國', china: '中國', thailand: '泰國', singapore: '新加坡', malaysia: '馬來西亞', vietnam: '越南', philippines: '菲律賓', india: '印度', indonesia: '印尼', kazakhstan: '哈薩克', usa: '美國', canada: '加拿大', mexico: '墨西哥', panama: '巴拿馬', brazil: '巴西', chile: '智利', argentina: '阿根廷', peru: '秘魯', ecuador: '厄瓜多爾', uk: '英國', ireland: '愛爾蘭', france: '法國', germany: '德國', spain: '西班牙', portugal: '葡萄牙', italy: '意大利', netherlands: '荷蘭', denmark: '丹麥', sweden: '瑞典', norway: '挪威', finland: '芬蘭', iceland: '冰島', switzerland: '瑞士', austria: '奧地利', czechia: '捷克', poland: '波蘭', latvia: '拉脫維亞', croatia: '克羅地亞', slovenia: '斯洛文尼亞', romania: '羅馬尼亞', greece: '希臘', turkey: '土耳其', andorra: '安道爾', australia: '澳洲', new_zealand: '紐西蘭', south_africa: '南非', oman: '阿曼', qatar: '卡塔爾', uae: '阿聯酋' };
 const SPORT_ZH = { running: '跑步', triathlon: '三鐵', hyrox: 'HYROX', athletics: '田徑', cycling: '單車', swimming: '游泳', football: '足球', basketball: '籃球', volleyball: '排球', other: '其他' };
 
+// Reader-facing entry status for the assistant context — the raw
+// entryStatus code (open/tbc/closed) must never reach the model, or it
+// leaks into answers. Mirrors the card badges' meaning.
+function statusLabelForAi(r) {
+  const day = r.endDate || r.startDate;
+  if (day && day < hkToday()) return '賽事已完結';
+  if (r.entryStatus === 'closed') return '報名已截止（比賽尚未舉行）';
+  if (r.entryStatus === 'open') return r.entryType === 'ballot' ? '抽籤進行中' : '接受報名中';
+  return (r.tbcKind === 'unannounced' || r.lastVerified) ? '官方尚未公布報名安排' : '報名安排待核實';
+}
+// HKD estimate for the assistant context, mirroring the card's fxLine
+// (same rates, amounts kept in fee-note order) so answers quote the
+// same conversion the visitor sees on the card.
+const FX_SRV = { USD: 7.83, EUR: 8.45, GBP: 10.12, AUD: 5.11, NZD: 4.22, CAD: 5.45, CHF: 9.08, JPY: 0.0485, KRW: 0.00591, TWD: 0.237, SGD: 6.04, THB: 0.231, CNY: 1.17, MYR: 1.88, PHP: 0.122, VND: 0.0003, IDR: 0.000425 };
+function fxEstimate(r) {
+  if (!r.feeNote || r.region === 'hong_kong') return '';
+  const f = String(r.feeNote), found = [];
+  function grab(re, code) {
+    let mm; re.lastIndex = 0;
+    while ((mm = re.exec(f)) && found.length < 8) {
+      let raw = mm[1];
+      if (/^[0-9]{1,3}([.][0-9]{3})+$/.test(raw)) raw = raw.split('.').join('');
+      else if (raw.indexOf(',') >= 0 && raw.indexOf('.') >= 0) raw = raw.split('.').join('').split(',').join('.');
+      const amt = parseFloat(raw.split(',').join(''));
+      if (amt > 0 && FX_SRV[code]) found.push({ code, amt, idx: mm.index });
+    }
+  }
+  grab(/US[$][ ]?([0-9,]+(?:[.][0-9]+)?)/g, 'USD'); grab(/(?:^|[^A-Za-z])USD[ ]?([0-9,]+)/g, 'USD');
+  grab(/€[ ]?([0-9,]+(?:[.,][0-9]+)?)/g, 'EUR'); grab(/(?:^|[^A-Za-z])EUR[ ]?([0-9,]+)/g, 'EUR');
+  grab(/NT[$][ ]?([0-9,]+)/g, 'TWD'); grab(/(?:^|[^A-Za-z])TWD[ ]?([0-9,]+)/g, 'TWD');
+  grab(/JP¥[ ]?([0-9,]+)/g, 'JPY'); grab(/(?:^|[^A-Za-z])JPY[ ]?([0-9,]+)/g, 'JPY');
+  if (r.region === 'japan') grab(/(?:^|[^A-Za-z0-9])¥[ ]?([0-9,]+)/g, 'JPY');
+  grab(/(?:^|[^A-Za-z])KRW[ ]?([0-9,]+)/g, 'KRW');
+  grab(/£[ ]?([0-9,]+)/g, 'GBP'); grab(/(?:^|[^A-Za-z])GBP[ ]?([0-9,]+)/g, 'GBP');
+  grab(/A[$][ ]?([0-9,]+)/g, 'AUD'); grab(/(?:^|[^A-Za-z])AUD[ ]?([0-9,]+)/g, 'AUD');
+  grab(/NZ[$][ ]?([0-9,]+)/g, 'NZD');
+  grab(/(?:^|[^A-Za-z])S[$][ ]?([0-9,]+)/g, 'SGD'); grab(/(?:^|[^A-Za-z])SGD[ ]?([0-9,]+)/g, 'SGD');
+  grab(/(?:^|[^A-Za-z])RM[ ]?([0-9,]+)/g, 'MYR'); grab(/(?:^|[^A-Za-z])THB[ ]?([0-9,]+)/g, 'THB'); grab(/฿[ ]?([0-9,]+)/g, 'THB');
+  grab(/(?:^|[^A-Za-z])CNY[ ]?([0-9,]+)/g, 'CNY'); grab(/(?:^|[^A-Za-z])RMB[ ]?([0-9,]+)/g, 'CNY');
+  grab(/(?:^|[^A-Za-z])VND[ ]?([0-9,]+)/g, 'VND'); grab(/(?:^|[^A-Za-z])PHP[ ]?([0-9,]+)/g, 'PHP'); grab(/(?:^|[^A-Za-z])IDR[ ]?([0-9,]+)/g, 'IDR');
+  grab(/(?:^|[^A-Za-z])CAD[ ]?([0-9,]+)/g, 'CAD'); grab(/(?:^|[^A-Za-z])CHF[ ]?([0-9,]+)/g, 'CHF');
+  if (r.region === 'taiwan') grab(/([0-9,]+)[ ]?元/g, 'TWD');
+  if (r.region === 'china') grab(/([0-9,]+)[ ]?元/g, 'CNY');
+  if (!found.length) return '';
+  found.sort((a, b) => a.idx - b.idx);
+  const seen = {}, parts = [];
+  for (const x of found) {
+    const hkd = x.amt * FX_SRV[x.code];
+    const v = hkd >= 1000 ? Math.round(hkd / 10) * 10 : Math.round(hkd);
+    const k2 = x.code + ':' + v;
+    if (seen[k2]) continue; seen[k2] = 1;
+    parts.push('HK$' + v.toLocaleString('en-US'));
+  }
+  return parts.length ? '港幣約 ' + parts.slice(0, 3).join(' / ') + '（估算）' : '';
+}
+
 function raceLine(r, withGuide) {
   const parts = [
     '賽事：' + (r.nameZh || '') + (r.nameEn ? '（' + r.nameEn + '）' : ''),
@@ -834,9 +917,11 @@ function raceLine(r, withGuide) {
     '報名方法：' + (r.entryMethod || '未有提供'),
     '費用：' + (r.feeNote || '未有提供'),
     '報名截止：' + (r.entryDeadline || '未有提供'),
-    '報名狀態：' + (r.entryStatus || '未有提供'),
+    '報名狀態：' + statusLabelForAi(r),
     '獎金：' + (r.prizeNote || '官方未有公布'),
   ];
+  const fxSrv = fxEstimate(r);
+  if (fxSrv) parts.push('費用（港幣估算）：' + fxSrv);
   if (r.certNote) parts.push('認證：' + r.certNote);
   if (r.deep) {
     if (r.deep.cert) parts.push('深度資料・認證：' + r.deep.cert);
@@ -856,7 +941,8 @@ const GROUND_RULES = '你是 ALLEZ 的助手，協助回答訪客關於比賽與
   + '（1）你只可以根據下面提供的賽事資料回答，不可以介紹、提及或者虛構資料中沒有的賽事；'
   + '（2）日期、費用、獎金、截止日期只可以照抄資料，資料沒有寫就說明「站內資料未有提供／以官方公布為準」，絕對不可以估或者作；'
   + '（3）用繁體中文（廣東話書面語）回答，簡潔清楚；'
-  + '（4）如果資料中沒有符合條件的賽事，老實說沒有，不要勉強推介。';
+  + '（4）如果資料中沒有符合條件的賽事，老實說沒有，不要勉強推介。'
+  + '（5）資料如有「費用（港幣估算）」，回答費用時要一併引用，不可說沒有港幣換算；報名狀態只可照資料的說法，不可用英文代碼或者其他字眼。';
 
 // English-mode visitors (body.lang === 'en', set by the client from the
 // page language): rule (3) is overridden — answer in English. All other
@@ -932,7 +1018,7 @@ async function handleMatch(body) {
   const target = String(body.target || '').slice(0, 120).trim();
   if (!level && !goal) return { error: isEn(body) ? 'Please fill in at least your level / PB or your goal' : '請至少填寫你的水平／PB 或者目標' };
 
-  let cand = PUBLIC_RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
+  let cand = PUBLIC_RACES.filter(r => r.startDate && r.startDate >= hkToday());
   if (sport && sport !== 'any' && SPORT_ZH[sport]) cand = cand.filter(r => r.sport === sport);
   if (region && region !== 'any' && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
   const monthNums = (months.match(/\d{1,2}/g) || []).map(Number).filter(m => m >= 1 && m <= 12);
@@ -948,7 +1034,7 @@ async function handleMatch(body) {
     + (shoeSize ? '；鞋碼：' + shoeSize : '') + (diet ? '；飲食／恢復習慣：' + diet : '') + (target ? '；目標賽事：' + target : '') + '。';
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。' },
+    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。候選中如有報名已截止的賽事（例如渣打香港馬拉松），絕對不可以說成可以報名；如它配合訪客的目標，可以簡短提及它已截止、建議留意下屆，主要推介仍以未截止的賽事為準。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。' },
   ], { temperature: 0.4, maxTokens: 4500 });
   return { answer, races: cand.map(r => r.sourceKey) };
 }
@@ -961,7 +1047,7 @@ async function handleRecommend(body) {
   const sport = String(body.sport || '').slice(0, 30).trim();
   const region = String(body.region || '').slice(0, 30).trim();
   if (!goal && !pb && !months) return { error: isEn(body) ? 'Please fill in at least a goal, a result, or the months you want to race' : '請至少填寫目標、成績或想參加的月份' };
-  let cand = PUBLIC_RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
+  let cand = PUBLIC_RACES.filter(r => r.startDate && r.startDate >= hkToday());
   if (sport && SPORT_ZH[sport]) cand = cand.filter(r => r.sport === sport);
   if (region && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
   const monthNums = (months.match(/\d{1,2}/g) || []).map(Number);
@@ -973,7 +1059,7 @@ async function handleRecommend(body) {
   const profile = '訪客資料：現有成績（PB）：' + (pb || '未填') + '；目標：' + (goal || '未填') + '；預算：' + (budget || '未填') + '；偏好月份：' + (months || '未填') + '。';
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請推介最適合這位訪客的 3 至 5 場賽事，逐場說明推介理由（如何配合他的成績、目標、預算與月份），以及報名要注意的截止日期。費用只可以引用資料中的數字來與預算比較，不可以自己作費用。' },
+    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請推介最適合這位訪客的 3 至 5 場賽事，逐場說明推介理由（如何配合他的成績、目標、預算與月份），以及報名要注意的截止日期。費用只可以引用資料中的數字來與預算比較，不可以自己作費用。候選中如有報名已截止的賽事，不可說成可以報名，只可簡短提及作下屆參考。' },
   ], { temperature: 0.5, maxTokens: 4000 });
   return { answer, races: cand.map(r => r.sourceKey) };
 }
@@ -1054,6 +1140,16 @@ const server = http.createServer(async (req, res) => {
       + '<div style="font-size:52px;font-weight:900;margin-top:26px">' + code + '</div>'
       + '<p style="font-size:15px;color:#555;margin-top:10px">' + msg + '</p>'
       + '<p style="margin-top:24px"><a href="/" style="display:inline-block;background:#d92323;color:#fff;text-decoration:none;font-weight:700;padding:11px 26px;border-radius:8px">' + (en ? 'Back to home' : '返回主頁') + '</a></p>'
+      + '</div></body></html>';
+  };
+  const shelvedPage = (lang) => {
+    const en = lang === 'en';
+    return '<!DOCTYPE html><html lang="' + (en ? 'en' : 'zh-Hant') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALLEZ — ' + (en ? 'Race no longer listed' : '賽事已下架') + '</title></head>'
+      + '<body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,\'PingFang HK\',\'Microsoft JhengHei\',sans-serif;background:#f2f4f0;color:#1c1e1a">'
+      + '<div style="max-width:640px;margin:0 auto;padding:64px 20px;text-align:center">'
+      + '<div style="font-size:34px;font-weight:900;letter-spacing:1px">ALLEZ<span style="color:#d92323">.</span></div>'
+      + '<p style="font-size:15px;color:#555;margin-top:26px">' + (en ? 'This race is no longer listed on ALLEZ. The catalogue now focuses on running, athletics, trail running and triathlon.' : '這場賽事已不在 ALLEZ 的收錄範圍。本站現時集中收錄跑步、田徑、越野跑與三項鐵人賽事。') + '</p>'
+      + '<p style="margin-top:24px"><a href="/races" style="display:inline-block;background:#d92323;color:#fff;text-decoration:none;font-weight:700;padding:11px 26px;border-radius:8px">' + (en ? 'Browse the race catalogue' : '瀏覽賽事目錄') + '</a></p>'
       + '</div></body></html>';
   };
   const send = (code, obj, type) => {
@@ -1188,9 +1284,10 @@ const server = http.createServer(async (req, res) => {
       const raceKey = decodeURIComponent(url.pathname.slice('/race/'.length));
       const r1 = publicByKey.get(raceKey);
       if (!r1) {
-        // Shelved-sport race (see VISIBLE_SPORTS): same treatment as
-        // /leagues — redirect home; the entry stays in races.json.
-        if (byKey.has(raceKey)) { res.writeHead(302, { 'Location': '/' }); return res.end(); }
+        // Shelved-sport race (see VISIBLE_SPORTS): a branded notice with
+        // a 404 — never a silent redirect home. The entry stays in
+        // races.json untouched.
+        if (byKey.has(raceKey)) return send(404, shelvedPage(reqLangVal), 'text/html; charset=utf-8');
         return send(404, errorPage(reqLangVal, 404), 'text/html; charset=utf-8');
       }
       bump('page');

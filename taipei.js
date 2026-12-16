@@ -104,10 +104,11 @@ function intlSection() {
   return `
   <section class="sec" id="sec-taipei-intl">
     <div class="sec-head"><h2>國際組形勢</h2><span class="line"></span></div>
-    <p class="sec-sub">以下是上屆頒獎台成績 — 今年形勢的對照基準。</p>
+    <p class="sec-sub">大會尚未公佈今年的邀請精英名單。以下列出上屆受邀精英跑手的實際名次與成績，作為今年形勢的對照基準。</p>
     <div class="panel">
-      <h3 style="margin:4px 0 2px;font-size:var(--fs-3)">上屆男子組前列</h3>
+      <h3 style="margin:4px 0 2px;font-size:var(--fs-3)">上屆男子組受邀精英</h3>
       ${benchRows(b.men)}
+      <p class="srcline" style="margin-top:8px">名次為上屆實際名次；第 4、5 名並非受邀精英跑手，故未列入。</p>
       <h3 style="margin:16px 0 2px;font-size:var(--fs-3)">上屆女子組前三名</h3>
       ${benchRows(b.women)}
     </div>
@@ -188,6 +189,13 @@ function preRaceSection() {
   </section>`;
 }
 
+function countdownChip() {
+  if (!DATA || !DATA.race || !DATA.race.date) return '';
+  const days = Math.round((new Date(DATA.race.date + 'T12:00:00') - new Date(hkTodayStr() + 'T12:00:00')) / 86400000);
+  if (days > 0) return '<div style="margin-top:10px"><span class="dchip">距離比賽尚有 ' + days + ' 日</span></div>';
+  if (days === 0) return '<div style="margin-top:10px"><span class="dchip">今日比賽</span></div>';
+  return '';
+}
 function buildBody() {
   if (!DATA || !DATA.race) return '';
   const R = DATA.race, CR = DATA.courseRecords || {};
@@ -208,6 +216,7 @@ function buildBody() {
       ${factRow('冠軍獎金', '90,000 美元；破賽會紀錄 100,000 美元')}
       ${factRow('男子賽會紀錄', '<strong>' + esc(CR.men.time) + '</strong>（' + esc(CR.men.athlete) + '，' + esc(CR.men.year) + '）')}
       ${factRow('女子賽會紀錄', '<strong>' + esc(CR.women.time) + '</strong>（' + esc(CR.women.athlete) + '，' + esc(CR.women.year) + '）')}
+      ${countdownChip()}
     </div>
   </section>
 
@@ -293,7 +302,12 @@ const TAIPEI_EN_SUBS = [
   ['<h2>國際組形勢</h2>', '<h2>International field</h2>'],
   ['<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">男子組</h3>', '<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">Men</h3>'],
   ['<h3 style="margin:16px 0 2px;font-size:var(--fs-3)">女子組</h3>', '<h3 style="margin:16px 0 2px;font-size:var(--fs-3)">Women</h3>'],
-  ['<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">上屆男子組前列</h3>', '<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">Last year\'s men\'s leaders</h3>'],
+  ['<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">上屆男子組受邀精英</h3>', '<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">Last year\'s invited elite men</h3>'],
+  ['大會尚未公佈今年的邀請精英名單。以下列出上屆受邀精英跑手的實際名次與成績，作為今年形勢的對照基準。', 'The organiser has not yet announced this year\'s invited elite field. Below are last year\'s invited elites with their actual finishing places and times — the form benchmark for this year.'],
+  ['名次為上屆實際名次；第 4、5 名並非受邀精英跑手，故未列入。', 'Places are the actual finishing places last year; 4th and 5th were not invited elites and are not listed.'],
+  ['距離比賽尚有 ', 'Race day in '],
+  [' 日</span>', ' days</span>'],
+  ['今日比賽', 'Race day today'],
   ['<h3 style="margin:16px 0 2px;font-size:var(--fs-3)">上屆女子組前三名</h3>', '<h3 style="margin:16px 0 2px;font-size:var(--fs-3)">Last year\'s women\'s top three</h3>'],
   ['個人最佳 ', 'PB '],
   ['>個人最佳</div>', '>Personal best</div>'],
@@ -321,7 +335,8 @@ const TAIPEI_EN_SUBS = [
 const _taipeiCache = {};
 function buildTaipei(lang) {
   lang = lang === 'en' ? 'en' : 'zh';
-  if (_taipeiCache[lang]) return _taipeiCache[lang];
+  const cacheKey = lang + ':' + hkTodayStr();
+  if (_taipeiCache[cacheKey]) return _taipeiCache[cacheKey];
   let body = buildBody();
   let title = 'ALLEZ — 台北馬拉松 2026｜精英形勢前瞻';
   if (lang === 'en') {
@@ -337,7 +352,7 @@ function buildTaipei(lang) {
     lang: lang,
     body: body
   });
-  _taipeiCache[lang] = html;
+  _taipeiCache[cacheKey] = html;
   return html;
 }
 module.exports = { build: buildTaipei, html: buildTaipei('zh') };

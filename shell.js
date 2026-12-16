@@ -441,6 +441,8 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
     .tabbar a, .tabbar button { flex: 1 1 0; min-width: 0; height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--on-ink); opacity: .62; text-decoration: none; font-size: 11.5px; font-weight: 700; font-family: inherit; background: none; border: none; cursor: pointer; padding: 0; }
     .tabbar a.on, .tabbar button.on, .tabbar button[aria-expanded="true"] { opacity: 1; box-shadow: inset 0 3px 0 var(--accent); }
     .tabbar svg { width: 22px; height: 22px; flex: none; }
+  .tabbar a span, .tabbar button span { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  html[lang="en"] .tabbar a, html[lang="en"] .tabbar button { font-size: 10.5px; letter-spacing: -.2px; }
     #stickybar.show { bottom: calc(58px + env(safe-area-inset-bottom)); }
     .moresheet.open { display: block; position: fixed; inset: 0; z-index: 90; }
     .ms-back { position: absolute; inset: 0; background: rgba(10,12,9,.55); }
@@ -515,7 +517,7 @@ function fxLine(r) {
       if (/^[0-9]{1,3}([.][0-9]{3})+$/.test(raw)) raw = raw.split('.').join('');
       else if (raw.indexOf(',') >= 0 && raw.indexOf('.') >= 0) raw = raw.split('.').join('').split(',').join('.');
       var amt = parseFloat(raw.split(',').join(''));
-      if (amt > 0 && FX[code]) found.push({ code: code, amt: amt });
+      if (amt > 0 && FX[code]) found.push({ code: code, amt: amt, idx: mm.index });
     }
   }
   grab(/US[$][ ]?([0-9,]+(?:[.][0-9]+)?)/g, 'USD'); grab(/(?:^|[^A-Za-z])USD[ ]?([0-9,]+)/g, 'USD');
@@ -535,6 +537,7 @@ function fxLine(r) {
   if (r.region === 'taiwan') grab(/([0-9,]+)[ ]?\u5143/g, 'TWD');
   if (r.region === 'china') grab(/([0-9,]+)[ ]?\u5143/g, 'CNY');
   if (!found.length) return '';
+  found.sort(function (a, b) { return a.idx - b.idx; });
   var seen = {}, parts = [];
   found.forEach(function (x) {
     var hkd = x.amt * FX[x.code];
@@ -570,7 +573,7 @@ function fmtPace(secPerKm) {
   if (s === 60) { m += 1; s = 0; }
   return m + ':' + ('0' + s).slice(-2) + ' /公里';
 }
-var F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: true, method: '', q: '' };
+var F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '' };
 var DATA_CHECKED = '';
 // Default list mode: 'curated' shows the editorial 精選 (see isCurated).
 // Any active filter, or the 全部賽事 toggle, switches to the full
@@ -588,13 +591,20 @@ function isRecognised(r) {
   return c.indexOf('認可') >= 0 || c.indexOf('認證') >= 0 || c.indexOf('主辦') >= 0;
 }
 function isCurated(r) {
-  if (r.region !== 'hong_kong' || !r.startDate || r.entryStatus !== 'open') return false;
+  if (r.region !== 'hong_kong' || !r.startDate) return false;
   var dd = daysToDate(r.startDate);
   return dd !== null && dd >= 0 && dd <= 120 && isRecognised(r);
 }
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-function fmtAnswer(t) { return esc(t).split(NL).join('<br>'); }
+function fmtAnswer(t) {
+  var s = esc(String(t == null ? '' : t));
+  s = s.split(String.fromCharCode(96)).join('');
+  s = s.replace(/\\*\\*([^*]+)\\*\\*/g, '<strong>$1</strong>');
+  s = s.replace(/^#{1,4} *(.*)$/gm, '<strong>$1</strong>');
+  s = s.replace(/^\\s*[-*] +(.*)$/gm, '・$1');
+  return s.split(NL).join('<br>');
+}
 function hexA(hex, a) {
   var n = parseInt(hex.slice(1), 16);
   return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
@@ -619,7 +629,7 @@ function dispName(r) {
   }
   return base;
 }
-function fmtMDW(dstr) { var t = new Date(dstr + 'T12:00:00'); return fmtMD(dstr) + WD[t.getDay()]; }
+function fmtMDW(dstr) { var t = new Date(dstr + 'T12:00:00'); return fmtDateYMD(dstr) + '（' + WD[t.getDay()] + '）'; }
 function isLeisure(r) { return !!(r.certNote && r.certNote.indexOf('休閒') >= 0); }
 function distBuckets(r) {
   if (r.sport !== 'running') return [];
@@ -627,28 +637,28 @@ function distBuckets(r) {
   // A distance named in a cancellation note (e.g. （2027 年取消 10K）) is not on offer.
   t = t.replace(/[（(][^）)]*取消[^）)]*[）)]/g, '');
   // Relay legs (e.g. 2×21.1K 雙人接力) are not a standalone race at that distance.
-  t = t.replace(/\d+\s?[×x]\s?\d+(?:\.\d+)?\s?(?:[Kk]|公里|km)/g, '');
+  t = t.replace(/\\d+\\s?[×x]\\s?\\d+(?:\\.\\d+)?\\s?(?:[Kk]|公里|km)/g, '');
   var b = [];
   // 全馬/半馬/10K are road-race distances; trail races sit in the 超馬・越野 bucket instead.
   if (r.raceType !== 'trail') {
-    var half = /半程馬拉松|半馬|半程|ハーフ|(^|[^0-9])21(\.1)?\s?[Kk]|(^|[^0-9])21\s?公里|half\s*marathon/i.test(t);
+    var half = /半程馬拉松|半馬|半程|ハーフ|(^|[^0-9])21(\\.1)?\\s?[Kk]|(^|[^0-9])21\\s?公里|half\\s*marathon/i.test(t);
     if (half) b.push('half');
     // The word "Marathon" alone does not make a full when the race itself is an ultra (e.g. Comrades).
-    var fullWord = /\bmarathon\b/i.test(t) && !/half/i.test(t) && t.indexOf('半') < 0 && !/series|系列/i.test(t) && !/超馬|超級馬拉松|\bultra\b/i.test(t);
-    if (/全程馬拉松|全馬|フル|(^|[^0-9])42(\.195)?\s?[Kk]|(^|[^0-9])42\s?公里|42\.195/.test(t) || fullWord) b.push('full');
+    var fullWord = /\\bmarathon\\b/i.test(t) && !/half/i.test(t) && t.indexOf('半') < 0 && !/series|系列/i.test(t) && !/超馬|超級馬拉松|\\bultra\\b/i.test(t);
+    if (/全程馬拉松|全馬|フル|(^|[^0-9])42(\\.195)?\\s?[Kk]|(^|[^0-9])42\\s?公里|42\\.195/.test(t) || fullWord) b.push('full');
     // "10K" must be a standalone token, not glued to a brand/event name (e.g. BM10K).
-    if (/(^|[^0-9A-Za-z])10\s?[Kk](?![0-9])|(^|[^0-9A-Za-z])10\s?公里|(^|[^0-9A-Za-z])10\s?km(?![0-9a-z])/i.test(t)) b.push('10k');
+    if (/(^|[^0-9A-Za-z])10\\s?[Kk](?![0-9])|(^|[^0-9A-Za-z])10\\s?公里|(^|[^0-9A-Za-z])10\\s?km(?![0-9a-z])/i.test(t)) b.push('10k');
   }
-  if (/(^|[^0-9])[1-5]\s?[Kk](?![0-9])|(^|[^0-9])[1-5]\s?公里|(^|[^0-9])[1-5]\s?km(?![0-9])|歡樂跑|歡樂早餐跑|親子|fun\s?run/i.test(t)) b.push('short');
+  if (/(^|[^0-9])[1-5]\\s?[Kk](?![0-9])|(^|[^0-9])[1-5]\\s?公里|(^|[^0-9])[1-5]\\s?km(?![0-9])|歡樂跑|歡樂早餐跑|親子|fun\\s?run/i.test(t)) b.push('short');
   // A passing 越野跑 mention does not make a road race an ultra/trail event; road races need an ultra signal.
-  if (r.raceType === 'trail' || /超馬|超級馬拉松|ultra|trail|(^|[^0-9])(100|50|70)\s?([Kk]|公里|km)/i.test(t)) b.push('ultra');
+  if (r.raceType === 'trail' || /超馬|超級馬拉松|ultra|trail|(^|[^0-9])(100|50|70)\\s?([Kk]|公里|km)/i.test(t)) b.push('ultra');
   return b;
 }
 function entryMethodKind(r) {
   var m = String(r.entryMethod || '').replace(/冇抽籤|無抽籤|不設抽籤|沒有抽籤|没抽籤/g, '');
   if (/抽籤|抽選|lottery/i.test(m)) return 'lottery';
   // fcfs only on explicit first-come wording; bare channel mentions (網上報名/購票/開賣) do not count.
-  if (/先到先得|先着順|先着|額滿即止|first[\s-]?come/i.test(m)) return 'fcfs';
+  if (/先到先得|先着順|先着|額滿即止|first[\\s-]?come/i.test(m)) return 'fcfs';
   return 'other';
 }
 function raceStatus(r) { return (r.entryStatus === 'open' || r.entryStatus === 'closed') ? r.entryStatus : 'tbc'; }
@@ -670,6 +680,9 @@ function entryPhase(r) {
   return (r.lastVerified || r.verifiedAt) ? 'unannounced' : 'unchecked';
 }
 function dateTbc(r) { return entryPhase(r) === 'unannounced' ? '官方未公布' : '待核實'; }
+function raceFinished(r) { var d = r.endDate || r.startDate; return !!(d && daysToDate(d) !== null && daysToDate(d) < 0); }
+function entryLive(r) { var p = entryPhase(r); return (p === 'open' || p === 'ballot-open') && !raceFinished(r); }
+function verifiedLine(r) { var v = r.lastVerified || r.verifiedAt; return v ? '<div class="srcline" style="margin-top:6px">資料核實：' + esc(String(v).slice(0, 10)) + '</div>' : ''; }
 function statusBadge(r) {
   var p = entryPhase(r);
   if (p === 'closed') return '<span class="badge b-closed">已截止</span>';
@@ -717,10 +730,16 @@ function field(k, v, raw) { if (!v) return ''; return '<div class="field ' + (FI
 
 var DIST_LABEL = { full: '全馬', half: '半馬', '10k': '10K', short: '短途・歡樂跑', ultra: '超馬・越野' };
 function cmtBoxHtml(key) {
+  var spec = (key === 'hakone-2027');
+  var lead = spec ? '支持哪一隊？留一句即可' : '參加過？留一句即可';
+  var chips = spec
+    ? '<button type="button" class="cmtchip" data-cmtchip="我支持" data-cmtkey="' + key + '">我支持…</button><button type="button" class="cmtchip" data-cmtchip="最難忘的一區是" data-cmtkey="' + key + '">最難忘的一區…</button><button type="button" class="cmtchip" data-cmtchip="今年看點是" data-cmtkey="' + key + '">今年看點…</button>'
+    : '<button type="button" class="cmtchip" data-cmtchip="最辛苦的是" data-cmtkey="' + key + '">最辛苦的是…</button><button type="button" class="cmtchip" data-cmtchip="大會安排" data-cmtkey="' + key + '">大會安排…</button><button type="button" class="cmtchip" data-cmtchip="下年會／不會再參加，因為" data-cmtkey="' + key + '">下年會否再參加…</button>';
+  var ph = spec ? '支持的隊伍、最難忘的一區、今年看點 — 一句即可' : '最辛苦的部分、安排如何、下年會否再參加 — 一句即可';
   return '<div class="cmtbox" id="cmt-' + key + '"><div class="cmt-title">留言</div>'
-    + '<div class="cmtform"><div class="cmt-lead">參加過？留一句即可</div>'
-    + '<div class="cmtchips"><button type="button" class="cmtchip" data-cmtchip="最辛苦的是" data-cmtkey="' + key + '">最辛苦的是…</button><button type="button" class="cmtchip" data-cmtchip="大會安排" data-cmtkey="' + key + '">大會安排…</button><button type="button" class="cmtchip" data-cmtchip="下年會／不會再參加，因為" data-cmtkey="' + key + '">下年會否再參加…</button></div>'
-    + '<textarea id="cmttext-' + key + '" maxlength="300" placeholder="最辛苦的部分、安排如何、下年會否再參加 — 一句即可"></textarea>'
+    + '<div class="cmtform"><div class="cmt-lead">' + lead + '</div>'
+    + '<div class="cmtchips">' + chips + '</div>'
+    + '<textarea id="cmttext-' + key + '" maxlength="300" placeholder="' + ph + '"></textarea>'
     + '<div class="rowin"><input id="cmtname-' + key + '" maxlength="30" placeholder="你的名字（不填則顯示「參加者」）"><button class="btn btn-red" data-cmtpost="' + key + '">留言</button><span class="cmt-msg" id="cmtmsg-' + key + '"></span></div>'
     + '<div class="rowin"><button type="button" class="btn btn-line" data-cmtrate="' + key + '">加評分／相（可選）▾</button></div>'
     + '<div class="cmtmore" id="cmtmore-' + key + '">'
@@ -823,7 +842,7 @@ function card(r) {
     + cmtBoxHtml(key)
     + '<div class="card-actions">'
     + '<button class="btn btn-line" data-detail="' + key + '">詳情</button>'
-    + '<button class="btn btn-ink" data-guide="' + key + '">報名</button>'
+    + '<button class="btn btn-ink" data-guide="' + key + '">' + (entryLive(r) ? '報名' : '報名詳情') + '</button>'
     + '<button class="btn btn-line" data-asktoggle="' + key + '">提問</button>'
     + '<button class="btn btn-line" data-cmttoggle="' + key + '">留言</button>'
     + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
@@ -870,19 +889,25 @@ function cardSlim(r) {
     + '</div>'
     + '<div class="card-actions">'
     + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
-    + (r.sourceUrl
-      ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '" style="text-decoration:none">去報名 ↗</a>'
+    + (entryLive(r) && r.sourceUrl
+      ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '" style="text-decoration:none">' + (entryPhase(r) === 'ballot-open' ? '去抽籤 ↗' : '去報名 ↗') + '</a>'
       : '<a class="btn btn-red" href="/race/' + key + '" style="text-decoration:none">看詳情</a>')
     + '</div>'
+    + verifiedLine(r)
     + '</div></div>';
 }
 
-function normQ(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+function normQ(s) { return String(s == null ? '' : s).toLowerCase().replace(/臺/g, '台').replace(/\\s+/g, ''); }
 function fuzzyHit(text, q) {
   var t = normQ(text), n = normQ(q);
   if (!n) return true;
   if (t.indexOf(n) >= 0) return true;
   if (n.length < 2) return false;
+  // English queries match on substrings / word parts only — loose
+  // subsequence matching made "Tokyo" hit unrelated races (Rothrock,
+  // New York). Subsequence matching stays for CJK names, where a
+  // two-character query must find its race inside a longer name.
+  if (/[a-z]/.test(n)) return false;
   var i = 0;
   for (var j = 0; j < t.length && i < n.length; j++) if (t[j] === n[i]) i++;
   return i === n.length;
@@ -893,6 +918,43 @@ function fuzzyRace(r, q) {
     || fuzzyHit(r.organiser || '', q)
     || fuzzyHit((REGION_ZH[r.region] || '') + ' ' + (SPORT_ZH[r.sport] || ''), q);
 }
+function suggestRace(q) {
+  var n = normQ(q);
+  if (!n || n.length < 2) return null;
+  var best = null, bestScore = 0;
+  RACES.forEach(function (r) {
+    [r.nameZh, r.nameEn].forEach(function (nm) {
+      if (!nm) return;
+      var t = normQ(nm);
+      var sc = 0, i = 0;
+      while (i < Math.min(n.length, t.length) && n.charAt(i) === t.charAt(i)) { sc++; i++; }
+      if (n.length >= 3 && t.indexOf(n.slice(0, 3)) >= 0) sc += 2;
+      if (sc > bestScore) { bestScore = sc; best = { name: nm, q: nm }; }
+    });
+  });
+  if (bestScore >= 2 || (bestScore >= 1 && !/[a-z]/.test(n) && n.length <= 3)) return best;
+  return null;
+}
+function syncUrl() {
+  if (!document.getElementById('grid')) return;
+  try {
+    var p = new URLSearchParams();
+    var lg = new URLSearchParams(location.search).get('lang');
+    if (lg) p.set('lang', lg);
+    if (MODE === 'all') p.set('mode', 'all');
+    if (F.sport) p.set('sport', F.sport);
+    if (F.region) p.set('region', F.region);
+    if (F.type) p.set('type', F.type);
+    if (F.month) p.set('month', F.month);
+    if (F.status) p.set('status', F.status);
+    if (F.method) p.set('method', F.method);
+    if (F.q) p.set('q', F.q);
+    var dk = Object.keys(F.dist).filter(function (k) { return F.dist[k]; });
+    if (dk.length) p.set('dist', dk.join(','));
+    var qs = p.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+  } catch (e) {}
+}
 function filtered() {
   var list = RACES.filter(function (r) {
     if (F.sport && r.sport !== F.sport) return false;
@@ -901,10 +963,12 @@ function filtered() {
     if (F.type && r.raceType !== F.type) return false;
     if (F.month && (!r.startDate || r.startDate.slice(0, 7) !== F.month)) return false;
     if (F.status) { if (raceStatus(r) !== F.status) return false; }
-    // A typed search is explicit intent: someone searching a race by name
-    // must find it even if its entry has closed, so the default
-    // hide-closed setting never swallows a search result.
-    else if (F.hideClosed && !F.q && r.entryStatus === 'closed') return false;
+    // Default visibility is by RACE DATE, not entry status: a race whose
+    // day has passed drops out of the default view, while an
+    // entry-closed-but-upcoming race (e.g. SCHKM) stays visible with its
+    // status badge. A typed search or an explicit status filter is
+    // explicit intent and overrides the default.
+    else if (F.hidePast && !F.q) { var endD = r.endDate || r.startDate; if (endD && daysToDate(endD) !== null && daysToDate(endD) < 0) return false; }
     if (F.method && r._method !== F.method) return false;
     if (F.q && !fuzzyRace(r, F.q)) return false;
     var dsel = Object.keys(F.dist).filter(function (k) { return F.dist[k]; });
@@ -916,13 +980,13 @@ function filtered() {
 }
 function filtersActive() {
   var dsel = Object.keys(F.dist).some(function (k) { return F.dist[k]; });
-  return !!(F.sport || F.leisure || F.region || F.type || F.month || F.status || F.method || F.q || dsel || !F.hideClosed);
+  return !!(F.sport || F.leisure || F.region || F.type || F.month || F.status || F.method || F.q || dsel || !F.hidePast);
 }
 function activeGroupCount() {
   var n = 0;
   if (F.sport) n++;
   if (Object.keys(F.dist).some(function (k) { return F.dist[k]; })) n++;
-  if (F.status || !F.hideClosed) n++;
+  if (F.status || !F.hidePast) n++;
   if (F.region) n++;
   if (F.type) n++;
   if (F.month) n++;
@@ -966,7 +1030,17 @@ function render(reset) {
   if (reset) shown = 0;
   shown = Math.min(list.length, shown + PAGE);
   document.getElementById('grid').innerHTML = list.slice(0, shown).map(cardSlim).join('');
-  document.getElementById('grid-empty').style.display = list.length ? 'none' : 'block';
+  var geEl = document.getElementById('grid-empty');
+  geEl.style.display = list.length ? 'none' : 'block';
+  if (!list.length) {
+    var sug = F.q ? suggestRace(F.q) : null;
+    geEl.innerHTML = sug
+      ? (EN ? 'No races found for &ldquo;' + esc(F.q) + '&rdquo;. Did you mean: <a href="#" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>?' : '找不到「' + esc(F.q) + '」的賽事。你是否想找：<a href="#" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>？')
+      : (EN ? 'No races match the current filters. Try widening them or clearing the filters.' : '沒有符合篩選的賽事，可嘗試放寬條件或者清除篩選。');
+    var sgEl = document.getElementById('ge-sug');
+    if (sgEl) sgEl.addEventListener('click', function (ev) { ev.preventDefault(); var se = document.getElementById('f-search'); if (se) se.value = sug.q; F.q = sug.q; applyFilter(false); });
+  }
+  syncUrl();
   document.getElementById('tb-count').textContent = '顯示 ' + list.length + ' / ' + RACES.length + ' 場';
   document.getElementById('tb-clear').style.display = filtersActive() ? 'block' : 'none';
   updateBadge();
@@ -1040,7 +1114,7 @@ function renderComments(key) {
   var list = document.getElementById('cmtlist-' + key);
   var d = CMT_DATA[key];
   if (!list || !d) return;
-  if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">尚無人留言 — 參加過這場？留第一句。</div>'; return; }
+  if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">' + (key === 'hakone-2027' ? '尚無人留言 — 支持哪一隊？留第一句。' : '尚無人留言 — 參加過這場？留第一句。') + '</div>'; return; }
   var avgHtml = (d.ratingCount && d.ratingAvg) ? '<div class="cmt-avg">參加者評分 <span class="stars">' + starsStr(Math.round(d.ratingAvg)) + '</span> ' + Number(d.ratingAvg).toFixed(1) + ' / 5（' + d.ratingCount + ' 個評分）</div>' : '';
   var aggHtml = '';
   if (d.subAvg) {
@@ -1246,7 +1320,7 @@ function bindCardButtons() {
     var ta = document.getElementById('cmttext-' + k);
     if (!ta) return;
     var starter = this.getAttribute('data-cmtchip');
-    var cur = ta.value.replace(/\s+$/, '');
+    var cur = ta.value.replace(/\\s+$/, '');
     ta.value = cur ? cur + ' ' + starter : starter;
     try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
   };
@@ -1335,7 +1409,7 @@ function showSticky(key) {
   var wantOn = !!(lst && lst.st === 'want');
   bar.innerHTML = '<span class="sb-name">' + esc(dispName(r)) + '</span>'
     + '<button class="btn btn-line" data-sb-want="' + esc(key) + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
-    + (r.sourceUrl ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(key) + '" style="text-decoration:none">去報名</a>' : '');
+    + (entryLive(r) && r.sourceUrl ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(key) + '" style="text-decoration:none">' + (entryPhase(r) === 'ballot-open' ? '去抽籤 ↗' : '去報名 ↗') + '</a>' : '');
   bar.classList.add('show');
   var wb2 = bar.querySelector('[data-sb-want]');
   if (wb2) wb2.onclick = function () {
@@ -1523,18 +1597,31 @@ function paintRaceDetail(host, key, r) {
 }
 
 /* ---------- zero-input default preview for 個人篩選 ---------- */
+function feeShort(r) {
+  var fx = fxLine(r).replace(/<[^>]+>/g, '');
+  if (fx) return fx;
+  var ms = String(r.feeNote || '').match(/HK\\$[\\d,]+/g);
+  if (ms && ms.length) {
+    var nums = ms.map(function (x) { return Number(x.replace(/[^0-9]/g, '')); }).filter(function (n) { return n > 0; });
+    if (nums.length) return (EN ? 'Entry fee from HK$' : '報名費 HK$') + Math.min.apply(null, nums).toLocaleString('en-US') + (EN ? '' : ' 起');
+  }
+  return '';
+}
 function renderDefaultPreview() {
   var wrap = document.getElementById('ai-default');
   var el = document.getElementById('def-list');
   if (!wrap || !el) return;
   var list = RACES.filter(function (r) {
-    return r.region === 'hong_kong' && r.entryStatus === 'open' && r.startDate && daysToDate(r.startDate) >= 0;
+    return r.region === 'hong_kong' && r.startDate && daysToDate(r.startDate) >= 0 && !raceFinished(r);
   }).slice(0, 5);
   if (!list.length) { wrap.style.display = 'none'; return; }
   el.innerHTML = list.map(function (r) {
-    return '<div class="first-row"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(r.venue) : '') + '</div></div>'
+    var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(r.venue) : '') + (feeShort(r) ? ' · ' + esc(feeShort(r)) : '') + (r.entryDeadline ? ' · ' + dlLabel(r) + ' ' + fmtMDW(r.entryDeadline) : '');
+    return '<div class="first-row"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + meta + '</div></div>'
       + statusBadge(r)
-      + (r.sourceUrl ? '<a class="btn btn-line lk" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方詳情 ↗</a>' : '')
+      + (entryLive(r) && r.sourceUrl
+        ? '<a class="btn btn-line lk" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方詳情 ↗</a>'
+        : '<a class="btn btn-line lk" href="/race/' + esc(r.sourceKey) + '" style="text-decoration:none">看詳情</a>')
       + '</div>';
   }).join('');
 }
@@ -1567,6 +1654,15 @@ function calcRun() {
   var head = goalName + '（' + distName + '・' + (sex === 'male' ? '男子' : '女子') + '）：' + fmtTime(goal) + '，即是平均 ' + fmtPace(goal / km) + '。';
   if (pb <= goal) out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + ' 已經快過門檻 ' + fmtTime(goal - pb) + ' — 達標了，恭喜！下一步：看看哪場認可賽事適合你再跑快一點。';
   else out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + '，還差 ' + fmtTime(pb - goal) + '，即是每公里要快約 ' + Math.round((pb - goal) / km) + ' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。';
+  if (target === 'schkm' && pb <= goal) {
+    var pbdEl = document.getElementById('calc-pb-date');
+    var pbds = pbdEl ? pbdEl.value : '';
+    if (!pbds) {
+      out.innerHTML = '<strong>' + esc(head) + '</strong><br>' + (EN ? 'Your PB ' + fmtTime(pb) + ' meets the standard on time — but Challenge Group times only count when run between 1 January 2025 and 31 August 2026. Enter the date of this PB to check.' : '你的 PB ' + fmtTime(pb) + ' 在時間上達到門檻 — 但挑戰組只計算 2025 年 1 月 1 日至 2026 年 8 月 31 日期間內做出的成績，請填寫 PB 日期核對。');
+    } else if (pbds < '2025-01-01' || pbds > '2026-08-31') {
+      out.innerHTML = '<strong>' + esc(head) + '</strong><br>' + (EN ? 'Your PB ' + fmtTime(pb) + ' meets the standard on time, but it was run on ' + pbds + ', outside the Challenge Group qualifying window (1 January 2025 to 31 August 2026) — under the official terms it does not count towards the 2027 Challenge Group.' : '你的 PB ' + fmtTime(pb) + ' 在時間上達到門檻，但 PB 日期（' + pbds + '）不在挑戰組指定期間（2025 年 1 月 1 日至 2026 年 8 月 31 日）之內，按官方條款不計入 2027 挑戰組達標。');
+    }
+  }
   var cbm = {};
   if (dist === 'marathon') cbm.marathon = pb; else if (dist === 'half') cbm.half = pb; else if (dist === '10k') cbm['10k'] = pb;
   calcBridgeOffer('calc-out', cbm);
@@ -2022,7 +2118,7 @@ function cdRow(r) {
   var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
   var d = daysTo(r.entryDeadline);
   return '<div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
-    + '<div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + dlLabel(r) + ' ' + esc(r.entryDeadline) + ' · 比賽日 ' + esc(r.startDate || '待公佈') + '</div><div style="margin-top:4px">' + dlChip(r) + '</div></div>'
+    + '<div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + dlLabel(r) + ' ' + fmtMDW(r.entryDeadline) + ' · 比賽日 ' + (r.startDate ? fmtMDW(r.startDate) : '待公佈') + '</div><div style="margin-top:4px">' + dlChip(r) + '</div></div>'
     + (d === 0
       ? '<div class="cd-days"><div class="n fd" style="color:var(--warn-text)">今日</div><div class="u">截止</div></div>'
       : '<div class="cd-days"><div class="n fd" style="color:' + (d <= 14 ? 'var(--warn-text)' : 'inherit') + '">' + d + '</div><div class="u">日後截止</div></div>')
@@ -2049,7 +2145,7 @@ function keyRow(r) {
   else if (n !== null && n > 0) days = '<div class="cd-days"><div class="n fd">' + n + '</div><div class="u">' + unit + '</div></div>';
   return '<div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + esc(r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
-    + '<div class="meta">' + esc(REGION_ZH[r.region] || r.region || '') + ' · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + '</div>'
+    + '<div class="meta">' + esc(REGION_ZH[r.region] || r.region || '') + ' · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (r.lastVerified ? ' · 資料核實：' + esc(r.lastVerified) : '') + '</div>'
     + '<div style="margin-top:4px">' + statusBadge(r) + ' ' + dlChip(r) + '</div></div>'
     + days
     + '</div></div>';
@@ -2057,7 +2153,7 @@ function keyRow(r) {
 function renderKeyRaces() {
   var el = document.getElementById('hub-key-list');
   if (!el) return;
-  var list = RACES.filter(function (r) { return r.keyRace; });
+  var list = RACES.filter(function (r) { return r.keyRace && !raceFinished(r); });
   function score(r) {
     var p = entryPhase(r);
     if (p === 'ballot-open') return 0;
@@ -2103,15 +2199,15 @@ var PB_DISTS = [
 ];
 function parseTimeText(t) {
   // Returns seconds or null. Accepts H:MM:SS / M:SS / X小時Y分 / Y分Z秒 / Y分鐘.
-  t = String(t || '').replace(/\s+/g, '');
-  var m = t.match(/(\d+):([0-5]?\d):([0-5]?\d)/);
+  t = String(t || '').replace(/\\s+/g, '');
+  var m = t.match(/(\\d+):([0-5]?\\d):([0-5]?\\d)/);
   if (m) return (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]);
-  m = t.match(/(\d+):([0-5]?\d)(?![\d:])/);
+  m = t.match(/(\\d+):([0-5]?\\d)(?![\\d:])/);
   if (m) return (+m[1]) * 60 + (+m[2]);
   var sec = 0, hit = false;
-  m = t.match(/(\d+(?:\.\d+)?)\s*(?:小時|個鐘)/); if (m) { sec += parseFloat(m[1]) * 3600; hit = true; }
-  m = t.match(/(\d+(?:\.\d+)?)\s*分(?:鐘)?/); if (m) { sec += parseFloat(m[1]) * 60; hit = true; }
-  m = t.match(/(\d+(?:\.\d+)?)\s*秒/); if (m) { sec += parseFloat(m[1]); hit = true; }
+  m = t.match(/(\\d+(?:\\.\\d+)?)\\s*(?:小時|個鐘)/); if (m) { sec += parseFloat(m[1]) * 3600; hit = true; }
+  m = t.match(/(\\d+(?:\\.\\d+)?)\\s*分(?:鐘)?/); if (m) { sec += parseFloat(m[1]) * 60; hit = true; }
+  m = t.match(/(\\d+(?:\\.\\d+)?)\\s*秒/); if (m) { sec += parseFloat(m[1]); hit = true; }
   return hit ? Math.round(sec) : null;
 }
 function parseLevelPBs(level) {
@@ -2119,12 +2215,12 @@ function parseLevelPBs(level) {
   // keyword and parse its time. Chunks without a distance keyword are
   // ignored (never guessed).
   var out = {};
-  var chunks = String(level || '').split(/[／\/、，,；;·•|]+/);
+  var chunks = String(level || '').split(/[／\\/、，,；;·•|]+/);
   chunks.forEach(function (c) {
     var dist = null;
-    if (/全馬|馬拉松|42/.test(c)) dist = 'marathon';
+    if (/10\\s*[kK公里]|十公里/.test(c)) dist = '10k';
+    else if (/全馬|馬拉松|42/.test(c)) dist = 'marathon';
     else if (/半馬|21/.test(c)) dist = 'half';
-    else if (/10\s*[kK公里]|十公里/.test(c)) dist = '10k';
     if (!dist || out[dist]) return;
     var sec = parseTimeText(c);
     if (sec && sec > 300 && sec < 30000) out[dist] = sec;
@@ -2141,7 +2237,9 @@ function pbAgeBandFromAge(age) {
 function gapRow(label, distZh, goal, pb, href) {
   var km = CALC_KM[distZh === '全馬' ? 'marathon' : (distZh === '半馬' ? 'half' : '10k')];
   var res;
-  if (pb <= goal) res = '<span style="color:var(--ok,#1a7f37);font-weight:800">已達標</span>（快 ' + fmtTime(goal - pb) + '）';
+  var isSchkm = label.indexOf('挑戰組') >= 0;
+  if (pb <= goal && isSchkm) res = '<span style="color:var(--ok,#1a7f37);font-weight:800">時間上已達標</span>（快 ' + fmtTime(goal - pb) + '；須於 2025 年 1 月 1 日至 2026 年 8 月 31 日期間內做出）';
+  else if (pb <= goal) res = '<span style="color:var(--ok,#1a7f37);font-weight:800">已達標</span>（快 ' + fmtTime(goal - pb) + '）';
   else res = '<span style="font-weight:800">還差 ' + fmtTime(pb - goal) + '</span>（每公里約快 ' + Math.round((pb - goal) / km) + ' 秒）';
   return '<div style="display:flex;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--border)">'
     + '<div style="flex:1;min-width:0"><div style="font-size:var(--fs-3)"><strong>' + esc(label) + '</strong></div>'
@@ -2713,6 +2811,9 @@ function fillProfileForm(p) {
   var ge = document.getElementById('p-goalexp');
   if (p.goal) { for (var i = 0; i < ge.options.length; i++) if (ge.options[i].value === p.goal) ge.selectedIndex = i; }
   document.getElementById('p-region').value = p.region || 'any';
+  var pa = document.getElementById('p-age'); if (pa) pa.value = p.age || '';
+  var pg = document.getElementById('p-gender'); if (pg) pg.value = p.gender || '';
+  var pm = document.getElementById('p-months'); if (pm) pm.value = p.months || '';
   document.getElementById('p-target').value = p.target || '';
   document.getElementById('p-shoe').value = p.shoe || '';
   document.getElementById('p-diet').value = p.diet || '';
@@ -2722,14 +2823,11 @@ function fillProfileForm(p) {
   setCoachUI();
 }
 function prefillMatchForm(p) {
-  if (p.age) document.getElementById('m-age').value = p.age;
-  if (p.gender) document.getElementById('m-gender').value = p.gender;
-  if (p.sport) document.getElementById('m-sport').value = p.sport;
-  if (p.region) document.getElementById('m-region').value = p.region;
-  if (p.level) document.getElementById('m-level').value = p.level;
-  if (p.goal) document.getElementById('m-goal').value = p.goal;
-  if (p.budget) document.getElementById('m-budget').value = p.budget;
-  if (p.months) document.getElementById('m-months').value = p.months;
+  // The standalone match form was consolidated into the profile form;
+  // this stays as a guarded no-op for any page still carrying m-* fields.
+  var set = function (id, v) { var el = document.getElementById(id); if (el && v) el.value = v; };
+  set('m-age', p.age); set('m-gender', p.gender); set('m-sport', p.sport); set('m-region', p.region);
+  set('m-level', p.level); set('m-goal', p.goal); set('m-budget', p.budget); set('m-months', p.months);
 }
 function refreshProfileUI() {
   var p = loadProfile();
@@ -2829,22 +2927,12 @@ function init(data) {
     for (var sj = 0; sj < schips.length; sj++) schips[sj].classList.remove('on');
     this.classList.add('on');
     F.status = this.getAttribute('data-status');
-    // keep the toggle honest: viewing 已截止 means they are not hidden
-    if (F.status === 'closed') {
-      F.hideClosed = false;
-      document.getElementById('tg-hideclosed').classList.remove('on');
-    }
     applyFilter(true);
   };
-  // hide-closed toggle (default on)
+  // hide-past toggle (default on): hides races whose day has passed
   document.getElementById('tg-hideclosed').addEventListener('click', function () {
-    F.hideClosed = !F.hideClosed;
-    this.classList.toggle('on', F.hideClosed);
-    // turning hiding back on while viewing 已截止 returns to 全部狀態
-    if (F.hideClosed && F.status === 'closed') {
-      F.status = '';
-      for (var sj = 0; sj < schips.length; sj++) schips[sj].classList.toggle('on', schips[sj].getAttribute('data-status') === '');
-    }
+    F.hidePast = !F.hidePast;
+    this.classList.toggle('on', F.hidePast);
     applyFilter(true);
   });
   }
@@ -2895,7 +2983,7 @@ function init(data) {
   document.getElementById('view-card').addEventListener('click', function () { track('view_compact_toggle'); setView('card'); });
   document.getElementById('view-compact').addEventListener('click', function () { track('view_compact_toggle'); setView('compact'); });
   document.getElementById('tb-clear').addEventListener('click', function () {
-    F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hideClosed: true, method: '', q: '' };
+    F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '' };
     var se = document.getElementById('f-search'); if (se) se.value = '';
     setModeUI('curated');
     document.getElementById('f-region').value = '';
@@ -2966,12 +3054,14 @@ function init(data) {
     // on the /schkm hub the calculator's centrepiece is the 挑戰組 standard
     if (document.body.getAttribute('data-page') === 'schkm') {
       var ct0 = document.getElementById('calc-target');
-      if (ct0) { ct0.value = 'schkm'; document.getElementById('calc-age-wrap').style.display = ''; }
+      if (ct0) { ct0.value = 'schkm'; document.getElementById('calc-age-wrap').style.display = ''; var pdw0 = document.getElementById('calc-pbdate-wrap'); if (pdw0) pdw0.style.display = ''; }
     }
     document.getElementById('calc-btn').addEventListener('click', calcRun);
     document.getElementById('calc-target').addEventListener('change', function () {
       document.getElementById('calc-age-wrap').style.display = this.value === 'schkm' ? '' : 'none';
       document.getElementById('calc-custom-wrap').style.display = this.value === 'custom' ? '' : 'none';
+      var pdw = document.getElementById('calc-pbdate-wrap');
+      if (pdw) pdw.style.display = this.value === 'schkm' ? '' : 'none';
     });
   }
   // predictor wiring
@@ -3054,8 +3144,9 @@ function init(data) {
     for (var u = 0; u < tabs.length; u++) tabs[u].classList.remove('on');
     this.classList.add('on');
     var name = this.getAttribute('data-tab');
-    ['match', 'chat', 'compare', 'checklist'].forEach(function (n) {
-      document.getElementById('tab-' + n).style.display = n === name ? 'block' : 'none';
+    ['chat', 'compare', 'checklist'].forEach(function (n) {
+      var tp = document.getElementById('tab-' + n);
+      if (tp) tp.style.display = n === name ? 'block' : 'none';
     });
   };
   wireAiButton('m-btn', 'm-answer', function () {
@@ -3097,7 +3188,7 @@ function init(data) {
   if (document.getElementById('profile-panel')) {
   document.getElementById('p-exp-pb').addEventListener('click', function () { markProfileStarted(); setExpMode('pb'); });
   document.getElementById('p-exp-new').addEventListener('click', function () { markProfileStarted(); setExpMode('new'); });
-  ['p-sport', 'p-budget', 'p-level', 'p-goalexp', 'p-region', 'p-target', 'p-shoe', 'p-diet'].forEach(function (id) {
+  ['p-sport', 'p-budget', 'p-level', 'p-goalexp', 'p-region', 'p-target', 'p-shoe', 'p-diet', 'p-age', 'p-gender', 'p-months'].forEach(function (id) {
     var el = document.getElementById(id);
     el.addEventListener('focus', markProfileStarted);
     el.addEventListener('input', markProfileStarted);
@@ -3128,7 +3219,9 @@ function init(data) {
       target: document.getElementById('p-target').value.trim(),
       shoe: document.getElementById('p-shoe').value.trim(),
       diet: document.getElementById('p-diet').value.trim(),
-      age: prev.age || '', gender: prev.gender || '', months: prev.months || '',
+      age: (document.getElementById('p-age') ? document.getElementById('p-age').value : (prev.age || '')),
+      gender: (document.getElementById('p-gender') ? document.getElementById('p-gender').value : (prev.gender || '')),
+      months: (document.getElementById('p-months') ? document.getElementById('p-months').value.trim() : (prev.months || '')),
       coach: P_COACH || '',
       coachArea: document.getElementById('p-coach-area') ? document.getElementById('p-coach-area').value.trim() : '',
       coachGoal: document.getElementById('p-coach-goal') ? document.getElementById('p-coach-goal').value.trim() : ''
@@ -3158,6 +3251,9 @@ function init(data) {
     document.getElementById('p-goalexp').selectedIndex = 0;
     document.getElementById('p-region').value = 'any';
     document.getElementById('p-target').value = '';
+    var pa2 = document.getElementById('p-age'); if (pa2) pa2.value = '';
+    var pg2 = document.getElementById('p-gender'); if (pg2) pg2.value = '';
+    var pm2 = document.getElementById('p-months'); if (pm2) pm2.value = '';
     document.getElementById('p-shoe').value = '';
     document.getElementById('p-diet').value = '';
     P_COACH = '';
@@ -3195,7 +3291,7 @@ function init(data) {
       var qp = new URLSearchParams(location.search);
       var applied = false;
       var qd = qp.get('dist');
-      if (qd && DIST_LABEL[qd]) { F.dist[qd] = true; applied = true; var dce = document.querySelector('#chips-dist [data-dist="' + qd + '"]'); if (dce) dce.classList.add('on'); }
+      if (qd) qd.split(',').forEach(function (one) { if (DIST_LABEL[one]) { F.dist[one] = true; applied = true; var dce = document.querySelector('#chips-dist [data-dist="' + one + '"]'); if (dce) dce.classList.add('on'); } });
       var qt = qp.get('type');
       if (qt) { F.type = qt; var fte = document.getElementById('f-type'); if (fte) fte.value = qt; applied = true; }
       var qr = qp.get('region');
@@ -3204,13 +3300,19 @@ function init(data) {
       if (qmn) { F.month = qmn; var fmn = document.getElementById('f-month'); if (fmn) fmn.value = qmn; applied = true; }
       var qq = qp.get('q');
       if (qq) { F.q = qq; var fqe = document.getElementById('f-search'); if (fqe) fqe.value = qq; applied = true; }
+      var qsp = qp.get('sport');
+      if (qsp) { F.sport = qsp; applied = true; var csp = document.querySelectorAll('#chips .chip'); for (var csi = 0; csi < csp.length; csi++) csp[csi].classList.toggle('on', csp[csi].getAttribute('data-sport') === qsp); }
+      var qst = qp.get('status');
+      if (qst) { F.status = qst; applied = true; var sst = document.querySelectorAll('#chips-status .chip'); for (var ssi = 0; ssi < sst.length; ssi++) sst[ssi].classList.toggle('on', sst[ssi].getAttribute('data-status') === qst); }
+      var qmt = qp.get('method');
+      if (qmt) { F.method = qmt; var fme = document.getElementById('f-method'); if (fme) fme.value = qmt; applied = true; }
       if (qp.get('mode') === 'all') applied = true;
       if (applied) {
         setModeUI('all');
         // A deep link (finder, tiles, region chips, "see all") names a
         // specific scope — show everything in it, including closed races,
         // rather than the open-only default view.
-        if (F.hideClosed) { F.hideClosed = false; var hce = document.getElementById('tg-hideclosed'); if (hce) hce.classList.remove('on'); }
+        if (F.hidePast) { F.hidePast = false; var hce = document.getElementById('tg-hideclosed'); if (hce) hce.classList.remove('on'); }
       }
     } catch (e) {}
   }
@@ -3553,6 +3655,7 @@ function calcPanel(lang) {
         <div class="fitem"><label>Your PB (h / m / s)</label><div class="timerow"><input id="calc-pb-h" type="number" min="0" max="99" placeholder="h"><input id="calc-pb-m" type="number" min="0" max="59" placeholder="m"><input id="calc-pb-s" type="number" min="0" max="59" placeholder="s"></div></div>
         <div class="fitem" id="calc-custom-wrap" style="display:none"><label>Custom target (h / m / s)</label><div class="timerow"><input id="calc-t-h" type="number" min="0" max="99" placeholder="h"><input id="calc-t-m" type="number" min="0" max="59" placeholder="m"><input id="calc-t-s" type="number" min="0" max="59" placeholder="s"></div></div>
       </div>
+      <div class="fgrid" id="calc-pbdate-wrap" style="margin-top:10px;display:none"><div class="fitem"><label>Date of this PB (checks the Challenge Group qualifying window)</label><input id="calc-pb-date" type="date"></div></div>
       <div style="margin-top:12px"><button type="button" class="btn btn-red" id="calc-btn">Calculate the gap</button></div>
       <div class="answer" id="calc-out" style="display:none"></div>
       <p class="p-note">The Top 100 thresholds are the entry thresholds compiled by the Hong Kong long-distance Top 100 list (source: hktop100.run). SCHKM Challenge Group standards come from the Standard Chartered Hong Kong Marathon 2027 Terms &amp; Conditions: the time must be run at an event recognised by the organiser / World Athletics / AIMS, as a personal finish (net) time, between 1 January 2025 and 31 August 2026; the half-marathon Challenge Group has its own time-limit conversion — the official terms prevail.</p>
@@ -3572,6 +3675,7 @@ const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:
         <div class="fitem"><label>你的 PB（時／分／秒）</label><div class="timerow"><input id="calc-pb-h" type="number" min="0" max="99" placeholder="時"><input id="calc-pb-m" type="number" min="0" max="59" placeholder="分"><input id="calc-pb-s" type="number" min="0" max="59" placeholder="秒"></div></div>
         <div class="fitem" id="calc-custom-wrap" style="display:none"><label>自訂目標（時／分／秒）</label><div class="timerow"><input id="calc-t-h" type="number" min="0" max="99" placeholder="時"><input id="calc-t-m" type="number" min="0" max="59" placeholder="分"><input id="calc-t-s" type="number" min="0" max="59" placeholder="秒"></div></div>
       </div>
+      <div class="fgrid" id="calc-pbdate-wrap" style="margin-top:10px;display:none"><div class="fitem"><label>這次 PB 的日期（核對挑戰組指定期間）</label><input id="calc-pb-date" type="date"></div></div>
       <div style="margin-top:12px"><button type="button" class="btn btn-red" id="calc-btn">計算差多少</button></div>
       <div class="answer" id="calc-out" style="display:none"></div>
       <p class="p-note">百傑門檻是民間整理「香港長跑百傑」的入榜門檻（來源：hktop100.run）。渣馬挑戰組達標時間來自《渣打香港馬拉松 2027 條款及細則》：要在 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，於大會／世界田聯／AIMS 認可賽事以個人完成時間（Net Time）做到；半馬挑戰組另有比賽時限換算安排，一切以官方條款為準。</p>
@@ -4141,7 +4245,26 @@ const EN_SUBS = [
   ["id=\"calc-bridge-go\">存入履歷</button>", "id=\"calc-bridge-go\">Save to profile</button>"],
   ["id=\"calc-bridge-no\">不用了</button>", "id=\"calc-bridge-no\">Not now</button>"],
   ["以下時間由計算機帶入 — 核對後按儲存即可。", "The times below were carried over from the calculator — check them, then save."],
-  ["下一步：<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">看你的個人推薦 →</a>", "Next step: <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">See your personal recommendations →</a>"]
+  ["下一步：<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">看你的個人推薦 →</a>", "Next step: <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">See your personal recommendations →</a>"],
+  ["function fmtMDW(dstr) { var t = new Date(dstr + 'T12:00:00'); return fmtDateYMD(dstr) + '（' + WD[t.getDay()] + '）'; }",
+   "function fmtMDW(dstr) { var t = new Date(dstr + 'T12:00:00'); return fmtDateYMD(dstr) + ' (' + WD[t.getDay()] + ')'; }"],
+  ["資料核實：", "Data verified: "],
+  ["'去抽籤 ↗'", "'Enter the ballot ↗'"],
+  ["'去報名 ↗'", "'Enter now ↗'"],
+  ["'報名詳情'", "'Entry details'"],
+  [" · 比賽日 ", " · Race day "],
+  ["時間上已達標", "Meets the standard on time"],
+  ["；須於 2025 年 1 月 1 日至 2026 年 8 月 31 日期間內做出）", "; must be run between 1 Jan 2025 and 31 Aug 2026)"],
+  ["支持哪一隊？留一句即可", "Which team are you backing? Leave a line"],
+  ["尚無人留言 — 支持哪一隊？留第一句。", "No comments yet — which team are you backing? Leave the first line."],
+  ['data-cmtchip="我支持"', 'data-cmtchip="I support"'],
+  [">我支持…</button>", ">I support…</button>"],
+  ['data-cmtchip="最難忘的一區是"', 'data-cmtchip="The most memorable leg was"'],
+  [">最難忘的一區…</button>", ">Most memorable leg…</button>"],
+  ['data-cmtchip="今年看點是"', 'data-cmtchip="The highlight this year is"'],
+  [">今年看點…</button>", ">The highlight this year…</button>"],
+  ["支持的隊伍、最難忘的一區、今年看點 — 一句即可", "Your team, the most memorable leg, the highlight of the year — one line is enough"],
+
 ];
 
 function buildScript(lang) {

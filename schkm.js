@@ -36,7 +36,14 @@ function courseSection() {
   const W = 720, H = 216, padL = 36, padR = 10, padT = 18, padB = 26;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   let lo = Math.min.apply(null, prof.map(p => p.ele)), hi = Math.max.apply(null, prof.map(p => p.ele));
-  const yMin = Math.floor((lo - 4) / 10) * 10, yMax = Math.ceil((hi + 4) / 10) * 10;
+  let yMin = Math.floor((lo - 4) / 10) * 10;
+  const yMax = Math.ceil((hi + 4) / 10) * 10;
+  // The terrain model cannot read the Western Harbour Crossing's road
+  // deck; the organiser's published lowest point there is about -30 m.
+  // The chart extends its axis to carry that official marker, so the
+  // chart and the segment notes can never tell two different stories.
+  const whcSpan = (COURSE.spans || []).find(sp => sp.type === 'tunnel' && sp.name.indexOf('西區海底隧道') >= 0);
+  if (whcSpan) yMin = Math.min(yMin, -40);
   const X = km => padL + (km / totalKm) * plotW;
   const Y = ele => padT + ((yMax - ele) / (yMax - yMin)) * plotH;
   let svg = '';
@@ -66,6 +73,12 @@ function courseSection() {
     svg += '<circle cx="' + X(E.max.km).toFixed(1) + '" cy="' + Y(E.max.eleM).toFixed(1) + '" r="3.2" fill="var(--brand)"/>';
     svg += '<text x="' + X(E.max.km).toFixed(1) + '" y="' + (Y(E.max.eleM) - 7).toFixed(1) + '" font-size="10.5" font-weight="700" fill="var(--brand-text)" text-anchor="middle">最高點 ≈ ' + Math.round(E.max.eleM) + ' 米</text>';
   }
+  if (whcSpan) {
+    const wx = (X(whcSpan.kmFrom) + X(whcSpan.kmTo)) / 2;
+    svg += '<line x1="' + X(whcSpan.kmFrom).toFixed(1) + '" y1="' + Y(-30).toFixed(1) + '" x2="' + X(whcSpan.kmTo).toFixed(1) + '" y2="' + Y(-30).toFixed(1) + '" stroke="var(--warn-text)" stroke-width="1.2" stroke-dasharray="4 3"/>';
+    svg += '<circle cx="' + wx.toFixed(1) + '" cy="' + Y(-30).toFixed(1) + '" r="3.2" fill="var(--warn-text)"/>';
+    svg += '<text x="' + wx.toFixed(1) + '" y="' + (Y(-30) + 14).toFixed(1) + '" font-size="10.5" font-weight="700" fill="var(--warn-text)" text-anchor="middle">西隧路面最低點（大會公布）≈ −30 米</text>';
+  }
   const chart = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="渣馬全馬賽道高低剖面圖">' + svg + '</svg>';
 
   const fmtSigned = v => (v > 0 ? '+' : '') + v;
@@ -91,7 +104,7 @@ function courseSection() {
       </div>
       ${chart}
       ${segRows}
-      <p class="srcline">路線：2026 年版（運輸署官方通告）；高低：開放地形數據估算。</p>
+      <p class="srcline">路線：2026 年版（運輸署官方通告）；高低：開放地形數據估算，橋隧路面未能由地形數據量度 — 西隧最低點以大會公布約 −30 米標示。</p>
     </div>
   </section>`;
 }

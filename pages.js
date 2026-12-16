@@ -133,7 +133,7 @@ const TOOLBAR = `  <div class="toolbar" id="toolbar">
       <button class="chip" data-status="open">報名中</button>
       <button class="chip" data-status="tbc">尚未開報・未公布</button>
       <button class="chip" data-status="closed">已截止</button>
-      <button class="toggle on" id="tg-hideclosed">隱藏已截止</button>
+      <button class="toggle on" id="tg-hideclosed">隱藏已完結賽事</button>
     </div>
     <div class="toggles">
       <button class="toggle" id="tg-leisure">只看休閒跑</button>
@@ -155,7 +155,7 @@ const SEC_RACES = `  <section class="sec" id="sec-races">
   </section>`;
 const SEC_COUNTDOWN = `  <section class="sec" id="sec-countdown">
     <div class="sec-head"><h2>截止倒數</h2><span class="line"></span></div>
-    <p class="sec-sub">最緊急的排在前面。</p>
+    <p class="sec-sub">最緊急的排在前面。截止日期為主辦單位當地日期，確實時間以官方公佈為準。</p>
     <div class="cd-list" id="cd-list"></div>
     <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入你的行事曆，每場截止前 7 日與前 1 日都會提醒你。</p></div>
   </section>`;
@@ -163,7 +163,7 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
     <div class="sec-head"><h2>個人篩選</h2><span class="line"></span></div>
     <p class="sec-sub">對照資格與預算，幫你篩選真正能參加的賽事。</p>
     <div class="panel" id="ai-default" style="margin-bottom:14px">
-      <p style="font-size:14.5px"><strong>未填資料也可看</strong> — 接下來幾場香港賽事，日子最近、還能報名。</p>
+      <p style="font-size:14.5px"><strong>未填資料也可看</strong> — 接下來幾場香港賽事，按日子排列。</p>
       <div class="first-list" id="def-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
     </div>
     <div class="panel" id="profile-panel" style="margin-bottom:14px">
@@ -174,11 +174,11 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
           <button class="btn btn-line" id="p-edit">修改資料</button>
           <button class="btn btn-line" id="p-clear">清除資料</button>
         </div>
-        <p class="p-note">資料只存在你的裝置，不會賣給任何人。</p>
+        <p class="p-note">未登入時，資料只存在你的裝置；登入後會同步到你的帳戶，方便在其他裝置使用。我們不會出售你的資料。</p>
       </div>
       <div id="p-form-wrap">
         <p style="font-size:14.5px"><strong>建立你的個人檔案</strong> — 填幾項基本資料，即刻幫你選；已記錄，下次不用再填。</p>
-        <p class="p-note" style="margin:6px 0 14px">不用開戶口、不用留電郵。資料只存在你的裝置，不會賣給任何人。</p>
+        <p class="p-note" style="margin:6px 0 14px">不用開戶口、不用留電郵。未登入時，資料只存在你的裝置；登入後會同步到你的帳戶。我們不會出售你的資料。</p>
         <div class="fgrid">
           <div class="fitem"><label>想玩的運動</label><select id="p-sport"><option value="any">不限</option></select></div>
           <div class="fitem"><label>預算（報名費上限）</label><input id="p-budget" placeholder="例如：HK$500 以內"><div class="note">不填當不限；只推介預算內的賽事。</div></div>
@@ -201,6 +201,9 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
         <div id="p-more" style="display:none">
           <div class="fgrid" style="margin-top:10px">
             <div class="fitem"><label>地區偏好（選填）</label><select id="p-region"><option value="any">不限</option></select></div>
+            <div class="fitem"><label>年齡（選填）</label><input id="p-age" type="number" min="3" max="100" placeholder="例如：28"></div>
+            <div class="fitem"><label>性別（選填）</label><select id="p-gender"><option value="">不便透露</option><option value="female">女</option><option value="male">男</option></select></div>
+            <div class="fitem"><label>想參加的月份（選填）</label><input id="p-months" placeholder="例如：2027 年 1 至 3 月"></div>
             <div class="fitem"><label>目標賽事（選填）</label><input id="p-target" placeholder="例如：渣打馬拉松 2027"></div>
             <div class="fitem"><label>鞋碼（選填）</label><input id="p-shoe" placeholder="例如：US 9／UK 8／27cm"></div>
             <div class="fitem"><label>飲食／恢復習慣（選填）</label><input id="p-diet" placeholder="例如：食齋／賽後鍾意拉筋按摩"></div>
@@ -213,7 +216,7 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
                 <div class="fitem"><label>目標是什麼？</label><input id="p-coach-goal" placeholder="例如：完成第一個半馬／10K 入 50 分"></div>
               </div>
             </div>
-            <div class="note">資料只存在你的裝置。</div>
+            <div class="note">未登入時只存在你的裝置；登入後會同步到你的帳戶。</div>
           </div>
         </div>
         <div style="margin-top:14px"><button class="btn btn-red" id="p-btn">即刻幫我選</button></div>
@@ -223,29 +226,12 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
     </div>
     <div class="panel">
       <div class="tabs">
-        <button class="tab on" data-tab="match">個人篩選</button>
-        <button class="tab" data-tab="chat">問賽事</button>
+        <button class="tab on" data-tab="chat">問賽事</button>
         <button class="tab" data-tab="compare">比較賽事</button>
         <button class="tab" data-tab="checklist">賽前清單</button>
       </div>
 
-      <div id="tab-match">
-        <div class="fgrid">
-          <div class="fitem"><label>年齡</label><input id="m-age" type="number" min="3" max="100" placeholder="例如：28"></div>
-          <div class="fitem"><label>性別</label><select id="m-gender"><option value="male">男</option><option value="female">女</option></select></div>
-          <div class="fitem"><label>想玩的運動</label><select id="m-sport"><option value="any">不限</option></select></div>
-          <div class="fitem"><label>地區</label><select id="m-region"><option value="any">不限</option></select></div>
-          <div class="fitem"><label>PB／水平</label><input id="m-level" placeholder="例如：10K 55 分鐘／游水初學"></div>
-          <div class="fitem"><label>目標</label><input id="m-goal" placeholder="例如：第一次跑全馬，想 sub 4"></div>
-          <div class="fitem"><label>預算（報名費上限）</label><input id="m-budget" placeholder="例如：HK$500 以內"><div class="note">只推介預算內的賽事。</div></div>
-          <div class="fitem"><label>想參加的月份</label><input id="m-months" placeholder="例如：2027 年 1 至 3 月"></div>
-        </div>
-        <div style="margin-top:14px"><button class="btn btn-red" id="m-btn">幫我篩選</button></div>
-        <p class="p-note">資料只記在這部裝置；不想保留，可在上面個人檔案清除。</p>
-        <div class="answer" id="m-answer"></div>
-      </div>
-
-      <div id="tab-chat" style="display:none">
+      <div id="tab-chat">
         <p style="color:var(--dim);font-size:13.5px;margin-bottom:10px">怎樣問都可以。例如：「我想 3 月去日本跑半馬」</p>
         <textarea id="chat-q" placeholder="我想…"></textarea>
         <div style="margin-top:10px"><button class="btn btn-red" id="chat-btn">提問</button></div>
@@ -339,7 +325,7 @@ const HUB_CD = `  <section class="sec" id="sec-hub-cd" style="margin-top:26px">
 `;
 const HUB_KEY = `  <section class="sec" id="sec-hub-key" style="margin-top:26px">
     <div class="sec-head"><h2>重點海外賽事</h2><span class="line"></span><a class="btn btn-line" href="/races?mode=all" style="text-decoration:none">看全部 →</a></div>
-    <p class="sec-sub">香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；每場的核實日期見賽事卡。</p>
+    <p class="sec-sub">香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；已核實的賽事會在卡上標示核實日期。</p>
     <div class="cd-list" id="hub-key-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>
 `;
@@ -449,7 +435,7 @@ const PAGES_EN_SUBS = [
   ["熱門海外賽事：抽籤、開報、截止，一眼看清。", "Top overseas races — ballots, opening dates and deadlines at a glance."],
   ["看海外賽事 →", "See overseas races →"],
   ["<h2>重點海外賽事</h2>", "<h2>Key overseas races</h2>"],
-  ["香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；每場的核實日期見賽事卡。", "The overseas marathons Hong Kong runners enter most — ballot, opening and deadline dates at a glance; each race card shows its last-verified date."],
+  ["香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；已核實的賽事會在卡上標示核實日期。", "The overseas marathons Hong Kong runners enter most — ballot, opening and deadline dates at a glance; verified races show their last-verified date on the card."],
   ["<h2>搵海外賽事</h2>", "<h2>Find an overseas race</h2>"],
   ["用月份、目的地與距離，找你想跑的一場。", "Find your race by month, destination and distance."],
   ["<label>月份</label>", "<label>Month</label>"],
@@ -518,7 +504,7 @@ const PAGES_EN_SUBS = [
   [">報名中</button>", ">Entries open</button>"],
   [">尚未開報・未公布</button>", ">Not yet open · Unconfirmed</button>"],
   [">已截止</button>", ">Closed</button>"],
-  [">隱藏已截止</button>", ">Hide closed</button>"],
+  [">隱藏已完結賽事</button>", ">Hide finished races</button>"],
   [">只看休閒跑</button>", ">Leisure runs only</button>"],
   ["<option value=\"\">全部地區</option>", "<option value=\"\">All regions</option>"],
   ["<option value=\"\">全部類型</option>", "<option value=\"\">All types</option>"],
@@ -539,19 +525,19 @@ const PAGES_EN_SUBS = [
   [">顯示更多</button>", ">Show more</button>"],
   // countdown section
   ["<h2>截止倒數</h2>", "<h2>Deadline countdown</h2>"],
-  ["最緊急的排在前面。", "Most urgent first."],
+  ["最緊急的排在前面。截止日期為主辦單位當地日期，確實時間以官方公佈為準。", "Most urgent first. Deadlines are the organiser's local date; exact times are as officially announced."],
   ["訂閱截止日曆（全部賽事）</a>", "Subscribe to the deadline calendar (all races)</a>"],
   ["下載 .ics 加入你的行事曆，每場截止前 7 日與前 1 日都會提醒你。", "Add the .ics file to your calendar app — every deadline gets a reminder 7 days and 1 day before."],
   // race finder (SEC_AI)
   ["<h2>個人篩選</h2>", "<h2>Race Finder</h2>"],
   ["對照資格與預算，幫你篩選真正能參加的賽事。", "Matched against eligibility and budget — races you can actually enter."],
-  ["<strong>未填資料也可看</strong> — 接下來幾場香港賽事，日子最近、還能報名。", "<strong>No details needed</strong> — upcoming Hong Kong races, soonest first, entries still open."],
+  ["<strong>未填資料也可看</strong> — 接下來幾場香港賽事，按日子排列。", "<strong>No details needed</strong> — the next Hong Kong races, soonest first."],
   [">重新選擇</button>", ">Pick again</button>"],
   [">修改資料</button>", ">Edit details</button>"],
   [">清除資料</button>", ">Clear data</button>"],
-  ["資料只存在你的裝置，不會賣給任何人。", "Your details stay on this device and are never sold to anyone."],
+  ["未登入時，資料只存在你的裝置；登入後會同步到你的帳戶，方便在其他裝置使用。我們不會出售你的資料。", "Signed out, your details stay on this device only; once you log in they sync to your account for use on other devices. We never sell your data."],
   ["<strong>建立你的個人檔案</strong> — 填幾項基本資料，即刻幫你選；已記錄，下次不用再填。", "<strong>Build your profile</strong> — a few basics and we pick for you right away; saved here, so next time there is nothing to fill in."],
-  ["不用開戶口、不用留電郵。資料只存在你的裝置，不會賣給任何人。", "No account, no email needed. Your details stay on this device and are never sold to anyone."],
+  ["不用開戶口、不用留電郵。未登入時，資料只存在你的裝置；登入後會同步到你的帳戶。我們不會出售你的資料。", "No account, no email needed. Signed out, your details stay on this device only; once you log in they sync to your account. We never sell your data."],
   ["<label>想玩的運動</label>", "<label>Sport</label>"],
   ["<option value=\"any\">不限</option>", "<option value=\"any\">Any</option>"],
   ["<label>預算（報名費上限）</label>", "<label>Budget (entry fee cap)</label>"],
@@ -581,7 +567,7 @@ const PAGES_EN_SUBS = [
   ["placeholder=\"例如：港島東／沙田／觀塘\"", "placeholder=\"e.g. Hong Kong Island East / Sha Tin / Kwun Tong\""],
   ["<label>目標是什麼？</label>", "<label>What is your goal?</label>"],
   ["placeholder=\"例如：完成第一個半馬／10K 入 50 分\"", "placeholder=\"e.g. finish my first half marathon / 10K under 50 min\""],
-  ["資料只存在你的裝置。", "Stored only on this device."],
+  ["未登入時只存在你的裝置；登入後會同步到你的帳戶。", "Signed out, stored only on this device; once you log in, synced to your account."],
   [">即刻幫我選</button>", ">Pick for me</button>"],
   [">個人篩選</button>", ">Race Finder</button>"],
   [">問賽事</button>", ">Ask about races</button>"],
@@ -682,7 +668,12 @@ const PAGES_EN_SUBS = [
   ["不用開戶口、不用留電郵。", "No account, no email needed. "],
   ["href=\"/races?q=接力\"", "href=\"/races?q=relay\""],
   // shared
-  ["載入中…", "Loading…"]
+  ["載入中…", "Loading…"],
+  ["<label>年齡（選填）</label>", "<label>Age (optional)</label>"],
+  ["<label>性別（選填）</label>", "<label>Gender (optional)</label>"],
+  ["<option value=\"\">不便透露</option>", "<option value=\"\">Prefer not to say</option>"],
+  ["<label>想參加的月份（選填）</label>", "<label>Months you want to race (optional)</label>"],
+
 ];
 const PAGES_EN_REGEX = [
   [/<option value="track">[^<]*<\/option>/, '<option value="track">Track</option>']
