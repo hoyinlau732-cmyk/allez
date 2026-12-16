@@ -386,6 +386,14 @@ function consentText(cfg, en) {
     ? 'By submitting you agree that the organiser (' + orgName(cfg, en) + ') may use the details you provide to process this entry and contact you by phone, WhatsApp and email; ALLEZ will pass your details and any uploaded file directly to the organiser and will not keep them for any other purpose; uploaded files are deleted within 7 days after delivery. Fees are collected directly by the organiser — ALLEZ handles no payment; payment arrangements follow the organiser\u2019s instructions.'
     : '提交即表示你同意：主辦方（' + orgName(cfg, en) + '）可使用你填寫的資料處理本次報名，並以電話、WhatsApp 及電郵與你聯絡；ALLEZ 會把你填寫的資料及上載文件直接轉交主辦方，轉交後不會保留作其他用途，上載文件將於交付後 7 天內刪除。付款由主辦方直接收取，ALLEZ 不經手任何款項；付款安排以主辦方的指示為準。';
 }
+/* Step indicator shared by the form and confirmation pages. The
+   middle step is the organiser's own confirmation — the delivery
+   states the entrant can look up — so the three steps describe the
+   real flow, not a review screen the form does not have. */
+function stepsHtml(en, active) {
+  const steps = en ? ['Fill in the form', 'Organiser confirms', 'Done'] : ['填寫表格', '主辦方確認', '完成'];
+  return '<div class="ef-steps">' + steps.map((s, i) => (i ? '<span class="ef-arrow">→</span>' : '') + '<span class="ef-step' + (i === active ? ' on' : (i < active ? ' done' : '')) + '">' + (i + 1) + '. ' + esc(s) + '</span>').join('') + '</div>';
+}
 function fmtDT(ts) {
   try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ts)); }
   catch (e) { return new Date(ts).toISOString(); }
@@ -430,11 +438,14 @@ function formScript(cfg, en) {
   s.push('var EF_KEY = ' + JSON.stringify(cfg.key) + ';');
   s.push('var EF_EN = ' + (en ? 'true' : 'false') + ';');
   s.push('var EF_HASFILE = ' + (cfg.fields.paymentProof ? 'true' : 'false') + ';');
+  s.push('var EF_LABEL = ' + JSON.stringify(en ? ('Submit entry — ' + evtName(cfg, true)) : ('提交報名 — ' + evtName(cfg, false))) + ';');
   s.push('(function () {');
   s.push('var form = document.getElementById("ef-form"); if (!form) return;');
   s.push('var btn = document.getElementById("ef-submit");');
   s.push('var out = document.getElementById("ef-out");');
-  s.push('function showErr(m) { out.style.display = "block"; out.textContent = m; btn.disabled = false; btn.textContent = EF_EN ? "Submit entry" : "提交報名"; }');
+  s.push('var catSel = document.getElementById("ef-category"); var sumCat = document.getElementById("ef-sum-cat");');
+  s.push('if (catSel && sumCat) { var updCat = function () { sumCat.textContent = catSel.value || "—"; }; catSel.addEventListener("change", updCat); updCat(); }');
+  s.push('function showErr(m) { out.style.display = "block"; out.textContent = m; btn.disabled = false; btn.textContent = EF_LABEL; }');
   s.push('function prepFile(file, cb) {');
   s.push('  var okT = ["image/jpeg", "image/png", "image/webp"];');
   s.push('  if (okT.indexOf(file.type) < 0) { cb({ error: EF_EN ? "The payment record must be a JPG, PNG or WebP image." : "付款紀錄須為 JPG、PNG 或 WebP 圖片。" }); return; }');
@@ -495,7 +506,11 @@ function formPage(lang, key, user) {
     const defs = fieldDefs(cfg);
     const grid = defs.filter(d => d.type !== 'textarea');
     const areas = defs.filter(d => d.type === 'textarea');
-    let form = '<div class="panel"><p style="font-size:14.5px">' + L('在此填表報名，資料會直接交予主辦方（' + esc(org) + '）。', 'Enter here — your details go directly to the organiser (' + esc(org) + ').') + '</p>'
+    const sumBar = '<div class="ef-sumbar"><span><span class="k">' + L('賽事', 'Event') + '</span>' + esc(evt) + '</span>'
+      + (dateTxt ? '<span><span class="k">' + L('日期', 'Date') + '</span>' + esc(dateTxt) + '</span>' : '')
+      + ((cfg.categories || []).length ? '<span><span class="k">' + L('組別', 'Category') + '</span><span id="ef-sum-cat">—</span></span>' : '')
+      + '<span><span class="k">' + L('費用', 'Fee') + '</span>' + L('由主辦方公布及收取', 'Set and collected by the organiser') + '</span></div>';
+    let form = '<div class="panel">' + sumBar + '<p style="font-size:14.5px">' + L('在此填表報名，資料會直接交予主辦方（' + esc(org) + '）。', 'Enter here — your details go directly to the organiser (' + esc(org) + ').') + '</p>'
       + '<p style="font-size:13.5px;color:var(--dim);margin-top:6px">' + esc(feesLine(cfg, en)) + '</p>'
       + '<form id="ef-form" method="post" enctype="multipart/form-data" style="margin-top:14px">'
       + '<input type="hidden" name="lang" value="' + (en ? 'en' : 'zh') + '">'
@@ -507,13 +522,13 @@ function formPage(lang, key, user) {
     form += '<div style="display:none" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>'
       + '<label style="display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin-top:16px;cursor:pointer"><input type="checkbox" name="consent" value="1" required style="width:18px;height:18px;flex:none;margin-top:2px"><span>' + esc(consentText(cfg, en)) + '</span></label>';
     if (cfg.termsUrl) form += '<p style="font-size:13px;margin-top:8px"><a href="' + esc(cfg.termsUrl) + '" target="_blank" rel="noopener">' + L('主辦方的個人資料收集條款', 'The organiser\u2019s personal data collection terms') + '</a></p>';
-    form += '<div style="margin-top:16px"><button type="submit" class="btn btn-red" id="ef-submit">' + L('提交報名', 'Submit entry') + '</button></div>'
+    form += '<div style="margin-top:16px"><button type="submit" class="btn btn-red" id="ef-submit">' + L('提交報名 — ' + evt, 'Submit entry — ' + evt) + '</button></div>'
       + '<div class="answer" id="ef-out" style="display:none"></div>'
       + '</form></div>';
     inner = form + formScript(cfg, en);
   }
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + esc(evt) + ' — ' + L('報名', 'Entry') + '</h2><span class="line"></span></div>'
-    + '<p class="sec-sub">' + esc(org) + (dateTxt ? ' · ' + esc(dateTxt) : '') + '</p>' + inner + '</section>';
+    + '<p class="sec-sub">' + esc(org) + (dateTxt ? ' · ' + esc(dateTxt) : '') + '</p>' + stepsHtml(en, 0) + inner + '</section>';
   const html = shell.page({
     title: 'ALLEZ — ' + evt + L('報名', ' — Entry'),
     page: 'entry', active: '', lang: en ? 'en' : 'zh', body: body,
@@ -553,7 +568,7 @@ function confirmationPage(lang, key, token) {
     contactBtn = '<a class="btn btn-red" href="mailto:' + esc(cfg.contact.email) + '" style="text-decoration:none">' + L('電郵聯絡主辦方', 'Email the organiser') + '</a>';
   }
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + L('已收到你的報名', 'Entry received') + '</h2><span class="line"></span></div>'
-    + '<p class="sec-sub">' + esc(evt) + ' · ' + esc(org) + '</p>'
+    + '<p class="sec-sub">' + esc(evt) + ' · ' + esc(org) + '</p>' + stepsHtml(en, 2)
     + '<div class="panel"><p style="font-size:15px"><strong>' + L('報名已直接交予主辦方。', 'Your entry has gone directly to the organiser.') + '</strong></p>'
     + '<div class="fgrid" style="margin-top:12px">' + rowsHtml + '</div>'
     + (s.hadFile ? '<p class="p-note" style="margin-top:10px">' + L('你上載的文件會於交付主辦方後 7 天內刪除。', 'Your uploaded file will be deleted within 7 days after delivery to the organiser.') + '</p>' : '')

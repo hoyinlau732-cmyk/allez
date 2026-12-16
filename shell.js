@@ -405,6 +405,20 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .lifecycle { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
   .lifecycle .lc-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
   .docs-list { margin: 6px 0 2px; padding-left: 18px; font-size: 13px; color: var(--ink2); line-height: 1.65; }
+  .elig-item { display: flex; gap: 8px; font-size: 13.5px; line-height: 1.6; padding: 3px 0; }
+  .elig-k { flex: 0 0 auto; min-width: 62px; font-weight: 700; }
+  .elig-mark { font-weight: 800; flex: none; }
+  .elig-ok { color: var(--ok-text); }
+  .elig-short { color: var(--warn-text); }
+  .elig-na { color: var(--dim); }
+  .elig-note { color: var(--dim); font-size: 12.5px; }
+  .ef-steps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .ef-step { font-size: 13px; font-weight: 800; color: var(--dim); border: 1px solid var(--border-strong); border-radius: 999px; padding: 4px 12px; background: var(--surface); }
+  .ef-step.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .ef-step.done { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-bg); }
+  .ef-arrow { color: var(--dim); font-weight: 800; }
+  .ef-sumbar { position: sticky; top: 8px; z-index: 5; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: 13.5px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  .ef-sumbar .k { color: var(--dim); font-weight: 700; margin-right: 5px; }
   .pp-sec { margin-top: 10px; }
   .pp-title { font-weight: 700; font-size: 13.5px; margin-bottom: 4px; }
   .pp-row { display: flex; gap: 8px; font-size: 13px; color: var(--ink2); line-height: 1.6; padding: 2px 0; }
@@ -902,6 +916,7 @@ function card(r) {
     + lifecycleHtml(r)
     + docsHtml(r)
     + preraceHtml(r)
+    + eligHtml(r)
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
     + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問問這場比賽（例如：外國人能報名嗎？）"><button class="btn btn-red" data-ask="' + key + '">提問</button></div><div class="askans" id="askans-' + key + '"></div></div>'
     + cmtBoxHtml(key)
@@ -1387,6 +1402,106 @@ function preraceHtml(r) {
   }).join('');
   var src = EN ? (p.sourcesLineEn || p.sourcesLine || '') : (p.sourcesLine || '');
   return '<div class="lifecycle"><div class="lc-title">' + (EN ? 'Pre-race pack' : '賽前資訊') + (p.edition ? ' · ' + esc(p.edition) : '') + '</div>' + body + (src ? '<div class="lc-note">' + esc(src) + '</div>' : '') + '</div>';
+}
+/* ---------- entry-requirements checklist （報名資格清單） ----------
+   Rendered on the detail page before the entry actions, only for
+   races whose requirements are verified and stored. Structured
+   member checks (PB vs standard, age band) exist for the QUAL_STD
+   qualifying races plus two flat standards taken from verified
+   stored notes (Seoul's certified-record rule, Tokyo's semi-elite
+   times); every other verified requirement is listed as text with
+   no member judgement. Marks appear only for signed-in members —
+   guests see the plain checklist and the profile prompt. */
+var ELIG_FLAT = {
+  'seoul-marathon-2027': { sec: 17999, zh: '全馬認證成績須為 4:59:59 或以內（主辦單位會核實成績證明）', en: 'A certified marathon record of 4:59:59 or faster is required (the organiser verifies the certificate)' },
+  'tokyo-marathon-2027': { secM: 8520, secW: 10200, zh: '半菁英組（RUN as ONE）達標時間：男子 2:22:00／女子 2:50:00（槍聲時間）', en: 'Semi-elite (RUN as ONE) standard: men 2:22:00 / women 2:50:00 (gun time)' }
+};
+function eligNums(s) { var out = [], cur = ''; var t = String(s || ''); for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); if (c >= 48 && c <= 57) cur += t[i]; else if (cur) { out.push(Number(cur)); cur = ''; } } if (cur) out.push(Number(cur)); return out; }
+function eligAgeAtRace(p, r) {
+  var yr = r.startDate ? Number(String(r.startDate).slice(0, 4)) : 0;
+  if (!yr) return 0;
+  if (p.birthYear) return yr - p.birthYear;
+  if (p.age) return p.age + (yr - new Date().getFullYear());
+  return 0;
+}
+function eligMark(st) {
+  if (st === 'ok') return '<span class="elig-mark elig-ok">' + (EN ? '✓ Meets it' : '✓ 符合') + '</span>';
+  if (st === 'short') return '<span class="elig-mark elig-short">' + (EN ? 'Not yet' : '尚欠') + '</span>';
+  return '<span class="elig-mark elig-na">' + (EN ? 'Not in profile' : '未填') + '</span>';
+}
+function eligHtml(r) {
+  var q = QUAL_STD[r.sourceKey];
+  var flat = ELIG_FLAT[r.sourceKey];
+  var docs = EN ? (r.docsListEn || r.docsList) : r.docsList;
+  if (!q && !flat && !(docs && docs.length) && !r.qualifyNote) return '';
+  var p = {}; try { p = loadProfile() || {}; } catch (e) {}
+  var isMember = (typeof MEMBER !== 'undefined' && !!MEMBER);
+  var sex = p.gender || (p.pb && p.pb.sex) || '';
+  var pb = (p.pb && p.pb.marathon) || 0;
+  var items = [];
+  var em = (EN && r.entryMethodEn) ? r.entryMethodEn : r.entryMethod;
+  if (em) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'How to enter' : '報名方式') + '</span><span>' + esc(em) + '</span></div>');
+  // structured standard row
+  var stdLabel = '', stdSec = 0, stdMiss = '', subOnly = false;
+  if (q) {
+    stdLabel = (EN ? q.en : q.zh) + (EN ? ' qualifying standard' : '達標時間');
+    subOnly = !!q.subOnly;
+    if (!sex) stdMiss = EN ? 'gender' : '性別';
+    else {
+      var idx = sex === 'male' ? 1 : 2;
+      var row = null, rowLabel = '';
+      if (q.byBirthYear) {
+        var by = p.birthYear || (p.age ? (new Date().getFullYear() - p.age) : 0);
+        if (!by) stdMiss = EN ? 'birth year' : '出生年份';
+        else for (var bi = 0; bi < q.ages.length; bi++) {
+          var bn = eligNums(q.ages[bi][0]);
+          var bMatch = (bn.length === 2 && by >= bn[0] && by <= bn[1]) || (bn.length === 1 && bi === q.ages.length - 1 && by <= bn[0]) || (bn.length === 1 && bi === 0 && by >= bn[0]);
+          if (bMatch) { row = q.ages[bi]; rowLabel = (EN ? (q.agesZh ? q.ages[bi][0] : q.ages[bi][0]) : ((q.agesZh && q.agesZh[bi]) ? q.agesZh[bi][0] : q.ages[bi][0])); break; }
+        }
+      } else {
+        var age = eligAgeAtRace(p, r);
+        if (!age) stdMiss = EN ? 'birth year' : '出生年份';
+        else for (var ai = 0; ai < q.ages.length; ai++) {
+          var an = eligNums(q.ages[ai][0]);
+          var aMatch = (an.length === 2 && age >= an[0] && age <= an[1]) || (an.length === 1 && age >= an[0]);
+          if (aMatch) { row = q.ages[ai]; rowLabel = q.ages[ai][0]; break; }
+        }
+      }
+      if (row) { stdSec = row[idx]; stdLabel += '（' + rowLabel + (EN ? (sex === 'male' ? ', men' : ', women') : (sex === 'male' ? '，男子' : '，女子')) + '）'; }
+      else if (!stdMiss) stdMiss = EN ? 'age group' : '年齡組別';
+    }
+  } else if (flat) {
+    stdLabel = EN ? flat.en : flat.zh;
+    if (flat.sec) stdSec = flat.sec;
+    else if (!sex) stdMiss = EN ? 'gender' : '性別';
+    else stdSec = sex === 'male' ? flat.secM : flat.secW;
+  }
+  if (stdLabel) {
+    var right = esc(stdLabel) + (stdSec ? '：' + fmtTime(stdSec) : '');
+    if (isMember) {
+      if (stdMiss) right += '<br>' + eligMark('na') + ' <span class="elig-note">' + (EN ? 'Your profile has no ' + stdMiss + ' yet, so this cannot be checked.' : '個人檔案未填' + stdMiss + '，未能對照。') + '</span>';
+      else if (stdSec && !pb) right += '<br>' + eligMark('na') + ' <span class="elig-note">' + (EN ? 'No marathon PB in your profile yet.' : '個人檔案未填全馬 PB，未能對照。') + '</span>';
+      else if (stdSec) {
+        var meets = subOnly ? (pb < stdSec) : (pb <= stdSec);
+        if (meets) right += '<br>' + eligMark('ok') + ' <span class="elig-note">' + (EN ? 'Your PB ' + fmtTime(pb) : '你的 PB ' + fmtTime(pb)) + '</span>';
+        else right += '<br>' + eligMark('short') + ' <span class="elig-note">' + (EN ? 'Your PB ' + fmtTime(pb) + ' — ' + fmtTime(pb - stdSec) + ' to go' : '你的 PB ' + fmtTime(pb) + '，尚欠 ' + fmtTime(pb - stdSec)) + '</span>';
+        if (q && q.cutoff && pb) {
+          var cutSec = stdSec - q.cutoff;
+          if (pb <= stdSec && pb > cutSec) right += '<br><span class="elig-note">' + (EN ? 'Note: the published 2027 acceptance cut-off was ' + fmtTime(cutSec) + ' — against that line you are ' + fmtTime(pb - cutSec) + ' short.' : '留意：2027 年實際取錄門檻為 ' + fmtTime(cutSec) + '，以此計尚欠 ' + fmtTime(pb - cutSec) + '。') + '</span>';
+          else if (pb <= cutSec) right += '<br><span class="elig-note">' + (EN ? 'That also clears the published 2027 acceptance cut-off (' + fmtTime(cutSec) + ').' : '亦已達到 2027 年實際取錄門檻（' + fmtTime(cutSec) + '）。') + '</span>';
+        }
+      }
+    }
+    items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + right + '</span></div>');
+  }
+  if (!q && !flat && r.qualifyNote) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + esc(r.qualifyNote) + '</span></div>');
+  if (docs && docs.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Documents' : '所需文件') + '</span><span>' + docs.map(function (d) { return esc(d); }).join('<br>') + '</span></div>');
+  var dlParts = [];
+  if (r.ballotOpenDate) dlParts.push((EN ? 'Ballot ' : '抽籤 ') + fmtMDW(r.ballotOpenDate) + (r.ballotCloseDate ? ' – ' + fmtMDW(r.ballotCloseDate) : ''));
+  if (r.entryDeadline) dlParts.push((EN ? 'Deadline ' : '截止 ') + fmtMDW(r.entryDeadline));
+  if (dlParts.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Key dates' : '關鍵日期') + '</span><span>' + dlParts.join(' · ') + '</span></div>');
+  if (!isMember) items.push('<div class="elig-note" style="margin-top:6px">' + (EN ? 'Sign in and complete your profile to see each standard checked against your PB and age group. ' : '登入並填寫個人檔案，即可逐項對照你的 PB 與年齡組別是否符合。') + '<a href="/account?next=' + encodeURIComponent('/race/' + r.sourceKey) + '" style="color:var(--accent);font-weight:700">' + (EN ? 'Sign in / Register' : '登入／登記') + '</a></div>');
+  return '<div class="lifecycle"><div class="lc-title">' + (EN ? 'Entry requirements' : '報名資格清單') + '</div>' + items.join('') + '</div>';
 }
 function lifecycleHtml(r) {
   if (!r.ballotOpenDate && !r.ballotResultDate) return '';
@@ -3289,6 +3404,7 @@ function memberBoot() {
       mergeServerState(d);
       renderMine();
       renderPbGap();
+      renderRaceDetail();
       try { refreshProfileUI(); } catch (e) {}
     }
     setMember(d);
