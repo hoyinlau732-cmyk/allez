@@ -226,7 +226,7 @@ function handleReminderPost(body, req) {
     email: email, raceKey: raceKey,
     raceName: race.nameZh || race.nameEn || '',
     entryDeadline: race.entryDeadline || null,
-    source: ['want', 'outbound', 'openings', 'lifecycle'].includes(String(body.source)) ? String(body.source) : 'want',
+    source: ['want', 'outbound', 'openings', 'lifecycle', 'next'].includes(String(body.source)) ? String(body.source) : 'want',
     ts: now
   };
   if (stages) signup.stages = stages;

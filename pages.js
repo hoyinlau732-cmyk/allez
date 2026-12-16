@@ -109,6 +109,12 @@ const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href=
       <button id="tb-toggle" aria-expanded="false"><span id="tb-toggle-label">展開</span><span id="tb-chev">▾</span><span class="tb-badge" id="tb-badge"></span></button>
       <button class="tb-clear" id="tb-clear">✕ 清除篩選</button>
     </div>
+    <div class="chips" id="sorttabs" style="margin-top:10px">
+      <span class="tb-label">排序</span>
+      <button type="button" class="chip on" data-sort="deadline">最快截止</button>
+      <button type="button" class="chip" data-sort="date">最早比賽</button>
+      <button type="button" class="chip" data-sort="fee">費用最低</button>
+    </div>
     <div id="filter-body">
     <div class="searchrow"><input id="f-search" type="search" placeholder="搜尋賽事名、地點、主辦" autocomplete="off"></div>
     <div class="chips" id="chips-quick">
@@ -493,6 +499,10 @@ const PAGES_EN_SUBS = [
   ["<span class=\"bar\"></span>篩選</span>", "<span class=\"bar\"></span>Filters</span>"],
   ["<span id=\"tb-toggle-label\">展開</span>", "<span id=\"tb-toggle-label\">Expand</span>"],
   ["✕ 清除篩選", "✕ Clear filters"],
+  ["<span class=\"tb-label\">排序</span>", "<span class=\"tb-label\">Sort</span>"],
+  [">最快截止</button>", ">Earliest deadline</button>"],
+  [">最早比賽</button>", ">Earliest race day</button>"],
+  [">費用最低</button>", ">Lowest fee</button>"],
   ["placeholder=\"搜尋賽事名、地點、主辦\"", "placeholder=\"Search race name, venue, organiser\""],
   ["<span class=\"tb-label\">熱門</span>", "<span class=\"tb-label\">Popular</span>"],
   [">半馬</button>", ">Half marathon</button>"],

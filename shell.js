@@ -566,6 +566,36 @@ function fxLine(r) {
   if (!parts.length) return '';
   return '<span class="fx">\u6e2f\u5e63\u7d04 ' + parts.slice(0, 6).join(' / ') + '\uff08\u4f30\u7b97\uff09</span>';
 }
+/* Lowest stated entry fee converted to HKD, for the 費用最低 sort.
+   Parses the same stored feeNote the card renders (plus HK$ amounts);
+   returns null when no amount can be read — those races sort last. */
+function feeHkd(r) {
+  var f = String((EN && r.feeNoteEn) ? r.feeNoteEn : (r.feeNote || ''));
+  if (!f) return null;
+  var vals = [];
+  function grab(re, code) {
+    var mm; re.lastIndex = 0;
+    while ((mm = re.exec(f))) { var amt = parseFloat(String(mm[1]).split(',').join('')); if (amt > 0) vals.push(code === 'HKD' ? amt : amt * (FX[code] || 0)); }
+  }
+  grab(/(?:HK[$]|港幣)\\s?([0-9,]+(?:[.][0-9]+)?)/g, 'HKD');
+  grab(/US[$]\\s?([0-9,]+(?:[.][0-9]+)?)/g, 'USD'); grab(/(?:^|[^A-Za-z])USD\\s?([0-9,]+)/g, 'USD');
+  grab(/€\\s?([0-9,]+(?:[.,][0-9]+)?)/g, 'EUR'); grab(/(?:^|[^A-Za-z])EUR\\s?([0-9,]+)/g, 'EUR');
+  grab(/NT[$]\\s?([0-9,]+)/g, 'TWD'); grab(/(?:^|[^A-Za-z])TWD\\s?([0-9,]+)/g, 'TWD');
+  grab(/JP¥\\s?([0-9,]+)/g, 'JPY'); grab(/(?:^|[^A-Za-z])JPY\\s?([0-9,]+)/g, 'JPY');
+  if (r.region === 'japan') grab(/(?:^|[^A-Za-z0-9])¥\\s?([0-9,]+)/g, 'JPY');
+  grab(/(?:^|[^A-Za-z])KRW\\s?([0-9,]+)/g, 'KRW');
+  grab(/£\\s?([0-9,]+(?:[.,][0-9]+)?)/g, 'GBP'); grab(/(?:^|[^A-Za-z])GBP\\s?([0-9,]+)/g, 'GBP');
+  grab(/A[$]\\s?([0-9,]+(?:[.][0-9]+)?)/g, 'AUD'); grab(/(?:^|[^A-Za-z])AUD\\s?([0-9,]+)/g, 'AUD');
+  grab(/(?:^|[^A-Za-z])RM\\s?([0-9,]+)/g, 'MYR'); grab(/(?:^|[^A-Za-z])THB\\s?([0-9,]+)/g, 'THB'); grab(/฿\\s?([0-9,]+)/g, 'THB');
+  grab(/(?:^|[^A-Za-z])CNY\\s?([0-9,]+)/g, 'CNY'); grab(/(?:^|[^A-Za-z])RMB\\s?([0-9,]+)/g, 'CNY');
+  grab(/(?:^|[^A-Za-z])SGD\\s?([0-9,]+)/g, 'SGD'); grab(/(?:^|[^A-Za-z])CAD\\s?([0-9,]+)/g, 'CAD'); grab(/(?:^|[^A-Za-z])CHF\\s?([0-9,]+)/g, 'CHF');
+  if (r.region === 'taiwan') grab(/([0-9,]+)\\s?元/g, 'TWD');
+  if (r.region === 'china') grab(/([0-9,]+)\\s?元/g, 'CNY');
+  if (r.region === 'hong_kong') grab(/([0-9,]+)\\s?元/g, 'HKD');
+  vals = vals.filter(function (v) { return v > 0; });
+  return vals.length ? Math.min.apply(null, vals) : null;
+}
+function feeHkdOf(r) { if (r._feeHkd === undefined) r._feeHkd = feeHkd(r); return r._feeHkd; }
 function feeText(r) { return (EN && r.feeNoteEn) ? r.feeNoteEn : (r.feeNote || ''); }
 /* English venue names for the key races (proper-noun translations of
    the stored venue text). Filled only in the EN build; other races keep
@@ -595,7 +625,7 @@ function fmtPace(secPerKm) {
   if (s === 60) { m += 1; s = 0; }
   return m + ':' + ('0' + s).slice(-2) + ' /公里';
 }
-var F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '', relay: false };
+var F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '', relay: false, sort: 'deadline' };
 var DATA_CHECKED = '';
 // Default list mode: 'curated' shows the editorial 精選 (see isCurated).
 // Any active filter, or the 全部賽事 toggle, switches to the full
@@ -839,6 +869,7 @@ function card(r) {
   var prompt = '';
   if (entOn && dd !== null && dd < 0) prompt = '<div class="promptline"><span>這場已經結束 — 感覺如何？</span><button class="btn btn-ink" data-cmttoggle="' + key + '">留一句</button></div>';
   else if (wantOn && r.entryDeadline && daysTo(r.entryDeadline) !== null && daysTo(r.entryDeadline) >= 0 && !reminderDone(r.sourceKey)) prompt = reminderBox(key, 'want');
+  else if (notifyPhase(r)) prompt = notifyBlockHtml(key);
   return '<div class="card" id="card-' + key + '">' + db + '<div class="card-main">'
     + '<h3>' + esc(dispName(r)) + '</h3>'
     + (r.nameEn && r.nameZh ? '<div class="en">' + esc(r.nameEn) + '</div>' : '')
@@ -926,7 +957,9 @@ function cardSlim(r) {
     + (entryLive(r) && r.sourceUrl
       ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '" style="text-decoration:none">' + (entryPhase(r) === 'ballot-open' ? '去抽籤 ↗' : '去報名 ↗') + '</a>'
       : '<a class="btn btn-red" href="/race/' + key + '" style="text-decoration:none">看詳情</a>')
+    + (notifyPhase(r) ? notifyBtnHtml(key) : '')
     + '</div>'
+    + (notifyPhase(r) ? notifySlotHtml(key) : '')
     + verifiedLine(r)
     + '</div></div>';
 }
@@ -988,6 +1021,7 @@ function syncUrl() {
     if (F.month) p.set('month', F.month);
     if (F.status) p.set('status', F.status);
     if (F.method) p.set('method', F.method);
+    if (F.sort && F.sort !== 'deadline') p.set('sort', F.sort);
     if (F.q) p.set('q', F.q);
     var dk = Object.keys(F.dist).filter(function (k) { return F.dist[k]; });
     if (dk.length) p.set('dist', dk.join(','));
@@ -1016,8 +1050,21 @@ function filtered() {
     if (dsel.length && !r._dist.some(function (bk) { return F.dist[bk]; })) return false;
     return true;
   });
-  if (MODE === 'curated' && !filtersActive()) return list.filter(isCurated);
-  return list;
+  if (MODE === 'curated' && !filtersActive()) return sortRaces(list.filter(isCurated));
+  return sortRaces(list);
+}
+/* The three sort tabs state their trade-off in their labels: earliest
+   deadline first (the default — missing a deadline is the costliest
+   error), earliest race day, or lowest stated fee. Sorting never
+   changes which races are shown, only their order. */
+function sortRaces(list) {
+  var mode = F.sort || 'deadline';
+  var arr = list.slice();
+  function dlKey(r) { return r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null) || '9999-99'; }
+  if (mode === 'date') arr.sort(function (a, b) { return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')); });
+  else if (mode === 'fee') arr.sort(function (a, b) { var fa = feeHkdOf(a), fb = feeHkdOf(b); if (fa === null && fb === null) return 0; if (fa === null) return 1; if (fb === null) return -1; return fa - fb; });
+  else arr.sort(function (a, b) { return dlKey(a).localeCompare(dlKey(b)); });
+  return arr;
 }
 function filtersActive() {
   var dsel = Object.keys(F.dist).some(function (k) { return F.dist[k]; });
@@ -1106,6 +1153,17 @@ function render(reset, appendMore) {
       : (EN ? 'No races match the current filters. Try widening them or clearing the filters.' : '沒有符合篩選的賽事，可嘗試放寬條件或者清除篩選。');
     var sgEl = document.getElementById('ge-sug');
     if (sgEl) sgEl.addEventListener('click', function (ev) { ev.preventDefault(); var se = document.getElementById('f-search'); if (se) se.value = sug.q; F.q = sug.q; applyFilter(false); });
+    // Zero results is a dead end at the moment of strongest intent:
+    // when the closest match is a closed / unannounced race, offer the
+    // next-edition notify right here instead of losing the visitor.
+    if (sug) {
+      var sugRace = null;
+      for (var sri = 0; sri < RACES.length; sri++) { if (RACES[sri].nameZh === sug.name || RACES[sri].nameEn === sug.name) { sugRace = RACES[sri]; break; } }
+      if (sugRace && notifyPhase(sugRace)) {
+        geEl.innerHTML += '<div style="margin-top:12px;max-width:520px">' + notifyBlockHtml(esc(sugRace.sourceKey)) + '</div>';
+        bindNotifyButtons();
+      }
+    }
   }
   syncUrl();
   document.getElementById('tb-count').textContent = '顯示 ' + list.length + ' / ' + RACES.length + ' 場';
@@ -1543,6 +1601,7 @@ function bindCardButtons() {
   };
   bindReminderButtons();
   bindLifecycleButtons();
+  bindNotifyButtons();
   lazyStars();
 }
 
@@ -2629,6 +2688,52 @@ function bindOpenings() {
     if (sb) sb.onclick = function () { submitOpeningReminder(this.getAttribute('data-opensend')); };
   };
 }
+/* ---------- next-edition notify: the tracking button placed at the
+   two highest-intent dead ends — a race whose entries are closed or
+   not yet announced, and the /races zero-results state. One tap opens
+   the shared reminder form (email prefilled); the signup reuses the
+   reminder store with source 'next', done-marker key+':next'. */
+function notifyPhase(r) { var p = entryPhase(r); return (p === 'closed' || p === 'unannounced') && !raceFinished(r); }
+function notifyBtnHtml(key) {
+  if (reminderDone(key + ':next')) return '<span class="badge b-ok">' + (EN ? '✓ Next-edition alerts on' : '✓ 已登記下屆通知') + '</span>';
+  return '<button type="button" class="btn btn-line" data-notify="' + key + '">' + (EN ? 'Notify me' : '下屆開報通知我') + '</button>';
+}
+function notifySlotHtml(key) { return '<div class="notify-form" id="notifyform-' + key + '" style="display:none"></div>'; }
+function notifyBlockHtml(key) {
+  if (reminderDone(key + ':next')) return '<div class="remindbox"><div class="rt">' + (EN ? 'Signed up — once email reminders launch, we will email you when the next edition opens for entries.' : '已登記 — 電郵提醒開通後，下屆開報時會以電郵通知你。') + '</div></div>';
+  return '<div class="remindbox"><div class="rt">' + (EN ? 'Not open for entries right now. Leave your email — email reminders are in preparation; once live, we will email you when the next edition opens.' : '這場暫時未能報名。留低 email 登記 — 電郵提醒功能準備中，開通後會在下屆開報時提你。') + '</div>'
+    + '<div class="rowin"><button type="button" class="btn btn-red" data-notify="' + key + '">' + (EN ? 'Notify me' : '下屆開報通知我') + '</button></div>'
+    + notifySlotHtml(key) + '</div>';
+}
+function submitNotify(key) {
+  var emailEl = document.getElementById('notifyemail-' + key);
+  var msg = document.getElementById('notifymsg-' + key);
+  var email = emailEl ? emailEl.value.trim() : '';
+  if (!emailOk(email)) { if (msg) msg.textContent = EN ? 'That email format looks wrong — please check it.' : '電郵格式不正確，請再檢查。'; return; }
+  post('/api/reminders', { email: email, raceKey: key, source: 'next' }).then(function (d) {
+    if (d && d.error) { if (msg) msg.textContent = d.error; return; }
+    remEmailSet(email);
+    try { var done = JSON.parse(localStorage.getItem('allez-reminders') || '[]'); if (done.indexOf(key + ':next') < 0) done.push(key + ':next'); localStorage.setItem('allez-reminders', JSON.stringify(done)); } catch (e) {}
+    track('reminder_signup', key);
+    render(false); renderMine(); renderRaceDetail();
+  }).catch(function () { if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
+}
+function bindNotifyButtons() {
+  var bs = document.querySelectorAll('[data-notify]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () {
+    var key = this.getAttribute('data-notify');
+    var box = document.getElementById('notifyform-' + key);
+    if (!box) return;
+    if (box.style.display !== 'none') { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    box.innerHTML = '<div class="rowin" style="margin-top:8px"><input type="email" id="notifyemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
+      + '<button type="button" class="btn btn-red" data-notifysend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
+      + '<div class="rmsg" id="notifymsg-' + key + '"></div>';
+    remEmailPrefill('notifyemail-' + key);
+    var sb = box.querySelector('[data-notifysend]');
+    if (sb) sb.onclick = function () { submitNotify(this.getAttribute('data-notifysend')); };
+  };
+}
 function renderOpenings() {
   var host = document.getElementById('openings-list');
   if (!host) return;
@@ -3426,6 +3531,14 @@ function init(data) {
     F.sport = this.getAttribute('data-sport');
     applyFilter(true);
   };
+  // sort tabs (single-select): the labels state the trade-off
+  var sotabs = document.querySelectorAll('#sorttabs .chip');
+  for (var soi2 = 0; soi2 < sotabs.length; soi2++) sotabs[soi2].onclick = function () {
+    for (var soj = 0; soj < sotabs.length; soj++) sotabs[soj].classList.remove('on');
+    this.classList.add('on');
+    F.sort = this.getAttribute('data-sort');
+    render(true);
+  };
   // leisure toggle
   document.getElementById('tg-leisure').addEventListener('click', function () {
     F.leisure = !F.leisure;
@@ -3501,7 +3614,9 @@ function init(data) {
   document.getElementById('view-card').addEventListener('click', function () { track('view_compact_toggle'); setView('card'); });
   document.getElementById('view-compact').addEventListener('click', function () { track('view_compact_toggle'); setView('compact'); });
   document.getElementById('tb-clear').addEventListener('click', function () {
-    F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '', relay: false };
+    F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '', relay: false, sort: 'deadline' };
+    var sts = document.querySelectorAll('#sorttabs .chip');
+    for (var sti = 0; sti < sts.length; sti++) sts[sti].classList.toggle('on', sts[sti].getAttribute('data-sort') === 'deadline');
     var rq = document.querySelector('[data-quick="relay"]'); if (rq) rq.classList.remove('on');
     var se = document.getElementById('f-search'); if (se) se.value = '';
     setModeUI('curated');
@@ -3829,6 +3944,8 @@ function init(data) {
       if (qst) { F.status = qst; applied = true; var sst = document.querySelectorAll('#chips-status .chip'); for (var ssi = 0; ssi < sst.length; ssi++) sst[ssi].classList.toggle('on', sst[ssi].getAttribute('data-status') === qst); }
       var qmt = qp.get('method');
       if (qmt) { F.method = qmt; var fme = document.getElementById('f-method'); if (fme) fme.value = qmt; applied = true; }
+      var qso = qp.get('sort');
+      if (qso && ['deadline', 'date', 'fee'].indexOf(qso) >= 0) { F.sort = qso; var sso = document.querySelectorAll('#sorttabs .chip'); for (var soi = 0; soi < sso.length; soi++) sso[soi].classList.toggle('on', sso[soi].getAttribute('data-sort') === qso); }
       if (qp.get('mode') === 'all') applied = true;
       if (applied) {
         setModeUI('all');
