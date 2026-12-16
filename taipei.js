@@ -243,7 +243,7 @@ function buildBody() {
 ${intlSection()}
   <section class="sec" id="sec-taipei-course">
     <div class="sec-head"><h2>賽道看點</h2><span class="line"></span></div>
-    <p class="sec-sub">25 公里之後先係真章。</p>
+    <p class="sec-sub">25 公里之後才是真正的考驗。</p>
     <div class="panel">
       <p style="font-size:var(--fs-3);margin:0">台北馬前段穿過市中心，之後上環東高架，約 27 公里在南港折返，再沿基隆河河濱回到台北田徑場。去年女子冠軍 Mulu 賽後親口點名：約 25 公里一段的起伏最難跑。高架路段加折返，正正落在全馬的體力臨界點上，去年男女子組的差距都是在這一段之後拉開 — 今年看比賽，留意 25 公里到折返點這一段就夠。</p>
     </div>
@@ -277,6 +277,7 @@ const EN_SUMMARY = `
     <p class="sec-sub">Sunday, 20 December 2026 · World Athletics Gold Label · Taipei City Hall Plaza start, Taipei Stadium finish</p>
     <div class="panel">
       ${enRow('Date', 'Sunday, 20 December 2026 — marathon assembles 06:00, starts 06:30 (limit 5:30); half marathon assembles 06:30, starts 07:00 (limit 3:00)')}
+      ${(TP_RACE && TP_RACE.entryStatus === 'closed') ? enRow('Entry status', 'Closed' + (TP_RACE.entryDeadline ? ' · Entry deadline: ' + esc(TP_RACE.entryDeadline) : '')) : ''}
       ${enRow('Field', 'About 28,000 runners (9,000 marathon); 5,100+ international runners')}
       ${enRow('Prize money', 'Winner US$90,000; course-record prize US$100,000')}
       ${enRow('Course records', 'Men <strong>2:09:18</strong> (Paul Lonyangata, 2020) · Women <strong>2:24:17</strong> (Gadise Mulu, 2025)')}
@@ -335,6 +336,155 @@ const TAIPEI_EN_SUBS = [
   ['2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。', '2–3 January 2027 — team strength table and full entry lists with PBs.'],
   ['看形勢 →', 'See the form guide →']
 ];
+// --- English body: a single, fully English page built from the same
+// data (the old approach — an English summary prepended to the Chinese
+// body with string substitutions — produced two pages glued together).
+const COUNTRY_EN = { KEN: 'Kenya', ETH: 'Ethiopia', ISR: 'Israel', BLR: 'Belarus', TPE: 'Taiwan' };
+const countryEn = c => COUNTRY_EN[c] || c || '';
+const BENCH_NOTES_EN = {
+  'Jonathan Samanayo Korir': 'Marathon debut',
+  'Maru Teferi': 'World Championships marathon silver medallist',
+  'Gadise Mulu': 'Current course record holder'
+};
+function benchRowsEn(list) {
+  return (list || []).map(a => {
+    const note = BENCH_NOTES_EN[a.name] ? ' <span class="dchip">' + esc(BENCH_NOTES_EN[a.name]) + '</span>' : '';
+    const pb = a.marathonPB ? '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">PB ' + esc(a.marathonPB) + '</div>' : '';
+    return '<div style="display:flex;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--border)">'
+      + '<div style="min-width:26px;text-align:center;font-weight:800;font-size:var(--fs-4);color:var(--brand-text)">' + esc(a.place) + '</div>'
+      + '<div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><strong style="font-size:var(--fs-3)">' + esc(a.name) + '</strong>'
+      + '<span style="font-size:var(--fs-1);color:var(--dim)">' + esc(countryEn(a.country)) + '</span>' + note + '</div>' + pb + '</div>'
+      + '<div style="text-align:right"><div style="font-weight:800;font-size:var(--fs-4)">' + esc(a.time2025) + '</div>'
+      + '<div style="font-size:var(--fs-1);color:var(--dim)">Last year</div></div></div>';
+  }).join('');
+}
+function invitedRowsEn(list) {
+  return (list || []).map(a => {
+    const note = a.note ? '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">' + esc(a.note) + '</div>' : '';
+    return '<div style="display:flex;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--border)">'
+      + '<div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><strong style="font-size:var(--fs-3)">' + esc(a.name) + '</strong>'
+      + '<span style="font-size:var(--fs-1);color:var(--dim)">' + esc(countryEn(a.country)) + '</span></div>' + note + '</div>'
+      + (a.marathonPB
+        ? '<div style="text-align:right"><div style="font-weight:800;font-size:var(--fs-4)">' + esc(a.marathonPB) + '</div><div style="font-size:var(--fs-1);color:var(--dim)">PB</div></div>'
+        : '')
+      + '</div>';
+  }).join('');
+}
+function twAthleteRowEn(a) {
+  const sb = a.sb2026 ? '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">Season\'s best ' + esc(a.sb2026) + '</div>' : '';
+  const note = a.pbNote ? '<div style="font-size:var(--fs-2);color:var(--dim);padding:0 0 11px">Note: the official record is the gun time, 2:20:03; his chip time was 2:19:56.</div>' : '';
+  return '<div style="border-top:1px solid var(--border)"><div style="display:flex;gap:10px;align-items:baseline;padding:11px 0 ' + (a.pbNote ? '0' : '11px') + '">'
+    + '<div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><strong style="font-size:var(--fs-3)">' + esc(a.name) + '</strong>'
+    + '<span style="font-size:var(--fs-1);color:var(--dim)">' + esc(a.nameZh || '') + '</span></div>' + sb + '</div>'
+    + '<div style="text-align:right"><div style="font-weight:800;font-size:var(--fs-4)">' + esc(a.marathonPB) + '</div>'
+    + '<div style="font-size:var(--fs-1);color:var(--dim)">Personal best</div></div></div>' + note + '</div>';
+}
+function intlSectionEn() {
+  const inv = (DATA && DATA.invited2026) || {};
+  if (inv.published && ((inv.men || []).length || (inv.women || []).length)) {
+    return `
+  <section class="sec" id="sec-taipei-intl">
+    <div class="sec-head"><h2>International field</h2><span class="line"></span></div>
+    <p class="sec-sub">The organiser has announced this year's invited elite field. Below, ordered by personal best — a guide to each runner's strength and recent form.</p>
+    <div class="panel">
+      <h3 style="margin:4px 0 2px;font-size:var(--fs-3)">Men</h3>
+      ${invitedRowsEn(inv.men)}
+      <h3 style="margin:16px 0 2px;font-size:var(--fs-3)">Women</h3>
+      ${invitedRowsEn(inv.women)}
+    </div>
+  </section>`;
+  }
+  const b = (DATA && DATA.benchmark2025) || {};
+  return `
+  <section class="sec" id="sec-taipei-intl">
+    <div class="sec-head"><h2>International field</h2><span class="line"></span></div>
+    <p class="sec-sub">The organiser has not yet announced this year's invited elite field. Below are last year's invited elites with their actual finishing places and times — the form benchmark for this year.</p>
+    <div class="panel">
+      <h3 style="margin:4px 0 2px;font-size:var(--fs-3)">Last year's invited elite men</h3>
+      ${benchRowsEn(b.men)}
+      <p class="srcline" style="margin-top:8px">Places are the actual finishing places last year; 4th and 5th were not invited elites and are not listed.</p>
+      <h3 style="margin:16px 0 2px;font-size:var(--fs-3)">Last year's women's top three</h3>
+      ${benchRowsEn(b.women)}
+    </div>
+  </section>`;
+}
+function postRaceSectionEn() {
+  const r = TP_RACE;
+  if (!r) return '';
+  const day = r.endDate || r.startDate;
+  if (!day || day >= hkTodayStr()) return '';
+  const links = [];
+  if (r.resultsUrl) links.push(['Official results', r.resultsUrl]);
+  if (r.photosUrl) links.push(['Race photos', r.photosUrl]);
+  if (r.certUrl) links.push(['Finisher certificate', r.certUrl]);
+  if (!links.length) return '';
+  const btns = links.map(l => '<a class="btn btn-line" href="' + esc(l[1]) + '" target="_blank" rel="noopener" style="text-decoration:none">' + l[0] + ' ↗</a>').join('')
+    + '<a class="btn btn-red" href="/race/taipei-marathon-2026?cmt=1" style="text-decoration:none">Ran it? Leave a line</a>';
+  return `
+  <section class="sec" id="sec-taipei-postrace">
+    <div class="sec-head"><h2>After the race</h2><span class="line"></span></div>
+    <p class="sec-sub">The race is over — results, photos and certificates are on the official pages.</p>
+    <div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">${btns}</div></div>
+  </section>`;
+}
+function countdownChipEn() {
+  if (!DATA || !DATA.race || !DATA.race.date) return '';
+  const days = Math.round((new Date(DATA.race.date + 'T12:00:00') - new Date(hkTodayStr() + 'T12:00:00')) / 86400000);
+  if (days > 0) return '<div style="margin-top:10px"><span class="dchip">Race day in ' + days + ' days</span></div>';
+  if (days === 0) return '<div style="margin-top:10px"><span class="dchip">Race day today</span></div>';
+  return '';
+}
+function buildBodyEn() {
+  if (!DATA || !DATA.race) return '';
+  const CR = DATA.courseRecords || {};
+  const tw = (DATA.confirmed2026 || []).map(twAthleteRowEn).join('');
+  const twChampM = ((DATA.benchmark2025 || {}).taiwanChampions2025 || {}).men || {};
+  const nr = (CR.taiwanNationalRecords) || {};
+  return EN_SUMMARY.replace('</div>\n  </section>', countdownChipEn() + '</div>\n  </section>') + `
+  <section class="sec" id="sec-taipei-records">
+    <div class="sec-head"><h2>The records in play</h2><span class="line"></span></div>
+    <p class="sec-sub">The men's record has stood for six years; the women's record has just been rewritten.</p>
+    <div class="panel">
+      <p style="font-size:var(--fs-3);margin:0 0 10px">Two lines frame this year's Taipei Marathon. The men's record of ${esc(CR.men.time)} has stood since ${esc(CR.men.year)}. Last year Kenya's Bethwel Kibet Chumba ran 2:09:31 — just 13 seconds away — and all three men's podium finishers came home inside 2:10:30: the benchmark left by the strongest men's field Taipei has fielded since its Gold Label upgrade.</p>
+      <p style="font-size:var(--fs-3);margin:0">The women's record is brand new: last year Ethiopia's Gadise Mulu ran ${esc(CR.women.time)}, taking 1 minute 38 seconds off the old record (2:25:55), and runner-up Tirfi Tsegaye's 2:24:49 also beat the old mark. The women's record to chase this year has stood for only a year — and was pressed out by two runners together.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-taipei-tw">
+    <div class="sec-head"><h2>Taiwanese field</h2><span class="line"></span></div>
+    <p class="sec-sub">Chou Ting-yin returns home carrying a 2:20:03.</p>
+    <div class="panel">
+      ${tw}
+      <p style="font-size:var(--fs-3);margin:12px 0 10px">Chou Ting-yin is a five-time Taipei Marathon domestic men's champion. In Berlin this September he ran an official 2:20:03, improving his personal best by 1 minute 14 seconds. Notably, a tendon tear troubled him in June, and Berlin was run, by his own assessment, below his best condition; back on home ground almost three months later, his is the most complete form line in the Taiwanese men's field. Last year's domestic title went to ${esc(twChampM.name || '')} in ${esc(twChampM.time || '')} — that time is this year's domestic-title benchmark.</p>
+      <p style="font-size:var(--fs-3);margin:0 0 10px">Hsieh Chien-ho was the 2024 Taipei Marathon domestic women's champion; her personal best of 2:40:41 dates from Osaka in 2019. A Rio Olympic marathon representative, her experience is unmatched in the Taiwanese women's field — but her recent marathon results have not returned to personal-best level, and her current form is the biggest unknown in the field.</p>
+      <p style="font-size:var(--fs-3);margin:0">The organiser's national-record bonus (men ${esc((nr.men || {}).time || '')} / women ${esc((nr.women || {}).time || '')}, NT$330,000) remains well beyond the best marks of current Taiwanese runners — this year, the Taiwanese story is the domestic title fight itself.</p>
+    </div>
+  </section>
+${intlSectionEn()}
+  <section class="sec" id="sec-taipei-course">
+    <div class="sec-head"><h2>Course guide</h2><span class="line"></span></div>
+    <p class="sec-sub">The real test starts after 25 kilometres.</p>
+    <div class="panel">
+      <p style="font-size:var(--fs-3);margin:0">The Taipei course crosses the city centre early, then climbs onto the Huandong elevated road, turns at Nangang at around 27 kilometres, and follows the Keelung River riverside back to Taipei Stadium. Last year's women's champion Mulu named it herself after the race: the undulating stretch at around 25 kilometres is the hardest to run. The elevated section and the turnaround land exactly on the marathon's physical tipping point, and last year both the men's and women's races broke open after that stretch — watch from 25 kilometres to the turnaround and you have the race.</p>
+    </div>
+    <p class="srcline">Sources: <a href="https://worldathletics.org" target="_blank" rel="noopener">World Athletics</a> official results (2025), the <a href="https://www.taipeicitymarathon.com" target="_blank" rel="noopener">official Taipei Marathon site</a> and the 2026 Taipei Marathon race regulations, CNA, UDN, LTSports and Don1Don. The invited international field is subject to the organiser's official announcement.</p>
+  </section>
+${postRaceSectionEn()}
+  <section class="sec" id="sec-taipei-more">
+    <div class="sec-head"><h2>More big races</h2><span class="line"></span></div>
+    <a class="rk-linkcard" href="/schkm">
+      <span class="t">Standard Chartered Hong Kong Marathon 2027</span><br>
+      <span style="color:var(--dim);font-size:13.5px">Race day 17 January 2027 — Challenge Group gap calculator, runner reviews, next-edition reminders.</span><br>
+      <span class="go">Open the page →</span>
+    </a>
+    <a class="rk-linkcard" href="/hakone">
+      <span class="t">Hakone Ekiden 2027 — form guide</span><br>
+      <span style="color:var(--dim);font-size:13.5px">2–3 January 2027 — team strength table and full entry lists with PBs.</span><br>
+      <span class="go">See the form guide →</span>
+    </a>
+  </section>`;
+}
+
 const _taipeiCache = {};
 function buildTaipei(lang) {
   lang = lang === 'en' ? 'en' : 'zh';
@@ -344,9 +494,7 @@ function buildTaipei(lang) {
   let title = 'ALLEZ — 台北馬拉松 2026｜精英形勢前瞻';
   if (lang === 'en') {
     title = 'ALLEZ — Taipei Marathon 2026 | Elite form preview';
-    for (const p of TAIPEI_EN_SUBS) body = body.split(p[0]).join(p[1]);
-    body = body.replace(/(<p class="sec-sub">)[^<]*(<\/p>)/, '$1Sunday, 20 December 2026 · Marathon starts 06:30 · Taipei City Hall Plaza start, Taipei Stadium finish · World Athletics Gold Label$2');
-    body = EN_SUMMARY + body;
+    body = buildBodyEn();
   }
   const html = shell.page({
     title: title,

@@ -208,15 +208,15 @@ function buildBody() {
     <div class="sec-head"><h2>戰力表</h2><span class="line"></span></div>
     <p class="sec-sub">戰力如何計算：每隊 10000 米 PB 最快的 10 人平均；按大會規例，每隊只計一名外籍跑手。未有 10000 米紀錄的跑手不計入平均 — 個別隊伍的平均數因此可能偏低（見下方早稻田的說明）。</p>
     <div class="panel">
+      <p style="font-size:var(--fs-2);color:var(--dim);margin:0 0 10px">先留意一隊：早稻田大學排在第 21 位 — 隊中有 3 名一年生尚未有 10000 米紀錄（包括 5000 米跑出 13 分 20 秒 35 的増子陽太），這張表計算不到他們，平均數因而偏低，未完全反映全隊實力。</p>
       ${strengthRows}
-      <p style="font-size:var(--fs-2);color:var(--dim);margin:10px 0 0">留意早稻田大學排在第 21 位：隊中有 3 名一年生尚未有 10000 米紀錄 — 包括 5000 米跑出 13 分 20 秒 35 的増子陽太 — 這張表計算不到他們，平均數因而偏低，未完全反映全隊實力。</p>
     </div>
   </section>
 
   <section class="sec" id="sec-hakone-teams">
     <div class="sec-head"><h2>各隊名單</h2><span class="line"></span></div>
     <p class="sec-sub">21 隊、每隊 16 名報名跑手，連學年、10000 米與半馬個人最佳成績。點開一隊即可看到全隊名單；哪 10 人正選跑哪個區間，大會將於 12 月 29 日公佈。</p>
-    <noscript><p class="srcline">各隊名單要開啓 JavaScript 先載入到。</p></noscript>
+    <noscript><p class="srcline">各隊名單需要啟用 JavaScript 才能載入。</p></noscript>
     ${teamBlocks}
     <p class="srcline">名單來源：関東学生陸上競技連盟官方公佈（2026-12-10）。</p>
   </section>
@@ -276,15 +276,15 @@ const HAKONE_EN_SUBS = [
   ['半馬 ', 'Half marathon '],
   ['箱根駅伝是日本最具代表性的大學長跑接力賽，每年新年舉行。21 支大學隊伍由東京大手町出發，跑入箱根蘆之湖再折返，全程約 217 公里，分成 10 個區間，每隊派 10 名跑手，一人跑一區，將一條稱為「襷」的布帶傳下去。第一天跑往路（前 5 區），第二天跑復路（後 5 區），兩天總時間最快的那隊勝出。',
    'The Hakone Ekiden is Japan\'s best-known university long-distance relay, held every New Year. Twenty-one university teams run from Otemachi, Tokyo, to Lake Ashi in Hakone and back — about 217 km in 10 legs, one runner per leg, passing a sash called a tasuki. Day 1 covers the outbound legs (1–5) and day 2 the return legs (6–10); the fastest combined time over the two days wins.'],
-  ['留意早稻田大學排在第 21 位：隊中有 3 名一年生尚未有 10000 米紀錄 — 包括 5000 米跑出 13 分 20 秒 35 的増子陽太 — 這張表計算不到他們，平均數因而偏低，未完全反映全隊實力。',
-   'Note that Waseda University sits 21st: three of its first-years do not yet have a 10,000m mark — including MASHIKO Yota, who has run 13:20.35 for 5,000m — so this table cannot count them, and the average understates the team\'s real strength.'],
+  ['先留意一隊：早稻田大學排在第 21 位 — 隊中有 3 名一年生尚未有 10000 米紀錄（包括 5000 米跑出 13 分 20 秒 35 的増子陽太），這張表計算不到他們，平均數因而偏低，未完全反映全隊實力。',
+   'Read this first: Waseda University sits 21st — three of its first-years do not yet have a 10,000m mark (including MASHIKO Yota, who has run 13:20.35 for 5,000m), so this table cannot count them, and the average understates the team\'s real strength.'],
   ['<strong>非官方資訊頁：</strong>', '<strong>Unofficial information page:</strong>'],
   ['這一頁是 ALLEZ 自行整理的資訊頁，與主辦單位（', 'This page is compiled by ALLEZ and is not affiliated with the organiser ('],
   ['）、賽事贊助商與任何官方機構都沒有關係，亦不代表得到他們認可。賽事名稱只用來說明是哪一場比賽；資料來自官方公布，我們以自己的文字重新整理，一律以官方最新公布為準。',
    '), the event sponsors or any official body, and is not endorsed by them. The event name is used only to identify the race; information comes from official announcements, rewritten in our own words — the organiser\'s latest announcement prevails.'],
   ['<h2>留言</h2>', '<h2>Comments</h2>'],
   ['新年看箱根，你支持哪一隊？哪一區最難忘，留一句，與其他跑手交流。', 'Watching Hakone this New Year? Which team are you backing, and which leg stays with you? Leave a line and talk it over with other runners.'],
-  ['各隊名單要開啓 JavaScript 先載入到。', 'Team lists load with JavaScript enabled.'],
+  ['各隊名單需要啟用 JavaScript 才能載入。', 'Team lists load with JavaScript enabled.'],
   ['>載入中…</p>', '>Loading…</p>']
 ];
 const _hakoneCache = {};

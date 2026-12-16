@@ -793,7 +793,8 @@ function card(r) {
     dlHtml = '<span' + cls + '>' + esc(r.entryDeadline) + (dleft !== null && dleft >= 0 && r.entryStatus !== 'closed' ? (dleft === 0 ? '（今日截止）' : '（還有 ' + dleft + ' 日）') : '') + '</span>';
   }
   var guide = '';
-  if (r.guideSteps && r.guideSteps.length) guide = '<ol>' + r.guideSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+  var gSteps = (typeof EN !== 'undefined' && EN && r.guideStepsEn && r.guideStepsEn.length) ? r.guideStepsEn : r.guideSteps;
+  if (gSteps && gSteps.length) guide = '<ol>' + gSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
   else guide = '<p>請去官方頁面看報名詳情。</p>';
   if (r.sourceUrl) guide += '<p style="margin-top:8px"><a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方頁面 ↗</a></p>';
   var key = esc(r.sourceKey);
@@ -2121,7 +2122,7 @@ function renderFirst() {
   list = list.slice(0, 6);
   var note = document.getElementById('bq-note');
   if (note) note.textContent = answered ? '按你的答案，這幾場適合你現在試：' : '';
-  if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (answered ? '按你的答案，暫時未有完全適合的比賽 — 試著改一改答案，或者去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>慢慢選。' : '暫時未有適合新手試的香港比賽，稍後回來看看，或者去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>慢慢選。') + '</p>'; return; }
+  if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (answered ? '按你的答案，暫時未有完全適合的比賽 — 可嘗試更改答案，或到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>慢慢選。' : '暫時未有適合新手試的香港比賽，稍後回來看看，或者去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>慢慢選。') + '</p>'; return; }
   el.innerHTML = list.map(function (r) {
     var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(r.venue) : '');
     return '<div class="first-row"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + meta + '</div></div>'
@@ -4200,7 +4201,7 @@ const EN_SUBS = [
   ["' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。'", "' sec/km faster. No need to close it all at once — narrow it season by season.'"],
   // beginner wizard
   ["? '按你的答案，這幾場適合你現在試：' : ''", "? 'Based on your answers, these suit you best right now:' : ''"],
-  ["按你的答案，暫時未有完全適合的比賽 — 試著改一改答案，或者去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>慢慢選。",
+  ["按你的答案，暫時未有完全適合的比賽 — 可嘗試更改答案，或到<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>慢慢選。",
    "No race fully matches your answers yet — try changing an answer, or browse the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a> at your own pace."],
   ["暫時未有適合新手試的香港比賽，稍後回來看看，或者去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>慢慢選。",
    "No beginner-friendly Hong Kong races right now — check back later, or browse the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a> at your own pace."],

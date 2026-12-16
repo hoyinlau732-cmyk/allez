@@ -54,7 +54,7 @@ const HERO = `<header class="hero">
     <h1 style="font-size:15.5px;line-height:1.65;margin-top:18px;max-width:640px;font-weight:400">為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。</h1>
     <div style="margin-top:14px"><a class="btn btn-red" href="/races?mode=all" style="text-decoration:none">瀏覽全部賽事 →</a></div>
     <div class="doors">
-      <a class="door" href="/beginner" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">未跑過都不用怕，慢慢來。</div><span class="go">由這裡開始 →</span></a>
+      <a class="door" href="/beginner" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">從未參賽也不用擔心，一步一步來。</div><span class="go">由這裡開始 →</span></a>
       <a class="door" href="/races" data-door="regular"><div class="dt">已在跑步，幫我選一場</div><div class="ds">精選已排好，點按即可選擇。</div><span class="go">看精選賽事 →</span></a>
       <a class="door" href="/races?dist=full" data-door="overseas"><div class="dt">想跑海外馬</div><div class="ds">熱門海外賽事：抽籤、開報、截止，一眼看清。</div><span class="go">看海外賽事 →</span></a>
     </div>
@@ -78,23 +78,23 @@ const SEC_FIRST = `  <section class="sec" id="sec-first" style="margin-top:26px"
       <h3 style="margin-top:18px">第一次參賽是怎樣的？</h3>
       <ol class="first-steps">
         <li><strong>報名：</strong>去官方頁面填資料、付款，收好確認電郵。不懂報名？賽事卡的「報名」有逐步說明。</li>
-        <li><strong>賽前幾天：</strong>主辦會通知你去哪裡領取號碼布（扣在衣服上的那一塊）。前一晚收拾好衣物鞋履，早點休息。</li>
+        <li><strong>賽前幾天：</strong>主辦單位會通知你到何處領取號碼布（扣在衣服上的那一塊）。前一晚收拾好衣物鞋履，早點休息。</li>
         <li><strong>比賽早上：</strong>早點到，先寄袋、熱身，再去起點等開跑。</li>
-        <li><strong>跑的時候：</strong>按自己的節奏，累了就走一會，沒有人會笑你。沿途有水站。走到終點也有完賽牌。</li>
+        <li><strong>跑的時候：</strong>按自己的節奏，累了就走一會，沒有人會取笑你。沿途有水站。走到終點也有完賽牌。</li>
         <li><strong>完賽之後：</strong>領完賽牌，回到這裡留下你的後感，幫助下一個第一次參賽的人。</li>
       </ol>
       <h3 style="margin-top:18px">三條問題，幫你選第一場</h3>
       <div class="bq" data-bq="walk">
         <div class="bq-q">你現在能走 30 分鐘嗎？</div>
-        <div class="chips"><button type="button" class="chip" data-bqv="yes">行到</button><button type="button" class="chip" data-bqv="no">未行到</button></div>
+        <div class="chips"><button type="button" class="chip" data-bqv="yes">可以</button><button type="button" class="chip" data-bqv="no">未能</button></div>
       </div>
       <div class="bq" data-bq="when">
         <div class="bq-q">你想何時試第一場？</div>
         <div class="chips"><button type="button" class="chip" data-bqv="soon">一個月內</button><button type="button" class="chip" data-bqv="later">兩三個月後</button><button type="button" class="chip" data-bqv="any">未定，先看看</button></div>
       </div>
       <div class="bq" data-bq="who">
-        <div class="bq-q">你想自己去，定同人一齊？</div>
-        <div class="chips"><button type="button" class="chip" data-bqv="solo">自己</button><button type="button" class="chip" data-bqv="friends">同朋友</button><button type="button" class="chip" data-bqv="family">一家大細</button></div>
+        <div class="bq-q">你想獨自參加，還是與人同行？</div>
+        <div class="chips"><button type="button" class="chip" data-bqv="solo">自己</button><button type="button" class="chip" data-bqv="friends">與朋友一起</button><button type="button" class="chip" data-bqv="family">與家人一起</button></div>
       </div>
       <p class="bq-note" id="bq-note"></p>
       <h3 style="margin-top:18px">適合新手試的比賽</h3>
@@ -256,12 +256,12 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
   </section>`;
 const SEC_HOW = `  <section class="sec" id="sec-how">
     <div class="sec-head"><h2>如何報名？</h2><span class="line"></span></div>
-    <p class="sec-sub">最常見的那幾種報名方式。</p>
+    <p class="sec-sub">最常見的幾種報名方式。</p>
     <div class="howgrid">
-      <div class="howcard"><h3><span class="n fd">A</span>官網先到先得</h3><p>最常見。去主辦單位官網開帳戶、選組別、填資料、信用卡付款。熱門賽事開賣幾分鐘就滿，記得開賣前先開好帳戶並登入。</p></div>
-      <div class="howcard"><h3><span class="n fd">B</span>抽籤制</h3><p>大城市馬拉松多數要抽籤：在申請期內遞交申請，中籤後才在限期內付款確認。抽不中可以留意官方候補、慈善名額或者認可旅行社套餐。</p></div>
+      <div class="howcard"><h3><span class="n fd">A</span>官網先到先得</h3><p>最常見。去主辦單位官網開帳戶、選組別、填資料、信用卡付款。熱門賽事開賣數分鐘即告額滿，請於開賣前先開設帳戶並登入。</p></div>
+      <div class="howcard"><h3><span class="n fd">B</span>抽籤制</h3><p>大城市馬拉松多數要抽籤：在申請期內遞交申請，中籤後才在限期內付款確認。未中籤可留意官方候補、慈善名額或者認可旅行社套餐。</p></div>
       <div class="howcard"><h3><span class="n fd">C</span>達標／資格制</h3><p>部分賽事要達標時間、總會註冊或者會員資格才能報名。報名前核對清楚自己的年齡組別與達標要求，資料不齊會被取消資格。</p></div>
-      <div class="howcard"><h3><span class="n fd">D</span>總會／屬會賽事</h3><p>田徑、游泳、單車、三鐵等總會賽事，很多要經屬會或者學校報名，個人未必能直接報名。看清楚賽事卡的報名方法，或者詢問你所屬屬會。</p></div>
+      <div class="howcard"><h3><span class="n fd">D</span>總會／屬會賽事</h3><p>田徑、三鐵等總會賽事，很多要經屬會或者學校報名，個人未必能直接報名。請先查看賽事卡的報名方法，或向你所屬屬會查詢。</p></div>
       <div class="howcard"><h3><span class="n fd">E</span>康文署活動</h3><p>地區分齡比賽與康文署活動多數經康文署網站或分區辦事處報名，費用低、門檻低，適合第一次參加比賽的朋友。</p></div>
       <div class="howcard"><h3><span class="n fd">F</span>海外賽事</h3><p>日本賽事常用 RUNNET 等平台，部分有國際跑手專用頁面；歐美賽事多數官網直報。付款後保存確認電郵，領號碼布通常要出示護照。</p></div>
     </div>
@@ -427,7 +427,7 @@ const PAGES_EN_SUBS = [
   ["<div class=\"lab\">地區</div>", "<div class=\"lab\">Regions</div>"],
   ["<div class=\"lab\">運動</div>", "<div class=\"lab\">Sports</div>"],
   ["<div class=\"dt\">第一次比賽？</div>", "<div class=\"dt\">First race?</div>"],
-  ["未跑過都不用怕，慢慢來。", "Never raced? Take it step by step."],
+  ["從未參賽也不用擔心，一步一步來。", "Never raced? Take it step by step."],
   ["由這裡開始 →", "Start here →"],
   ["<div class=\"dt\">已在跑步，幫我選一場</div>", "<div class=\"dt\">Already running? Find your race</div>"],
   ["精選已排好，點按即可選擇。", "Picks are ready — tap to choose."],
@@ -466,26 +466,26 @@ const PAGES_EN_SUBS = [
   [">第一次參賽是怎樣的？</h3>", ">What happens at your first race?</h3>"],
   ["<li><strong>報名：</strong>去官方頁面填資料、付款，收好確認電郵。不懂報名？賽事卡的「報名」有逐步說明。</li>",
    "<li><strong>Enter:</strong> fill in your details and pay on the official page, and keep the confirmation email. Not sure how? The \"Enter\" button on every race card shows the steps.</li>"],
-  ["<li><strong>賽前幾天：</strong>主辦會通知你去哪裡領取號碼布（扣在衣服上的那一塊）。前一晚收拾好衣物鞋履，早點休息。</li>",
+  ["<li><strong>賽前幾天：</strong>主辦單位會通知你到何處領取號碼布（扣在衣服上的那一塊）。前一晚收拾好衣物鞋履，早點休息。</li>",
    "<li><strong>A few days before:</strong> the organiser will tell you where to collect your bib (the number you pin to your top). Pack your kit the night before and sleep early.</li>"],
   ["<li><strong>比賽早上：</strong>早點到，先寄袋、熱身，再去起點等開跑。</li>",
    "<li><strong>Race morning:</strong> arrive early — drop your bag, warm up, then head to the start.</li>"],
-  ["<li><strong>跑的時候：</strong>按自己的節奏，累了就走一會，沒有人會笑你。沿途有水站。走到終點也有完賽牌。</li>",
+  ["<li><strong>跑的時候：</strong>按自己的節奏，累了就走一會，沒有人會取笑你。沿途有水站。走到終點也有完賽牌。</li>",
    "<li><strong>During the race:</strong> run your own pace — walk when you need to, nobody will mind. There are water stations on course, and walking to the finish still earns a finisher medal.</li>"],
   ["<li><strong>完賽之後：</strong>領完賽牌，回到這裡留下你的後感，幫助下一個第一次參賽的人。</li>",
    "<li><strong>After the finish:</strong> collect your medal, then come back and leave a review to help the next first-timer.</li>"],
   [">三條問題，幫你選第一場</h3>", ">Three questions — we pick your first race</h3>"],
   ["你現在能走 30 分鐘嗎？", "Can you walk for 30 minutes right now?"],
-  [">行到</button>", ">Yes</button>"],
-  [">未行到</button>", ">Not yet</button>"],
+  [">可以</button>", ">Yes</button>"],
+  [">未能</button>", ">Not yet</button>"],
   ["你想何時試第一場？", "When do you want to try your first race?"],
   [">一個月內</button>", ">Within a month</button>"],
   [">兩三個月後</button>", ">In two or three months</button>"],
   [">未定，先看看</button>", ">Not sure yet</button>"],
-  ["你想自己去，定同人一齊？", "On your own, or with company?"],
+  ["你想獨自參加，還是與人同行？", "On your own, or with company?"],
   [">自己</button>", ">On my own</button>"],
-  [">同朋友</button>", ">With friends</button>"],
-  [">一家大細</button>", ">With family</button>"],
+  [">與朋友一起</button>", ">With friends</button>"],
+  [">與家人一起</button>", ">With family</button>"],
   [">適合新手試的比賽</h3>", ">Races suited to first-timers</h3>"],
   // toolbar
   ["<span class=\"bar\"></span>篩選</span>", "<span class=\"bar\"></span>Filters</span>"],
@@ -599,19 +599,19 @@ const PAGES_EN_SUBS = [
   [">整賽前清單</button>", ">Build my checklist</button>"],
   // how to enter (beginner page)
   ["<h2>如何報名？</h2>", "<h2>How does entry work?</h2>"],
-  ["最常見的那幾種報名方式。", "The most common entry methods."],
+  ["最常見的幾種報名方式。", "The most common entry methods."],
   ["官網先到先得</h3>", "First come, first served (official site)</h3>"],
-  ["<p>最常見。去主辦單位官網開帳戶、選組別、填資料、信用卡付款。熱門賽事開賣幾分鐘就滿，記得開賣前先開好帳戶並登入。</p>",
+  ["<p>最常見。去主辦單位官網開帳戶、選組別、填資料、信用卡付款。熱門賽事開賣數分鐘即告額滿，請於開賣前先開設帳戶並登入。</p>",
    "<p>The most common route. Create an account on the organiser's site, pick your category, fill in your details and pay by card. Popular races can sell out in minutes — register and sign in before entries open.</p>"],
   ["抽籤制</h3>", "Ballot</h3>"],
-  ["<p>大城市馬拉松多數要抽籤：在申請期內遞交申請，中籤後才在限期內付款確認。抽不中可以留意官方候補、慈善名額或者認可旅行社套餐。</p>",
+  ["<p>大城市馬拉松多數要抽籤：在申請期內遞交申請，中籤後才在限期內付款確認。未中籤可留意官方候補、慈善名額或者認可旅行社套餐。</p>",
    "<p>Big-city marathons usually run a ballot: apply during the entry window, and pay within the deadline if you are drawn. Missed out? Watch for official waitlists, charity places or authorised travel packages.</p>"],
   ["達標／資格制</h3>", "Qualifying standards</h3>"],
   ["<p>部分賽事要達標時間、總會註冊或者會員資格才能報名。報名前核對清楚自己的年齡組別與達標要求，資料不齊會被取消資格。</p>",
    "<p>Some races require a qualifying time, federation registration or club membership. Check your age-group standard before entering — incomplete proof means disqualification.</p>"],
   ["總會／屬會賽事</h3>", "Federation / club races</h3>"],
-  ["<p>田徑、游泳、單車、三鐵等總會賽事，很多要經屬會或者學校報名，個人未必能直接報名。看清楚賽事卡的報名方法，或者詢問你所屬屬會。</p>",
-   "<p>Track, swimming, cycling and triathlon federation races often require entry through a club or school — individuals may not be able to enter directly. Check the entry method on the race card, or ask your club.</p>"],
+  ["<p>田徑、三鐵等總會賽事，很多要經屬會或者學校報名，個人未必能直接報名。請先查看賽事卡的報名方法，或向你所屬屬會查詢。</p>",
+   "<p>Track and triathlon federation races often require entry through a club or school — individuals may not be able to enter directly. Check the entry method on the race card, or ask your club.</p>"],
   ["康文署活動</h3>", "LCSD events</h3>"],
   ["<p>地區分齡比賽與康文署活動多數經康文署網站或分區辦事處報名，費用低、門檻低，適合第一次參加比賽的朋友。</p>",
    "<p>District age-group competitions and LCSD activities are usually entered via the LCSD website or district offices — low fees, low barriers, good for a first race.</p>"],
