@@ -898,7 +898,7 @@
    "entryMethod": "運動筆記 iRunner 平台網上報名",
    "feeNote": "全馬 NT$1,500／半馬 NT$1,300／休閒組 NT$500（早鳥優惠：每組減二百元）",
    "entryDeadline": "2026-10-23",
-   "entryOpenDate": "2026-09-28",
+   "entryOpenDate": "2026-09-21",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
@@ -1047,7 +1047,10 @@
     "sourcesLineEn": "Source: official regulations of the 2027 Fubon Kaohsiung Marathon, checked 16 December 2026."
    },
    "entryMethodEn": "Online entry via the Bijinews (iRunner) platform",
-   "eventsNoteEn": "10 Jan: marathon / half marathon; 9 Jan: leisure group"
+   "eventsNoteEn": "10 Jan: marathon / half marathon; 9 Jan: leisure group",
+   "entryType": "fcfs",
+   "tbcKind": null,
+   "lastVerified": "2026-12-16"
   },
   {
    "sourceKey": "disney-world-marathon-2027",
@@ -1417,7 +1420,10 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryMethodEn": "First come, first served via the official website (until 30 Oct 2026; sold out)",
-   "eventsNoteEn": "Marathon, half marathon, 12K, 3K fun run (26,500 runners in total)"
+   "eventsNoteEn": "Marathon, half marathon, 12K, 3K fun run (26,500 runners in total)",
+   "entryType": "fcfs",
+   "tbcKind": null,
+   "lastVerified": "2026-12-16"
   },
   {
    "sourceKey": "im703-pucon-2027",
@@ -3022,7 +3028,7 @@
    "entryOpenDate": "2026-08-28",
    "ballotOpenDate": "2026-08-28",
    "ballotCloseDate": "2026-09-10",
-   "ballotResultDate": "2026-10-16",
+   "ballotResultDate": "2026-10-19",
    "entryMethodType": "qualifying",
    "entryStatus": "closed",
    "prizeNote": null,
@@ -3057,7 +3063,11 @@
     "Entry is via RUNNET"
    ],
    "entryMethodEn": "Qualifying system: Categories 1-3 require JAAF registration and a qualifying time (within 2:30 / 2:55 / 2:59:59); Category 4 (within 3:30) is by ballot, open to unregistered runners; entry via RUNNET",
-   "eventsNoteEn": "Marathon (75th edition, Categories 1-4)"
+   "eventsNoteEn": "Marathon (75th edition, Categories 1-4)",
+   "entryType": "mixed",
+   "tbcKind": null,
+   "qualifyNote": "組別 1 至 3 須日本田聯註冊，並於認證賽道跑出達標成績（組別 1：2 小時 30 分內；組別 2：2 小時 55 分內；組別 3：2 小時 59 分 59 秒內）；組別 4 須全馬 3 小時 30 分內，超額時抽籤。",
+   "lastVerified": "2026-12-16"
   },
   {
    "sourceKey": "hyrox-bangkok-2027",
@@ -3864,10 +3874,10 @@
    "entryMethod": "本地抽籤（結果已於 2026 年 10 月 15 日公布）；海外名額 300 個經 Run Japan 先到先得（2026 年 7 月 28 日至 9 月 24 日，已截止）",
    "feeNote": "全馬：本地 JPY 13,750；海外 JPY 20,000（經 Run Japan 連手續費 JPY 22,800）；歡樂跑 JPY 3,500",
    "entryDeadline": null,
-   "entryOpenDate": null,
-   "ballotOpenDate": null,
-   "ballotCloseDate": null,
-   "ballotResultDate": null,
+   "entryOpenDate": "2026-07-28",
+   "ballotOpenDate": "2026-07-28",
+   "ballotCloseDate": "2026-09-24",
+   "ballotResultDate": "2026-10-15",
    "entryMethodType": null,
    "entryStatus": "closed",
    "prizeNote": null,
@@ -3892,7 +3902,10 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryType": "mixed",
+   "tbcKind": null,
+   "lastVerified": "2026-12-16"
   },
   {
    "sourceKey": "kitakyushu-marathon-2027",
@@ -3910,10 +3923,10 @@
    "entryMethod": "抽籤制（結果 2026 年 10 月 16 日公布）；海外名額 100 個經 RUNNET Global 先到先得（2026 年 7 月 31 日至 11 月 6 日，已截止）",
    "feeNote": "全馬：本地 JPY 15,500；海外 JPY 20,000；雙人接力 JPY 29,000；歡樂跑 JPY 5,000",
    "entryDeadline": null,
-   "entryOpenDate": null,
-   "ballotOpenDate": null,
-   "ballotCloseDate": null,
-   "ballotResultDate": null,
+   "entryOpenDate": "2026-07-31",
+   "ballotOpenDate": "2026-07-31",
+   "ballotCloseDate": "2026-09-24",
+   "ballotResultDate": "2026-10-16",
    "entryMethodType": null,
    "entryStatus": "closed",
    "prizeNote": null,
@@ -3938,7 +3951,10 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryType": "mixed",
+   "tbcKind": null,
+   "lastVerified": "2026-12-16"
   },
   {
    "sourceKey": "trihk-duathlon-1-2027",
@@ -5128,7 +5144,7 @@
    "entryMethod": "Run Japan 平台網上報名：海外跑手先到先得",
    "feeNote": "JPY 23,000",
    "entryDeadline": "2026-11-12",
-   "entryOpenDate": null,
+   "entryOpenDate": "2026-10-01",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
@@ -5164,7 +5180,10 @@
     "The 2027 entry period ran from 1 October to 12 November 2026 and has closed; watch the same platform for the next edition."
    ],
    "entryMethodEn": "Online entry via the Run Japan platform: overseas runners first come, first served",
-   "eventsNoteEn": "Marathon 42.195 km (13,000 runners); aged 18+"
+   "eventsNoteEn": "Marathon 42.195 km (13,000 runners); aged 18+",
+   "entryType": "fcfs",
+   "tbcKind": null,
+   "lastVerified": "2026-12-16"
   },
   {
    "sourceKey": "barcelona-marathon-2027",
@@ -7526,7 +7545,10 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "tbcKind": null,
+   "lastVerified": "2026-12-16"
   },
   {
    "sourceKey": "boston-marathon-2027",

@@ -65,6 +65,14 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 別府大分每日馬拉松：抽籤結果公布日期更正</div>
+        <div class="meta" style="white-space:normal">別府大分每日馬拉松 2027 早前將組別 4 抽籤結果公布日期寫成 10 月 16 日。按大會官方網站，大會於 10 月 19 日通知抽籤結果，我們已更正為 2026 年 10 月 19 日。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 高雄馬拉松：報名開始日期更正</div>
+        <div class="meta" style="white-space:normal">富邦人壽高雄馬拉松 2027 早前將報名開始日期寫成 9 月 28 日。按大會官方章程，報名分兩階段，第一階段（早鳥價）於 9 月 21 日開始，9 月 28 日是第二階段（一般價）的開始日期，我們已更正為 2026 年 9 月 21 日。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 16 日 — 明愛之友慈善跑：主辦單位更正</div>
         <div class="meta" style="white-space:normal">「Run With Love — 明愛之友慈善跑 2027」早前將主辦單位寫成張振興伉儷書院田徑會。按賽事官網，主辦單位是明愛之友，張振興伉儷書院田徑會是協辦單位，我們已更正，並按官網補上組別、費用與場地資料，報名狀態亦已按官方公布更新為接受報名（截止日期 2026 年 12 月 31 日）。</div></div>
       </div></div>
@@ -267,5 +275,11 @@ const TRUST_EN_SUBS = [
   ['賽事卡費用換算補全', 'Race card currency conversions completed'],
   ['TTRA Sky Hunter 奇岩連峰越野挑戰賽的費用列出四個組別價格（30K NT$3,100／13K NT$2,300／6K NT$1,400／3K NT$650），早前賽事卡的港幣估算只顯示其中三項，3K 組別未有顯示換算。我們已修正，全站賽事卡的換算會逐項對應費用。',
    'The TTRA Sky Hunter race lists four category prices (30K NT$3,100 / 13K NT$2,300 / 6K NT$1,400 / 3K NT$650), but the race card\'s Hong Kong dollar estimate previously showed only three of them — the 3K category had no conversion. Fixed: conversions on every race card now match its prices item by item.'],
+  ['2026 年 12 月 16 日 — 別府大分每日馬拉松：抽籤結果公布日期更正', '16 December 2026 — Beppu-Oita Mainichi Marathon: ballot results date corrected'],
+  ['別府大分每日馬拉松 2027 早前將組別 4 抽籤結果公布日期寫成 10 月 16 日。按大會官方網站，大會於 10 月 19 日通知抽籤結果，我們已更正為 2026 年 10 月 19 日。',
+   'The Beppu-Oita Mainichi Marathon 2027 listed the Category 4 ballot results date as 16 October. Under the official event website, the organiser notified the ballot results on 19 October; corrected to 19 October 2026.'],
+  ['2026 年 12 月 16 日 — 高雄馬拉松：報名開始日期更正', '16 December 2026 — Kaohsiung Marathon: entry opening date corrected'],
+  ['富邦人壽高雄馬拉松 2027 早前將報名開始日期寫成 9 月 28 日。按大會官方章程，報名分兩階段，第一階段（早鳥價）於 9 月 21 日開始，9 月 28 日是第二階段（一般價）的開始日期，我們已更正為 2026 年 9 月 21 日。',
+   'The Fubon Life Kaohsiung Marathon 2027 listed the entry opening date as 28 September. Under the official regulations, entry ran in two stages: stage 1 (early bird) opened on 21 September, and 28 September was the start of stage 2 (general price). Corrected to 21 September 2026.'],
 ];
 module.exports = { build: buildTrust, html: buildTrust('zh') };
