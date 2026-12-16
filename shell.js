@@ -501,6 +501,23 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cal-cell.today { border-color: var(--accent); border-width: 2px; }
   .cal-dnum { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 4px; }
   .cal-dl { background: var(--warn-strong); color: #fff; border-radius: 50%; width: 14px; height: 14px; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; }
+  .cal-marks { display: flex; gap: 6px; margin-top: 3px; flex-wrap: wrap; }
+  .cal-mk { font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 3px; color: var(--ink2); font-style: normal; }
+  .cal-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: none; }
+  .cal-dot.dl { background: #d92323; } .cal-dot.op { background: #1d7a3a; } .cal-dot.rs { background: #6d4bd8; } .cal-dot.py { background: #c47b12; } .cal-dot.rc { background: #2563eb; }
+  .cal-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink2); margin: 8px 0 4px; }
+  .cal-legend .cal-mk { font-size: 12.5px; }
+  .rv-sum { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: var(--surface); }
+  .rv-sum-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .rv-avg { font-size: 30px; font-weight: 900; }
+  .rv-count { color: var(--dim); font-size: 13px; }
+  .rv-sub { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 6px; }
+  .rv-sub .k { flex: 0 0 34px; font-weight: 700; }
+  .rv-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .rv-fill { height: 100%; background: var(--accent); }
+  .rv-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 10px; background: var(--border); }
+  .rv-bar .pos { background: #1d7a3a; } .rv-bar .mid { background: #c9cdd2; } .rv-bar .neg { background: #d92323; }
+  .rv-bar-cap { font-size: 12.5px; color: var(--dim); margin-top: 5px; }
   .cal-chip { display: block; font-size: 10px; line-height: 1.3; border-radius: 4px; padding: 1px 4px; margin-top: 3px; background: var(--surface-alt); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cal-chip.ent { background: var(--ok); color: #fff; font-weight: 800; }
   .cal-chip.want { background: transparent; border: 1.5px solid var(--ok-text); color: var(--ok-text); font-weight: 800; padding: 0 3px; }
@@ -1265,6 +1282,24 @@ function renderComments(key) {
     ['course', 'water', 'bags', 'transport'].forEach(function (f) { var s = d.subAvg[f]; if (s && s.count >= 3) parts.push(L2[f] + ' ' + Number(s.avg).toFixed(1) + '（' + s.count + ' 人評）'); });
     if (parts.length) aggHtml = '<div class="aggbox"><strong>分項評分總覽</strong>：' + parts.join(' · ') + '</div>';
   }
+  /* Summary header (overall + sub-ratings + count + positive/
+     negative bar) — only at >=3 ratings, the same threshold the
+     per-field averages already use; below it nothing changes. */
+  var sumHtml = '';
+  if (d.ratingCount >= 3 && d.ratingAvg) {
+    var f1 = function (v) { return Number(v).toFixed(1); };
+    var subDefs = [['course', EN ? 'Venue' : '場地'], ['water', EN ? 'Aid stations' : '補給'], ['bags', EN ? 'Facilities' : '配套'], ['transport', EN ? 'Transport' : '交通']];
+    var subRows = '';
+    if (d.subAvg) subDefs.forEach(function (sd) { var s = d.subAvg[sd[0]]; if (s && s.count >= 3) subRows += '<div class="rv-sub"><span class="k">' + sd[1] + '</span><span class="rv-track"><span class="rv-fill" style="display:block;width:' + Math.round(s.avg / 5 * 100) + '%"></span></span><span>' + f1(s.avg) + '</span></div>'; });
+    var pos = 0, mid = 0, neg = 0, rated = 0;
+    d.comments.forEach(function (c) { if (c.rating) { rated++; if (c.rating >= 4) pos++; else if (c.rating <= 2) neg++; else mid++; } });
+    var posP = rated ? Math.round(pos / rated * 100) : 0, negP = rated ? Math.round(neg / rated * 100) : 0, midP = Math.max(0, 100 - posP - negP);
+    sumHtml = '<div class="rv-sum"><div class="rv-sum-top"><span class="rv-avg">' + f1(d.ratingAvg) + '</span><span style="color:var(--accent);font-size:17px">' + starsStr(Math.round(d.ratingAvg)) + '</span><span class="rv-count">' + d.ratingCount + (EN ? ' ratings' : ' 個評分') + '</span></div>'
+      + subRows
+      + '<div class="rv-bar"><span class="pos" style="width:' + posP + '%"></span><span class="mid" style="width:' + midP + '%"></span><span class="neg" style="width:' + negP + '%"></span></div>'
+      + '<div class="rv-bar-cap">' + (EN ? 'Positive ' + posP + '% · Mixed ' + midP + '% · Negative ' + negP + '%' : '正面 ' + posP + '% · 中立 ' + midP + '% · 負面 ' + negP + '%') + '</div></div>';
+    avgHtml = ''; aggHtml = '';
+  }
   var photos = d.comments.filter(function (c) { return c.photo; });
   var stripHtml = photos.length ? '<div class="photostrip">' + photos.map(function (c) { return '<img src="' + esc(c.photo) + '" alt="參賽者上載的相片" loading="lazy">'; }).join('') + '</div><div class="cmt-subs" style="margin-bottom:8px">參賽者相片 — 由上載者授權 ALLEZ 使用</div>' : '';
   var mode = cmtSortMode();
@@ -1272,7 +1307,7 @@ function renderComments(key) {
   var items = d.comments.slice();
   if (mode === 'top') items.sort(function (a, b) { return ((b.useful || 0) - (a.useful || 0)) || (b.ts - a.ts); });
   else items.sort(function (a, b) { return b.ts - a.ts; });
-  list.innerHTML = avgHtml + aggHtml + stripHtml + sortHtml + items.map(function (c) { return cmtHtml(c, key); }).join('');
+  list.innerHTML = sumHtml + avgHtml + aggHtml + stripHtml + sortHtml + items.map(function (c) { return cmtHtml(c, key); }).join('');
   bindUseful(list);
   bindCommentActions(list, key);
 }
@@ -4200,11 +4235,14 @@ function renderCalendar() {
   var daysInMonth = new Date(CAL.y, CAL.m + 1, 0).getDate();
   var today = new Date(); today.setHours(0, 0, 0, 0);
   function ds(y, m, d) { return y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2); }
-  var byDay = {}, dlDay = {};
+  var byDay = {}, dlDay = {}, kdDay = {};
+  function kdPush(dateStr, type, r) { if (!dateStr) return; var a = kdDay[dateStr] = kdDay[dateStr] || {}; (a[type] = a[type] || []).push(r); }
   RACES.forEach(function (r) {
     if (!calSportMatch(r)) return;
     if (r.startDate) (byDay[r.startDate] = byDay[r.startDate] || []).push(r);
     if (r.entryDeadline && r.entryStatus !== 'closed') (dlDay[r.entryDeadline] = dlDay[r.entryDeadline] || []).push(r);
+    kdPush(r.ballotOpenDate, 'op', r); kdPush(r.entryOpenDate, 'op', r);
+    kdPush(r.ballotResultDate, 'rs', r); kdPush(r.ballotPayDeadline, 'py', r);
   });
   var list = loadList();
   var h = '';
@@ -4223,7 +4261,15 @@ function renderCalendar() {
       return '<span class="' + cls + '">' + prefix + esc(dispName(r)) + '</span>';
     }).join('');
     if (rs.length > 2) chips += '<span class="cal-more">+' + (rs.length - 2) + '</span>';
-    h += '<button type="button" class="cal-cell' + (isToday ? ' today' : '') + '" data-calday="' + key + '"><span class="cal-dnum">' + d + (dls.length ? '<span class="cal-dl" title="報名截止">!</span>' : '') + '</span>' + chips + '</button>';
+    var kd = kdDay[key] || {};
+    var marks = '';
+    if (dls.length) marks += '<span class="cal-mk"><i class="cal-dot dl"></i>' + dls.length + '</span>';
+    if (kd.op) marks += '<span class="cal-mk"><i class="cal-dot op"></i>' + kd.op.length + '</span>';
+    if (kd.rs) marks += '<span class="cal-mk"><i class="cal-dot rs"></i>' + kd.rs.length + '</span>';
+    if (kd.py) marks += '<span class="cal-mk"><i class="cal-dot py"></i>' + kd.py.length + '</span>';
+    if (rs.length) marks += '<span class="cal-mk"><i class="cal-dot rc"></i>' + rs.length + '</span>';
+    if (marks) chips += '<span class="cal-marks">' + marks + '</span>';
+    h += '<button type="button" class="cal-cell' + (isToday ? ' today' : '') + '" data-calday="' + key + '"><span class="cal-dnum">' + d + '</span>' + chips + '</button>';
   }
   grid.innerHTML = h;
   var cells = grid.querySelectorAll('[data-calday]');
@@ -4234,14 +4280,24 @@ function calShowDay(key) {
   if (!box) return;
   var rs = RACES.filter(function (r) { return calSportMatch(r) && r.startDate === key; });
   var dls = RACES.filter(function (r) { return calSportMatch(r) && r.entryDeadline === key && r.entryStatus !== 'closed' && r.startDate !== key; });
+  var kdRows = [];
+  RACES.forEach(function (r) {
+    if (!calSportMatch(r)) return;
+    if (r.ballotOpenDate === key || r.entryOpenDate === key) kdRows.push({ r: r, t: EN ? 'Entries open' : '開報' });
+    if (r.ballotResultDate === key) kdRows.push({ r: r, t: EN ? 'Ballot results announced' : '公布抽籤結果' });
+    if (r.ballotPayDeadline === key) kdRows.push({ r: r, t: EN ? 'Payment deadline' : '繳費期限' });
+  });
   var p = key.split('-');
-  var head = Number(p[1]) + '月' + Number(p[2]) + '日';
-  if (!rs.length && !dls.length) { box.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + head + ' — 沒有賽事。</p>'; return; }
+  var head = EN ? (Number(p[1]) + '/' + Number(p[2])) : (Number(p[1]) + '月' + Number(p[2]) + '日');
+  if (!rs.length && !dls.length && !kdRows.length) { box.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + head + (EN ? ' — no races or key dates.' : ' — 沒有賽事或關鍵日期。') + '</p>'; return; }
   var rows = rs.map(function (r) {
     return '<a class="first-row" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + esc(calDistLabel(r)) + (r.venue ? ' · ' + esc(r.venue) : '') + '</div></div>' + statusBadge(r) + '</a>';
   }).join('');
   rows += dls.map(function (r) {
-    return '<a class="first-row" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">報名截止日 · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div></div>' + dlChip(r) + '</a>';
+    return '<a class="first-row" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (EN ? 'Entry deadline · race ' : '報名截止日 · 比賽 ') + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div></div>' + dlChip(r) + '</a>';
+  }).join('');
+  rows += kdRows.map(function (k) {
+    return '<a class="first-row" href="/race/' + encodeURIComponent(k.r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(k.r)) + '</div><div class="meta">' + k.t + (k.r.startDate ? (EN ? ' · race ' : ' · 比賽 ') + fmtMDW(k.r.startDate) : '') + '</div></div>' + statusBadge(k.r) + '</a>';
   }).join('');
   box.innerHTML = '<div class="mine-gt">' + head + '</div>' + rows;
 }

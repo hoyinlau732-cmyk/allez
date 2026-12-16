@@ -410,7 +410,8 @@ const CAL_SEC = `  <section class="sec" id="sec-calendar" style="margin-top:26px
     <div class="chips" id="cal-sports" style="margin-top:2px"></div>
     <p style="font-size:13.5px;color:var(--dim);margin-top:10px" id="cal-invite"></p>
     <div class="cal-head"><h3 id="cal-title"></h3><div class="cal-nav"><button type="button" class="btn btn-line" id="cal-prev">‹ 上月</button><button type="button" class="btn btn-line" id="cal-next">下月 ›</button></div></div>
-    <p style="font-size:12.5px;color:var(--dim);margin-top:8px">實心＝已報名 · 框＝想報 · 黃框＝適合你 · <span style="color:var(--warn-text);font-weight:900">!</span>＝當日截止</p>
+    <p style="font-size:12.5px;color:var(--dim);margin-top:8px">實心＝已報名 · 框＝想報 · 黃框＝適合你</p>
+    <div class="cal-legend"><span class="cal-mk"><i class="cal-dot dl"></i>截止</span><span class="cal-mk"><i class="cal-dot op"></i>開報</span><span class="cal-mk"><i class="cal-dot rs"></i>公布結果</span><span class="cal-mk"><i class="cal-dot py"></i>繳費</span><span class="cal-mk"><i class="cal-dot rc"></i>比賽日</span></div>
     <div class="cal-grid" id="cal-grid"></div>
     <div id="cal-day" style="margin-top:16px"></div>
   </section>
@@ -676,8 +677,8 @@ const PAGES_EN_SUBS = [
   ["<h2>賽事日曆</h2>", "<h2>Race calendar</h2>"],
   [">‹ 上月</button>", ">‹ Prev</button>"],
   [">下月 ›</button>", ">Next ›</button>"],
-  ["實心＝已報名 · 框＝想報 · 黃框＝適合你 · ", "Filled = entered · Outline = want to enter · Yellow outline = suits you · "],
-  ["＝當日截止", " = entry deadline that day"],
+  ["實心＝已報名 · 框＝想報 · 黃框＝適合你", "Filled = entered · Outline = want to enter · Yellow outline = suits you"],
+  ["<span class=\"cal-mk\"><i class=\"cal-dot dl\"></i>截止</span><span class=\"cal-mk\"><i class=\"cal-dot op\"></i>開報</span><span class=\"cal-mk\"><i class=\"cal-dot rs\"></i>公布結果</span><span class=\"cal-mk\"><i class=\"cal-dot py\"></i>繳費</span><span class=\"cal-mk\"><i class=\"cal-dot rc\"></i>比賽日</span>", "<span class=\"cal-mk\"><i class=\"cal-dot dl\"></i>Deadline</span><span class=\"cal-mk\"><i class=\"cal-dot op\"></i>Entries open</span><span class=\"cal-mk\"><i class=\"cal-dot rs\"></i>Results announced</span><span class=\"cal-mk\"><i class=\"cal-dot py\"></i>Payment due</span><span class=\"cal-mk\"><i class=\"cal-dot rc\"></i>Race day</span>"],
   // match CTA + PB gap
   ["看你的賽事日曆 →", "See your race calendar →"],
   ["<h2>你差多少</h2>", "<h2>Your gap</h2>"],
