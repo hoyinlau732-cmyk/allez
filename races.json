@@ -5645,7 +5645,7 @@
    "organiser": "新北市政府",
    "eventsNote": "全程馬拉松 42.195 公里（6,500 人，18 歲以上）／挑戰跑 10 公里（5,500 人，15 歲以上）",
    "entryMethod": "報名一律經官方網站個人登記，本國籍跑手參加抽籤，中籤後於指定期內繳費；外國籍跑手免抽籤，完成登記並以信用卡繳費即報名成功。",
-   "feeNote": "全馬 NT$1,500（另加晶片押金 NT$100）",
+   "feeNote": "全馬 NT$1,500（另加晶片押金一百元）",
    "entryDeadline": "2026-10-30",
    "entryOpenDate": "2026-10-15",
    "ballotOpenDate": "2026-10-15",
@@ -5674,7 +5674,7 @@
    "qualifyNote": "保障名額只限曾參加2024、2025或2026年萬金石馬拉松並達標的跑手，2026年成績男子4小時05分內、女子4小時35分內可免抽籤直接錄取。",
    "lastVerified": "2026-12-16",
    "keyRace": true,
-   "feeNoteEn": "Marathon NT$1,500 (plus a NT$100 chip deposit)",
+   "feeNoteEn": "Marathon NT$1,500 (plus a chip deposit of one hundred dollars)",
    "guideStepsEn": [
     "Go to the Wan Jin Shi Marathon official site, open the entry page and choose the marathon or the 10K challenge run.",
     "Key point: foreign participants are exempt from the ballot — complete your details and pay by credit card (marathon NT$1,600 in total including the chip deposit) to finish entering.",

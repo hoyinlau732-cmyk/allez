@@ -246,10 +246,23 @@ function handleRemindersExport(url) {
   for (const x of remindersStore.signups) rows.push([x.email, x.raceKey, x.raceName, x.entryDeadline, x.source, (x.stages || []).map(s => s.stage + ':' + s.date).join(';'), new Date(x.ts).toISOString()]);
   return rows.map(r => r.map(escCsv).join(',')).join('\n') + '\n';
 }
-// --- admin member list (ADMIN_TOKEN, same guard as the reminders
-// export). Lau is the only user. Returns emails + account metadata
-// ONLY: never password hashes, salts or session tokens. Profile data
-// is reduced to which of the 8 account-page fields are filled.
+// --- admin member list. Guard: the ADMIN_TOKEN (same pattern as the
+// reminders export) OR a member session whose email is on the owner
+// allowlist below (Lau's choice, 16 Dec 2026 — he opens the page
+// signed in as himself instead of pasting the token). Lau is the only
+// user. Returns emails + account metadata ONLY: never password
+// hashes, salts or session tokens. Profile data is reduced to which
+// of the 8 account-page fields are filled.
+// Owner allowlist: server-side ONLY, never sent to any client or
+// included in any response. Env ADMIN_EMAILS (comma-separated)
+// overrides the default.
+const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || 'hoyinlau732@gmail.com')
+  .split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+function isAdminRequest(url, req) {
+  if (ADMIN_TOKEN && url.searchParams.get('token') === ADMIN_TOKEN) return true;
+  const u = req ? sessionUser(req) : null;
+  return !!(u && ADMIN_EMAILS.indexOf(String(u.email || '').toLowerCase()) >= 0);
+}
 const PROFILE_FIELD_CHECKS = [
   ['name', (u, p) => !!(u.name && String(u.name).trim())],
   ['gender', (u, p) => !!(p && p.gender)],
@@ -260,8 +273,8 @@ const PROFILE_FIELD_CHECKS = [
   ['regions', (u, p) => !!(p && Array.isArray(p.regions) && p.regions.length)],
   ['emailReminders', (u, p) => !!(p && typeof p.emailReminders === 'boolean')]
 ];
-function handleAdminMembers(url) {
-  if (!ADMIN_TOKEN || url.searchParams.get('token') !== ADMIN_TOKEN) return null;
+function handleAdminMembers(url, req) {
+  if (!isAdminRequest(url, req)) return null;
   const users = usersStore.users.map(u => {
     const p = u.profile || null;
     const filled = PROFILE_FIELD_CHECKS.filter(pr => { try { return pr[1](u, p); } catch (e) { return false; } }).map(pr => pr[0]);
@@ -280,7 +293,11 @@ function handleAdminMembers(url) {
 }
 // Standalone admin page for the member list: not linked from any
 // public page, noindex, absent from the sitemap. The page itself is
-// just a shell — all data comes from the token-gated endpoint above.
+// just a shell — all data comes from the guarded endpoint above.
+// Flow: an owner member session loads the table directly; a visitor
+// with no session gets a login prompt (return path brings them back);
+// a non-owner session gets an access-denied line. The token form
+// stays as a small secondary fallback.
 function adminMembersPage() {
   return '<!DOCTYPE html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -289,11 +306,17 @@ function adminMembersPage() {
     + 'h1{font-size:20px}input,button{font-size:15px;padding:8px 10px}'
     + 'table{border-collapse:collapse;margin-top:16px;background:#fff;width:100%}'
     + 'th,td{border:1px solid #d8dcd6;padding:6px 9px;font-size:13.5px;text-align:left;vertical-align:top}'
-    + 'th{background:#eef0ec}#msg{margin-top:12px;color:#8a1f1f}.dim{color:#68707a}</style>\n</head>\n<body>\n'
+    + 'th{background:#eef0ec}#msg{margin-top:12px;color:#8a1f1f}.dim{color:#68707a}'
+    + 'a.btn{display:inline-block;background:#1c2430;color:#fff;padding:9px 16px;border-radius:6px;text-decoration:none;font-size:15px}'
+    + '.small{font-size:13.5px;color:#68707a;margin-top:20px}</style>\n</head>\n<body>\n'
     + '<h1>ALLEZ 會員名單</h1>\n'
-    + '<form id="f"><label>管理員密鑰 <input id="tok" type="password" autocomplete="off" size="36"></label> '
+    + '<div id="msg">載入中…</div>\n'
+    + '<div id="gate" style="display:none">\n'
+    + '<p id="loginbox" style="display:none">請先登入管理員帳戶。<br><br><a class="btn" href="/account?next=%2Fadmin%2Fmembers">前往登入</a></p>\n'
+    + '<form id="f" class="small"><label>或以管理員密鑰載入 <input id="tok" type="password" autocomplete="off" size="28"></label> '
     + '<button type="submit">載入</button></form>\n'
-    + '<div id="msg"></div>\n<div id="out"></div>\n'
+    + '</div>\n'
+    + '<div id="out"></div>\n'
     + '<script>\n'
     + 'var FIELD_LABELS = { name: "顯示名稱", gender: "性別", birthYear: "出生年份", pb: "PB", runYears: "跑齡", distPrefs: "想跑距離", regions: "有興趣地區", emailReminders: "電郵提醒" };\n'
     + 'function cell(text) { var td = document.createElement("td"); td.textContent = text == null ? "" : String(text); return td; }\n'
@@ -317,6 +340,18 @@ function adminMembersPage() {
     + '  });\n'
     + '  out.appendChild(table);\n'
     + '}\n'
+    + 'function showGate(denied) {\n'
+    + '  var msg = document.getElementById("msg");\n'
+    + '  document.getElementById("gate").style.display = "";\n'
+    + '  if (denied) { msg.textContent = "此頁面只供網站管理員使用。"; }\n'
+    + '  else { msg.textContent = ""; document.getElementById("loginbox").style.display = ""; }\n'
+    + '}\n'
+    + 'fetch("/api/admin/members").then(function (r) {\n'
+    + '  if (!r.ok) throw new Error("forbidden");\n'
+    + '  return r.json();\n'
+    + '}).then(function (data) { document.getElementById("msg").textContent = ""; render(data); }).catch(function () {\n'
+    + '  fetch("/api/auth/me").then(function (r) { return r.json(); }).then(function (me) { showGate(!!(me && me.user)); }).catch(function () { showGate(false); });\n'
+    + '});\n'
     + 'document.getElementById("f").addEventListener("submit", function (ev) {\n'
     + '  ev.preventDefault();\n'
     + '  var tok = document.getElementById("tok").value.trim();\n'
@@ -324,7 +359,7 @@ function adminMembersPage() {
     + '  fetch("/api/admin/members?token=" + encodeURIComponent(tok)).then(function (r) {\n'
     + '    if (!r.ok) throw new Error("forbidden");\n'
     + '    return r.json();\n'
-    + '  }).then(function (data) { msg.textContent = ""; render(data); }).catch(function () { msg.textContent = "密鑰不正確或載入失敗。"; });\n'
+    + '  }).then(function (data) { msg.textContent = ""; document.getElementById("gate").style.display = "none"; render(data); }).catch(function () { msg.textContent = "密鑰不正確或載入失敗。"; });\n'
     + '});\n'
     + '</script>\n</body>\n</html>';
 }
@@ -1497,7 +1532,7 @@ const server = http.createServer(async (req, res) => {
       return send(200, csv, 'text/csv; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/api/admin/members') {
-      const admM = handleAdminMembers(url);
+      const admM = handleAdminMembers(url, req);
       if (admM === null) return send(403, { error: 'forbidden' });
       return send(200, admM);
     }
