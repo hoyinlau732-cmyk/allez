@@ -44,7 +44,8 @@
    "entryType": "fcfs",
    "tbcKind": null,
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Online entry: Hawaii / US / Canada residents US$255; international runners US$320 (late entry on site at the expo: marathon US$460)"
   },
   {
    "sourceKey": "penang-bridge-marathon-2026",
@@ -83,7 +84,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Non-Malaysian runners: Marathon RM 300; Half marathon RM 280; 10K open RM 240; 10K youth RM 180"
   },
   {
    "sourceKey": "nara-marathon-2026",
@@ -126,7 +128,8 @@
    "tbcKind": null,
    "entryType": "fcfs",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "International runners: Marathon JPY 18,000; 10K JPY 9,000; two-person relay JPY 33,000; mini JPY 3,500"
   },
   {
    "sourceKey": "mt-fuji-international-marathon-2026",
@@ -169,7 +172,8 @@
    "tbcKind": null,
    "entryType": "fcfs",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Overseas general entry ¥25,000"
   },
   {
    "sourceKey": "taipei-marathon-2026",
@@ -220,7 +224,8 @@
    "entryType": "mixed",
    "qualifyNote": "成績達標跑手可免抽籤優先報名，須於2025至2026年AIMS認證或世界田聯標籤賽事達標，例如18至39歲全馬男子3小時10分內、女子4小時00分內，並按年齡組別遞增寬限。",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Marathon NT$2,200 (Gold Label limited category NT$9,999)"
   },
   {
    "sourceKey": "chiang-mai-marathon-2026",
@@ -263,7 +268,8 @@
    "tbcKind": null,
    "entryType": "fcfs",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Overseas regular prices: Marathon THB 1,500; Half marathon THB 1,200; 10K THB 700; 3K THB 600/500"
   },
   {
    "sourceKey": "kolkata-25k-2026",
@@ -302,7 +308,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "25K INR 2,500 (overseas US$50); 10K INR 1,400 (overseas US$30); Ananda Run INR 499 (GST included)"
   },
   {
    "sourceKey": "guangzhou-marathon-2026",
@@ -390,7 +397,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "21 km HK$520 / 10 km HK$420 / 3 km individual HK$370 / 3 km family HK$720"
   },
   {
    "sourceKey": "hkfa-premier-youth-league-2026-27",
@@ -691,7 +699,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Late-period fees (until 25 December): 100K US$231; 50K US$130.9; 20K US$94.6; 10K US$71.5"
   },
   {
    "sourceKey": "hkaaa-preseason-trial-2027",
@@ -787,7 +796,8 @@
     "soldOut": true,
     "contentsZh": "參賽名額（半馬／全馬）＋2 晚酒店",
     "contentsEn": "Race entry (half / marathon) + 2 nights' hotel"
-   }
+   },
+   "feeNoteEn": "Marathon NT$1,500 / Half marathon NT$1,300 / Leisure category NT$500 (early-bird price: NT$200 off each)"
   },
   {
    "sourceKey": "disney-world-marathon-2027",
@@ -826,7 +836,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon US$265 (6.6% platform fee included); Half marathon US$259; Dopey Challenge US$769"
   },
   {
    "sourceKey": "xiamen-marathon-2027",
@@ -870,7 +881,8 @@
    "entryType": "mixed",
    "qualifyNote": "賽事設10,000個成績直通名額，按年齡組別設直通成績線，例如20至29歲男子2小時50分08秒、女子3小時15分13秒，達標者仍須於預報名期內報名並按排名錄取。",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Mainland China / Hong Kong, Macao and Taiwan runners CNY 200; foreign runners US$80"
   },
   {
    "sourceKey": "bangkok-marathon-2027",
@@ -913,7 +925,8 @@
    "tbcKind": null,
    "entryType": "fcfs",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "International runners: Marathon US$75; Half marathon US$55; 10K US$35; 5K US$25 (VAT not included)"
   },
   {
    "sourceKey": "cebu-marathon-2027",
@@ -952,7 +965,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon PHP 2,999; Half marathon PHP 2,799; 10K PHP 1,499; 5K PHP 1,499 (plus a website administration fee)"
   },
   {
    "sourceKey": "sc-taipei-charity-marathon-2027",
@@ -998,7 +1012,8 @@
     "soldOut": true,
     "contentsZh": "參賽名額（12K／半馬／全馬）＋2 晚或 3 晚酒店",
     "contentsEn": "Race entry (12K / half / marathon) + 2 or 3 nights' hotel"
-   }
+   },
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-pucon-2027",
@@ -1037,7 +1052,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "doha-marathon-2027",
@@ -1076,7 +1092,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "42K QAR 295 (early bird 245); Relay QAR 850; Half marathon QAR 270; 10K QAR 220; 5K QAR 180"
   },
   {
    "sourceKey": "hyrox-noida-2027",
@@ -1166,7 +1183,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon HK$600 / Half marathon HK$520 / 10 km HK$420 (local participants)"
   },
   {
    "sourceKey": "hkba-league-2026-playoffs",
@@ -1245,7 +1263,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon US$150; 10K US$85; 4K Fun Run US$50"
   },
   {
    "sourceKey": "houston-marathon-2027",
@@ -1284,7 +1303,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Tiers US$160 / 170 / 180 / 195 / 210"
   },
   {
    "sourceKey": "hcmc-marathon-2027",
@@ -1323,7 +1343,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon late-entry price: residents VND 1,925,000; non-residents VND 2,450,000 (fee tables for other distances as on the official website)"
   },
   {
    "sourceKey": "mumbai-marathon-2027",
@@ -1362,7 +1383,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon INR 5,000 (overseas US$90); Half marathon INR 3,500 (overseas US$65); 10K INR 2,100 (overseas US$45)"
   },
   {
    "sourceKey": "tainan-international-marathon-2027",
@@ -1401,7 +1423,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The 2027 fee schedule has not been published by the organiser."
   },
   {
    "sourceKey": "hyrox-manchester-2027",
@@ -1528,7 +1551,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "HK100 HK$2,180; Half course 53K HK$1,120; One-third course 34K HK$880; Grand Sam HK$4,180; Charity entry HK$5,180"
   },
   {
    "sourceKey": "arc-of-attrition-2027",
@@ -1567,7 +1591,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-amsterdam-2027",
@@ -1685,7 +1710,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Foreign runners: Marathon THB 1,500; Half marathon THB 1,300; 10K THB 1,100 (plus a 6% operating fee)"
   },
   {
    "sourceKey": "hkgsa-division3-sc-part2-2027",
@@ -1766,7 +1792,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hkgsa-age-group-sc-champs-2027",
@@ -1987,7 +2014,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon US$225; Half marathon US$190 (waitlist prices US$250 / US$225); 5K US$75"
   },
   {
    "sourceKey": "im703-nelson-mandela-bay-2027",
@@ -2028,7 +2056,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official race page does not state the fee; it is shown at registration."
   },
   {
    "sourceKey": "lcsd-district-swimming-2027",
@@ -2225,7 +2254,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "beppu-oita-marathon-2027",
@@ -2264,7 +2294,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "All categories JPY 18,000"
   },
   {
    "sourceKey": "hyrox-bangkok-2027",
@@ -2420,7 +2451,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "mesa-marathon-2027",
@@ -2459,7 +2491,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon US$189 (tier until 5 January 2027)"
   },
   {
    "sourceKey": "tcaa-open-championships-r1-2027",
@@ -2510,7 +2543,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "HK$200 per event (registered TCAA members HK$50 off per event)"
   },
   {
    "sourceKey": "im703-amdavad-2027",
@@ -2549,7 +2583,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Individual INR 42,900 / 38,610; relay team captain INR 56,650 / 50,985 (18% GST and processing fee included)"
   },
   {
    "sourceKey": "streetathon-neighbourhood-run-2027",
@@ -2600,7 +2635,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "HK$390 per person (same price for individual and two-person entries in the 5 km and 10 km)"
   },
   {
    "sourceKey": "austin-marathon-2027",
@@ -2639,7 +2675,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Official tiers: opening price US$139, subsequent tier US$179; current tier as shown on the official website"
   },
   {
    "sourceKey": "hyrox-vienna-2027",
@@ -2767,7 +2804,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "china-coast-marathon-2027",
@@ -2860,7 +2898,8 @@
    "tbcKind": null,
    "entryType": "mixed",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Japan domestic from ¥18,500 / Overseas ¥35,000"
   },
   {
    "sourceKey": "lcsd-kwun-tong-athletics-2027",
@@ -2939,7 +2978,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Runners from outside the province of Seville €82.10 (plus a €5 day licence fee without a Spanish licence); waitlist €97.10"
   },
   {
    "sourceKey": "kumamoto-castle-marathon-2027",
@@ -2978,7 +3018,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon: local JPY 13,750; overseas JPY 20,000 (via Run Japan, JPY 22,800 including handling fee); Fun Run JPY 3,500"
   },
   {
    "sourceKey": "kitakyushu-marathon-2027",
@@ -3017,7 +3058,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon: local JPY 15,500; overseas JPY 20,000; two-person relay JPY 29,000; Fun Run JPY 5,000"
   },
   {
    "sourceKey": "trihk-duathlon-1-2027",
@@ -3065,7 +3107,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "napoli-half-2027",
@@ -3104,7 +3147,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "spartan-chichibu-2027",
@@ -3200,7 +3244,8 @@
    "entryType": "mixed",
    "qualifyNote": "「市民運動員」組別須達主辦單位按年齡組別訂定之成績標準，例如18至39歲男子3小時內、女子3小時45分內，成績須為2024年8月1日或之後於認證賽道跑出，並經資格審查。",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Japan domestic ¥16,000 / Overseas US$145"
   },
   {
    "sourceKey": "daegu-marathon-2027",
@@ -3245,7 +3290,8 @@
     "url": "https://holication.hk/products/daegu-marathon",
     "contentsZh": "參賽名額（全馬／10K／5K）＋2 晚酒店＋新世界百貨餐飲券",
     "contentsEn": "Race entry (marathon / 10K / 5K) + 2 nights' hotel + Shinsegae dining voucher"
-   }
+   },
+   "feeNoteEn": "Marathon KRW 90,000; 10K KRW 60,000; 5K health run KRW 30,000"
   },
   {
    "sourceKey": "metasprint-duathlon-2027",
@@ -3284,7 +3330,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-panama-2027",
@@ -3323,7 +3370,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "trihk-season-2027",
@@ -3402,7 +3450,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "xtrail-kenting-2027",
@@ -3441,7 +3490,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hkaaa-easy-sports-2027",
@@ -3519,7 +3569,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-hanoi-2027",
@@ -3660,7 +3711,8 @@
    "entryType": "mixed",
    "qualifyNote": "半菁英組（RUN as ONE）海外組須於2024年7月至2026年6月期間，在世界田聯標籤賽事以槍聲時間跑出男子2:22:00以內或女子2:50:00以內，名額男女各25個，按成績最快者優先取錄。",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Japan domestic ¥19,800 / International runners US$230"
   },
   {
    "sourceKey": "los-angeles-marathon-2027",
@@ -3699,7 +3751,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official entry page does not state a fixed amount (tiered pricing)"
   },
   {
    "sourceKey": "taipei-expressway-marathon-2027",
@@ -3738,7 +3791,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-chennai-2027",
@@ -3777,7 +3831,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Individual INR 42,900 / 38,610; relay team captain INR 56,650 / 50,985 (18% GST and processing fee included)"
   },
   {
    "sourceKey": "lisbon-half-2027",
@@ -3816,7 +3871,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-glasgow-2027",
@@ -3995,7 +4051,8 @@
    "entryType": "mixed",
    "qualifyNote": "精英組別須為2026年度日本陸連註冊選手，並於2025年3月1日或之後在認證賽事跑出指定成績，例如全馬3小時00分00秒以內或半馬1小時20分00秒以內。",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "General (ballot) ¥19,000 / Overseas ¥25,000"
   },
   {
    "sourceKey": "shizuoka-marathon-2027",
@@ -4080,7 +4137,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Tiers €70 / €80 / €90 / €100"
   },
   {
    "sourceKey": "rome-marathon-2027",
@@ -4119,7 +4177,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Currently €129 (increases by tier, plus a handling fee)"
   },
   {
    "sourceKey": "wuxi-marathon-2027",
@@ -4158,7 +4217,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon and Half marathon both CNY 200"
   },
   {
    "sourceKey": "im703-hengqin-2027",
@@ -4197,7 +4257,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Individual US$490.60 (processing fee and tax included)"
   },
   {
    "sourceKey": "im703-laoag-2027",
@@ -4236,7 +4297,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "trihk-duathlon-2-2027",
@@ -4275,7 +4337,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-madrid-2027",
@@ -4353,7 +4416,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hkaaa-junior-age-group-2-2027",
@@ -4432,7 +4496,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official race page does not state the fee."
   },
   {
    "sourceKey": "wan-jin-shi-marathon-2027",
@@ -4476,7 +4541,8 @@
    "entryType": "mixed",
    "qualifyNote": "保障名額只限曾參加2024、2025或2026年萬金石馬拉松並達標的跑手，2026年成績男子4小時05分內、女子4小時35分內可免抽籤直接錄取。",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Marathon NT$1,500 (plus a NT$100 chip deposit)"
   },
   {
    "sourceKey": "seoul-marathon-2027",
@@ -4533,7 +4599,8 @@
    "entryType": "fcfs",
    "qualifyNote": "全馬參賽者須提交2024年1月1日至2026年11月30日期間、經認證賽事4小時59分59秒或以內的完賽成績，提交限期已於2026年11月30日屆滿。",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Overseas runners: Marathon US$150, 10K US$100"
   },
   {
    "sourceKey": "nyc-half-2027",
@@ -4572,7 +4639,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "NYRR members US$142.76; non-members US$169.20"
   },
   {
    "sourceKey": "im703-geelong-2027",
@@ -4612,7 +4680,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official race page does not state the fee; it is shown at registration."
   },
   {
    "sourceKey": "im703-ha-long-bay-2027",
@@ -4653,7 +4722,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official race page does not state the fee; it is shown at registration."
   },
   {
    "sourceKey": "metasprint-triathlon-2027",
@@ -4692,7 +4762,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-copenhagen-2027",
@@ -4809,7 +4880,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-brisbane-2027",
@@ -4888,7 +4960,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "168K €320.63; 110K €270.00 (fees for other distances as on the official entry page)"
   },
   {
    "sourceKey": "hyrox-houston-2027",
@@ -4966,7 +5039,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Half marathon: South African licensed runners R450; international runners £98; international ultramarathon fees as published by the official travel partner"
   },
   {
    "sourceKey": "im703-oceanside-2027",
@@ -5005,7 +5079,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-vilamoura-2027",
@@ -5044,7 +5119,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "paris-marathon-2027",
@@ -5126,7 +5202,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "milan-marathon-2027",
@@ -5165,7 +5242,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "€109 + €5 service fee (until 31 December 2026; later prices not yet announced by the organiser)"
   },
   {
    "sourceKey": "berlin-half-marathon-2027",
@@ -5204,7 +5282,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Running €89; wheelchair / handcycle €73"
   },
   {
    "sourceKey": "im703-subic-bay-2027",
@@ -5243,7 +5322,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "5150-subic-bay-2027",
@@ -5282,7 +5362,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-texas-2027",
@@ -5321,7 +5402,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "tenerife-bluetrail-2027",
@@ -5360,7 +5442,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "desert-rats-2027",
@@ -5399,7 +5482,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-paris-2027",
@@ -5527,7 +5611,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "30K NT$3,100 / 13K NT$2,300 / 6K NT$1,400 / 3K NT$650 (early-bird prices are lower, until 15 December 2026)"
   },
   {
    "sourceKey": "hiroshima-utmb-2027",
@@ -5569,7 +5654,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official overview page does not list the entry fee."
   },
   {
    "sourceKey": "singapore-t100-2027",
@@ -5608,7 +5694,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "rotterdam-marathon-2027",
@@ -5651,7 +5738,8 @@
    "tbcKind": null,
    "entryType": "fcfs",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "€155 (Rotterdam residents under 24: €116)"
   },
   {
    "sourceKey": "im-penghu-2027",
@@ -5690,7 +5778,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-nagoya-2027",
@@ -5771,7 +5860,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hkaaa-junior-age-group-3-2027",
@@ -5850,7 +5940,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon €155; Half marathon €130; Relay €250 per team; 10K €55; 5K €40"
   },
   {
    "sourceKey": "trihk-aquathlon-1-2027",
@@ -5889,7 +5980,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "streetathon-inclusion-run-2027",
@@ -5941,7 +6033,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "7 km HK$390 per person; 3 km HK$338 per person"
   },
   {
    "sourceKey": "im703-valencia-2027",
@@ -5980,7 +6073,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "nagano-marathon-2027",
@@ -6019,7 +6113,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "JPY 14,300 (tax included); charity entry JPY 15,300"
   },
   {
    "sourceKey": "boston-marathon-2027",
@@ -6141,7 +6236,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "100M US$597.92; 100K US$459.51; 50K US$322.92; 25K US$177.67 (fees included)"
   },
   {
    "sourceKey": "mt-fuji-100-2027",
@@ -6180,7 +6276,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "FUJI100mi JPY 50,000 / KAI70k JPY 30,000 / ASUMI40k JPY 22,000 (successful ballot entrants pay an additional 10% handling fee)"
   },
   {
    "sourceKey": "grand-raid-ventoux-2027",
@@ -6219,7 +6316,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "uci-track-world-cup-hk-2027",
@@ -6342,7 +6440,8 @@
    "entryType": "mixed",
    "qualifyNote": "Good For Age僅限英國居民，達標成績須於2025年10月1日至2026年9月30日期間取得（18至39歲男子2:52以內、女子3:38以內，按年齡組遞增），名額6,000個按最快成績取錄；錦標賽組標準為全馬男子2:38以內、女子3:10以內（或半馬1:11:30／1:26:00以內），名額1,200個。",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "UK local £79.99; international runners £275 (carbon offset fee included)"
   },
   {
    "sourceKey": "im-texas-2027",
@@ -6381,7 +6480,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "challenge-taiwan-2027",
@@ -6420,7 +6520,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-venice-jesolo-2027",
@@ -6459,7 +6560,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-london-2027",
@@ -6537,7 +6639,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hamburg-marathon-2027",
@@ -6576,7 +6679,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Tiered pricing; final tier €135"
   },
   {
    "sourceKey": "madrid-marathon-2027",
@@ -6615,7 +6719,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Final tier €150, plus a €4 Spanish federation day licence fee; waitlist places €180"
   },
   {
    "sourceKey": "big-sur-marathon-2027",
@@ -6654,7 +6759,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Successful ballot entrants US$325"
   },
   {
    "sourceKey": "im703-peru-2027",
@@ -6693,7 +6799,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "singapore-open-athletics-2027",
@@ -6732,7 +6839,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "amazean-jungle-2027",
@@ -6771,7 +6879,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "oh-meu-deus-2027",
@@ -6810,7 +6919,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "prague-marathon-2027",
@@ -6849,7 +6959,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Tiers: €70 (first 1,500 entrants) / €95 / €120 (current tier, plus a €3 service fee)"
   },
   {
    "sourceKey": "vancouver-marathon-2027",
@@ -6888,7 +6999,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Tiers: opening CA$155, then CA$190, latest CA$210 (race shirt included; plus taxes and fees)"
   },
   {
    "sourceKey": "im703-western-sydney-2027",
@@ -6927,7 +7039,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "pittsburgh-marathon-2027",
@@ -6966,7 +7079,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "flying-pig-2027",
@@ -7005,7 +7119,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hkaaa-championships-2027",
@@ -7093,7 +7208,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "€82 (until 12 January 2027), then €89, increasing by tier"
   },
   {
    "sourceKey": "im703-mallorca-2027",
@@ -7132,7 +7248,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-gulf-coast-2027",
@@ -7171,7 +7288,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "copenhagen-marathon-2027",
@@ -7210,7 +7328,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "DKK 995 + DKK 20 administration fee"
   },
   {
    "sourceKey": "im703-danang-2027",
@@ -7249,7 +7368,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "70.3 fees not yet published by the organiser; at the same event, Sunrise Sprint individual VND 3,680,000 / relay VND 4,180,000"
   },
   {
    "sourceKey": "trihk-age-group-triathlon-2027",
@@ -7288,7 +7408,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "sendai-half-2027",
@@ -7334,7 +7455,8 @@
     "soldOut": true,
     "contentsZh": "半馬參賽名額＋2 晚酒店",
     "contentsEn": "Half marathon entry + 2 nights' hotel"
-   }
+   },
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "ultra-trail-australia-2027",
@@ -7373,7 +7495,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "alsace-grand-est-2027",
@@ -7412,7 +7535,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-incheon-2027",
@@ -7492,7 +7616,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "rothrock-2027",
@@ -7531,7 +7656,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-singapore-2027",
@@ -7649,7 +7775,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "granfondo-qiandao-lake-2027",
@@ -7727,7 +7854,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-bengaluru-2027",
@@ -7846,7 +7974,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "South African runners R875; other African countries R2,100; international runners R4,370"
   },
   {
    "sourceKey": "im703-aix-2027",
@@ -7885,7 +8014,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-kraichgau-2027",
@@ -7924,7 +8054,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-st-poelten-2027",
@@ -7963,7 +8094,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-northern-california-2027",
@@ -8002,7 +8134,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "mountain-ultra-trail-2027",
@@ -8041,7 +8174,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "stockholm-marathon-2027",
@@ -8080,7 +8214,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Tiered by period: SEK 1,295 / 1,495 / 1,795 / 1,995"
   },
   {
    "sourceKey": "edinburgh-marathon-2027",
@@ -8119,7 +8254,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "From £84.50"
   },
   {
    "sourceKey": "singapore-international-triathlon-2027",
@@ -8158,7 +8294,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Standard distance SGD 178.50 (early bird) / 210 / 240 (late); Sprint SGD 119 / 140 / 160; Super Sprint SGD 68 / 80 / 90; Standard relay SGD 238 / 280 / 320 per team"
   },
   {
    "sourceKey": "ottawa-marathon-2027",
@@ -8197,7 +8334,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "CAD 202.50 (plus HST)"
   },
   {
    "sourceKey": "calgary-marathon-2027",
@@ -8236,7 +8374,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Tiered early-bird fees; see the official website"
   },
   {
    "sourceKey": "chattanooga-utmb-2027",
@@ -8278,7 +8417,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official registration page lists total prices including handling fees: 100K US$444.03, 50K US$298.62, 20K US$160.96; prices may increase at any time"
   },
   {
    "sourceKey": "mozart-100-2027",
@@ -8317,7 +8457,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-hawaii-2027",
@@ -8356,7 +8497,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "zegama-aizkorri-2027",
@@ -8395,7 +8537,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "2027 fees not yet published by the organiser."
   },
   {
    "sourceKey": "im-hamburg-2027",
@@ -8434,7 +8577,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-bolton-2027",
@@ -8473,7 +8617,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "hyrox-world-championships-2027",
@@ -8561,7 +8706,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "lake-toba-utmb-2027",
@@ -8600,7 +8746,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "tour-de-fukushima-2027",
@@ -8678,7 +8825,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "South African runners R1,200; other African countries R2,000; international runners R4,500"
   },
   {
    "sourceKey": "im-cairns-2027",
@@ -8717,7 +8865,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-davao-2027",
@@ -8756,7 +8905,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-goseong-2027",
@@ -8795,7 +8945,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Individual US$374 (processing fee included)"
   },
   {
    "sourceKey": "im703-eagleman-2027",
@@ -8834,7 +8985,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "kaga-spa-trail-2027",
@@ -8873,7 +9025,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "zugspitz-ultratrail-2027",
@@ -8912,7 +9065,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "saint-jacques-2027",
@@ -8951,7 +9105,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "grandmas-marathon-2027",
@@ -8990,7 +9145,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon tiers (surcharge included): US$185 (tier from 1 November 2026 to 31 March 2027); Half marathon from US$145; 5K US$55"
   },
   {
    "sourceKey": "im703-mont-tremblant-2027",
@@ -9029,7 +9185,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "lavaredo-ultra-trail-2027",
@@ -9068,7 +9225,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "marathon-du-mont-blanc-2027",
@@ -9107,7 +9265,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "torrencial-2027",
@@ -9146,7 +9305,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "whistler-utmb-2027",
@@ -9185,7 +9345,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "western-states-100-2027",
@@ -9224,7 +9385,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "US$575 (plus an online processing fee)"
   },
   {
    "sourceKey": "im-frankfurt-2027",
@@ -9263,7 +9425,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "stubai-2027",
@@ -9302,7 +9465,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "gold-coast-marathon-2027",
@@ -9354,7 +9518,8 @@
    "tbcKind": null,
    "entryType": "ballot",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Marathon AUD 275 (payable after a successful ballot)"
   },
   {
    "sourceKey": "granfondo-kazakhstan-2027",
@@ -9432,7 +9597,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Successful ballot entrants: individual €779; relay €879"
   },
   {
    "sourceKey": "restonica-trail-2027",
@@ -9471,7 +9637,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "val-daran-utmb-2027",
@@ -9510,7 +9677,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "trail-verbier-2027",
@@ -9549,7 +9717,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "piut-2027",
@@ -9588,7 +9757,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-jonkoping-2027",
@@ -9627,7 +9797,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-swansea-2027",
@@ -9666,7 +9837,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "eiger-ultra-trail-2027",
@@ -9705,7 +9877,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "monte-rosa-2027",
@@ -9744,7 +9917,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-oregon-2027",
@@ -9783,7 +9957,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "speedgoat-2027",
@@ -9822,7 +9997,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "bucovina-2027",
@@ -9861,7 +10037,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "san-francisco-marathon-2027",
@@ -9900,7 +10077,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon current tier US$402 (processing fee not included)"
   },
   {
    "sourceKey": "im-lake-placid-2027",
@@ -9939,7 +10117,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-desaru-2027",
@@ -9978,7 +10157,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-maine-2027",
@@ -10017,7 +10197,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "quito-utmb-2027",
@@ -10056,7 +10237,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "kat-100-2027",
@@ -10095,7 +10277,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "gauja-2027",
@@ -10134,7 +10317,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-lapu-lapu-2027",
@@ -10173,7 +10357,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-rio-2027",
@@ -10212,7 +10397,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "borealys-2027",
@@ -10251,7 +10437,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "reykjavik-marathon-2027",
@@ -10290,7 +10477,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Early bird ISK 17,000 (until around 23 April 2027); general ISK 21,240; on site at the expo ISK 25,490"
   },
   {
    "sourceKey": "utmb-mont-blanc-2027",
@@ -10329,7 +10517,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im-copenhagen-2027",
@@ -10368,7 +10557,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-vichy-2027",
@@ -10407,7 +10597,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-world-championship-2027",
@@ -10446,7 +10637,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "sydney-marathon-2027",
@@ -10499,7 +10691,8 @@
    "entryType": "mixed",
    "qualifyNote": "高表現計劃（High Performance Program）設1,200個名額，須提交2025年7月1日後在世界田聯認證賽道取得的成績（18至34歲男子2:45:00、女子及非二元3:18:00，按年齡組遞增），按最快成績取錄，未獲選者自動進入抽籤。",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Australia / New Zealand AUD 280 / International AUD 330"
   },
   {
    "sourceKey": "im703-duisburg-2027",
@@ -10538,7 +10731,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-zell-am-see-2027",
@@ -10577,7 +10771,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "malaysia-ultra-trail-2027",
@@ -10616,7 +10811,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "wildstrubel-utmb-2027",
@@ -10655,7 +10851,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "kackar-2027",
@@ -10694,7 +10891,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "challenge-almere-2027",
@@ -10733,7 +10931,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "oceanman-kota-kinabalu-2027",
@@ -10811,7 +11010,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "great-north-run-2027",
@@ -10850,7 +11050,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "£70 (charged only if selected in the ballot)"
   },
   {
    "sourceKey": "im-france-2027",
@@ -10889,7 +11090,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im-south-hokkaido-2027",
@@ -10928,7 +11130,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Individual JP¥169,000 (processing fee included)"
   },
   {
    "sourceKey": "im703-weymouth-2027",
@@ -10967,7 +11170,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-sunshine-coast-2027",
@@ -11006,7 +11210,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-erkner-2027",
@@ -11045,7 +11250,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-santa-cruz-2027",
@@ -11084,7 +11290,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "julian-alps-trail-2027",
@@ -11123,7 +11330,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "snowbasin-2027",
@@ -11162,7 +11370,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "skyline-scotland-2027",
@@ -11201,7 +11410,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "oslo-marathon-2027",
@@ -11240,7 +11450,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Marathon NOK 1,350 (administration fee included; plus a NOK 50 day licence without a Norwegian annual licence); Half marathon NOK 1,150; 10K NOK 800"
   },
   {
    "sourceKey": "im-wales-2027",
@@ -11279,7 +11490,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-emilia-romagna-2027",
@@ -11318,7 +11530,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "montreal-marathon-2027",
@@ -11357,7 +11570,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Tiered pricing; the amount is shown at checkout"
   },
   {
    "sourceKey": "grindstone-2027",
@@ -11396,7 +11610,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "paraty-2027",
@@ -11435,7 +11650,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "berlin-marathon-2027",
@@ -11479,7 +11695,8 @@
    "entryType": "mixed",
    "qualifyNote": "快速跑手組須提交2025或2026年在AIMS認證、USATF名錄或世界馬拉松大滿貫年齡組排名賽事跑出的全馬成績（1983至2009年出生：男子2:45、女子3:10；1968至1982年出生：2:55／3:30；1967年或以前：3:25／4:20），惟達標並不保證獲得名額。",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "€215 (charged only if selected in the ballot)"
   },
   {
    "sourceKey": "warsaw-marathon-2027",
@@ -11518,7 +11735,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Non-residents, charged in euros by period: €63 / €75 / €88 / €100 / €125 (the earlier, the cheaper)"
   },
   {
    "sourceKey": "cologne-marathon-2027",
@@ -11557,7 +11775,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Tiered by number of entrants: €105 / €120 / €140 (current tier); Half marathon €75 / €90 / €100; Relay €160 per team"
   },
   {
    "sourceKey": "im-barcelona-2027",
@@ -11596,7 +11815,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "kodiak-2027",
@@ -11635,7 +11855,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im-world-championship-2027",
@@ -11674,7 +11895,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "lisbon-marathon-2027",
@@ -11713,7 +11935,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "2027 fees not yet published by the organiser (2026: €74 / €99 / €134)"
   },
   {
    "sourceKey": "chicago-marathon-2027",
@@ -11757,7 +11980,8 @@
    "entryType": "mixed",
    "qualifyNote": "時間達標組按比賽日年齡分組（16至34歲男子2:50:00、女子3:20:00，隨年齡組遞增至80歲以上4:50:00／5:20:00），成績須於2025年1月1日至2026年10月29日在USATF、世界田聯或同等機構認證賽道取得；另設過去十年完成芝加哥馬拉松五次或以上的Legacy Finisher保證名額。",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "US$250 (US residents) / US$260 (non-US residents)"
   },
   {
    "sourceKey": "baie-mont-saint-michel-2027",
@@ -11796,7 +12020,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "detroit-marathon-2027",
@@ -11835,7 +12060,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "2027 fees not yet published by the organiser (2026: tiered, US$120–170)"
   },
   {
    "sourceKey": "twin-cities-marathon-2027",
@@ -11874,7 +12100,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Lowest published price US$162 (the full tier table has not been published by the organiser)"
   },
   {
    "sourceKey": "im703-port-macquarie-2027",
@@ -11913,7 +12140,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-cascais-2027",
@@ -11952,7 +12180,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im703-dhofar-2027",
@@ -11991,7 +12220,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "dublin-marathon-2027",
@@ -12030,7 +12260,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "€130 (plus a platform fee); ballot fee €4 (refunded if not selected)"
   },
   {
    "sourceKey": "im703-florianopolis-2027",
@@ -12069,7 +12300,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "neapolis-marathon-2027",
@@ -12108,7 +12340,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "t50-hong-kong-cup-2027",
@@ -12147,7 +12380,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "amsterdam-marathon-2027",
@@ -12190,7 +12424,8 @@
    "tbcKind": "upcoming",
    "entryType": "fcfs",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Marathon €150 (race top included)"
   },
   {
    "sourceKey": "frankfurt-marathon-2027",
@@ -12229,7 +12464,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Tiered by bib number: from €111, up to €176; relay €200–240 per team"
   },
   {
    "sourceKey": "marine-corps-marathon-2027",
@@ -12268,7 +12504,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "2027 fees not yet published by the organiser (2026 standard fee US$240)"
   },
   {
    "sourceKey": "im703-greece-2027",
@@ -12307,7 +12544,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "auckland-marathon-2027",
@@ -12346,7 +12584,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Official prices to be announced."
   },
   {
    "sourceKey": "kullamannen-2027",
@@ -12385,7 +12624,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "nyc-marathon-2027",
@@ -12429,7 +12669,8 @@
    "entryType": "mixed",
    "qualifyNote": "於NYRR賽事跑出達標時間者可獲保證名額並於2027年2月3日至24日領取；於其他認證全馬達標者須於2月3日至10日申請，名額有限且不保證獲取錄（18至34歲標準：男子2小時53分、女子及非二元性別3小時13分）。",
    "lastVerified": "2026-12-16",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "2027 entry fees not yet announced by the organiser (2026: members US$269.66, non-members US$333.11)"
   },
   {
    "sourceKey": "im703-melbourne-2027",
@@ -12468,7 +12709,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "porto-marathon-2027",
@@ -12507,7 +12749,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "Christmas offer €60 (until 31 December 2026); then €80 / €90 / €100; Expo €150; VIP €300"
   },
   {
    "sourceKey": "torino-marathon-2027",
@@ -12546,7 +12789,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "queenstown-marathon-2027",
@@ -12585,7 +12829,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "bariloche-2027",
@@ -12624,7 +12869,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "im-malaysia-2027",
@@ -12663,7 +12909,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "philadelphia-marathon-2027",
@@ -12702,7 +12949,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "laguna-phuket-triathlon-2027",
@@ -12741,7 +12989,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies."
   },
   {
    "sourceKey": "florence-marathon-2027",
@@ -12780,7 +13029,8 @@
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
-   "certUrl": null
+   "certUrl": null,
+   "feeNoteEn": "The 2027 regulations publish a €69 Christmas offer price (600 places); the full fee table has not been published by the organiser"
   },
   {
    "sourceKey": "cim-2027",
@@ -13475,7 +13725,8 @@
    "qualifyNote": null,
    "lastVerified": "2026-12-16",
    "tbcKind": null,
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "€180 payable after a successful ballot (waitlist places €200)"
   },
   {
    "sourceKey": "kanazawa-marathon-2027",
@@ -13514,7 +13765,8 @@
    "qualifyNote": null,
    "lastVerified": "2026-12-16",
    "tbcKind": "unannounced",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "¥14,000 (2026 race fee, for reference)"
   },
   {
    "sourceKey": "kobe-marathon-2027",
@@ -13553,7 +13805,8 @@
    "qualifyNote": null,
    "lastVerified": "2026-12-16",
    "tbcKind": "unannounced",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Japan domestic ¥18,000 / Overseas ¥24,200 (2026 race fees, for reference)"
   },
   {
    "sourceKey": "fukuoka-marathon-2027",
@@ -13592,7 +13845,8 @@
    "qualifyNote": null,
    "lastVerified": "2026-12-16",
    "tbcKind": "unannounced",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Japan domestic ¥16,000 / Overseas ¥30,000 (2026 race fees, for reference)"
   },
   {
    "sourceKey": "hokkaido-marathon-2027",
@@ -13631,7 +13885,8 @@
    "qualifyNote": null,
    "lastVerified": "2026-12-16",
    "tbcKind": "unannounced",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Japan domestic ¥16,500 / Overseas ¥22,000 (2026 race fees, for reference)"
   },
   {
    "sourceKey": "singapore-marathon-2027",
@@ -13670,7 +13925,8 @@
    "qualifyNote": null,
    "lastVerified": "2026-12-16",
    "tbcKind": "unannounced",
-   "keyRace": true
+   "keyRace": true,
+   "feeNoteEn": "Marathon from S$188 (2026 race fee, for reference)"
   },
   {
    "sourceKey": "melbourne-marathon-2027",

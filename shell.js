@@ -546,6 +546,7 @@ function fxLine(r) {
   if (!parts.length) return '';
   return '<span class="fx">\u6e2f\u5e63\u7d04 ' + parts.slice(0, 3).join(' / ') + '\uff08\u4f30\u7b97\uff09</span>';
 }
+function feeText(r) { return (EN && r.feeNoteEn) ? r.feeNoteEn : (r.feeNote || ''); }
 
 /* ---------- 「差幾多」calculator data ---------- */
 // 百傑 thresholds (seconds), source-stated on hktop100.run
@@ -796,7 +797,7 @@ function card(r) {
     + '<div class="fields">'
     + field('日期', dateTxt, true)
     + field('地點', r.venue)
-    + (r.feeNote ? field('費用', esc(r.feeNote) + fx, true) : '')
+    + (r.feeNote ? field('費用', esc(feeText(r)) + fx, true) : '')
     + (dlHtml ? field('截止', dlHtml, true) : '')
     + '</div>'
     + '<div class="card-stars" data-starsfor="' + key + '"></div>'
@@ -859,7 +860,7 @@ function cardSlim(r) {
     ? r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join('・')
     : ((SPORT_ZH[r.sport] || '') + (r.region ? ' · ' + (REGION_ZH[r.region] || '') : ''));
   var fxTxt = fxLine(r).replace(/<[^>]+>/g, '');
-  var fact2 = r.feeNote ? esc(r.feeNote) + (fxTxt ? esc(' · ' + fxTxt) : '') : (r.venue ? esc(r.venue) : '');
+  var fact2 = r.feeNote ? esc(feeText(r)) + (fxTxt ? esc(' · ' + fxTxt) : '') : (r.venue ? esc(r.venue) : '');
   return '<div class="card slim" id="card-' + key + '">' + db + '<div class="card-main">'
     + '<h3><a href="/race/' + key + '">' + esc(dispName(r)) + '</a></h3>'
     + '<div class="badges">' + badges + '</div>'
