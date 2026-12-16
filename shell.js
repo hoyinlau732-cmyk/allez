@@ -2526,6 +2526,16 @@ function afterAuth(d) {
   } catch (e) {}
 }
 function wireAccountPage() {
+  var tabLi = document.getElementById('acct-tab-li'), tabRg = document.getElementById('acct-tab-rg');
+  var formLi = document.getElementById('acct-form-li'), formRg = document.getElementById('acct-form-rg');
+  function acctTab(reg) {
+    if (formLi) formLi.style.display = reg ? 'none' : '';
+    if (formRg) formRg.style.display = reg ? '' : 'none';
+    if (tabLi) tabLi.classList.toggle('on', !reg);
+    if (tabRg) tabRg.classList.toggle('on', !!reg);
+  }
+  if (tabLi) tabLi.onclick = function () { acctTab(false); };
+  if (tabRg) tabRg.onclick = function () { acctTab(true); };
   var rb = document.getElementById('rg-btn');
   if (rb) rb.onclick = function () {
     var email = document.getElementById('rg-email').value.trim();
@@ -3507,6 +3517,7 @@ const FOOTER = `  <footer>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">看合作方案 →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">資料如何核實、出錯如何處理：<a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">我們如何核實資料・更正記錄 →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">去海外比賽，名額連酒店一起辦妥：<a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">海外賽事套票 →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)"><a href="/about" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">關於 ALLEZ</a>・<a href="/privacy" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">私隱政策</a>・<a href="/terms" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">使用條款</a></div>
       </div>
       <div class="src">資料來自各賽事主辦單位官方頁面；日期、費用與名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用的港幣數字是估算，實際收費以付款時為準。排名與賽事資料引述自各官方及公開來源，版權屬原站所有，我們只做整理與連結，並不是官方來源。© 2026 ALLEZ。</div>
     </div>
@@ -3520,6 +3531,7 @@ const FOOTER_EN = `  <footer>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">Organisers &amp; brands: <a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">See partnership options →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">How data is verified and corrected: <a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">How we check our data · correction log →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">Racing overseas? Entry and hotel together: <a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Overseas race packages →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)"><a href="/about" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">About ALLEZ</a> · <a href="/privacy" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Privacy</a> · <a href="/terms" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Terms</a></div>
       </div>
       <div class="src">Race information comes from each event organiser's official pages; dates, fees and quotas can change — check the organiser's latest announcement before entering. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.</div>
     </div>

@@ -64,9 +64,11 @@ function card(r, en) {
     + (dist ? '<div style="font-size:13.5px;margin-top:8px">' + (en ? 'Distances: ' : '距離：') + esc(dist) + '</div>' : '')
     + (contents ? '<div style="font-size:13.5px;margin-top:2px">' + (en ? 'Package: ' : '套票：') + esc(contents) + '</div>' : '')
     + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">'
-    + (tp.soldOut ? '<span class="badge b-closed">' + (en ? 'Package sold out' : '套票已售罄') + '</span>' : '')
+    + (tp.soldOut ? '<span class="badge b-closed">' + (en ? 'Sold out' : '售罄') + '</span>' : '')
     + '<a class="btn btn-red" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none">' + (en ? 'Race & package details →' : '賽事同套票詳情 →') + '</a>'
-    + '<a class="btn btn-line" href="' + esc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — Holication ↗' : '報名套票 — Holication ↗') + '</a>'
+    + (tp.soldOut
+      ? '<span class="btn btn-line" aria-disabled="true" style="opacity:.5;pointer-events:none">' + (en ? 'Sold out — Holication' : '已售罄 — Holication') + '</span>'
+      : '<a class="btn btn-line" href="' + esc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — Holication ↗' : '報名套票 — Holication ↗') + '</a>')
     + '<a class="btn btn-line" href="/running-class" style="text-decoration:none">' + (en ? 'Race training — Sportiverse ↗' : '比賽訓練 — Sportiverse ↗') + '</a>'
     + '</div></div>';
 }
@@ -88,6 +90,9 @@ function build(lang) {
     + '<div class="rk-attr">' + (en
       ? '<strong>About these packages:</strong> The packages are provided and sold by Holication Travel Service Limited, a licensed travel agency (licence no. 354708). ALLEZ only compiles this information — we are not the seller and not Holication\'s agent. Prices, availability and terms are as published by Holication.'
       : '<strong>關於套票：</strong>套票由持牌旅行社 Holication Travel Service Limited（牌照編號 354708）提供及售賣，ALLEZ 只是整理資訊，不是賣家，亦不是 Holication 的代理。價錢、供應與條款，一律以 Holication 公布為準。') + '</div>'
+    + '<p class="p-note" style="margin:0 0 14px">' + (en
+      ? 'Sportiverse is a cooperation partner of ALLEZ; the race training classes linked from this site are provided by Sportiverse.'
+      : 'Sportiverse 為 ALLEZ 的合作夥伴；本站所連結的比賽訓練課程由 Sportiverse 提供。') + '</p>'
     + (list.length
       ? '<div class="grid">' + list.map(function (r) { return card(r, en); }).join('') + '</div>'
       : '<p style="color:var(--dim);font-size:13.5px">' + (en ? 'No packages yet.' : '暫時未有套票。') + '</p>')

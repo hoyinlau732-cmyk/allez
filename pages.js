@@ -51,6 +51,8 @@ const HERO = `<header class="hero">
         <div><div class="lab">運動</div><div class="num fd" id="st-sports">–</div></div>
       </div>
     </div>
+    <p style="font-size:15.5px;line-height:1.65;margin-top:18px;max-width:640px">為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。</p>
+    <div style="margin-top:14px"><a class="btn btn-red" href="/races?mode=all" style="text-decoration:none">瀏覽全部賽事 →</a></div>
     <div class="doors">
       <a class="door" href="/beginner" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">未跑過都不用怕，慢慢來。</div><span class="go">由這裡開始 →</span></a>
       <a class="door" href="/races" data-door="regular"><div class="dt">已在跑步，幫我選一場</div><div class="ds">精選已排好，點按即可選擇。</div><span class="go">看精選賽事 →</span></a>
@@ -432,6 +434,8 @@ const SEC_PBGAP = `  <section class="sec" id="sec-pbgap" style="margin-top:26px"
 const PAGES_EN_SUBS = [
   // hero
   ["跑步・田徑・越野・三鐵", "Running · Athletics · Trail · Triathlon"],
+  ["為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。", "Entry, ballot and deadline information for everyday runners racing in Hong Kong and overseas."],
+  ["瀏覽全部賽事 →", "Browse all races →"],
   ["<div class=\"lab\">賽事</div>", "<div class=\"lab\">Races</div>"],
   ["<div class=\"lab\">地區</div>", "<div class=\"lab\">Regions</div>"],
   ["<div class=\"lab\">運動</div>", "<div class=\"lab\">Sports</div>"],

@@ -68,8 +68,12 @@ function build(lang, nextRaw) {
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + (en ? 'Member account' : '會員帳戶') + '</h2><span class="line"></span></div>'
     + '<div id="acct-out">'
     + '<div class="panel">'
-    + '<p style="font-size:15px"><strong>' + (en ? 'Log in' : '登入') + '</strong></p>'
-    + googleBtn(en, en ? 'Continue with Google' : '使用 Google 登入', gHref)
+    + '<div style="display:flex;gap:8px">'
+    + '<button type="button" class="chip on" id="acct-tab-li">' + (en ? 'Log in' : '登入') + '</button>'
+    + '<button type="button" class="chip" id="acct-tab-rg">' + (en ? 'Register' : '註冊') + '</button>'
+    + '</div>'
+    + googleBtn(en, en ? 'Continue with Google' : '使用 Google 登入／註冊', gHref)
+    + '<div id="acct-form-li">'
     + '<div class="fgrid" style="margin-top:10px">'
     + '<div class="fitem"><label>' + (en ? 'Email' : '電郵') + '</label><input id="li-email" type="email" autocomplete="email"></div>'
     + '<div class="fitem"><label>' + (en ? 'Password' : '密碼') + '</label><input id="li-pass" type="password" autocomplete="current-password"></div>'
@@ -77,9 +81,7 @@ function build(lang, nextRaw) {
     + '<div style="margin-top:12px"><button type="button" class="btn btn-red" id="li-btn">' + (en ? 'Log in' : '登入') + '</button></div>'
     + '<div class="answer" id="li-out" style="display:none"></div>'
     + '</div>'
-    + '<div class="panel" style="margin-top:16px">'
-    + '<p style="font-size:15px"><strong>' + (en ? 'No account yet? Register' : '未有帳戶？登記') + '</strong></p>'
-    + googleBtn(en, en ? 'Continue with Google' : '使用 Google 註冊', gHref)
+    + '<div id="acct-form-rg" style="display:none">'
     + '<div class="fgrid" style="margin-top:10px">'
     + '<div class="fitem"><label>' + (en ? 'Email' : '電郵') + '</label><input id="rg-email" type="email" autocomplete="email"></div>'
     + '<div class="fitem"><label>' + (en ? 'Password (at least 8 characters)' : '密碼（最少 8 個字）') + '</label><input id="rg-pass" type="password" autocomplete="new-password"></div>'
@@ -90,6 +92,7 @@ function build(lang, nextRaw) {
       : '你的電郵只會用於登入，以及在你的裝置之間同步你的清單與個人檔案。') + '</p>'
     + '<div style="margin-top:12px"><button type="button" class="btn btn-red" id="rg-btn">' + (en ? 'Register' : '登記') + '</button></div>'
     + '<div class="answer" id="rg-out" style="display:none"></div>'
+    + '</div>'
     + '</div>'
     + '</div>'
     + '<div id="acct-in" style="display:none">'
@@ -103,6 +106,9 @@ function build(lang, nextRaw) {
     + '</div>'
     + profile
     + '</div>'
+    + '<p style="margin-top:16px;font-size:13px;color:var(--dim)">' + (en
+      ? 'How we handle your data: <a href="/privacy" style="color:var(--accent);font-weight:700">Privacy</a> · <a href="/terms" style="color:var(--accent);font-weight:700">Terms</a> · <a href="/about" style="color:var(--accent);font-weight:700">About ALLEZ</a>'
+      : '我們如何處理你的資料：<a href="/privacy" style="color:var(--accent);font-weight:700">私隱政策</a>・<a href="/terms" style="color:var(--accent);font-weight:700">使用條款</a>・<a href="/about" style="color:var(--accent);font-weight:700">關於 ALLEZ</a>') + '</p>'
     + '</section>';
   return shell.page({
     title: en ? 'ALLEZ — Member account' : 'ALLEZ — 會員帳戶',

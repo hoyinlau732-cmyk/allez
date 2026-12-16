@@ -1,0 +1,67 @@
+// ALLEZ static information pages — /about, /privacy, /terms. Short and
+// plain, linked from the footer of every page and from /account. Contact
+// is via Instagram only: the brand mailbox is not live yet, so no email
+// address is published anywhere on these pages.
+const shell = require('./shell');
+
+const P = 'font-size:14.5px;line-height:1.8';
+const PM = 'font-size:14.5px;line-height:1.8;margin-top:12px';
+const IG = '<a href="https://instagram.com/allez.sport" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">@allez.sport</a>';
+
+function wrap(lang, title, heading, inner) {
+  const en = lang === 'en';
+  const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + heading + '</h2><span class="line"></span></div>'
+    + '<div class="panel">' + inner + '</div></section>';
+  return shell.page({
+    title: 'ALLEZ — ' + title,
+    page: 'static', active: '', lang: en ? 'en' : 'zh', body: body
+  });
+}
+
+function about(lang) {
+  const en = lang === 'en';
+  const inner = en
+    ? '<p style="' + P + '">ALLEZ is a race calendar and entry-information platform. For everyday runners racing in Hong Kong and overseas, it brings together race dates, entry methods, ballots and deadlines in one place.</p>'
+      + '<p style="' + PM + '">Coverage focuses on running, athletics, trail running and triathlon, across Hong Kong, Asia and the rest of the world. Information comes from organisers&rsquo; official announcements, and each race shows its last-verified date — see <a href="/trust" style="color:var(--accent);font-weight:700">how we check our data</a>.</p>'
+      + '<p style="' + PM + '">ALLEZ is operated by the ALLEZ team. Contact us on Instagram: ' + IG + '.</p>'
+    : '<p style="' + P + '">ALLEZ 是一個比賽日曆與報名資訊平台，為在香港與海外參賽的市民跑手，將各場賽事的比賽日期、報名方法、抽籤與截止日期集中在一處。</p>'
+      + '<p style="' + PM + '">收錄範圍以跑步、田徑、越野跑與三項鐵人為主，涵蓋香港、亞洲與世界各地的賽事。資料來自主辦單位的官方公布，每場賽事均標明最後核實日期 — 詳見<a href="/trust" style="color:var(--accent);font-weight:700">我們如何核實資料</a>。</p>'
+      + '<p style="' + PM + '">ALLEZ 由 ALLEZ 團隊營運。聯絡我們：Instagram ' + IG + '。</p>';
+  return wrap(lang, en ? 'About ALLEZ' : '關於 ALLEZ', en ? 'About ALLEZ' : '關於 ALLEZ', inner);
+}
+
+function privacy(lang) {
+  const en = lang === 'en';
+  const inner = en
+    ? '<p style="' + P + '"><strong>What we collect.</strong> (1) Your account email address. (2) The profile fields you choose to fill in — display name, results and preferences; every field is optional. (3) The email address and race you give when you register for a reminder. (4) Where an entry form on this site is used, the entry details you submit for the organiser.</p>'
+      + '<p style="' + PM + '"><strong>Why.</strong> To log you in and sync your list and profile across your devices, to send the reminders you registered for, and to pass entry-form submissions to the relevant organiser. We do not use your data for anything else.</p>'
+      + '<p style="' + PM + '"><strong>We never sell your personal data.</strong></p>'
+      + '<p style="' + PM + '"><strong>Cookies.</strong> This site uses cookies to keep you logged in (session) and to remember your language choice.</p>'
+      + '<p style="' + PM + '"><strong>Access and deletion.</strong> To see or delete your data, contact us on Instagram: ' + IG + ' — we will handle your request.</p>'
+    : '<p style="' + P + '"><strong>我們收集甚麼。</strong>（一）你的帳戶電郵地址；（二）你自願填寫的個人檔案欄位 — 顯示名、成績與偏好，全部欄位均可留空；（三）你登記提醒時所留的電郵地址與所選賽事；（四）如你經本站的報名表格報名，你提交給主辦單位的報名資料。</p>'
+      + '<p style="' + PM + '"><strong>用途。</strong>讓你登入，並在你的裝置之間同步你的清單與個人檔案；寄送你登記的提醒；將報名資料交予相關主辦單位。除此之外，不會作其他用途。</p>'
+      + '<p style="' + PM + '"><strong>我們不會出售你的個人資料。</strong></p>'
+      + '<p style="' + PM + '"><strong>Cookie。</strong>本站使用 Cookie 記住你的登入狀態與語言選擇。</p>'
+      + '<p style="' + PM + '"><strong>查詢與刪除。</strong>如欲查詢或刪除你的資料，請透過 Instagram ' + IG + ' 聯絡我們，我們會處理。</p>';
+  return wrap(lang, en ? 'Privacy' : '私隱政策', en ? 'Privacy' : '私隱政策', inner);
+}
+
+function terms(lang) {
+  const en = lang === 'en';
+  const inner = en
+    ? '<p style="' + P + '">Race information on this site is for reference only. Dates, fees, quotas and entry arrangements are subject to each organiser&rsquo;s official announcements, which prevail in case of any difference.</p>'
+      + '<p style="' + PM + '">Entry is completed on the organiser&rsquo;s official channels. ALLEZ is not the organiser of the races listed here (except where a page states otherwise), and entry fees are never collected by ALLEZ.</p>'
+      + '<p style="' + PM + '">Travel packages are provided and sold by the licensed travel agency Holication — see <a href="/packages" style="color:var(--accent);font-weight:700">overseas race packages</a>. Training classes are provided by Sportiverse — see the <a href="/running-class" style="color:var(--accent);font-weight:700">running class</a> page.</p>'
+    : '<p style="' + P + '">本站的賽事資料只供參考。比賽日期、費用、名額與報名安排，一律以主辦單位的官方公布為準；如有出入，以官方公布為準。</p>'
+      + '<p style="' + PM + '">報名須於主辦單位的官方渠道完成。ALLEZ 不是本站所列賽事的主辦單位（個別頁面另有註明者除外），亦不會經手任何報名費。</p>'
+      + '<p style="' + PM + '">賽事套票由持牌旅行社 Holication 提供及售賣 — 詳見<a href="/packages" style="color:var(--accent);font-weight:700">海外賽事套票</a>；訓練課程由 Sportiverse 提供 — 詳見<a href="/running-class" style="color:var(--accent);font-weight:700">跑步訓練班</a>。</p>';
+  return wrap(lang, en ? 'Terms' : '使用條款', en ? 'Terms' : '使用條款', inner);
+}
+
+function build(which, lang) {
+  if (which === 'about') return about(lang);
+  if (which === 'privacy') return privacy(lang);
+  return terms(lang);
+}
+
+exports.build = build;
