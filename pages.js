@@ -50,8 +50,8 @@ const HERO = `<header class="hero">
     <div style="margin-top:14px"><a class="btn btn-red" href="/races?mode=all" style="text-decoration:none">瀏覽全部賽事 →</a></div>
     <div class="doors">
       <a class="door" href="/beginner" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">新手指南，一步一步來。</div><span class="go">由這裡開始 →</span></a>
-      <a class="door" href="/races" data-door="regular"><div class="dt">已在跑步</div><div class="ds">精選賽事，點按即選。</div><span class="go">看精選賽事 →</span></a>
-      <a class="door" href="/races?dist=full" data-door="overseas"><div class="dt">想跑海外馬</div><div class="ds">熱門海外賽事的抽籤、開報與截止日期。</div><span class="go">看海外賽事 →</span></a>
+      <a class="door" href="/races" data-door="regular"><div class="dt">已在跑步</div><div class="ds">精選賽事，點按即選。</div><span class="go">精選賽事 →</span></a>
+      <a class="door" href="/races?dist=full" data-door="overseas"><div class="dt">想跑海外馬</div><div class="ds">熱門海外賽事的抽籤、開報與截止日期。</div><span class="go">海外賽事 →</span></a>
     </div>
   </div>
 </header>`;
@@ -107,7 +107,7 @@ const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href=
       <button type="button" class="chip" data-sort="date">最早比賽</button>
       <button type="button" class="chip" data-sort="fee">費用最低</button>
     </div>
-    <div class="searchrow"><input id="f-search" type="search" placeholder="搜尋賽事名、地點、主辦" autocomplete="off"></div>
+    <div class="searchrow"><input id="f-search" type="search" placeholder="賽事名、地點、主辦" autocomplete="off"></div>
     <div class="chips" id="chips-quick">
       <span class="tb-label">熱門</span>
       <button class="chip" data-quick="trail">越野</button>
@@ -267,11 +267,15 @@ const SEC_HOW = `  <section class="sec" id="sec-how">
 function secRankings(lang) {
   return `  <section class="sec" id="sec-rankings">
     <div class="sec-head"><h2>達標計數機</h2><span class="line"></span></div>
-    <p class="sec-sub">輸入你的成績，計算與各場達標線差多少；榜單連結在下面。</p>
-    <div class="chips rk-index" style="margin-top:0;margin-bottom:14px"><a class="chip" href="#calc-panel">${lang === 'en' ? '1 · Gap check' : '1 · 差多少'}</a><a class="chip" href="#qual-panel">${lang === 'en' ? '2 · Qualifying gap' : '2 · 達標差距'}</a><a class="chip" href="#pred-panel">${lang === 'en' ? '3 · Predictor' : '3 · 成績預測'}</a><a class="chip" href="#hyrox-panel">4 · HYROX</a><a class="chip" href="#rk-body">${lang === 'en' ? '5 · Leaderboards' : '5 · 榜單'}</a></div>
-    ` + shell.calcPanel(lang) + shell.qualPanel(lang) + shell.predPanel(lang) + shell.hyroxPanel(lang) + `
+    <p class="sec-sub">輸入你的成績，計算與各場達標線差多少。</p>
+    <div class="chips rk-index" style="margin-top:0;margin-bottom:14px"><button type="button" class="chip rk-tab on" data-rktab="calc">${lang === 'en' ? '1 · Gap check' : '1 · 差多少'}</button><button type="button" class="chip rk-tab" data-rktab="qual">${lang === 'en' ? '2 · Qualifying gap' : '2 · 達標差距'}</button><button type="button" class="chip rk-tab" data-rktab="pred">${lang === 'en' ? '3 · Predictor' : '3 · 成績預測'}</button><button type="button" class="chip rk-tab" data-rktab="hyrox">4 · HYROX</button><button type="button" class="chip rk-tab" data-rktab="boards">${lang === 'en' ? '5 · Leaderboards' : '5 · 榜單'}</button></div>
+    ` + '<div class="rkpane" data-rkpane="calc">' + shell.calcPanel(lang) + '</div>'
+    + '<div class="rkpane" data-rkpane="qual" style="display:none">' + shell.qualPanel(lang) + '</div>'
+    + '<div class="rkpane" data-rkpane="pred" style="display:none">' + shell.predPanel(lang) + '</div>'
+    + '<div class="rkpane" data-rkpane="hyrox" style="display:none">' + shell.hyroxPanel(lang) + '</div>'
+    + '<div class="rkpane" data-rkpane="boards" style="display:none">' + `
     <div class="chips" id="rk-sports" style="margin-top:0"></div>
-    <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
+    <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div></div>
   </section>`;
 }
 const SEC_RANKINGS = secRankings('zh');
@@ -285,22 +289,22 @@ const HUB_SCHKM = `  <section class="sec">
     <a class="rk-linkcard" href="/hakone">
       <span class="t">箱根駅伝 2027 形勢</span><br>
       <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。</span><br>
-      <span class="go">看形勢 →</span>
+      <span class="go">形勢 →</span>
     </a>
     <a class="rk-linkcard" href="/taipei">
       <span class="t">台北馬拉松 2026 形勢</span><br>
       <span style="color:var(--dim);font-size:13.5px">2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道看點。</span><br>
-      <span class="go">看形勢 →</span>
+      <span class="go">形勢 →</span>
     </a>
     <a class="rk-linkcard" href="/packages">
       <span class="t">海外賽事套票</span><br>
       <span style="color:var(--dim);font-size:13.5px">參賽名額＋酒店 — 悉尼、大邱、名古屋等海外賽事。</span><br>
-      <span class="go">看套票 →</span>
+      <span class="go">套票 →</span>
     </a>
     <a class="rk-linkcard" href="/running-class">
       <span class="t">Sportiverse 跑步訓練班</span><br>
       <span style="color:var(--dim);font-size:13.5px">2027 新一期 — 為海外馬拉松做好準備，全期 12 堂，由 Sportiverse 提供。</span><br>
-      <span class="go">看課程與報名 →</span>
+      <span class="go">課程與報名 →</span>
     </a>
   </section>
 `;
@@ -308,23 +312,23 @@ const HUB_PACKAGES = `  <section class="sec" id="sec-hub-packages">
     <a class="rk-linkcard" href="/packages" style="background:var(--brand-tint);border-color:var(--accent);margin-bottom:0">
       <span class="t">海外賽事套票</span><br>
       <span style="color:var(--dim);font-size:13.5px">參賽名額＋酒店 — 由持牌旅行社 Holication 提供，悉尼、黃金海岸、大邱、名古屋等賽事。</span><br>
-      <span class="go">看套票 →</span>
+      <span class="go">套票 →</span>
     </a>
   </section>
 `;
 const HUB_RACES = `  <section class="sec" id="sec-hub-races">
-    <div class="sec-head"><h2>今季香港精選</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">看全部 →</a></div>
+    <div class="sec-head"><h2>今季香港精選</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">全部 →</a></div>
     <div class="grid" id="hub-grid"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>
 `;
 const HUB_CD = `  <section class="sec" id="sec-hub-cd">
-    <div class="sec-head"><h2>即將截止</h2><span class="line"></span><a class="btn btn-line" href="/deadlines" style="text-decoration:none">看全部 →</a></div>
+    <div class="sec-head"><h2>即將截止</h2><span class="line"></span><a class="btn btn-line" href="/deadlines" style="text-decoration:none">全部 →</a></div>
     <div class="cd-list" id="hub-cd-list"></div>
     <div style="margin-top:10px"><a class="btn btn-line" href="/openings" style="text-decoration:none">開報週表：即將開報的賽事 →</a></div>
   </section>
 `;
 const HUB_KEY = `  <section class="sec" id="sec-hub-key">
-    <div class="sec-head"><h2>重點海外賽事</h2><span class="line"></span><a class="btn btn-line" href="/races?mode=all" style="text-decoration:none">看全部 →</a></div>
+    <div class="sec-head"><h2>重點海外賽事</h2><span class="line"></span><a class="btn btn-line" href="/races?mode=all" style="text-decoration:none">全部 →</a></div>
     <p class="sec-sub">香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；已核實的賽事會在卡上標示核實日期。</p>
     <div class="cd-list" id="hub-key-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>
@@ -351,13 +355,13 @@ try {
 function hubFind(lang) {
   const en = lang === 'en';
   return `  <section class="sec" id="sec-hub-find">
-    <div class="sec-head"><h2>找海外賽事</h2><span class="line"></span></div>
+    <div class="sec-head"><h2>海外賽事</h2><span class="line"></span></div>
     <p class="sec-sub">按月份、目的地與距離篩選。</p>
     <div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
       <div class="fitem" style="flex:1 1 140px;margin:0"><label>月份</label><select id="finder-month"><option value="">不限月份</option>${en ? FIND_MONTHS_EN : FIND_MONTHS}</select></div>
       <div class="fitem" style="flex:1 1 140px;margin:0"><label>目的地</label><select id="finder-region"><option value="">不限目的地</option>${en ? FIND_REGIONS_EN : FIND_REGIONS}</select></div>
       <div class="fitem" style="flex:1 1 140px;margin:0"><label>距離</label><select id="finder-dist"><option value="">不限距離</option><option value="full">全馬</option><option value="half">半馬</option><option value="10k">10K</option><option value="short">短途・歡樂跑</option><option value="ultra">超馬・越野</option></select></div>
-      <button class="btn btn-red" id="finder-go" type="button">搜尋賽事</button>
+      <button class="btn btn-red" id="finder-go" type="button">搜尋</button>
     </div>
   </section>
 `;
@@ -368,7 +372,7 @@ const HUB_TOP100 = `  <section class="sec" id="sec-hub-top100">
   </section>
 `;
 const HUB_TILES = `  <section class="sec" id="sec-hub-tiles">
-    <div class="sec-head"><h2>按類型找</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">看全部 →</a></div>
+    <div class="sec-head"><h2>按類型</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">全部 →</a></div>
     <div class="tiles">
       <a class="tile" href="/races?dist=full"><span class="tt">全馬</span><span class="ts">42.195K</span></a>
       <a class="tile" href="/races?dist=half"><span class="tt">半馬</span><span class="ts">21.0975K</span></a>
@@ -380,7 +384,7 @@ const HUB_TILES = `  <section class="sec" id="sec-hub-tiles">
   </section>
 `;
 const HUB_LEAGUES = `  <section class="sec" id="sec-hub-leagues">
-    <div class="sec-head"><h2>球類聯賽</h2><span class="line"></span><a class="btn btn-line" href="/leagues" style="text-decoration:none">看全部 →</a></div>
+    <div class="sec-head"><h2>球類聯賽</h2><span class="line"></span><a class="btn btn-line" href="/leagues" style="text-decoration:none">全部 →</a></div>
     <p class="sec-sub">籃球、足球、手球聯賽的報名截止、費用與報名方法。</p>
     <div class="tiles">
       <a class="tile" href="/leagues?sport=basketball"><span class="tt">籃球</span><span class="ts">聯賽報名</span></a>
@@ -391,7 +395,7 @@ const HUB_LEAGUES = `  <section class="sec" id="sec-hub-leagues">
 `;
 function hubRegions(lang) {
   return `  <section class="sec" id="sec-hub-regions">
-    <div class="sec-head"><h2>按地區找</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">看全部 →</a></div>
+    <div class="sec-head"><h2>按地區</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">全部 →</a></div>
     <div class="chips" style="margin-top:2px">${lang === 'en' ? HUB_REGION_CHIPS_EN : HUB_REGION_CHIPS}</div>
   </section>
 `;
@@ -407,7 +411,7 @@ const CAL_SEC = `  <section class="sec" id="sec-calendar">
     <div id="cal-day" style="margin-top:16px"></div>
   </section>
 `;
-const MATCH_CTA = '<div style="margin-top:14px"><a class="btn btn-ink" href="/calendar" style="text-decoration:none">看你的賽事日曆 →</a></div>';
+const MATCH_CTA = '<div style="margin-top:14px"><a class="btn btn-ink" href="/calendar" style="text-decoration:none">你的賽事日曆 →</a></div>';
 
 const SEC_PBGAP = `  <section class="sec" id="sec-pbgap">
     <div class="sec-head"><h2>你差多少</h2><span class="line"></span></div>
@@ -435,13 +439,13 @@ const PAGES_EN_SUBS = [
   ["由這裡開始 →", "Start here →"],
   ["<div class=\"dt\">已在跑步</div>", "<div class=\"dt\">Already running</div>"],
   ["精選賽事，點按即選。", "Curated races — tap to pick."],
-  ["看精選賽事 →", "See featured races →"],
+  ["精選賽事 →", "Featured races →"],
   ["<div class=\"dt\">想跑海外馬</div>", "<div class=\"dt\">Race overseas</div>"],
   ["熱門海外賽事的抽籤、開報與截止日期。", "Ballots, opening dates and deadlines for top overseas races."],
-  ["看海外賽事 →", "See overseas races →"],
+  ["海外賽事 →", "Overseas races →"],
   ["<h2>重點海外賽事</h2>", "<h2>Key overseas races</h2>"],
   ["香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；已核實的賽事會在卡上標示核實日期。", "The overseas marathons Hong Kong runners enter most — ballot, opening and deadline dates at a glance; verified races show their last-verified date on the card."],
-  ["<h2>找海外賽事</h2>", "<h2>Find an overseas race</h2>"],
+  ["<h2>海外賽事</h2>", "<h2>Overseas races</h2>"],
   ["按月份、目的地與距離篩選。", "Filter by month, destination and distance."],
   ["<label>月份</label>", "<label>Month</label>"],
   ["<label>目的地</label>", "<label>Destination</label>"],
@@ -453,7 +457,7 @@ const PAGES_EN_SUBS = [
   ["<option value=\"half\">半馬</option>", "<option value=\"half\">Half marathon</option>"],
   ["<option value=\"short\">短途・歡樂跑</option>", "<option value=\"short\">Short · fun run</option>"],
   ["<option value=\"ultra\">超馬・越野</option>", "<option value=\"ultra\">Ultra · trail</option>"],
-  ["搜尋賽事", "Search races"],
+  [">搜尋</button>", ">Search</button>"],
   ["香港長跑百傑榜由馮顯峰義務整理，本站只提供連結：", "Hong Kong's all-time Top 100 rankings are compiled voluntarily by Fung Hin-fung; this site only links to them: "],
   ["各場達標線，點按即可計算。", "Qualifying standards — work out your gap."],
   ["去達標計數機 →", "Open the standards calculator →"],
@@ -499,7 +503,7 @@ const PAGES_EN_SUBS = [
   [">最快截止</button>", ">Earliest deadline</button>"],
   [">最早比賽</button>", ">Earliest race day</button>"],
   [">費用最低</button>", ">Lowest fee</button>"],
-  ["placeholder=\"搜尋賽事名、地點、主辦\"", "placeholder=\"Search race name, venue, organiser\""],
+  ["placeholder=\"賽事名、地點、主辦\"", "placeholder=\"Race name, venue, organiser\""],
   ["<span class=\"tb-label\">熱門</span>", "<span class=\"tb-label\">Popular</span>"],
   [">半馬</button>", ">Half marathon</button>"],
   [">全馬</button>", ">Marathon</button>"],
@@ -633,7 +637,7 @@ const PAGES_EN_SUBS = [
    "<p>Japanese races often use platforms like RUNNET, some with dedicated pages for international runners; US and European races are usually entered on the official site. Keep the confirmation email — collecting your bib usually requires your passport.</p>"],
   // rankings head
   ["<h2>達標計數機</h2>", "<h2>Standards Calculator</h2>"],
-  ["輸入你的成績，計算與各場達標線差多少；榜單連結在下面。", "Enter your result to see the gap to each standard; leaderboard links are below."],
+  ["輸入你的成績，計算與各場達標線差多少。", "Enter your result to see the gap to each standard."],
   // hub sections
   ["<h2>焦點專頁</h2>", "<h2>Featured pages</h2>"],
   ["渣打香港馬拉松 2027 專頁", "Standard Chartered Hong Kong Marathon 2027"],
@@ -641,28 +645,28 @@ const PAGES_EN_SUBS = [
   ["入專頁 →", "Open the page →"],
   ["箱根駅伝 2027 形勢", "Hakone Ekiden 2027 — form guide"],
   ["2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。", "2–3 January 2027 — team strength table and full entry lists with PBs."],
-  ["看形勢 →", "See the form guide →"],
+  ["形勢 →", "Form guide →"],
   ["台北馬拉松 2026 形勢", "Taipei Marathon 2026 — form guide"],
   ["2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道看點。", "20 December 2026 — elite field, course records, course guide."],
   ["<span class=\"t\">海外賽事套票</span>", "<span class=\"t\">Overseas race packages</span>"],
   ["參賽名額＋酒店 — 由持牌旅行社 Holication 提供，悉尼、黃金海岸、大邱、名古屋等賽事。", "Race entry + hotel — provided by Holication, a licensed travel agency. Sydney, Gold Coast, Daegu, Nagoya and more."],
   ["參賽名額＋酒店 — 悉尼、大邱、名古屋等海外賽事。", "Race entry + hotel — Sydney, Daegu, Nagoya and more."],
-  ["看套票 →", "See the packages →"],
+  ["套票 →", "Packages →"],
   ["<span class=\"t\">Sportiverse 跑步訓練班</span>", "<span class=\"t\">Sportiverse running class</span>"],
   ["2027 新一期 — 為海外馬拉松做好準備，全期 12 堂，由 Sportiverse 提供。", "New 2027 term — get ready for an overseas marathon over 12 sessions, provided by Sportiverse."],
-  ["看課程與報名 →", "See the class & sign up →"],
+  ["課程與報名 →", "Class & sign up →"],
   ["<h2>今季香港精選</h2>", "<h2>Hong Kong picks this season</h2>"],
-  [">看全部 →</a>", ">See all →</a>"],
+  [">全部 →</a>", ">All →</a>"],
   ["<h2>即將截止</h2>", "<h2>Closing soon</h2>"],
   ["開報週表：即將開報的賽事 →", "Entry openings: races opening soon →"],
-  ["<h2>按類型找</h2>", "<h2>Browse by type</h2>"],
+  ["<h2>按類型</h2>", "<h2>By type</h2>"],
   ["<span class=\"tt\">全馬</span>", "<span class=\"tt\">Marathon</span>"],
   ["<span class=\"tt\">半馬</span>", "<span class=\"tt\">Half marathon</span>"],
   ["<span class=\"ts\">短途入門</span>", "<span class=\"ts\">Short-distance starter</span>"],
   ["<span class=\"tt\">越野</span><span class=\"ts\">山賽・超馬</span>", "<span class=\"tt\">Trail</span><span class=\"ts\">Trail races · Ultras</span>"],
   ["<span class=\"tt\">接力</span><span class=\"ts\">隊際賽事</span>", "<span class=\"tt\">Relay</span><span class=\"ts\">Team events</span>"],
   ["<span class=\"tt\">新手</span><span class=\"ts\">第一次比賽</span>", "<span class=\"tt\">Beginners</span><span class=\"ts\">Your first race</span>"],
-  ["<h2>按地區找</h2>", "<h2>Browse by region</h2>"],
+  ["<h2>按地區</h2>", "<h2>By region</h2>"],
   // leagues hub section
   ["<h2>球類聯賽</h2>", "<h2>Team-sport leagues</h2>"],
   ["籃球、足球、手球聯賽的報名截止、費用與報名方法。", "Entry deadlines, fees and how to enter for basketball, football and handball leagues."],
@@ -678,7 +682,7 @@ const PAGES_EN_SUBS = [
   ["<span class=\"cal-mk\">黃框＝適合你</span>", "<span class=\"cal-mk\">Yellow outline = suits you</span>"],
   ["<span class=\"cal-mk\"><i class=\"cal-dot dl\"></i>截止</span><span class=\"cal-mk\"><i class=\"cal-dot op\"></i>開報</span><span class=\"cal-mk\"><i class=\"cal-dot rs\"></i>公布結果</span><span class=\"cal-mk\"><i class=\"cal-dot py\"></i>繳費</span><span class=\"cal-mk\"><i class=\"cal-dot rc\"></i>比賽日</span>", "<span class=\"cal-mk\"><i class=\"cal-dot dl\"></i>Deadline</span><span class=\"cal-mk\"><i class=\"cal-dot op\"></i>Entries open</span><span class=\"cal-mk\"><i class=\"cal-dot rs\"></i>Results announced</span><span class=\"cal-mk\"><i class=\"cal-dot py\"></i>Payment due</span><span class=\"cal-mk\"><i class=\"cal-dot rc\"></i>Race day</span>"],
   // match CTA + PB gap
-  ["看你的賽事日曆 →", "See your race calendar →"],
+  ["你的賽事日曆 →", "Your race calendar →"],
   ["<h2>你差多少</h2>", "<h2>Your gap</h2>"],
   ["用你記錄的 PB，對照百傑門檻與渣馬挑戰組達標線。", "Your saved PB against the Top 100 thresholds and the SCHKM Challenge Group standards."],
   // repairs / functional links
@@ -720,7 +724,7 @@ function build(name, lang) {
   const ck = name + ':' + lang;
   if (_cache[ck]) return _cache[ck];
   let out;
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T(SEC_MINE + HUB_KEY + hubFind(lang) + HUB_CD + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang) + HUB_TOP100, lang) });
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + SEC_MINE + HUB_KEY + hubFind(lang) + HUB_CD + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang) + HUB_TOP100, lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });

@@ -1699,7 +1699,34 @@
     "Challenge Group: proof of a personal finish (net) time run between 1 January 2025 and 31 August 2026 at an event recognised by the organiser, World Athletics or AIMS"
    ],
    "entryMethodEn": "Public ballot entry (11 Sep 2026 14:00 to 20 Sep 19:00, now closed)",
-   "eventsNoteEn": "Marathon / half marathon / 10 km"
+   "eventsNoteEn": "Marathon / half marathon / 10 km",
+   "courseFacts": {
+    "climbs": [
+     {
+      "name": "昂船洲大橋及引道",
+      "km": 8.7,
+      "note": "全程第一道大橋，上橋一段是前半程主要的上坡位。",
+      "nameEn": "Stonecutters Bridge and approach",
+      "noteEn": "The first big bridge — the approach is the main climb of the first half."
+     },
+     {
+      "name": "青衣西高架・青馬大橋折返",
+      "km": 13.3,
+      "note": "前半程爬升最明顯的一段。",
+      "nameEn": "Tsing Yi west viaduct · Tsing Ma Bridge turn",
+      "noteEn": "The most noticeable climb of the first half."
+     },
+     {
+      "name": "西隧出口上斜",
+      "km": 34.6,
+      "note": "全程最辛苦的一段：由隧道最低點（大會公布約 −30 米）一路爬回地面，出隧道再上干諾道西天橋。",
+      "nameEn": "Western Harbour Crossing exit climb",
+      "noteEn": "The toughest stretch of the course: from the tunnel low point (officially about −30 m) back up to street level, then onto the Connaught Road West flyover."
+     }
+    ],
+    "sourceNote": "路段與位置按官方公布路線整理，詳見本頁賽道分析。",
+    "sourceNoteEn": "Sections and positions compiled from the officially published route — see the course analysis on this page."
+   }
   },
   {
    "sourceKey": "hkba-league-2026-playoffs",

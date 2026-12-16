@@ -239,7 +239,7 @@ function buildBody() {
     <a class="rk-linkcard" href="/taipei">
       <span class="t">台北馬拉松 2026 形勢</span><br>
       <span style="color:var(--dim);font-size:13.5px">2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道看點。</span><br>
-      <span class="go">看形勢 →</span>
+      <span class="go">形勢 →</span>
     </a>
   </section>` + HAKONE_LAZY_SCRIPT;
 }
@@ -272,7 +272,7 @@ const HAKONE_EN_SUBS = [
   ['入專頁 →', 'Open the page →'],
   ['台北馬拉松 2026 形勢', 'Taipei Marathon 2026 — form guide'],
   ['2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道看點。', '20 December 2026 — elite field, course records, course guide.'],
-  ['看形勢 →', 'See the form guide →'],
+  ['形勢 →', 'Form guide →'],
   ['半馬 ', 'Half marathon '],
   ['箱根駅伝是日本最具代表性的大學長跑接力賽，每年新年舉行。21 支大學隊伍由東京大手町出發，跑入箱根蘆之湖再折返，全程約 217 公里，分成 10 個區間，每隊派 10 名跑手，一人跑一區，將一條稱為「襷」的布帶傳下去。第一天跑往路（前 5 區），第二天跑復路（後 5 區），兩天總時間最快的那隊勝出。',
    'The Hakone Ekiden is Japan\'s best-known university long-distance relay, held every New Year. Twenty-one university teams run from Otemachi, Tokyo, to Lake Ashi in Hakone and back — about 217 km in 10 legs, one runner per leg, passing a sash called a tasuki. Day 1 covers the outbound legs (1–5) and day 2 the return legs (6–10); the fastest combined time over the two days wins.'],

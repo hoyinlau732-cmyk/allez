@@ -140,6 +140,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
 // moderation UI in v1).
 const COMMENTS_FILE = storeFile('comments.json');
 const COMMENT_TAGS = ['完成', 'PB', '第一次參加', '志願者', '完賽', '第一次參賽'];
+// Optional "toughest part" segment tag on race comments (2026-12-17).
+const COMMENT_SEGS = ['頭段', '中段', '尾段', '補給', '天氣', '其他'];
 // Optional self-reported finish-time band, shown beside the commenter's name
 // so star ratings carry the reviewer's level as context. Free text is never
 // accepted — only these fixed bands.
@@ -712,6 +714,7 @@ async function runReminderScheduler() {
       }
     }
     saveMailSent();
+    await runStatusChangePass();
   } catch (e) { /* a scheduler failure must never take the server down */ }
   reminderRunActive = false;
 }
@@ -721,6 +724,164 @@ function startMailScheduler() {
   runReminderScheduler();
   const t = setInterval(runReminderScheduler, 6 * 3600 * 1000);
   if (t.unref) t.unref();
+}
+// ============================================================
+// Status-change notices (2026-12-17): a per-race fingerprint of the
+// material entry fields is snapshotted to status-snapshot.json in
+// the store dir. Each scheduler pass compares the live catalogue
+// against the snapshot; when a race's fingerprint moves, everyone
+// who registered a reminder for that race (any source) gets ONE
+// email describing what changed, in their stored language. The
+// very first pass after the snapshot file is created only writes
+// the baseline — it never emails, so enabling the chain cannot
+// blast out stale "changes". Sent keys live in the same mail-sent
+// log with a 'chg|' prefix, so restarts never re-send a change.
+// A patrol data update + deploy therefore triggers notices on the
+// next scheduler pass (boot pass included) with no extra wiring.
+// ============================================================
+const STATUS_FIELDS = ['entryStatus', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'payDeadline', 'entryDeadline', 'startDate', 'endDate'];
+const STATUS_FIELD_LABELS = {
+  entryStatus: { zh: '報名狀態', en: 'Entry status' },
+  entryType: { zh: '報名方式', en: 'Entry method' },
+  entryOpenDate: { zh: '開報日期', en: 'Entries open' },
+  ballotOpenDate: { zh: '抽籤開始', en: 'Ballot opens' },
+  ballotCloseDate: { zh: '抽籤截止', en: 'Ballot closes' },
+  ballotResultDate: { zh: '抽籤結果公布', en: 'Ballot results' },
+  payDeadline: { zh: '繳費期限', en: 'Payment deadline' },
+  entryDeadline: { zh: '報名截止', en: 'Entry deadline' },
+  startDate: { zh: '比賽日期', en: 'Race date' },
+  endDate: { zh: '比賽日期（完）', en: 'Race end date' }
+};
+function statusValueText(field, v, en) {
+  if (v === null || v === undefined || v === '') return en ? 'not announced yet' : '未公布';
+  if (field === 'entryStatus') {
+    if (v === 'open') return en ? 'Open for entries' : '接受報名中';
+    if (v === 'closed') return en ? 'Entries closed' : '報名已截止';
+    return en ? 'To be confirmed' : '待核實';
+  }
+  if (field === 'entryType') {
+    if (v === 'ballot') return en ? 'Ballot' : '抽籤';
+    if (v === 'fcfs') return en ? 'First come, first served' : '先到先得';
+    if (v === 'qualifying') return en ? 'Qualifying standard' : '達標制';
+    if (v === 'mixed') return en ? 'Mixed' : '混合';
+    return String(v);
+  }
+  return String(v);
+}
+function raceFingerprint(r) {
+  const o = {};
+  for (const f of STATUS_FIELDS) o[f] = r[f] === undefined ? null : r[f];
+  return JSON.stringify(o);
+}
+const STATUS_SNAPSHOT_FILE = storeFile('status-snapshot.json');
+let statusSnapshot = { races: {} };
+let statusBaselinePending = true;
+try {
+  const loadedSnap = JSON.parse(fs.readFileSync(STATUS_SNAPSHOT_FILE, 'utf8'));
+  if (loadedSnap && loadedSnap.races && typeof loadedSnap.races === 'object') { statusSnapshot = loadedSnap; statusBaselinePending = Object.keys(loadedSnap.races).length === 0; }
+} catch (e) { /* first run: baseline pass writes it */ }
+let statusSnapDirty = false, statusSnapTimer = null;
+function saveStatusSnapshot() {
+  if (!statusSnapDirty) return;
+  statusSnapDirty = false;
+  try { fs.writeFileSync(STATUS_SNAPSHOT_FILE, JSON.stringify(statusSnapshot)); } catch (e) { /* ephemeral fs: ignore */ }
+}
+function markStatusSnapDirty() {
+  statusSnapDirty = true;
+  if (!statusSnapTimer) { statusSnapTimer = setTimeout(() => { statusSnapTimer = null; saveStatusSnapshot(); }, 500); if (statusSnapTimer.unref) statusSnapTimer.unref(); }
+}
+function statusChangeEmail(signup, race, changes) {
+  const nameZh = signup.raceName || (race && (race.nameZh || race.nameEn)) || signup.raceKey;
+  const nameEn = (race && race.nameEn) || signup.raceName || signup.raceKey;
+  const url = 'https://allez.hk/race/' + encodeURIComponent(signup.raceKey);
+  const en = signup.lang === 'en';
+  const linesZh = changes.map(c => '・' + STATUS_FIELD_LABELS[c.field].zh + '：' + statusValueText(c.field, c.from, false) + ' → ' + statusValueText(c.field, c.to, false));
+  const linesEn = changes.map(c => '- ' + STATUS_FIELD_LABELS[c.field].en + ': ' + statusValueText(c.field, c.from, true) + ' -> ' + statusValueText(c.field, c.to, true));
+  const zhSubject = 'ALLEZ 賽事更新：' + nameZh;
+  const enSubject = 'ALLEZ race update: ' + nameEn;
+  const zhBody = [
+    '你好：',
+    '',
+    '你曾在 ALLEZ 登記「' + nameZh + '」的提醒。這場賽事的資料有以下更新：',
+    ''
+  ].concat(linesZh).concat([
+    '',
+    '賽事詳情：' + url,
+    '',
+    '最新消息以主辦單位官方公布為準。',
+    '回覆本電郵即可聯絡 ALLEZ 團隊；如不想再收到這場賽事的提醒，回覆本電郵告訴我們即可。',
+    '',
+    '— ALLEZ 團隊'
+  ]).join('\n');
+  const enBody = [
+    'Hello,',
+    '',
+    'You asked ALLEZ to remind you about ' + nameEn + '. The race details have been updated:',
+    ''
+  ].concat(linesEn).concat([
+    '',
+    'Race details: ' + url,
+    '',
+    'Always check the organiser\'s latest announcement for the final word.',
+    'Reply to this email to reach the ALLEZ team, or to stop reminders for this race.',
+    '',
+    '— The ALLEZ team'
+  ]).join('\n');
+  const main = en ? enBody : zhBody;
+  const short = en
+    ? '中文摘要：你曾在 ALLEZ 登記「' + nameZh + '」的提醒；這場賽事的資料有更新。詳情：' + url
+    : 'In English: You asked ALLEZ to remind you about ' + nameEn + '; its details have been updated. Details: ' + url;
+  const text = main + '\n\n— — —\n' + short + '\n';
+  const htmlMain = (en ? enBody : zhBody).split('\n').map(l => l ? '<p style="margin:0 0 10px">' + escHtml(l).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>') + '</p>' : '').join('');
+  const html = '<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a">' + htmlMain
+    + '<p style="margin:16px 0 0;font-size:13px;color:#666">' + escHtml(short).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>') + '</p></div>';
+  return { subject: en ? enSubject : zhSubject, text: text, html: html };
+}
+async function runStatusChangePass() {
+  // Baseline pass: record the current catalogue, email nobody.
+  if (statusBaselinePending) {
+    for (const r of PUBLIC_RACES) statusSnapshot.races[r.sourceKey] = raceFingerprint(r);
+    statusBaselinePending = false;
+    markStatusSnapDirty(); saveStatusSnapshot();
+    return;
+  }
+  // Group reminder recipients per race (one email per person per change).
+  const byRace = new Map();
+  for (const s of remindersStore.signups) {
+    if (!s || !s.email || !s.raceKey) continue;
+    if (!byRace.has(s.raceKey)) byRace.set(s.raceKey, new Map());
+    const m = byRace.get(s.raceKey);
+    if (!m.has(s.email)) m.set(s.email, s);
+  }
+  for (const r of PUBLIC_RACES) {
+    const fp = raceFingerprint(r);
+    const prev = statusSnapshot.races[r.sourceKey];
+    if (prev === fp) continue;
+    statusSnapshot.races[r.sourceKey] = fp;
+    markStatusSnapDirty();
+    if (prev === undefined) continue; // newly catalogued race: baseline it silently
+    let prevObj = {};
+    try { prevObj = JSON.parse(prev); } catch (e) { prevObj = {}; }
+    const nowObj = JSON.parse(fp);
+    const changes = [];
+    for (const f of STATUS_FIELDS) {
+      const a = prevObj[f] === undefined ? null : prevObj[f];
+      const b = nowObj[f] === undefined ? null : nowObj[f];
+      if (a !== b) changes.push({ field: f, from: a, to: b });
+    }
+    if (!changes.length) continue;
+    const recipients = byRace.get(r.sourceKey);
+    if (!recipients || !recipients.size) continue;
+    const fpTag = crypto.createHash('sha1').update(fp).digest('hex').slice(0, 12);
+    for (const signup of recipients.values()) {
+      const key = 'chg|' + signup.email + '|' + r.sourceKey + '|' + fpTag;
+      if (mailSentStore.keys[key]) continue;
+      const em = statusChangeEmail(signup, r, changes);
+      const res = await mail.sendMail({ to: signup.email, subject: em.subject, text: em.text, html: em.html });
+      if (res && res.ok) { mailSentStore.keys[key] = Date.now(); markMailSentDirty(); }
+    }
+  }
+  saveStatusSnapshot(); saveMailSent();
 }
 // --- password reset tokens: only the SHA-256 hash is stored, never
 // the token itself. Single-use, 1-hour expiry, persisted so a redeploy
@@ -778,6 +939,79 @@ function resetEmail(email, link, en) {
   const html = '<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a">' + htmlMain
     + '<p style="margin:16px 0 0;font-size:13px;color:#666">' + escHtml(short).replace(escHtml(link), '<a href="' + link + '">' + link + '</a>') + '</p></div>';
   return { subject: en ? enSubject : zhSubject, text: text, html: html };
+}
+// ============================================================
+// Subscribable season calendar (2026-12-17): the one-off .ics
+// export becomes a feed a calendar app can subscribe to. A token
+// (random, unguessable) identifies the subscriber; the feed serves
+// every stage of the races tied to that token: the keys stored on
+// the token (a guest's local list at subscribe time), the races
+// that email registered reminders for, and — for member tokens —
+// the account's synced list. Tokens live in ics-tokens.json in the
+// store dir. The token URL is the credential; treat it like one.
+// ============================================================
+const ICS_TOKENS_FILE = storeFile('ics-tokens.json');
+let icsTokensStore = { tokens: {} };
+try {
+  const loadedIcs = JSON.parse(fs.readFileSync(ICS_TOKENS_FILE, 'utf8'));
+  if (loadedIcs && loadedIcs.tokens && typeof loadedIcs.tokens === 'object') icsTokensStore = loadedIcs;
+} catch (e) { /* first run */ }
+let icsTokDirty = false, icsTokTimer = null;
+function saveIcsTokens() {
+  if (!icsTokDirty) return;
+  icsTokDirty = false;
+  try { fs.writeFileSync(ICS_TOKENS_FILE, JSON.stringify(icsTokensStore)); } catch (e) { /* ephemeral fs: ignore */ }
+}
+function markIcsTokDirty() {
+  icsTokDirty = true;
+  if (!icsTokTimer) { icsTokTimer = setTimeout(() => { icsTokTimer = null; saveIcsTokens(); }, 500); if (icsTokTimer.unref) icsTokTimer.unref(); }
+}
+function findIcsToken(email, member) {
+  for (const t of Object.keys(icsTokensStore.tokens)) {
+    const rec = icsTokensStore.tokens[t];
+    if (rec && rec.email === email && !!rec.member === !!member) return { token: t, rec: rec };
+  }
+  return null;
+}
+function createIcsToken(email, member, keys) {
+  const found = findIcsToken(email, member);
+  if (found) {
+    const merged = new Set(found.rec.keys || []);
+    for (const k of keys || []) if (publicByKey.has(k)) merged.add(k);
+    found.rec.keys = Array.from(merged);
+    markIcsTokDirty(); saveIcsTokens();
+    return found.token;
+  }
+  const token = crypto.randomBytes(18).toString('hex');
+  icsTokensStore.tokens[token] = { email: email, member: !!member, keys: (keys || []).filter(k => publicByKey.has(k)), createdAt: new Date().toISOString() };
+  markIcsTokDirty(); saveIcsTokens();
+  return token;
+}
+function resolveSubKeys(rec) {
+  const keys = new Set(rec.keys || []);
+  for (const s of remindersStore.signups) if (s && s.email === rec.email && s.raceKey && publicByKey.has(s.raceKey)) keys.add(s.raceKey);
+  if (rec.member) {
+    const u = usersStore.users.find(x => x.email === rec.email);
+    if (u) for (const k of (u.listKeys || [])) if (publicByKey.has(k)) keys.add(k);
+  }
+  return Array.from(keys);
+}
+// POST /api/ics/subscribe {email, keys[]} — guest subscription link.
+function handleIcsSubscribe(body) {
+  const email = String(body.email || '').trim().toLowerCase();
+  if (!EMAIL_RE.test(email) || email.length > 254) return { status: 400, error: isEn(body) ? 'Enter a valid email address.' : '請輸入有效的電郵地址。' };
+  const keys = Array.isArray(body.keys) ? body.keys.map(String).filter(k => publicByKey.has(k)).slice(0, 60) : [];
+  const token = createIcsToken(email, false, keys);
+  bump('event', 'ics_subscribe');
+  return { ok: true, url: SITE_BASE + '/api/deadlines.ics?sub=' + token };
+}
+// GET /api/ics/my-subscribe — member subscription link (session).
+function handleIcsMySubscribe(req) {
+  const u = sessionUser(req);
+  if (!u) return { status: 401, error: 'not logged in' };
+  const token = createIcsToken(u.email, true, []);
+  bump('event', 'ics_subscribe');
+  return { ok: true, url: SITE_BASE + '/api/deadlines.ics?sub=' + token };
 }
 // POST /api/auth/forgot — ALWAYS the same generic answer, whether or
 // not the email has an account, so the endpoint can never be used to
@@ -995,7 +1229,18 @@ function commentBlocked(s) {
   const t = String(s || '').toLowerCase();
   return COMMENT_BLOCKLIST.some(w => t.indexOf(w.toLowerCase()) >= 0);
 }
-function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, band: c.band || '', text: c.text, ts: c.ts, rating: c.rating || 0, subs: c.subs || null, photo: c.photo || '', useful: c.useful || 0, parentId: c.parentId || '' }; }
+function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, band: c.band || '', text: c.text, ts: c.ts, rating: c.rating || 0, subs: c.subs || null, photo: c.photo || '', useful: c.useful || 0, parentId: c.parentId || '', seg: c.seg || '' }; }
+// Verified-participation lookup (2026-12-17): the set of emails that
+// hold a non-test entry-form submission for this race, via entry.js.
+// Matching is server-side only; the raw list never leaves the server.
+function verifiedSetFor(raceId) {
+  try { return entryMod && entryMod.verifiedEmailsFor ? entryMod.verifiedEmailsFor(raceId) : new Set(); }
+  catch (e) { return new Set(); }
+}
+function withVerified(pc, raw, vset) {
+  pc.verified = !!(raw && raw.aemail && vset.has(String(raw.aemail).toLowerCase()));
+  return pc;
+}
 // Comment threads keyed by race sourceKey, plus a small allowlist of
 // dedicated page keys for form pages that have no race entry of their
 // own (the Hakone Ekiden page — a spectator event, not an enterable race).
@@ -1014,19 +1259,24 @@ function handleCommentsGet(url) {
   });
   const rated = all.filter(c => Number.isInteger(c.rating) && c.rating >= 1 && c.rating <= 5);
   const ratingAvg = rated.length ? Math.round((rated.reduce((s, c) => s + c.rating, 0) / rated.length) * 10) / 10 : 0;
+  const vset = verifiedSetFor(raceId);
   const list = all.sort((a, b) => b.ts - a.ts).slice(0, 100).map(c => {
-    const pc = publicComment(c);
+    const pc = withVerified(publicComment(c), c, vset);
     // Replies show oldest-first under their parent; a hidden parent never
     // reaches this list, so its replies stay hidden with it.
-    pc.replies = (repliesByParent[c.id] || []).sort((a, b) => a.ts - b.ts).slice(0, 50).map(publicComment);
+    pc.replies = (repliesByParent[c.id] || []).sort((a, b) => a.ts - b.ts).slice(0, 50).map(r => withVerified(publicComment(r), r, vset));
     return pc;
   });
+  // "Toughest part" distribution over top-level comments that set one.
+  const segDist = {};
+  let segTotal = 0;
+  for (const c of all) if (c.seg && COMMENT_SEGS.includes(c.seg)) { segDist[c.seg] = (segDist[c.seg] || 0) + 1; segTotal++; }
   const subAvg = {};
   ['course', 'water', 'bags', 'transport'].forEach(f => {
     const vals = all.map(c => (c.subs && Number.isInteger(c.subs[f]) && c.subs[f] >= 1 && c.subs[f] <= 5) ? c.subs[f] : null).filter(v => v !== null);
     subAvg[f] = { avg: vals.length ? Math.round((vals.reduce((s, v) => s + v, 0) / vals.length) * 10) / 10 : 0, count: vals.length };
   });
-  return { comments: list, ratingAvg, ratingCount: rated.length, subAvg };
+  return { comments: list, ratingAvg, ratingCount: rated.length, subAvg, segDist, segTotal };
 }
 function handleCommentsPost(body, req) {
   const raceId = String(body.raceId || '');
@@ -1054,6 +1304,7 @@ function handleCommentsPost(body, req) {
   const rating = (!parentId && Number.isInteger(ratingRaw) && ratingRaw >= 1 && ratingRaw <= 5) ? ratingRaw : 0;
   const tagRaw = parentId ? '' : String(body.tag || '').trim();
   const bandRaw = parentId ? '' : String(body.band || '').trim();
+  const segRaw = parentId ? '' : String(body.seg || '').trim();
   const subsRaw = (!parentId && body.subs && typeof body.subs === 'object') ? body.subs : {};
   const subs = {};
   ['course', 'water', 'bags', 'transport'].forEach(f => {
@@ -1067,12 +1318,17 @@ function handleCommentsPost(body, req) {
     if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photoRaw) || photoRaw.length > 700000) return { error: isEn(body) ? 'That photo has the wrong format or size — try another.' : '相片格式或者大小不正確，請試另一張。' };
     photo = photoRaw;
   }
+  // The poster's account email is stored server-side only (never in
+  // publicComment) so a later read can mark entry-form-verified
+  // participants. Guests post without one and simply never match.
+  const poster = req ? sessionUser(req) : null;
   const comment = {
     id: 'c' + now.toString(36) + Math.random().toString(36).slice(2, 7),
     raceId,
     name,
     tag: COMMENT_TAGS.includes(tagRaw) ? tagRaw : '',
     band: COMMENT_BANDS.includes(bandRaw) ? bandRaw : '',
+    seg: COMMENT_SEGS.includes(segRaw) ? segRaw : '',
     text,
     rating,
     subs: Object.keys(subs).length ? subs : null,
@@ -1081,13 +1337,14 @@ function handleCommentsPost(body, req) {
     parentId,
     hidden: false,
     ts: now,
+    aemail: poster ? String(poster.email || '').toLowerCase() : '',
   };
   commentsStore.comments.push(comment);
   if (commentsStore.comments.length > 5000) commentsStore.comments = commentsStore.comments.slice(-5000);
   if (commentLastPost.size > 1000) commentLastPost.clear();
   commentLastPost.set(clientKey, now);
   markCommentsDirty();
-  return { ok: true, comment: publicComment(comment) };
+  return { ok: true, comment: withVerified(publicComment(comment), comment, verifiedSetFor(raceId)) };
 }
 // 「推」/ useful vote on a comment: one per client per comment (in-memory
 // dedupe; the count itself persists with the comment).
@@ -1722,6 +1979,8 @@ const server = http.createServer(async (req, res) => {
       return send(200, admH);
     }
     if (req.method === 'POST' && url.pathname === '/api/reminders') return send(200, handleReminderPost(await readBody(req), req));
+    if (req.method === 'POST' && url.pathname === '/api/ics/subscribe') return send(200, handleIcsSubscribe(await readBody(req)));
+    if (req.method === 'GET' && url.pathname === '/api/ics/my-subscribe') return send(200, handleIcsMySubscribe(req));
     if (req.method === 'POST' && url.pathname === '/api/entry-lookup') {
       // Entrant-side status lookup by confirmation code. The token is
       // a 48-char secret, but throttle anyway so the endpoint cannot
@@ -1829,13 +2088,19 @@ const server = http.createServer(async (req, res) => {
       return send(200, raceLanding(r1, reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/api/deadlines.ics') {
-      const keysParam = String(url.searchParams.get('keys') || '').split(',').map(s => s.trim()).filter(Boolean);
+      const subToken = String(url.searchParams.get('sub') || '').trim();
+      let subRec = null;
+      if (subToken) {
+        subRec = icsTokensStore.tokens[subToken] || null;
+        if (!subRec) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Subscription not found'); }
+      }
+      const keysParam = subRec ? resolveSubKeys(subRec) : String(url.searchParams.get('keys') || '').split(',').map(s => s.trim()).filter(Boolean);
       const targets = keysParam.length ? keysParam.map(k => publicByKey.get(k)).filter(Boolean) : PUBLIC_RACES;
       const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
       const dstr = d => d.replace(/-/g, '');
       const nextDay = d => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + 1); return x.toISOString().slice(0, 10); };
       const evs = [];
-      const season = String(url.searchParams.get('season') || '') === '1';
+      const season = subRec ? true : String(url.searchParams.get('season') || '') === '1';
       const todayIso = new Date().toISOString().slice(0, 10);
       const pushEv = (r, suffix, date, label, alarmText) => {
         const nm = r.nameZh || r.nameEn || '';
@@ -1871,7 +2136,9 @@ const server = http.createServer(async (req, res) => {
           'END:VEVENT'].join('\r\n'));
       });
       const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ALLEZ//deadlines//ZH', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + (season ? 'ALLEZ 我的賽季' : 'ALLEZ 報名截止')].concat(evs, ['END:VCALENDAR']).join('\r\n') + '\r\n';
-      res.writeHead(200, { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'attachment; filename="allez-deadlines.ics"' });
+      res.writeHead(200, subRec
+        ? { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'no-cache' }
+        : { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'attachment; filename="allez-deadlines.ics"' });
       res.end(ics);
       return;
     }

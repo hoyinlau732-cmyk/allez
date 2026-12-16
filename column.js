@@ -51,13 +51,13 @@ function entryCard(e, lang) {
       + '<span class="t">' + esc(raceNameOf(e, lang)) + (en ? ' — form commentary' : ' 形勢點評') + '</span><br>'
       + '<span style="color:var(--dim);font-size:13.5px">' + guestLine(e, lang) + (e.publishedDate ? ' · ' + fmtDate(e.publishedDate, lang) + (en ? ' published' : ' 刊出') : '') + '</span>'
       + (e.pullQuote ? '<br><span style="font-size:14.5px">「' + esc(e.pullQuote) + '」</span>' : '')
-      + '<br><span class="go">' + (en ? 'Read the commentary →' : '看點評 →') + '</span></a>';
+      + '<br><span class="go">' + (en ? 'Commentary →' : '點評 →') + '</span></a>';
   }
   return '<a class="rk-linkcard" href="' + esc(e.dataPage || '/column') + '">'
     + '<span class="t">' + esc(raceNameOf(e, lang)) + (en ? ' — form commentary' : ' 形勢點評') + '</span><br>'
     + '<span style="color:var(--dim);font-size:13.5px">' + guestLine(e, lang) + (e.raceDateLabel ? ' · ' + esc(en && e.raceDateLabelEn ? e.raceDateLabelEn : e.raceDateLabel) : '') + '</span><br>'
     + '<span style="font-size:14.5px">' + (en ? 'Commentary in production — see the data page first; the commentary is published before race day.' : '點評製作中 — 先看數據頁，點評賽前刊出。') + '</span><br>'
-    + '<span class="go">' + (en ? 'See the data page →' : '看數據頁 →') + '</span></a>';
+    + '<span class="go">' + (en ? 'Data page →' : '數據頁 →') + '</span></a>';
 }
 
 function buildIndex(entries, lang) {

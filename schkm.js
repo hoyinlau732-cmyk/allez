@@ -160,12 +160,12 @@ ${COURSE_SECTION}
     <a class="rk-linkcard" href="/hakone">
       <span class="t">箱根駅伝 2027 形勢</span><br>
       <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。</span><br>
-      <span class="go">看形勢 →</span>
+      <span class="go">形勢 →</span>
     </a>
     <a class="rk-linkcard" href="/taipei">
       <span class="t">台北馬拉松 2026 形勢</span><br>
       <span style="color:var(--dim);font-size:13.5px">2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道看點。</span><br>
-      <span class="go">看形勢 →</span>
+      <span class="go">形勢 →</span>
     </a>
   </section>
 `;
@@ -205,7 +205,7 @@ const SCHKM_EN_SUBS = [
   ['<h2>其他大賽</h2>', '<h2>More big races</h2>'],
   ['箱根駅伝 2027 形勢', 'Hakone Ekiden 2027 — form guide'],
   ['2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。', '2–3 January 2027 — team strength table and full entry lists with PBs.'],
-  ['看形勢 →', 'See the form guide →'],
+  ['形勢 →', 'Form guide →'],
   ['台北馬拉松 2026 形勢', 'Taipei Marathon 2026 — form guide'],
   ['2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道看點。', '20 December 2026 — elite field, course records, course guide.'],
   ['載入中…', 'Loading…']

@@ -875,8 +875,30 @@ function lookupPanel(en) {
     + lookupScript(en);
 }
 
+// Verified-participation lookup for the comment system (2026-12-17):
+// the set of lowercased emails holding a non-test submission under any
+// config that maps to the given race key (config key itself, or the
+// config's raceKey field). Server-side use only — server.js turns a
+// match into a boolean mark on the comment; the set never leaves.
+function verifiedEmailsFor(raceKey) {
+  const out = new Set();
+  if (!raceKey) return out;
+  const cfgKeys = new Set();
+  for (const c of configsStore.configs) {
+    if (c && (c.key === raceKey || c.raceKey === raceKey)) cfgKeys.add(c.key);
+  }
+  if (!cfgKeys.size) return out;
+  for (const s of subsStore.submissions) {
+    if (!s || s.test || !cfgKeys.has(s.key)) continue;
+    const em = String((s.fields && s.fields.email) || '').trim().toLowerCase();
+    if (em) out.add(em);
+  }
+  return out;
+}
+
 module.exports = {
   init, formPage, confirmationPage, entrySection, handleSubmit, readMultipart, handleLookup,
   organiserPage, organiserCsv, organiserFile, organiserAck, organiserHold,
-  adminConfigs, adminSaveConfig, adminToken, adminRevoke, adminDelete, getConfig
+  adminConfigs, adminSaveConfig, adminToken, adminRevoke, adminDelete, getConfig,
+  verifiedEmailsFor
 };

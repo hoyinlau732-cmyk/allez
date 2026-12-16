@@ -261,7 +261,7 @@ ${postRaceSection()}
     <a class="rk-linkcard" href="/hakone">
       <span class="t">箱根駅伝 2027 形勢</span><br>
       <span style="color:var(--dim);font-size:13.5px">2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。</span><br>
-      <span class="go">看形勢 →</span>
+      <span class="go">形勢 →</span>
     </a>
   </section>`;
 }
@@ -334,7 +334,7 @@ const TAIPEI_EN_SUBS = [
   ['入專頁 →', 'Open the page →'],
   ['箱根駅伝 2027 形勢', 'Hakone Ekiden 2027 — form guide'],
   ['2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。', '2–3 January 2027 — team strength table and full entry lists with PBs.'],
-  ['看形勢 →', 'See the form guide →']
+  ['形勢 →', 'Form guide →']
 ];
 // --- English body: a single, fully English page built from the same
 // data (the old approach — an English summary prepended to the Chinese
