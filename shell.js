@@ -1839,6 +1839,100 @@ function calcBridgeOffer(anchorId, pb) {
 function loadCalcBridge() { try { var o = JSON.parse(localStorage.getItem(CALC_BRIDGE_KEY) || 'null'); return (o && o.pb && typeof o.pb === 'object') ? o : null; } catch (e) { return null; } }
 function clearCalcBridge() { try { localStorage.removeItem(CALC_BRIDGE_KEY); } catch (e) {} }
 
+/* ---------- qualifying gap: overseas majors' time standards ---------- */
+// Standards verified 2026-12-16 against each the official page of each organiser page:
+// Boston — baa.org qualify page (2027/2028 standards + the official
+// 2027 acceptance cut-off of 5:17); Chicago — chicagomarathon.com apply
+// page (2027 time-qualifier table); New York — NYRR time-qualifiers page
+// (2027 standards); Berlin — SCC Events registration page (fast-runner
+// standards by birth year, as also stored in the race's qualifyNote);
+// London — London Marathon Events Good For Age page (2027, UK residents
+// only, times are "sub" — the runner must be UNDER the listed time).
+var QUAL_STD = {
+  'boston-marathon-2027': {
+    zh: '波士頓馬拉松', en: 'Boston Marathon', cutoff: 317,
+    ages: [['18–34', 10500, 12300], ['35–39', 10800, 12600], ['40–44', 11100, 12900], ['45–49', 11700, 13500], ['50–54', 12000, 13800], ['55–59', 12600, 14400], ['60–64', 13800, 15600], ['65–69', 14700, 16500], ['70–74', 15600, 17400], ['75–79', 16500, 18300], ['80+', 17400, 19200]],
+    noteZh: '達標只取得申請資格，並不保證名額。2027 年實際取錄門檻為較標準快 5 分 17 秒（主辦單位公布）。年齡組別以比賽日（2027 年 4 月 19 日）年齡計算；成績須為認證全馬賽事的淨時間（晶片時間）。',
+    noteEn: 'Meeting the standard only earns the right to apply — it does not guarantee a place. The actual acceptance cut-off for 2027 was 5:17 under the standard (published by the organiser). Age groups use your age on race day (19 April 2027); the time must be a net (chip) time from a certified marathon.'
+  },
+  'chicago-marathon-2027': {
+    zh: '芝加哥馬拉松', en: 'Chicago Marathon', cutoff: 0,
+    ages: [['16–34', 10200, 12000], ['35–39', 10500, 12300], ['40–44', 10800, 12600], ['45–49', 11400, 13200], ['50–54', 11700, 13500], ['55–59', 12300, 14100], ['60–64', 13200, 15300], ['65–69', 14100, 16200], ['70–74', 15300, 17100], ['75–79', 16200, 18000], ['80+', 17400, 19200]],
+    noteZh: '時間達標組：達標並經主辦單位核實成績，即可保證名額。年齡組別以比賽日年齡計算；成績須於 2025 年 1 月 1 日至 2026 年 10 月 29 日期間，在 USATF、世界田聯或同等機構認證的賽道跑出。',
+    noteEn: 'Time qualifier: meet the standard and have the result verified by the organiser and your place is guaranteed. Age groups use your age on race day; the time must be run between 1 January 2025 and 29 October 2026 on a course certified by USATF, World Athletics or an equivalent body.'
+  },
+  'nyc-marathon-2027': {
+    zh: '紐約馬拉松', en: 'New York City Marathon', cutoff: 0,
+    ages: [['18–34', 10380, 11580], ['35–39', 10500, 11700], ['40–44', 10680, 12360], ['45–49', 11100, 13080], ['50–54', 11640, 13860], ['55–59', 12180, 15000], ['60–64', 12840, 16020], ['65–69', 13500, 17400], ['70–74', 15000, 19800], ['75–79', 16200, 21600], ['80+', 17700, 23700]],
+    noteZh: '於 NYRR 賽事跑出達標時間者可獲保證名額；於其他認證賽事達標者須另行申請，名額有限，不保證取錄。年齡組別以 2027 年 11 月 7 日年齡計算；以淨時間（晶片時間）為準。',
+    noteEn: 'Running the standard at an NYRR race earns a guaranteed place; hitting it at another certified race requires a separate application with limited places — acceptance is not guaranteed. Age groups use your age on 7 November 2027; net (chip) time counts.'
+  },
+  'berlin-marathon-2027': {
+    zh: '柏林馬拉松', en: 'Berlin Marathon', cutoff: 0, byBirthYear: true,
+    ages: [['1983–2009', 9900, 11400], ['1968–1982', 10500, 12600], ['1967 or earlier', 12300, 15600]],
+    agesZh: [['1983–2009 年出生', 9900, 11400], ['1968–1982 年出生', 10500, 12600], ['1967 年或以前出生', 12300, 15600]],
+    noteZh: '快速跑手組以出生年份分組。成績須為 2025 或 2026 年在 AIMS 認證、USATF 名錄或世界馬拉松大滿貫年齡組排名賽事跑出的全馬時間，並須提交官方成績證明；登記為快速跑手不保證名額。',
+    noteEn: 'Fast-runner groups are set by birth year. The time must be a marathon run in 2025 or 2026 at an AIMS-certified, USATF-listed or AbbottWMM Age Group World Rankings race, with an official results certificate submitted; registering as a fast runner does not guarantee a place.'
+  },
+  'london-marathon-2027': {
+    zh: '倫敦馬拉松（Good For Age）', en: 'London Marathon (Good For Age)', cutoff: 0, subOnly: true,
+    ages: [['18–39', 10320, 13080], ['40–44', 10620, 13380], ['45–49', 10920, 13560], ['50–54', 11220, 13980], ['55–59', 11520, 14280], ['60–64', 12840, 15780], ['65–69', 13920, 17580], ['70–74', 17520, 21180], ['75–79', 18420, 22380], ['80–84', 19620, 23880], ['85–89', 22200, 25800], ['90+', 26400, 27900]],
+    noteZh: 'Good For Age 只限英國居民申請，香港跑手一般不符合資格，此表僅供參考。所列為須「快於」的時間；年齡組別以跑出成績當日的年齡計算；名額 6,000 個，按成績最快者優先取錄，達標不保證名額。',
+    noteEn: 'Good For Age is open to UK residents only — most Hong Kong runners are not eligible; this table is for reference. Listed times must be beaten (run under the time). Age groups use your age on the day you ran the time; 6,000 places are allocated fastest-first, so meeting the time does not guarantee a place.'
+  }
+};
+function qualSyncAges() {
+  var race = document.getElementById('qual-race');
+  var ageSel = document.getElementById('qual-age');
+  if (!race || !ageSel) return;
+  var q = QUAL_STD[race.value];
+  if (!q) return;
+  var labels = (EN && q.ages) ? q.ages : (q.agesZh || q.ages);
+  if (!EN) labels = q.agesZh || q.ages;
+  ageSel.innerHTML = labels.map(function (a, i) { return '<option value="' + i + '">' + a[0] + '</option>'; }).join('');
+  var lab = document.getElementById('qual-age-label');
+  if (lab) lab.textContent = q.byBirthYear ? (EN ? 'Birth year' : '出生年份') : (EN ? 'Age group (age on race day)' : '年齡組別（比賽日歲數）');
+  var note = document.getElementById('qual-note');
+  if (note) note.textContent = EN ? q.noteEn : q.noteZh;
+}
+function qualRun() {
+  var raceEl = document.getElementById('qual-race');
+  var sexEl = document.getElementById('qual-sex');
+  var ageEl = document.getElementById('qual-age');
+  var out = document.getElementById('qual-out');
+  if (!raceEl || !out) return;
+  var q = QUAL_STD[raceEl.value];
+  if (!q) return;
+  function rd(p) { var v = parseInt(document.getElementById(p).value || '0', 10); return isNaN(v) ? 0 : v; }
+  var pb = rd('qual-pb-h') * 3600 + rd('qual-pb-m') * 60 + rd('qual-pb-s');
+  var row = q.ages[parseInt(ageEl.value || '0', 10)] || q.ages[0];
+  var ageLabel = (ageEl.options && ageEl.options[ageEl.selectedIndex]) ? ageEl.options[ageEl.selectedIndex].textContent : row[0];
+  var goal = sexEl.value === 'female' ? row[2] : row[1];
+  var raceName = EN ? q.en : q.zh;
+  out.style.display = 'block';
+  if (!pb) { out.textContent = EN ? 'Enter your marathon PB first.' : '請先輸入你的全馬 PB。'; return; }
+  var rng = CALC_RANGE.marathon;
+  if (pb < rng[0] || pb > rng[1]) { out.textContent = EN ? 'That PB does not look plausible — please check it.' : '輸入的 PB 時間似乎不合常理，請確認輸入。'; return; }
+  var head = raceName + (EN ? ' standard' : '達標標準') + '（' + ageLabel + ' · ' + (sexEl.value === 'female' ? (EN ? 'Women' : '女子') : (EN ? 'Men' : '男子')) + '）：' + fmtTime(goal) + (q.subOnly ? (EN ? ' (must run under this time)' : '（須快於此時間）') : '') + '，' + (EN ? 'average pace ' : '平均配速 ') + fmtPace(goal / 42.195) + '。';
+  var lines = ['<strong>' + esc(head) + '</strong>'];
+  if (pb <= goal) {
+    lines.push(EN ? 'Your PB ' + fmtTime(pb) + ' meets the standard by ' + fmtTime(goal - pb) + '.' : '你的 PB ' + fmtTime(pb) + ' 已達到標準，快了 ' + fmtTime(goal - pb) + '。');
+    if (q.cutoff) {
+      var co = goal - q.cutoff;
+      if (pb <= co) lines.push(EN ? 'It also clears the 2027 acceptance cut-off (' + fmtTime(co) + ') by ' + fmtTime(co - pb) + '.' : '亦達到 2027 年實際取錄門檻（' + fmtTime(co) + '），快了 ' + fmtTime(co - pb) + '。');
+      else lines.push(EN ? 'But the 2027 acceptance cut-off was ' + fmtTime(co) + ' — you are ' + fmtTime(pb - co) + ' short of the time that actually got in.' : '不過 2027 年實際取錄門檻為 ' + fmtTime(co) + '，你還差 ' + fmtTime(pb - co) + ' 才達到當年真正取錄的時間。');
+    }
+  } else {
+    lines.push(EN ? 'Your PB ' + fmtTime(pb) + ' is ' + fmtTime(pb - goal) + ' short — about ' + Math.round((pb - goal) / 42.195) + ' seconds per kilometre to find.' : '你的 PB ' + fmtTime(pb) + '，還差 ' + fmtTime(pb - goal) + '，即每公里要快約 ' + Math.round((pb - goal) / 42.195) + ' 秒。');
+    if (q.cutoff) {
+      var co2 = goal - q.cutoff;
+      lines.push(EN ? 'Against the 2027 acceptance cut-off (' + fmtTime(co2) + '), the gap is ' + fmtTime(pb - co2) + '.' : '若以 2027 年實際取錄門檻（' + fmtTime(co2) + '）計，差距為 ' + fmtTime(pb - co2) + '。');
+    }
+  }
+  out.innerHTML = lines.join('<br>');
+  calcBridgeOffer('qual-out', { marathon: pb });
+}
+
 /* ---------- HYROX podium standards + gap calculator + predictor ---------- */
 // Standards: official HYROX results (results.hyrox.com), 3rd-place finishers
 // at the 2026 World Championships + major races, median across races.
@@ -3297,6 +3391,12 @@ function init(data) {
       this.textContent = s.style.display === 'none' ? (EN ? '+ Add erg best times (optional)' : '＋ 填入划船機／滑雪機最佳時間（選填）') : (EN ? '- Hide erg best times' : '－ 收起划船機／滑雪機最佳時間');
     });
   }
+  // qualifying-gap wiring (rankings page)
+  if (document.getElementById('qual-btn')) {
+    qualSyncAges();
+    document.getElementById('qual-race').addEventListener('change', qualSyncAges);
+    document.getElementById('qual-btn').addEventListener('click', qualRun);
+  }
   // calculator wiring
   if (document.getElementById('calc-btn')) {
     // on the /schkm hub the calculator's centrepiece is the 挑戰組 standard
@@ -3892,6 +3992,35 @@ const FOOTER_EN = `  <footer>
     </div>
   </footer>`;
 function footerFor(lang) { return lang === 'en' ? FOOTER_EN : FOOTER; }
+const QUAL_PANEL = `    <div class="panel" id="qual-panel" style="margin-bottom:16px">
+      <p style="font-size:15px"><strong>海外大賽達標差距：你與達標線相差多少？</strong></p>
+      <div class="fgrid" style="margin-top:12px">
+        <div class="fitem"><label>賽事</label><select id="qual-race"><option value="boston-marathon-2027">波士頓馬拉松</option><option value="chicago-marathon-2027">芝加哥馬拉松</option><option value="nyc-marathon-2027">紐約馬拉松</option><option value="berlin-marathon-2027">柏林馬拉松</option><option value="london-marathon-2027">倫敦馬拉松（Good For Age）</option></select></div>
+        <div class="fitem"><label>組別</label><select id="qual-sex"><option value="male">男子</option><option value="female">女子</option></select></div>
+        <div class="fitem"><label id="qual-age-label">年齡組別（比賽日歲數）</label><select id="qual-age"></select></div>
+        <div class="fitem"><label>你的全馬 PB（時／分／秒）</label><div class="timerow"><input id="qual-pb-h" type="number" min="0" max="99" placeholder="時"><input id="qual-pb-m" type="number" min="0" max="59" placeholder="分"><input id="qual-pb-s" type="number" min="0" max="59" placeholder="秒"></div></div>
+      </div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-red" id="qual-btn">計算差距</button></div>
+      <div class="answer" id="qual-out" style="display:none"></div>
+      <p class="p-note" id="qual-note" style="margin-top:8px"></p>
+      <p class="p-note">標準來源：各賽事主辦單位官方達標頁面，2026 年 12 月核實；一切以官方條款為準。</p>
+    </div>`;
+function qualPanel(lang) {
+  if (lang !== 'en') return QUAL_PANEL;
+  return `    <div class="panel" id="qual-panel" style="margin-bottom:16px">
+      <p style="font-size:15px"><strong>Qualifying gap: how far are you from the standard?</strong></p>
+      <div class="fgrid" style="margin-top:12px">
+        <div class="fitem"><label>Race</label><select id="qual-race"><option value="boston-marathon-2027">Boston Marathon</option><option value="chicago-marathon-2027">Chicago Marathon</option><option value="nyc-marathon-2027">New York City Marathon</option><option value="berlin-marathon-2027">Berlin Marathon</option><option value="london-marathon-2027">London Marathon (Good For Age)</option></select></div>
+        <div class="fitem"><label>Group</label><select id="qual-sex"><option value="male">Men</option><option value="female">Women</option></select></div>
+        <div class="fitem"><label id="qual-age-label">Age group (age on race day)</label><select id="qual-age"></select></div>
+        <div class="fitem"><label>Your marathon PB (h / m / s)</label><div class="timerow"><input id="qual-pb-h" type="number" min="0" max="99" placeholder="h"><input id="qual-pb-m" type="number" min="0" max="59" placeholder="m"><input id="qual-pb-s" type="number" min="0" max="59" placeholder="s"></div></div>
+      </div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-red" id="qual-btn">Calculate the gap</button></div>
+      <div class="answer" id="qual-out" style="display:none"></div>
+      <p class="p-note" id="qual-note" style="margin-top:8px"></p>
+      <p class="p-note">Standards: the official qualifying page of each organiser, checked December 2026. The official terms prevail.</p>
+    </div>`;
+}
 function calcPanel(lang) {
   if (lang !== 'en') return CALC_PANEL;
   return `    <div class="panel" id="calc-panel" style="margin-bottom:16px">
@@ -4537,4 +4666,4 @@ function buildScript(lang) {
   return SCRIPT_PREFIX_EN + s + SCRIPT_TAIL_EN;
 }
 const SCRIPT = SCRIPT_PREFIX_ZH + SCRIPT_SRC;
-module.exports = { CSS: CSS, SCRIPT: SCRIPT, buildScript: buildScript, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER, footerFor: footerFor, CALC_PANEL: CALC_PANEL, calcPanel: calcPanel, PRED_PANEL: PRED_PANEL, predPanel: predPanel, hyroxPanel: hyroxPanel };
+module.exports = { CSS: CSS, SCRIPT: SCRIPT, buildScript: buildScript, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER, footerFor: footerFor, CALC_PANEL: CALC_PANEL, calcPanel: calcPanel, PRED_PANEL: PRED_PANEL, predPanel: predPanel, hyroxPanel: hyroxPanel, qualPanel: qualPanel };
