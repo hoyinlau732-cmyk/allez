@@ -38,6 +38,18 @@ const RACES = DATA.races || [];
 const RANKINGS = JSON.parse(fs.readFileSync(path.join(__dirname, 'rankings.json'), 'utf8'));
 const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 
+// --- public catalogue scope (2026-12-16, Lau): the public catalogue
+// shows only four sport categories — 跑步 (running, road), 田徑
+// (athletics), 越野 (trail: sport 'running' with raceType 'trail') and
+// 三鐵 (triathlon). Entries of every other sport stay in races.json
+// untouched and are hidden here, at the serving layer, so restoring
+// them later is a one-line change to VISIBLE_SPORTS. PUBLIC_RACES
+// feeds every public surface: the JSON payloads, sitemap, ICS export,
+// assistant/match/compare/checklist retrieval and detail pages.
+const VISIBLE_SPORTS = new Set(['running', 'athletics', 'triathlon']);
+const PUBLIC_RACES = RACES.filter(r => VISIBLE_SPORTS.has(r.sport));
+const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
+
 // --- race payload variants, built once at boot (races.json is static
 // for the life of the process, and every data change ships with a
 // redeploy, so the JSON strings and ETags below are stable per boot).
@@ -51,14 +63,14 @@ const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'qualifyNote', 'tbcKind', 'keyRace'];
 function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
-const RACES_JSON = JSON.stringify(DATA);
+const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES }));
 const RACES_ETAG = etagFor(RACES_JSON);
-const DATA_SLIM = Object.assign({}, DATA, { races: RACES.map(slimRace) });
+const DATA_SLIM = Object.assign({}, DATA, { races: PUBLIC_RACES.map(slimRace) });
 const RACES_SLIM_JSON = JSON.stringify(DATA_SLIM);
 const RACES_SLIM_ETAG = etagFor(RACES_SLIM_JSON);
 const RANKINGS_JSON = JSON.stringify(RANKINGS);
 const RANKINGS_ETAG = etagFor(RANKINGS_JSON);
-const RACE_JSON_BY_KEY = new Map(RACES.map(r => { const s = JSON.stringify(r); return [r.sourceKey, { json: s, etag: etagFor(s) }]; }));
+const RACE_JSON_BY_KEY = new Map(PUBLIC_RACES.map(r => { const s = JSON.stringify(r); return [r.sourceKey, { json: s, etag: etagFor(s) }]; }));
 
 // --- lightweight usage counters (aggregate counts only; no IPs or user
 // agents are read or stored). Persisted to stats.json in the store dir
@@ -752,7 +764,7 @@ function ballotStrip(r, lang) {
 function sitemapXml() {
   const base = 'https://allez-kc43.onrender.com';
   const routes = ['/', '/races', '/calendar', '/packages', '/account', '/running-class', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
-  const urls = routes.map(p => base + p).concat(RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
+  const urls = routes.map(p => base + p).concat(PUBLIC_RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
 }
@@ -854,7 +866,7 @@ const SPORT_WORDS = [['三鐵', 'triathlon'], ['鐵人', 'triathlon'], ['HYROX',
 
 function retrieve(question, limit) {
   const q = String(question || '');
-  const scored = RACES.map(r => {
+  const scored = PUBLIC_RACES.map(r => {
     let s = 0;
     const monthMatch = q.match(/(\d{1,2})\s*月/);
     if (monthMatch && r.startDate) {
@@ -871,7 +883,7 @@ function retrieve(question, limit) {
   }).filter(x => x.s > 0).sort((a, b) => b.s - a.s || String(a.r.startDate).localeCompare(String(b.r.startDate)));
   let picked = scored.slice(0, limit).map(x => x.r);
   if (!picked.length) {
-    picked = RACES.filter(r => r.entryStatus === 'open' && r.startDate)
+    picked = PUBLIC_RACES.filter(r => r.entryStatus === 'open' && r.startDate)
       .sort((a, b) => String(a.startDate).localeCompare(String(b.startDate))).slice(0, limit);
   }
   return picked;
@@ -911,7 +923,7 @@ async function handleMatch(body) {
   const target = String(body.target || '').slice(0, 120).trim();
   if (!level && !goal) return { error: isEn(body) ? 'Please fill in at least your level / PB or your goal' : '請至少填寫你的水平／PB 或者目標' };
 
-  let cand = RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
+  let cand = PUBLIC_RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
   if (sport && sport !== 'any' && SPORT_ZH[sport]) cand = cand.filter(r => r.sport === sport);
   if (region && region !== 'any' && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
   const monthNums = (months.match(/\d{1,2}/g) || []).map(Number).filter(m => m >= 1 && m <= 12);
@@ -940,7 +952,7 @@ async function handleRecommend(body) {
   const sport = String(body.sport || '').slice(0, 30).trim();
   const region = String(body.region || '').slice(0, 30).trim();
   if (!goal && !pb && !months) return { error: isEn(body) ? 'Please fill in at least a goal, a result, or the months you want to race' : '請至少填寫目標、成績或想參加的月份' };
-  let cand = RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
+  let cand = PUBLIC_RACES.filter(r => r.startDate && r.entryStatus !== 'closed');
   if (sport && SPORT_ZH[sport]) cand = cand.filter(r => r.sport === sport);
   if (region && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
   const monthNums = (months.match(/\d{1,2}/g) || []).map(Number);
@@ -958,7 +970,7 @@ async function handleRecommend(body) {
 }
 
 async function handleAssistant(body) {
-  const r = byKey.get(String(body.key || ''));
+  const r = publicByKey.get(String(body.key || ''));
   if (!r) return { error: 'race not found' };
   const q = String(body.question || '').slice(0, 500).trim();
   const answer = await deepseek([
@@ -971,8 +983,8 @@ async function handleAssistant(body) {
 }
 
 async function handleCompare(body) {
-  const a = byKey.get(String(body.a || ''));
-  const b = byKey.get(String(body.b || ''));
+  const a = publicByKey.get(String(body.a || ''));
+  const b = publicByKey.get(String(body.b || ''));
   if (!a || !b) return { error: 'race not found' };
   if (a.sourceKey === b.sourceKey) return { error: isEn(body) ? 'Please pick two different races' : '請選兩場不同的賽事' };
   const answer = await deepseek([
@@ -983,7 +995,7 @@ async function handleCompare(body) {
 }
 
 async function handleChecklist(body) {
-  const r = byKey.get(String(body.key || ''));
+  const r = publicByKey.get(String(body.key || ''));
   if (!r) return { error: 'race not found' };
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
@@ -1142,19 +1154,25 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/checklist') return send(200, await handleChecklist(await readBody(req)));
     if (req.method === 'GET' && url.pathname === '/og.svg') return send(200, ogSvg(null), 'image/svg+xml; charset=utf-8');
     if (req.method === 'GET' && url.pathname.startsWith('/og/race/')) {
-      const r0 = byKey.get(decodeURIComponent(url.pathname.slice('/og/race/'.length).replace(/\.svg$/, '')));
+      const r0 = publicByKey.get(decodeURIComponent(url.pathname.slice('/og/race/'.length).replace(/\.svg$/, '')));
       if (!r0) return send(404, { error: 'not found' });
       return send(200, ogSvg(r0), 'image/svg+xml; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname.startsWith('/race/')) {
-      const r1 = byKey.get(decodeURIComponent(url.pathname.slice('/race/'.length)));
-      if (!r1) return send(404, { error: 'not found' });
+      const raceKey = decodeURIComponent(url.pathname.slice('/race/'.length));
+      const r1 = publicByKey.get(raceKey);
+      if (!r1) {
+        // Shelved-sport race (see VISIBLE_SPORTS): same treatment as
+        // /leagues — redirect home; the entry stays in races.json.
+        if (byKey.has(raceKey)) { res.writeHead(302, { 'Location': '/' }); return res.end(); }
+        return send(404, { error: 'not found' });
+      }
       bump('page');
       return send(200, raceLanding(r1, reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/api/deadlines.ics') {
       const keysParam = String(url.searchParams.get('keys') || '').split(',').map(s => s.trim()).filter(Boolean);
-      const targets = keysParam.length ? keysParam.map(k => byKey.get(k)).filter(Boolean) : RACES;
+      const targets = keysParam.length ? keysParam.map(k => publicByKey.get(k)).filter(Boolean) : PUBLIC_RACES;
       const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
       const dstr = d => d.replace(/-/g, '');
       const nextDay = d => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + 1); return x.toISOString().slice(0, 10); };

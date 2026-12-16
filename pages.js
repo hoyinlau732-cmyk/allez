@@ -39,7 +39,7 @@ const HERO = `<header class="hero">
     <div class="hero-top">
       <div>
         <div class="wordmark fd">ALLEZ<span class="dot">.</span><span class="beta-badge">Beta</span></div>
-        <div class="subtitle">跑步・田徑・游泳・單車・三鐵・HYROX・球類・休閒跑</div>
+        <div class="subtitle">跑步・田徑・越野・三鐵</div>
       </div>
       <div class="hero-stats">
         <div><div class="lab">賽事</div><div class="num fd" id="st-races">–</div></div>
@@ -427,7 +427,7 @@ const SEC_PBGAP = `  <section class="sec" id="sec-pbgap" style="margin-top:26px"
 // (they are stored and sent as data); only visible labels change.
 const PAGES_EN_SUBS = [
   // hero
-  ["跑步・田徑・游泳・單車・三鐵・HYROX・球類・休閒跑", "Running · Athletics · Swimming · Cycling · Triathlon · HYROX · Ball sports · Leisure runs"],
+  ["跑步・田徑・越野・三鐵", "Running · Athletics · Trail · Triathlon"],
   ["<div class=\"lab\">賽事</div>", "<div class=\"lab\">Races</div>"],
   ["<div class=\"lab\">地區</div>", "<div class=\"lab\">Regions</div>"],
   ["<div class=\"lab\">運動</div>", "<div class=\"lab\">Sports</div>"],
