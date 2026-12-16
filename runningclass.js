@@ -121,12 +121,12 @@ function build(lang, user) {
     + '<div class="panel" style="margin-top:16px"><p style="font-size:15px"><strong>' + L('學員優惠', 'Student perks') + '</strong></p>'
     + '<div style="font-size:13.5px;margin-top:6px">' + L('參加者獲 Sportiverse 跑步背心一件。享海外跑步團及馬拉松套票優先報名及優惠價（馬拉松套票由合作伙伴安排）。', 'Each participant receives a Sportiverse running vest, plus priority booking and member prices for overseas running tours and marathon packages (marathon packages are arranged by partners).') + '</div></div>'
     + '</section>'
-    + '<section class="sec"><div class="panel"><p style="font-size:14.5px">' + L('在本頁填表報名，Sportiverse 會直接收到你的報名，並以 WhatsApp 聯絡確認名額。', 'Sign up on this page and Sportiverse will receive your application directly, then contact you on WhatsApp to confirm your place.') + '</p></div></section>'
+    + '<section class="sec"><div class="panel"><p style="font-size:14.5px">' + L('在本頁填表報名，Sportiverse 會直接收到你的報名。', 'Sign up on this page and Sportiverse will receive your application directly.') + '</p></div></section>'
     + formSection
     + '<section class="sec"><div class="sec-head"><h2>' + L('備註', 'Notes') + '</h2><span class="line"></span></div>'
     + '<div class="panel"><div style="font-size:13.5px">'
     + '<p>' + L('本課程非官方活動，與香港田徑總會及渣打香港馬拉松無關。', 'This class is not an official event and is not affiliated with the Hong Kong, China Association of Athletics Affiliates or the Standard Chartered Hong Kong Marathon.') + '</p>'
-    + '<p style="margin-top:6px">' + L('提交報名表後，Sportiverse 會以 WhatsApp 聯絡確認名額及付款安排；付款以直接過數方式處理，戶口資料將於確認時提供（不會公開刊登）。', 'After you submit, Sportiverse will confirm your place and payment by WhatsApp. Payment is by direct transfer; account details are provided at confirmation (never published).') + '</p>'
+    + '<p style="margin-top:6px">' + L('提交報名表後，Sportiverse 會以 WhatsApp 聯絡確認名額及付款安排；付款以直接過數方式處理，戶口資料將於確認時提供。', 'After you submit, Sportiverse will confirm your place and payment by WhatsApp. Payment is by direct transfer; account details are provided at confirmation.') + '</p>'
     + '</div></div></section>';
   return shell.page({
     title: en ? 'ALLEZ — Sportiverse Running Class 2027' : 'ALLEZ — Sportiverse 跑步訓練班 2027 新一期',

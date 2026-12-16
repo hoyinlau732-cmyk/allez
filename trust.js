@@ -171,7 +171,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
         <div style="color:var(--dim);font-size:13px;margin-top:6px">Beta 版 — 賽事資料持續核實更新中</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)"><a href="/" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">← 返回首頁</a></div>
       </div>
-      <div class="src">本站資料由人手核對與整理，只供參考之用。排名與賽事資料引述自各官方及公開來源，版權屬原站所有，我們只做整理與連結，並不是官方來源。© 2026 ALLEZ。</div>
+      <div class="src">資料來自各賽事主辦單位官方頁面；日期、費用與名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用的港幣數字是估算，實際收費以付款時為準。© 2026 ALLEZ。</div>
     </div>
   </footer>
 </div>
@@ -253,8 +253,8 @@ const TRUST_EN_SUBS = [
    'Entry status labels across the site have been updated: races with a live ballot are marked "ballot open", and deadlines now say whether they are ballot or entry deadlines. The old catch-all "to be announced" has been split into "not yet announced" (the organiser has not announced it) and "to be confirmed" (we have not verified it yet), and key races now show a last-verified date.'],
   ['Beta 版 — 賽事資料持續核實更新中', 'Beta — race data is being verified and updated continuously'],
   ['全世界比賽日曆。', 'A race calendar for the world.'],
-  ['本站資料由人手核對與整理，只供參考之用。排名與賽事資料引述自各官方及公開來源，版權屬原站所有，我們只做整理與連結，並不是官方來源。© 2026 ALLEZ。',
-   'Data on this site is checked and compiled by hand, for reference only. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.'],
+  ['資料來自各賽事主辦單位官方頁面；日期、費用與名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用的港幣數字是估算，實際收費以付款時為準。© 2026 ALLEZ。',
+   'Race information comes from each event organiser\'s official pages; dates, fees and quotas can change — check the organiser\'s latest announcement before entering. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. © 2026 ALLEZ.'],
   ['2026 年 12 月 16 日 — SKY HUNTER 奇岩連峰越野挑戰賽：早鳥註腳移除', '16 December 2026 — SKY HUNTER Qiyan Ridge Trail Challenge: early-bird note removed'],
   ['這場賽事的費用註腳早前寫有「早鳥價較平，至 2026 年 12 月 15 日」。按大會官方費用表，早鳥優惠（九折）已於 12 月 15 日結束；本站列出的費用一直是一般價（30K NT$3,100／13K NT$2,300／6K NT$1,400／3K NT$650），我們已移除過期的早鳥註腳。全站亦已加上檢查：註明結束日期的限時價格，過期後不會再顯示。',
    'The fee note for this race mentioned an early-bird discount ending 15 December 2026. Under the organiser\'s official fee table, the early bird (10% off) has ended; the fees we list have always been the regular prices (30K NT$3,100 / 13K NT$2,300 / 6K NT$1,400 / 3K NT$650), and the expired note has been removed. A site-wide check has also been added: a time-limited price with a stated end date is no longer shown after that date.'],

@@ -50,7 +50,6 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
   <section class="sec" id="sec-partners">
     <div class="sec-head"><span class="sec-no fd">✦</span><h1>主辦方合作</h1><span class="line"></span></div>
     <p style="font-size:19px;font-weight:900;line-height:1.45">與 ALLEZ 合作 — 把比賽帶到合適的跑手面前。</p>
-    <p class="sec-sub" style="margin-top:6px">我們不只上架，還按資格把名額配對給合資格的跑手。</p>
     <div class="howgrid">
       <div class="howcard"><h3>精準參賽者</h3><p>按年齡、資格、PB 與預算配對，不亂推。</p></div>
       <div class="howcard"><h3>截止倒數與重點曝光</h3><p>比賽會出現在日曆、截止倒數與個人篩選，不用逐個渠道宣傳。</p></div>
@@ -58,7 +57,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
       <div class="howcard"><h3>合作查詢，一個聯絡點</h3><p>合作安排與宣傳配合，經一個聯絡點對接；參賽者的報名、付款與行程，仍由主辦方與持牌旅行社直接處理。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
-      <p style="font-size:15px"><strong>我們今天實際提供的：</strong>經核實的賽事上架（連同最後核實日期）、報名截止倒數、按資格與 PB 的個人配對推介、標準版網上報名表格（試行中），以及賽後參賽者後感累積。我們不承諾預留名額；正式報名與付款，仍由主辦方或其指定渠道直接處理。</p>
+      <p style="font-size:15px"><strong>我們今天實際提供的：</strong>經核實的賽事上架（連同最後核實日期）、報名截止倒數、按資格與 PB 的個人配對推介、標準版網上報名表格（試行中），以及賽後參賽者後感累積。我們不承諾預留名額。</p>
       <p style="font-size:15px;margin-top:10px"><strong>海外賽事套票：</strong>參賽名額 ＋ 酒店與行程，由持牌旅行社 Holication Travel Service Limited（牌照 354708）提供及售賣；賽前訓練班由訓練合作伙伴 Sportiverse 提供。</p>
       <p style="font-size:13.5px;color:var(--dim);margin-top:10px">適合哪些主辦方：海外賽事想吸引香港跑手 ・ 本地賽事想填滿冷門組別 ・ 新賽事想要第一批口碑。</p>
       <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
@@ -75,7 +74,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
         <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽日曆。</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)"><a href="/" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">← 返回首頁</a></div>
       </div>
-      <div class="src">本站資料只供參考之用。排名與賽事資料引述自各官方及公開來源，版權屬原站所有，我們只做整理與連結，並不是官方來源。© 2026 ALLEZ。</div>
+      <div class="src">資料來自各賽事主辦單位官方頁面；日期、費用與名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用的港幣數字是估算，實際收費以付款時為準。© 2026 ALLEZ。</div>
     </div>
   </footer>
 </div>
@@ -103,7 +102,7 @@ const PARTNERS_EN_SUBS = [
   ['<a href="/rankings">達標計數機</a>', '<a href="/rankings">Standards Calculator</a>'],
   ['<h1>主辦方合作</h1>', '<h1>Organiser partnerships</h1>'],
   ['全世界比賽日曆。', 'A race calendar for the world.'],
-  ['本站資料只供參考之用。排名與賽事資料引述自各官方及公開來源，版權屬原站所有，我們只做整理與連結，並不是官方來源。© 2026 ALLEZ。',
-   'Data on this site is for reference only. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.']
+  ['資料來自各賽事主辦單位官方頁面；日期、費用與名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用的港幣數字是估算，實際收費以付款時為準。© 2026 ALLEZ。',
+   'Race information comes from each event organiser\'s official pages; dates, fees and quotas can change — check the organiser\'s latest announcement before entering. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. © 2026 ALLEZ.']
 ];
 module.exports = { build: buildPartners, html: buildPartners('zh') };

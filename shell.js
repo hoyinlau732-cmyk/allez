@@ -4946,7 +4946,7 @@ const FOOTER = `  <footer>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">去海外比賽：<a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">海外賽事套票 →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)"><a href="/about" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">關於 ALLEZ</a>・<a href="/privacy" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">私隱政策</a>・<a href="/terms" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">使用條款</a></div>
       </div>
-      <div class="src">資料來自各賽事主辦單位官方頁面；日期、費用與名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用的港幣數字是估算，實際收費以付款時為準。排名與賽事資料引述自各官方及公開來源，版權屬原站所有，我們只做整理與連結，並不是官方來源。© 2026 ALLEZ。</div>
+      <div class="src">資料來自各賽事主辦單位官方頁面；日期、費用與名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用的港幣數字是估算，實際收費以付款時為準。© 2026 ALLEZ。</div>
     </div>
   </footer>`;
 const FOOTER_EN = `  <footer>
@@ -4960,7 +4960,7 @@ const FOOTER_EN = `  <footer>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">Racing overseas: <a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Overseas race packages →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)"><a href="/about" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">About ALLEZ</a> · <a href="/privacy" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Privacy</a> · <a href="/terms" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Terms</a></div>
       </div>
-      <div class="src">Race information comes from each event organiser's official pages; dates, fees and quotas can change — check the organiser's latest announcement before entering. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.</div>
+      <div class="src">Race information comes from each event organiser's official pages; dates, fees and quotas can change — check the organiser's latest announcement before entering. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. © 2026 ALLEZ.</div>
     </div>
   </footer>`;
 function footerFor(lang) { return lang === 'en' ? FOOTER_EN : FOOTER; }
@@ -5097,7 +5097,7 @@ const PRED_PANEL = `    <div class="panel" id="pred-panel" style="margin-bottom:
       </div>
       <div style="margin-top:12px"><button type="button" class="btn btn-red" id="pred-btn">預測成績</button></div>
       <div class="answer" id="pred-out" style="display:none"></div>
-      <p class="p-note">預測按世界田徑評分表的等值成績與已發表的運動科學模型計算，屬估算範圍，不是保證成績。天氣調整按已發表的馬拉松天氣研究推算，只適用於 5000 米或以上項目。</p>
+      <p class="p-note">預測按世界田徑評分表與已發表的運動科學模型計算，只屬估算。天氣調整按馬拉松天氣研究推算，只適用於 5000 米或以上。</p>
     </div>`;
 function predPanel(lang) {
   if (lang !== 'en') return PRED_PANEL;
@@ -5166,7 +5166,7 @@ function predPanel(lang) {
       </div>
       <div style="margin-top:12px"><button type="button" class="btn btn-red" id="pred-btn">Predict my times</button></div>
       <div class="answer" id="pred-out" style="display:none"></div>
-      <p class="p-note">Predictions use World Athletics scoring-table equivalence and published sports-science models. They are estimates, not guaranteed times. Weather adjustment is based on published marathon weather research and applies to 5000m and above.</p>
+      <p class="p-note">Predictions are calculated from the World Athletics scoring tables and published sports-science models — estimates only. Weather adjustment follows published marathon weather research and applies to 5000 m and above.</p>
     </div>`;
 }
 function page(o) {

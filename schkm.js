@@ -125,7 +125,7 @@ const BODY = `
   <section class="sec" style="margin-top:26px">
     <div class="sec-head"><h2>渣打香港馬拉松 2027</h2><span class="line"></span></div>
     <p class="sec-sub">${esc(introLine)}</p>
-    <div class="rk-attr"><strong>非官方資訊頁：</strong>這一頁是 ALLEZ 自行整理的資訊頁，與主辦單位（${esc(R.organiser || '大會')}）、賽事贊助商與任何官方機構都沒有關係，亦不代表得到他們認可。賽事名稱只用來說明是哪一場比賽；資料來自官方公布，我們以自己的文字重新整理 — 日期、費用與資格要求，一律以官方最新公布為準。</div>
+    <div class="rk-attr"><strong>非官方資訊頁：</strong>本頁由 ALLEZ 整理，與主辦單位（${esc(R.organiser || '大會')}）及贊助商無關，亦非官方認可。資料來自官方公布，日期、費用與資格以官方最新公布為準。</div>
   </section>
 
   <section class="sec" id="sec-schkm-card">
@@ -190,9 +190,9 @@ const SCHKM_EN_SUBS = [
   ['進入西區海底隧道之前的收費廣場與引道，入隧道後開始落斜。', 'The toll plaza and approach road before the Western Harbour Crossing; the descent starts inside the tunnel.'],
   ['<h2>渣打香港馬拉松 2027</h2>', '<h2>Standard Chartered Hong Kong Marathon 2027</h2>'],
   ['<strong>非官方資訊頁：</strong>', '<strong>Unofficial information page:</strong>'],
-  ['這一頁是 ALLEZ 自行整理的資訊頁，與主辦單位（', 'This page is compiled by ALLEZ and is not affiliated with the organiser ('],
-  ['）、賽事贊助商與任何官方機構都沒有關係，亦不代表得到他們認可。賽事名稱只用來說明是哪一場比賽；資料來自官方公布，我們以自己的文字重新整理 — 日期、費用與資格要求，一律以官方最新公布為準。',
-   '), the event sponsors or any official body, and is not endorsed by them. The event name is used only to identify the race; information comes from official announcements, rewritten in our own words — for dates, fees and eligibility, the organiser\'s latest announcement prevails.'],
+  ['本頁由 ALLEZ 整理，與主辦單位（', 'compiled by ALLEZ, not affiliated with or endorsed by the organiser ('],
+  ['）及贊助商無關，亦非官方認可。資料來自官方公布，日期、費用與資格以官方最新公布為準。',
+   ') or the sponsors. Information comes from official announcements; for dates, fees and eligibility, the organiser\'s latest announcement prevails.'],
   ['<h2>賽事一覽</h2>', '<h2>Race overview</h2>'],
   ['日期、費用、報名方法與逐步教學，都在這張卡內。', 'Date, fees, entry method and the step-by-step guide are all in this card.'],
   ['<h2>挑戰組・差多少</h2>', '<h2>Challenge Group — the gap</h2>'],
