@@ -856,7 +856,9 @@ function statusLabelForAi(r) {
   const day = r.endDate || r.startDate;
   if (day && day < hkToday()) return '賽事已完結';
   if (r.entryStatus === 'closed') return '報名已截止（比賽尚未舉行）';
-  if (r.entryStatus === 'open') return r.entryType === 'ballot' ? '抽籤進行中' : '接受報名中';
+  // Mirror of the card rule: "open" counts only with a verified entry
+  // window or a last-verified date behind it.
+  if (r.entryStatus === 'open' && (r.entryDeadline || r.ballotCloseDate || r.ballotOpenDate || r.lastVerified || r.verifiedAt)) return r.entryType === 'ballot' ? '抽籤進行中' : '接受報名中';
   return (r.tbcKind === 'unannounced' || r.lastVerified) ? '官方尚未公布報名安排' : '報名安排待核實';
 }
 // HKD estimate for the assistant context, mirroring the card's fxLine

@@ -620,8 +620,8 @@ function hexA(hex, a) {
 // today in whole calendar days. The deadline day itself is 0 (shown as
 // 今日截止), tomorrow is 1, yesterday is -1. daysTo and daysToDate are the
 // same calendar-day difference; both names are kept for call-site clarity.
-function daysTo(d) { if (!d) return null; var t = new Date(d + 'T12:00:00'); if (isNaN(t)) return null; var now = new Date(); now.setHours(12, 0, 0, 0); return Math.round((t - now) / 86400000); }
-function daysToDate(d) { if (!d) return null; var t = new Date(d + 'T12:00:00'); if (isNaN(t)) return null; var now = new Date(); now.setHours(12, 0, 0, 0); return Math.round((t - now) / 86400000); }
+function daysTo(d) { if (!d) return null; var p = String(d).slice(0, 10).split('-'); if (p.length < 3) return null; var t = Date.UTC(+p[0], +p[1] - 1, +p[2]); if (isNaN(t)) return null; var n = new Date(); var today = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); return Math.round((t - today) / 86400000); }
+function daysToDate(d) { return daysTo(d); }
 function fmtMD(dstr) { if (!dstr) return ''; var p = dstr.split('-'); return Number(p[1]) + '月' + Number(p[2]) + '日'; }
 // Display name: when two listed races share a name (different editions of
 // the same race, e.g. Honolulu 2026 vs 2027), append the race year so the
@@ -678,7 +678,12 @@ function entryPhase(r) {
   // status says — the badge and the deadline chip always agree.
   var effDl = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null);
   if (effDl && daysToDate(effDl) !== null && daysToDate(effDl) < 0) return 'closed';
-  if (r.entryStatus === 'open') return (r.entryType === 'ballot') ? 'ballot-open' : 'open';
+  // "Open" is a claim a runner acts on: it is only shown when the record
+  // carries a verified entry window (a deadline or ballot dates) or a
+  // last-verified date backing it. A bare stored "open" with neither
+  // falls through to the pending-verification phases below.
+  var openSupported = !!(r.entryDeadline || r.ballotCloseDate || r.ballotOpenDate || r.lastVerified || r.verifiedAt);
+  if (r.entryStatus === 'open' && openSupported) return (r.entryType === 'ballot') ? 'ballot-open' : 'open';
   var od = entryOpenDateOf(r);
   if (od && daysToDate(od) !== null && daysToDate(od) > 0) return 'upcoming';
   if (r.tbcKind === 'upcoming') return 'upcoming';

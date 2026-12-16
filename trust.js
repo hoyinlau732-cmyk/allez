@@ -50,7 +50,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
   <section class="sec" id="sec-trust">
     <div class="sec-head"><span class="sec-no fd">✦</span><h1>我們如何核實資料</h1><span class="line"></span></div>
     <div class="howgrid">
-      <div class="howcard"><h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。每張賽事卡展開詳情後，底部都有資料來源與官方網站連結，你可以自己點入去核對。</p></div>
+      <div class="howcard"><h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可以點入去自行核對。</p></div>
       <div class="howcard"><h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或者費用，我們即刻跟著改。</p></div>
       <div class="howcard"><h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。費用是外幣的，我們會一併列出港幣估算，估算還估算，不會假裝是官方數字。</p></div>
       <div class="howcard"><h3>排名只做連結</h3><p>各榜單的名單與成績屬於原作者與官方機構。我們只做整理與連結，點入去即回到原站看原文，不會將別人的名單搬過來當成自己的。</p></div>
@@ -64,6 +64,18 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
     <div class="sec-head"><span class="sec-no fd">✎</span><h2>更正記錄</h2><span class="line"></span></div>
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 明愛之友慈善跑：主辦單位更正</div>
+        <div class="meta" style="white-space:normal">「Run With Love — 明愛之友慈善跑 2027」早前將主辦單位寫成張振興伉儷書院田徑會。按賽事官網，主辦單位是明愛之友，張振興伉儷書院田徑會是協辦單位，我們已更正，並按官網補上組別、費用與場地資料，報名狀態亦已按官方公布更新為接受報名（截止日期 2026 年 12 月 31 日）。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 大邱馬拉松：報名狀態更正</div>
+        <div class="meta" style="white-space:normal">大邱馬拉松 2027 早前顯示為「待核實」。按大會官網，第一、二輪報名已結束，第三輪（最後一輪）於 2026 年 12 月 22 日接受申請，我們已按官方公布更新報名狀態與費用。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 巴塞隆拿馬拉松：售罄說明補上</div>
+        <div class="meta" style="white-space:normal">巴塞隆拿馬拉松 2027 早前只顯示「已截止」，但同時列出 2027 年 3 月的截止日期，容易誤解。按主辦單位公布，全數 37,000 個名額已於 2026 年 11 月初售罄，我們已移除該日期並補上售罄與官方轉讓安排的說明。</div></div>
+      </div></div>
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 16 日 — 跑步訓練班：學費與堂數更新</div>
         <div class="meta" style="white-space:normal">Sportiverse 跑步訓練班的學費與堂數已更新：學費 HK$2,040、全期 12 堂（此前為 HK$1,680、8 堂）。本站已按 Sportiverse 官方課程頁面核對，並同步列出最新安排。</div></div>
@@ -169,8 +181,8 @@ const TRUST_EN_SUBS = [
   ['<a href="/races">賽事日曆</a>', '<a href="/races">Race calendar</a>'],
   ['<a href="/rankings">達標計數機</a>', '<a href="/rankings">Standards Calculator</a>'],
   ['<h1>我們如何核實資料</h1>', '<h1>How we verify our data</h1>'],
-  ['<h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。每張賽事卡展開詳情後，底部都有資料來源與官方網站連結，你可以自己點入去核對。</p>',
-   '<h3>Official sources only</h3><p>Every race\'s date, venue, fees, entry deadline and entry method come from the organiser\'s official pages. Open a race card\'s details and you will find its data source and a link to the official site at the bottom — check it yourself.</p>'],
+  ['<h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。每張賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可以點入去自行核對。</p>',
+   '<h3>Official sources only</h3><p>Every race\'s date, venue, fees, entry deadline and entry method come from the organiser\'s official pages. Open a race card\'s details and the data source is listed at the bottom; where an official-site link is attached, you can tap through and check it yourself.</p>'],
   ['<h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或者費用，我們即刻跟著改。</p>',
    '<h3>Checked daily, race by race</h3><p>The race database is checked twice a day; each check works through a batch of races in the order Hong Kong runners need them, re-verifying them one by one, with manual spot checks on top — not every race is re-verified every day. Races that have been verified show their last-verified date on the card, and the rest are added as the checks proceed. If an organiser changes a date or a fee, we follow.</p>'],
   ['<h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。費用是外幣的，我們會一併列出港幣估算，估算還估算，不會假裝是官方數字。</p>',
@@ -207,6 +219,15 @@ const TRUST_EN_SUBS = [
   ['香港長跑百傑排名改為連結原站', 'Hong Kong Top 100 rankings changed to a link to the original site'],
   ['我們原本將民間整理者馮顯峰的「香港長跑百傑」名單全文刊登在本站。經與原作者溝通之後，我們已將整份名單移除，改為只提供連結去原作者的網站 hktop100.run；名單與成績以原站為準。多謝原作者提醒，亦多謝他多年來義務整理這份名單。',
    'We originally published the full "Hong Kong Long-Distance Top 100" list, compiled by 馮顯峰, on this site. After speaking with the author, we have removed the full list and now link only to the author\'s site, hktop100.run; the list and results there prevail. Thanks to the author for the reminder, and for maintaining the list voluntarily over the years.'],
+  ['2026 年 12 月 16 日 — 明愛之友慈善跑：主辦單位更正', '16 December 2026 — Run With Love Charity Run: organiser corrected'],
+  ['「Run With Love — 明愛之友慈善跑 2027」早前將主辦單位寫成張振興伉儷書院田徑會。按賽事官網，主辦單位是明愛之友，張振興伉儷書院田徑會是協辦單位，我們已更正，並按官網補上組別、費用與場地資料，報名狀態亦已按官方公布更新為接受報名（截止日期 2026 年 12 月 31 日）。',
+   'The Run With Love — Friends of Caritas Charity Run 2027 listed its organiser as the Chong Gene Hang College Athletics Club. Under the official event site, the organiser is Friends of Caritas and the college athletics club is a co-organiser. Corrected; the categories, fees and venue have been filled in from the official site, and the entry status updated to open (deadline 31 December 2026).'],
+  ['2026 年 12 月 16 日 — 大邱馬拉松：報名狀態更正', '16 December 2026 — Daegu Marathon: entry status corrected'],
+  ['大邱馬拉松 2027 早前顯示為「待核實」。按大會官網，第一、二輪報名已結束，第三輪（最後一輪）於 2026 年 12 月 22 日接受申請，我們已按官方公布更新報名狀態與費用。',
+   'The Daegu Marathon 2027 was shown as "Verification pending". Under the official site, entry rounds one and two have closed and the third (final) round takes applications on 22 December 2026. The entry status and fees have been updated to match.'],
+  ['2026 年 12 月 16 日 — 巴塞隆拿馬拉松：售罄說明補上', '16 December 2026 — Barcelona Marathon: sell-out note added'],
+  ['巴塞隆拿馬拉松 2027 早前只顯示「已截止」，但同時列出 2027 年 3 月的截止日期，容易誤解。按主辦單位公布，全數 37,000 個名額已於 2026 年 11 月初售罄，我們已移除該日期並補上售罄與官方轉讓安排的說明。',
+   'The Barcelona Marathon 2027 showed only "Closed" alongside a March 2027 deadline, which was easy to misread. Under the organiser\'s announcement, all 37,000 entries sold out in early November 2026. The date has been removed and a note on the sell-out and the official transfer arrangement added.'],
   ['2026 年 12 月 16 日 — 阿姆斯特丹馬拉松：報名狀態更正', '16 December 2026 — Amsterdam Marathon: entry status corrected'],
   ['阿姆斯特丹馬拉松 2027 早前顯示為「接受報名」。按大會官方公布，一般報名於 2026 年 12 月 19 日才開始（主辦機構會員可提前優先報名），我們已更正為「尚未開報」，並標明開報日期。',
    'The Amsterdam Marathon 2027 was shown as "entries open". Under the organiser\'s announcement, general entry opens on 19 December 2026 (members of the organising club could enter earlier). Corrected to "not yet open", with the opening date shown.'],
