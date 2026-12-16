@@ -5169,6 +5169,9 @@ function predPanel(lang) {
       <p class="p-note">Predictions are calculated from the World Athletics scoring tables and published sports-science models — estimates only. Weather adjustment follows published marathon weather research and applies to 5000 m and above.</p>
     </div>`;
 }
+// Cloudflare Web Analytics beacon (allez.hk site token) — loaded once
+// per public page, just before </body>.
+const CF_BEACON = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"cef0c8241ef0468197ee1f7f4198f647\"}'></script>";
 function page(o) {
   const lang = o.lang === 'en' ? 'en' : 'zh';
   // Exactly one H1 per page: promote the first section heading (hero
@@ -5179,7 +5182,7 @@ function page(o) {
     else body = body.replace(/<h2/, '<h1').replace(/<\/h2>/, '</h1>');
   }
   return head(o.title, o.page, lang, o) + sitebar(o.active, lang) + hero
-    + '<div class="wrap">\n' + body + footerFor(lang) + '\n</div>\n<script>' + buildScript(lang) + '</script>\n</body>\n</html>';
+    + '<div class="wrap">\n' + body + footerFor(lang) + '\n</div>\n<script>' + buildScript(lang) + '</script>\n' + CF_BEACON + '\n</body>\n</html>';
 }
 
 // ---------- client script: language builds ----------

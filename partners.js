@@ -86,6 +86,7 @@ try {
   else { fetch('/api/track', { method: 'POST', body: payload, keepalive: true }).catch(function () {}); }
 } catch (e) {}
 </script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cef0c8241ef0468197ee1f7f4198f647"}'></script>
 </body>
 </html>`;
   if (en) { for (const p of PARTNERS_EN_SUBS) html = html.split(p[0]).join(p[1]); }

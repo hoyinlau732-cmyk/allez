@@ -176,6 +176,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
   </footer>
 </div>
 
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cef0c8241ef0468197ee1f7f4198f647"}'></script>
 </body>
 </html>`;
   if (en) { for (const p of TRUST_EN_SUBS) html = html.split(p[0]).join(p[1]); }
