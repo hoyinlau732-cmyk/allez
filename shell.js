@@ -2962,7 +2962,7 @@ function predRender(sex, inputs, vdotOpt, csOpt, bandMult, workout) {
     kicker: EN ? 'ALLEZ PREDICTOR' : 'ALLEZ 成績預測',
     title: EN ? 'Race time predictions' : '成績預測',
     fname: 'predictions',
-    note: EN ? 'Predictions are estimates from published models — not a guaranteed result.' : '預測按已發表的運動科學模型計算，屬估算範圍，不是保證成績。',
+    note: EN ? 'Predictions are calculated from published sports-science models — estimates only, not a guarantee.' : '預測按已發表的運動科學模型計算，只屬估算，不是保證。',
     lines: pLines
   });
 }
