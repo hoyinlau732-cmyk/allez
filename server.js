@@ -94,7 +94,7 @@ const RACE_JSON_BY_KEY = new Map(PUBLIC_RACES.map(r => { const s = JSON.stringif
 // agents are read or stored). Persisted to stats.json in the store dir
 // (DATA_DIR when set — see above — so counters survive redeploys).
 const STATS_FILE = storeFile('stats.json');
-const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'door_overseas', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'share_whatsapp', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe', 'member_register', 'member_login', 'view_running_class', 'submit_running_class', 'calc_to_profile', 'submit_entry'];
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'door_overseas', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'share_whatsapp', 'share_card', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe', 'member_register', 'member_login', 'view_running_class', 'submit_running_class', 'calc_to_profile', 'submit_entry'];
 let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, outbound: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
@@ -888,7 +888,7 @@ function ogSvg(r) {
     + '<text x="56" y="120" font-family="Archivo, sans-serif" font-size="72" font-weight="900" fill="#f5f7f1">ALLEZ<tspan fill="#d92323">.</tspan></text>'
     + '<text x="56" y="300" font-family="sans-serif" font-size="52" font-weight="900" fill="#f5f7f1">' + svgEsc(t) + '</text>'
     + '<text x="56" y="380" font-family="sans-serif" font-size="30" fill="#c9cdc2">' + svgEsc(sub) + '</text>'
-    + '<text x="56" y="560" font-family="Archivo, sans-serif" font-size="28" font-weight="700" fill="#ff6b64">allez-kc43.onrender.com</text></svg>';
+    + '<text x="56" y="560" font-family="Archivo, sans-serif" font-size="28" font-weight="700" fill="#ff6b64">allez.hk</text></svg>';
 }
 // Races that have a dedicated 形勢 page elsewhere on the site — the race
 // detail page links across to it.
@@ -975,8 +975,12 @@ function ballotStrip(r, lang) {
       : '看看海外賽事套票（參賽名額＋酒店）— 由持牌旅行社 Holication 提供。') + '</span><br>'
     + '<span class="go">' + (en ? 'See packages →' : '看套票 →') + '</span></a></section>';
 }
+// Canonical public base for every generated absolute URL (sitemap, OG
+// tags, robots). The Render hostname stays reachable, but generated
+// URLs always use the custom domain.
+const SITE_BASE = 'https://allez.hk';
 function sitemapXml() {
-  const base = 'https://allez-kc43.onrender.com';
+  const base = SITE_BASE;
   const routes = ['/', '/races', '/calendar', '/packages', '/account', '/running-class', '/beginner', '/match', '/deadlines', '/openings', '/rankings', '/my', '/partners', '/trust', '/about', '/privacy', '/terms', '/schkm', '/hakone', '/taipei', '/column'];
   const urls = routes.map(p => base + p).concat(PUBLIC_RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -995,7 +999,7 @@ function raceLanding(r, lang) {
   // the title so the two can never be mistaken for one another.
   const yr = r.startDate ? String(r.startDate).slice(0, 4) : '';
   if (yr && name.indexOf(yr) < 0 && PUBLIC_RACES.some(o => o.sourceKey !== r.sourceKey && (o.nameZh === r.nameZh || (o.nameEn && r.nameEn && o.nameEn === r.nameEn)))) name += ' ' + yr;
-  const ogImg = 'https://allez-kc43.onrender.com/og/race/' + encodeURIComponent(r.sourceKey) + '.svg';
+  const ogImg = SITE_BASE + '/og/race/' + encodeURIComponent(r.sourceKey) + '.svg';
   const dateTbcTxt = (r.tbcKind === 'unannounced' || r.lastVerified) ? (en ? 'Date: not yet announced' : '日期：官方未公布') : (en ? 'Date: to be confirmed' : '日期：待核實');
   const dateTxt = en ? (r.startDate || dateTbcTxt) : (r.dateLabel || r.startDate || dateTbcTxt);
   const meta = '<meta property="og:type" content="website"><meta property="og:site_name" content="ALLEZ">'
@@ -1611,7 +1615,7 @@ const server = http.createServer(async (req, res) => {
       res.end(ics);
       return;
     }
-    if (req.method === 'GET' && url.pathname === '/robots.txt') return send(200, 'User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: https://allez-kc43.onrender.com/sitemap.xml\n', 'text/plain; charset=utf-8');
+    if (req.method === 'GET' && url.pathname === '/robots.txt') return send(200, 'User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ' + SITE_BASE + '/sitemap.xml\n', 'text/plain; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/sitemap.xml') return send(200, sitemapXml(), 'application/xml; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/schkm') {
       bump('page');

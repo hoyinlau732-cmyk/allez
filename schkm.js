@@ -233,7 +233,7 @@ function buildSchkm(lang) {
     body: body
   });
   // per-race share preview (generated text card, no official imagery)
-  html = html.split('https://allez-kc43.onrender.com/og.svg').join('https://allez-kc43.onrender.com/og/race/schkm-2027.svg');
+  html = html.split('https://allez.hk/og.svg').join('https://allez.hk/og/race/schkm-2027.svg');
   _schkmCache[lang] = html;
   return html;
 }

@@ -1874,6 +1874,143 @@ function shareWhatsApp(key) {
   window.open('https://wa.me/?text=' + encodeURIComponent(p.text + ' ' + p.url), '_blank');
 }
 
+/* ---------- share card: a branded image card made on the device ----------
+   Turns a calculator result (or a race) into a 1080x1350 PNG the visitor
+   can download or share. Only the visitor's own numbers go on the card
+   and generation is fully client-side — nothing is uploaded. Colours and
+   the wordmark follow the OG-card language in server.js (ogSvg). */
+function scPad2(n) { return (n < 10 ? '0' : '') + n; }
+function scToday() { var n = new Date(); return n.getFullYear() + '-' + scPad2(n.getMonth() + 1) + '-' + scPad2(n.getDate()); }
+function scFit(ctx, text, maxW, px, weight) {
+  var s = px;
+  ctx.font = weight + ' ' + s + 'px sans-serif';
+  while (s > 22 && ctx.measureText(text).width > maxW) { s -= 2; ctx.font = weight + ' ' + s + 'px sans-serif'; }
+  return s;
+}
+function scWrap(ctx, text, maxW, px, weight, maxLines) {
+  ctx.font = weight + ' ' + px + 'px sans-serif';
+  var lines = [], cur = '';
+  for (var i = 0; i < text.length; i++) {
+    var t = cur + text.charAt(i);
+    if (cur && ctx.measureText(t).width > maxW) { lines.push(cur); cur = text.charAt(i); if (lines.length >= maxLines) return lines; }
+    else cur = t;
+  }
+  if (cur && lines.length < maxLines) lines.push(cur);
+  return lines;
+}
+function shareCardDraw(spec) {
+  var cv = document.createElement('canvas');
+  cv.width = 1080; cv.height = 1350;
+  var ctx = null;
+  try { ctx = cv.getContext ? cv.getContext('2d') : null; } catch (e) {}
+  if (!ctx) return null;
+  ctx.fillStyle = '#10130e'; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = '#d92323'; ctx.fillRect(0, 0, 1080, 16);
+  ctx.fillStyle = '#f5f7f1'; ctx.font = '900 96px Archivo, sans-serif';
+  ctx.fillText('ALLEZ', 72, 176);
+  var aw = ctx.measureText('ALLEZ').width;
+  ctx.fillStyle = '#d92323'; ctx.fillText('.', 78 + aw, 176);
+  ctx.fillStyle = '#ff6b64'; ctx.font = '700 30px sans-serif';
+  ctx.fillText(spec.kicker || '', 74, 234);
+  var y = 336;
+  ctx.fillStyle = '#f5f7f1';
+  var tl = scWrap(ctx, spec.title || '', 936, 62, '800', 2);
+  for (var i = 0; i < tl.length; i++) { ctx.fillText(tl[i], 72, y); y += 80; }
+  ctx.fillStyle = '#d92323'; ctx.fillRect(72, y - 54, 120, 8);
+  y += 62;
+  var lines = spec.lines || [];
+  var vh = lines.length > 5 ? 50 : 58, bh = lines.length > 5 ? 102 : 118;
+  for (var j = 0; j < lines.length && y < 1050; j++) {
+    ctx.fillStyle = '#c9cdc2'; ctx.font = '400 32px sans-serif';
+    ctx.fillText(lines[j].k, 72, y);
+    ctx.fillStyle = '#f5f7f1';
+    var used = scFit(ctx, lines[j].v, 936, vh, '800');
+    ctx.fillText(lines[j].v, 72, y + used + 16);
+    y += bh;
+  }
+  if (spec.note) {
+    ctx.fillStyle = '#c9cdc2';
+    var nl = scWrap(ctx, spec.note, 936, 27, '400', 2);
+    for (var m = 0; m < nl.length; m++) ctx.fillText(nl[m], 72, 1150 + m * 38);
+  }
+  ctx.fillStyle = '#c9cdc2'; ctx.font = '400 29px sans-serif';
+  ctx.fillText((EN ? 'Generated ' : '生成日期：') + (EN ? scToday() : fmtDateYMD(scToday())), 72, 1244);
+  ctx.fillStyle = '#ff6b64'; ctx.font = '800 46px Archivo, sans-serif';
+  ctx.fillText('allez.hk', 72, 1306);
+  return cv;
+}
+function shareCardOpen(anchorEl, spec) {
+  if (!anchorEl || !anchorEl.parentNode) return;
+  track('share_card');
+  var old = document.getElementById('share-card-box');
+  if (old && old.parentNode) old.parentNode.removeChild(old);
+  var box = document.createElement('div');
+  box.id = 'share-card-box'; box.className = 'answer'; box.style.display = 'block'; box.style.marginTop = '12px';
+  anchorEl.parentNode.insertBefore(box, anchorEl.nextSibling);
+  var cv = shareCardDraw(spec);
+  if (!cv || !cv.toDataURL) { box.innerHTML = '<p style="font-size:13.5px;color:var(--dim)">' + (EN ? 'Your browser cannot create the image card here.' : '此瀏覽器未能在此生成圖卡。') + '</p>'; return; }
+  var url = cv.toDataURL('image/png');
+  var fname = 'allez-' + (spec.fname || 'card') + '.png';
+  box.innerHTML = '<img src="' + url + '" alt="" style="max-width:300px;width:100%;border-radius:12px;display:block">'
+    + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'
+    + '<a class="btn btn-red" href="' + url + '" download="' + fname + '" style="text-decoration:none">' + (EN ? 'Download card' : '下載圖卡') + '</a>'
+    + '<button type="button" class="btn btn-line" id="share-card-share">' + (EN ? 'Share…' : '分享…') + '</button></div>';
+  var sb = document.getElementById('share-card-share');
+  if (sb) sb.addEventListener('click', function () {
+    var done = false;
+    function fallback() { if (done) return; done = true; if (navigator.share) navigator.share({ title: 'ALLEZ', text: spec.title || 'ALLEZ', url: location.origin + '/' }).catch(function () {}); }
+    try {
+      if (cv.toBlob && navigator.canShare && typeof File !== 'undefined') {
+        cv.toBlob(function (blob) {
+          if (!blob) { fallback(); return; }
+          var f = new File([blob], fname, { type: 'image/png' });
+          var payload = { files: [f], title: 'ALLEZ' };
+          if (navigator.canShare(payload)) { done = true; navigator.share(payload).catch(function () {}); }
+          else fallback();
+        }, 'image/png');
+      } else fallback();
+    } catch (e) { fallback(); }
+  });
+}
+function shareCardBtn(anchorId, spec) {
+  var anchor = document.getElementById(anchorId);
+  if (!anchor || !anchor.parentNode) return;
+  var oldB = document.getElementById('share-card-btnrow');
+  if (oldB && oldB.parentNode) oldB.parentNode.removeChild(oldB);
+  var oldX = document.getElementById('share-card-box');
+  if (oldX && oldX.parentNode) oldX.parentNode.removeChild(oldX);
+  var row = document.createElement('div');
+  row.id = 'share-card-btnrow';
+  row.style.marginTop = '12px';
+  row.innerHTML = '<button type="button" class="btn btn-line" id="share-card-open">' + (EN ? 'Share result card' : '分享結果卡') + '</button>'
+    + ' <span style="font-size:12.5px;color:var(--dim)">' + (EN ? 'Make an image card from this result — save it or share it.' : '把這個結果製成圖卡，可儲存或分享。') + '</span>';
+  anchor.parentNode.insertBefore(row, anchor.nextSibling);
+  document.getElementById('share-card-open').addEventListener('click', function () { shareCardOpen(row, spec); });
+}
+function phaseText(r) {
+  if (raceFinished(r)) return EN ? 'Finished' : '已完賽';
+  var p = entryPhase(r);
+  if (p === 'open') return EN ? 'Open for entries' : '接受報名中';
+  if (p === 'ballot-open') return EN ? 'Ballot in progress' : '抽籤進行中';
+  if (p === 'upcoming') return EN ? 'Entries not yet open' : '尚未開報';
+  if (p === 'closed') return EN ? 'Entries closed' : '報名已截止';
+  if (p === 'unannounced') return EN ? 'Not yet announced' : '官方未公布';
+  return EN ? 'To be confirmed' : '待核實';
+}
+function raceShareCard(key, btn) {
+  var r = RACE_BY_KEY[key];
+  if (!r || !btn) return;
+  var lines = [];
+  lines.push({ k: EN ? 'Date' : '日期', v: r.startDate ? fmtMDW(r.startDate) : dateTbc(r) });
+  var ven = dispVenue(r);
+  if (ven) lines.push({ k: EN ? 'Venue' : '地點', v: ven });
+  lines.push({ k: EN ? 'Entry status' : '報名狀態', v: phaseText(r) });
+  var a = cdAction(r);
+  if (a) lines.push({ k: a.kind === 'open' ? (EN ? 'Entries open' : '開報') : (a.kind === 'ballot' ? (EN ? 'Ballot closes' : '抽籤截止') : (EN ? 'Entry deadline' : '報名截止')), v: fmtMDW(a.date) });
+  if (r.entryDeadline && (!a || a.date !== r.entryDeadline)) lines.push({ k: EN ? 'Entry deadline' : '報名截止', v: fmtMDW(r.entryDeadline) });
+  shareCardOpen(btn.parentNode, { kicker: EN ? 'ALLEZ RACE CARD' : 'ALLEZ 賽事卡', title: dispName(r), lines: lines, fname: 'race-' + key });
+}
+
 /* ---------- my list: personal strip ---------- */
 function icsEscape(s) { var BS = String.fromCharCode(92); return String(s == null ? '' : s).split(BS).join(BS + BS).split(';').join(BS + ';').split(',').join(BS + ',').split(NL).join(BS + 'n'); }
 function buildIcs() {
@@ -3653,7 +3790,7 @@ function shareMatchCard() {
     y += 56;
   });
   x.fillStyle = '#ff6b64'; x.font = '700 26px Archivo, sans-serif';
-  x.fillText('allez-kc43.onrender.com/match', 56, 592);
+  x.fillText('allez.hk/match', 56, 592);
   var done = function (blob) {
     var text = 'ALLEZ 個人篩選幫我選了這幾場，你也試試：';
     var url = location.origin + '/match';
@@ -4584,7 +4721,7 @@ function head(title, page, lang, o) {
   const ogDesc = o.ogDesc || (en
     ? 'Races worldwide, in one place: deadline countdowns, entry guides and runner reviews.'
     : '全世界比賽，一站盡覽：截止倒數、報名教學、參賽後感。');
-  const ogImage = o.ogImage || 'https://allez-kc43.onrender.com/og.svg';
+  const ogImage = o.ogImage || 'https://allez.hk/og.svg';
   return '<!DOCTYPE html>\n<html lang="' + (en ? 'en' : 'zh-Hant') + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + title + '</title>\n'
     + '<meta name="description" content="' + desc + '">\n'
     + '<meta property="og:type" content="website">\n<meta property="og:site_name" content="ALLEZ">\n'

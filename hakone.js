@@ -318,7 +318,7 @@ function buildHakone(lang) {
     ogDesc: lang === 'en'
       ? 'The 103rd Hakone Ekiden, 2–3 January 2027: team strength table, full 16-runner entry lists with 10,000m PBs, and guest commentary. Data from the official Kanto Inter-University Athletic Union announcement.'
       : '第103回箱根駅伝（2027 年 1 月 2–3 日）：21 隊戰力表、每隊 16 人全名單與 10000 米 PB，附嘉賓點評。資料來自関東学連官方公佈。',
-    ogImage: 'https://allez-kc43.onrender.com/og/hakone.svg',
+    ogImage: 'https://allez.hk/og/hakone.svg',
     body: body
   });
   _hakoneCache[lang] = html;

@@ -19,9 +19,9 @@ function buildPartners(lang) {
 <meta name="description" content="ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法與參賽後感，一站盡覽。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ALLEZ">
-<meta property="og:image" content="https://allez-kc43.onrender.com/og.svg">
+<meta property="og:image" content="https://allez.hk/og.svg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://allez-kc43.onrender.com/og.svg">
+<meta name="twitter:image" content="https://allez.hk/og.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
