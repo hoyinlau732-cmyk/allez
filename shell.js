@@ -1617,6 +1617,30 @@ function renderMine() {
         + '<button class="btn btn-line" data-unlist="' + esc(r.sourceKey) + '">移除</button></div>';
     }).join('');
   }
+  // Personal season timeline: every upcoming key date (entry opening,
+  // ballot close, results, payment, entry deadline, race day) of every
+  // race on the list, in one chronological strip.
+  var sev = [];
+  keys.forEach(function (k) {
+    var r = RACE_BY_KEY[k];
+    if (!r) return;
+    lifecycleStages(r).forEach(function (s) { if (s.date) sev.push({ date: s.date, label: s.label, r: r }); });
+    if (r.entryDeadline && r.entryStatus !== 'closed' && r.entryDeadline !== r.ballotCloseDate) sev.push({ date: r.entryDeadline, label: EN ? 'Entry deadline' : '報名截止', r: r });
+    if (r.startDate) sev.push({ date: r.startDate, label: EN ? 'Race day' : '比賽日', r: r });
+  });
+  sev = sev.filter(function (e) { var d = daysToDate(e.date); return d !== null && d >= 0; });
+  sev.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  if (sev.length) {
+    h += '<div class="mine-gt" style="margin-top:16px">' + (EN ? 'My season timeline' : '我的賽季時間表') + '</div>'
+      + sev.map(function (e) {
+        var d = daysToDate(e.date);
+        var when = d === 0 ? (EN ? 'Today' : '今日') : (EN ? 'in ' + d + ' days' : '還有 ' + d + ' 日');
+        return '<div class="mine-item"><div class="mine-info"><div class="nm"><a href="/race/' + esc(e.r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(e.r)) + '</a></div>'
+          + '<div class="meta">' + e.label + ' · ' + fmtMDW(e.date) + '</div></div>'
+          + '<div class="mine-days fd">' + when + '</div></div>';
+      }).join('')
+      + '<div style="margin-top:12px"><a class="btn btn-ink" id="season-ics" href="#" style="text-decoration:none">' + (EN ? 'Export season calendar (.ics)' : '匯出賽季曆（.ics）') + '</a></div>';
+  }
   if (hasProf && !entered.length && !want.length) {
     h += '<p style="font-size:14px">個人檔案已記錄。<a href="/match" style="color:var(--accent);font-weight:700">去個人篩選重新選擇 →</a></p>';
   }
@@ -1632,6 +1656,8 @@ function renderMine() {
   };
   var sub = document.getElementById('mine-subscribe');
   if (sub) { sub.href = '/api/deadlines.ics?keys=' + encodeURIComponent(keys.join(',')); sub.setAttribute('download', 'allez-deadlines.ics'); }
+  var sics = document.getElementById('season-ics');
+  if (sics) { sics.href = '/api/deadlines.ics?season=1&keys=' + encodeURIComponent(keys.join(',')); sics.setAttribute('download', 'allez-season.ics'); }
   var tsel = body.querySelectorAll('[data-tagfor]');
   for (var ti = 0; ti < tsel.length; ti++) tsel[ti].onchange = function () { var k = this.getAttribute('data-tagfor'); setListState(k, 'entered', this.value); };
   var te = body.querySelectorAll('[data-toentered]');

@@ -1362,7 +1362,33 @@ const server = http.createServer(async (req, res) => {
       const dstr = d => d.replace(/-/g, '');
       const nextDay = d => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + 1); return x.toISOString().slice(0, 10); };
       const evs = [];
+      const season = String(url.searchParams.get('season') || '') === '1';
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const pushEv = (r, suffix, date, label, alarmText) => {
+        const nm = r.nameZh || r.nameEn || '';
+        const ev = ['BEGIN:VEVENT', 'UID:' + r.sourceKey + '-' + suffix + '@allez', 'DTSTAMP:' + stamp,
+          'DTSTART;VALUE=DATE:' + dstr(date), 'DTEND;VALUE=DATE:' + dstr(nextDay(date)),
+          'SUMMARY:' + icsEsc(nm + '（' + label + '）')];
+        if (alarmText) {
+          ev.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(nm + ' 7 日後' + alarmText), 'TRIGGER:-P7D', 'END:VALARM',
+            'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(nm + ' 明日' + alarmText), 'TRIGGER:-P1D', 'END:VALARM');
+        }
+        ev.push('END:VEVENT');
+        evs.push(ev.join('\r\n'));
+      };
       targets.forEach(r => {
+        if (season) {
+          // Personal season calendar: every verified key date of the race,
+          // past stages skipped. Default (non-season) output is unchanged.
+          const openD = r.ballotOpenDate || r.entryOpenDate;
+          if (openD && openD >= todayIso) pushEv(r, 'open', openD, '開報', '開報');
+          if (r.ballotCloseDate && r.ballotCloseDate >= todayIso) pushEv(r, 'ballotclose', r.ballotCloseDate, '抽籤截止', '抽籤截止');
+          if (r.ballotResultDate && r.ballotResultDate >= todayIso) pushEv(r, 'results', r.ballotResultDate, '公布結果', '公布結果');
+          if (r.payDeadline && r.payDeadline >= todayIso) pushEv(r, 'payment', r.payDeadline, '繳費期限', '繳費期限');
+          if (r.entryDeadline && r.entryStatus !== 'closed' && r.entryDeadline >= todayIso && r.entryDeadline !== r.ballotCloseDate) pushEv(r, 'deadline', r.entryDeadline, '報名截止', '截止');
+          if (r.startDate && r.startDate >= todayIso) pushEv(r, 'raceday', r.startDate, '比賽日', null);
+          return;
+        }
         if (!r.entryDeadline || r.entryStatus === 'closed') return;
         evs.push(['BEGIN:VEVENT', 'UID:' + r.sourceKey + '-deadline@allez', 'DTSTAMP:' + stamp,
           'DTSTART;VALUE=DATE:' + dstr(r.entryDeadline), 'DTEND;VALUE=DATE:' + dstr(nextDay(r.entryDeadline)),
@@ -1371,7 +1397,7 @@ const server = http.createServer(async (req, res) => {
           'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc((r.nameZh || r.nameEn || '') + ' 明日截止'), 'TRIGGER:-P1D', 'END:VALARM',
           'END:VEVENT'].join('\r\n'));
       });
-      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ALLEZ//deadlines//ZH', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:ALLEZ 報名截止'].concat(evs, ['END:VCALENDAR']).join('\r\n') + '\r\n';
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ALLEZ//deadlines//ZH', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + (season ? 'ALLEZ 我的賽季' : 'ALLEZ 報名截止')].concat(evs, ['END:VCALENDAR']).join('\r\n') + '\r\n';
       res.writeHead(200, { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'attachment; filename="allez-deadlines.ics"' });
       res.end(ics);
       return;
