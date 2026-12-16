@@ -251,8 +251,9 @@ function handleRemindersExport(url) {
 // redeploys) with the same best-effort debounced-write pattern as
 // comments. Passwords are NEVER stored in plaintext: scrypt hashes with
 // per-user random salts (node:crypto, no new dependencies). Sessions are
-// random tokens in an httpOnly cookie; the token map is in-memory, so a
-// restart simply logs everyone out (they log in again — acceptable v1).
+// random tokens in an httpOnly cookie; the token map persists to
+// sessions.json (see below), so restarts and redeploys keep members
+// signed in for the cookie's 30 days.
 // Member emails are personal data: they are never exposed by any public
 // endpoint (only counts via /api/stats) and never shared with partners.
 // There is NO password reset in v1 — email sending is not live yet, and
@@ -290,11 +291,43 @@ function verifyPassword(pw, stored) {
   } catch (e) { return false; }
 }
 const sessions = new Map(); // token -> { email, exp }
+// Sessions persist to sessions.json in the store dir (DATA_DIR when
+// set), so a redeploy or restart no longer logs every member out —
+// the 30-day cookie outlives the process. Loaded at boot with expired
+// tokens pruned; writes use the same debounced best-effort pattern as
+// users.json. (Password reset remains impossible until the email chain
+// is live — no reset flow is offered or promised anywhere.)
+const SESSIONS_FILE = storeFile('sessions.json');
+try {
+  const loadedS = JSON.parse(fs.readFileSync(SESSIONS_FILE, 'utf8'));
+  const now0 = Date.now();
+  if (loadedS && typeof loadedS === 'object') {
+    for (const tok of Object.keys(loadedS)) {
+      const s = loadedS[tok];
+      if (s && s.email && s.exp > now0) sessions.set(tok, { email: s.email, exp: s.exp });
+    }
+  }
+} catch (e) { /* first run or unreadable file: start empty */ }
+let sessionsDirty = false, sessionsTimer = null;
+function saveSessions() {
+  if (!sessionsDirty) return;
+  sessionsDirty = false;
+  try {
+    const now = Date.now(), out = {};
+    for (const [k, v] of sessions) if (v.exp > now) out[k] = v;
+    fs.writeFileSync(SESSIONS_FILE, JSON.stringify(out));
+  } catch (e) { /* ephemeral fs: ignore */ }
+}
+function markSessionsDirty() {
+  sessionsDirty = true;
+  if (!sessionsTimer) { sessionsTimer = setTimeout(() => { sessionsTimer = null; saveSessions(); }, 500); if (sessionsTimer.unref) sessionsTimer.unref(); }
+}
 const SESSION_TTL_MS = 30 * 24 * 3600 * 1000;
 function newSession(email) {
   if (sessions.size > 5000) { const now = Date.now(); for (const [k, v] of sessions) if (v.exp < now) sessions.delete(k); }
   const tok = crypto.randomBytes(32).toString('hex');
   sessions.set(tok, { email: email, exp: Date.now() + SESSION_TTL_MS });
+  markSessionsDirty();
   return tok;
 }
 function parseCookies(req) {
@@ -310,7 +343,7 @@ function sessionUser(req) {
   if (!tok) return null;
   const s = sessions.get(tok);
   if (!s) return null;
-  if (Date.now() > s.exp) { sessions.delete(tok); return null; }
+  if (Date.now() > s.exp) { sessions.delete(tok); markSessionsDirty(); return null; }
   return usersStore.users.find(u => u.email === s.email) || null;
 }
 function sessionSetCookie(req, tok) {
@@ -432,7 +465,7 @@ function handleLogin(body, req) {
 }
 function handleLogout(req) {
   const tok = parseCookies(req).allez_session;
-  if (tok) sessions.delete(tok);
+  if (tok && sessions.delete(tok)) markSessionsDirty();
   return { ok: true, setCookie: sessionClearCookie(req) };
 }
 // --- "Sign in with Google" (OAuth 2.0 authorization-code flow,
@@ -1217,6 +1250,18 @@ const server = http.createServer(async (req, res) => {
   const send = (code, obj, type) => {
     const body = Buffer.isBuffer(obj) ? obj : (type && typeof obj === 'string') ? obj : JSON.stringify(obj);
     const headers = { 'Content-Type': type || 'application/json; charset=utf-8' };
+    // HTML pages: a short freshness window + stale-while-revalidate so
+    // repeat navigation (the common case — every page re-downloaded the
+    // full document on every tap) is served from cache while the CDN /
+    // browser revalidates in the background. Data changes ship via
+    // redeploys, so 60 s of freshness cannot strand a correction.
+    // Session-dependent pages stay uncacheable.
+    if (String(headers['Content-Type']).indexOf('text/html') === 0) {
+      const p = url.pathname;
+      headers['Cache-Control'] = (p === '/account' || p === '/running-class' || p.indexOf('/entry/') === 0)
+        ? 'private, no-cache'
+        : 'public, max-age=60, stale-while-revalidate=600';
+    }
     if (langCookie && String(headers['Content-Type']).indexOf('text/html') === 0) headers['Set-Cookie'] = langCookie;
     res.writeHead(code, headers);
     res.end(body);
@@ -1227,7 +1272,7 @@ const server = http.createServer(async (req, res) => {
   // 10-minute freshness window is safe — and repeat page views, which
   // all re-request these payloads, skip the download entirely.
   const sendCachedJson = (str, etag) => {
-    const headers = { 'Content-Type': 'application/json; charset=utf-8', 'ETag': etag, 'Cache-Control': 'public, max-age=600' };
+    const headers = { 'Content-Type': 'application/json; charset=utf-8', 'ETag': etag, 'Cache-Control': 'public, max-age=600, stale-while-revalidate=3600' };
     // If-None-Match uses the WEAK comparison function (RFC 9110): the
     // CDN in front of this server re-serves the ETag with a W/ prefix,
     // so strip it (and honour lists / *) before comparing.

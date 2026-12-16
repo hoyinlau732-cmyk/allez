@@ -854,10 +854,10 @@ function card(r) {
     + '<div class="detail" id="d-' + key + '">'
     + '<div class="fields">'
     + field('主辦', r.organiser)
-    + field('組別', r.eventsNote)
-    + field('報名', r.entryMethod)
+    + field('組別', (EN && r.eventsNoteEn) ? r.eventsNoteEn : r.eventsNote)
+    + field('報名', (EN && r.entryMethodEn) ? r.entryMethodEn : r.entryMethod)
     + (openTxt ? field('開報', openTxt) : '')
-    + (ballotTxt ? field('抽籤', ballotTxt) : '')
+    + (ballotTxt && !lifecycleHtml(r) ? field('抽籤', ballotTxt) : '')
     + (r.qualifyNote ? field('達標', r.qualifyNote) : '')
     + field('獎金', r.prizeNote)
     + field('備註', r.note)
@@ -867,22 +867,21 @@ function card(r) {
     + deep
     + photoCc
     + srcLine
+    + '</div>'
     + lifecycleHtml(r)
     + docsHtml(r)
     + preraceHtml(r)
-    + '</div>'
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
     + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問問這場比賽（例如：外國人能報名嗎？）"><button class="btn btn-red" data-ask="' + key + '">提問</button></div><div class="askans" id="askans-' + key + '"></div></div>'
     + cmtBoxHtml(key)
     + '<div class="card-actions">'
     + '<button class="btn btn-line" data-detail="' + key + '">詳情</button>'
-    + '<button class="btn btn-ink" data-guide="' + key + '">' + (entryLive(r) ? '報名' : '報名詳情') + '</button>'
+    + '<button class="btn btn-red" data-guide="' + key + '">' + (entryLive(r) ? '報名' : '報名詳情') + '</button>'
     + '<button class="btn btn-line" data-asktoggle="' + key + '">提問</button>'
     + '<button class="btn btn-line" data-cmttoggle="' + key + '">留言</button>'
     + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
     + '<button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 已報名' : '已報名') + '</button>'
     + '<button class="btn btn-line" data-share="' + key + '">分享</button>'
-    + '<button class="btn btn-line" data-washare="' + key + '">WhatsApp 分享</button>'
     + (r.sourceKey === 'schkm-2027' && location.pathname !== '/schkm' ? '<a class="btn btn-red" href="/schkm" style="text-decoration:none">渣馬專頁 →</a>' : '')
     + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '">官方詳情 ↗</a>' : '')
     + '</div>'
@@ -3075,24 +3074,26 @@ memberBoot();
 
 function markProfileStarted() { if (!profileStarted) { profileStarted = true; track('profile_started'); } }
 function profileSummary(p) {
+  var d = profileDerived(p);
   var bits = [];
   bits.push(p.sport && p.sport !== 'any' ? (SPORT_ZH[p.sport] || p.sport) : '運動不限');
-  if (p.expMode === 'new') bits.push(p.goal || '未跑過');
-  else if (p.level) bits.push('PB／水平：' + p.level);
+  if (d.expMode === 'new') bits.push(d.goal || '未跑過');
+  else if (d.level) bits.push('PB／水平：' + d.level);
   if (p.budget) bits.push('預算：' + p.budget);
-  if (p.region && p.region !== 'any') bits.push('地區：' + (REGION_ZH[p.region] || p.region));
+  if (d.region && d.region !== 'any') bits.push('地區：' + (REGION_ZH[d.region] || d.region));
   if (p.target) bits.push('目標：' + p.target);
   if (p.coach === 'yes') bits.push('想找教練／跑班' + (p.coachArea ? '（' + p.coachArea + '）' : ''));
   return '我們記錄了你的資料：' + bits.join(' · ');
 }
 function profilePayload(p) {
+  var d = profileDerived(p);
   return {
-    age: p.age || '',
-    gender: p.gender || '',
+    age: d.age,
+    gender: d.gender,
     sport: p.sport || 'any',
-    region: p.region || 'any',
-    level: p.expMode === 'new' ? '' : (p.level || ''),
-    goal: p.goal || '',
+    region: d.region,
+    level: d.expMode === 'new' ? '' : d.level,
+    goal: d.goal,
     budget: p.budget || '',
     months: p.months || '',
     target: p.target || ''
@@ -3164,16 +3165,48 @@ function setExpMode(mode) {
   document.getElementById('p-level').style.display = mode === 'pb' ? '' : 'none';
   document.getElementById('p-goalexp').style.display = mode === 'new' ? '' : 'none';
 }
+/* The account Profile page and the /match form collect overlapping
+   answers in different shapes: the account stores birthYear, a regions
+   ARRAY (hong_kong/japan/taiwan/other) and structured pb times, while
+   the match form wants age, ONE region and a free-text level. Derive
+   the match shape from whichever the profile actually holds, so a
+   member who filled the 8 account fields is not treated as a blank
+   first-timer here. */
+function profileDerived(p) {
+  p = p || {};
+  var d = {};
+  d.age = p.age || '';
+  if (!d.age && p.birthYear) { var a = new Date().getFullYear() - Number(p.birthYear); if (a > 0 && a < 120) d.age = a; }
+  d.region = p.region || '';
+  if (!d.region && p.regions && p.regions.length) {
+    var m = { hong_kong: 'hong_kong', japan: 'japan', taiwan: 'taiwan' };
+    d.region = m[p.regions[0]] || 'any';
+  }
+  if (!d.region) d.region = 'any';
+  d.gender = p.gender || (p.pb && p.pb.sex) || '';
+  d.level = p.level || '';
+  if (!d.level && p.pb) {
+    var bits = [];
+    var names = { '5k': '5K', '10k': '10K', half: '半馬', marathon: '全馬' };
+    ['5k', '10k', 'half', 'marathon'].forEach(function (k) { if (p.pb[k] > 0) bits.push(names[k] + ' ' + fmtTime(p.pb[k])); });
+    if (bits.length) d.level = bits.join('／');
+  }
+  d.expMode = (p.expMode === 'new' && !d.level) ? 'new' : (d.level ? 'pb' : (p.expMode || 'pb'));
+  // A stored first-timer goal must not survive next to real PBs.
+  d.goal = (d.level && p.goal === '想完成我第一場比賽') ? '' : (p.goal || '');
+  return d;
+}
 function fillProfileForm(p) {
+  var d = profileDerived(p);
   document.getElementById('p-sport').value = p.sport || 'any';
   document.getElementById('p-budget').value = p.budget || '';
-  setExpMode(p.expMode === 'new' ? 'new' : 'pb');
-  document.getElementById('p-level').value = p.level || '';
+  setExpMode(d.expMode);
+  document.getElementById('p-level').value = d.level;
   var ge = document.getElementById('p-goalexp');
-  if (p.goal) { for (var i = 0; i < ge.options.length; i++) if (ge.options[i].value === p.goal) ge.selectedIndex = i; }
-  document.getElementById('p-region').value = p.region || 'any';
-  var pa = document.getElementById('p-age'); if (pa) pa.value = p.age || '';
-  var pg = document.getElementById('p-gender'); if (pg) pg.value = p.gender || '';
+  if (d.goal) { for (var i = 0; i < ge.options.length; i++) if (ge.options[i].value === d.goal) ge.selectedIndex = i; }
+  document.getElementById('p-region').value = d.region;
+  var pa = document.getElementById('p-age'); if (pa) pa.value = d.age;
+  var pg = document.getElementById('p-gender'); if (pg) pg.value = d.gender;
   var pm = document.getElementById('p-months'); if (pm) pm.value = p.months || '';
   document.getElementById('p-target').value = p.target || '';
   P_COACH = p.coach || '';
@@ -3184,13 +3217,14 @@ function fillProfileForm(p) {
 function prefillMatchForm(p) {
   // The standalone match form was consolidated into the profile form;
   // this stays as a guarded no-op for any page still carrying m-* fields.
+  var d = profileDerived(p);
   var set = function (id, v) { var el = document.getElementById(id); if (el && v) el.value = v; };
-  set('m-age', p.age); set('m-gender', p.gender); set('m-sport', p.sport); set('m-region', p.region);
-  set('m-level', p.level); set('m-goal', p.goal); set('m-budget', p.budget); set('m-months', p.months);
+  set('m-age', d.age); set('m-gender', d.gender); set('m-sport', p.sport); set('m-region', d.region);
+  set('m-level', d.level); set('m-goal', d.goal); set('m-budget', p.budget); set('m-months', p.months);
 }
 function refreshProfileUI() {
   var p = loadProfile();
-  var has = !!(p && (p.sport || p.level || p.goal || p.budget));
+  var has = !!(p && (p.sport || p.level || p.goal || p.budget || (p.pb && PF_PB_DISTS.some(function (dk) { return p.pb[dk] > 0; })) || p.birthYear || (p.regions && p.regions.length)));
   document.getElementById('p-view').style.display = has ? 'block' : 'none';
   document.getElementById('p-form-wrap').style.display = has ? 'none' : 'block';
   if (has) document.getElementById('p-summary').textContent = profileSummary(p);
@@ -4315,7 +4349,7 @@ const SCRIPT_TAIL_EN = "\n"
   + "WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];\n"
   + "DIST_LABEL = { full: 'Marathon', half: 'Half marathon', '10k': '10K', short: 'Short · Fun run', ultra: 'Ultra · Trail' };\n"
   + "CAL_SPORTS = [{ k: 'running', label: 'Running' }, { k: 'athletics', label: 'Athletics' }, { k: 'trail', label: 'Trail' }, { k: 'triathlon', label: 'Triathlon' }];\n"
-  + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '≈ HK$').replace('（估算）', '(est.)'); };\n";
+  + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '≈').replace('（估算）', '(est.)'); };\n";
   + "VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };\n";
 const EN_SUBS = [
   // name display: English-first in EN mode
