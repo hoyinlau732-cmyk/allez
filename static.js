@@ -10,8 +10,8 @@ const IG = '<a href="https://instagram.com/allez.sport" target="_blank" rel="noo
 
 function wrap(lang, title, heading, inner) {
   const en = lang === 'en';
-  const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + heading + '</h2><span class="line"></span></div>'
-    + '<div class="panel">' + inner + '</div></section>';
+  const body = '<section class="sec"><div class="sec-head"><h2>' + heading + '</h2><span class="line"></span></div>'
+    + '<div class="panel prose">' + inner + '</div></section>';
   return shell.page({
     title: 'ALLEZ — ' + title,
     page: 'static', active: '', lang: en ? 'en' : 'zh', body: body

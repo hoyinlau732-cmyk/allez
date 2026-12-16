@@ -19,10 +19,10 @@ try {
   const _order = Object.keys(_counts).sort(function (a, b) {
     if (a === 'hong_kong') return -1; if (b === 'hong_kong') return 1;
     return _counts[b] - _counts[a];
-  }).slice(0, 10);
+  }).slice(0, 8);
   HUB_REGION_CHIPS = _order.map(function (code) {
     return '<a class="chip" href="/races?region=' + code + '">' + (REGION_ZH[code] || code) + '</a>';
-  }).join('');
+  }).join('') + '<a class="chip" href="/races">全部地區 →</a>';
 } catch (e) { HUB_REGION_CHIPS = ''; }
 const REGION_EN = { hong_kong: 'Hong Kong', macau: 'Macau', taiwan: 'Taiwan', japan: 'Japan', korea: 'South Korea', singapore: 'Singapore', thailand: 'Thailand', vietnam: 'Vietnam', malaysia: 'Malaysia', china: 'Mainland China', uk: 'United Kingdom', usa: 'United States', canada: 'Canada', australia: 'Australia', new_zealand: 'New Zealand', germany: 'Germany', france: 'France', italy: 'Italy', spain: 'Spain', netherlands: 'Netherlands', switzerland: 'Switzerland', uae: 'UAE', india: 'India', philippines: 'Philippines', indonesia: 'Indonesia', kazakhstan: 'Kazakhstan', mexico: 'Mexico', panama: 'Panama', brazil: 'Brazil', chile: 'Chile', argentina: 'Argentina', peru: 'Peru', ecuador: 'Ecuador', ireland: 'Ireland', portugal: 'Portugal', denmark: 'Denmark', sweden: 'Sweden', norway: 'Norway', finland: 'Finland', iceland: 'Iceland', austria: 'Austria', czechia: 'Czechia', poland: 'Poland', latvia: 'Latvia', croatia: 'Croatia', slovenia: 'Slovenia', romania: 'Romania', greece: 'Greece', turkey: 'Turkey', andorra: 'Andorra', south_africa: 'South Africa', oman: 'Oman', qatar: 'Qatar', other: 'Other' };
 let HUB_REGION_CHIPS_EN = '';
@@ -33,10 +33,10 @@ try {
   const _o2 = Object.keys(_c2).sort(function (a, b) {
     if (a === 'hong_kong') return -1; if (b === 'hong_kong') return 1;
     return _c2[b] - _c2[a];
-  }).slice(0, 10);
+  }).slice(0, 8);
   HUB_REGION_CHIPS_EN = _o2.map(function (code) {
     return '<a class="chip" href="/races?region=' + code + '">' + (REGION_EN[code] || code) + '</a>';
-  }).join('');
+  }).join('') + '<a class="chip" href="/races">All regions →</a>';
 } catch (e) { HUB_REGION_CHIPS_EN = ''; }
 const HERO = `<header class="hero">
   <div class="wrap hero-in">
@@ -44,12 +44,7 @@ const HERO = `<header class="hero">
       <div>
         <div class="wordmark fd">ALLEZ<span class="dot">.</span><span class="beta-badge">Beta</span></div>
         <div class="subtitle">跑步・田徑・越野・三鐵</div>
-      </div>
-      <div class="hero-stats">
-        <div><div class="lab">賽事</div><div class="num fd" id="st-races">–</div></div>
-        <div><div class="lab">地區</div><div class="num fd" id="st-regions">–</div></div>
-        <div><div class="lab">運動</div><div class="num fd" id="st-sports">–</div></div>
-      </div>
+      <div class="hero-statsline"><span>賽事 <b class="fd" id="st-races">–</b></span><span>地區 <b class="fd" id="st-regions">–</b></span><span>運動 <b class="fd" id="st-sports">–</b></span></div>
     </div>
     <h1 style="font-size:15.5px;line-height:1.65;margin-top:18px;max-width:640px;font-weight:400">為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。</h1>
     <div style="margin-top:14px"><a class="btn btn-red" href="/races?mode=all" style="text-decoration:none">瀏覽全部賽事 →</a></div>
@@ -58,20 +53,14 @@ const HERO = `<header class="hero">
       <a class="door" href="/races" data-door="regular"><div class="dt">已在跑步</div><div class="ds">精選賽事，點按即選。</div><span class="go">看精選賽事 →</span></a>
       <a class="door" href="/races?dist=full" data-door="overseas"><div class="dt">想跑海外馬</div><div class="ds">熱門海外賽事的抽籤、開報與截止日期。</div><span class="go">看海外賽事 →</span></a>
     </div>
-    <nav class="hero-nav">
-      <a href="/races">賽事日曆</a>
-      <a href="/deadlines">截止倒數</a>
-      <a href="/match">個人篩選</a>
-      <a href="/rankings">達標計數機</a>
-    </nav>
   </div>
 </header>`;
-const SEC_MINE = `  <section class="sec" id="sec-mine" style="display:none;margin-top:26px">
+const SEC_MINE = `  <section class="sec" id="sec-mine" style="display:none">
     <div class="sec-head"><h2>我的比賽</h2><span class="line"></span></div>
     <p class="sec-sub">已報名賽事自動倒數；完賽後回來留後感。</p>
     <div class="mine-panel" id="mine-body"></div>
   </section>`;
-const SEC_FIRST = `  <section class="sec" id="sec-first" style="margin-top:26px">
+const SEC_FIRST = `  <section class="sec" id="sec-first">
     <div class="sec-head"><h2>第一次比賽</h2><span class="line"></span></div>
     <p class="sec-sub">沒有難懂的用字。</p>
     <div class="first-panel">
@@ -106,16 +95,18 @@ const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href=
     <div class="tb-row1">
       <span class="tb-title"><span class="bar"></span>篩選</span>
       <span class="tb-count" id="tb-count"></span>
+      <button type="button" class="tb-sortsum" id="tb-sortsum">排序：<span id="tb-sortname">最快截止</span> ▾</button>
       <button id="tb-toggle" aria-expanded="false"><span id="tb-toggle-label">展開</span><span id="tb-chev">▾</span><span class="tb-badge" id="tb-badge"></span></button>
+      <span class="view-toggle"><button class="vbtn on" id="mode-curated">精選</button><button class="vbtn" id="mode-all">全部賽事</button><button class="vbtn on" id="view-card">卡片</button><button class="vbtn" id="view-compact">緊湊</button></span>
       <button class="tb-clear" id="tb-clear">✕ 清除篩選</button>
     </div>
+    <div id="filter-body">
     <div class="chips" id="sorttabs" style="margin-top:10px">
       <span class="tb-label">排序</span>
       <button type="button" class="chip on" data-sort="deadline">最快截止</button>
       <button type="button" class="chip" data-sort="date">最早比賽</button>
       <button type="button" class="chip" data-sort="fee">費用最低</button>
     </div>
-    <div id="filter-body">
     <div class="searchrow"><input id="f-search" type="search" placeholder="搜尋賽事名、地點、主辦" autocomplete="off"></div>
     <div class="chips" id="chips-quick">
       <span class="tb-label">熱門</span>
@@ -151,7 +142,7 @@ const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href=
     </div>
   </div>`;
 const SEC_RACES = `  <section class="sec" id="sec-races">
-    <div class="sec-head"><h2 id="races-title">今季香港精選</h2><span class="line"></span><span class="view-toggle"><button class="vbtn on" id="mode-curated">精選</button><button class="vbtn" id="mode-all">全部賽事</button><button class="vbtn on" id="view-card">卡片</button><button class="vbtn" id="view-compact">緊湊</button></span></div>
+    <div class="sec-head"><h2 id="races-title">今季香港精選</h2><span class="line"></span></div>
     <p class="sec-sub" id="races-sub"></p>
     <div class="grid" id="grid"></div>
     <div class="empty" id="grid-empty" style="display:none">沒有符合的賽事，試試放寬條件或清除篩選。</div>
@@ -159,9 +150,9 @@ const SEC_RACES = `  <section class="sec" id="sec-races">
   </section>`;
 const SEC_COUNTDOWN = `  <section class="sec" id="sec-countdown">
     <div class="sec-head"><h2>截止倒數</h2><span class="line"></span></div>
-    <p class="sec-sub" id="cd-sub">只列已核實的報名關鍵日期：未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止，最緊急排前面。日期為主辦單位當地日期，確實時間以官方公布為準。</p>
+    <p class="sec-sub" id="cd-sub">只列已核實的報名關鍵日期，最緊急排前面。</p>
     <div class="cd-list" id="cd-list"></div>
-    <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入行事曆，每場截止前 7 日及前 1 日提醒。</p></div>
+    <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入行事曆，每場截止前 7 日及前 1 日提醒。</p><p class="p-note" style="margin-top:8px">未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期，確實時間以官方公布為準。</p></div>
   </section>`;
 const SEC_OPENINGS = `  <section class="sec" id="sec-openings">
     <div class="sec-head"><h2>開報週表</h2><span class="line"></span></div>
@@ -277,6 +268,7 @@ function secRankings(lang) {
   return `  <section class="sec" id="sec-rankings">
     <div class="sec-head"><h2>達標計數機</h2><span class="line"></span></div>
     <p class="sec-sub">輸入你的成績，計算與各場達標線差多少；榜單連結在下面。</p>
+    <div class="chips rk-index" style="margin-top:0;margin-bottom:14px"><a class="chip" href="#calc-panel">${lang === 'en' ? '1 · Gap check' : '1 · 差多少'}</a><a class="chip" href="#qual-panel">${lang === 'en' ? '2 · Qualifying gap' : '2 · 達標差距'}</a><a class="chip" href="#pred-panel">${lang === 'en' ? '3 · Predictor' : '3 · 成績預測'}</a><a class="chip" href="#hyrox-panel">4 · HYROX</a><a class="chip" href="#rk-body">${lang === 'en' ? '5 · Leaderboards' : '5 · 榜單'}</a></div>
     ` + shell.calcPanel(lang) + shell.qualPanel(lang) + shell.predPanel(lang) + shell.hyroxPanel(lang) + `
     <div class="chips" id="rk-sports" style="margin-top:0"></div>
     <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
@@ -325,13 +317,13 @@ const HUB_RACES = `  <section class="sec" id="sec-hub-races">
     <div class="grid" id="hub-grid"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>
 `;
-const HUB_CD = `  <section class="sec" id="sec-hub-cd" style="margin-top:26px">
+const HUB_CD = `  <section class="sec" id="sec-hub-cd">
     <div class="sec-head"><h2>即將截止</h2><span class="line"></span><a class="btn btn-line" href="/deadlines" style="text-decoration:none">看全部 →</a></div>
     <div class="cd-list" id="hub-cd-list"></div>
     <div style="margin-top:10px"><a class="btn btn-line" href="/openings" style="text-decoration:none">開報週表：即將開報的賽事 →</a></div>
   </section>
 `;
-const HUB_KEY = `  <section class="sec" id="sec-hub-key" style="margin-top:26px">
+const HUB_KEY = `  <section class="sec" id="sec-hub-key">
     <div class="sec-head"><h2>重點海外賽事</h2><span class="line"></span><a class="btn btn-line" href="/races?mode=all" style="text-decoration:none">看全部 →</a></div>
     <p class="sec-sub">香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；已核實的賽事會在卡上標示核實日期。</p>
     <div class="cd-list" id="hub-key-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
@@ -405,20 +397,19 @@ function hubRegions(lang) {
 `;
 }
 const HUB_REGIONS = hubRegions('zh');
-const CAL_SEC = `  <section class="sec" id="sec-calendar" style="margin-top:26px">
+const CAL_SEC = `  <section class="sec" id="sec-calendar">
     <div class="sec-head"><h2>賽事日曆</h2><span class="line"></span></div>
     <div class="chips" id="cal-sports" style="margin-top:2px"></div>
     <p style="font-size:13.5px;color:var(--dim);margin-top:10px" id="cal-invite"></p>
     <div class="cal-head"><h3 id="cal-title"></h3><div class="cal-nav"><button type="button" class="btn btn-line" id="cal-prev">‹ 上月</button><button type="button" class="btn btn-line" id="cal-next">下月 ›</button></div></div>
-    <p style="font-size:12.5px;color:var(--dim);margin-top:8px">實心＝已報名 · 框＝想報 · 黃框＝適合你</p>
-    <div class="cal-legend"><span class="cal-mk"><i class="cal-dot dl"></i>截止</span><span class="cal-mk"><i class="cal-dot op"></i>開報</span><span class="cal-mk"><i class="cal-dot rs"></i>公布結果</span><span class="cal-mk"><i class="cal-dot py"></i>繳費</span><span class="cal-mk"><i class="cal-dot rc"></i>比賽日</span></div>
+    <div class="cal-legendrow"><span class="cal-mk"><i class="cal-dot dl"></i>截止</span><span class="cal-mk"><i class="cal-dot op"></i>開報</span><span class="cal-mk"><i class="cal-dot rs"></i>公布結果</span><span class="cal-mk"><i class="cal-dot py"></i>繳費</span><span class="cal-mk"><i class="cal-dot rc"></i>比賽日</span><span class="cal-sep"></span><span class="cal-mk">實心＝已報名</span><span class="cal-mk">框＝想報</span><span class="cal-mk">黃框＝適合你</span></div>
     <div class="cal-grid" id="cal-grid"></div>
     <div id="cal-day" style="margin-top:16px"></div>
   </section>
 `;
 const MATCH_CTA = '<div style="margin-top:14px"><a class="btn btn-ink" href="/calendar" style="text-decoration:none">看你的賽事日曆 →</a></div>';
 
-const SEC_PBGAP = `  <section class="sec" id="sec-pbgap" style="margin-top:26px">
+const SEC_PBGAP = `  <section class="sec" id="sec-pbgap">
     <div class="sec-head"><h2>你差多少</h2><span class="line"></span></div>
     <p class="sec-sub">用你記錄的 PB，對照百傑門檻與渣馬挑戰組達標線。</p>
     <div class="mine-panel" id="pbgap-body"></div>
@@ -432,6 +423,10 @@ const PAGES_EN_SUBS = [
   ["跑步・田徑・越野・三鐵", "Running · Athletics · Trail · Triathlon"],
   ["為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。", "Entry, ballot and deadline information for everyday runners racing in Hong Kong and overseas."],
   ["瀏覽全部賽事 →", "Browse all races →"],
+  ["賽事 <b class=\"fd\" id=\"st-races\">", "Races <b class=\"fd\" id=\"st-races\">"],
+  ["地區 <b class=\"fd\" id=\"st-regions\">", "Regions <b class=\"fd\" id=\"st-regions\">"],
+  ["運動 <b class=\"fd\" id=\"st-sports\">", "Sports <b class=\"fd\" id=\"st-sports\">"],
+  ["排序：<span id=\"tb-sortname\">最快截止</span>", "Sort: <span id=\"tb-sortname\">Earliest deadline</span>"],
   ["<div class=\"lab\">賽事</div>", "<div class=\"lab\">Races</div>"],
   ["<div class=\"lab\">地區</div>", "<div class=\"lab\">Regions</div>"],
   ["<div class=\"lab\">運動</div>", "<div class=\"lab\">Sports</div>"],
@@ -543,7 +538,8 @@ const PAGES_EN_SUBS = [
   ["即將開報的賽事，按開報日期排列。只列已核實開報日期的賽事；未公布開報日期的賽事不在此列，可到", "Races opening soon, sorted by opening date. Only races with a verified opening date are listed; races without an announced opening date are not shown — see "],
   [">賽事頁</a>查看全部賽事，或看", ">the race list</a> for every race, or the "],
   ["</a>。", "</a>."],
-  ["只列已核實的報名關鍵日期：未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止，最緊急排前面。日期為主辦單位當地日期，確實時間以官方公布為準。", "Verified entry dates only: unopened races count to their opening day, ballots to the ballot close, open races to their entry deadline — most urgent first. Dates are the organiser's local date; exact times as officially announced."],
+  ["只列已核實的報名關鍵日期，最緊急排前面。", "Verified entry dates only — most urgent first."],
+  ["未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期，確實時間以官方公布為準。", "Unopened races count to their opening day, ballots to the ballot close, open races to their entry deadline. Dates are the organiser's local date; exact times as officially announced."],
   ["訂閱截止日曆（全部賽事）</a>", "Subscribe to the deadline calendar (all races)</a>"],
   ["下載 .ics 加入行事曆，每場截止前 7 日及前 1 日提醒。", "Add the .ics file to your calendar — every deadline gets a reminder 7 days and 1 day before."],
   // race finder (SEC_AI)
@@ -677,7 +673,9 @@ const PAGES_EN_SUBS = [
   ["<h2>賽事日曆</h2>", "<h2>Race calendar</h2>"],
   [">‹ 上月</button>", ">‹ Prev</button>"],
   [">下月 ›</button>", ">Next ›</button>"],
-  ["實心＝已報名 · 框＝想報 · 黃框＝適合你", "Filled = entered · Outline = want to enter · Yellow outline = suits you"],
+  ["<span class=\"cal-mk\">實心＝已報名</span>", "<span class=\"cal-mk\">Filled = entered</span>"],
+  ["<span class=\"cal-mk\">框＝想報</span>", "<span class=\"cal-mk\">Outline = want to enter</span>"],
+  ["<span class=\"cal-mk\">黃框＝適合你</span>", "<span class=\"cal-mk\">Yellow outline = suits you</span>"],
   ["<span class=\"cal-mk\"><i class=\"cal-dot dl\"></i>截止</span><span class=\"cal-mk\"><i class=\"cal-dot op\"></i>開報</span><span class=\"cal-mk\"><i class=\"cal-dot rs\"></i>公布結果</span><span class=\"cal-mk\"><i class=\"cal-dot py\"></i>繳費</span><span class=\"cal-mk\"><i class=\"cal-dot rc\"></i>比賽日</span>", "<span class=\"cal-mk\"><i class=\"cal-dot dl\"></i>Deadline</span><span class=\"cal-mk\"><i class=\"cal-dot op\"></i>Entries open</span><span class=\"cal-mk\"><i class=\"cal-dot rs\"></i>Results announced</span><span class=\"cal-mk\"><i class=\"cal-dot py\"></i>Payment due</span><span class=\"cal-mk\"><i class=\"cal-dot rc\"></i>Race day</span>"],
   // match CTA + PB gap
   ["看你的賽事日曆 →", "See your race calendar →"],
@@ -722,7 +720,7 @@ function build(name, lang) {
   const ck = name + ':' + lang;
   if (_cache[ck]) return _cache[ck];
   let out;
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T(SEC_MINE + HUB_KEY + hubFind(lang) + HUB_CD + HUB_PACKAGES + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang) + HUB_TOP100, lang) });
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T(SEC_MINE + HUB_KEY + hubFind(lang) + HUB_CD + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang) + HUB_TOP100, lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });

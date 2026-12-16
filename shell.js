@@ -64,6 +64,8 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .wordmark .dot { color: var(--accent); }
   .subtitle { opacity: .7; font-size: 14px; margin-top: 10px; max-width: 520px; }
   .hero-stats { display: flex; gap: 34px; }
+  .hero-statsline { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; opacity: .8; }
+  .hero-statsline b { font-size: 15px; font-weight: 900; }
   .hero-stats .lab { font-size: 12px; opacity: .5; letter-spacing: 1px; }
   .hero-stats .num { font-size: 30px; font-weight: 900; line-height: 1.15; }
   .hero-cd { border-top: 1px solid rgba(127,127,127,.25); margin-top: 28px; padding-top: 22px; display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
@@ -73,8 +75,9 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .hero-nav a.hn-hot { background: var(--accent); border-color: var(--accent); color: #fff; }
   .hn-new { font-size: 11px; background: #fff; color: var(--accent); border-radius: 4px; padding: 1px 5px; margin-left: 4px; vertical-align: 2px; }
   /* ---------- hero doors ---------- */
-  .doors { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 26px; }
-  @media (min-width: 768px) { .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .doors { display: flex; gap: 10px; margin-top: 20px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .door { flex: 0 0 76%; scroll-snap-align: start; }
+  @media (min-width: 768px) { .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; } .door { flex: none; } }
   .door { display: block; text-decoration: none; color: var(--on-ink); border: 1px solid rgba(127,127,127,.45); border-radius: var(--radius); padding: 16px 18px; background: rgba(127,127,127,.10); }
   .door:active { background: rgba(127,127,127,.22); }
   .door .dt { font-size: 19px; font-weight: 900; }
@@ -105,24 +108,26 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .btn-red:hover { background: var(--brand-hover); }
   .btn-red:disabled { opacity: .55; cursor: wait; }
   .btn-ghostw { background: transparent; color: inherit; border: 1px solid rgba(127,127,127,.5); padding: 10px 18px; font-size: 14.5px; }
-  .btn-ink { background: var(--ink); color: var(--on-ink); padding: 8px 16px; font-size: 13.5px; }
-  .btn-line { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); padding: 8px 16px; font-size: 13.5px; }
+  .btn-ink { background: var(--ink); color: var(--on-ink); padding: 8px 16px; font-size: 13.5px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .btn-line { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); padding: 8px 16px; font-size: 13.5px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
   .btn-line:disabled { opacity: .55; cursor: wait; }
-  .btn-ok { background: var(--ok); color: #fff; padding: 8px 16px; font-size: 13.5px; }
+  .btn-ok { background: var(--ok); color: #fff; padding: 8px 16px; font-size: 13.5px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
   .btn-ok:hover { filter: brightness(1.08); }
-  .btn-pkg { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); padding: 8px 16px; font-size: 13.5px; }
+  .btn-pkg { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); padding: 8px 16px; font-size: 13.5px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 
   /* ---------- checked line ---------- */
   .checked { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 0 2px; color: var(--dim); font-size: 13px; }
 
   /* ---------- sticky filter toolbar ---------- */
   .toolbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 95%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 0 14px; margin-top: 10px; }
-  .tb-row1 { display: flex; align-items: center; gap: 10px; }
+  .tb-row1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tb-sortsum { background: none; border: none; color: var(--dim); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; padding: 6px 2px; min-height: 44px; display: inline-flex; align-items: center; }
+  .tb-sortsum span { color: var(--text); font-weight: 800; }
   .tb-title { font-weight: 900; font-size: 15px; display: flex; align-items: center; gap: 7px; }
   .tb-title .bar { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); display: inline-block; }
   .tb-count { color: var(--dim); font-size: 13.5px; }
   .tb-clear { margin-left: 6px; background: none; border: none; color: var(--brand-text); font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; display: none; }
-  #tb-toggle { display: inline-flex; margin-left: auto; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  #tb-toggle { display: inline-flex; margin-left: auto; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); border-radius: 999px; padding: 6px 13px; min-height: 44px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; }
   .tb-badge { display: none; background: var(--accent); color: var(--on-accent); border-radius: 999px; font-size: 11px; font-weight: 800; min-width: 18px; height: 18px; padding: 0 5px; align-items: center; justify-content: center; }
   #filter-body { display: none; }
   .toolbar.open #filter-body { display: block; }
@@ -134,12 +139,12 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .fitem.hx-hot label { color: var(--accent); }
   .fitem.hx-hot input { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
   .toggles { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  .toggle { padding: 7px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .toggle { min-height: 44px; display: inline-flex; align-items: center; padding: 7px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
   .toggle.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   .tb-selects { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .tb-selects select { flex: 1 1 150px; }
   .tb-label { align-self: center; font-size: 12.5px; font-weight: 800; color: var(--dim); margin-right: 2px; }
-  select, input, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--surface); color: var(--text); }
+  select, input, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; font-family: inherit; background: var(--surface); color: var(--text); }
   textarea { min-height: 48px; resize: vertical; }
 
   /* ---------- rankings ---------- */
@@ -159,7 +164,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .rk-linkcard .go { color: var(--brand-text); font-weight: 800; font-size: 13px; margin-top: 6px; display: inline-block; }
 
   /* ---------- sections ---------- */
-  .sec { margin-top: var(--sp-10); }
+  .sec { margin-top: var(--sp-8); }
   .sec-head { display: flex; align-items: baseline; gap: var(--sp-3); margin-bottom: 6px; }
   .sec-no { color: var(--accent); font-weight: 900; font-size: 22px; }
   .sec-head h2 { font-size: var(--fs-5); font-weight: 900; }
@@ -230,13 +235,13 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cmt-title { font-weight: 900; font-size: 15px; margin-bottom: 8px; }
   .cmt-lead { font-weight: 800; font-size: 14.5px; margin-bottom: 8px; }
   .cmtchips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-  .cmtchip { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .cmtchip { min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
   .cmtchip:active { background: var(--accent-soft); }
   .cmtmore { display: none; flex-direction: column; gap: 8px; border-top: 1px dashed var(--border); padding-top: 10px; }
   .cmtmore.open { display: flex; }
   /* ---------- YouTube-style layer: replies + sort ---------- */
   .cmtsort { display: flex; gap: 6px; margin: 2px 0 4px; }
-  .cmtsort button { border: 1px solid var(--border-strong); background: var(--surface); color: var(--dim); border-radius: 999px; padding: 3px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .cmtsort button { min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--border-strong); background: var(--surface); color: var(--dim); border-radius: 999px; padding: 3px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
   .cmtsort button.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
   .replybtn { background: none; border: none; color: var(--accent); font-weight: 800; font-size: 12.5px; cursor: pointer; padding: 0; }
   .cmt-replies { margin: 4px 0 2px 14px; padding-left: 12px; border-left: 2px solid var(--border); }
@@ -252,13 +257,13 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .usefulbtn:disabled { opacity: .65; cursor: default; }
   .starpick { display: flex; gap: 2px; align-items: center; }
   .starpick .lbl { font-size: 12.5px; color: var(--dim); margin-right: 4px; }
-  .starpick button { background: none; border: none; font-size: 22px; line-height: 1; cursor: pointer; color: var(--border); padding: 2px; font-family: inherit; }
+  .starpick button { background: none; border: none; font-size: 22px; line-height: 1; cursor: pointer; color: var(--border); padding: 2px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-family: inherit; }
   .starpick button.on { color: var(--accent); }
   .more { text-align: center; margin-top: 22px; }
 
   /* ---------- list view toggle + compact view ---------- */
   .view-toggle { display: inline-flex; gap: 6px; }
-  .vbtn { padding: 5px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .vbtn { min-height: 44px; display: inline-flex; align-items: center; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
   .vbtn.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
   .grid.compact { gap: 8px; }
   .grid.compact .card { padding: 10px 12px; gap: 10px; }
@@ -314,6 +319,10 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
 
   /* ---------- assistant area ---------- */
   .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 20px; }
+  .panel.prose { max-width: 42em; }
+  .panel[id], #rk-body { scroll-margin-top: 70px; }
+  .rk-index a.chip { text-decoration: none; }
+  .pf-sec { font-weight: 900; font-size: 13.5px; margin: 18px 0 2px; }
   @media (min-width: 640px) { .panel { padding: 24px; } }
   .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
   .tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit; }
@@ -371,7 +380,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .photobtn { display: inline-block; cursor: pointer; }
   .aggbox { background: var(--surface-alt); border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 10px; }
   .searchrow { margin-bottom: 10px; }
-  .searchrow input { width: 100%; padding: 11px 14px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 15px; font-family: inherit; background: var(--surface); color: var(--text); }
+  .searchrow input { width: 100%; padding: 11px 14px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 16px; font-family: inherit; background: var(--surface); color: var(--text); }
   #stickybar { display: none; }
   @media (max-width: 768px) {
     #stickybar.show { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--ink); box-shadow: 0 -6px 24px rgba(0,0,0,.25); align-items: center; }
@@ -402,7 +411,10 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .remindbox .rowin { display: flex; gap: 8px; flex-wrap: wrap; }
   .remindbox input { flex: 1 1 200px; }
   .remindbox .rmsg { font-size: 13px; margin-top: 6px; }
-  .lifecycle { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .lifecycle { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; scroll-margin-top: 70px; }
+  .cmtbox { scroll-margin-top: 70px; }
+  .anchorrow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .sharemenu { gap: 8px; align-items: center; }
   .lifecycle .lc-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
   .docs-list { margin: 6px 0 2px; padding-left: 18px; font-size: 13px; color: var(--ink2); line-height: 1.65; }
   .elig-item { display: flex; gap: 8px; font-size: 13.5px; line-height: 1.6; padding: 3px 0; }
@@ -417,7 +429,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .ef-step.on { background: var(--accent); border-color: var(--accent); color: #fff; }
   .ef-step.done { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-bg); }
   .ef-arrow { color: var(--dim); font-weight: 800; }
-  .ef-sumbar { position: sticky; top: 8px; z-index: 5; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: 13.5px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  .ef-sumbar { position: sticky; top: 56px; z-index: 55; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: 13.5px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
   .ef-sumbar .k { color: var(--dim); font-weight: 700; margin-right: 5px; }
   .pp-sec { margin-top: 10px; }
   .pp-title { font-weight: 700; font-size: 13.5px; margin-bottom: 4px; }
@@ -506,6 +518,9 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cal-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: none; }
   .cal-dot.dl { background: #d92323; } .cal-dot.op { background: #1d7a3a; } .cal-dot.rs { background: #6d4bd8; } .cal-dot.py { background: #c47b12; } .cal-dot.rc { background: #2563eb; }
   .cal-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink2); margin: 8px 0 4px; }
+  .cal-legendrow { display: flex; gap: 14px; overflow-x: auto; white-space: nowrap; align-items: center; font-size: 12.5px; color: var(--ink2); margin: 8px 0 4px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .cal-legendrow .cal-mk { font-size: 12.5px; flex: 0 0 auto; }
+  .cal-legendrow .cal-sep { flex: 0 0 1px; align-self: stretch; background: var(--border); }
   .cal-legend .cal-mk { font-size: 12.5px; }
   .rv-sum { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: var(--surface); }
   .rv-sum-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -906,6 +921,13 @@ function card(r) {
   if (r.ballotOpenDate) ballotTxt = fmtDateYMD(r.ballotOpenDate) + (r.ballotCloseDate ? ' 至 ' + fmtDateYMD(r.ballotCloseDate) : '') + (r.ballotResultDate ? '；結果公布：' + fmtDateYMD(r.ballotResultDate) : '');
   var openTxt = entryOpenDateOf(r) ? fmtDateYMD(entryOpenDateOf(r)) : '';
   var photoCc = (r.photoCc && r.photoCc.src) ? '<figure class="racephoto"><img src="' + esc(r.photoCc.src) + '" alt="" loading="lazy"><figcaption>相片：' + esc(r.photoCc.credit || '') + (r.photoCc.license ? '（' + esc(r.photoCc.license) + '）' : '') + '</figcaption></figure>' : '';
+  var anch = '';
+  if (lifecycleHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-ballot">' + (EN ? 'Ballot' : '抽籤安排') + '</button>';
+  if (docsHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-docs">' + (EN ? 'Documents' : '文件清單') + '</button>';
+  if (preraceHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-prerace">' + (EN ? 'Pre-race pack' : '賽前包') + '</button>';
+  if (eligHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-elig">' + (EN ? 'Requirements' : '資格') + '</button>';
+  anch += '<button type="button" class="chip anch" data-cmttoggle="' + key + '" data-scrollto="cmt-' + key + '">' + (EN ? 'Reviews' : '後感') + '</button>';
+  anch = '<div class="anchorrow">' + anch + '</div>';
   var prompt = '';
   if (entOn && dd !== null && dd < 0) prompt = '<div class="promptline"><span>這場已經結束 — 感覺如何？</span><button class="btn btn-ink" data-cmttoggle="' + key + '">留一句</button></div>';
   else if (wantOn && r.entryDeadline && daysTo(r.entryDeadline) !== null && daysTo(r.entryDeadline) >= 0 && !reminderDone(r.sourceKey)) prompt = reminderBox(key, 'want');
@@ -915,6 +937,7 @@ function card(r) {
     + (r.nameEn && r.nameZh ? '<div class="en">' + esc(r.nameEn) + '</div>' : '')
     + '<div class="badges">' + badges + '</div>'
     + distChips
+    + anch
     + '<div class="fields">'
     + field('日期', dateTxt, true)
     + field('地點', dispVenue(r))
@@ -922,6 +945,12 @@ function card(r) {
     + (dlHtml ? field('截止', dlHtml, true) : '')
     + '</div>'
     + '<div class="card-stars" data-starsfor="' + key + '"></div>'
+    + '<div class="card-actions main-actions">'
+    + '<button class="btn btn-red" data-guide="' + key + '">' + (entryLive(r) ? '報名' : '報名詳情') + '</button>'
+    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
+    + '<button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 已報名' : '已報名') + '</button>'
+    + (r.sourceKey === 'schkm-2027' && location.pathname !== '/schkm' ? '<a class="btn btn-red" href="/schkm" style="text-decoration:none">渣馬專頁 →</a>' : '')
+    + '</div>'
     + '<div class="detail" id="d-' + key + '">'
     + '<div class="fields">'
     + field('主辦', r.organiser)
@@ -946,16 +975,12 @@ function card(r) {
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
     + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問問這場比賽（例如：外國人能報名嗎？）"><button class="btn btn-red" data-ask="' + key + '">提問</button></div><div class="askans" id="askans-' + key + '"></div></div>'
     + cmtBoxHtml(key)
-    + '<div class="card-actions">'
+    + '<div class="card-actions sub-actions">'
     + '<button class="btn btn-line" data-detail="' + key + '">詳情</button>'
-    + '<button class="btn btn-red" data-guide="' + key + '">' + (entryLive(r) ? '報名' : '報名詳情') + '</button>'
+    + '<button class="btn btn-line" data-sharemenu="' + key + '">分享 ▾</button>'
+    + '<span class="sharemenu" id="sm-' + key + '" style="display:none"><button class="btn btn-line" data-share="' + key + '">分享連結</button><button class="btn btn-line" data-sharecard="' + key + '">分享圖卡</button></span>'
     + '<button class="btn btn-line" data-asktoggle="' + key + '">提問</button>'
     + '<button class="btn btn-line" data-cmttoggle="' + key + '">留言</button>'
-    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
-    + '<button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 已報名' : '已報名') + '</button>'
-    + '<button class="btn btn-line" data-share="' + key + '">分享</button>'
-    + '<button class="btn btn-line" data-sharecard="' + key + '">分享賽事卡</button>'
-    + (r.sourceKey === 'schkm-2027' && location.pathname !== '/schkm' ? '<a class="btn btn-red" href="/schkm" style="text-decoration:none">渣馬專頁 →</a>' : '')
     + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '">官方詳情 ↗</a>' : '')
     + '</div>'
     + prompt
@@ -979,18 +1004,20 @@ function cardSlim(r) {
   var key = esc(r.sourceKey);
   var lst = listState(r.sourceKey);
   var wantOn = !!(lst && lst.st === 'want'), entOn = !!(lst && lst.st === 'entered');
-  var badges = statusBadge(r) + (entryPhase(r) !== 'closed' && !raceFinished(r) ? dlChip(r) : '')
+  var badges = statusBadge(r) + '<span class="badge badge-region">' + esc(REGION_ZH[r.region] || r.region || '') + '</span>' + (entryPhase(r) !== 'closed' && !raceFinished(r) ? dlChip(r) : '')
     + (entOn ? '<span class="badge b-ok">你已報名</span>' : (wantOn ? '<span class="badge b-tbc">想報名</span>' : ''));
   var fact1 = (r._dist && r._dist.length)
     ? r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join('・')
     : ((SPORT_ZH[r.sport] || '') + (r.region ? ' · ' + (REGION_ZH[r.region] || '') : ''));
   var fxTxt = fxLine(r).replace(/<[^>]+>/g, '');
-  var fact2 = r.feeNote ? esc(feeText(r)) + (fxTxt ? esc(' · ' + fxTxt) : '') : (r.venue ? esc(dispVenue(r)) : '');
+  var fact0 = '';
+  if (r.startDate) { var _tw = new Date(r.startDate + 'T12:00:00'); fact0 = WD[_tw.getDay()] + (r.venue ? ' · ' + dispVenue(r) : ''); }
+  var fact2 = r.feeNote ? esc(feeText(r)) + (fxTxt ? esc(' · ' + fxTxt) : '') : '';
   return '<div class="card slim" id="card-' + key + '">' + db + '<div class="card-main">'
     + '<h3><a href="/race/' + key + '">' + esc(dispName(r)) + '</a></h3>'
     + '<div class="badges">' + badges + '</div>'
     + '<div class="s-facts">'
-    + (r.startDate ? '<span class="s-fact">' + esc(fmtMDW(r.startDate)) + '</span>' : '')
+    + (fact0 ? '<span class="s-fact">' + esc(fact0) + '</span>' : '')
     + (fact1 ? '<span class="s-fact">' + esc(fact1) + '</span>' : '')
     + (fact2 ? '<span class="s-fact s-fee">' + fact2 + '</span>' : '')
     + '</div>'
@@ -1488,7 +1515,7 @@ function docsHtml(r) {
   var list = EN ? (r.docsListEn || r.docsList) : r.docsList;
   if (!list || !list.length) return '';
   var items = list.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('');
-  return '<div class="lifecycle"><div class="lc-title">' + (EN ? 'Entry documents checklist' : '報名文件清單') + '</div><ul class="docs-list">' + items + '</ul></div>';
+  return '<div class="lifecycle" id="rs-docs"><div class="lc-title">' + (EN ? 'Entry documents checklist' : '報名文件清單') + '</div><ul class="docs-list">' + items + '</ul></div>';
 }
 function preraceHtml(r) {
   var p = r.preracePack;
@@ -1499,7 +1526,7 @@ function preraceHtml(r) {
     return '<div class="pp-sec"><div class="pp-title">' + esc(s.title) + '</div>' + rows + '</div>';
   }).join('');
   var src = EN ? (p.sourcesLineEn || p.sourcesLine || '') : (p.sourcesLine || '');
-  return '<div class="lifecycle"><div class="lc-title">' + (EN ? 'Pre-race pack' : '賽前資訊') + (p.edition ? ' · ' + esc(p.edition) : '') + '</div>' + body + (src ? '<div class="lc-note">' + esc(src) + '</div>' : '') + '</div>';
+  return '<div class="lifecycle" id="rs-prerace"><div class="lc-title">' + (EN ? 'Pre-race pack' : '賽前資訊') + (p.edition ? ' · ' + esc(p.edition) : '') + '</div>' + body + (src ? '<div class="lc-note">' + esc(src) + '</div>' : '') + '</div>';
 }
 /* ---------- entry-requirements checklist （報名資格清單） ----------
    Rendered on the detail page before the entry actions, only for
@@ -1599,7 +1626,7 @@ function eligHtml(r) {
   if (r.entryDeadline) dlParts.push((EN ? 'Deadline ' : '截止 ') + fmtMDW(r.entryDeadline));
   if (dlParts.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Key dates' : '關鍵日期') + '</span><span>' + dlParts.join(' · ') + '</span></div>');
   if (!isMember) items.push('<div class="elig-note" style="margin-top:6px">' + (EN ? 'Sign in and complete your profile to see each standard checked against your PB and age group. ' : '登入並填寫個人檔案，即可逐項對照你的 PB 與年齡組別是否符合。') + '<a href="/account?next=' + encodeURIComponent('/race/' + r.sourceKey) + '" style="color:var(--accent);font-weight:700">' + (EN ? 'Sign in / Register' : '登入／登記') + '</a></div>');
-  return '<div class="lifecycle"><div class="lc-title">' + (EN ? 'Entry requirements' : '報名資格清單') + '</div>' + items.join('') + '</div>';
+  return '<div class="lifecycle" id="rs-elig"><div class="lc-title">' + (EN ? 'Entry requirements' : '報名資格清單') + '</div>' + items.join('') + '</div>';
 }
 function lifecycleHtml(r) {
   if (!r.ballotOpenDate && !r.ballotResultDate) return '';
@@ -1630,7 +1657,7 @@ function lifecycleHtml(r) {
         + '<div class="rmsg" id="lcmsg-' + key + '"></div></div>';
     }
   }
-  return '<div class="lifecycle"><div class="lc-title">' + (EN ? 'Ballot timeline' : '抽籤時間表') + '</div>'
+  return '<div class="lifecycle" id="rs-ballot"><div class="lc-title">' + (EN ? 'Ballot timeline' : '抽籤時間表') + '</div>'
     + '<div class="lc-steps">' + steps + '</div>' + form + '</div>';
 }
 function bindLifecycleButtons() {
@@ -1728,6 +1755,16 @@ function bindCardButtons() {
   };
   var shb = document.querySelectorAll('[data-share]');
   for (var h2 = 0; h2 < shb.length; h2++) shb[h2].onclick = function () { shareRace(this.getAttribute('data-share')); };
+  var smb = document.querySelectorAll('[data-sharemenu]');
+  for (var h3 = 0; h3 < smb.length; h3++) smb[h3].onclick = function () {
+    var m = document.getElementById('sm-' + this.getAttribute('data-sharemenu'));
+    if (m) m.style.display = (m.style.display === 'none' || !m.style.display) ? 'inline-flex' : 'none';
+  };
+  var anb = document.querySelectorAll('[data-scrollto]');
+  for (var h4 = 0; h4 < anb.length; h4++) anb[h4].addEventListener('click', function () {
+    var t = document.getElementById(this.getAttribute('data-scrollto'));
+    if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  });
   var scb = document.querySelectorAll('[data-sharecard]');
   for (var s9 = 0; s9 < scb.length; s9++) scb[s9].onclick = function () { raceShareCard(this.getAttribute('data-sharecard'), this); };
   var wab = document.querySelectorAll('[data-washare]');
@@ -3676,6 +3713,13 @@ function saveAcctProfile() {
   var dp = pfChipValues('pf-dists'); if (dp.length) cur.distPrefs = dp; else delete cur.distPrefs;
   var rg = pfChipValues('pf-regions'); if (rg.length) cur.regions = rg; else delete cur.regions;
   cur.emailReminders = !!document.getElementById('pf-emailrem').checked;
+  var nameEl = document.getElementById('acct-name');
+  if (nameEl) {
+    var nv = nameEl.value.trim();
+    if (MEMBER && nv !== (MEMBER.name || '')) {
+      post('/api/auth/name', { name: nv }).then(function (d) { if (d && d.user) { MEMBER = d.user; renderAcctBar(); } }).catch(function () {});
+    }
+  }
   saveProfile(cur);
   track('profile_completed');
   acctMsg('pf-msg', EN ? 'Saved.' : '已儲存。');
@@ -3834,14 +3878,6 @@ function wireAccountPage() {
   var lo = document.getElementById('lo-btn');
   if (lo) lo.onclick = function () {
     post('/api/auth/logout', {}).then(function () { setMember(null); }).catch(function () { setMember(null); });
-  };
-  var nb = document.getElementById('acct-name-btn');
-  if (nb) nb.onclick = function () {
-    var v = document.getElementById('acct-name').value.trim();
-    post('/api/auth/name', { name: v }).then(function (d) {
-      if (d && d.user) { MEMBER = d.user; renderAcctBar(); acctMsg('acct-msg', EN ? 'Saved.' : '已儲存。'); }
-      else if (d && d.error) acctMsg('acct-msg', d.error);
-    }).catch(function () { acctMsg('acct-msg', EN ? 'Connection problem — please try again.' : '連線出了問題，請再試。'); });
   };
   document.querySelectorAll('.pf-chip').forEach(function (c) {
     c.addEventListener('click', function () { c.classList.toggle('on'); });
@@ -4121,6 +4157,7 @@ function init(data) {
     for (var soj = 0; soj < sotabs.length; soj++) sotabs[soj].classList.remove('on');
     this.classList.add('on');
     F.sort = this.getAttribute('data-sort');
+    var sn = document.getElementById('tb-sortname'); if (sn) sn.textContent = this.textContent;
     render(true);
   };
   // leisure toggle
@@ -4198,6 +4235,8 @@ function init(data) {
   document.getElementById('tb-toggle').addEventListener('click', function () {
     setToolbarOpen(!document.getElementById('toolbar').classList.contains('open'));
   });
+  var sortsumEl = document.getElementById('tb-sortsum');
+  if (sortsumEl) sortsumEl.addEventListener('click', function () { setToolbarOpen(true); });
   try { if (sessionStorage.getItem('allez-tb-open') === '1') setToolbarOpen(true); } catch (e) {}
   // remember list depth + scroll so coming back from a race restores both
   var posTicking = false;
@@ -4215,7 +4254,7 @@ function init(data) {
   document.getElementById('tb-clear').addEventListener('click', function () {
     F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '', relay: false, sort: 'deadline' };
     var sts = document.querySelectorAll('#sorttabs .chip');
-    for (var sti = 0; sti < sts.length; sti++) sts[sti].classList.toggle('on', sts[sti].getAttribute('data-sort') === 'deadline');
+    for (var sti = 0; sti < sts.length; sti++) { sts[sti].classList.toggle('on', sts[sti].getAttribute('data-sort') === 'deadline'); if (sts[sti].getAttribute('data-sort') === 'deadline') { var sn2 = document.getElementById('tb-sortname'); if (sn2) sn2.textContent = sts[sti].textContent; } }
     var rq = document.querySelector('[data-quick="relay"]'); if (rq) rq.classList.remove('on');
     var se = document.getElementById('f-search'); if (se) se.value = '';
     setModeUI('curated');
@@ -4297,6 +4336,14 @@ function init(data) {
       if (ct0) { ct0.value = 'schkm'; document.getElementById('calc-age-wrap').style.display = ''; var pdw0 = document.getElementById('calc-pbdate-wrap'); if (pdw0) pdw0.style.display = ''; }
     }
     document.getElementById('calc-btn').addEventListener('click', calcRun);
+    var cst = document.getElementById('calc-src-toggle');
+    if (cst) cst.addEventListener('click', function () {
+      var b = document.getElementById('calc-src');
+      if (!b) return;
+      var show = b.style.display === 'none' || !b.style.display;
+      b.style.display = show ? 'block' : 'none';
+      this.textContent = this.textContent.replace(show ? '▸' : '▾', show ? '▾' : '▸');
+    });
     document.getElementById('calc-target').addEventListener('change', function () {
       document.getElementById('calc-age-wrap').style.display = this.value === 'schkm' ? '' : 'none';
       document.getElementById('calc-custom-wrap').style.display = this.value === 'custom' ? '' : 'none';
@@ -4544,7 +4591,7 @@ function init(data) {
       var qmt = qp.get('method');
       if (qmt) { F.method = qmt; var fme = document.getElementById('f-method'); if (fme) fme.value = qmt; applied = true; }
       var qso = qp.get('sort');
-      if (qso && ['deadline', 'date', 'fee'].indexOf(qso) >= 0) { F.sort = qso; var sso = document.querySelectorAll('#sorttabs .chip'); for (var soi = 0; soi < sso.length; soi++) sso[soi].classList.toggle('on', sso[soi].getAttribute('data-sort') === qso); }
+      if (qso && ['deadline', 'date', 'fee'].indexOf(qso) >= 0) { F.sort = qso; var sso = document.querySelectorAll('#sorttabs .chip'); for (var soi = 0; soi < sso.length; soi++) { sso[soi].classList.toggle('on', sso[soi].getAttribute('data-sort') === qso); if (sso[soi].getAttribute('data-sort') === qso) { var sn3 = document.getElementById('tb-sortname'); if (sn3) sn3.textContent = sso[soi].textContent; } } }
       if (qp.get('mode') === 'all') applied = true;
       if (applied) {
         setModeUI('all');
@@ -4918,7 +4965,7 @@ const FOOTER_EN = `  <footer>
   </footer>`;
 function footerFor(lang) { return lang === 'en' ? FOOTER_EN : FOOTER; }
 const QUAL_PANEL = `    <div class="panel" id="qual-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>海外大賽達標差距：你與達標線相差多少？</strong></p>
+      <p style="font-size:15px"><strong>2 · 海外大賽達標差距：你與達標線相差多少？</strong></p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>賽事</label><select id="qual-race"><option value="boston-marathon-2027">波士頓馬拉松</option><option value="chicago-marathon-2027">芝加哥馬拉松</option><option value="nyc-marathon-2027">紐約馬拉松</option><option value="berlin-marathon-2027">柏林馬拉松</option><option value="london-marathon-2027">倫敦馬拉松（Good For Age）</option></select></div>
         <div class="fitem"><label>組別</label><select id="qual-sex"><option value="male">男子</option><option value="female">女子</option></select></div>
@@ -4933,7 +4980,7 @@ const QUAL_PANEL = `    <div class="panel" id="qual-panel" style="margin-bottom:
 function qualPanel(lang) {
   if (lang !== 'en') return QUAL_PANEL;
   return `    <div class="panel" id="qual-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>Qualifying gap: how far are you from the standard?</strong></p>
+      <p style="font-size:15px"><strong>2 · Qualifying gap: how far are you from the standard?</strong></p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>Race</label><select id="qual-race"><option value="boston-marathon-2027">Boston Marathon</option><option value="chicago-marathon-2027">Chicago Marathon</option><option value="nyc-marathon-2027">New York City Marathon</option><option value="berlin-marathon-2027">Berlin Marathon</option><option value="london-marathon-2027">London Marathon (Good For Age)</option></select></div>
         <div class="fitem"><label>Group</label><select id="qual-sex"><option value="male">Men</option><option value="female">Women</option></select></div>
@@ -4949,7 +4996,7 @@ function qualPanel(lang) {
 function calcPanel(lang) {
   if (lang !== 'en') return CALC_PANEL;
   return `    <div class="panel" id="calc-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>How far off the standard are you?</strong> Enter your PB and pick a target.</p>
+      <p style="font-size:15px"><strong>1 · How far off the standard are you?</strong> Enter your PB and pick a target.</p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>Distance</label><select id="calc-dist"><option value="marathon">Marathon</option><option value="half">Half marathon</option><option value="10k">10K</option></select></div>
         <div class="fitem"><label>Group</label><select id="calc-sex"><option value="male">Men</option><option value="female">Women</option></select></div>
@@ -4963,13 +5010,13 @@ function calcPanel(lang) {
       <div class="fgrid" id="calc-pbdate-wrap" style="margin-top:10px;display:none"><div class="fitem"><label>Date of this PB (checks the Challenge Group qualifying window)</label><input id="calc-pb-date" type="date"></div></div>
       <div style="margin-top:12px"><button type="button" class="btn btn-red" id="calc-btn">Calculate the gap</button></div>
       <div class="answer" id="calc-out" style="display:none"></div>
-      <p class="p-note">The Top 100 thresholds are the entry thresholds compiled by the Hong Kong long-distance Top 100 list (source: hktop100.run). SCHKM Challenge Group standards come from the Standard Chartered Hong Kong Marathon 2027 Terms &amp; Conditions: the time must be run at an event recognised by the organiser / World Athletics / AIMS, as a personal finish (net) time, between 1 January 2025 and 31 August 2026; the half-marathon Challenge Group has its own time-limit conversion — the official terms prevail.</p>
+      <div style="margin-top:10px"><button type="button" class="btn btn-line" id="calc-src-toggle">Sources &amp; terms ▸</button><p class="p-note" id="calc-src" style="display:none;margin-top:8px">The Top 100 thresholds are the entry thresholds compiled by the Hong Kong long-distance Top 100 list (source: hktop100.run). SCHKM Challenge Group standards come from the Standard Chartered Hong Kong Marathon 2027 Terms &amp; Conditions: the time must be run at an event recognised by the organiser / World Athletics / AIMS, as a personal finish (net) time, between 1 January 2025 and 31 August 2026; the half-marathon Challenge Group has its own time-limit conversion — the official terms prevail.</p></div>
     </div>`;
 }
 // 「差幾多」calculator panel — shared by /rankings and the /schkm hub
 // (single source; calcRun() + wiring live in the client script above).
 const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>差多少才能達標？</strong> 輸入 PB，選目標。</p>
+      <p style="font-size:15px"><strong>1 · 差多少才能達標？</strong> 輸入 PB，選目標。</p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>距離</label><select id="calc-dist"><option value="marathon">全馬</option><option value="half">半馬</option><option value="10k">10K</option></select></div>
         <div class="fitem"><label>組別</label><select id="calc-sex"><option value="male">男子</option><option value="female">女子</option></select></div>
@@ -4983,10 +5030,10 @@ const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:
       <div class="fgrid" id="calc-pbdate-wrap" style="margin-top:10px;display:none"><div class="fitem"><label>這次 PB 的日期（核對挑戰組指定期間）</label><input id="calc-pb-date" type="date"></div></div>
       <div style="margin-top:12px"><button type="button" class="btn btn-red" id="calc-btn">計算差多少</button></div>
       <div class="answer" id="calc-out" style="display:none"></div>
-      <p class="p-note">百傑門檻是民間整理「香港長跑百傑」的入榜門檻（來源：hktop100.run）。渣馬挑戰組達標時間來自《渣打香港馬拉松 2027 條款及細則》：要在 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，於大會／世界田聯／AIMS 認可賽事以個人完成時間（Net Time）做到；半馬挑戰組另有比賽時限換算安排，一切以官方條款為準。</p>
+      <div style="margin-top:10px"><button type="button" class="btn btn-line" id="calc-src-toggle">標準來源與條款 ▸</button><p class="p-note" id="calc-src" style="display:none;margin-top:8px">百傑門檻是民間整理「香港長跑百傑」的入榜門檻（來源：hktop100.run）。渣馬挑戰組達標時間來自《渣打香港馬拉松 2027 條款及細則》：要在 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，於大會／世界田聯／AIMS 認可賽事以個人完成時間（Net Time）做到；半馬挑戰組另有比賽時限換算安排，一切以官方條款為準。</p></div>
     </div>`;
 const PRED_PANEL = `    <div class="panel" id="pred-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>成績預測：其他距離跑幾快？</strong> 輸入一項成績或一次訓練，預測各距離的時間。</p>
+      <p style="font-size:15px"><strong>3 · 成績預測：其他距離跑幾快？</strong> 輸入一項成績或一次訓練，預測各距離的時間。</p>
       <div class="chips" style="margin-top:12px">
         <button type="button" class="chip on" id="pred-tab-a">用比賽成績</button>
         <button type="button" class="chip" id="pred-tab-b">用訓練預測</button>
@@ -5055,7 +5102,7 @@ const PRED_PANEL = `    <div class="panel" id="pred-panel" style="margin-bottom:
 function predPanel(lang) {
   if (lang !== 'en') return PRED_PANEL;
   return `    <div class="panel" id="pred-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>Race predictor: how fast at other distances?</strong> Enter one result or one workout and get predicted times for every distance.</p>
+      <p style="font-size:15px"><strong>3 · Race predictor: how fast at other distances?</strong> Enter one result or one workout and get predicted times for every distance.</p>
       <div class="chips" style="margin-top:12px">
         <button type="button" class="chip on" id="pred-tab-a">From a race result</button>
         <button type="button" class="chip" id="pred-tab-b">From a workout</button>
@@ -5169,7 +5216,7 @@ function hxSplitInputs(lang) {
 function hyroxPanel(lang) {
   const en = lang === 'en';
   return `    <div class="panel" id="hyrox-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>${en ? 'HYROX podium standards' : 'HYROX 頒獎台標準'}</strong> ${en ? 'The running and station times it takes to reach the podium in each group, and how far you are from them.' : '各組別登上頒獎台所需的跑步與分站時間標準，以及你與標準的差距。'}</p>
+      <p style="font-size:15px"><strong>${en ? '4 · HYROX podium standards' : '4 · HYROX 頒獎台標準'}</strong> ${en ? 'The running and station times it takes to reach the podium in each group, and how far you are from them.' : '各組別登上頒獎台所需的跑步與分站時間標準，以及你與標準的差距。'}</p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>${en ? 'Category' : '組別'}</label><select id="hx-cat"><option value="pro|M">${en ? 'Men Pro' : '男子單人 Pro'}</option><option value="open|M">${en ? 'Men Open' : '男子單人 Open'}</option><option value="pro|W">${en ? 'Women Pro' : '女子單人 Pro'}</option><option value="open|W">${en ? 'Women Open' : '女子單人 Open'}</option><option value="doubles|M">${en ? 'Men Doubles' : '男子雙人'}</option><option value="doubles|W">${en ? 'Women Doubles' : '女子雙人'}</option><option value="doubles|X">${en ? 'Mixed Doubles' : '混合雙人'}</option><option value="prodoubles|M">${en ? 'Men Pro Doubles' : '男子雙人 Pro'}</option><option value="prodoubles|W">${en ? 'Women Pro Doubles' : '女子雙人 Pro'}</option></select></div>
         <div class="fitem"><label>${en ? 'Age group' : '年齡組'}</label><select id="hx-age">${hxAgeOpts(lang)}</select></div>
@@ -5302,8 +5349,9 @@ const EN_SUBS = [
   [">報名</button>", ">Enter</button>"],
   ["data-asktoggle=\"' + key + '\">提問</button>", "data-asktoggle=\"' + key + '\">Ask</button>"],
   ["data-cmttoggle=\"' + key + '\">留言</button>", "data-cmttoggle=\"' + key + '\">Comments</button>"],
-  ["data-share=\"' + key + '\">分享</button>", "data-share=\"' + key + '\">Share</button>"],
-  ["data-sharecard=\"' + key + '\">分享賽事卡</button>", "data-sharecard=\"' + key + '\">Share race card</button>"],
+  ["data-sharemenu=\"' + key + '\">分享 ▾</button>", "data-sharemenu=\"' + key + '\">Share ▾</button>"],
+  ["data-share=\"' + key + '\">分享連結</button>", "data-share=\"' + key + '\">Share link</button>"],
+  ["data-sharecard=\"' + key + '\">分享圖卡</button>", "data-sharecard=\"' + key + '\">Share card</button>"],
   ["data-washare=\"' + key + '\">WhatsApp 分享</button>", "data-washare=\"' + key + '\">WhatsApp Share</button>"],
   [">渣馬專頁 →</a>", ">SCHKM page →</a>"],
   ["官方詳情 ↗", "Official details ↗"],
