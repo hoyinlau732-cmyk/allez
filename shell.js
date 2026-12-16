@@ -480,8 +480,8 @@ var SPORT_ZH = { running: '跑步', athletics: '田徑', hyrox: 'HYROX', triathl
 // Public catalogue scope (2026-12-16, Lau): only running, athletics
 // and triathlon are offered as sport filters — trail is covered by the
 // 越野 quick chip / type filter (trail races are sport 'running').
-// Other sports' races are not served at all (see server.js
-// VISIBLE_SPORTS); their labels stay in SPORT_ZH for non-catalogue use.
+// Other sports' races are not served at all (the server applies the
+// same scope); their labels stay in SPORT_ZH for non-catalogue use.
 var SPORT_ORDER = ['running', 'athletics', 'triathlon'];
 var SPORT_COLORS = { running: '#d92323', athletics: '#c2610a', hyrox: '#7c3aed', triathlon: '#0f766e', cycling: '#2563eb', swimming: '#0284c7', basketball: '#b45309', football: '#15803d', volleyball: '#db2777', handball: '#4d7c0f', other: '#64748b' };
 var TYPE_ZH = { road: '路跑', trail: '越野跑', track: '田徑場', other: '其他' };
