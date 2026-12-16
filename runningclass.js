@@ -43,7 +43,7 @@ function build(lang, user) {
   ];
   const member = (user && user.email) ? user : null;
   const emailVal = member ? escAttr(member.email) : '';
-  const lockedSection = '<section class="sec" id="rc-form"><div class="sec-head"><h2>' + L('報名表格 — 跑步訓練班 2027 新一期', 'Sign-up form — Running Class 2027') + '</h2><span class="line"></span></div>'
+  const lockedSection = '<section class="sec" id="rc-form"><div class="sec-head"><h2>' + L('登入後填寫 — 跑步訓練班 2027 新一期', 'Sign in to sign up — Running Class 2027') + '</h2><span class="line"></span></div>'
     + '<div class="panel"><p style="font-size:13.5px;color:var(--dim)">' + L('全期 12 堂 · HK$2,040 · 2027 年 1 月 30 日至 4 月 24 日（逢星期六 16:00–18:00）· 深水埗運動場。', '12 sessions · HK$2,040 · 30 Jan – 24 Apr 2027 (Saturdays 16:00–18:00) · Sham Shui Po Sports Ground.') + '</p>'
     + '<p style="font-size:15px;margin-top:12px"><strong>' + L('報名要先登記做 ALLEZ 會員（免費）。', 'Sign-up is for ALLEZ members — registration is free.') + '</strong></p>'
     + '<p style="font-size:14px;margin-top:6px">' + L('登記了就可以填表，報名會直接送到 Sportiverse。', 'Once you have registered and signed in, you can fill in the form here — your sign-up goes straight to Sportiverse.') + '</p>'

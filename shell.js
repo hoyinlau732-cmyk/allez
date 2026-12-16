@@ -128,7 +128,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .toolbar.open #filter-body { display: block; }
   .toolbar:not(.open) { padding: 8px 0 10px; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  .chip { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px; }
+  .chip { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px; }
   .chip .cdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
   .chip.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
   .fitem.hx-hot label { color: var(--accent); }
@@ -595,7 +595,7 @@ function fmtPace(secPerKm) {
   if (s === 60) { m += 1; s = 0; }
   return m + ':' + ('0' + s).slice(-2) + ' /公里';
 }
-var F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '' };
+var F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '', relay: false };
 var DATA_CHECKED = '';
 // Default list mode: 'curated' shows the editorial 精選 (see isCurated).
 // Any active filter, or the 全部賽事 toggle, switches to the full
@@ -1010,6 +1010,7 @@ function filtered() {
     // explicit status filter overrides it.
     else if (F.hidePast) { var endD = r.endDate || r.startDate; if (endD && daysToDate(endD) !== null && daysToDate(endD) < 0) return false; }
     if (F.method && r._method !== F.method) return false;
+    if (F.relay && !/接力|relay/i.test((r.eventsNote || '') + ' ' + (r.eventsNoteEn || '') + ' ' + (r.nameZh || '') + ' ' + (r.nameEn || ''))) return false;
     if (F.q && !fuzzyRace(r, F.q)) return false;
     var dsel = Object.keys(F.dist).filter(function (k) { return F.dist[k]; });
     if (dsel.length && !r._dist.some(function (bk) { return F.dist[bk]; })) return false;
@@ -1020,7 +1021,7 @@ function filtered() {
 }
 function filtersActive() {
   var dsel = Object.keys(F.dist).some(function (k) { return F.dist[k]; });
-  return !!(F.sport || F.leisure || F.region || F.type || F.month || F.status || F.method || F.q || dsel || !F.hidePast);
+  return !!(F.sport || F.leisure || F.region || F.type || F.month || F.status || F.method || F.q || F.relay || dsel || !F.hidePast);
 }
 function activeGroupCount() {
   var n = 0;
@@ -1033,6 +1034,7 @@ function activeGroupCount() {
   if (F.method) n++;
   if (F.leisure) n++;
   if (F.q) n++;
+  if (F.relay) n++;
   return n;
 }
 function updateBadge() {
@@ -1043,10 +1045,9 @@ function updateBadge() {
   badge.textContent = n;
   badge.style.display = (n && !open) ? 'inline-flex' : 'none';
 }
-/* Filter panel open/close. The panel stays folded to the slim bar; opening
-   records the scroll position and the scroll watcher below folds it away
-   again once the visitor scrolls down into the list. */
-var tbOpenY = null;
+/* Filter panel open/close. The panel stays as the visitor left it —
+   it never folds itself away mid-browse — and the choice is remembered
+   for the rest of the session. */
 function setToolbarOpen(open) {
   var tb = document.getElementById('toolbar');
   if (!tb) return;
@@ -1054,7 +1055,7 @@ function setToolbarOpen(open) {
   document.getElementById('tb-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
   document.getElementById('tb-toggle-label').textContent = open ? '收起' : '展開';
   document.getElementById('tb-chev').textContent = open ? '▴' : '▾';
-  tbOpenY = open ? window.scrollY : null;
+  try { sessionStorage.setItem('allez-tb-open', open ? '1' : '0'); } catch (e) {}
   updateBadge();
 }
 function setView(mode) {
@@ -1064,12 +1065,38 @@ function setView(mode) {
   document.getElementById('view-compact').classList.toggle('on', mode === 'compact');
   try { localStorage.setItem('allez-view', mode); } catch (e) {}
 }
-function render(reset) {
+var gridRendered = 0, pendingRaceScroll = null;
+function saveRacesPos(updateShown) {
+  try {
+    var cur = {};
+    try { cur = JSON.parse(sessionStorage.getItem('allez-races-pos') || '{}') || {}; } catch (e) {}
+    sessionStorage.setItem('allez-races-pos', JSON.stringify({ search: location.search, shown: updateShown === false ? (cur.shown || 0) : shown, y: window.scrollY || 0 }));
+  } catch (e) {}
+}
+function render(reset, appendMore) {
   if (!document.getElementById('grid')) return;
   var list = filtered();
-  if (reset) shown = 0;
-  shown = Math.min(list.length, shown + PAGE);
-  document.getElementById('grid').innerHTML = list.slice(0, shown).map(cardSlim).join('');
+  if (reset) {
+    shown = PAGE;
+    gridRendered = 0;
+    // Returning from a race detail page: restore the depth and scroll
+    // position the visitor left at, when the filter URL still matches.
+    try {
+      var rp = JSON.parse(sessionStorage.getItem('allez-races-pos') || 'null');
+      if (rp && rp.search === location.search) {
+        if (rp.shown > shown) shown = Math.min(list.length, rp.shown);
+        if (rp.y) pendingRaceScroll = rp.y;
+      }
+    } catch (e) {}
+  }
+  shown = Math.min(list.length, shown);
+  var gridEl = document.getElementById('grid');
+  if (appendMore && gridRendered > 0 && gridRendered < shown) {
+    gridEl.insertAdjacentHTML('beforeend', list.slice(gridRendered, shown).map(cardSlim).join(''));
+  } else if (!(appendMore && gridRendered === shown)) {
+    gridEl.innerHTML = list.slice(0, shown).map(cardSlim).join('');
+  }
+  gridRendered = shown;
   var geEl = document.getElementById('grid-empty');
   geEl.style.display = list.length ? 'none' : 'block';
   if (!list.length) {
@@ -1086,6 +1113,8 @@ function render(reset) {
   updateBadge();
   document.getElementById('more-btn').style.display = shown < list.length ? '' : 'none';
   bindCardButtons();
+  saveRacesPos(true);
+  if (pendingRaceScroll !== null) { var py = pendingRaceScroll; pendingRaceScroll = null; setTimeout(function () { window.scrollTo(0, py); }, 60); }
 }
 function scrollToList() { var tb = document.getElementById('toolbar'); if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function setModeUI(m) {
@@ -1097,7 +1126,7 @@ function setModeUI(m) {
     ? ''
     : '全部賽事 — 最新消息以官方公佈為準。';
 }
-function applyFilter(scroll) { track('use_filters'); if (MODE === 'curated' && filtersActive()) setModeUI('all'); render(true); if (scroll) scrollToList(); }
+function applyFilter(scroll) { track('use_filters'); if (MODE === 'curated' && filtersActive()) setModeUI('all'); render(true); }
 
 function fmtCmtDate(ts) { var d = new Date(ts); if (isNaN(d)) return ''; return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
 function starsStr(n) { var s = ''; for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆'; return s; }
@@ -1226,6 +1255,19 @@ function loadComments(key) {
 function reminderDone(key) {
   try { return (JSON.parse(localStorage.getItem('allez-reminders') || '[]')).indexOf(key) >= 0; } catch (e) { return false; }
 }
+/* One shared reminder email: a signed-in member's account email, else
+   the last email used at ANY reminder form on this device, prefills
+   every reminder form (card prompt, lifecycle, /openings, SCHKM hub) —
+   nobody types the same address four times. */
+function remEmailGet() {
+  if (typeof MEMBER !== 'undefined' && MEMBER && MEMBER.email) return MEMBER.email;
+  try { return localStorage.getItem('allez-rem-email') || ''; } catch (e) { return ''; }
+}
+function remEmailSet(em) { try { if (em) localStorage.setItem('allez-rem-email', em); } catch (e) {} }
+function remEmailPrefill(id) {
+  var el = document.getElementById(id);
+  if (el && !el.value) { var em = remEmailGet(); if (em) el.value = em; }
+}
 function reminderBox(key, source) {
   return '<div class="remindbox" id="remind-' + key + '">'
     + '<div class="rt">驚錯過截止？留低 email 登記提醒 — 電郵提醒功能準備中，開通後會在截止前 7 日同前 1 日以電郵提你。</div>'
@@ -1236,14 +1278,16 @@ function reminderBox(key, source) {
 }
 function bindReminderButtons() {
   var bs = document.querySelectorAll('[data-remind]');
-  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () {
+  for (var i = 0; i < bs.length; i++) {
+    remEmailPrefill('remindemail-' + bs[i].getAttribute('data-remind'));
+    bs[i].onclick = function () {
     var key = this.getAttribute('data-remind');
     var src = this.getAttribute('data-remindsrc') || 'want';
     var email = document.getElementById('remindemail-' + key).value.trim();
     var hp = document.getElementById('remindhp-' + key).value;
     var msg = document.getElementById('remindmsg-' + key);
     var btn = this;
-    if (!email) { msg.textContent = '請先填 email。'; return; }
+    if (!emailOk(email)) { msg.textContent = EN ? 'That email format looks wrong — please check it.' : '電郵格式不正確，請再檢查。'; return; }
     btn.disabled = true; msg.textContent = '儲存中…';
     post('/api/reminders', { email: email, raceKey: key, source: src, website: hp }).then(function (d) {
       if (d.error) { btn.disabled = false; msg.textContent = d.error; return; }
@@ -1252,9 +1296,11 @@ function bindReminderButtons() {
         if (done.indexOf(key) < 0) done.push(key);
         localStorage.setItem('allez-reminders', JSON.stringify(done));
       } catch (e) {}
+      remEmailSet(email);
       document.getElementById('remind-' + key).innerHTML = '<div class="rt">已登記 — 電郵提醒開通後，會在截止前 7 日同前 1 日提你。</div>';
     }).catch(function () { btn.disabled = false; msg.textContent = '連線出了問題，請再試。'; });
-  };
+    };
+  }
 }
 /* ---------- ballot lifecycle: full entry cycle on the detail page ---------- */
 function lifecycleStages(r) {
@@ -1316,6 +1362,7 @@ function lifecycleHtml(r) {
 }
 function bindLifecycleButtons() {
   var bs = document.querySelectorAll('[data-lcsend]');
+  for (var i = 0; i < bs.length; i++) remEmailPrefill('lcemail-' + bs[i].getAttribute('data-lcsend'));
   for (var i = 0; i < bs.length; i++) bs[i].onclick = function () {
     var key = this.getAttribute('data-lcsend');
     var box = document.getElementById('lc-' + key);
@@ -1334,6 +1381,7 @@ function bindLifecycleButtons() {
     if (msg) msg.textContent = EN ? 'Saving…' : '儲存中…';
     post('/api/reminders', { email: email, raceKey: key, source: 'lifecycle', stages: stages }).then(function (d) {
       if (d && d.error) { btn.disabled = false; if (msg) msg.textContent = d.error; return; }
+      remEmailSet(email);
       try { var done = JSON.parse(localStorage.getItem('allez-reminders') || '[]'); if (done.indexOf(key + ':lc') < 0) done.push(key + ':lc'); localStorage.setItem('allez-reminders', JSON.stringify(done)); } catch (e) {}
       track('reminder_signup', key);
       if (box) box.innerHTML = '<div class="rt">' + (EN ? 'Signed up — once email reminders launch, we will email you before each stage you picked.' : '已登記 — 電郵提醒開通後，將於你所選階段前 7 日及前 1 日以電郵通知。') + '</div>';
@@ -1631,7 +1679,6 @@ function renderMine() {
       if (dd !== null && dd < 0) row += '<button class="btn btn-ink" data-gocmt="' + esc(r.sourceKey) + '">留一句</button>';
       return row + '</div>';
     }).join('');
-    h += '<div style="margin-top:12px"><button class="btn btn-ink" id="mine-ical">匯出行事曆（.ics）</button> <a class="btn btn-line" id="mine-subscribe" href="#" style="text-decoration:none">訂閱截止日曆</a></div>';
   }
   if (want.length) {
     h += '<div class="mine-gt" style="margin-top:16px">想報名</div>' + want.map(function (r) {
@@ -1661,24 +1708,19 @@ function renderMine() {
         return '<div class="mine-item"><div class="mine-info"><div class="nm"><a href="/race/' + esc(e.r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(e.r)) + '</a></div>'
           + '<div class="meta">' + e.label + ' · ' + fmtMDW(e.date) + '</div></div>'
           + '<div class="mine-days fd">' + when + '</div></div>';
-      }).join('')
-      + '<div style="margin-top:12px"><a class="btn btn-ink" id="season-ics" href="#" style="text-decoration:none">' + (EN ? 'Export season calendar (.ics)' : '匯出賽季曆（.ics）') + '</a></div>';
+      }).join('');
+  }
+  // ONE calendar export for the whole list: the season file carries
+  // every key date (openings, ballot closes, results, payment, entry
+  // deadlines, race days) — the old race-days-only and deadlines-only
+  // exports were removed so importing two files can never double-book.
+  if (entered.length || want.length) {
+    h += '<div style="margin-top:12px"><a class="btn btn-ink" id="season-ics" href="#" style="text-decoration:none">' + (EN ? 'Export season calendar (.ics)' : '匯出賽季曆（.ics）') + '</a></div>';
   }
   if (hasProf && !entered.length && !want.length) {
     h += '<p style="font-size:14px">個人檔案已記錄。<a href="/match" style="color:var(--accent);font-weight:700">去個人篩選重新選擇 →</a></p>';
   }
   body.innerHTML = h;
-  var ic = document.getElementById('mine-ical');
-  if (ic) ic.onclick = function () {
-    track('ical_export');
-    var blob = new Blob([buildIcs()], { type: 'text/calendar;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'allez-races.ics';
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  };
-  var sub = document.getElementById('mine-subscribe');
-  if (sub) { sub.href = '/api/deadlines.ics?keys=' + encodeURIComponent(keys.join(',')); sub.setAttribute('download', 'allez-deadlines.ics'); }
   var sics = document.getElementById('season-ics');
   if (sics) { sics.href = '/api/deadlines.ics?season=1&keys=' + encodeURIComponent(keys.join(',')); sics.setAttribute('download', 'allez-season.ics'); }
   var tsel = body.querySelectorAll('[data-tagfor]');
@@ -1828,14 +1870,14 @@ function calcRun() {
    localStorage under CALC_BRIDGE_KEY; /account picks them up, prefills
    the matching PB fields (5K / 10K / half / marathon only) and lets the
    member review and save through the normal profile save. Dismissing
-   the card silences it for the rest of the browser session. */
+   the card silences it for good on this device (localStorage). */
 var CALC_BRIDGE_KEY = 'allez-calc-bridge';
 var PF_FROM_CALC = false;
 function calcBridgeOffer(anchorId, pb) {
   var keys = [];
   if (pb) for (var k in pb) if (pb[k] > 0) keys.push(k);
   if (!keys.length) return;
-  try { if (sessionStorage.getItem('allez-bridge-no')) return; } catch (e) {}
+  try { if (localStorage.getItem('allez-bridge-no')) return; } catch (e) {}
   var anchor = document.getElementById(anchorId);
   if (!anchor || !anchor.parentNode) return;
   var old = document.getElementById('calc-bridge-card');
@@ -1855,12 +1897,87 @@ function calcBridgeOffer(anchorId, pb) {
     location.href = '/account';
   });
   document.getElementById('calc-bridge-no').addEventListener('click', function () {
-    try { sessionStorage.setItem('allez-bridge-no', '1'); } catch (e) {}
+    try { localStorage.setItem('allez-bridge-no', '1'); } catch (e) {}
     card.style.display = 'none';
   });
 }
 function loadCalcBridge() { try { var o = JSON.parse(localStorage.getItem(CALC_BRIDGE_KEY) || 'null'); return (o && o.pb && typeof o.pb === 'object') ? o : null; } catch (e) { return null; } }
 function clearCalcBridge() { try { localStorage.removeItem(CALC_BRIDGE_KEY); } catch (e) {} }
+
+/* ---------- calculator state: remember every field, share every PB ----------
+   All calculator inputs on /rankings (and the shared panels on /schkm)
+   persist by element id in localStorage, so a language switch, a trip
+   to another page or an accidental reload no longer wipes a filled
+   split sheet. On top of that, a PB typed into any one calculator is
+   shared with the others by distance: the gap calculator, the
+   qualifying panel and the predictor stop asking for the same fact
+   four times. */
+var CALC_STATE_KEY = 'allez-calc-state';
+var CALC_PBS_KEY = 'allez-calc-pbs';
+function hmsRead(p) {
+  var h = document.getElementById(p + '-h'), m = document.getElementById(p + '-m'), s = document.getElementById(p + '-s');
+  if (!h || !m || !s) return 0;
+  return (parseInt(h.value || '0', 10) || 0) * 3600 + (parseInt(m.value || '0', 10) || 0) * 60 + (parseInt(s.value || '0', 10) || 0);
+}
+function hmsWrite(p, sec) {
+  var h = document.getElementById(p + '-h'), m = document.getElementById(p + '-m'), s = document.getElementById(p + '-s');
+  if (!h || !m || !s || !sec) return;
+  h.value = Math.floor(sec / 3600); m.value = Math.floor((sec % 3600) / 60); s.value = sec % 60;
+}
+function syncCalcPbs() {
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(CALC_PBS_KEY) || '{}') || {}; } catch (e) {}
+  var calcDistEl = document.getElementById('calc-dist');
+  var groups = [
+    { p: 'calc-pb', dist: calcDistEl ? calcDistEl.value : '' },
+    { p: 'qual-pb', dist: 'marathon' },
+    { p: 'pred-t1', dist: (function () { var e = document.getElementById('pred-ev1'); var v = e ? e.value : ''; return { emar: 'marathon', ehm: 'half', e10000: '10k', e5000: '5k' }[v] || ''; })() }
+  ];
+  groups.forEach(function (g) {
+    if (!g.dist) return;
+    var v = hmsRead(g.p);
+    if (v > 0) store[g.dist] = v;
+  });
+  groups.forEach(function (g) {
+    if (!g.dist) return;
+    if (hmsRead(g.p) <= 0 && store[g.dist] > 0) hmsWrite(g.p, store[g.dist]);
+  });
+  try { localStorage.setItem(CALC_PBS_KEY, JSON.stringify(store)); } catch (e) {}
+}
+function wireCalcPersistence() {
+  var panels = ['calc-panel', 'qual-panel', 'pred-panel', 'hyrox-panel'];
+  var any = false;
+  panels.forEach(function (pid) { if (document.getElementById(pid)) any = true; });
+  if (!any) return;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(CALC_STATE_KEY) || '{}') || {}; } catch (e) {}
+  var els = [];
+  panels.forEach(function (pid) {
+    var panel = document.getElementById(pid);
+    if (!panel) return;
+    var found = panel.querySelectorAll('input, select, textarea');
+    for (var i = 0; i < found.length; i++) if (found[i].id) els.push(found[i]);
+  });
+  els.forEach(function (el) {
+    if (saved[el.id] !== undefined && saved[el.id] !== null && saved[el.id] !== '') {
+      if (el.type === 'checkbox') el.checked = !!saved[el.id];
+      else el.value = saved[el.id];
+    }
+  });
+  syncCalcPbs();
+  els.forEach(function (el) {
+    var save = function () {
+      try {
+        var s = JSON.parse(localStorage.getItem(CALC_STATE_KEY) || '{}') || {};
+        s[el.id] = el.type === 'checkbox' ? !!el.checked : el.value;
+        localStorage.setItem(CALC_STATE_KEY, JSON.stringify(s));
+      } catch (e) {}
+      syncCalcPbs();
+    };
+    el.addEventListener('input', save);
+    el.addEventListener('change', save);
+  });
+}
 
 /* ---------- qualifying gap: overseas majors' time standards ---------- */
 // Standards verified 2026-12-16 against each the official page of each organiser page:
@@ -2470,7 +2587,7 @@ function openingRow(r) {
   var od = entryOpenDateOf(r);
   var d = daysToDate(od);
   var key = esc(r.sourceKey);
-  var days = d === 1 ? (EN ? 'tomorrow' : '明日開報') : (EN ? 'in ' + d + ' days' : '還有 ' + d + ' 日');
+  var days = d === 0 ? (EN ? 'opens today' : '今日開報') : d === 1 ? (EN ? 'tomorrow' : '明日開報') : (EN ? 'in ' + d + ' days' : '還有 ' + d + ' 日');
   var done = reminderDone(r.sourceKey + ':open');
   return '<div class="cd-row"><div class="cd-bar" style="background:' + (SPORT_COLORS[r.sport] || SPORT_COLORS.other) + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
@@ -2489,6 +2606,7 @@ function submitOpeningReminder(key) {
   if (!emailOk(email)) { if (msg) msg.textContent = EN ? 'That email format looks wrong — please check it.' : '電郵格式不正確，請再檢查。'; return; }
   post('/api/reminders', { email: email, raceKey: key, source: 'openings', stages: ['open'] }).then(function (d) {
     if (d && d.error) { if (msg) msg.textContent = d.error; return; }
+    remEmailSet(email);
     try { var done = JSON.parse(localStorage.getItem('allez-reminders') || '[]'); if (done.indexOf(key + ':open') < 0) done.push(key + ':open'); localStorage.setItem('allez-reminders', JSON.stringify(done)); } catch (e) {}
     track('reminder_signup', key);
     renderOpenings();
@@ -2506,6 +2624,7 @@ function bindOpenings() {
       + '<div class="rowin"><input type="email" id="opemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
       + '<button type="button" class="btn btn-red" data-opensend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
       + '<div class="rmsg" id="opmsg-' + key + '"></div></div>';
+    remEmailPrefill('opemail-' + key);
     var sb = box.querySelector('[data-opensend]');
     if (sb) sb.onclick = function () { submitOpeningReminder(this.getAttribute('data-opensend')); };
   };
@@ -2517,7 +2636,7 @@ function renderOpenings() {
     var od = entryOpenDateOf(r);
     if (!od) return false;
     var d = daysToDate(od);
-    return d !== null && d > 0 && !raceFinished(r);
+    return d !== null && d >= 0 && !raceFinished(r);
   });
   rows.sort(function (a, b) { return String(entryOpenDateOf(a)).localeCompare(String(entryOpenDateOf(b))); });
   if (!rows.length) {
@@ -3289,9 +3408,9 @@ function init(data) {
   for (var qi = 0; qi < qchips.length; qi++) qchips[qi].onclick = function () {
     var q = this.getAttribute('data-quick');
     if (q === 'trail') { var ft = document.getElementById('f-type'); if (ft) { ft.value = 'trail'; F.type = 'trail'; applyFilter(true); } return; }
-    if (q === 'relay') { if (searchEl) { searchEl.value = '接力'; F.q = '接力'; applyFilter(true); } return; }
-    var dc = document.querySelector('[data-dist="' + q + '"]');
-    if (dc) dc.click();
+    // relay is a real filter now (races whose listed events include a
+    // relay), not text typed into the search box
+    if (q === 'relay') { F.relay = !F.relay; this.classList.toggle('on', F.relay); applyFilter(true); return; }
   };
   // sport chips
   var chipsHtml = '<button class="chip on" data-sport="">全部運動</button>';
@@ -3342,7 +3461,7 @@ function init(data) {
     if (!sel) return;
     keys.forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = map[k] || k; sel.appendChild(o); });
   }
-  var regKeys = Object.keys(regs).sort(function (a, b) { return (REGION_ZH[a] || a).localeCompare(REGION_ZH[b] || b); });
+  var regKeys = Object.keys(regs).sort(function (a, b) { if (a === 'hong_kong') return -1; if (b === 'hong_kong') return 1; return (REGION_ZH[a] || a).localeCompare(REGION_ZH[b] || b); });
   fillSelect('f-region', REGION_ZH, regKeys);
   fillSelect('m-region', REGION_ZH, regKeys);
   fillSelect('p-region', REGION_ZH, regKeys);
@@ -3362,19 +3481,18 @@ function init(data) {
   document.getElementById('f-type').addEventListener('change', function () { F.type = this.value; applyFilter(true); });
   document.getElementById('f-month').addEventListener('change', function () { F.month = this.value; applyFilter(true); });
   document.getElementById('f-method').addEventListener('change', function () { F.method = this.value; applyFilter(true); });
-  // filter collapse toggle: slim sticky bar stays reachable; the panel folds
-  // itself away once the visitor scrolls down into the list.
+  // filter collapse toggle: slim sticky bar stays reachable; the panel
+  // keeps whatever state the visitor left it in (restored per session).
   document.getElementById('tb-toggle').addEventListener('click', function () {
     setToolbarOpen(!document.getElementById('toolbar').classList.contains('open'));
   });
-  var tbTicking = false;
+  try { if (sessionStorage.getItem('allez-tb-open') === '1') setToolbarOpen(true); } catch (e) {}
+  // remember list depth + scroll so coming back from a race restores both
+  var posTicking = false;
   window.addEventListener('scroll', function () {
-    if (tbOpenY === null || tbTicking) return;
-    tbTicking = true;
-    requestAnimationFrame(function () {
-      tbTicking = false;
-      if (tbOpenY !== null && window.scrollY - tbOpenY > 200) setToolbarOpen(false);
-    });
+    if (posTicking) return;
+    posTicking = true;
+    requestAnimationFrame(function () { posTicking = false; saveRacesPos(false); });
   }, { passive: true });
   // list view toggle (card / compact), persisted across visits
   var savedView = 'card';
@@ -3383,7 +3501,8 @@ function init(data) {
   document.getElementById('view-card').addEventListener('click', function () { track('view_compact_toggle'); setView('card'); });
   document.getElementById('view-compact').addEventListener('click', function () { track('view_compact_toggle'); setView('compact'); });
   document.getElementById('tb-clear').addEventListener('click', function () {
-    F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '' };
+    F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '', relay: false };
+    var rq = document.querySelector('[data-quick="relay"]'); if (rq) rq.classList.remove('on');
     var se = document.getElementById('f-search'); if (se) se.value = '';
     setModeUI('curated');
     document.getElementById('f-region').value = '';
@@ -3400,7 +3519,7 @@ function init(data) {
     for (var i = 0; i < cs.length; i++) cs[i].classList.toggle('on', cs[i].getAttribute('data-sport') === '');
     applyFilter(true);
   });
-  document.getElementById('more-btn').addEventListener('click', function () { render(false); });
+  document.getElementById('more-btn').addEventListener('click', function () { shown = Math.min(filtered().length, shown + PAGE); render(false, true); });
   // cd-all lives in the hub hero, not the toolbar; wired separately below.
   // curated / full-catalogue mode toggle
   document.getElementById('mode-curated').addEventListener('click', function () { setModeUI('curated'); render(true); });
@@ -3455,6 +3574,7 @@ function init(data) {
     document.getElementById('qual-race').addEventListener('change', qualSyncAges);
     document.getElementById('qual-btn').addEventListener('click', qualRun);
   }
+  wireCalcPersistence();
   // calculator wiring
   if (document.getElementById('calc-btn')) {
     // on the /schkm hub the calculator's centrepiece is the 挑戰組 standard
@@ -3784,6 +3904,13 @@ function bootData(url, full) {
 bootData('/api/races/slim', false).catch(function () { return bootData('/api/races', true); }).then(init).catch(function () {
   var tc = document.getElementById('tb-count');
   if (tc) tc.textContent = '賽事資料載入失敗，請重新整理頁面。';
+  // Every page, not just /races: any section still sitting on its
+  // loading placeholder gets the same honest error instead of
+  // spinning forever.
+  ['grid', 'openings-list', 'def-list', 'first-list', 'cd-list', 'schkm-card', 'mine-body', 'cal-grid', 'hub-key-list'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el && el.innerHTML.indexOf('載入中') >= 0) el.innerHTML = '<div class="empty">賽事資料載入失敗，請重新整理頁面。</div>';
+  });
 });
 
 /* ---------- per-sport calendar (/calendar) ---------- */
@@ -3967,6 +4094,7 @@ const NAV = [
 // Phone-first navigation: 4 core sections live in the fixed bottom tab
 // bar; every other destination lives in the More sheet it opens.
 const TABS = [
+  ['/', '主頁', 'Home', 'home'],
   ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'],
   ['/my', '我的清單', 'My List', 'my']
 ];
@@ -3976,6 +4104,7 @@ const MORE = [
   ['/column', '專欄', 'Column', 'column'], ['/beginner', '新手', 'First race', 'beginner']
 ];
 const TB_ICONS = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.8V20h11V9.8"/></svg>',
   races: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21.5v-17"/><path d="M6 4.8h10.2l-2.4 3.2 2.4 3.2H6"/></svg>',
   calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   leagues: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4z"/><path d="M8 5.5H4.8a3.3 3.3 0 0 0 3.4 4M16 5.5h3.2a3.3 3.3 0 0 1-3.4 4"/><path d="M12 12.5v2.7M9.4 20h5.2M10.2 15.2h3.6l.6 4.8H9.6z"/></svg>',
@@ -3984,6 +4113,7 @@ const TB_ICONS = {
 };
 function tabbar(active, lang) {
   const en = lang === 'en';
+  if (!active) active = 'home'; // the hub passes '' — it is the home tab
   const moreOn = MORE.some(function (n) { return n[3] === active; });
   let h = '<nav class="tabbar" aria-label="' + (en ? 'Main sections' : '主要欄目') + '">'
     + TABS.map(function (n) { return '<a href="' + n[0] + '"' + (n[3] === active ? ' class="on" aria-current="page"' : '') + '>' + TB_ICONS[n[3]] + '<span>' + (en ? n[2] : n[1]) + '</span></a>'; }).join('')
@@ -4677,6 +4807,7 @@ const EN_SUBS = [
   [">全部運動</button>", ">All sports</button>"],
   ["(r.startDate || '待定')", "(r.startDate || 'TBA')"],
   ["'賽事資料載入失敗，請重新整理頁面。'", "'Race data failed to load — please refresh the page.'"],
+  ["'<div class=\"empty\">賽事資料載入失敗，請重新整理頁面。</div>'", "'<div class=\"empty\">Race data failed to load — please refresh the page.</div>'"],
   ["找不到這場賽事。", "Race not found."],
   ["? '還來得及報名' :", "? 'entries still open' :"],
   ["? '報名已經截止，留意下屆' :", "? 'entries have closed — look to the next edition' :"],

@@ -113,9 +113,6 @@ const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href=
     <div class="searchrow"><input id="f-search" type="search" placeholder="搜尋賽事名、地點、主辦" autocomplete="off"></div>
     <div class="chips" id="chips-quick">
       <span class="tb-label">熱門</span>
-      <button class="chip" data-quick="half">半馬</button>
-      <button class="chip" data-quick="full">全馬</button>
-      <button class="chip" data-quick="10k">10K</button>
       <button class="chip" data-quick="trail">越野</button>
       <button class="chip" data-quick="relay">接力</button>
     </div>

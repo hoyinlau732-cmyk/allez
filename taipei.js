@@ -220,7 +220,7 @@ function buildBody() {
       ${countdownChip()}
     </div>
   </section>
-
+${preRaceSection()}
   <section class="sec" id="sec-taipei-records">
     <div class="sec-head"><h2>紀錄門檻</h2><span class="line"></span></div>
     <p class="sec-sub">男子紀錄等了六年，女子紀錄剛被改寫。</p>
@@ -242,6 +242,7 @@ function buildBody() {
   </section>
 ${intlSection()}
   <section class="sec" id="sec-taipei-course">
+
     <div class="sec-head"><h2>賽道看點</h2><span class="line"></span></div>
     <p class="sec-sub">25 公里之後才是真正的考驗。</p>
     <div class="panel">
@@ -249,7 +250,6 @@ ${intlSection()}
     </div>
     <p class="srcline">資料來源：<a href="https://worldathletics.org" target="_blank" rel="noopener">世界田徑總會</a>官方成績（2025）、<a href="https://www.taipeicitymarathon.com" target="_blank" rel="noopener">台北馬拉松官方網站</a>與 2026 台北馬拉松競賽規程、中央社、聯合新聞網、麗台運動、Don1Don。國際組邀請名單以大會正式公布為準。</p>
   </section>
-${preRaceSection()}
 ${postRaceSection()}
   <section class="sec" id="sec-taipei-more">
     <div class="sec-head"><h2>其他大賽</h2><span class="line"></span></div>

@@ -140,6 +140,12 @@ ${COURSE_SECTION}
     ${shell.CALC_PANEL}
   </section>
 
+  <section class="sec" id="sec-schkm-remind">
+    <div class="sec-head"><h2>下屆提提你</h2><span class="line"></span></div>
+    <p class="sec-sub">2027 屆公眾抽籤已於 ${esc(dlLine)} 截止。電郵提醒功能準備中，推出後會在下屆報名截止前 7 日及 1 日發出提醒；現可先登記電郵。</p>
+    <div id="schkm-remind"></div>
+  </section>
+
   <section class="sec" id="sec-schkm-reviews">
     <div class="sec-head"><h2>留言</h2><span class="line"></span></div>
     <p class="sec-sub">跑過渣馬的人留下的一句兩句 — 最辛苦是哪一段、水站如何、明年會否再跑。未跑過的，可先看別人怎麼說，再決定下屆是否報名。</p>
@@ -147,12 +153,6 @@ ${COURSE_SECTION}
       <div class="card-stars" data-starsfor="schkm-2027"></div>
       <div id="schkm-cmt-slot"></div>
     </div>
-  </section>
-
-  <section class="sec" id="sec-schkm-remind">
-    <div class="sec-head"><h2>下屆提提你</h2><span class="line"></span></div>
-    <p class="sec-sub">2027 屆公眾抽籤已於 ${esc(dlLine)} 截止。電郵提醒功能準備中，推出後會在下屆報名截止前 7 日及 1 日發出提醒；現可先登記電郵。</p>
-    <div id="schkm-remind"></div>
   </section>
 
   <section class="sec" id="sec-schkm-more">

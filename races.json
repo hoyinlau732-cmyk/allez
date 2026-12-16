@@ -51,7 +51,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryMethodEn": "First come, first served via the official website; no ballot, no qualifying standard, no entry cap and no finish time limit; online entry closed on 3 Dec 2026.",
+   "eventsNoteEn": "Marathon, Start to Park 10K; Kalakaua Merrie Mile the day before"
   },
   {
    "sourceKey": "penang-bridge-marathon-2026",
@@ -147,7 +149,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryMethodEn": "General entry is first come, first served until full, via JTB Sports Station or Run Japan online; Nara prefecture resident places open about a week earlier than general places.",
+   "eventsNoteEn": "Marathon (11,750 runners), pair relay, World Heritage 10K, Mini Nara Marathon (day before)"
   },
   {
    "sourceKey": "mt-fuji-international-marathon-2026",
@@ -197,7 +201,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryMethodEn": "Entry is first come, first served until full; overseas runners enter general places via Run Japan, or via official tour places such as Kinki Nippon Tourist (KNT); runners in Japan enter via RUNNET.",
+   "eventsNoteEn": "Marathon, Lake Kawaguchi loop 17K, charity fun run 10.5K; Fuji View Run 4K/8K the day before"
   },
   {
    "sourceKey": "taipei-marathon-2026",
@@ -261,7 +267,9 @@
    ],
    "docsListEn": [
     "Qualifying-time entry (no ballot): upload proof of a result from an AIMS-certified or World Athletics Label race in 2025–2026; entry is confirmed after review"
-   ]
+   ],
+   "entryMethodEn": "General runners register online for the computer ballot and pay within the set period if drawn; runners meeting the qualifying standard may upload proof of results for priority entry after review; a Gold Label marathon limited group of 1,000 places is ballot-free, first come, first served.",
+   "eventsNoteEn": "Marathon 42.195 km (9,000 runners) / half marathon (19,000 runners); plus Breakfast Run 3 km / 9 km (19 Dec)"
   },
   {
    "sourceKey": "chiang-mai-marathon-2026",
@@ -311,7 +319,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryMethodEn": "Enter and pay online with passport details via the entry platform linked from the official website (jogandjoy.run); first come, first served, no ballot or qualifying standard; entry fees are non-refundable.",
+   "eventsNoteEn": "Marathon, half marathon, 10K, 3K Smile Run, 3K Kids Run"
   },
   {
    "sourceKey": "kolkata-25k-2026",
@@ -402,7 +412,9 @@
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
-   ]
+   ],
+   "entryMethodEn": "Ballot entry via the official website and partner apps (2-11 Sep 2026, now closed; results announced 22 Sep)",
+   "eventsNoteEn": "Marathon (30,000 runners)"
   },
   {
    "sourceKey": "garmin-run-hk-2026",
@@ -1033,7 +1045,9 @@
     ],
     "sourcesLine": "資料來源：2027 富邦人壽高雄馬拉松官方活動簡章，2026 年 12 月 16 日核實。",
     "sourcesLineEn": "Source: official regulations of the 2027 Fubon Kaohsiung Marathon, checked 16 December 2026."
-   }
+   },
+   "entryMethodEn": "Online entry via the Bijinews (iRunner) platform",
+   "eventsNoteEn": "10 Jan: marathon / half marathon; 9 Jan: leisure group"
   },
   {
    "sourceKey": "disney-world-marathon-2027",
@@ -1136,7 +1150,9 @@
    ],
    "docsListEn": [
     "Direct-entry quota: proof of meeting your age-group direct-entry standard (official result from a certified race)"
-   ]
+   ],
+   "entryMethodEn": "Runners first pre-register via the Xiamen Marathon official website or the Wenguang Sports mini-programme; if oversubscribed, places are allocated by ballot plus a waiting list; drawn runners must pay within the set period, and unsuccessful applicants who have paid may enter the waiting-list pool for later ballots.",
+   "eventsNoteEn": "Marathon (35,000 runners)"
   },
   {
    "sourceKey": "bangkok-marathon-2027",
@@ -1298,7 +1314,9 @@
     ],
     "sourcesLine": "資料來源：曼谷馬拉松官方網站賽事資訊頁（第 37 屆），2026 年 12 月 16 日核實。",
     "sourcesLineEn": "Source: official race information page of the 37th Bangkok Marathon (bkkmarathon.com), checked 16 December 2026."
-   }
+   },
+   "entryMethodEn": "Enter online via the organiser website or the thai.run platform it links to; Thai and foreign runners enter separately, first come, first served until full; places for the 2027 (37th) edition have sold out.",
+   "eventsNoteEn": "Marathon, half marathon, 10K, 5K (37th edition)"
   },
   {
    "sourceKey": "cebu-marathon-2027",
@@ -1397,7 +1415,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryMethodEn": "First come, first served via the official website (until 30 Oct 2026; sold out)",
+   "eventsNoteEn": "Marathon, half marathon, 12K, 3K fun run (26,500 runners in total)"
   },
   {
    "sourceKey": "im703-pucon-2027",
@@ -1671,7 +1691,9 @@
    ],
    "docsListEn": [
     "Challenge Group: proof of a personal finish (net) time run between 1 January 2025 and 31 August 2026 at an event recognised by the organiser, World Athletics or AIMS"
-   ]
+   ],
+   "entryMethodEn": "Public ballot entry (11 Sep 2026 14:00 to 20 Sep 19:00, now closed)",
+   "eventsNoteEn": "Marathon / half marathon / 10 km"
   },
   {
    "sourceKey": "hkba-league-2026-playoffs",
@@ -2154,7 +2176,9 @@
     "Watch the announcement date; if drawn, complete the formal entry and payment before the deadline or the place is forfeited.",
     "Quotas: HK100 1,800 runners, the half course 500, the third course 500.",
     "If not drawn, consider a charity place (HK$5,180), as announced on the official site."
-   ]
+   ],
+   "entryMethodEn": "All places by ballot, entered via hk100ultra.com (ballot 30 Jul - 4 Aug 2026, results 17 Aug, drawn runners to complete entry by 23 Aug); charity places also available",
+   "eventsNoteEn": "HK100 approx. 100K (23 Jan), The Half 53K (22 Jan), The Third 34K (21 Jan), Grand Sam (all three races)"
   },
   {
    "sourceKey": "arc-of-attrition-2027",
@@ -2649,7 +2673,9 @@
     "Use \"Official details\" to check the date on the HKAAA calendar, then find the organiser's official website or social page by its name.",
     "Watch for the organiser's regulations / entry post: distances, categories, fees, the deadline and the assembly point are all as stated there.",
     "Enter and pay as the regulations direct, keep the confirmation, and re-check bib collection and start arrangements before the race."
-   ]
+   ],
+   "entryMethodEn": "Online entry via the race website, first come, first served",
+   "eventsNoteEn": "10 km / 5 km / 3 km / 1 km (individual and team categories)"
   },
   {
    "sourceKey": "miami-marathon-2027",
@@ -3029,7 +3055,9 @@
    "docsListEn": [
     "Categories 1–3: JAAF registration and proof of a qualifying result",
     "Entry is via RUNNET"
-   ]
+   ],
+   "entryMethodEn": "Qualifying system: Categories 1-3 require JAAF registration and a qualifying time (within 2:30 / 2:55 / 2:59:59); Category 4 (within 3:30) is by ballot, open to unregistered runners; entry via RUNNET",
+   "eventsNoteEn": "Marathon (75th edition, Categories 1-4)"
   },
   {
    "sourceKey": "hyrox-bangkok-2027",
@@ -3723,7 +3751,9 @@
     "Complete your details and pay (JPY 35,000) within the entry period to confirm your place immediately; popular years fill early.",
     "Check in and collect your race pack at Miyako-Messe on the two days before the race (19–20 February).",
     "Note: the overseas page does not accept Pair-Ekiden or wheelchair category entries."
-   ]
+   ],
+   "entryMethodEn": "Runners in Japan enter the ballot via RUNNET, with priority ballot chances for Kyoto City residents; runners living overseas enter first come, first served via JTB Sports Station, 3,000 places, no ballot.",
+   "eventsNoteEn": "Marathon 42.195 km (16,000 runners); overseas entry does not include the pair relay or wheelchair categories"
   },
   {
    "sourceKey": "lcsd-kwun-tong-athletics-2027",
@@ -4130,7 +4160,9 @@
    ],
    "docsListEn": [
     "Citizen Athlete category: proof of a result run on or after 1 August 2024 on a certified course, subject to the organiser qualification review"
-   ]
+   ],
+   "entryMethodEn": "General categories enter via the official website, with a ballot if oversubscribed; runners living overseas must enter in English via JTB Sports Station, in the same entry period as general categories (28 Jul - 28 Aug 2026), and also join the ballot.",
+   "eventsNoteEn": "Marathon 42.195 km (31,970 runners); plus the 720 (Naniwa) 7.2 km fun run (2,000 runners)"
   },
   {
    "sourceKey": "daegu-marathon-2027",
@@ -4183,7 +4215,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryMethodEn": "First come, first served via \"Foreigner Registration\" on the official website; rounds 1 and 2 have ended, round 3 (the final round) accepts applications on 22 Dec 2026, 10:00-18:00 (Korea time), with payment on 23-24 Dec",
+   "eventsNoteEn": "Marathon, 10K, 5K health run"
   },
   {
    "sourceKey": "metasprint-duathlon-2027",
@@ -4674,7 +4708,9 @@
     "Common pitfall: if you have not paid in My Entry by 17:00 (JST) on 30 September 2026, the official wording is that the entry will be void — the place is cancelled immediately, not held and not carried to the next edition.",
     "Common pitfall: the USD 12 baggage storage must be chosen and paid during the entry / payment period; afterwards it becomes \"no baggage storage\", and the organiser states nothing can be changed once completed — do not plan to add it at the EXPO.",
     "Common pitfall: using the English site always means an overseas entry at USD 230, regardless of nationality. And if organiser emails do not reach you, whitelist @tokyo42195.org, @onetokyo.org and @or.knt.co.jp, or you may miss the result and payment notices."
-   ]
+   ],
+   "entryMethodEn": "General runners first register a free ONE TOKYO account, then join the ballot on the official website from 14 to 28 Aug 2026 and pay if drawn; other routes include charity runners (donation of at least JPY 100,000, 5,000 places), ONE TOKYO member priority and the RUN as ONE semi-elite programme - all now closed.",
+   "eventsNoteEn": "Marathon 42.195 km (plus wheelchair marathon); 40,000 places; aged 19+"
   },
   {
    "sourceKey": "los-angeles-marathon-2027",
@@ -5072,7 +5108,9 @@
    "docsListEn": [
     "Elite category: registration with the Japan Association of Athletics Federations for 2026",
     "Elite category: proof of the required qualifying result run on or after 1 March 2025 at a certified race"
-   ]
+   ],
+   "entryMethodEn": "Runners living in Japan enter via Go Sports Web, with a ballot if general categories are oversubscribed; runners living overseas enter first come, first served via JTB in two phases (early bird and regular), no ballot; overseas entry for the 2027 race closes on 25 Dec 2026.",
+   "eventsNoteEn": "Women's marathon 42.195 km; women only, aged 19+ on race day; 22,000 places in total"
   },
   {
    "sourceKey": "shizuoka-marathon-2027",
@@ -5124,7 +5162,9 @@
     "Search for the \"Shizuoka Marathon\" race page, choose your category and complete the entry form — the overseas category is first come, first served.",
     "Pay online (JPY 23,000); your entry is complete once the confirmation arrives.",
     "The 2027 entry period ran from 1 October to 12 November 2026 and has closed; watch the same platform for the next edition."
-   ]
+   ],
+   "entryMethodEn": "Online entry via the Run Japan platform: overseas runners first come, first served",
+   "eventsNoteEn": "Marathon 42.195 km (13,000 runners); aged 18+"
   },
   {
    "sourceKey": "barcelona-marathon-2027",
@@ -5171,7 +5211,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryMethodEn": "First come, first served via the RockTheSport platform; all 37,000 places sold out in early Nov 2026",
+   "eventsNoteEn": "Marathon"
   },
   {
    "sourceKey": "rome-marathon-2027",
@@ -5263,7 +5305,9 @@
     "Upload proof of results: the marathon requires one marathon or two half-marathon finishes within 24 months; the half marathon requires one half-marathon or two finishes of 10K or longer.",
     "Complete pre-registration before 17:00 on 31 December 2026; no payment is needed at this stage.",
     "Check the ballot result on 12 January 2027; if drawn, pay to confirm before 17:00 on 17 January 2027."
-   ]
+   ],
+   "entryMethodEn": "Ballot pre-registration via official channels including the official website and the Race Assistant mini-programme, 8-31 Dec 2026 until 17:00; results announced 12 Jan 2027; drawn runners pay first",
+   "eventsNoteEn": "Marathon (27,000 runners), half marathon (9,000 runners)"
   },
   {
    "sourceKey": "im703-hengqin-2027",
@@ -5642,7 +5686,9 @@
    ],
    "docsListEn": [
     "Guaranteed-entry quota: proof of a qualifying finish at the 2024, 2025 or 2026 Wan Jin Shi Marathon (2026 standard: men under 4:05, women under 4:35)"
-   ]
+   ],
+   "entryMethodEn": "All entry is by individual registration on the official website; local runners join the ballot and pay within the set period if drawn; foreign runners are ballot-exempt - registration is complete once they register and pay by credit card.",
+   "eventsNoteEn": "Marathon 42.195 km (6,500 runners, aged 18+) / Challenge Run 10 km (5,500 runners, aged 15+)"
   },
   {
    "sourceKey": "seoul-marathon-2027",
@@ -5720,7 +5766,9 @@
    "docsListEn": [
     "Marathon entrants must submit a certified race result: 4:59:59 or faster, run between 1 January 2024 and 30 November 2026",
     "The submission deadline passed on 30 November 2026"
-   ]
+   ],
+   "entryMethodEn": "Entry is first come, first served; local Korean places sold out in June 2026, and overseas runners could originally enter via the official English website and designated platforms. However, the full-marathon result submission deadline has passed - entries without a submitted qualifying result will be cancelled, and no new full-marathon entries are now possible.",
+   "eventsNoteEn": "Marathon and 10 km assemble on 21 Mar 2027 at 06:30 (tentative): the marathon at Gwanghwamun Square, the 10 km around Jamsil Sports Complex; marathon time limit 5 hours, 10 km limit 1 hour 30 minutes"
   },
   {
    "sourceKey": "nyc-half-2027",
@@ -6371,7 +6419,9 @@
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
-   ]
+   ],
+   "entryMethodEn": "From 2027, places are allocated by ballot: entrants registered free from 8 to 30 Sep 2026 (individually or in teams of two to six), results emailed from 1 Oct, and drawn runners must pay EUR 169 within 72 hours to confirm; unsuccessful entrants automatically roll into later ballot rounds; charity and corporate routes are also available.",
+   "eventsNoteEn": "Marathon (50th edition)"
   },
   {
    "sourceKey": "brighton-marathon-2027",
@@ -6888,7 +6938,9 @@
     "Choose your category — 30K Challenge / 13K Race / 6K Leisure / 3K Family — by your ability, and complete your details.",
     "Early-bird pricing runs to 15 December 2026; general entry runs from 16 December 2026 to 2 March 2027, until full.",
     "Paying TTRA members entering via the association site get an NT$400 discount; overseas elite runners (meeting the ITRA index standard) may apply by email for a free place."
-   ]
+   ],
+   "entryMethodEn": "Online entry via the E-Better platform; TTRA paid members may enter via the association website (NT$400 discount)",
+   "eventsNoteEn": "11 Apr trail races: 30K Challenge (approx. 1,750 m ascent) / 13K Race / 6K Leisure / 3K Family; orienteering and an 8-person relay also on 10 Apr"
   },
   {
    "sourceKey": "hiroshima-utmb-2027",
@@ -7036,7 +7088,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryMethodEn": "Runners first pre-register free on the official website to receive a personal entry link, then enter first come, first served on the sale day; all 2027 places have sold out - only the free official waiting list or a place transfer via the official platform remains.",
+   "eventsNoteEn": "Marathon, quarter marathon, City Run 4.2K, kids run, walks 5/10/15K"
   },
   {
    "sourceKey": "im-penghu-2027",
@@ -7532,7 +7586,9 @@
     "Official result from a certified marathon meeting your age-group qualifying standard (net / chip time)",
     "The result must be run in the qualifying window that opened on 13 September 2025",
     "Apply through a BAA Athletes Village account during the registration week"
-   ]
+   ],
+   "entryMethodEn": "Runners must first run an age-group qualifying time in a certified marathon, then apply via Athletes' Village during the set registration week; the organiser accepts runners by how far inside the standard they are - it is not first come, first served. Runners who miss the standard may apply for an invitational place through the official charity programme and must meet that charity's fundraising requirement.",
+   "eventsNoteEn": "Marathon (42.195 km)"
   },
   {
    "sourceKey": "hyrox-ottawa-2027",
@@ -7866,7 +7922,9 @@
    "docsListEn": [
     "Good For Age is open to UK residents only — proof of UK residency is required",
     "Official race results from a certified course, run between 1 October 2025 and 30 September 2026 (official results must be submitted for verification; training-app records are not accepted)"
-   ]
+   ],
+   "entryMethodEn": "The public ballot registered free from 24 Apr to 1 May 2026 (one form for UK and overseas), results emailed on 9 Jul, drawn runners to confirm and pay by 16:00 on 31 Jul; other routes include Good For Age, championship entries, charity places and official overseas travel partners - the ballot and time-based routes are now closed.",
+   "eventsNoteEn": "Marathon; in 2027 exceptionally held over two days (24 and 25 Apr), with ballot entrants assigned a day by the organiser, around 100,000 runners across both days"
   },
   {
    "sourceKey": "im-texas-2027",
@@ -9032,7 +9090,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryMethodEn": "Entry via the official website; overseas runners may enter via Run Japan",
+   "eventsNoteEn": "Half marathon (General I / II, wheelchair category)"
   },
   {
    "sourceKey": "ultra-trail-australia-2027",
@@ -11415,7 +11475,9 @@
     "Other categories: watch for entries opening on 2027-02-02"
    ],
    "payNote": "中籤通知自 2027 年 1 月 19 日起陸續發出，中籤者須於收到通知後 72 小時內繳費確認，逾期名額作廢。",
-   "payNoteEn": "Successful applicants are notified from 19 January 2027 and must complete payment within 72 hours of notification, or the place is forfeited."
+   "payNoteEn": "Successful applicants are notified from 19 January 2027 and must complete payment within 72 hours of notification, or the place is forfeited.",
+   "entryMethodEn": "For 2027, marathon, half marathon and the 63.3 km Double places are allocated by ballot for the first time: register free on the official website between 8 Dec 2026 and 8 Jan 2027. Drawn runners are notified from 19 Jan and must pay within 72 hours to confirm; other events such as the 10 km and 5 km have no ballot and open for general entry on 2 Feb 2027.",
+   "eventsNoteEn": "3 Jul 2027: half marathon, 10 km, 5 km, 2 km Junior Dash and wheelchair 10 km/5 km; 4 Jul 2027: ASICS Gold Coast Marathon and wheelchair marathon; plus the Fixx Nutrition Gold Coast Double 63.3 km (half + full marathon)"
   },
   {
    "sourceKey": "granfondo-kazakhstan-2027",
@@ -12771,7 +12833,9 @@
    ],
    "docsListEn": [
     "High Performance Program: proof of a result run on or after 1 July 2025 on a World Athletics certified course (assessed against age-group standards)"
-   ]
+   ],
+   "entryMethodEn": "General entrants joined the ballot free from 29 Sep to 19 Oct 2026; results were notified on 3 Nov with payment automatically charged to drawn runners; guaranteed places are now available via official charities or official travel partners packages.",
+   "eventsNoteEn": "Marathon held on Sunday 29 Aug 2027"
   },
   {
    "sourceKey": "im703-duisburg-2027",
@@ -13933,7 +13997,9 @@
    "docsListEn": [
     "A personal SCC EVENTS account (used for the lottery and fast-runner registration)",
     "Fast runners: an official results certificate or official results link from a 2025 or 2026 certified race (AIMS-certified, USATF-listed or AbbottWMM Age Group World Rankings)"
-   ]
+   ],
+   "entryMethodEn": "Entrants registered for the ballot with an individual SCC EVENTS account from 1 Oct to 12 Nov 2026, choosing individual, team of two to three, or fast-runner categories; the EUR 215 fee is charged only if drawn; unsuccessful entrants may obtain a guaranteed place via official charities or travel agencies.",
+   "eventsNoteEn": "Marathon; plus an inline skating race the day before"
   },
   {
    "sourceKey": "warsaw-marathon-2027",
@@ -14268,7 +14334,9 @@
    "docsListEn": [
     "Time qualifiers: proof of a marathon run between 1 January 2025 and 29 October 2026 on a course certified by USATF, World Athletics or an equivalent body",
     "Packet pick-up is in person only, with a government-issued photo ID"
-   ]
+   ],
+   "entryMethodEn": "Applicants applied on the official website from 8 to 29 Oct 2026; guaranteed places via time qualification, Legacy and series routes, with the rest entering the non-guaranteed ballot; results emailed on 8 Dec, drawn runners to pay by 15 Dec; only charity and official travel-agency places remain.",
+   "eventsNoteEn": "Marathon (49th edition)"
   },
   {
    "sourceKey": "baie-mont-saint-michel-2027",
@@ -14778,7 +14846,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryMethodEn": "General entry opens at 12:00 noon (CET) on 19 Dec 2026 on the official website, first come, first served, no ballot, until full. Le Champion members may enter with priority from 14 to 18 Dec, places limited.",
+   "eventsNoteEn": "Marathon, half marathon, 7.5K, kids run; race weekend 30-31 Oct"
   },
   {
    "sourceKey": "frankfurt-marathon-2027",
@@ -15067,7 +15137,9 @@
    "docsListEn": [
     "Official result from a certified race (net / chip time, run during 2026, meeting your age-group standard)",
     "NYRR-race qualifiers claim their place between 3 and 24 February 2027; qualifiers from other races apply between 3 and 10 February 2027"
-   ]
+   ],
+   "entryMethodEn": "General runners apply for the non-guaranteed entry ballot from 3 to 24 Feb 2027, with the drawing on 3 Mar; NYRR member applicants automatically enter a second member drawing. Holders of guaranteed entry - including 9+1 programme and time qualifiers - must claim their place in the same period.",
+   "eventsNoteEn": "Marathon (56th edition)"
   },
   {
    "sourceKey": "im703-melbourne-2027",
@@ -16033,7 +16105,8 @@
     "url": "https://holication.hk/products/sapporo-marathon-package",
     "contentsZh": "參賽名額（半馬／10K）＋2 晚酒店＋賽事紀念品",
     "contentsEn": "Race entry (half marathon / 10K) + 2 nights' hotel + race souvenir"
-   }
+   },
+   "eventsNoteEn": "Half marathon, 10K"
   },
   {
    "sourceKey": "tottori-marathon-2027",
@@ -16074,7 +16147,8 @@
     "soldOut": true,
     "contentsZh": "全馬參賽名額＋2 晚酒店",
     "contentsEn": "Marathon entry + 2 nights' hotel"
-   }
+   },
+   "eventsNoteEn": "Marathon"
   },
   {
    "sourceKey": "gaomei-wetland-marathon-2027",
@@ -16114,7 +16188,8 @@
     "url": "https://holication.hk/products/gaomei-wetlands-marathon",
     "contentsZh": "參賽名額（全馬／半馬／10K）＋2 晚酒店＋比賽日接駁",
     "contentsEn": "Race entry (marathon / half / 10K) + 2 nights' hotel + race-day shuttle"
-   }
+   },
+   "eventsNoteEn": "Marathon, half marathon, 10K"
   },
   {
    "sourceKey": "gifu-seiryu-half-marathon-2027",
@@ -16154,7 +16229,8 @@
     "url": "https://holication.hk/products/gifu-seiryu-half-marathon",
     "contentsZh": "半馬參賽名額＋2 晚酒店連早餐",
     "contentsEn": "Half marathon entry + 2 nights' hotel with breakfast"
-   }
+   },
+   "eventsNoteEn": "Half marathon"
   },
   {
    "sourceKey": "huangyaguan-great-wall-marathon-2027",
@@ -16195,7 +16271,8 @@
     "contentsZh": "參賽名額（全馬／半馬／8.5K）＋2 晚北京酒店＋比賽日接駁",
     "contentsEn": "Race entry (marathon / half / 8.5K) + 2 nights' Beijing hotel + race-day shuttle",
     "soldOut": true
-   }
+   },
+   "eventsNoteEn": "Marathon, half marathon, 8.5K"
   },
   {
    "sourceKey": "valencia-marathon-2027",
@@ -16235,7 +16312,9 @@
    "lastVerified": "2026-12-16",
    "tbcKind": null,
    "keyRace": true,
-   "feeNoteEn": "€180 payable after a successful ballot (waitlist places €200)"
+   "feeNoteEn": "€180 payable after a successful ballot (waitlist places €200)",
+   "entryMethodEn": "Entry in two phases: 2026 participants may enter with priority from 10 to 14 Dec; all other runners register for the ballot on the official platform from 15 to 21 Dec - registration is free but requires a EUR 5 card pre-authorisation hold. Drawn runners receive a link between 13 and 20 Jan 2027 and must pay within the deadline to confirm; unpaid places go to the waiting list.",
+   "eventsNoteEn": "Marathon"
   },
   {
    "sourceKey": "kanazawa-marathon-2027",
@@ -16275,7 +16354,9 @@
    "lastVerified": "2026-12-16",
    "tbcKind": "unannounced",
    "keyRace": true,
-   "feeNoteEn": "¥14,000 (2026 race fee, for reference)"
+   "feeNoteEn": "¥14,000 (2026 race fee, for reference)",
+   "entryMethodEn": "The 2027 race date and entry arrangements have not yet been announced. The 2026 arrangements are a reference: runners living overseas entered first come, first served via the organiser official English page (1,000 places, no ballot); general runners entered via RUNNET, with a ballot if oversubscribed.",
+   "eventsNoteEn": "Marathon"
   },
   {
    "sourceKey": "kobe-marathon-2027",
@@ -16315,7 +16396,9 @@
    "lastVerified": "2026-12-16",
    "tbcKind": "unannounced",
    "keyRace": true,
-   "feeNoteEn": "Japan domestic ¥18,000 / Overseas ¥24,200 (2026 race fees, for reference)"
+   "feeNoteEn": "Japan domestic ¥18,000 / Overseas ¥24,200 (2026 race fees, for reference)",
+   "entryMethodEn": "The 2027 race date and entry arrangements have not yet been announced. The 2026 arrangements are a reference: runners in Japan entered the ballot via RUNNET; overseas runners entered first come, first served via JTB Sports Station, RUN JAPAN or THAI RUN, with the place confirmed on payment.",
+   "eventsNoteEn": "Marathon"
   },
   {
    "sourceKey": "fukuoka-marathon-2027",
@@ -16355,7 +16438,9 @@
    "lastVerified": "2026-12-16",
    "tbcKind": "unannounced",
    "keyRace": true,
-   "feeNoteEn": "Japan domestic ¥16,000 / Overseas ¥30,000 (2026 race fees, for reference)"
+   "feeNoteEn": "Japan domestic ¥16,000 / Overseas ¥30,000 (2026 race fees, for reference)",
+   "entryMethodEn": "The 2027 race date and entry arrangements have not yet been announced. The 2026 arrangements are a reference: general runners entered the ballot via RUNNET, with a citizen-category priority ballot for Fukuoka City and Itoshima residents; runners living overseas could compete for 500 first-come-first-served places via the English website and RUNNET GLOBAL, and could still join the general ballot after those filled.",
+   "eventsNoteEn": "Marathon"
   },
   {
    "sourceKey": "hokkaido-marathon-2027",
@@ -16395,7 +16480,9 @@
    "lastVerified": "2026-12-16",
    "tbcKind": "unannounced",
    "keyRace": true,
-   "feeNoteEn": "Japan domestic ¥16,500 / Overseas ¥22,000 (2026 race fees, for reference)"
+   "feeNoteEn": "Japan domestic ¥16,500 / Overseas ¥22,000 (2026 race fees, for reference)",
+   "entryMethodEn": "The 2027 race date and entry arrangements have not yet been announced. General entry is first come, first served; runners in Japan enter via the official app or website (free RUNNET membership required); overseas runners enter via Run Japan or designated official travel agencies, 500 overseas places (2026 arrangements).",
+   "eventsNoteEn": "Marathon"
   },
   {
    "sourceKey": "singapore-marathon-2027",
@@ -16435,7 +16522,9 @@
    "lastVerified": "2026-12-16",
    "tbcKind": "unannounced",
    "keyRace": true,
-   "feeNoteEn": "Marathon from S$188 (2026 race fee, for reference)"
+   "feeNoteEn": "Marathon from S$188 (2026 race fee, for reference)",
+   "entryMethodEn": "Enter online on the official website and pay by credit or debit card; first come, first served until full (2026 arrangements).",
+   "eventsNoteEn": "Marathon, half marathon, 10K and more"
   },
   {
    "sourceKey": "melbourne-marathon-2027",
@@ -16474,7 +16563,9 @@
    "qualifyNote": "賽事設成績達標途徑，跑手可於指定資格期內以合資格賽事成績申請馬拉松或半馬拉松參賽資格，另設慈善、旅行套票及Spartan等保證名額途徑。",
    "lastVerified": "2026-12-16",
    "tbcKind": "upcoming",
-   "keyRace": true
+   "keyRace": true,
+   "entryMethodEn": "The main marathon and half marathon places are allocated by official ballot; ballot registration is free with payment card details held, charged automatically if drawn; the 2027 ballot opens in Feb 2027, exact dates not yet announced - the official waiting list can be joined now.",
+   "eventsNoteEn": "Marathon, half marathon and more (marathon festival)"
   },
   {
    "sourceKey": "honolulu-marathon-2027",
@@ -16513,7 +16604,9 @@
    "qualifyNote": null,
    "lastVerified": "2026-12-16",
    "tbcKind": null,
-   "keyRace": true
+   "keyRace": true,
+   "entryMethodEn": "Enter online on the official website by residency category (Hawaii / US mainland and Canada / international), first come, first served, no ballot or qualifying time; online entry for the 2027 race opened on 14 Dec 2026.",
+   "eventsNoteEn": "Marathon, Start to Park 10K"
   }
  ]
 }
