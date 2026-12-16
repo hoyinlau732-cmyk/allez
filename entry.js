@@ -528,7 +528,7 @@ function formPage(lang, key, user) {
     inner = form + formScript(cfg, en);
   }
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + esc(evt) + ' — ' + L('報名', 'Entry') + '</h2><span class="line"></span></div>'
-    + '<p class="sec-sub">' + esc(org) + (dateTxt ? ' · ' + esc(dateTxt) : '') + '</p>' + stepsHtml(en, 0) + inner + '</section>';
+    + '<p class="sec-sub">' + esc(org) + (dateTxt ? ' · ' + esc(dateTxt) : '') + '</p>' + stepsHtml(en, 0) + inner + lookupPanel(en) + '</section>';
   const html = shell.page({
     title: 'ALLEZ — ' + evt + L('報名', ' — Entry'),
     page: 'entry', active: '', lang: en ? 'en' : 'zh', body: body,
@@ -569,6 +569,7 @@ function confirmationPage(lang, key, token) {
   }
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + L('已收到你的報名', 'Entry received') + '</h2><span class="line"></span></div>'
     + '<p class="sec-sub">' + esc(evt) + ' · ' + esc(org) + '</p>' + stepsHtml(en, 2)
+    + '<p style="font-size:13.5px;margin-bottom:10px"><a href="/entry/' + encodeURIComponent(key) + '#lookup" style="color:var(--accent);font-weight:700">' + L('之後查閱處理進度 →', 'Check the handling status later →') + '</a></p>'
     + '<div class="panel"><p style="font-size:15px"><strong>' + L('報名已直接交予主辦方。', 'Your entry has gone directly to the organiser.') + '</strong></p>'
     + '<div class="fgrid" style="margin-top:12px">' + rowsHtml + '</div>'
     + (s.hadFile ? '<p class="p-note" style="margin-top:10px">' + L('你上載的文件會於交付主辦方後 7 天內刪除。', 'Your uploaded file will be deleted within 7 days after delivery to the organiser.') + '</p>' : '')
@@ -798,8 +799,84 @@ function adminDelete(body) {
   return { ok: true };
 }
 
+/* Entrant-side lookup （查閱我的報名）: the confirmation token is the
+   credential — the same secret that opens the confirmation page.
+   Accepts the bare token or the full confirmation link. Returns
+   only that one submission's own delivery state: never the entrant
+   list, never another submission, never organiser data. */
+const LOOKUP_DESC = {
+  pending: ['主辦方尚未查看這份報名。', 'The organiser has not picked this entry up yet.'],
+  viewed: ['主辦方已查看這份報名，處理中。', 'The organiser has viewed this entry and is processing it.'],
+  exported: ['主辦方已匯出這份報名作處理。', 'The organiser has exported this entry for processing.'],
+  ack: ['主辦方已確認收到這份報名，並會直接聯絡你跟進。', 'The organiser has confirmed receipt and will contact you directly.']
+};
+function handleLookup(body, en) {
+  const raw = String((body && body.code) || '').trim();
+  let token = raw;
+  const marker = '/confirmation/';
+  const mi = raw.indexOf(marker);
+  if (mi >= 0) token = raw.slice(mi + marker.length);
+  token = token.split(/[?#/\s]/)[0];
+  if (!token || token.length < 16) return { error: en ? 'Enter the confirmation code from your confirmation page.' : '請輸入確認頁上的確認編號。' };
+  for (const cfg of configsStore.configs) {
+    const key = cfg.key;
+    const sub = findByConfirm(key, token);
+    if (!sub) continue;
+    const state = sub.ackAt ? 'ack' : (sub.exportedAt ? 'exported' : (sub.viewedAt ? 'viewed' : 'pending'));
+    return {
+      ok: true,
+      event: evtName(cfg, en),
+      organiser: orgName(cfg, en),
+      submittedAt: sub.ts || 0,
+      status: statusOf(sub, en),
+      statusDesc: LOOKUP_DESC[state][en ? 1 : 0],
+      category: sub.category || '',
+      quantity: sub.quantity || ''
+    };
+  }
+  return { error: en ? 'No entry matches that code — check the code on your confirmation page and try again.' : '找不到對應的報名 — 請核對確認頁上的編號再試。' };
+}
+function lookupScript(en) {
+  const s = [];
+  s.push('<script>');
+  s.push('var LK_EN = ' + (en ? 'true' : 'false') + ';');
+  s.push('(function () {');
+  s.push('var btn = document.getElementById("lk-btn"); var out = document.getElementById("lk-out"); var inp = document.getElementById("lk-code");');
+  s.push('if (!btn || !out || !inp) return;');
+  s.push('function esc2(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }');
+  s.push('btn.addEventListener("click", function () {');
+  s.push('  var code = inp.value.trim();');
+  s.push('  if (!code) { out.textContent = LK_EN ? "Enter your confirmation code first." : "請先輸入確認編號。"; return; }');
+  s.push('  btn.disabled = true; out.textContent = LK_EN ? "Looking up…" : "查閱中…";');
+  s.push('  fetch("/api/entry-lookup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code }) }).then(function (r) { return r.json(); }).then(function (d) {');
+  s.push('    btn.disabled = false;');
+  s.push('    if (!d || d.error) { out.textContent = (d && d.error) || (LK_EN ? "Lookup failed — please try again." : "查閱失敗，請再試。"); return; }');
+  s.push('    var when = d.submittedAt ? new Date(d.submittedAt).toLocaleString(LK_EN ? "en-GB" : "zh-HK") : "";');
+  s.push('    var h = "<div style=\\"border:1px solid var(--border);border-radius:10px;padding:12px 14px\\"><div style=\\"font-weight:800\\">" + esc2(d.event) + "</div>"');
+  s.push('      + "<div style=\\"margin-top:4px\\">" + (LK_EN ? "Status: " : "狀態：") + "<strong>" + esc2(d.status) + "</strong></div>"');
+  s.push('      + "<div style=\\"color:var(--dim);font-size:13.5px;margin-top:2px\\">" + esc2(d.statusDesc) + "</div>"');
+  s.push('      + (when ? "<div style=\\"color:var(--dim);font-size:13.5px\\">" + (LK_EN ? "Submitted " : "提交時間 ") + esc2(when) + "</div>" : "")');
+  s.push('      + (d.category ? "<div style=\\"color:var(--dim);font-size:13.5px\\">" + (LK_EN ? "Category: " : "組別：") + esc2(d.category) + "</div>" : "")');
+  s.push('      + "</div>";');
+  s.push('    out.innerHTML = h;');
+  s.push('  }).catch(function () { btn.disabled = false; out.textContent = LK_EN ? "Network error — please try again." : "網絡錯誤，請再試。"; });');
+  s.push('});');
+  s.push('})();');
+  s.push('</' + 'script>');
+  return s.join('\n');
+}
+function lookupPanel(en) {
+  const L = (zh, enT) => en ? enT : zh;
+  return '<div class="panel" id="lookup" style="margin-top:14px"><h3 style="margin:0 0 6px;font-size:16px">' + L('查閱我的報名', 'Look up my entry') + '</h3>'
+    + '<p style="font-size:13.5px;color:var(--dim);margin:0 0 10px">' + L('貼上確認頁的完整連結或確認編號，即可查看主辦方的處理進度。', 'Paste the full link or the code from your confirmation page to see how the organiser is handling your entry.') + '</p>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="lk-code" placeholder="' + L('確認編號或確認頁連結', 'Confirmation code or page link') + '" style="flex:1 1 260px">'
+    + '<button type="button" class="btn btn-ink" id="lk-btn">' + L('查閱', 'Look up') + '</button></div>'
+    + '<div id="lk-out" style="margin-top:10px;font-size:14px"></div></div>'
+    + lookupScript(en);
+}
+
 module.exports = {
-  init, formPage, confirmationPage, entrySection, handleSubmit, readMultipart,
+  init, formPage, confirmationPage, entrySection, handleSubmit, readMultipart, handleLookup,
   organiserPage, organiserCsv, organiserFile, organiserAck, organiserHold,
   adminConfigs, adminSaveConfig, adminToken, adminRevoke, adminDelete, getConfig
 };

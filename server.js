@@ -200,6 +200,7 @@ function reminderStagesFor(body, race) {
   return out.length ? out : null;
 }
 const reminderLastPost = new Map();
+const lookupHits = new Map(); // ip -> [ts] for /api/entry-lookup throttling
 function handleReminderPost(body, req) {
   if (body.website) return { ok: true }; // honeypot: silently drop bots
   const email = String(body.email || '').trim().toLowerCase();
@@ -1326,6 +1327,21 @@ const server = http.createServer(async (req, res) => {
       return send(200, admH);
     }
     if (req.method === 'POST' && url.pathname === '/api/reminders') return send(200, handleReminderPost(await readBody(req), req));
+    if (req.method === 'POST' && url.pathname === '/api/entry-lookup') {
+      // Entrant-side status lookup by confirmation code. The token is
+      // a 48-char secret, but throttle anyway so the endpoint cannot
+      // be used to probe: 12 attempts per IP per 10 minutes.
+      const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+      const nowTs = Date.now();
+      const rec = lookupHits.get(ip) || [];
+      const fresh = rec.filter(t => nowTs - t < 600000);
+      if (fresh.length >= 12) return send(429, { error: reqLangVal === 'en' ? 'Too many lookups — please wait a few minutes.' : '查閱次數過多，請稍等幾分鐘再試。' });
+      fresh.push(nowTs); lookupHits.set(ip, fresh);
+      const r = entryMod.handleLookup(await readBody(req), reqLangVal === 'en');
+      if (r.error) return send(200, { error: r.error });
+      bump('event', 'entry_lookup');
+      return send(200, r);
+    }
     // --- member accounts (all optional; guests are never gated) ---
     if (req.method === 'POST' && url.pathname === '/api/auth/register') {
       const rr = handleRegister(await readBody(req), req);

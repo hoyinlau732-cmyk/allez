@@ -518,6 +518,14 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .rv-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 10px; background: var(--border); }
   .rv-bar .pos { background: #1d7a3a; } .rv-bar .mid { background: #c9cdd2; } .rv-bar .neg { background: #d92323; }
   .rv-bar-cap { font-size: 12.5px; color: var(--dim); margin-top: 5px; }
+  .cmp-pick { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--ink2); cursor: pointer; flex: none; }
+  .cmp-pick input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+  .cmp-wrap { overflow-x: auto; margin-top: 8px; }
+  .cmp-table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  .cmp-table th, .cmp-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  .cmp-table th { background: var(--surface2); font-weight: 800; }
+  .cmp-table td.k { font-weight: 700; color: var(--ink2); white-space: nowrap; background: var(--surface); }
+  .cmp-line { font-size: 13.5px; margin-top: 6px; }
   .cal-chip { display: block; font-size: 10px; line-height: 1.3; border-radius: 4px; padding: 1px 4px; margin-top: 3px; background: var(--surface-alt); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cal-chip.ent { background: var(--ok); color: #fff; font-weight: 800; }
   .cal-chip.want { background: transparent; border: 1.5px solid var(--ok-text); color: var(--ok-text); font-weight: 800; padding: 0 3px; }
@@ -1853,6 +1861,54 @@ function buildIcs() {
   lines.push('END:VCALENDAR');
   return lines.join(String.fromCharCode(13) + NL);
 }
+/* ---------- /my compare: 2-3 list races side by side ----------
+   Facts only: every cell and every editorial line is computed from
+   stored, verified fields of the compared races themselves. */
+var CMP = {};
+try { (JSON.parse(localStorage.getItem('allez-compare') || '[]')).forEach(function (k) { CMP[k] = 1; }); } catch (e) {}
+function cmpSave() { try { localStorage.setItem('allez-compare', JSON.stringify(Object.keys(CMP))); } catch (e) {} }
+function cmpPickHtml(key) {
+  return '<label class="cmp-pick"><input type="checkbox" data-cmp="' + esc(key) + '"' + (CMP[key] ? ' checked' : '') + '> ' + (EN ? 'Compare' : '對照') + '</label>';
+}
+function cmpSectionHtml(listKeys) {
+  var sel = listKeys.filter(function (k) { return CMP[k] && RACE_BY_KEY[k]; });
+  var h = '<div class="mine-gt" style="margin-top:16px">' + (EN ? 'Compare races' : '賽事對照') + '</div>';
+  if (sel.length < 2) {
+    h += '<p style="font-size:13.5px;color:var(--dim)">' + (EN ? 'Tick “Compare” on two or three races in your list to see them side by side.' : '在清單內勾選兩至三場賽事的「對照」，即可並排比較。') + '</p>';
+    return h;
+  }
+  var rs = sel.map(function (k) { return RACE_BY_KEY[k]; });
+  function dlOf(r) { return r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null); }
+  function methodLbl(r) { var m = entryMethodKind(r); return m === 'lottery' ? (EN ? 'Ballot' : '抽籤') : (m === 'fcfs' ? (EN ? 'First come, first served' : '先到先得') : (EN && r.entryMethodEn ? r.entryMethodEn : (r.entryMethod || (EN ? 'To be confirmed' : '待確認')))); }
+  function feeCell(r) { var t = feeText(r); if (!t) return EN ? 'To be confirmed' : '待確認'; var fh = feeHkdOf(r); var cur = feeHkd(r); if (fh && cur && cur[1] !== 'HKD') t += (EN ? ' (≈ HK$' : '（約 HK$') + Math.round(fh) + (EN ? ')' : '）'); return esc(t); }
+  function reqCell(r) {
+    if (QUAL_STD[r.sourceKey]) return esc((EN ? QUAL_STD[r.sourceKey].en : QUAL_STD[r.sourceKey].zh) + (EN ? ' qualifying standard applies' : '設達標門檻'));
+    if (ELIG_FLAT[r.sourceKey]) return esc(EN ? ELIG_FLAT[r.sourceKey].en : ELIG_FLAT[r.sourceKey].zh);
+    if (r.qualifyNote) return esc(r.qualifyNote);
+    var docs = EN ? (r.docsListEn || r.docsList) : r.docsList;
+    if (docs && docs.length) return EN ? 'Documents required — see the race page' : '需備文件（見賽事頁）';
+    return EN ? 'No verified requirement on record' : '未有已核實資格要求記錄';
+  }
+  function rowOf(label, fn) { return '<tr><td class="k">' + label + '</td>' + rs.map(function (r) { return '<td>' + fn(r) + '</td>'; }).join('') + '</tr>'; }
+  h += '<div class="cmp-wrap"><table class="cmp-table"><tr><th></th>' + rs.map(function (r) { return '<th><a href="/race/' + esc(r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></th>'; }).join('') + '</tr>'
+    + rowOf(EN ? 'Date' : '日期', function (r) { return r.startDate ? fmtMDW(r.startDate) : (EN ? 'To be confirmed' : '待確認'); })
+    + rowOf(EN ? 'How to enter' : '報名方式', function (r) { return esc(methodLbl(r)); })
+    + rowOf(EN ? 'Deadline' : '截止', function (r) { var d = dlOf(r); return d ? fmtMDW(d) : (EN ? 'To be announced' : '待公布'); })
+    + rowOf(EN ? 'Fee' : '費用', feeCell)
+    + rowOf(EN ? 'Requirements' : '資格要求', reqCell)
+    + rowOf(EN ? 'Last verified' : '最後核實', function (r) { var v = r.lastVerified || r.verifiedAt; return v ? esc(String(v).slice(0, 10)) : (EN ? 'Pending verification' : '待核實'); })
+    + '</table></div>';
+  // editorial lines — computed facts only
+  var lines = [];
+  var withDl = rs.filter(function (r) { return dlOf(r); });
+  if (withDl.length >= 2) { withDl.sort(function (a, b) { return dlOf(a) < dlOf(b) ? -1 : 1; }); lines.push((EN ? 'Earliest deadline: ' : '截止最早：') + dispName(withDl[0]) + '（' + fmtMDW(dlOf(withDl[0])) + '）'); }
+  var withFee = rs.map(function (r) { return { r: r, f: feeHkdOf(r) }; }).filter(function (x) { return x.f; });
+  if (withFee.length >= 2) { withFee.sort(function (a, b) { return a.f - b.f; }); lines.push((EN ? 'Lowest fee: ' : '費用最低：') + dispName(withFee[0].r) + (EN ? ' (≈ HK$' : '（約 HK$') + Math.round(withFee[0].f) + (EN ? ')' : '）')); }
+  var kinds = {}; rs.forEach(function (r) { kinds[entryMethodKind(r)] = 1; });
+  if (kinds.lottery && kinds.fcfs) lines.push(EN ? 'Entry methods differ: ballot vs first come, first served — check each race’s dates.' : '報名方式不同：有抽籤亦有先到先得，留意各自日期。');
+  if (lines.length) h += lines.map(function (t) { return '<div class="cmp-line">· ' + esc(t) + '</div>'; }).join('');
+  return h;
+}
 function renderMine() {
   var sec = document.getElementById('sec-mine');
   var body = document.getElementById('mine-body');
@@ -1882,7 +1938,7 @@ function renderMine() {
       var dd = daysToDate(r.startDate);
       var big = dd === null ? '日期待核實' : (dd > 0 ? dd + '<small> 日後</small>' : (dd === 0 ? '今日' : '已完賽'));
       var tag = list[r.sourceKey].tag || '';
-      var row = '<div class="mine-item"><div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (r.venue ? ' · ' + esc(dispVenue(r)) : '') + '</div></div>'
+      var row = '<div class="mine-item">' + cmpPickHtml(r.sourceKey) + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (r.venue ? ' · ' + esc(dispVenue(r)) : '') + '</div></div>'
         + '<select class="tagselect" data-tagfor="' + esc(r.sourceKey) + '"><option value="">未分級</option><option value="A"' + (tag === 'A' ? ' selected' : '') + '>A 賽事（主目標）</option><option value="B"' + (tag === 'B' ? ' selected' : '') + '>B 賽事</option><option value="C"' + (tag === 'C' ? ' selected' : '') + '>C 賽事</option></select>'
         + '<div class="mine-days fd">' + big + '</div>';
       if (dd !== null && dd < 0) row += '<button class="btn btn-ink" data-gocmt="' + esc(r.sourceKey) + '">留一句</button>';
@@ -1891,7 +1947,7 @@ function renderMine() {
   }
   if (want.length) {
     h += '<div class="mine-gt" style="margin-top:16px">想報名</div>' + want.map(function (r) {
-      return '<div class="mine-item"><div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + '</div></div>'
+      return '<div class="mine-item">' + cmpPickHtml(r.sourceKey) + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + '</div></div>'
         + '<button class="btn btn-line" data-toentered="' + esc(r.sourceKey) + '">轉做已報名</button>'
         + '<button class="btn btn-line" data-unlist="' + esc(r.sourceKey) + '">移除</button></div>';
     }).join('');
@@ -1925,6 +1981,7 @@ function renderMine() {
   // exports were removed so importing two files can never double-book.
   if (entered.length || want.length) {
     h += '<div style="margin-top:12px"><a class="btn btn-ink" id="season-ics" href="#" style="text-decoration:none">' + (EN ? 'Export season calendar (.ics)' : '匯出賽季曆（.ics）') + '</a></div>';
+    h += cmpSectionHtml(keys);
   }
   if (hasProf && !entered.length && !want.length) {
     h += '<p style="font-size:14px">個人檔案已記錄。<a href="/match" style="color:var(--accent);font-weight:700">去個人篩選重新選擇 →</a></p>';
@@ -1940,6 +1997,15 @@ function renderMine() {
   for (var uk = 0; uk < un.length; uk++) un[uk].onclick = function () { setListState(this.getAttribute('data-unlist'), null); renderMine(); render(false); };
   var gc = body.querySelectorAll('[data-gocmt]');
   for (var gi = 0; gi < gc.length; gi++) gc[gi].onclick = function () { gotoComment(this.getAttribute('data-gocmt')); };
+  var cbs = body.querySelectorAll('[data-cmp]');
+  for (var ci = 0; ci < cbs.length; ci++) cbs[ci].onchange = function () {
+    var k = this.getAttribute('data-cmp');
+    if (this.checked) {
+      if (Object.keys(CMP).length >= 3) { this.checked = false; return; }
+      CMP[k] = 1;
+    } else delete CMP[k];
+    cmpSave(); renderMine();
+  };
 }
 function gotoComment(key) {
   // Reviews live on the race detail page now (list cards are slim).
