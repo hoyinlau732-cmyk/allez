@@ -34,7 +34,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
   <div class="wrap hero-in">
     <div class="hero-top">
       <div>
-        <div class="wordmark fd">ALLEZ<span class="dot">.</span></div>
+        <div class="wordmark fd">ALLEZ<span class="dot">.</span><span class="beta-badge">Beta</span></div>
         <div class="subtitle">這一頁說明我們的資料從哪裡來、如何覆核，以及出錯時會如何處理。</div>
       </div>
     </div>
@@ -64,6 +64,26 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
     <div class="sec-head"><span class="sec-no fd">✎</span><h2>更正記錄</h2><span class="line"></span></div>
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 阿姆斯特丹馬拉松：報名狀態更正</div>
+        <div class="meta" style="white-space:normal">阿姆斯特丹馬拉松 2027 早前顯示為「接受報名」。按大會官方公布，一般報名於 2026 年 12 月 19 日才開始（主辦機構會員可提前優先報名），我們已更正為「尚未開報」，並標明開報日期。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 華倫西亞馬拉松：新增賽事</div>
+        <div class="meta" style="white-space:normal">華倫西亞馬拉松早前未有收錄。2027 年賽事的抽籤已於 2026 年 12 月 15 日開始，12 月 21 日截止，我們已即時補上賽事及抽籤日期。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 首爾馬拉松：報名狀態更正</div>
+        <div class="meta" style="white-space:normal">首爾馬拉松 2027 早前顯示為「待公佈」。按官方公布，本地名額已售罄，全馬成績提交期限亦已於 2026 年 11 月 30 日屆滿，我們已更正為「已截止」。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 黃金海岸馬拉松：抽籤資料更正</div>
+        <div class="meta" style="white-space:normal">黃金海岸馬拉松 2027 改以抽籤分配全馬、半馬及 63.3 公里名額，抽籤期為 2026 年 12 月 8 日至 2027 年 1 月 8 日。我們早前未有標明抽籤安排，現已補上抽籤日期與結果公布日期。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 報名狀態標示更新</div>
+        <div class="meta" style="white-space:normal">全站的報名狀態標示已更新：抽籤進行中的賽事標明「抽籤中」，截止日期會註明是抽籤截止還是報名截止；早前籠統的「待公佈」已分拆為「官方未公布」（大會尚未公布）與「待核實」（我們尚未核實），重點賽事亦加上最後核實日期。</div></div>
+      </div></div>
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 14 日 — 高雄馬拉松：比賽日期更正</div>
         <div class="meta" style="white-space:normal">富邦人壽高雄馬拉松 2027 早前將比賽日期寫成 1 月 9 日。按大會官方章程，1 月 9 日只有休閒組，全程及半程馬拉松於 1 月 10 日舉行，我們已更正。</div></div>
@@ -104,6 +124,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
       <div>
         <div class="wm fd">ALLEZ<span style="color:var(--accent)">.</span></div>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽日曆。</div>
+        <div style="color:var(--dim);font-size:13px;margin-top:6px">Beta 版 — 賽事資料持續核實更新中</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)"><a href="/" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">← 返回首頁</a></div>
       </div>
       <div class="src">本站資料由人手核對與整理，只供參考之用。排名與賽事資料引述自各官方及公開來源，版權屬原站所有，我們只做整理與連結，並不是官方來源。© 2026 ALLEZ。</div>
@@ -162,6 +183,22 @@ const TRUST_EN_SUBS = [
   ['香港長跑百傑排名改為連結原站', 'Hong Kong Top 100 rankings changed to a link to the original site'],
   ['我們原本將民間整理者馮顯峰的「香港長跑百傑」名單全文刊登在本站。經與原作者溝通之後，我們已將整份名單移除，改為只提供連結去原作者的網站 hktop100.run；名單與成績以原站為準。多謝原作者提醒，亦多謝他多年來義務整理這份名單。',
    'We originally published the full "Hong Kong Long-Distance Top 100" list, compiled by 馮顯峰, on this site. After speaking with the author, we have removed the full list and now link only to the author\'s site, hktop100.run; the list and results there prevail. Thanks to the author for the reminder, and for maintaining the list voluntarily over the years.'],
+  ['2026 年 12 月 16 日 — 阿姆斯特丹馬拉松：報名狀態更正', '16 December 2026 — Amsterdam Marathon: entry status corrected'],
+  ['阿姆斯特丹馬拉松 2027 早前顯示為「接受報名」。按大會官方公布，一般報名於 2026 年 12 月 19 日才開始（主辦機構會員可提前優先報名），我們已更正為「尚未開報」，並標明開報日期。',
+   'The Amsterdam Marathon 2027 was shown as "entries open". Under the organiser\'s announcement, general entry opens on 19 December 2026 (members of the organising club could enter earlier). Corrected to "not yet open", with the opening date shown.'],
+  ['2026 年 12 月 16 日 — 華倫西亞馬拉松：新增賽事', '16 December 2026 — Valencia Marathon: race added'],
+  ['華倫西亞馬拉松早前未有收錄。2027 年賽事的抽籤已於 2026 年 12 月 15 日開始，12 月 21 日截止，我們已即時補上賽事及抽籤日期。',
+   'The Valencia Marathon was missing from the site. The ballot for the 2027 race opened on 15 December 2026 and closes on 21 December; the race and its ballot dates have been added.'],
+  ['2026 年 12 月 16 日 — 首爾馬拉松：報名狀態更正', '16 December 2026 — Seoul Marathon: entry status corrected'],
+  ['首爾馬拉松 2027 早前顯示為「待公佈」。按官方公布，本地名額已售罄，全馬成績提交期限亦已於 2026 年 11 月 30 日屆滿，我們已更正為「已截止」。',
+   'The Seoul Marathon 2027 was shown as "to be announced". Under the official announcement, domestic places had sold out and the marathon record-submission deadline passed on 30 November 2026. Corrected to "closed".'],
+  ['2026 年 12 月 16 日 — 黃金海岸馬拉松：抽籤資料更正', '16 December 2026 — Gold Coast Marathon: ballot details corrected'],
+  ['黃金海岸馬拉松 2027 改以抽籤分配全馬、半馬及 63.3 公里名額，抽籤期為 2026 年 12 月 8 日至 2027 年 1 月 8 日。我們早前未有標明抽籤安排，現已補上抽籤日期與結果公布日期。',
+   'The Gold Coast Marathon 2027 allocates marathon, half marathon and 63.3 km places by ballot, open from 8 December 2026 to 8 January 2027. The ballot arrangement was not marked before; the ballot dates and results date have been added.'],
+  ['2026 年 12 月 16 日 — 報名狀態標示更新', '16 December 2026 — Entry status labels updated'],
+  ['全站的報名狀態標示已更新：抽籤進行中的賽事標明「抽籤中」，截止日期會註明是抽籤截止還是報名截止；早前籠統的「待公佈」已分拆為「官方未公布」（大會尚未公布）與「待核實」（我們尚未核實），重點賽事亦加上最後核實日期。',
+   'Entry status labels across the site have been updated: races with a live ballot are marked "ballot open", and deadlines now say whether they are ballot or entry deadlines. The old catch-all "to be announced" has been split into "not yet announced" (the organiser has not announced it) and "to be confirmed" (we have not verified it yet), and key races now show a last-verified date.'],
+  ['Beta 版 — 賽事資料持續核實更新中', 'Beta — race data is being verified and updated continuously'],
   ['全世界比賽日曆。', 'A race calendar for the world.'],
   ['本站資料由人手核對與整理，只供參考之用。排名與賽事資料引述自各官方及公開來源，版權屬原站所有，我們只做整理與連結，並不是官方來源。© 2026 ALLEZ。',
    'Data on this site is checked and compiled by hand, for reference only. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.']

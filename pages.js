@@ -38,7 +38,7 @@ const HERO = `<header class="hero">
   <div class="wrap hero-in">
     <div class="hero-top">
       <div>
-        <div class="wordmark fd">ALLEZ<span class="dot">.</span></div>
+        <div class="wordmark fd">ALLEZ<span class="dot">.</span><span class="beta-badge">Beta</span></div>
         <div class="subtitle">跑步・田徑・游泳・單車・三鐵・HYROX・球類・休閒跑</div>
       </div>
       <div class="hero-stats">
@@ -50,13 +50,13 @@ const HERO = `<header class="hero">
     <div class="doors">
       <a class="door" href="/beginner" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">未跑過都不用怕，慢慢來。</div><span class="go">由這裡開始 →</span></a>
       <a class="door" href="/races" data-door="regular"><div class="dt">已在跑步，幫我選一場</div><div class="ds">精選已排好，點按即可選擇。</div><span class="go">看精選賽事 →</span></a>
-      <a class="door" href="/rankings" data-door="elite"><div class="dt">我追成績</div><div class="ds">各場達標線，點按即可計算。</div><span class="go">去達標計數機 →</span></a>
+      <a class="door" href="/races?dist=full" data-door="overseas"><div class="dt">想跑海外馬</div><div class="ds">熱門海外賽事：抽籤、開報、截止，一眼看清。</div><span class="go">看海外賽事 →</span></a>
     </div>
     <nav class="hero-nav">
       <a href="/races">賽事日曆</a>
       <a href="/deadlines">截止倒數</a>
       <a href="/match">個人篩選</a>
-      <a href="/rankings" class="hn-hot">達標計數機<span class="hn-new">新</span></a>
+      <a href="/rankings">達標計數機</a>
     </nav>
   </div>
 </header>`;
@@ -125,7 +125,7 @@ const TOOLBAR = `  <div class="toolbar" id="toolbar">
       <span class="tb-label">報名</span>
       <button class="chip on" data-status="">全部</button>
       <button class="chip" data-status="open">報名中</button>
-      <button class="chip" data-status="tbc">即將開始・待公佈</button>
+      <button class="chip" data-status="tbc">尚未開報・未公布</button>
       <button class="chip" data-status="closed">已截止</button>
       <button class="toggle on" id="tg-hideclosed">隱藏已截止</button>
     </div>
@@ -331,6 +331,49 @@ const HUB_CD = `  <section class="sec" id="sec-hub-cd" style="margin-top:26px">
     <div class="cd-list" id="hub-cd-list"></div>
   </section>
 `;
+const HUB_KEY = `  <section class="sec" id="sec-hub-key" style="margin-top:26px">
+    <div class="sec-head"><h2>重點海外賽事</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">看全部 →</a></div>
+    <p class="sec-sub">香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期，全部經核實。</p>
+    <div class="cd-list" id="hub-key-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
+  </section>
+`;
+// Finder option lists are built from the data itself: months and
+// destinations that overseas races actually run in.
+let FIND_MONTHS = '', FIND_REGIONS = '', FIND_MONTHS_EN = '', FIND_REGIONS_EN = '';
+try {
+  const _fd = JSON.parse(fs.readFileSync(path.join(__dirname, 'races.json'), 'utf8'));
+  const _fm = {}, _fr = {};
+  _fd.races.forEach(function (r) {
+    if (!r.startDate || r.region === 'hong_kong') return;
+    _fm[r.startDate.slice(0, 7)] = 1;
+    if (r.region) _fr[r.region] = (_fr[r.region] || 0) + 1;
+  });
+  const _fmk = Object.keys(_fm).filter(function (m) { return m >= '2026-12'; }).sort().slice(0, 14);
+  FIND_MONTHS = _fmk.map(function (m) { const p = m.split('-'); return '<option value="' + m + '">' + p[0] + ' 年 ' + Number(p[1]) + ' 月</option>'; }).join('');
+  FIND_MONTHS_EN = _fmk.map(function (m) { const p = m.split('-'); const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return '<option value="' + m + '">' + MON[Number(p[1]) - 1] + ' ' + p[0] + '</option>'; }).join('');
+  const _frk = Object.keys(_fr).sort(function (a, b) { return _fr[b] - _fr[a]; });
+  FIND_REGIONS = _frk.map(function (c) { return '<option value="' + c + '">' + (REGION_ZH[c] || c) + '</option>'; }).join('');
+  FIND_REGIONS_EN = _frk.map(function (c) { return '<option value="' + c + '">' + (REGION_EN[c] || c) + '</option>'; }).join('');
+} catch (e) { FIND_MONTHS = ''; FIND_REGIONS = ''; FIND_MONTHS_EN = ''; FIND_REGIONS_EN = ''; }
+function hubFind(lang) {
+  const en = lang === 'en';
+  return `  <section class="sec" id="sec-hub-find">
+    <div class="sec-head"><h2>搵海外賽事</h2><span class="line"></span></div>
+    <p class="sec-sub">用月份、目的地與距離，找你想跑的一場。</p>
+    <div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div class="fitem" style="flex:1 1 140px;margin:0"><label>月份</label><select id="finder-month"><option value="">不限月份</option>${en ? FIND_MONTHS_EN : FIND_MONTHS}</select></div>
+      <div class="fitem" style="flex:1 1 140px;margin:0"><label>目的地</label><select id="finder-region"><option value="">不限目的地</option>${en ? FIND_REGIONS_EN : FIND_REGIONS}</select></div>
+      <div class="fitem" style="flex:1 1 140px;margin:0"><label>距離</label><select id="finder-dist"><option value="">不限距離</option><option value="full">全馬</option><option value="half">半馬</option><option value="10k">10K</option><option value="short">短途・歡樂跑</option><option value="ultra">超馬・越野</option></select></div>
+      <button class="btn btn-red" id="finder-go" type="button">搜尋賽事</button>
+    </div>
+  </section>
+`;
+}
+const HUB_FIND = hubFind('zh');
+const HUB_TOP100 = `  <section class="sec" id="sec-hub-top100">
+    <p class="p-note">香港長跑百傑榜由馮顯峰義務整理，本站只提供連結：<a href="https://hktop100.run" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">hktop100.run ↗</a></p>
+  </section>
+`;
 const HUB_TILES = `  <section class="sec" id="sec-hub-tiles">
     <div class="sec-head"><h2>按類型找</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">看全部 →</a></div>
     <div class="tiles">
@@ -394,13 +437,31 @@ const PAGES_EN_SUBS = [
   ["<div class=\"dt\">已在跑步，幫我選一場</div>", "<div class=\"dt\">Already running? Find your race</div>"],
   ["精選已排好，點按即可選擇。", "Picks are ready — tap to choose."],
   ["看精選賽事 →", "See featured races →"],
-  ["<div class=\"dt\">我追成績</div>", "<div class=\"dt\">Chasing times</div>"],
+  ["<div class=\"dt\">想跑海外馬</div>", "<div class=\"dt\">Race overseas</div>"],
+  ["熱門海外賽事：抽籤、開報、截止，一眼看清。", "Top overseas races — ballots, opening dates and deadlines at a glance."],
+  ["看海外賽事 →", "See overseas races →"],
+  ["<h2>重點海外賽事</h2>", "<h2>Key overseas races</h2>"],
+  ["香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期，全部經核實。", "The overseas marathons Hong Kong runners enter most — ballot, opening and deadline dates, all verified."],
+  ["<h2>搵海外賽事</h2>", "<h2>Find an overseas race</h2>"],
+  ["用月份、目的地與距離，找你想跑的一場。", "Find your race by month, destination and distance."],
+  ["<label>月份</label>", "<label>Month</label>"],
+  ["<label>目的地</label>", "<label>Destination</label>"],
+  ["<label>距離</label>", "<label>Distance</label>"],
+  ["不限月份", "Any month"],
+  ["不限目的地", "Any destination"],
+  ["不限距離", "Any distance"],
+  ["<option value=\"full\">全馬</option>", "<option value=\"full\">Marathon</option>"],
+  ["<option value=\"half\">半馬</option>", "<option value=\"half\">Half marathon</option>"],
+  ["<option value=\"short\">短途・歡樂跑</option>", "<option value=\"short\">Short · fun run</option>"],
+  ["<option value=\"ultra\">超馬・越野</option>", "<option value=\"ultra\">Ultra · trail</option>"],
+  ["搜尋賽事", "Search races"],
+  ["香港長跑百傑榜由馮顯峰義務整理，本站只提供連結：", "Hong Kong's all-time Top 100 rankings are compiled voluntarily by Fung Hin-fung; this site only links to them: "],
   ["各場達標線，點按即可計算。", "Qualifying standards — work out your gap."],
   ["去達標計數機 →", "Open the standards calculator →"],
   [">賽事日曆</a>", ">Race calendar</a>"],
   [">截止倒數</a>", ">Deadline countdown</a>"],
   [">個人篩選</a>", ">Race Finder</a>"],
-  ["達標計數機<span class=\"hn-new\">新</span>", "Standards Calculator<span class=\"hn-new\">New</span>"],
+  ["<a href=\"/rankings\">達標計數機</a>", "<a href=\"/rankings\">Standards Calculator</a>"],
   // my races strip
   ["<h2>我的比賽</h2>", "<h2>My races</h2>"],
   ["已報名的幫你倒數；完賽後回來留後感。", "Countdowns for races you entered; come back after race day to leave a review."],
@@ -447,7 +508,7 @@ const PAGES_EN_SUBS = [
   ["<span class=\"tb-label\">報名</span>", "<span class=\"tb-label\">Entry status</span>"],
   [">全部</button>", ">All</button>"],
   [">報名中</button>", ">Entries open</button>"],
-  [">即將開始・待公佈</button>", ">Opening soon · TBA</button>"],
+  [">尚未開報・未公布</button>", ">Not yet open · Unconfirmed</button>"],
   [">已截止</button>", ">Closed</button>"],
   [">隱藏已截止</button>", ">Hide closed</button>"],
   [">只看休閒跑</button>", ">Leisure runs only</button>"],
@@ -642,7 +703,7 @@ function build(name, lang) {
   const ck = name + ':' + lang;
   if (_cache[ck]) return _cache[ck];
   let out;
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: '', lang: lang, hero: T(HERO, lang), body: T(SEC_MINE + HUB_CD + HUB_PACKAGES + HUB_RACES + HUB_SCHKM + HUB_TILES + HUB_LEAGUES + hubRegions(lang), lang) });
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: '', lang: lang, hero: T(HERO, lang), body: T(SEC_MINE + HUB_KEY + hubFind(lang) + HUB_CD + HUB_PACKAGES + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang) + HUB_TOP100, lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });
