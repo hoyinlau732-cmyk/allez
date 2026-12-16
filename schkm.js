@@ -141,7 +141,7 @@ ${COURSE_SECTION}
   </section>
 
   <section class="sec" id="sec-schkm-remind">
-    <div class="sec-head"><h2>下屆提醒登記</h2><span class="line"></span></div>
+    <div class="sec-head"><h2>下屆提提你</h2><span class="line"></span></div>
     <p class="sec-sub">2027 屆公眾抽籤已於 ${esc(dlLine)} 截止。電郵提醒功能準備中，推出後會在下屆報名截止前 7 日及 1 日發出提醒；現可先登記電郵。</p>
     <div id="schkm-remind"></div>
   </section>
@@ -201,7 +201,7 @@ const SCHKM_EN_SUBS = [
   ['<h2>留言</h2>', '<h2>Comments</h2>'],
   ['跑過渣馬的，留下一句兩句：最辛苦是哪一段、水站如何、明年會否再跑。未跑過的，先看別人怎麼說，再決定下屆是否報名。',
    'A line or two from runners who have run SCHKM: the toughest stretch, the water stations, whether they would run it again. Not run it yet? Read these first.</p><p class="sec-sub">Comments are written by local runners in Chinese.'],
-  ['<h2>下屆提醒登記</h2>', '<h2>Next edition — reminder sign-up</h2>'],
+  ['<h2>下屆提提你</h2>', '<h2>Next edition reminders</h2>'],
   ['<h2>其他大賽</h2>', '<h2>More big races</h2>'],
   ['箱根駅伝 2027 形勢', 'Hakone Ekiden 2027 — form guide'],
   ['2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。', '2–3 January 2027 — team strength table and full entry lists with PBs.'],
