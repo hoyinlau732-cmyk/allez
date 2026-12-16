@@ -771,7 +771,11 @@ function sitemapXml() {
 function raceLanding(r, lang) {
   const shell = require('./shell');
   const en = lang === 'en';
-  const name = en ? (r.nameEn || r.nameZh || '') : (r.nameZh || r.nameEn || '');
+  let name = en ? (r.nameEn || r.nameZh || '') : (r.nameZh || r.nameEn || '');
+  // Same-name editions (e.g. Honolulu 2026 vs 2027) carry their year in
+  // the title so the two can never be mistaken for one another.
+  const yr = r.startDate ? String(r.startDate).slice(0, 4) : '';
+  if (yr && name.indexOf(yr) < 0 && PUBLIC_RACES.some(o => o.sourceKey !== r.sourceKey && (o.nameZh === r.nameZh || (o.nameEn && r.nameEn && o.nameEn === r.nameEn)))) name += ' ' + yr;
   const ogImg = 'https://allez-kc43.onrender.com/og/race/' + encodeURIComponent(r.sourceKey) + '.svg';
   const dateTbcTxt = (r.tbcKind === 'unannounced' || r.lastVerified) ? (en ? 'Date: not yet announced' : '日期：官方未公布') : (en ? 'Date: to be confirmed' : '日期：待核實');
   const dateTxt = en ? (r.startDate || dateTbcTxt) : (r.dateLabel || r.startDate || dateTbcTxt);
@@ -1030,6 +1034,23 @@ const server = http.createServer(async (req, res) => {
   }
   const langCookie = (langParam === 'en' || langParam === 'zh')
     ? 'allez_lang=' + langParam + '; Path=/; Max-Age=31536000; SameSite=Lax' : null;
+  // Branded error page for page routes: a bare JSON error (or worse, the
+  // host's bare 502) leaves a visitor with no way back. API routes keep
+  // JSON errors; pages always get the wordmark and a way home.
+  const errorPage = (lang, code) => {
+    const en = lang === 'en';
+    const msg = code === 404
+      ? (en ? 'This page does not exist, or the race has been moved.' : '這一頁不存在，或者賽事已經搬移。')
+      : (en ? 'Something went wrong on our side — please try again in a moment.' : '我們這邊出了問題 — 請稍後再試。');
+    return '<!DOCTYPE html><html lang="' + (en ? 'en' : 'zh-Hant') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALLEZ — ' + code + '</title></head>'
+      + '<body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,\'PingFang HK\',\'Microsoft JhengHei\',sans-serif;background:#f2f4f0;color:#1c1e1a">'
+      + '<div style="max-width:640px;margin:0 auto;padding:64px 20px;text-align:center">'
+      + '<div style="font-size:34px;font-weight:900;letter-spacing:1px">ALLEZ<span style="color:#d92323">.</span></div>'
+      + '<div style="font-size:52px;font-weight:900;margin-top:26px">' + code + '</div>'
+      + '<p style="font-size:15px;color:#555;margin-top:10px">' + msg + '</p>'
+      + '<p style="margin-top:24px"><a href="/" style="display:inline-block;background:#d92323;color:#fff;text-decoration:none;font-weight:700;padding:11px 26px;border-radius:8px">' + (en ? 'Back to home' : '返回主頁') + '</a></p>'
+      + '</div></body></html>';
+  };
   const send = (code, obj, type) => {
     const body = Buffer.isBuffer(obj) ? obj : (type && typeof obj === 'string') ? obj : JSON.stringify(obj);
     const headers = { 'Content-Type': type || 'application/json; charset=utf-8' };
@@ -1165,7 +1186,7 @@ const server = http.createServer(async (req, res) => {
         // Shelved-sport race (see VISIBLE_SPORTS): same treatment as
         // /leagues — redirect home; the entry stays in races.json.
         if (byKey.has(raceKey)) { res.writeHead(302, { 'Location': '/' }); return res.end(); }
-        return send(404, { error: 'not found' });
+        return send(404, errorPage(reqLangVal, 404), 'text/html; charset=utf-8');
       }
       bump('page');
       return send(200, raceLanding(r1, reqLangVal), 'text/html; charset=utf-8');
@@ -1356,10 +1377,19 @@ const server = http.createServer(async (req, res) => {
         return send(200, fs.readFileSync(file), MIME[path.extname(file)] || 'application/octet-stream');
       }
     }
+    if (req.method === 'GET' && !url.pathname.startsWith('/api/')) return send(404, errorPage(reqLangVal, 404), 'text/html; charset=utf-8');
     return send(404, { error: 'not found' });
   } catch (e) {
+    console.error('request error:', e && e.stack || e);
+    if (req.method === 'GET' && !String(req.url || '').startsWith('/api/')) return send(500, errorPage(reqLangVal, 500), 'text/html; charset=utf-8');
     return send(500, { error: String(e.message || e) });
   }
 });
+
+// A stray async error must not take the whole site down with it: log it
+// and keep serving. (Render shows a bare 502 while the process restarts,
+// which reads to a visitor as a broken product.)
+process.on('uncaughtException', (e) => { console.error('uncaughtException:', e && e.stack || e); });
+process.on('unhandledRejection', (e) => { console.error('unhandledRejection:', e && e.stack || e); });
 
 server.listen(PORT, () => console.log('ALLEZ server on :' + PORT + ' (key ' + (API_KEY ? 'set' : 'NOT set') + ', races ' + RACES.length + ')'));

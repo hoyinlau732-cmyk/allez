@@ -50,9 +50,9 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
   <section class="sec" id="sec-trust">
     <div class="sec-head"><span class="sec-no fd">✦</span><h2>我們如何核實資料</h2><span class="line"></span></div>
     <div class="howgrid">
-      <div class="howcard"><h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。每張賽事卡底部都有來源連結，你可以自己點入去核對。</p></div>
-      <div class="howcard"><h3>每星期重新核對</h3><p>整個賽事庫每星期一自動重新核對一次，再加人手抽查。主辦方改了日期或者費用，我們即刻跟著改。</p></div>
-      <div class="howcard"><h3>未公布就寫未公布</h3><p>官方未公布的欄位，我們會如實標明「待公佈」，不會估、不会作。費用是外幣的，我們會一併列出港幣估算與匯率日期，估算還估算，不會假裝是官方數字。</p></div>
+      <div class="howcard"><h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。每張賽事卡展開詳情後，底部都有資料來源與官方網站連結，你可以自己點入去核對。</p></div>
+      <div class="howcard"><h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，逐場按香港跑手的需求次序重新核對，再加人手抽查；每場賽事卡都標明最後核實日期，未核實的會如實標明。主辦方改了日期或者費用，我們即刻跟著改。</p></div>
+      <div class="howcard"><h3>未公布就寫未公布</h3><p>官方未公布的欄位，我們會如實標明「待公佈」，不會估、不會作。費用是外幣的，我們會一併列出港幣估算與匯率日期，估算還估算，不會假裝是官方數字。</p></div>
       <div class="howcard"><h3>排名只做連結</h3><p>各榜單的名單與成績屬於原作者與官方機構。我們只做整理與連結，點入去即回到原站看原文，不會將別人的名單搬過來當成自己的。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
@@ -145,11 +145,11 @@ const TRUST_EN_SUBS = [
   ['<a href="/races">賽事日曆</a>', '<a href="/races">Race calendar</a>'],
   ['<a href="/rankings">達標計數機</a>', '<a href="/rankings">Standards Calculator</a>'],
   ['<h2>我們如何核實資料</h2>', '<h2>How we verify our data</h2>'],
-  ['<h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。每張賽事卡底部都有來源連結，你可以自己點入去核對。</p>',
-   '<h3>Official sources only</h3><p>Every race\'s date, venue, fees, entry deadline and entry method come from the organiser\'s official pages. Each race card carries a source link at the bottom — check it yourself.</p>'],
-  ['<h3>每星期重新核對</h3><p>整個賽事庫每星期一自動重新核對一次，再加人手抽查。主辦方改了日期或者費用，我們即刻跟著改。</p>',
-   '<h3>Re-checked weekly</h3><p>The whole race database is re-checked automatically every Monday, with manual spot checks on top. If an organiser changes a date or a fee, we follow.</p>'],
-  ['<h3>未公布就寫未公布</h3><p>官方未公布的欄位，我們會如實標明「待公佈」，不會估、不会作。費用是外幣的，我們會一併列出港幣估算與匯率日期，估算還估算，不會假裝是官方數字。</p>',
+  ['<h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。每張賽事卡展開詳情後，底部都有資料來源與官方網站連結，你可以自己點入去核對。</p>',
+   '<h3>Official sources only</h3><p>Every race\'s date, venue, fees, entry deadline and entry method come from the organiser\'s official pages. Open a race card\'s details and you will find its data source and a link to the official site at the bottom — check it yourself.</p>'],
+  ['<h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，逐場按香港跑手的需求次序重新核對，再加人手抽查；每場賽事卡都標明最後核實日期，未核實的會如實標明。主辦方改了日期或者費用，我們即刻跟著改。</p>',
+   '<h3>Checked daily, race by race</h3><p>The race database is patrolled twice a day and re-verified race by race in the order Hong Kong runners need them, with manual spot checks on top; every race card shows its last-verified date, and anything not yet verified is marked as such. If an organiser changes a date or a fee, we follow.</p>'],
+  ['<h3>未公布就寫未公布</h3><p>官方未公布的欄位，我們會如實標明「待公佈」，不會估、不會作。費用是外幣的，我們會一併列出港幣估算與匯率日期，估算還估算，不會假裝是官方數字。</p>',
    '<h3>Not announced means marked as such</h3><p>Fields the organiser has not announced are marked "TBA" — never guessed, never invented. For foreign-currency fees we show a Hong Kong dollar estimate with the rate date; an estimate is labelled as one, never dressed up as an official figure.</p>'],
   ['<h3>排名只做連結</h3><p>各榜單的名單與成績屬於原作者與官方機構。我們只做整理與連結，點入去即回到原站看原文，不會將別人的名單搬過來當成自己的。</p>',
    '<h3>Rankings are links, not copies</h3><p>Leaderboard names and results belong to their authors and official bodies. We compile and link only — one tap takes you to the original site; we never republish someone else\'s list as our own.</p>'],

@@ -6,12 +6,16 @@ const fs = require('fs');
 const path = require('path');
 // Region entries on the home page are built from the data itself: a
 // region chip only appears if races actually carry that region code.
-const REGION_ZH = { hong_kong: '香港', macau: '澳門', taiwan: '台灣', japan: '日本', korea: '南韓', singapore: '新加坡', thailand: '泰國', vietnam: '越南', malaysia: '馬來西亞', china: '中國內地', uk: '英國', usa: '美國', canada: '加拿大', australia: '澳洲', new_zealand: '紐西蘭', germany: '德國', france: '法國', italy: '意大利', spain: '西班牙', netherlands: '荷蘭', switzerland: '瑞士', uae: '阿聯酋', other: '其他' };
+const REGION_ZH = { hong_kong: '香港', macau: '澳門', taiwan: '台灣', japan: '日本', korea: '南韓', singapore: '新加坡', thailand: '泰國', vietnam: '越南', malaysia: '馬來西亞', china: '中國內地', uk: '英國', usa: '美國', canada: '加拿大', australia: '澳洲', new_zealand: '紐西蘭', germany: '德國', france: '法國', italy: '意大利', spain: '西班牙', netherlands: '荷蘭', switzerland: '瑞士', uae: '阿聯酋', india: '印度', philippines: '菲律賓', indonesia: '印尼', kazakhstan: '哈薩克', mexico: '墨西哥', panama: '巴拿馬', brazil: '巴西', chile: '智利', argentina: '阿根廷', peru: '秘魯', ecuador: '厄瓜多爾', ireland: '愛爾蘭', portugal: '葡萄牙', denmark: '丹麥', sweden: '瑞典', norway: '挪威', finland: '芬蘭', iceland: '冰島', austria: '奧地利', czechia: '捷克', poland: '波蘭', latvia: '拉脫維亞', croatia: '克羅地亞', slovenia: '斯洛文尼亞', romania: '羅馬尼亞', greece: '希臘', turkey: '土耳其', andorra: '安道爾', south_africa: '南非', oman: '阿曼', qatar: '卡塔爾', other: '其他' };
+// The public catalogue only lists these sports (see VISIBLE_SPORTS in
+// server.js); hub chips and finder options are built from the same set so
+// a destination/month with no public race never appears as an option.
+const VIS_SPORTS = { running: 1, athletics: 1, triathlon: 1 };
 let HUB_REGION_CHIPS = '';
 try {
   const _data = JSON.parse(fs.readFileSync(path.join(__dirname, 'races.json'), 'utf8'));
   const _counts = {};
-  _data.races.forEach(function (r) { if (r.region) _counts[r.region] = (_counts[r.region] || 0) + 1; });
+  _data.races.forEach(function (r) { if (r.region && VIS_SPORTS[r.sport]) _counts[r.region] = (_counts[r.region] || 0) + 1; });
   const _order = Object.keys(_counts).sort(function (a, b) {
     if (a === 'hong_kong') return -1; if (b === 'hong_kong') return 1;
     return _counts[b] - _counts[a];
@@ -20,12 +24,12 @@ try {
     return '<a class="chip" href="/races?region=' + code + '">' + (REGION_ZH[code] || code) + '</a>';
   }).join('');
 } catch (e) { HUB_REGION_CHIPS = ''; }
-const REGION_EN = { hong_kong: 'Hong Kong', macau: 'Macau', taiwan: 'Taiwan', japan: 'Japan', korea: 'South Korea', singapore: 'Singapore', thailand: 'Thailand', vietnam: 'Vietnam', malaysia: 'Malaysia', china: 'Mainland China', uk: 'United Kingdom', usa: 'United States', canada: 'Canada', australia: 'Australia', new_zealand: 'New Zealand', germany: 'Germany', france: 'France', italy: 'Italy', spain: 'Spain', netherlands: 'Netherlands', switzerland: 'Switzerland', uae: 'UAE', other: 'Other' };
+const REGION_EN = { hong_kong: 'Hong Kong', macau: 'Macau', taiwan: 'Taiwan', japan: 'Japan', korea: 'South Korea', singapore: 'Singapore', thailand: 'Thailand', vietnam: 'Vietnam', malaysia: 'Malaysia', china: 'Mainland China', uk: 'United Kingdom', usa: 'United States', canada: 'Canada', australia: 'Australia', new_zealand: 'New Zealand', germany: 'Germany', france: 'France', italy: 'Italy', spain: 'Spain', netherlands: 'Netherlands', switzerland: 'Switzerland', uae: 'UAE', india: 'India', philippines: 'Philippines', indonesia: 'Indonesia', kazakhstan: 'Kazakhstan', mexico: 'Mexico', panama: 'Panama', brazil: 'Brazil', chile: 'Chile', argentina: 'Argentina', peru: 'Peru', ecuador: 'Ecuador', ireland: 'Ireland', portugal: 'Portugal', denmark: 'Denmark', sweden: 'Sweden', norway: 'Norway', finland: 'Finland', iceland: 'Iceland', austria: 'Austria', czechia: 'Czechia', poland: 'Poland', latvia: 'Latvia', croatia: 'Croatia', slovenia: 'Slovenia', romania: 'Romania', greece: 'Greece', turkey: 'Turkey', andorra: 'Andorra', south_africa: 'South Africa', oman: 'Oman', qatar: 'Qatar', other: 'Other' };
 let HUB_REGION_CHIPS_EN = '';
 try {
   const _d2 = JSON.parse(fs.readFileSync(path.join(__dirname, 'races.json'), 'utf8'));
   const _c2 = {};
-  _d2.races.forEach(function (r) { if (r.region) _c2[r.region] = (_c2[r.region] || 0) + 1; });
+  _d2.races.forEach(function (r) { if (r.region && VIS_SPORTS[r.sport]) _c2[r.region] = (_c2[r.region] || 0) + 1; });
   const _o2 = Object.keys(_c2).sort(function (a, b) {
     if (a === 'hong_kong') return -1; if (b === 'hong_kong') return 1;
     return _c2[b] - _c2[a];
@@ -332,8 +336,8 @@ const HUB_CD = `  <section class="sec" id="sec-hub-cd" style="margin-top:26px">
   </section>
 `;
 const HUB_KEY = `  <section class="sec" id="sec-hub-key" style="margin-top:26px">
-    <div class="sec-head"><h2>重點海外賽事</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">看全部 →</a></div>
-    <p class="sec-sub">香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期，全部經核實。</p>
+    <div class="sec-head"><h2>重點海外賽事</h2><span class="line"></span><a class="btn btn-line" href="/races?mode=all" style="text-decoration:none">看全部 →</a></div>
+    <p class="sec-sub">香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；每場的核實日期見賽事卡。</p>
     <div class="cd-list" id="hub-key-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>
 `;
@@ -344,7 +348,7 @@ try {
   const _fd = JSON.parse(fs.readFileSync(path.join(__dirname, 'races.json'), 'utf8'));
   const _fm = {}, _fr = {};
   _fd.races.forEach(function (r) {
-    if (!r.startDate || r.region === 'hong_kong') return;
+    if (!r.startDate || r.region === 'hong_kong' || !VIS_SPORTS[r.sport]) return;
     _fm[r.startDate.slice(0, 7)] = 1;
     if (r.region) _fr[r.region] = (_fr[r.region] || 0) + 1;
   });
@@ -441,7 +445,7 @@ const PAGES_EN_SUBS = [
   ["熱門海外賽事：抽籤、開報、截止，一眼看清。", "Top overseas races — ballots, opening dates and deadlines at a glance."],
   ["看海外賽事 →", "See overseas races →"],
   ["<h2>重點海外賽事</h2>", "<h2>Key overseas races</h2>"],
-  ["香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期，全部經核實。", "The overseas marathons Hong Kong runners enter most — ballot, opening and deadline dates, all verified."],
+  ["香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；每場的核實日期見賽事卡。", "The overseas marathons Hong Kong runners enter most — ballot, opening and deadline dates at a glance; each race card shows its last-verified date."],
   ["<h2>搵海外賽事</h2>", "<h2>Find an overseas race</h2>"],
   ["用月份、目的地與距離，找你想跑的一場。", "Find your race by month, destination and distance."],
   ["<label>月份</label>", "<label>Month</label>"],
