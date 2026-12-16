@@ -954,6 +954,7 @@ function card(r) {
     + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
     + '<button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 已報名' : '已報名') + '</button>'
     + '<button class="btn btn-line" data-share="' + key + '">分享</button>'
+    + '<button class="btn btn-line" data-sharecard="' + key + '">分享賽事卡</button>'
     + (r.sourceKey === 'schkm-2027' && location.pathname !== '/schkm' ? '<a class="btn btn-red" href="/schkm" style="text-decoration:none">渣馬專頁 →</a>' : '')
     + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '">官方詳情 ↗</a>' : '')
     + '</div>'
@@ -1423,6 +1424,18 @@ function remEmailPrefill(id) {
   var el = document.getElementById(id);
   if (el && !el.value) { var em = remEmailGet(); if (em) el.value = em; }
 }
+/* ---------- one confirmation pattern for every reminder signup ----------
+   After any successful registration the visitor is told exactly what was
+   registered: the race name plus the stage/date list. The detail text is
+   kept in localStorage so the done-states (badges, lifecycle panel,
+   countdown rows) can repeat it on later visits, not just at signup. */
+function remDetailSet(marker, txt) { try { var m = JSON.parse(localStorage.getItem('allez-remind-detail') || '{}'); m[marker] = txt; localStorage.setItem('allez-remind-detail', JSON.stringify(m)); } catch (e) {} }
+function remDetailGet(marker) { try { var m = JSON.parse(localStorage.getItem('allez-remind-detail') || '{}'); return m[marker] || ''; } catch (e) { return ''; } }
+function stageLbl(k) { return { open: EN ? 'Entries open' : '開報', ballotClose: EN ? 'Ballot closes' : '抽籤截止', results: EN ? 'Results announced' : '公布結果', deadline: EN ? 'Entry deadline' : '報名截止', payment: EN ? 'Payment deadline' : '繳費期限' }[k] || ''; }
+function stageItemsTxt(pairs) { var parts = []; for (var i = 0; i < pairs.length; i++) parts.push(stageLbl(pairs[i][0]) + ' ' + fmtMD(pairs[i][1])); return parts.join(EN ? ', ' : '、'); }
+function remindConfirmHtml(r, itemsTxt) {
+  return '<div class="rt">' + (EN ? '✓ Signed up — ' + esc(dispName(r)) + ' reminders: ' + esc(itemsTxt) + '. Once email reminders launch, we will email you 7 days and 1 day before each date.' : '✓ 已登記「' + esc(dispName(r)) + '」提醒：' + esc(itemsTxt) + '。電郵提醒開通後，將於每項日期前 7 日及前 1 日以電郵通知你。') + '</div>';
+}
 function reminderBox(key, source) {
   return '<div class="remindbox" id="remind-' + key + '">'
     + '<div class="rt">不想錯過截止日期？留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於截止前 7 日及前 1 日以電郵通知。</div>'
@@ -1452,7 +1465,10 @@ function bindReminderButtons() {
         localStorage.setItem('allez-reminders', JSON.stringify(done));
       } catch (e) {}
       remEmailSet(email);
-      document.getElementById('remind-' + key).innerHTML = '<div class="rt">已登記 — 電郵提醒開通後，將於截止前 7 日及前 1 日以電郵通知。</div>';
+      var rr = RACE_BY_KEY[key];
+      var itxt = (rr && rr.entryDeadline) ? stageItemsTxt([['deadline', rr.entryDeadline]]) : '';
+      if (itxt) remDetailSet(key, itxt);
+      document.getElementById('remind-' + key).innerHTML = (rr && itxt) ? remindConfirmHtml(rr, itxt) : '<div class="rt">已登記 — 電郵提醒開通後，將於截止前 7 日及前 1 日以電郵通知。</div>';
     }).catch(function () { btn.disabled = false; msg.textContent = '連線出了問題，請再試。'; });
     };
   }
@@ -1600,7 +1616,9 @@ function lifecycleHtml(r) {
   var form = '';
   if (future.length && !raceFinished(r)) {
     if (reminderDone(key + ':lc')) {
-      form = '<p style="font-size:13.5px;margin-top:8px">' + (EN ? 'You are signed up for this ballot cycle — once email reminders launch, we will email you 7 days and 1 day before each stage you picked.' : '已登記此賽事的抽籤週期提醒 — 電郵提醒開通後，將於你所選階段前 7 日及前 1 日以電郵通知。') + '</p>';
+      var ldet = remDetailGet(key + ':lc');
+      form = '<p style="font-size:13.5px;margin-top:8px">' + (EN ? 'You are signed up for this ballot cycle — once email reminders launch, we will email you 7 days and 1 day before each stage you picked.' : '已登記此賽事的抽籤週期提醒 — 電郵提醒開通後，將於你所選階段前 7 日及前 1 日以電郵通知。')
+        + (ldet ? (EN ? ' Signed up for: ' + esc(ldet) + '.' : ' 已登記：' + esc(ldet) + '。') : '') + '</p>';
     } else {
       var checks = future.map(function (s) {
         return '<label class="lc-check"><input type="checkbox" data-lcstage="' + s.k + '" checked> ' + s.label + '（' + fmtMD(s.date) + '）</label>';
@@ -1639,7 +1657,17 @@ function bindLifecycleButtons() {
       remEmailSet(email);
       try { var done = JSON.parse(localStorage.getItem('allez-reminders') || '[]'); if (done.indexOf(key + ':lc') < 0) done.push(key + ':lc'); localStorage.setItem('allez-reminders', JSON.stringify(done)); } catch (e) {}
       track('reminder_signup', key);
-      if (box) box.innerHTML = '<div class="rt">' + (EN ? 'Signed up — once email reminders launch, we will email you before each stage you picked.' : '已登記 — 電郵提醒開通後，將於你所選階段前 7 日及前 1 日以電郵通知。') + '</div>';
+      var lr = RACE_BY_KEY[key];
+      var ltxt = '';
+      if (lr) {
+        var lmap = {};
+        lifecycleStages(lr).forEach(function (s) { if (s.date) lmap[s.k] = s.date; });
+        var lpairs = [];
+        for (var li = 0; li < stages.length; li++) if (lmap[stages[li]]) lpairs.push([stages[li], lmap[stages[li]]]);
+        ltxt = stageItemsTxt(lpairs);
+      }
+      if (ltxt) remDetailSet(key + ':lc', ltxt);
+      if (box) box.innerHTML = (lr && ltxt) ? remindConfirmHtml(lr, ltxt) : '<div class="rt">' + (EN ? 'Signed up — once email reminders launch, we will email you before each stage you picked.' : '已登記 — 電郵提醒開通後，將於你所選階段前 7 日及前 1 日以電郵通知。') + '</div>';
     }).catch(function () { btn.disabled = false; if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
   };
 }
@@ -1700,6 +1728,8 @@ function bindCardButtons() {
   };
   var shb = document.querySelectorAll('[data-share]');
   for (var h2 = 0; h2 < shb.length; h2++) shb[h2].onclick = function () { shareRace(this.getAttribute('data-share')); };
+  var scb = document.querySelectorAll('[data-sharecard]');
+  for (var s9 = 0; s9 < scb.length; s9++) scb[s9].onclick = function () { raceShareCard(this.getAttribute('data-sharecard'), this); };
   var wab = document.querySelectorAll('[data-washare]');
   for (var w2 = 0; w2 < wab.length; w2++) wab[w2].onclick = function () { shareWhatsApp(this.getAttribute('data-washare')); };
   var sb = document.querySelectorAll('[data-star]');
@@ -1940,13 +1970,14 @@ function shareCardDraw(spec) {
   return cv;
 }
 function shareCardOpen(anchorEl, spec) {
-  if (!anchorEl || !anchorEl.parentNode) return;
+  if (!anchorEl) return;
   track('share_card');
   var old = document.getElementById('share-card-box');
   if (old && old.parentNode) old.parentNode.removeChild(old);
   var box = document.createElement('div');
-  box.id = 'share-card-box'; box.className = 'answer'; box.style.display = 'block'; box.style.marginTop = '12px';
-  anchorEl.parentNode.insertBefore(box, anchorEl.nextSibling);
+  box.setAttribute('id', 'share-card-box'); box.className = 'answer'; box.style.display = 'block'; box.style.marginTop = '12px';
+  if (anchorEl.parentNode) anchorEl.parentNode.insertBefore(box, anchorEl.nextSibling);
+  else anchorEl.appendChild(box);
   var cv = shareCardDraw(spec);
   if (!cv || !cv.toDataURL) { box.innerHTML = '<p style="font-size:13.5px;color:var(--dim)">' + (EN ? 'Your browser cannot create the image card here.' : '此瀏覽器未能在此生成圖卡。') + '</p>'; return; }
   var url = cv.toDataURL('image/png');
@@ -1974,17 +2005,18 @@ function shareCardOpen(anchorEl, spec) {
 }
 function shareCardBtn(anchorId, spec) {
   var anchor = document.getElementById(anchorId);
-  if (!anchor || !anchor.parentNode) return;
+  if (!anchor) return;
   var oldB = document.getElementById('share-card-btnrow');
   if (oldB && oldB.parentNode) oldB.parentNode.removeChild(oldB);
   var oldX = document.getElementById('share-card-box');
   if (oldX && oldX.parentNode) oldX.parentNode.removeChild(oldX);
   var row = document.createElement('div');
-  row.id = 'share-card-btnrow';
+  row.setAttribute('id', 'share-card-btnrow');
   row.style.marginTop = '12px';
   row.innerHTML = '<button type="button" class="btn btn-line" id="share-card-open">' + (EN ? 'Share result card' : '分享結果卡') + '</button>'
     + ' <span style="font-size:12.5px;color:var(--dim)">' + (EN ? 'Make an image card from this result — save it or share it.' : '把這個結果製成圖卡，可儲存或分享。') + '</span>';
-  anchor.parentNode.insertBefore(row, anchor.nextSibling);
+  if (anchor.parentNode) anchor.parentNode.insertBefore(row, anchor.nextSibling);
+  else anchor.appendChild(row);
   document.getElementById('share-card-open').addEventListener('click', function () { shareCardOpen(row, spec); });
 }
 function phaseText(r) {
@@ -2322,6 +2354,18 @@ function calcRun() {
   var cbm = {};
   if (dist === 'marathon') cbm.marathon = pb; else if (dist === 'half') cbm.half = pb; else if (dist === '10k') cbm['10k'] = pb;
   calcBridgeOffer('calc-out', cbm);
+  shareCardBtn('calc-out', {
+    kicker: EN ? 'ALLEZ STANDARDS CALCULATOR' : 'ALLEZ 達標計數機',
+    title: EN ? 'How far off the standard?' : '差多少才能達標？',
+    fname: 'gap',
+    lines: [
+      { k: EN ? 'Target' : '目標', v: (target === 'top100' ? (EN ? 'Hong Kong Top 100 threshold' : '香港長跑百傑入榜門檻') : (target === 'schkm' ? (EN ? 'SCHKM 2027 Challenge Group' : '渣打馬拉松 2027 挑戰組') : (EN ? 'Custom target' : '自訂目標'))) + ' · ' + (EN ? (dist === 'marathon' ? 'Marathon' : (dist === 'half' ? 'Half marathon' : '10K')) : distName) + ' · ' + (EN ? (sex === 'male' ? 'Men' : 'Women') : (sex === 'male' ? '男子' : '女子')) },
+      { k: EN ? 'Standard' : '達標時間', v: fmtTime(goal) },
+      { k: EN ? 'Your PB' : '你的 PB', v: fmtTime(pb) },
+      { k: pb <= goal ? (EN ? 'Ahead by' : '快過門檻') : (EN ? 'Gap' : '還差'), v: fmtTime(Math.abs(pb - goal)) },
+      { k: EN ? 'Verdict' : '結果', v: pb <= goal ? (EN ? 'Standard met' : '達標了') : (EN ? 'Not yet' : '尚未達標') }
+    ]
+  });
 }
 
 /* ---------- calculator → profile bridge ----------
@@ -2531,6 +2575,15 @@ function qualRun() {
   }
   out.innerHTML = lines.join('<br>');
   calcBridgeOffer('qual-out', { marathon: pb });
+  var qlines = [
+    { k: EN ? 'Race' : '賽事', v: raceName },
+    { k: EN ? 'Group' : '組別', v: ageLabel + ' · ' + (sexEl.value === 'female' ? (EN ? 'Women' : '女子') : (EN ? 'Men' : '男子')) },
+    { k: EN ? 'Standard' : '達標標準', v: fmtTime(goal) },
+    { k: EN ? 'Your PB' : '你的 PB', v: fmtTime(pb) },
+    { k: pb <= goal ? (EN ? 'Ahead by' : '快過標準') : (EN ? 'Gap' : '還差'), v: fmtTime(Math.abs(pb - goal)) }
+  ];
+  if (q.cutoff) qlines.push({ k: EN ? '2027 acceptance cut-off' : '2027 實際取錄門檻', v: fmtTime(goal - q.cutoff) });
+  shareCardBtn('qual-out', { kicker: EN ? 'ALLEZ QUALIFYING GAP' : 'ALLEZ 達標差距', title: EN ? 'Qualifying gap' : '達標差距', fname: 'qualifying', lines: qlines });
 }
 
 /* ---------- HYROX podium standards + gap calculator + predictor ---------- */
@@ -2631,6 +2684,17 @@ function hxGapRun() {
     html += '<p style="margin-top:6px;font-size:12.5px;color:var(--dim)">' + (EN ? 'Standard sample: ' + d[11] + ' races.' : '標準樣本：' + d[11] + ' 場賽事。') + '</p>';
   }
   out.innerHTML = html;
+  var hxCatEl = document.getElementById('hx-cat'), hxAgeEl = document.getElementById('hx-age');
+  var hxGrp = ((hxCatEl && hxCatEl.options && hxCatEl.options[hxCatEl.selectedIndex]) ? hxCatEl.options[hxCatEl.selectedIndex].textContent : '')
+    + ' · ' + ((hxAgeEl && hxAgeEl.options && hxAgeEl.options[hxAgeEl.selectedIndex]) ? hxAgeEl.options[hxAgeEl.selectedIndex].textContent : '');
+  var hxLines = [
+    { k: EN ? 'Group' : '組別', v: hxGrp },
+    { k: EN ? 'Your total' : '你的總時間', v: fmtTime(mine) },
+    { k: EN ? 'Podium standard' : '頒獎台標準', v: fmtTime(d[0]) },
+    { k: g <= 0 ? (EN ? 'Verdict' : '結果') : (EN ? 'Gap' : '還差'), v: g <= 0 ? (EN ? 'Inside the standard' : '已達標') : fmtTime(g) }
+  ];
+  if (big.length) hxLines.push({ k: EN ? 'Biggest losses' : '最值得練', v: parts.join(EN ? ', ' : '、') });
+  shareCardBtn('hx-out', { kicker: 'ALLEZ HYROX', title: EN ? 'HYROX — how far off?' : 'HYROX 差多少？', fname: 'hyrox-gap', lines: hxLines });
 }
 function hxChipToggle(i, btn) {
   var body = document.getElementById('hx-splits-body');
@@ -2690,6 +2754,18 @@ function hxPredRun() {
   var hpb = {};
   if (dist === 5000) hpb['5k'] = t; else if (dist === 10000) hpb['10k'] = t;
   calcBridgeOffer('hx-p-out', hpb);
+  shareCardBtn('hx-p-out', {
+    kicker: 'ALLEZ HYROX',
+    title: EN ? 'HYROX time prediction' : 'HYROX 時間預測',
+    fname: 'hyrox-prediction',
+    note: EN ? 'Predictions are calculated by a quantitative model and are estimates for reference only.' : '預測由計量模型計算，僅供參考。',
+    lines: [
+      { k: (EN ? 'Your ' : '你的 ') + (dist === 10000 ? '10K' : '5K') + (EN ? ' time' : ' 時間'), v: fmtTime(t) },
+      { k: EN ? 'Predicted HYROX total' : '預測 HYROX 總時間', v: fmtTime(total) },
+      { k: EN ? 'Range' : '合理範圍', v: fmtTime(lo) + ' – ' + fmtTime(hi) },
+      { k: EN ? 'Running total' : '跑步總時間', v: fmtTime(runTotal) }
+    ]
+  });
 }
 
 /* ---------- 成績預測 predictor ---------- */
@@ -2836,6 +2912,22 @@ function predRender(sex, inputs, vdotOpt, csOpt, bandMult, workout) {
   if (wxOn) html += '<p style="margin-top:8px;font-size:13px">天氣調整按所選天氣計算：氣溫 ' + PRED_WX.ta + '°C、相對濕度 ' + PRED_WX.rh + '%、風速 ' + PRED_WX.wind + ' km/h。一般天氣下以上面「預測時間」為準。</p>';
   out.innerHTML = html;
   out.style.display = 'block';
+  var pLines = [];
+  for (var q2 = 0; q2 < inputs.length; q2++) {
+    var iev = predEv(inputs[q2].k);
+    if (iev) pLines.push({ k: (EN ? 'Your result · ' : '你的成績 · ') + predEvName(iev), v: fmtTime(inputs[q2].t) });
+  }
+  for (var q3 = 0; q3 < PRED_EVENTS.length && pLines.length < 7; q3++) {
+    if (res[PRED_EVENTS[q3].k].isInput) continue;
+    pLines.push({ k: (EN ? 'Predicted · ' : '預測 · ') + predEvName(PRED_EVENTS[q3]), v: fmtTime(res[PRED_EVENTS[q3].k].t) });
+  }
+  shareCardBtn('pred-out', {
+    kicker: EN ? 'ALLEZ PREDICTOR' : 'ALLEZ 成績預測',
+    title: EN ? 'Race time predictions' : '成績預測',
+    fname: 'predictions',
+    note: EN ? 'Predictions are estimates from published models — not a guaranteed result.' : '預測按已發表的運動科學模型計算，屬估算範圍，不是保證成績。',
+    lines: pLines
+  });
 }
 function predFail(msg) { var out = document.getElementById('pred-out'); out.style.display = 'block'; out.textContent = msg; }
 function predRunA() {
@@ -2987,20 +3079,79 @@ function cdAction(r) {
   if (p === 'open') { var dd = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null); return dd ? { date: dd, kind: 'deadline' } : null; }
   return null;
 }
+function cdMarker(r, a) { return a.kind === 'open' ? r.sourceKey + ':open' : (a.kind === 'ballot' ? r.sourceKey + ':lc' : r.sourceKey); }
 function cdRow(r) {
   var a = cdAction(r);
   if (!a) return '';
   var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
   var d = daysTo(a.date);
+  var key = esc(r.sourceKey);
   var lbl = a.kind === 'open' ? (EN ? (r.entryType === 'ballot' ? 'Ballot opens' : 'Entries open') : (r.entryType === 'ballot' ? '抽籤開報' : '報名開報')) : (a.kind === 'ballot' ? (EN ? 'Ballot closes' : '抽籤截止') : dlLabel(r));
   var unit = a.kind === 'open' ? (EN ? 'opens' : '開報') : (EN ? 'deadline' : '截止');
   var unitDays = a.kind === 'open' ? (EN ? 'days to opening' : '日後開報') : (EN ? 'days left' : '日後截止');
-  return '<a class="cd-row" href="/race/' + esc(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
-    + '<div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + lbl + ' ' + fmtMDW(a.date) + ' · 比賽日 ' + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div><div style="margin-top:4px">' + statusBadge(r) + '</div></div>'
+  var marker = cdMarker(r, a);
+  var done = reminderDone(marker);
+  var det = done ? remDetailGet(marker) : '';
+  var act = done
+    ? '<span class="badge b-ok">' + (EN ? '✓ Signed up' : '✓ 已登記') + '</span>'
+    : '<button type="button" class="btn btn-line" data-cdremind="' + key + '" data-cdkind="' + a.kind + '">' + (a.kind === 'open' ? (EN ? 'Remind me' : '登記開報提醒') : (a.kind === 'ballot' ? (EN ? 'Remind me' : '登記抽籤提醒') : (EN ? 'Remind me' : '登記截止提醒'))) + '</button>';
+  return '<div class="cd-wrap"><div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
+    + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + lbl + ' ' + fmtMDW(a.date) + ' · 比賽日 ' + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div><div style="margin-top:4px">' + statusBadge(r) + '</div>'
+    + (det ? '<div class="meta" style="margin-top:2px">' + (EN ? 'Signed up: ' : '已登記：') + esc(det) + '</div>' : '')
+    + '</div>'
     + (d === 0
       ? '<div class="cd-days"><div class="n fd" style="color:var(--warn-text)">' + (EN ? 'Today' : '今日') + '</div><div class="u">' + unit + '</div></div>'
       : '<div class="cd-days"><div class="n fd" style="color:' + (d <= 14 ? 'var(--warn-text)' : 'inherit') + '">' + d + '</div><div class="u">' + unitDays + '</div></div>')
-    + '</div></a>';
+    + '<div>' + act + '</div>'
+    + '</div></div>'
+    + '<div class="cd-form" id="cdform-' + key + '" style="display:none"></div></div>';
+}
+function bindCountdown() {
+  var bs = document.querySelectorAll('[data-cdremind]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () {
+    var key = this.getAttribute('data-cdremind');
+    var kind = this.getAttribute('data-cdkind');
+    var box = document.getElementById('cdform-' + key);
+    if (!box) return;
+    if (box.style.display !== 'none') { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    var rt = kind === 'open'
+      ? (EN ? 'Sign up with your email — email reminders are in preparation; once live, we will email you 7 days and 1 day before entries open.' : '留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於開報前 7 日及前 1 日以電郵通知。')
+      : kind === 'ballot'
+      ? (EN ? 'Sign up with your email — email reminders are in preparation; once live, we will email you 7 days and 1 day before the ballot closes.' : '留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於抽籤截止前 7 日及前 1 日以電郵通知。')
+      : (EN ? 'Sign up with your email — email reminders are in preparation; once live, we will email you 7 days and 1 day before the entry deadline.' : '留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於報名截止前 7 日及前 1 日以電郵通知。');
+    box.innerHTML = '<div class="remindbox"><div class="rt">' + rt + '</div>'
+      + '<div class="rowin"><input type="email" id="cdemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
+      + '<button type="button" class="btn btn-red" id="cdsend-' + key + '" data-cdkind="' + kind + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
+      + '<div class="rmsg" id="cdmsg-' + key + '"></div></div>';
+    remEmailPrefill('cdemail-' + key);
+    var sb = document.getElementById('cdsend-' + key);
+    if (sb) sb.onclick = function () { submitCdReminder(key, this.getAttribute('data-cdkind'), this); };
+  };
+}
+function submitCdReminder(key, kind, btn) {
+  var emailEl = document.getElementById('cdemail-' + key);
+  var msg = document.getElementById('cdmsg-' + key);
+  var email = emailEl ? emailEl.value.trim() : '';
+  if (!emailOk(email)) { if (msg) msg.textContent = EN ? 'That email format looks wrong — please check it.' : '電郵格式不正確，請再檢查。'; return; }
+  var r = RACE_BY_KEY[key];
+  var a = r ? cdAction(r) : null;
+  if (!a) return;
+  var src = kind === 'open' ? 'openings' : (kind === 'ballot' ? 'lifecycle' : 'want');
+  var stage = kind === 'open' ? 'open' : (kind === 'ballot' ? 'ballotClose' : 'deadline');
+  var marker = cdMarker(r, a);
+  btn.disabled = true;
+  post('/api/reminders', { email: email, raceKey: key, source: src, stages: [stage] }).then(function (d) {
+    if (d && d.error) { btn.disabled = false; if (msg) msg.textContent = d.error; return; }
+    remEmailSet(email);
+    try { var done = JSON.parse(localStorage.getItem('allez-reminders') || '[]'); if (done.indexOf(marker) < 0) done.push(marker); localStorage.setItem('allez-reminders', JSON.stringify(done)); } catch (e) {}
+    track('reminder_signup', key);
+    var itxt = stageItemsTxt([[stage, a.date]]);
+    remDetailSet(marker, itxt);
+    renderCountdown();
+    var box2 = document.getElementById('cdform-' + key);
+    if (box2 && r) { box2.style.display = 'block'; box2.innerHTML = '<div class="remindbox">' + remindConfirmHtml(r, itxt) + '</div>'; }
+  }).catch(function () { btn.disabled = false; if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
 }
 function renderCountdown() {
   var ups = RACES.filter(function (r) { var a = cdAction(r); return a && daysTo(a.date) !== null && daysTo(a.date) >= 0; })
@@ -3011,6 +3162,7 @@ function renderCountdown() {
   if (sub && ups.length) sub.textContent += (EN ? ' (' + ups.length + ' races)' : '（共 ' + ups.length + ' 場）');
   var hubEl = document.getElementById('hub-cd-list');
   if (hubEl) hubEl.innerHTML = ups.slice(0, 3).map(cdRow).join('');
+  bindCountdown();
 }
 function keyRow(r) {
   var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
@@ -3083,7 +3235,8 @@ function openingRow(r) {
     + (done ? '<span class="badge b-ok">' + (EN ? 'Signed up' : '已登記') + '</span>'
       : '<button type="button" class="btn btn-line" data-openremind="' + key + '">' + (EN ? 'Remind me' : '登記開報提醒') + '</button>')
     + '</div>'
-    + '<div class="op-form" id="opform-' + key + '" style="display:none"></div></div>';
+    + (done && remDetailGet(key + ':open') ? '<div class="op-form"><div class="remindbox">' + remindConfirmHtml(r, remDetailGet(key + ':open')) + '</div></div>' : '<div class="op-form" id="opform-' + key + '" style="display:none"></div>')
+    + '</div>';
 }
 function submitOpeningReminder(key) {
   var emailEl = document.getElementById('opemail-' + key);
@@ -3095,6 +3248,9 @@ function submitOpeningReminder(key) {
     remEmailSet(email);
     try { var done = JSON.parse(localStorage.getItem('allez-reminders') || '[]'); if (done.indexOf(key + ':open') < 0) done.push(key + ':open'); localStorage.setItem('allez-reminders', JSON.stringify(done)); } catch (e) {}
     track('reminder_signup', key);
+    var orr = RACE_BY_KEY[key];
+    var ood = orr ? entryOpenDateOf(orr) : null;
+    if (ood) remDetailSet(key + ':open', stageItemsTxt([['open', ood]]));
     renderOpenings();
   }).catch(function () { if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
 }
@@ -3127,7 +3283,7 @@ function notifyBtnHtml(key) {
 }
 function notifySlotHtml(key) { return '<div class="notify-form" id="notifyform-' + key + '" style="display:none"></div>'; }
 function notifyBlockHtml(key) {
-  if (reminderDone(key + ':next')) return '<div class="remindbox"><div class="rt">' + (EN ? 'Signed up — once email reminders launch, we will email you when the next edition opens for entries.' : '已登記 — 電郵提醒開通後，下屆開報時會以電郵通知你。') + '</div></div>';
+  if (reminderDone(key + ':next')) { var nr = RACE_BY_KEY[key]; var nnm = nr ? esc(dispName(nr)) : ''; return '<div class="remindbox"><div class="rt">' + (EN ? '✓ Signed up — ' + nnm + ' next-edition alerts: once email reminders launch, we will email you when the next edition opens for entries.' : '✓ 已登記「' + nnm + '」下屆開報通知 — 電郵提醒開通後，下屆開報時會以電郵通知你。') + '</div></div>'; }
   return '<div class="remindbox"><div class="rt">' + (EN ? 'Not open for entries right now. Leave your email — email reminders are in preparation; once live, we will email you when the next edition opens.' : '這場暫時未能報名。留下電郵登記 — 電郵提醒功能尚在準備中，開通後將於下屆開報時以電郵通知。') + '</div>'
     + '<div class="rowin"><button type="button" class="btn btn-red" data-notify="' + key + '">' + (EN ? 'Notify me' : '下屆開報通知我') + '</button></div>'
     + notifySlotHtml(key) + '</div>';
@@ -5147,6 +5303,7 @@ const EN_SUBS = [
   ["data-asktoggle=\"' + key + '\">提問</button>", "data-asktoggle=\"' + key + '\">Ask</button>"],
   ["data-cmttoggle=\"' + key + '\">留言</button>", "data-cmttoggle=\"' + key + '\">Comments</button>"],
   ["data-share=\"' + key + '\">分享</button>", "data-share=\"' + key + '\">Share</button>"],
+  ["data-sharecard=\"' + key + '\">分享賽事卡</button>", "data-sharecard=\"' + key + '\">Share race card</button>"],
   ["data-washare=\"' + key + '\">WhatsApp 分享</button>", "data-washare=\"' + key + '\">WhatsApp Share</button>"],
   [">渣馬專頁 →</a>", ">SCHKM page →</a>"],
   ["官方詳情 ↗", "Official details ↗"],
