@@ -2226,6 +2226,92 @@ function renderKeyRaces() {
   el.innerHTML = list.length ? list.slice(0, 8).map(keyRow).join('') : '<div class="empty">暫時未有重點賽事資料。</div>';
 }
 
+/* ---------- entry openings board (/openings) ---------- */
+function entryTypeLabel(r) {
+  var t = r.entryType || '';
+  if (EN) {
+    if (t === 'ballot') return 'Ballot';
+    if (t === 'fcfs' || t === 'first_come') return 'First come, first served';
+    if (t === 'qualifying') return 'Qualifying standard';
+    if (t === 'mixed') return 'Ballot / qualifying';
+    if (t === 'member') return 'Members first';
+    return 'See the race page';
+  }
+  if (t === 'ballot') return '抽籤';
+  if (t === 'fcfs' || t === 'first_come') return '先到先得';
+  if (t === 'qualifying') return '成績達標';
+  if (t === 'mixed') return '抽籤／達標';
+  if (t === 'member') return '會員優先';
+  return '見賽事頁';
+}
+function openingRow(r) {
+  var od = entryOpenDateOf(r);
+  var d = daysToDate(od);
+  var key = esc(r.sourceKey);
+  var days = d === 1 ? (EN ? 'tomorrow' : '明日開報') : (EN ? 'in ' + d + ' days' : '還有 ' + d + ' 日');
+  var done = reminderDone(r.sourceKey + ':open');
+  return '<div class="cd-row"><div class="cd-bar" style="background:' + (SPORT_COLORS[r.sport] || SPORT_COLORS.other) + '"></div><div class="inner">'
+    + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
+    + '<div class="meta">' + (EN ? 'Entries open: ' : '開報：') + fmtMDW(od) + ' · ' + days + ' · ' + entryTypeLabel(r)
+    + (r.startDate ? ' · ' + (EN ? 'Race day ' : '比賽 ') + fmtMDW(r.startDate) : '')
+    + (r.lastVerified ? ' · ' + (EN ? 'Verified ' : '資料核實：') + esc(r.lastVerified) : '') + '</div></div>'
+    + (done ? '<span class="badge b-ok">' + (EN ? 'Signed up' : '已登記') + '</span>'
+      : '<button type="button" class="btn btn-line" data-openremind="' + key + '">' + (EN ? 'Remind me' : '登記開報提醒') + '</button>')
+    + '</div>'
+    + '<div class="op-form" id="opform-' + key + '" style="display:none"></div></div>';
+}
+function submitOpeningReminder(key) {
+  var emailEl = document.getElementById('opemail-' + key);
+  var msg = document.getElementById('opmsg-' + key);
+  var email = emailEl ? emailEl.value.trim() : '';
+  if (!emailOk(email)) { if (msg) msg.textContent = EN ? 'That email format looks wrong — please check it.' : '電郵格式不正確，請再檢查。'; return; }
+  post('/api/reminders', { email: email, raceKey: key, source: 'openings', stages: ['open'] }).then(function (d) {
+    if (d && d.error) { if (msg) msg.textContent = d.error; return; }
+    try { var done = JSON.parse(localStorage.getItem('allez-reminders') || '[]'); if (done.indexOf(key + ':open') < 0) done.push(key + ':open'); localStorage.setItem('allez-reminders', JSON.stringify(done)); } catch (e) {}
+    track('reminder_signup', key);
+    renderOpenings();
+  }).catch(function () { if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
+}
+function bindOpenings() {
+  var bs = document.querySelectorAll('[data-openremind]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () {
+    var key = this.getAttribute('data-openremind');
+    var box = document.getElementById('opform-' + key);
+    if (!box) return;
+    if (box.style.display !== 'none') { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    box.innerHTML = '<div class="remindbox"><div class="rt">' + (EN ? 'Sign up with your email — email reminders are in preparation; once live, we will email you 7 days and 1 day before entries open.' : '留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於開報前 7 日及前 1 日以電郵通知。') + '</div>'
+      + '<div class="rowin"><input type="email" id="opemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
+      + '<button type="button" class="btn btn-red" data-opensend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
+      + '<div class="rmsg" id="opmsg-' + key + '"></div></div>';
+    var sb = box.querySelector('[data-opensend]');
+    if (sb) sb.onclick = function () { submitOpeningReminder(this.getAttribute('data-opensend')); };
+  };
+}
+function renderOpenings() {
+  var host = document.getElementById('openings-list');
+  if (!host) return;
+  var rows = RACES.filter(function (r) {
+    var od = entryOpenDateOf(r);
+    if (!od) return false;
+    var d = daysToDate(od);
+    return d !== null && d > 0 && !raceFinished(r);
+  });
+  rows.sort(function (a, b) { return String(entryOpenDateOf(a)).localeCompare(String(entryOpenDateOf(b))); });
+  if (!rows.length) {
+    host.innerHTML = '<div class="empty">' + (EN ? 'No verified entry opening dates are coming up in the next few weeks. Browse the race list for announced race dates.' : '未來數週暫時未有已核實的開報日期。可先到賽事頁查看已公布的賽事。') + '</div>';
+    return;
+  }
+  function group(title, list) { return list.length ? '<div class="mine-gt" style="margin:14px 0 8px">' + title + '</div>' + list.map(openingRow).join('') : ''; }
+  var wk = rows.filter(function (r) { return daysToDate(entryOpenDateOf(r)) <= 7; });
+  var mo = rows.filter(function (r) { var d = daysToDate(entryOpenDateOf(r)); return d > 7 && d <= 30; });
+  var later = rows.filter(function (r) { return daysToDate(entryOpenDateOf(r)) > 30; });
+  host.innerHTML = group(EN ? 'Opening this week' : '本週開報', wk)
+    + group(EN ? 'Opening this month' : '本月開報', mo)
+    + group(EN ? 'Opening later' : '稍後開報', later);
+  bindOpenings();
+}
+
 function post(path, body) {
   if (body && typeof body === 'object') { try { body.lang = LANG; } catch (e) {} }
   return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
@@ -3324,6 +3410,7 @@ function init(data) {
     refreshProfileUI();
   }
   renderCountdown();
+  renderOpenings();
   renderKeyRaces();
   var fgo = document.getElementById('finder-go');
   if (fgo) fgo.addEventListener('click', function () {
@@ -3611,7 +3698,7 @@ try {
 } catch (e) {}`;
 const NAV = [
   ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/packages', '套票', 'Packages', 'packages'], ['/beginner', '新手', 'First race', 'beginner'],
-  ['/match', '幫我選', 'Race Finder', 'match'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards', 'rankings'],
+  ['/match', '幫我選', 'Race Finder', 'match'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/openings', '開報週表', 'Openings', 'openings'], ['/rankings', '達標計數機', 'Standards', 'rankings'],
   ['/column', '專欄', 'Column', 'column'], ['/my', '我的清單', 'My List', 'my']
 ];
 // Phone-first navigation: 4 core sections live in the fixed bottom tab
@@ -3622,7 +3709,7 @@ const TABS = [
 ];
 const MORE = [
   ['/running-class', '跑班', 'Running Class', 'running-class'], ['/packages', '套票', 'Packages', 'packages'], ['/match', '幫我選', 'Race Finder', 'match'],
-  ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
+  ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/openings', '開報週表', 'Openings', 'openings'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
   ['/column', '專欄', 'Column', 'column'], ['/beginner', '新手', 'First race', 'beginner']
 ];
 const TB_ICONS = {

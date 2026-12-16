@@ -178,6 +178,27 @@ try {
 function saveReminders() {
   try { fs.writeFileSync(REMINDERS_FILE, JSON.stringify(remindersStore)); } catch (e) { /* ephemeral fs: ignore */ }
 }
+// Lifecycle stages a signup can cover. Dates are ALWAYS derived here
+// from the race record — the client only names the stages it wants, so a
+// stored stage date can never disagree with the published race data.
+const REMINDER_STAGE_DATES = {
+  open: r => r.ballotOpenDate || r.entryOpenDate || null,
+  ballotClose: r => r.ballotCloseDate || null,
+  results: r => r.ballotResultDate || null,
+  deadline: r => r.entryDeadline || null,
+  payment: r => r.payDeadline || null
+};
+function reminderStagesFor(body, race) {
+  if (!Array.isArray(body.stages)) return null;
+  const out = [];
+  for (const name of body.stages) {
+    const fn = REMINDER_STAGE_DATES[String(name)];
+    if (!fn) continue;
+    const date = fn(race);
+    if (date && !out.some(s => s.stage === String(name))) out.push({ stage: String(name), date: date });
+  }
+  return out.length ? out : null;
+}
 const reminderLastPost = new Map();
 function handleReminderPost(body, req) {
   if (body.website) return { ok: true }; // honeypot: silently drop bots
@@ -190,15 +211,25 @@ function handleReminderPost(body, req) {
   const now = Date.now();
   if (now - (reminderLastPost.get(clientKey) || 0) < 5000) return { error: isEn(body) ? 'Too fast — wait a few seconds and try again.' : '太快了，等幾秒再試。' };
   reminderLastPost.set(clientKey, now);
+  const stages = reminderStagesFor(body, race);
   const existing = remindersStore.signups.find(x => x.email === email && x.raceKey === raceKey);
-  if (existing) return { ok: true, already: true };
+  if (existing) {
+    if (stages) {
+      const have = new Set((existing.stages || []).map(s => s.stage));
+      let changed = false;
+      for (const s of stages) if (!have.has(s.stage)) { (existing.stages = existing.stages || []).push(s); changed = true; }
+      if (changed) saveReminders();
+    }
+    return { ok: true, already: true };
+  }
   const signup = {
     email: email, raceKey: raceKey,
     raceName: race.nameZh || race.nameEn || '',
     entryDeadline: race.entryDeadline || null,
-    source: ['want', 'outbound'].includes(String(body.source)) ? String(body.source) : 'want',
+    source: ['want', 'outbound', 'openings', 'lifecycle'].includes(String(body.source)) ? String(body.source) : 'want',
     ts: now
   };
+  if (stages) signup.stages = stages;
   remindersStore.signups.push(signup);
   saveReminders();
   bump('event', 'reminder_signup');
@@ -210,8 +241,8 @@ function handleReminderPost(body, req) {
 function handleRemindersExport(url) {
   if (!ADMIN_TOKEN || url.searchParams.get('token') !== ADMIN_TOKEN) return null;
   const escCsv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const rows = [['email', 'raceKey', 'raceName', 'entryDeadline', 'source', 'signedUpAt']];
-  for (const x of remindersStore.signups) rows.push([x.email, x.raceKey, x.raceName, x.entryDeadline, x.source, new Date(x.ts).toISOString()]);
+  const rows = [['email', 'raceKey', 'raceName', 'entryDeadline', 'source', 'stages', 'signedUpAt']];
+  for (const x of remindersStore.signups) rows.push([x.email, x.raceKey, x.raceName, x.entryDeadline, x.source, (x.stages || []).map(s => s.stage + ':' + s.date).join(';'), new Date(x.ts).toISOString()]);
   return rows.map(r => r.map(escCsv).join(',')).join('\n') + '\n';
 }
 // --- member accounts (v1, OPTIONAL — guests keep full access to
@@ -795,7 +826,7 @@ function ballotStrip(r, lang) {
 }
 function sitemapXml() {
   const base = 'https://allez-kc43.onrender.com';
-  const routes = ['/', '/races', '/calendar', '/packages', '/account', '/running-class', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/about', '/privacy', '/terms', '/schkm', '/hakone', '/taipei', '/column'];
+  const routes = ['/', '/races', '/calendar', '/packages', '/account', '/running-class', '/beginner', '/match', '/deadlines', '/openings', '/rankings', '/my', '/partners', '/trust', '/about', '/privacy', '/terms', '/schkm', '/hakone', '/taipei', '/column'];
   const urls = routes.map(p => base + p).concat(PUBLIC_RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
@@ -1381,7 +1412,7 @@ const server = http.createServer(async (req, res) => {
       bump('page');
       return send(200, art, 'text/html; charset=utf-8');
     }
-    const PAGES = { '/races': 'races', '/beginner': 'beginner', '/match': 'match', '/deadlines': 'deadlines', '/rankings': 'rankings', '/my': 'my', '/calendar': 'calendar' };
+    const PAGES = { '/races': 'races', '/beginner': 'beginner', '/match': 'match', '/deadlines': 'deadlines', '/rankings': 'rankings', '/my': 'my', '/calendar': 'calendar', '/openings': 'openings' };
     if (req.method === 'GET' && PAGES[url.pathname]) {
       bump('page');
       return send(200, require('./pages').build(PAGES[url.pathname], reqLangVal), 'text/html; charset=utf-8');

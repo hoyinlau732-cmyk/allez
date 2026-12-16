@@ -101,7 +101,8 @@ const SEC_FIRST = `  <section class="sec" id="sec-first" style="margin-top:26px"
       <div class="first-list" id="first-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
     </div>
   </section>`;
-const TOOLBAR = `  <div class="toolbar" id="toolbar">
+const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href="/openings" style="text-decoration:none">開報週表：即將開報的賽事 →</a></div>
+  <div class="toolbar" id="toolbar">
     <div class="tb-row1">
       <span class="tb-title"><span class="bar"></span>篩選</span>
       <span class="tb-count" id="tb-count"></span>
@@ -158,6 +159,11 @@ const SEC_COUNTDOWN = `  <section class="sec" id="sec-countdown">
     <p class="sec-sub">最緊急的排在前面。截止日期為主辦單位當地日期，確實時間以官方公佈為準。</p>
     <div class="cd-list" id="cd-list"></div>
     <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入你的行事曆，每場截止前 7 日與前 1 日都會提醒你。</p></div>
+  </section>`;
+const SEC_OPENINGS = `  <section class="sec" id="sec-openings">
+    <div class="sec-head"><h2>開報週表</h2><span class="line"></span></div>
+    <p class="sec-sub">即將開始接受報名的賽事，按開報日期排列。只列出已核實開報日期的賽事；尚未公布開報日期的賽事不會列出，可到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>查看全部賽事，或看<a href="/deadlines" style="color:var(--accent);font-weight:700">截止倒數</a>。</p>
+    <div class="cd-list" id="openings-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>`;
 const SEC_AI = `  <section class="sec" id="sec-ai">
     <div class="sec-head"><h2>個人篩選</h2><span class="line"></span></div>
@@ -319,6 +325,7 @@ const HUB_RACES = `  <section class="sec" id="sec-hub-races">
 const HUB_CD = `  <section class="sec" id="sec-hub-cd" style="margin-top:26px">
     <div class="sec-head"><h2>即將截止</h2><span class="line"></span><a class="btn btn-line" href="/deadlines" style="text-decoration:none">看全部 →</a></div>
     <div class="cd-list" id="hub-cd-list"></div>
+    <div style="margin-top:10px"><a class="btn btn-line" href="/openings" style="text-decoration:none">開報週表：即將開報的賽事 →</a></div>
   </section>
 `;
 const HUB_KEY = `  <section class="sec" id="sec-hub-key" style="margin-top:26px">
@@ -524,6 +531,10 @@ const PAGES_EN_SUBS = [
   [">顯示更多</button>", ">Show more</button>"],
   // countdown section
   ["<h2>截止倒數</h2>", "<h2>Deadline countdown</h2>"],
+  ["<h2>開報週表</h2>", "<h2>Entry openings</h2>"],
+  ["即將開始接受報名的賽事，按開報日期排列。只列出已核實開報日期的賽事；尚未公布開報日期的賽事不會列出，可到", "Races whose entries are about to open, sorted by opening date. Only races with a verified opening date are listed; races without an announced opening date are not shown — see "],
+  [">賽事頁</a>查看全部賽事，或看", ">the race list</a> for every race, or the "],
+  ["</a>。", "</a>."],
   ["最緊急的排在前面。截止日期為主辦單位當地日期，確實時間以官方公佈為準。", "Most urgent first. Deadlines are the organiser's local date; exact times are as officially announced."],
   ["訂閱截止日曆（全部賽事）</a>", "Subscribe to the deadline calendar (all races)</a>"],
   ["下載 .ics 加入你的行事曆，每場截止前 7 日與前 1 日都會提醒你。", "Add the .ics file to your calendar app — every deadline gets a reminder 7 days and 1 day before."],
@@ -639,6 +650,7 @@ const PAGES_EN_SUBS = [
   ["<h2>今季香港精選</h2>", "<h2>Hong Kong picks this season</h2>"],
   [">看全部 →</a>", ">See all →</a>"],
   ["<h2>即將截止</h2>", "<h2>Closing soon</h2>"],
+  ["開報週表：即將開報的賽事 →", "Entry openings: races opening soon →"],
   ["<h2>按類型找</h2>", "<h2>Browse by type</h2>"],
   ["<span class=\"tt\">全馬</span>", "<span class=\"tt\">Marathon</span>"],
   ["<span class=\"tt\">半馬</span>", "<span class=\"tt\">Half marathon</span>"],
@@ -691,6 +703,7 @@ const TITLES = {
   beginner: ['ALLEZ — 第一次比賽', 'ALLEZ — Your first race'],
   match: ['ALLEZ — 幫我選', 'ALLEZ — Race Finder'],
   deadlines: ['ALLEZ — 截止倒數', 'ALLEZ — Deadline countdown'],
+  openings: ['ALLEZ — 開報週表', 'ALLEZ — Entry openings'],
   rankings: ['ALLEZ — 達標計數機', 'ALLEZ — Standards Calculator'],
   my: ['ALLEZ — 我的清單', 'ALLEZ — My List'],
   calendar: ['ALLEZ — 賽事日曆', 'ALLEZ — Race calendar']
@@ -709,6 +722,7 @@ function build(name, lang) {
   else if (name === 'rankings') out = shell.page({ title: TITLES.rankings[lang === 'en' ? 1 : 0], page: 'rankings', active: 'rankings', lang: lang, body: T(secRankings(lang), lang) });
   else if (name === 'my') out = shell.page({ title: TITLES.my[lang === 'en' ? 1 : 0], page: 'my', active: 'my', lang: lang, body: T(SEC_MINE + SEC_PBGAP, lang) });
   else if (name === 'calendar') out = shell.page({ title: TITLES.calendar[lang === 'en' ? 1 : 0], page: 'calendar', active: 'calendar', lang: lang, body: T(CAL_SEC, lang) });
+  else if (name === 'openings') out = shell.page({ title: TITLES.openings[lang === 'en' ? 1 : 0], page: 'openings', active: 'openings', lang: lang, body: T(SEC_OPENINGS, lang) });
   else return '';
   _cache[ck] = out;
   return out;
@@ -722,4 +736,5 @@ exports.deadlines = build('deadlines', 'zh');
 exports.rankings = build('rankings', 'zh');
 exports.my = build('my', 'zh');
 exports.calendar = build('calendar', 'zh');
+exports.openings = build('openings', 'zh');
 exports.__subs = PAGES_EN_SUBS;
