@@ -136,19 +136,19 @@ const BODY = `
 ${COURSE_SECTION}
   <section class="sec" id="sec-schkm-calc">
     <div class="sec-head"><h2>挑戰組・差多少</h2><span class="line"></span></div>
-    <p class="sec-sub">挑戰組按年齡組別設定達標時間，須在大會指定期間內、於認可賽事以淨時間（Net Time）做到才算。輸入你的 PB，選擇距離、組別與年齡組別，即刻知道差多少。</p>
+    <p class="sec-sub">挑戰組按年齡組別設定達標時間，須在大會指定期間內、於認可賽事以淨時間（Net Time）做到才算。輸入你的 PB，選擇距離、組別與年齡組別，即知差多少。</p>
     ${shell.CALC_PANEL}
   </section>
 
   <section class="sec" id="sec-schkm-remind">
-    <div class="sec-head"><h2>下屆提提你</h2><span class="line"></span></div>
+    <div class="sec-head"><h2>下屆提醒登記</h2><span class="line"></span></div>
     <p class="sec-sub">2027 屆公眾抽籤已於 ${esc(dlLine)} 截止。電郵提醒功能準備中，推出後會在下屆報名截止前 7 日及 1 日發出提醒；現可先登記電郵。</p>
     <div id="schkm-remind"></div>
   </section>
 
   <section class="sec" id="sec-schkm-reviews">
     <div class="sec-head"><h2>留言</h2><span class="line"></span></div>
-    <p class="sec-sub">跑過渣馬的人留下的一句兩句 — 最辛苦是哪一段、水站如何、明年會否再跑。未跑過的，可先看別人怎麼說，再決定下屆是否報名。</p>
+    <p class="sec-sub">跑過渣馬的，留下一句兩句：最辛苦是哪一段、水站如何、明年會否再跑。未跑過的，先看別人怎麼說，再決定下屆是否報名。</p>
     <div class="panel">
       <div class="card-stars" data-starsfor="schkm-2027"></div>
       <div id="schkm-cmt-slot"></div>
@@ -196,12 +196,12 @@ const SCHKM_EN_SUBS = [
   ['<h2>賽事一覽</h2>', '<h2>Race overview</h2>'],
   ['日期、費用、報名方法與逐步教學，都在這張卡內。', 'Date, fees, entry method and the step-by-step guide are all in this card.'],
   ['<h2>挑戰組・差多少</h2>', '<h2>Challenge Group — the gap</h2>'],
-  ['挑戰組按年齡組別設定達標時間，須在大會指定期間內、於認可賽事以淨時間（Net Time）做到才算。輸入你的 PB，選擇距離、組別與年齡組別，即刻知道差多少。',
+  ['挑戰組按年齡組別設定達標時間，須在大會指定期間內、於認可賽事以淨時間（Net Time）做到才算。輸入你的 PB，選擇距離、組別與年齡組別，即知差多少。',
    'Challenge Group qualifying times are set by age group and must be run as a net time at a recognised event within the organiser\'s qualifying window. Enter your PB and pick your distance, group and age group to see your gap.'],
   ['<h2>留言</h2>', '<h2>Comments</h2>'],
-  ['跑過渣馬的人留下的一句兩句 — 最辛苦是哪一段、水站如何、明年會否再跑。未跑過的，可先看別人怎麼說，再決定下屆是否報名。',
-   'A line or two from runners who have run SCHKM — the toughest stretch, the water stations, whether they would run it again. Not run it yet? Read these before deciding on the next edition.</p><p class="sec-sub">Comments are written by local runners in Chinese.'],
-  ['<h2>下屆提提你</h2>', '<h2>Next edition reminders</h2>'],
+  ['跑過渣馬的，留下一句兩句：最辛苦是哪一段、水站如何、明年會否再跑。未跑過的，先看別人怎麼說，再決定下屆是否報名。',
+   'A line or two from runners who have run SCHKM: the toughest stretch, the water stations, whether they would run it again. Not run it yet? Read these first.</p><p class="sec-sub">Comments are written by local runners in Chinese.'],
+  ['<h2>下屆提醒登記</h2>', '<h2>Next edition — reminder sign-up</h2>'],
   ['<h2>其他大賽</h2>', '<h2>More big races</h2>'],
   ['箱根駅伝 2027 形勢', 'Hakone Ekiden 2027 — form guide'],
   ['2027 年 1 月 2–3 日 — 21 隊戰力表、全名單成績。', '2–3 January 2027 — team strength table and full entry lists with PBs.'],

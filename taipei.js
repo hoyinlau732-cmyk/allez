@@ -91,7 +91,7 @@ function intlSection() {
     return `
   <section class="sec" id="sec-taipei-intl">
     <div class="sec-head"><h2>國際組形勢</h2><span class="line"></span></div>
-    <p class="sec-sub">大會已公佈今年的邀請精英名單。以下按個人最佳成績整理，供大家對照各人的實力與近況。</p>
+    <p class="sec-sub">大會已公布今年的邀請精英名單。以下按個人最佳成績整理，供對照各人的實力與近況。</p>
     <div class="panel">
       <h3 style="margin:4px 0 2px;font-size:var(--fs-3)">男子組</h3>
       ${invitedRows(inv.men)}
@@ -104,7 +104,7 @@ function intlSection() {
   return `
   <section class="sec" id="sec-taipei-intl">
     <div class="sec-head"><h2>國際組形勢</h2><span class="line"></span></div>
-    <p class="sec-sub">大會尚未公佈今年的邀請精英名單。以下列出上屆受邀精英跑手的實際名次與成績，作為今年形勢的對照基準。</p>
+    <p class="sec-sub">大會尚未公布今年的邀請精英名單。以下列出上屆受邀精英跑手的實際名次與成績，作為今年形勢的對照基準。</p>
     <div class="panel">
       <h3 style="margin:4px 0 2px;font-size:var(--fs-3)">上屆男子組受邀精英</h3>
       ${benchRows(b.men)}
@@ -182,7 +182,7 @@ function preRaceSection() {
   return `
   <section class="sec" id="sec-taipei-prerace">
     <div class="sec-head"><h2>賽前包</h2><span class="line"></span></div>
-    <p class="sec-sub">領物資、起跑、寄袋、比賽日交通 — 出發前看這一版就夠。</p>
+    <p class="sec-sub">領物資、起跑、寄袋與比賽日交通，出發前先看。</p>
     <div class="panel">${blocks}
     </div>
     <p class="srcline">${esc(PRERACE.sourcesLine || '')}</p>
@@ -305,7 +305,7 @@ const TAIPEI_EN_SUBS = [
   ['<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">男子組</h3>', '<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">Men</h3>'],
   ['<h3 style="margin:16px 0 2px;font-size:var(--fs-3)">女子組</h3>', '<h3 style="margin:16px 0 2px;font-size:var(--fs-3)">Women</h3>'],
   ['<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">上屆男子組受邀精英</h3>', '<h3 style="margin:4px 0 2px;font-size:var(--fs-3)">Last year\'s invited elite men</h3>'],
-  ['大會尚未公佈今年的邀請精英名單。以下列出上屆受邀精英跑手的實際名次與成績，作為今年形勢的對照基準。', 'The organiser has not yet announced this year\'s invited elite field. Below are last year\'s invited elites with their actual finishing places and times — the form benchmark for this year.'],
+  ['大會尚未公布今年的邀請精英名單。以下列出上屆受邀精英跑手的實際名次與成績，作為今年形勢的對照基準。', 'The organiser has not yet announced this year\'s invited elite field. Below are last year\'s invited elites with their actual finishing places and times — the form benchmark for this year.'],
   ['名次為上屆實際名次；第 4、5 名並非受邀精英跑手，故未列入。', 'Places are the actual finishing places last year; 4th and 5th were not invited elites and are not listed.'],
   ['距離比賽尚有 ', 'Race day in '],
   [' 日</span>', ' days</span>'],
@@ -321,7 +321,7 @@ const TAIPEI_EN_SUBS = [
   ['報名狀態', 'Entry status'],
   ['已截止 · 截止日期：', 'Closed · Entry deadline: '],
   ['<h2>賽前包</h2>', '<h2>Pre-race pack</h2>'],
-  ['領物資、起跑、寄袋、比賽日交通 — 出發前看這一版就夠。', 'Bib collection, start, bag drop and race-day transport — everything you need before you set off.'],
+  ['領物資、起跑、寄袋與比賽日交通，出發前先看。', 'Bib collection, start, bag drop and race-day transport — everything you need before you set off.'],
   ['<h2>賽後</h2>', '<h2>After the race</h2>'],
   ['比賽已經完結 — 成績、相片與證書請到官方領取。', 'The race is over — results, photos and certificates are on the official pages.'],
   ['官方成績', 'Official results'],

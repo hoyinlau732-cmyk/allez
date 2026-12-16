@@ -35,7 +35,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
     <div class="hero-top">
       <div>
         <div class="wordmark fd">ALLEZ<span class="dot">.</span></div>
-        <div class="subtitle">賽事主辦方合作方案。</div>
+        <div class="subtitle">主辦方合作方案</div>
       </div>
     </div>
     <nav class="hero-nav">
@@ -49,17 +49,17 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
 <div class="wrap">
   <section class="sec" id="sec-partners">
     <div class="sec-head"><span class="sec-no fd">✦</span><h1>主辦方合作</h1><span class="line"></span></div>
-    <p style="font-size:19px;font-weight:900;line-height:1.45">與 ALLEZ 合作 — 把你的比賽，帶到合適的跑手面前。</p>
-    <p class="sec-sub" style="margin-top:6px">我們不只列出你的比賽，還會幫你將名額配對給真正合資格、真正想跑的人。</p>
+    <p style="font-size:19px;font-weight:900;line-height:1.45">與 ALLEZ 合作 — 把比賽帶到合適的跑手面前。</p>
+    <p class="sec-sub" style="margin-top:6px">我們不只上架，還按資格把名額配對給合資格的跑手。</p>
     <div class="howgrid">
       <div class="howcard"><h3>精準參賽者</h3><p>按年齡、資格、PB 與預算配對，不亂推。</p></div>
-      <div class="howcard"><h3>截止倒數與重點曝光</h3><p>你的比賽會在日曆、截止倒數與個人篩選推薦介面讓跑手看到，不用自己逐個渠道宣傳。</p></div>
+      <div class="howcard"><h3>截止倒數與重點曝光</h3><p>比賽會出現在日曆、截止倒數與個人篩選，不用逐個渠道宣傳。</p></div>
       <div class="howcard"><h3>真人參賽後感</h3><p>跑手賽後在賽事頁留下後感，口碑逐屆累積。</p></div>
       <div class="howcard"><h3>合作查詢，一個聯絡點</h3><p>合作安排與宣傳配合，經一個聯絡點對接；參賽者的報名、付款與行程，仍由主辦方與持牌旅行社直接處理。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
       <p style="font-size:15px"><strong>我們今天實際提供的：</strong>經核實的賽事上架（連同最後核實日期）、報名截止倒數、按資格與 PB 的個人配對推介、標準版網上報名表格（試行中），以及賽後參賽者後感累積。我們不承諾預留名額；正式報名與付款，仍由主辦方或其指定渠道直接處理。</p>
-      <p style="font-size:15px;margin-top:10px"><strong>海外賽事套票：</strong>參賽名額 ＋ 酒店與行程，由持牌旅行社 Holication Travel Service Limited（牌照 354708）提供及售賣，訂房與行程安排合規有保障；賽前訓練班則由我們的訓練合作伙伴 Sportiverse 提供。</p>
+      <p style="font-size:15px;margin-top:10px"><strong>海外賽事套票：</strong>參賽名額 ＋ 酒店與行程，由持牌旅行社 Holication Travel Service Limited（牌照 354708）提供及售賣；賽前訓練班由訓練合作伙伴 Sportiverse 提供。</p>
       <p style="font-size:13.5px;color:var(--dim);margin-top:10px">適合哪些主辦方：海外賽事想吸引香港跑手 ・ 本地賽事想填滿冷門組別 ・ 新賽事想要第一批口碑。</p>
       <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn btn-red" href="https://wa.me/85267960300" target="_blank" rel="noopener">WhatsApp 談合作 ↗</a>
@@ -97,7 +97,7 @@ try {
 const PARTNERS_EN_SUBS = [
   ['<title>ALLEZ — 主辦方合作</title>', '<title>ALLEZ — Organiser partnerships</title>'],
   ['content="ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法與參賽後感，一站盡覽。"', 'content="ALLEZ — a worldwide race calendar: races, entry deadlines, how to enter and runner reviews, all in one place."'],
-  ['賽事主辦方合作方案。', 'Partnership options for race organisers.'],
+  ['主辦方合作方案', 'Partnerships for race organisers'],
   ['← 返回首頁</a>', '← Back to home</a>'],
   ['<a href="/races">賽事日曆</a>', '<a href="/races">Race calendar</a>'],
   ['<a href="/rankings">達標計數機</a>', '<a href="/rankings">Standards Calculator</a>'],

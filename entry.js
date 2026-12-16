@@ -297,7 +297,7 @@ function cleanSubmission(cfg, fields) {
     if (d.type === 'textarea') v = D.stripUrls(v).trim().slice(0, d.max);
     else v = D.stripUrls(v).replace(/\s+/g, ' ').trim().slice(0, d.max || 200);
     if (d.req && !v) return err(en ? 'Please fill in every required field.' : '請填寫所有必填欄位。');
-    if (v && D.commentBlocked(v)) return err(en ? 'Some words in the form cannot be submitted — please rephrase.' : '表格中有字眼無法提交，請改一改再試。');
+    if (v && D.commentBlocked(v)) return err(en ? 'Some words in the form cannot be submitted — please rephrase.' : '表格內容有字眼無法提交，請修改後再試。');
     if (d.type === 'email' && v && (!EMAIL_RE.test(v) || v.length > 254)) return err(en ? 'That email format looks wrong — please check it.' : '電郵格式不正確，請再檢查。');
     if (d.type === 'tel' && v && !/^\+?[\d][\d\s-]{5,19}$/.test(v)) return err(en ? 'That phone number looks wrong — please check it.' : '電話格式不正確，請再檢查。');
     if (d.type === 'select' && v && d.options.indexOf(v) < 0) return err(en ? 'Please choose from the list.' : '請從清單中選擇。');
@@ -573,7 +573,7 @@ function confirmationPage(lang, key, token) {
     + '<div class="panel"><p style="font-size:15px"><strong>' + L('報名已直接交予主辦方。', 'Your entry has gone directly to the organiser.') + '</strong></p>'
     + '<div class="fgrid" style="margin-top:12px">' + rowsHtml + '</div>'
     + (s.hadFile ? '<p class="p-note" style="margin-top:10px">' + L('你上載的文件會於交付主辦方後 7 天內刪除。', 'Your uploaded file will be deleted within 7 days after delivery to the organiser.') + '</p>' : '')
-    + '<p class="p-note" style="margin-top:10px">' + L('請保存本頁連結，之後可隨時回來查看這份確認。', 'Keep this page\u2019s link — you can come back to this confirmation any time.') + '</p>'
+    + '<p class="p-note" style="margin-top:10px">' + L('請保存本頁連結，隨時回來查看確認。', 'Keep this page\u2019s link — come back to this confirmation any time.') + '</p>'
     + '</div></section>'
     + '<section class="sec"><div class="sec-head"><h2>' + L('付款安排', 'Payment') + '</h2><span class="line"></span></div>'
     + '<div class="panel">' + payHtml
@@ -600,7 +600,7 @@ function entrySection(r, lang) {
   return '<section class="sec" id="sec-entry"><div class="sec-head"><h2>' + (en ? 'Entry' : '報名') + '</h2><span class="line"></span></div>'
     + '<p class="sec-sub">' + (en ? 'Enter here — your details go directly to the organiser (' + esc(orgName(cfg, en)) + ').' : '在此填表報名，資料會直接交予主辦方（' + esc(orgName(cfg, en)) + '）。') + '</p>'
     + '<div class="panel"><p style="font-size:13.5px;color:var(--dim)">' + esc(feesLine(cfg, en)) + '</p>'
-    + '<div style="margin-top:12px"><a class="btn btn-red" href="/entry/' + encodeURIComponent(cfg.key) + '" style="text-decoration:none">' + (en ? 'Enter now' : '立即報名') + '</a></div></div></section>';
+    + '<div style="margin-top:12px"><a class="btn btn-red" href="/entry/' + encodeURIComponent(cfg.key) + '" style="text-decoration:none">' + (en ? 'Enter' : '報名') + '</a></div></div></section>';
 }
 
 // ---------- organiser view (delivery mode b) ----------

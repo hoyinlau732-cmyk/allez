@@ -215,10 +215,10 @@ function buildBody() {
 
   <section class="sec" id="sec-hakone-teams">
     <div class="sec-head"><h2>各隊名單</h2><span class="line"></span></div>
-    <p class="sec-sub">21 隊、每隊 16 名報名跑手，連學年、10000 米與半馬個人最佳成績。點開一隊即可看到全隊名單；哪 10 人正選跑哪個區間，大會將於 12 月 29 日公佈。</p>
+    <p class="sec-sub">21 隊、每隊 16 名報名跑手，連學年、10000 米與半馬個人最佳成績。點開一隊即可看到全隊名單；哪 10 人正選跑哪個區間，大會將於 12 月 29 日公布。</p>
     <noscript><p class="srcline">各隊名單需要啟用 JavaScript 才能載入。</p></noscript>
     ${teamBlocks}
-    <p class="srcline">名單來源：関東学生陸上競技連盟官方公佈（2026-12-10）。</p>
+    <p class="srcline">名單來源：関東学生陸上競技連盟官方公布（2026-12-10）。</p>
   </section>
 
   <section class="sec" id="sec-hakone-comments">
@@ -263,9 +263,9 @@ const HAKONE_EN_SUBS = [
   ['主將：', 'Captain: '],
   ['報名名單 16 人，按 10000m 成績排序（未有 10000m 紀錄者排在最後）。', '16 entered runners, sorted by 10,000m PB (those without a 10,000m mark are listed last).'],
   ['<h2>各隊名單</h2>', '<h2>Team entry lists</h2>'],
-  ['21 隊、每隊 16 名報名跑手，連學年、10000 米與半馬個人最佳成績。點開一隊即可看到全隊名單；哪 10 人正選跑哪個區間，大會將於 12 月 29 日公佈。',
+  ['21 隊、每隊 16 名報名跑手，連學年、10000 米與半馬個人最佳成績。點開一隊即可看到全隊名單；哪 10 人正選跑哪個區間，大會將於 12 月 29 日公布。',
    '21 teams, 16 entered runners each, with year of study and 10,000m / half-marathon PBs. Open a team to see its full list; the 10 leg assignments will be announced on 29 December.'],
-  ['名單來源：関東学生陸上競技連盟官方公佈（2026-12-10）。', 'Entry lists: official announcement by the Kanto Inter-University Athletic Union (10 December 2026).'],
+  ['名單來源：関東学生陸上競技連盟官方公布（2026-12-10）。', 'Entry lists: official announcement by the Kanto Inter-University Athletic Union (10 December 2026).'],
   ['<h2>其他大賽</h2>', '<h2>More big races</h2>'],
   ['渣打香港馬拉松 2027 專頁', 'Standard Chartered Hong Kong Marathon 2027'],
   ['2027 年 1 月 17 日比賽 — 挑戰組達標差多少、參賽後感、下屆提醒。', 'Race day 17 January 2027 — Challenge Group gap calculator, runner reviews, next-edition reminders.'],
@@ -314,10 +314,10 @@ function buildHakone(lang) {
     lang: lang,
     desc: lang === 'en'
       ? 'The 103rd Hakone Ekiden, 2–3 January 2027: team strength table, full 16-runner entry lists with 10,000m PBs, and guest commentary. Data from the official Kanto Inter-University Athletic Union announcement.'
-      : '第103回箱根駅伝（2027 年 1 月 2–3 日）：21 隊戰力表、每隊 16 人全名單與 10000 米 PB，附嘉賓點評。資料來自関東学連官方公佈。',
+      : '第103回箱根駅伝（2027 年 1 月 2–3 日）：21 隊戰力表、每隊 16 人全名單與 10000 米 PB，附嘉賓點評。資料來自関東学連官方公布。',
     ogDesc: lang === 'en'
       ? 'The 103rd Hakone Ekiden, 2–3 January 2027: team strength table, full 16-runner entry lists with 10,000m PBs, and guest commentary. Data from the official Kanto Inter-University Athletic Union announcement.'
-      : '第103回箱根駅伝（2027 年 1 月 2–3 日）：21 隊戰力表、每隊 16 人全名單與 10000 米 PB，附嘉賓點評。資料來自関東学連官方公佈。',
+      : '第103回箱根駅伝（2027 年 1 月 2–3 日）：21 隊戰力表、每隊 16 人全名單與 10000 米 PB，附嘉賓點評。資料來自関東学連官方公布。',
     ogImage: 'https://allez.hk/og/hakone.svg',
     body: body
   });

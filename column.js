@@ -68,7 +68,7 @@ function buildIndex(entries, lang) {
   const body = `
   <section class="sec" style="margin-top:26px">
     <div class="sec-head"><h2>${en ? 'Column' : '專欄'}</h2><span class="line"></span></div>
-    <p class="sec-sub">${en ? 'Coaches and runners read the race data we compile and write their take on the big international races.' : '我們請教練與跑手，根據 ALLEZ 整理的賽事數據，寫下他們對國際大賽的看法。'}</p>
+    <p class="sec-sub">${en ? 'Coaches and runners write their take on the big international races, from the race data ALLEZ compiles.' : '教練與跑手按 ALLEZ 整理的賽事數據，寫下對國際大賽的看法。'}</p>
     ${en ? '<p class="p-note" style="margin-bottom:12px">Guest commentary is written in Chinese.</p>' : ''}
     ${cards}
   </section>`;

@@ -847,7 +847,7 @@ function cmtBoxHtml(key) {
     + '<div class="rowin"><label class="btn btn-line photobtn">加相（可選）<input type="file" id="cmtphoto-' + key + '" accept="image/*" style="display:none"></label><span class="cmt-msg" id="cmtphotomsg-' + key + '"></span></div>'
     + '<label class="consent"><input type="checkbox" id="cmtconsent-' + key + '"><span>上載相片的話，我授權 ALLEZ 使用這張相（不勾選就不要加相）。</span></label>'
     + '</div>'
-    + '<div class="hint">留言會即時公開，不用開戶口。說你的經歷即可；不要人身攻擊、粗口或者貼連結，不要貼個人資料。</div></div>'
+    + '<div class="hint">留言會即時公開，不用開戶口。說你的經歷即可；不要人身攻擊、粗口或貼連結，不要貼個人資料。</div></div>'
     + '<div id="cmtlist-' + key + '" style="margin-top:12px"><div class="cmt-empty">載入中…</div></div></div>';
 }
 
@@ -1230,7 +1230,7 @@ function render(reset, appendMore) {
     var sug = F.q ? suggestRace(F.q) : null;
     geEl.innerHTML = sug
       ? (EN ? 'No races found for &ldquo;' + esc(F.q) + '&rdquo;. Did you mean: <a href="#" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>?' : '找不到「' + esc(F.q) + '」的賽事。你是否想找：<a href="#" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>？')
-      : (EN ? 'No races match the current filters. Try widening them or clearing the filters.' : '沒有符合篩選的賽事，可嘗試放寬條件或者清除篩選。');
+      : (EN ? 'No races match. Try loosening the filters or clearing them.' : '沒有符合的賽事，試試放寬條件或清除篩選。');
     var sgEl = document.getElementById('ge-sug');
     if (sgEl) sgEl.addEventListener('click', function (ev) { ev.preventDefault(); var se = document.getElementById('f-search'); if (se) se.value = sug.q; F.q = sug.q; applyFilter(false); });
     // Zero results is a dead end at the moment of strongest intent:
@@ -1262,7 +1262,7 @@ function setModeUI(m) {
   document.getElementById('races-title').textContent = m === 'curated' ? '今季香港精選' : '賽事';
   document.getElementById('races-sub').textContent = m === 'curated'
     ? ''
-    : '全部賽事 — 最新消息以官方公佈為準。';
+    : '全部賽事 — 最新消息以官方公布為準。';
 }
 function applyFilter(scroll) { track('use_filters'); if (MODE === 'curated' && filtersActive()) setModeUI('all'); render(true); }
 
@@ -1693,7 +1693,7 @@ function bindCardButtons() {
     var key = this.getAttribute('data-ask');
     var q = document.getElementById('askq-' + key).value.trim();
     var ans = document.getElementById('askans-' + key);
-    ans.style.display = 'block'; ans.textContent = '正在為你搜尋，請稍候…';
+    ans.style.display = 'block'; ans.textContent = '搜尋中…';
     this.disabled = true; var btn = this;
     post('/api/assistant', { key: key, question: q }).then(function (d) {
       ans.innerHTML = d.answer ? fmtAnswer(d.answer) : '出了問題：' + esc(d.error || '未知錯誤');
@@ -1807,7 +1807,7 @@ function bindCardButtons() {
     var photo = CMT_PHOTO[key] || '';
     var consentEl = document.getElementById('cmtconsent-' + key);
     var consent = !!(consentEl && consentEl.checked);
-    if (photo && !consent) { msg.textContent = '已上載相片 — 勾選授權格才能刊登，或者不要加相。'; return; }
+    if (photo && !consent) { msg.textContent = '已上載相片 — 勾選授權格才能刊登，或不要加相。'; return; }
     var subs = { course: subVal(key, 'course'), water: subVal(key, 'water'), bags: subVal(key, 'bags'), transport: subVal(key, 'transport') };
     btn.disabled = true; msg.textContent = '刊登中…';
     post('/api/comments', { raceId: key, name: name, tag: tag, band: band, text: text, rating: rating, subs: subs, photo: photo, photoConsent: consent }).then(function (d) {
@@ -2129,7 +2129,7 @@ function renderMine() {
     if (document.body.getAttribute('data-page') === 'my') {
       sec.style.display = '';
       var cur = curatedList().slice(0, 6);
-      body.innerHTML = '<p style="font-size:14px">尚未記錄賽事 — 在賽事卡或賽事頁點按「想報名／已報名」，就會記錄在這裡，幫你倒數截止日期。</p>'
+      body.innerHTML = '<p style="font-size:14px">尚未記錄賽事 — 在賽事卡或賽事頁點按「想報名／已報名」，就會記錄在這裡，自動倒數截止日期。</p>'
         + (cur.length ? '<div class="mine-gt" style="margin-top:16px">編輯精選 — 點按「想報名」加入清單</div><div class="grid" style="margin-top:10px">' + cur.map(cardSlim).join('') + '</div>' : '<p style="font-size:14px;margin-top:10px">去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部賽事。</p>');
       bindCardButtons();
     } else { sec.style.display = 'none'; }
@@ -3056,7 +3056,7 @@ function renderFirst() {
   list = list.slice(0, 6);
   var note = document.getElementById('bq-note');
   if (note) note.textContent = (answered && list.length) ? '按你的答案，這幾場適合你現在試：' : '';
-  if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (answered ? '按你的答案，暫時未有完全適合的比賽 — 可嘗試更改答案，或到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>慢慢選。' : '暫時未有適合新手試的香港比賽，稍後回來看看，或者去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>慢慢選。') + '</p>'; return; }
+  if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (answered ? '按你的答案，暫時未有完全適合的比賽 — 可更改答案，或到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>瀏覽。' : '暫時未有適合新手的香港比賽，可去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>瀏覽。') + '</p>'; return; }
   el.innerHTML = list.map(function (r) {
     var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(r.venue) : '');
     return '<div class="first-row"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + meta + '</div></div>'
@@ -3439,7 +3439,7 @@ function renderPbGap() {
   } else if (Object.keys(pbs).length) {
     h += '<p style="font-size:14px">讀到你的 PB，但還需要性別（與渣馬挑戰組的年齡組別）才能對照 — 在下面補上。</p>';
   } else {
-    h += '<p style="font-size:14px">未有可對照的 PB — 在下面輸入你的最佳時間，我們即刻幫你對照百傑門檻與渣馬挑戰組達標線。還沒有 PB？去<a href="/match" style="color:var(--accent);font-weight:700">個人篩選</a>填寫你的水平。</p>';
+    h += '<p style="font-size:14px">未有可對照的 PB — 在下面輸入你的最佳時間，即可對照百傑門檻與渣馬挑戰組達標線。還沒有 PB？去<a href="/match" style="color:var(--accent);font-weight:700">個人篩選</a>填寫你的水平。</p>';
   }
   // Entry form (structured PBs) — always available to add/correct.
   function tInputs(k) {
@@ -3769,8 +3769,8 @@ function wireRunningClass() {
         o.style.display = 'block';
         o.innerHTML = '';
         o.appendChild(document.createTextNode(EN
-          ? 'The submission did not go through — please register directly on WhatsApp 6796 0300 instead: '
-          : '提交不成功 — 請直接用 WhatsApp 6796 0300 登記：'));
+          ? 'The submission did not go through — please sign up directly via WhatsApp 6796 0300: '
+          : '提交不成功 — 請直接用 WhatsApp 6796 0300 報名：'));
         var a = document.createElement('a');
         a.href = 'https://wa.me/85267960300';
         a.target = '_blank'; a.rel = 'noopener';
@@ -3909,7 +3909,7 @@ function profilePayload(p) {
 }
 function runProfileMatch(p) {
   var el = document.getElementById('p-answer');
-  el.style.display = 'block'; el.textContent = '正在為你對照適合你現在狀態的比賽，請稍候…';
+  el.style.display = 'block'; el.textContent = '對照中…';
   post('/api/match', profilePayload(p)).then(function (d) { showAnswer(el, d); renderMatchShare(p, d); })
     .catch(function () { el.textContent = '連線出了問題，請再試。'; });
 }
@@ -3948,7 +3948,7 @@ function shareMatchCard() {
   x.fillStyle = '#ff6b64'; x.font = '700 26px Archivo, sans-serif';
   x.fillText('allez.hk/match', 56, 592);
   var done = function (blob) {
-    var text = 'ALLEZ 個人篩選幫我選了這幾場，你也試試：';
+    var text = 'ALLEZ 個人篩選為我選了這幾場，你也試試：';
     var url = location.origin + '/match';
     if (blob && navigator.canShare) {
       var file = new File([blob], 'allez-match.png', { type: 'image/png' });
@@ -4048,7 +4048,7 @@ function wireAiButton(btnId, ansId, build) {
     var el = document.getElementById(ansId);
     var payload = build();
     if (payload === null) return;
-    el.style.display = 'block'; el.textContent = '正在為你搜尋，請稍候…';
+    el.style.display = 'block'; el.textContent = '搜尋中…';
     this.disabled = true; var btn = this;
     post(payload.path, payload.body).then(function (d) { showAnswer(el, d); btn.disabled = false; })
       .catch(function () { el.textContent = '連線出了問題，請再試。'; btn.disabled = false; });
@@ -4320,7 +4320,7 @@ function init(data) {
     document.getElementById('pred-add2').addEventListener('click', function () {
       var s = document.getElementById('pred-second');
       s.style.display = s.style.display === 'none' ? '' : 'none';
-      this.textContent = s.style.display === 'none' ? '＋ 加多一項成績（更準）' : '－ 收起第二項成績';
+      this.textContent = s.style.display === 'none' ? '＋ 增加一項成績（更準）' : '－ 收起第二項成績';
     });
     document.getElementById('pred-w-tpl').addEventListener('change', function () {
       var v = this.value;
@@ -4447,7 +4447,7 @@ function init(data) {
   });
   document.getElementById('p-btn').addEventListener('click', function () {
     var level = document.getElementById('p-level').value.trim();
-    if (P_EXP === 'pb' && !level) { alert('請填你的 PB／水平，或者選「未跑過／不知道」'); return; }
+    if (P_EXP === 'pb' && !level) { alert('請填你的 PB／水平，或選「未跑過／不知道」'); return; }
     var prev = loadProfile() || {};
     var p = {
       sport: document.getElementById('p-sport').value,
@@ -4896,7 +4896,7 @@ const FOOTER = `  <footer>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">Beta 版 — 賽事資料持續核實更新中</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">看合作方案 →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">資料如何核實、出錯如何處理：<a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">我們如何核實資料・更正記錄 →</a></div>
-        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">去海外比賽，名額連酒店一起辦妥：<a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">海外賽事套票 →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">去海外比賽：<a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">海外賽事套票 →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)"><a href="/about" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">關於 ALLEZ</a>・<a href="/privacy" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">私隱政策</a>・<a href="/terms" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">使用條款</a></div>
       </div>
       <div class="src">資料來自各賽事主辦單位官方頁面；日期、費用與名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用的港幣數字是估算，實際收費以付款時為準。排名與賽事資料引述自各官方及公開來源，版權屬原站所有，我們只做整理與連結，並不是官方來源。© 2026 ALLEZ。</div>
@@ -4910,7 +4910,7 @@ const FOOTER_EN = `  <footer>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">Beta — race data is being verified and updated continuously</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">Organisers &amp; brands: <a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">See partnership options →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">How data is verified and corrected: <a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">How we check our data · correction log →</a></div>
-        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">Racing overseas? Entry and hotel together: <a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Overseas race packages →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">Racing overseas: <a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Overseas race packages →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)"><a href="/about" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">About ALLEZ</a> · <a href="/privacy" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Privacy</a> · <a href="/terms" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Terms</a></div>
       </div>
       <div class="src">Race information comes from each event organiser's official pages; dates, fees and quotas can change — check the organiser's latest announcement before entering. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.</div>
@@ -4949,7 +4949,7 @@ function qualPanel(lang) {
 function calcPanel(lang) {
   if (lang !== 'en') return CALC_PANEL;
   return `    <div class="panel" id="calc-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>How far off the standard are you?</strong> Enter your PB, pick a target, get the gap.</p>
+      <p style="font-size:15px"><strong>How far off the standard are you?</strong> Enter your PB and pick a target.</p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>Distance</label><select id="calc-dist"><option value="marathon">Marathon</option><option value="half">Half marathon</option><option value="10k">10K</option></select></div>
         <div class="fitem"><label>Group</label><select id="calc-sex"><option value="male">Men</option><option value="female">Women</option></select></div>
@@ -4969,7 +4969,7 @@ function calcPanel(lang) {
 // 「差幾多」calculator panel — shared by /rankings and the /schkm hub
 // (single source; calcRun() + wiring live in the client script above).
 const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>差多少才能達標？</strong> 輸入 PB、選目標，即刻計算。</p>
+      <p style="font-size:15px"><strong>差多少才能達標？</strong> 輸入 PB，選目標。</p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>距離</label><select id="calc-dist"><option value="marathon">全馬</option><option value="half">半馬</option><option value="10k">10K</option></select></div>
         <div class="fitem"><label>組別</label><select id="calc-sex"><option value="male">男子</option><option value="female">女子</option></select></div>
@@ -4999,7 +4999,7 @@ const PRED_PANEL = `    <div class="panel" id="pred-panel" style="margin-bottom:
           <div class="fitem"><label>你的成績（項目）</label><select id="pred-ev1"><option value="e400">400 米</option><option value="e800">800 米</option><option value="e1500">1500 米</option><option value="e5000" selected>5000 米</option><option value="e10000">10000 米</option><option value="ehm">半馬拉松</option><option value="emar">馬拉松</option></select></div>
           <div class="fitem"><label>時間（時／分／秒）</label><div class="timerow"><input id="pred-t1-h" type="number" min="0" max="99" placeholder="時"><input id="pred-t1-m" type="number" min="0" max="59" placeholder="分"><input id="pred-t1-s" type="number" min="0" max="59" placeholder="秒"></div></div>
         </div>
-        <p style="margin-top:10px"><a href="javascript:void(0)" id="pred-add2" style="color:var(--accent);font-weight:700;font-size:13.5px">＋ 加多一項成績（更準）</a></p>
+        <p style="margin-top:10px"><a href="javascript:void(0)" id="pred-add2" style="color:var(--accent);font-weight:700;font-size:13.5px">＋ 增加一項成績（更準）</a></p>
         <div class="fgrid" id="pred-second" style="display:none;margin-top:6px">
           <div class="fitem"><label>第二項成績（項目）</label><select id="pred-ev2"><option value="e400">400 米</option><option value="e800">800 米</option><option value="e1500">1500 米</option><option value="e5000">5000 米</option><option value="e10000" selected>10000 米</option><option value="ehm">半馬拉松</option><option value="emar">馬拉松</option></select></div>
           <div class="fitem"><label>時間（時／分／秒）</label><div class="timerow"><input id="pred-t2-h" type="number" min="0" max="99" placeholder="時"><input id="pred-t2-m" type="number" min="0" max="59" placeholder="分"><input id="pred-t2-s" type="number" min="0" max="59" placeholder="秒"></div></div>
@@ -5331,7 +5331,7 @@ const EN_SUBS = [
   // ask box
   ["placeholder=\"問問這場比賽（例如：外國人能報名嗎？）\"", "placeholder=\"Ask about this race (e.g. can overseas runners enter?)\""],
   ["data-ask=\"' + key + '\">提問</button>", "data-ask=\"' + key + '\">Ask</button>"],
-  ["正在為你搜尋，請稍候…", "Working on it — one moment…"],
+  ["搜尋中…", "Searching…"],
   ["出了問題：", "Something went wrong: "],
   ["未知錯誤", "unknown error"],
   ["連線出了問題，請再試。", "Connection problem — please try again."],
@@ -5373,10 +5373,10 @@ const EN_SUBS = [
   ["placeholder=\"最辛苦的部分、安排如何、下年會否再參加 — 一句即可\"", "placeholder=\"The toughest part, the arrangements, whether you would take part again — one line is enough\""],
   [">加相（可選）<input", ">Add a photo (optional)<input"],
   ["上載相片的話，我授權 ALLEZ 使用這張相（不勾選就不要加相）。", "If I upload a photo, I give ALLEZ permission to use it. (If you do not tick this, do not add a photo.)"],
-  ["留言會即時公開，不用開戶口。說你的經歷即可；不要人身攻擊、粗口或者貼連結，不要貼個人資料。",
+  ["留言會即時公開，不用開戶口。說你的經歷即可；不要人身攻擊、粗口或貼連結，不要貼個人資料。",
    "Comments are published immediately, no account needed. Just share your experience; no personal attacks, profanity or links, and please do not post personal details."],
   ["'請先寫下一句。'", "'Write a line first.'"],
-  ["'已上載相片 — 勾選授權格才能刊登，或者不要加相。'", "'You added a photo — tick the permission box to publish, or remove the photo.'"],
+  ["'已上載相片 — 勾選授權格才能刊登，或不要加相。'", "'You added a photo — tick the permission box to publish, or remove the photo.'"],
   ["'刊登中…'", "'Posting…'"],
   ["'多謝你的留言！'", "'Thanks for your comment!'"],
   ["'已加相 — 記得剔授權格。'", "'Photo added — remember to tick the permission box.'"],
@@ -5403,13 +5403,13 @@ const EN_SUBS = [
   ["'顯示 '", "'Showing '"],
   ["document.getElementById('races-title').textContent = m === 'curated' ? '今季香港精選' : '賽事';",
    "document.getElementById('races-title').textContent = m === 'curated' ? 'Hong Kong picks this season' : 'Races';"],
-  ["'全部賽事 — 最新消息以官方公佈為準。'", "'All races — check official announcements for the latest.'"],
+  ["'全部賽事 — 最新消息以官方公布為準。'", "'All races — check official announcements for the latest.'"],
   ["document.getElementById('tb-toggle-label').textContent = open ? '收起' : '展開';",
    "document.getElementById('tb-toggle-label').textContent = open ? 'Collapse' : 'Expand';"],
   ["this.textContent = open ? '收起 ▴' : '多填幾項，推介更準（可跳過）▾';",
    "this.textContent = open ? 'Show less ▴' : 'Add more for better matches (optional) ▾';"],
   // my list
-  ["'<p style=\"font-size:14px\">尚未記錄賽事 — 在賽事卡或賽事頁點按「想報名／已報名」，就會記錄在這裡，幫你倒數截止日期。</p>'",
+  ["'<p style=\"font-size:14px\">尚未記錄賽事 — 在賽事卡或賽事頁點按「想報名／已報名」，就會記錄在這裡，自動倒數截止日期。</p>'",
    "'<p style=\"font-size:14px\">Nothing saved yet — tap \"Want to enter / I entered\" on a race card or race page, and it will be saved here with a countdown to its deadline.</p>'"],
   [">編輯精選 — 點按「想報名」加入清單</div>", ">Editor\\'s picks — tap \"Want to enter\" to save</div>"],
   ["去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>看全部賽事。",
@@ -5440,8 +5440,8 @@ const EN_SUBS = [
    "Standards are the same as the gap calculator: the Top 100 thresholds (compiled by hktop100.run) and the SCHKM Challenge Group standards (Standard Chartered Hong Kong Marathon 2027 Terms & Conditions), for your age group."],
   ["讀到你的 PB，但還需要性別（與渣馬挑戰組的年齡組別）才能對照 — 在下面補上。",
    "We have your PB — add your group (and age group for the SCHKM standards) below to compare."],
-  ["未有可對照的 PB — 在下面輸入你的最佳時間，我們即刻幫你對照百傑門檻與渣馬挑戰組達標線。還沒有 PB？去<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">個人篩選</a>填寫你的水平。",
-   "No PB to compare yet — enter your best times below and we will check them against the Top 100 thresholds and the SCHKM Challenge Group standards. No PB yet? Tell us your level in <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Race Finder</a>."],
+  ["未有可對照的 PB — 在下面輸入你的最佳時間，即可對照百傑門檻與渣馬挑戰組達標線。還沒有 PB？去<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">個人篩選</a>填寫你的水平。",
+   "No PB to compare yet — enter your best times below to check them against the Top 100 thresholds and the SCHKM Challenge Group standards. No PB yet? Tell us your level in <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Race Finder</a>."],
   [">按你的 PB 對照</div>", ">Against your PB</div>"],
   ["<label>組別</label><select id=\"pbg-sex\">", "<label>Group</label><select id=\"pbg-sex\">"],
   [">選組別</option>", ">Choose</option>"],
@@ -5479,10 +5479,10 @@ const EN_SUBS = [
   ["' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。'", "' sec/km faster. No need to close it all at once — narrow it season by season.'"],
   // beginner wizard
   ["? '按你的答案，這幾場適合你現在試：' : ''", "? 'Based on your answers, these suit you best right now:' : ''"],
-  ["按你的答案，暫時未有完全適合的比賽 — 可嘗試更改答案，或到<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>慢慢選。",
-   "No race fully matches your answers yet — try changing an answer, or browse the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a> at your own pace."],
-  ["暫時未有適合新手試的香港比賽，稍後回來看看，或者去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>慢慢選。",
-   "No beginner-friendly Hong Kong races right now — check back later, or browse the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a> at your own pace."],
+  ["按你的答案，暫時未有完全適合的比賽 — 可更改答案，或到<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>瀏覽。",
+   "No race fully matches your answers yet — change an answer, or browse the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a>."],
+  ["暫時未有適合新手的香港比賽，可去<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>瀏覽。",
+   "No beginner-friendly Hong Kong races right now — browse the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a>."],
   // countdown
   ["' · 比賽日 '", "' · race day '"],
   ["<div class=\"u\">日後截止</div>", "<div class=\"u\">days left</div>"],
@@ -5524,7 +5524,7 @@ const EN_SUBS = [
   ["正在取得香港天氣…", "Fetching Hong Kong weather…"],
   ["已填入香港目前天氣。", "Current Hong Kong weather filled in."],
   ["未能取得天氣資料，可手動輸入。", "Could not fetch weather — enter it manually."],
-  ["'＋ 加多一項成績（更準）'", "'+ Add a second result (more accurate)'"],
+  ["'＋ 增加一項成績（更準）'", "'+ Add a second result (more accurate)'"],
   ["'－ 收起第二項成績'", "'- Hide the second result'"],
   ["'＋ 天氣調整（5 公里或以上）'", "'+ Weather adjustment (5K and up)'"],
   ["'－ 收起天氣調整'", "'- Hide weather adjustment'"],
@@ -5538,9 +5538,9 @@ const EN_SUBS = [
   ["'想找教練／跑班'", "'Wants a coach / running class'"],
   ["'我們記錄了你的資料：'", "'Your saved details: '"],
   [".replace('我們記錄了你的資料：', '')", ".replace('Your saved details: ', '')"],
-  ["'正在為你對照適合你現在狀態的比賽，請稍候…'", "'Matching races to where you are right now — one moment…'"],
+  ["'對照中…'", "'Matching…'"],
   ["'個人篩選 — 適合我的比賽'", "'Race Finder — races that suit me'"],
-  ["'ALLEZ 個人篩選幫我選了這幾場，你也試試：'", "'ALLEZ Race Finder picked these races for me — try it:'"],
+  ["'ALLEZ 個人篩選為我選了這幾場，你也試試：'", "'ALLEZ Race Finder picked these races for me — try it:'"],
   ["title: 'ALLEZ 個人篩選'", "title: 'ALLEZ Race Finder'"],
   // misc
   ["你已經登記了渣馬提醒 — 電郵提醒開通後，有下屆報名消息會以電郵通知你。", "You are signed up for SCHKM reminders — once email reminders launch, we will email you when entries for the next edition open."],

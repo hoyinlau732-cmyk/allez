@@ -110,8 +110,8 @@ function build(lang) {
   });
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + (en ? 'Overseas race packages' : '海外賽事套票') + '</h2><span class="line"></span></div>'
     + '<p class="sec-sub">' + (en
-      ? 'Racing overseas and want entry and hotel sorted together? These races have a package (race entry + hotel) from Holication, a licensed travel agency — open a race page for the details and the booking link.'
-      : '想去海外比賽，參賽名額與酒店一次辦妥？以下賽事有持牌旅行社 Holication 的套票（參賽名額＋酒店），進入賽事頁看詳情與訂購連結。') + '</p>'
+      ? 'These races have a package (race entry + hotel) from Holication, a licensed travel agency — details and the booking link are on each race page.'
+      : '以下賽事有持牌旅行社 Holication 的套票（參賽名額＋酒店），詳情與訂購連結在賽事頁。') + '</p>'
     + '<div class="rk-attr">' + (en
       ? '<strong>About these packages:</strong> The packages are provided and sold by Holication Travel Service Limited, a licensed travel agency (licence no. 354708). ALLEZ only compiles this information — we are not the seller and not Holication\'s agent. Prices, availability and terms are as published by Holication.'
       : '<strong>關於套票：</strong>套票由持牌旅行社 Holication Travel Service Limited（牌照編號 354708）提供及售賣，ALLEZ 只是整理資訊，不是賣家，亦不是 Holication 的代理。價錢、供應與條款，一律以 Holication 公布為準。') + '</div>'

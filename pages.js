@@ -54,9 +54,9 @@ const HERO = `<header class="hero">
     <h1 style="font-size:15.5px;line-height:1.65;margin-top:18px;max-width:640px;font-weight:400">為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。</h1>
     <div style="margin-top:14px"><a class="btn btn-red" href="/races?mode=all" style="text-decoration:none">瀏覽全部賽事 →</a></div>
     <div class="doors">
-      <a class="door" href="/beginner" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">從未參賽也不用擔心，一步一步來。</div><span class="go">由這裡開始 →</span></a>
-      <a class="door" href="/races" data-door="regular"><div class="dt">已在跑步，幫我選一場</div><div class="ds">精選已排好，點按即可選擇。</div><span class="go">看精選賽事 →</span></a>
-      <a class="door" href="/races?dist=full" data-door="overseas"><div class="dt">想跑海外馬</div><div class="ds">熱門海外賽事：抽籤、開報、截止，一眼看清。</div><span class="go">看海外賽事 →</span></a>
+      <a class="door" href="/beginner" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">新手指南，一步一步來。</div><span class="go">由這裡開始 →</span></a>
+      <a class="door" href="/races" data-door="regular"><div class="dt">已在跑步</div><div class="ds">精選賽事，點按即選。</div><span class="go">看精選賽事 →</span></a>
+      <a class="door" href="/races?dist=full" data-door="overseas"><div class="dt">想跑海外馬</div><div class="ds">熱門海外賽事的抽籤、開報與截止日期。</div><span class="go">看海外賽事 →</span></a>
     </div>
     <nav class="hero-nav">
       <a href="/races">賽事日曆</a>
@@ -68,12 +68,12 @@ const HERO = `<header class="hero">
 </header>`;
 const SEC_MINE = `  <section class="sec" id="sec-mine" style="display:none;margin-top:26px">
     <div class="sec-head"><h2>我的比賽</h2><span class="line"></span></div>
-    <p class="sec-sub">已報名的幫你倒數；完賽後回來留後感。</p>
+    <p class="sec-sub">已報名賽事自動倒數；完賽後回來留後感。</p>
     <div class="mine-panel" id="mine-body"></div>
   </section>`;
 const SEC_FIRST = `  <section class="sec" id="sec-first" style="margin-top:26px">
     <div class="sec-head"><h2>第一次比賽</h2><span class="line"></span></div>
-    <p class="sec-sub">沒有難懂的用字，一步一步來。</p>
+    <p class="sec-sub">沒有難懂的用字。</p>
     <div class="first-panel">
       <h3 style="margin-top:18px">第一次參賽是怎樣的？</h3>
       <ol class="first-steps">
@@ -81,9 +81,9 @@ const SEC_FIRST = `  <section class="sec" id="sec-first" style="margin-top:26px"
         <li><strong>賽前幾天：</strong>主辦單位會通知你到何處領取號碼布（扣在衣服上的那一塊）。前一晚收拾好衣物鞋履，早點休息。</li>
         <li><strong>比賽早上：</strong>早點到，先寄袋、熱身，再去起點等開跑。</li>
         <li><strong>跑的時候：</strong>按自己的節奏，累了就走一會，沒有人會取笑你。沿途有水站。走到終點也有完賽牌。</li>
-        <li><strong>完賽之後：</strong>領完賽牌，回到這裡留下你的後感，幫助下一個第一次參賽的人。</li>
+        <li><strong>完賽之後：</strong>領完賽牌，回來留下後感，幫下一個新手。</li>
       </ol>
-      <h3 style="margin-top:18px">三條問題，幫你選第一場</h3>
+      <h3 style="margin-top:18px">三條問題，選第一場</h3>
       <div class="bq" data-bq="walk">
         <div class="bq-q">你現在能走 30 分鐘嗎？</div>
         <div class="chips"><button type="button" class="chip" data-bqv="yes">可以</button><button type="button" class="chip" data-bqv="no">未能</button></div>
@@ -154,23 +154,23 @@ const SEC_RACES = `  <section class="sec" id="sec-races">
     <div class="sec-head"><h2 id="races-title">今季香港精選</h2><span class="line"></span><span class="view-toggle"><button class="vbtn on" id="mode-curated">精選</button><button class="vbtn" id="mode-all">全部賽事</button><button class="vbtn on" id="view-card">卡片</button><button class="vbtn" id="view-compact">緊湊</button></span></div>
     <p class="sec-sub" id="races-sub"></p>
     <div class="grid" id="grid"></div>
-    <div class="empty" id="grid-empty" style="display:none">沒有符合篩選的賽事，可嘗試放寬條件或者清除篩選。</div>
+    <div class="empty" id="grid-empty" style="display:none">沒有符合的賽事，試試放寬條件或清除篩選。</div>
     <div class="more"><button class="btn btn-line" id="more-btn" style="display:none;padding:11px 22px">顯示更多</button></div>
   </section>`;
 const SEC_COUNTDOWN = `  <section class="sec" id="sec-countdown">
     <div class="sec-head"><h2>截止倒數</h2><span class="line"></span></div>
-    <p class="sec-sub" id="cd-sub">只列出已核實的報名關鍵日期 — 未開報的數到開報日，抽籤中的數到抽籤截止，接受報名的數到報名截止，最緊急的排在前面。日期為主辦單位當地日期，確實時間以官方公佈為準。</p>
+    <p class="sec-sub" id="cd-sub">只列已核實的報名關鍵日期：未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止，最緊急排前面。日期為主辦單位當地日期，確實時間以官方公布為準。</p>
     <div class="cd-list" id="cd-list"></div>
-    <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入你的行事曆，每場截止前 7 日與前 1 日都會提醒你。</p></div>
+    <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入行事曆，每場截止前 7 日及前 1 日提醒。</p></div>
   </section>`;
 const SEC_OPENINGS = `  <section class="sec" id="sec-openings">
     <div class="sec-head"><h2>開報週表</h2><span class="line"></span></div>
-    <p class="sec-sub">即將開始接受報名的賽事，按開報日期排列。只列出已核實開報日期的賽事；尚未公布開報日期的賽事不會列出，可到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>查看全部賽事，或看<a href="/deadlines" style="color:var(--accent);font-weight:700">截止倒數</a>。</p>
+    <p class="sec-sub">即將開報的賽事，按開報日期排列。只列已核實開報日期的賽事；未公布開報日期的賽事不在此列，可到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>查看全部賽事，或看<a href="/deadlines" style="color:var(--accent);font-weight:700">截止倒數</a>。</p>
     <div class="cd-list" id="openings-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>`;
 const SEC_AI = `  <section class="sec" id="sec-ai">
     <div class="sec-head"><h2>個人篩選</h2><span class="line"></span></div>
-    <p class="sec-sub">對照資格與預算，幫你篩選真正能參加的賽事。</p>
+    <p class="sec-sub">按資格與預算，篩選你能參加的賽事。</p>
     <div class="panel" id="ai-default" style="margin-bottom:14px">
       <p style="font-size:14.5px"><strong>未填資料也可看</strong> — 接下來幾場香港賽事，按日子排列。</p>
       <div class="first-list" id="def-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
@@ -186,7 +186,7 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
         <p class="p-note">未登入時，資料只存在你的裝置；登入後會同步到你的帳戶，方便在其他裝置使用。我們不會出售你的資料。</p>
       </div>
       <div id="p-form-wrap">
-        <p style="font-size:14.5px"><strong>建立你的個人檔案</strong> — 填幾項基本資料，即刻幫你選；已記錄，下次不用再填。</p>
+        <p style="font-size:14.5px"><strong>建立你的個人檔案</strong> — 填幾項基本資料；已記錄，下次不用再填。</p>
         <p class="p-note" style="margin:6px 0 14px">不用開戶口、不用留電郵。未登入時，資料只存在你的裝置；登入後會同步到你的帳戶。我們不會出售你的資料。</p>
         <div class="fgrid">
           <div class="fitem"><label>想玩的運動</label><select id="p-sport"><option value="any">不限</option></select></div>
@@ -215,8 +215,8 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
             <div class="fitem"><label>想參加的月份（選填）</label><input id="p-months" placeholder="例如：2027 年 1 至 3 月"></div>
             <div class="fitem"><label>目標賽事（選填）</label><input id="p-target" placeholder="例如：渣打馬拉松 2027"></div>
           </div>
-          <div class="fitem" style="margin-top:10px"><label>想不想我們幫你找教練／跑班？（選填）</label>
-            <div class="chips" style="margin-top:4px"><button type="button" class="chip" id="p-coach-yes">想</button><button type="button" class="chip" id="p-coach-no">不用</button></div>
+          <div class="fitem" style="margin-top:10px"><label>需要教練／跑班？（選填）</label>
+            <div class="chips" style="margin-top:4px"><button type="button" class="chip" id="p-coach-yes">需要</button><button type="button" class="chip" id="p-coach-no">不需要</button></div>
             <div id="p-coach-fields" style="display:none;margin-top:8px">
               <div class="fgrid">
                 <div class="fitem"><label>哪一區方便？</label><input id="p-coach-area" placeholder="例如：港島東／沙田／觀塘"></div>
@@ -226,7 +226,7 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
             <div class="note">未登入時只存在你的裝置；登入後會同步到你的帳戶。</div>
           </div>
         </div>
-        <div style="margin-top:14px"><button class="btn btn-red" id="p-btn">即刻幫我選</button></div>
+        <div style="margin-top:14px"><button class="btn btn-red" id="p-btn">幫我選</button></div>
       </div>
       <div class="answer" id="p-answer"></div>
       <div id="p-share"></div>
@@ -239,7 +239,7 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
       </div>
 
       <div id="tab-chat">
-        <p style="color:var(--dim);font-size:13.5px;margin-bottom:10px">怎樣問都可以。例如：「我想 3 月去日本跑半馬」</p>
+        <p style="color:var(--dim);font-size:13.5px;margin-bottom:10px">例如：「我想 3 月去日本跑半馬」</p>
         <textarea id="chat-q" placeholder="我想…"></textarea>
         <div style="margin-top:10px"><button class="btn btn-red" id="chat-btn">提問</button></div>
         <div class="answer" id="chat-answer"></div>
@@ -256,7 +256,7 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
 
       <div id="tab-checklist" style="display:none">
         <div class="fitem"><label>選一場賽事</label><select id="chk-sel"></select></div>
-        <div style="margin-top:12px"><button class="btn btn-ink" id="chk-btn">整賽前清單</button></div>
+        <div style="margin-top:12px"><button class="btn btn-ink" id="chk-btn">建立賽前清單</button></div>
         <div class="answer" id="chk-answer"></div>
       </div>
     </div>
@@ -266,10 +266,10 @@ const SEC_HOW = `  <section class="sec" id="sec-how">
     <p class="sec-sub">最常見的幾種報名方式。</p>
     <div class="howgrid">
       <div class="howcard"><h3><span class="n fd">A</span>官網先到先得</h3><p>最常見。去主辦單位官網開帳戶、選組別、填資料、信用卡付款。熱門賽事開賣數分鐘即告額滿，請於開賣前先開設帳戶並登入。</p></div>
-      <div class="howcard"><h3><span class="n fd">B</span>抽籤制</h3><p>大城市馬拉松多數要抽籤：在申請期內遞交申請，中籤後才在限期內付款確認。未中籤可留意官方候補、慈善名額或者認可旅行社套餐。</p></div>
-      <div class="howcard"><h3><span class="n fd">C</span>達標／資格制</h3><p>部分賽事要達標時間、總會註冊或者會員資格才能報名。報名前核對清楚自己的年齡組別與達標要求，資料不齊會被取消資格。</p></div>
-      <div class="howcard"><h3><span class="n fd">D</span>總會／屬會賽事</h3><p>田徑、三鐵等總會賽事，很多要經屬會或者學校報名，個人未必能直接報名。請先查看賽事卡的報名方法，或向你所屬屬會查詢。</p></div>
-      <div class="howcard"><h3><span class="n fd">E</span>康文署活動</h3><p>地區分齡比賽與康文署活動多數經康文署網站或分區辦事處報名，費用低、門檻低，適合第一次參加比賽的朋友。</p></div>
+      <div class="howcard"><h3><span class="n fd">B</span>抽籤制</h3><p>大城市馬拉松多數要抽籤：在申請期內遞交申請，中籤後才在限期內付款確認。未中籤可留意官方候補、慈善名額或認可旅行社套餐。</p></div>
+      <div class="howcard"><h3><span class="n fd">C</span>達標／資格制</h3><p>部分賽事要達標時間、總會註冊或會員資格才能報名。報名前核對清楚自己的年齡組別與達標要求，資料不齊會被取消資格。</p></div>
+      <div class="howcard"><h3><span class="n fd">D</span>總會／屬會賽事</h3><p>田徑、三鐵等總會賽事，很多要經屬會或學校報名，個人未必能直接報名。請先查看賽事卡的報名方法，或向你所屬屬會查詢。</p></div>
+      <div class="howcard"><h3><span class="n fd">E</span>康文署活動</h3><p>地區分齡比賽與康文署活動多數經康文署網站或分區辦事處報名，費用低、門檻低，適合新手。</p></div>
       <div class="howcard"><h3><span class="n fd">F</span>海外賽事</h3><p>日本賽事常用 RUNNET 等平台，部分有國際跑手專用頁面；歐美賽事多數官網直報。付款後保存確認電郵，領號碼布通常要出示護照。</p></div>
     </div>
   </section>`;
@@ -302,7 +302,7 @@ const HUB_SCHKM = `  <section class="sec">
     </a>
     <a class="rk-linkcard" href="/packages">
       <span class="t">海外賽事套票</span><br>
-      <span style="color:var(--dim);font-size:13.5px">參賽名額＋酒店一次辦妥 — 悉尼、大邱、名古屋等海外賽事。</span><br>
+      <span style="color:var(--dim);font-size:13.5px">參賽名額＋酒店 — 悉尼、大邱、名古屋等海外賽事。</span><br>
       <span class="go">看套票 →</span>
     </a>
     <a class="rk-linkcard" href="/running-class">
@@ -359,8 +359,8 @@ try {
 function hubFind(lang) {
   const en = lang === 'en';
   return `  <section class="sec" id="sec-hub-find">
-    <div class="sec-head"><h2>搵海外賽事</h2><span class="line"></span></div>
-    <p class="sec-sub">用月份、目的地與距離，找你想跑的一場。</p>
+    <div class="sec-head"><h2>找海外賽事</h2><span class="line"></span></div>
+    <p class="sec-sub">按月份、目的地與距離篩選。</p>
     <div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
       <div class="fitem" style="flex:1 1 140px;margin:0"><label>月份</label><select id="finder-month"><option value="">不限月份</option>${en ? FIND_MONTHS_EN : FIND_MONTHS}</select></div>
       <div class="fitem" style="flex:1 1 140px;margin:0"><label>目的地</label><select id="finder-region"><option value="">不限目的地</option>${en ? FIND_REGIONS_EN : FIND_REGIONS}</select></div>
@@ -420,7 +420,7 @@ const MATCH_CTA = '<div style="margin-top:14px"><a class="btn btn-ink" href="/ca
 
 const SEC_PBGAP = `  <section class="sec" id="sec-pbgap" style="margin-top:26px">
     <div class="sec-head"><h2>你差多少</h2><span class="line"></span></div>
-    <p class="sec-sub">用你記錄的 PB，對照百傑門檻與渣馬挑戰組達標線，看看差多少。</p>
+    <p class="sec-sub">用你記錄的 PB，對照百傑門檻與渣馬挑戰組達標線。</p>
     <div class="mine-panel" id="pbgap-body"></div>
   </section>`;
 
@@ -436,18 +436,18 @@ const PAGES_EN_SUBS = [
   ["<div class=\"lab\">地區</div>", "<div class=\"lab\">Regions</div>"],
   ["<div class=\"lab\">運動</div>", "<div class=\"lab\">Sports</div>"],
   ["<div class=\"dt\">第一次比賽？</div>", "<div class=\"dt\">First race?</div>"],
-  ["從未參賽也不用擔心，一步一步來。", "Never raced? Take it step by step."],
+  ["新手指南，一步一步來。", "New to racing? Start with the beginner guide."],
   ["由這裡開始 →", "Start here →"],
-  ["<div class=\"dt\">已在跑步，幫我選一場</div>", "<div class=\"dt\">Already running? Find your race</div>"],
-  ["精選已排好，點按即可選擇。", "Picks are ready — tap to choose."],
+  ["<div class=\"dt\">已在跑步</div>", "<div class=\"dt\">Already running</div>"],
+  ["精選賽事，點按即選。", "Curated races — tap to pick."],
   ["看精選賽事 →", "See featured races →"],
   ["<div class=\"dt\">想跑海外馬</div>", "<div class=\"dt\">Race overseas</div>"],
-  ["熱門海外賽事：抽籤、開報、截止，一眼看清。", "Top overseas races — ballots, opening dates and deadlines at a glance."],
+  ["熱門海外賽事的抽籤、開報與截止日期。", "Ballots, opening dates and deadlines for top overseas races."],
   ["看海外賽事 →", "See overseas races →"],
   ["<h2>重點海外賽事</h2>", "<h2>Key overseas races</h2>"],
   ["香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；已核實的賽事會在卡上標示核實日期。", "The overseas marathons Hong Kong runners enter most — ballot, opening and deadline dates at a glance; verified races show their last-verified date on the card."],
-  ["<h2>搵海外賽事</h2>", "<h2>Find an overseas race</h2>"],
-  ["用月份、目的地與距離，找你想跑的一場。", "Find your race by month, destination and distance."],
+  ["<h2>找海外賽事</h2>", "<h2>Find an overseas race</h2>"],
+  ["按月份、目的地與距離篩選。", "Filter by month, destination and distance."],
   ["<label>月份</label>", "<label>Month</label>"],
   ["<label>目的地</label>", "<label>Destination</label>"],
   ["<label>距離</label>", "<label>Distance</label>"],
@@ -468,10 +468,10 @@ const PAGES_EN_SUBS = [
   ["<a href=\"/rankings\">達標計數機</a>", "<a href=\"/rankings\">Standards Calculator</a>"],
   // my races strip
   ["<h2>我的比賽</h2>", "<h2>My races</h2>"],
-  ["已報名的幫你倒數；完賽後回來留後感。", "Countdowns for races you entered; come back after race day to leave a review."],
+  ["已報名賽事自動倒數；完賽後回來留後感。", "Automatic countdowns for races you entered; come back after race day to leave a review."],
   // first race / beginner
   ["<h2>第一次比賽</h2>", "<h2>Your first race</h2>"],
-  ["沒有難懂的用字，一步一步來。", "No jargon — one step at a time."],
+  ["沒有難懂的用字。", "In plain language."],
   [">第一次參賽是怎樣的？</h3>", ">What happens at your first race?</h3>"],
   ["<li><strong>報名：</strong>去官方頁面填資料、付款，收好確認電郵。不懂報名？賽事卡的「報名」有逐步說明。</li>",
    "<li><strong>Enter:</strong> fill in your details and pay on the official page, and keep the confirmation email. Not sure how? The \"Enter\" button on every race card shows the steps.</li>"],
@@ -481,9 +481,9 @@ const PAGES_EN_SUBS = [
    "<li><strong>Race morning:</strong> arrive early — drop your bag, warm up, then head to the start.</li>"],
   ["<li><strong>跑的時候：</strong>按自己的節奏，累了就走一會，沒有人會取笑你。沿途有水站。走到終點也有完賽牌。</li>",
    "<li><strong>During the race:</strong> run your own pace — walk when you need to, nobody will mind. There are water stations on course, and walking to the finish still earns a finisher medal.</li>"],
-  ["<li><strong>完賽之後：</strong>領完賽牌，回到這裡留下你的後感，幫助下一個第一次參賽的人。</li>",
-   "<li><strong>After the finish:</strong> collect your medal, then come back and leave a review to help the next first-timer.</li>"],
-  [">三條問題，幫你選第一場</h3>", ">Three questions — we pick your first race</h3>"],
+  ["<li><strong>完賽之後：</strong>領完賽牌，回來留下後感，幫下一個新手。</li>",
+   "<li><strong>After the finish:</strong> collect your medal, then come back and leave a review for the next beginner.</li>"],
+  [">三條問題，選第一場</h3>", ">Three questions — pick your first race</h3>"],
   ["你現在能走 30 分鐘嗎？", "Can you walk for 30 minutes right now?"],
   [">可以</button>", ">Yes</button>"],
   [">未能</button>", ">Not yet</button>"],
@@ -535,26 +535,26 @@ const PAGES_EN_SUBS = [
   [">全部賽事</button>", ">All races</button>"],
   [">卡片</button>", ">Cards</button>"],
   [">緊湊</button>", ">Compact</button>"],
-  ["沒有符合篩選的賽事，可嘗試放寬條件或者清除篩選。", "No races match your filters — loosen them or clear the filters."],
+  ["沒有符合的賽事，試試放寬條件或清除篩選。", "No races match — loosen the filters or clear them."],
   [">顯示更多</button>", ">Show more</button>"],
   // countdown section
   ["<h2>截止倒數</h2>", "<h2>Deadline countdown</h2>"],
   ["<h2>開報週表</h2>", "<h2>Entry openings</h2>"],
-  ["即將開始接受報名的賽事，按開報日期排列。只列出已核實開報日期的賽事；尚未公布開報日期的賽事不會列出，可到", "Races whose entries are about to open, sorted by opening date. Only races with a verified opening date are listed; races without an announced opening date are not shown — see "],
+  ["即將開報的賽事，按開報日期排列。只列已核實開報日期的賽事；未公布開報日期的賽事不在此列，可到", "Races opening soon, sorted by opening date. Only races with a verified opening date are listed; races without an announced opening date are not shown — see "],
   [">賽事頁</a>查看全部賽事，或看", ">the race list</a> for every race, or the "],
   ["</a>。", "</a>."],
-  ["只列出已核實的報名關鍵日期 — 未開報的數到開報日，抽籤中的數到抽籤截止，接受報名的數到報名截止，最緊急的排在前面。日期為主辦單位當地日期，確實時間以官方公佈為準。", "Verified entry dates only — races not yet open count down to their opening day, ballots in progress to the ballot close, and open races to their entry deadline, most urgent first. Dates are the organiser's local date; exact times are as officially announced."],
+  ["只列已核實的報名關鍵日期：未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止，最緊急排前面。日期為主辦單位當地日期，確實時間以官方公布為準。", "Verified entry dates only: unopened races count to their opening day, ballots to the ballot close, open races to their entry deadline — most urgent first. Dates are the organiser's local date; exact times as officially announced."],
   ["訂閱截止日曆（全部賽事）</a>", "Subscribe to the deadline calendar (all races)</a>"],
-  ["下載 .ics 加入你的行事曆，每場截止前 7 日與前 1 日都會提醒你。", "Add the .ics file to your calendar app — every deadline gets a reminder 7 days and 1 day before."],
+  ["下載 .ics 加入行事曆，每場截止前 7 日及前 1 日提醒。", "Add the .ics file to your calendar — every deadline gets a reminder 7 days and 1 day before."],
   // race finder (SEC_AI)
   ["<h2>個人篩選</h2>", "<h2>Race Finder</h2>"],
-  ["對照資格與預算，幫你篩選真正能參加的賽事。", "Matched against eligibility and budget — races you can actually enter."],
+  ["按資格與預算，篩選你能參加的賽事。", "Filtered by eligibility and budget — races you can enter."],
   ["<strong>未填資料也可看</strong> — 接下來幾場香港賽事，按日子排列。", "<strong>No details needed</strong> — the next Hong Kong races, soonest first."],
   [">重新選擇</button>", ">Pick again</button>"],
   [">修改資料</button>", ">Edit details</button>"],
   [">清除資料</button>", ">Clear data</button>"],
   ["未登入時，資料只存在你的裝置；登入後會同步到你的帳戶，方便在其他裝置使用。我們不會出售你的資料。", "Signed out, your details stay on this device only; once you log in they sync to your account for use on other devices. We never sell your data."],
-  ["<strong>建立你的個人檔案</strong> — 填幾項基本資料，即刻幫你選；已記錄，下次不用再填。", "<strong>Build your profile</strong> — a few basics and we pick for you right away; saved here, so next time there is nothing to fill in."],
+  ["<strong>建立你的個人檔案</strong> — 填幾項基本資料；已記錄，下次不用再填。", "<strong>Build your profile</strong> — a few basics; saved here, so next time there is nothing to fill in."],
   ["不用開戶口、不用留電郵。未登入時，資料只存在你的裝置；登入後會同步到你的帳戶。我們不會出售你的資料。", "No account, no email needed. Signed out, your details stay on this device only; once you log in they sync to your account. We never sell your data."],
   ["<label>想玩的運動</label>", "<label>Sport</label>"],
   ["<option value=\"any\">不限</option>", "<option value=\"any\">Any</option>"],
@@ -578,15 +578,15 @@ const PAGES_EN_SUBS = [
   ["placeholder=\"例如：US 9／UK 8／27cm\"", "placeholder=\"e.g. US 9 / UK 8 / 27cm\""],
   ["<label>飲食／恢復習慣（選填）</label>", "<label>Diet / recovery habits (optional)</label>"],
   ["placeholder=\"例如：食齋／賽後鍾意拉筋按摩\"", "placeholder=\"e.g. vegetarian / stretching and massage after races\""],
-  ["<label>想不想我們幫你找教練／跑班？（選填）</label>", "<label>Want us to find you a coach / running class? (optional)</label>"],
-  [">想</button>", ">Yes</button>"],
-  [">不用</button>", ">No thanks</button>"],
+  ["<label>需要教練／跑班？（選填）</label>", "<label>Need a coach / running class? (optional)</label>"],
+  [">需要</button>", ">Yes</button>"],
+  [">不需要</button>", ">No thanks</button>"],
   ["<label>哪一區方便？</label>", "<label>Which area suits you?</label>"],
   ["placeholder=\"例如：港島東／沙田／觀塘\"", "placeholder=\"e.g. Hong Kong Island East / Sha Tin / Kwun Tong\""],
   ["<label>目標是什麼？</label>", "<label>What is your goal?</label>"],
   ["placeholder=\"例如：完成第一個半馬／10K 入 50 分\"", "placeholder=\"e.g. finish my first half marathon / 10K under 50 min\""],
   ["未登入時只存在你的裝置；登入後會同步到你的帳戶。", "Signed out, stored only on this device; once you log in, synced to your account."],
-  [">即刻幫我選</button>", ">Pick for me</button>"],
+  [">幫我選</button>", ">Pick for me</button>"],
   [">個人篩選</button>", ">Race Finder</button>"],
   [">問賽事</button>", ">Ask about races</button>"],
   [">比較賽事</button>", ">Compare races</button>"],
@@ -606,14 +606,14 @@ const PAGES_EN_SUBS = [
   ["placeholder=\"例如：2027 年 1 至 3 月\"", "placeholder=\"e.g. Jan to Mar 2027\""],
   [">幫我篩選</button>", ">Filter for me</button>"],
   ["資料只記在這部裝置；不想保留，可在上面個人檔案清除。", "Details are kept only on this device; clear them any time in the profile above."],
-  ["怎樣問都可以。例如：「我想 3 月去日本跑半馬」", "Ask any way you like. For example: \"I want to run a half marathon in Japan in March\""],
+  ["例如：「我想 3 月去日本跑半馬」", "For example: \"I want to run a half marathon in Japan in March\""],
   ["placeholder=\"我想…\"", "placeholder=\"I want to…\""],
   [">提問</button>", ">Ask</button>"],
   ["<label>賽事 A</label>", "<label>Race A</label>"],
   ["<label>賽事 B</label>", "<label>Race B</label>"],
   [">比較這兩場</button>", ">Compare these two</button>"],
   ["<label>選一場賽事</label>", "<label>Pick a race</label>"],
-  [">整賽前清單</button>", ">Build my checklist</button>"],
+  [">建立賽前清單</button>", ">Build my checklist</button>"],
   // how to enter (beginner page)
   ["<h2>如何報名？</h2>", "<h2>How does entry work?</h2>"],
   ["最常見的幾種報名方式。", "The most common entry methods."],
@@ -621,16 +621,16 @@ const PAGES_EN_SUBS = [
   ["<p>最常見。去主辦單位官網開帳戶、選組別、填資料、信用卡付款。熱門賽事開賣數分鐘即告額滿，請於開賣前先開設帳戶並登入。</p>",
    "<p>The most common route. Create an account on the organiser's site, pick your category, fill in your details and pay by card. Popular races can sell out in minutes — register and sign in before entries open.</p>"],
   ["抽籤制</h3>", "Ballot</h3>"],
-  ["<p>大城市馬拉松多數要抽籤：在申請期內遞交申請，中籤後才在限期內付款確認。未中籤可留意官方候補、慈善名額或者認可旅行社套餐。</p>",
+  ["<p>大城市馬拉松多數要抽籤：在申請期內遞交申請，中籤後才在限期內付款確認。未中籤可留意官方候補、慈善名額或認可旅行社套餐。</p>",
    "<p>Big-city marathons usually run a ballot: apply during the entry window, and pay within the deadline if you are drawn. Missed out? Watch for official waitlists, charity places or authorised travel packages.</p>"],
   ["達標／資格制</h3>", "Qualifying standards</h3>"],
-  ["<p>部分賽事要達標時間、總會註冊或者會員資格才能報名。報名前核對清楚自己的年齡組別與達標要求，資料不齊會被取消資格。</p>",
+  ["<p>部分賽事要達標時間、總會註冊或會員資格才能報名。報名前核對清楚自己的年齡組別與達標要求，資料不齊會被取消資格。</p>",
    "<p>Some races require a qualifying time, federation registration or club membership. Check your age-group standard before entering — incomplete proof means disqualification.</p>"],
   ["總會／屬會賽事</h3>", "Federation / club races</h3>"],
-  ["<p>田徑、三鐵等總會賽事，很多要經屬會或者學校報名，個人未必能直接報名。請先查看賽事卡的報名方法，或向你所屬屬會查詢。</p>",
+  ["<p>田徑、三鐵等總會賽事，很多要經屬會或學校報名，個人未必能直接報名。請先查看賽事卡的報名方法，或向你所屬屬會查詢。</p>",
    "<p>Track and triathlon federation races often require entry through a club or school — individuals may not be able to enter directly. Check the entry method on the race card, or ask your club.</p>"],
   ["康文署活動</h3>", "LCSD events</h3>"],
-  ["<p>地區分齡比賽與康文署活動多數經康文署網站或分區辦事處報名，費用低、門檻低，適合第一次參加比賽的朋友。</p>",
+  ["<p>地區分齡比賽與康文署活動多數經康文署網站或分區辦事處報名，費用低、門檻低，適合新手。</p>",
    "<p>District age-group competitions and LCSD activities are usually entered via the LCSD website or district offices — low fees, low barriers, good for a first race.</p>"],
   ["海外賽事</h3>", "Overseas races</h3>"],
   ["<p>日本賽事常用 RUNNET 等平台，部分有國際跑手專用頁面；歐美賽事多數官網直報。付款後保存確認電郵，領號碼布通常要出示護照。</p>",
@@ -650,7 +650,7 @@ const PAGES_EN_SUBS = [
   ["2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道看點。", "20 December 2026 — elite field, course records, course guide."],
   ["<span class=\"t\">海外賽事套票</span>", "<span class=\"t\">Overseas race packages</span>"],
   ["參賽名額＋酒店 — 由持牌旅行社 Holication 提供，悉尼、黃金海岸、大邱、名古屋等賽事。", "Race entry + hotel — provided by Holication, a licensed travel agency. Sydney, Gold Coast, Daegu, Nagoya and more."],
-  ["參賽名額＋酒店一次辦妥 — 悉尼、大邱、名古屋等海外賽事。", "Race entry and hotel in one package — Sydney, Daegu, Nagoya and more."],
+  ["參賽名額＋酒店 — 悉尼、大邱、名古屋等海外賽事。", "Race entry + hotel — Sydney, Daegu, Nagoya and more."],
   ["看套票 →", "See the packages →"],
   ["<span class=\"t\">Sportiverse 跑步訓練班</span>", "<span class=\"t\">Sportiverse running class</span>"],
   ["2027 新一期 — 為海外馬拉松做好準備，全期 12 堂，由 Sportiverse 提供。", "New 2027 term — get ready for an overseas marathon over 12 sessions, provided by Sportiverse."],
@@ -682,7 +682,7 @@ const PAGES_EN_SUBS = [
   // match CTA + PB gap
   ["看你的賽事日曆 →", "See your race calendar →"],
   ["<h2>你差多少</h2>", "<h2>Your gap</h2>"],
-  ["用你記錄的 PB，對照百傑門檻與渣馬挑戰組達標線，看看差多少。", "See how your saved PB compares with the Top 100 thresholds and the SCHKM Challenge Group standards."],
+  ["用你記錄的 PB，對照百傑門檻與渣馬挑戰組達標線。", "Your saved PB against the Top 100 thresholds and the SCHKM Challenge Group standards."],
   // repairs / functional links
   ["不用開戶口、不用留電郵。", "No account, no email needed. "],
   ["href=\"/races?q=接力\"", "href=\"/races?q=relay\""],

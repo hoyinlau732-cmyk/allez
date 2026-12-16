@@ -50,10 +50,10 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
   <section class="sec" id="sec-trust">
     <div class="sec-head"><span class="sec-no fd">✦</span><h1>我們如何核實資料</h1><span class="line"></span></div>
     <div class="howgrid">
-      <div class="howcard"><h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可以點入去自行核對。</p></div>
-      <div class="howcard"><h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或者費用，我們即刻跟著改。</p></div>
-      <div class="howcard"><h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。費用是外幣的，我們會一併列出港幣估算，估算還估算，不會假裝是官方數字。</p></div>
-      <div class="howcard"><h3>排名只做連結</h3><p>各榜單的名單與成績屬於原作者與官方機構。我們只做整理與連結，點入去即回到原站看原文，不會將別人的名單搬過來當成自己的。</p></div>
+      <div class="howcard"><h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p></div>
+      <div class="howcard"><h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或費用，我們會同步更正。</p></div>
+      <div class="howcard"><h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。外幣費用會一併列出港幣估算，並標明是估算，不是官方數字。</p></div>
+      <div class="howcard"><h3>排名只做連結</h3><p>各榜單的名單與成績屬於原作者與官方機構。我們只做整理與連結，點入即回到原站看原文，不會將別人的名單搬過來當成自己的。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
       <p style="font-size:15px"><strong>發現資料有錯？</strong>DM 我們 IG <a href="https://instagram.com/allez.sport" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">@allez.sport</a>，說明是哪場賽事、哪個欄位。核實後即改，並記入下面的更正記錄。</p>
@@ -189,13 +189,13 @@ const TRUST_EN_SUBS = [
   ['<a href="/races">賽事日曆</a>', '<a href="/races">Race calendar</a>'],
   ['<a href="/rankings">達標計數機</a>', '<a href="/rankings">Standards Calculator</a>'],
   ['<h1>我們如何核實資料</h1>', '<h1>How we verify our data</h1>'],
-  ['<h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。每張賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可以點入去自行核對。</p>',
+  ['<h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p>',
    '<h3>Official sources only</h3><p>Every race\'s date, venue, fees, entry deadline and entry method come from the organiser\'s official pages. Open a race card\'s details and the data source is listed at the bottom; where an official-site link is attached, you can tap through and check it yourself.</p>'],
-  ['<h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或者費用，我們即刻跟著改。</p>',
-   '<h3>Checked daily, race by race</h3><p>The race database is checked twice a day; each check works through a batch of races in the order Hong Kong runners need them, re-verifying them one by one, with manual spot checks on top — not every race is re-verified every day. Races that have been verified show their last-verified date on the card, and the rest are added as the checks proceed. If an organiser changes a date or a fee, we follow.</p>'],
-  ['<h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。費用是外幣的，我們會一併列出港幣估算，估算還估算，不會假裝是官方數字。</p>',
+  ['<h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或費用，我們會同步更正。</p>',
+   '<h3>Checked daily, race by race</h3><p>The race database is checked twice a day; each check works through a batch of races in the order Hong Kong runners need them, re-verifying them one by one, with manual spot checks on top — not every race is re-verified every day. Races that have been verified show their last-verified date on the card, and the rest are added as the checks proceed. If an organiser changes a date or a fee, we update ours to match.</p>'],
+  ['<h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。外幣費用會一併列出港幣估算，並標明是估算，不是官方數字。</p>',
    '<h3>Not announced means marked as such</h3><p>Fields the organiser has not announced are marked "Not yet announced", and fields still being verified are marked "Verification pending" — never guessed, never invented. For foreign-currency fees we show a Hong Kong dollar estimate; an estimate is labelled as one, never dressed up as an official figure.</p>'],
-  ['<h3>排名只做連結</h3><p>各榜單的名單與成績屬於原作者與官方機構。我們只做整理與連結，點入去即回到原站看原文，不會將別人的名單搬過來當成自己的。</p>',
+  ['<h3>排名只做連結</h3><p>各榜單的名單與成績屬於原作者與官方機構。我們只做整理與連結，點入即回到原站看原文，不會將別人的名單搬過來當成自己的。</p>',
    '<h3>Rankings are links, not copies</h3><p>Leaderboard names and results belong to their authors and official bodies. We compile and link only — one tap takes you to the original site; we never republish someone else\'s list as our own.</p>'],
   ['<strong>發現資料有錯？</strong>DM 我們 IG ', '<strong>Found an error?</strong> DM us on IG '],
   ['，說明是哪場賽事、哪個欄位。核實後即改，並記入下面的更正記錄。', ' and tell us which race and which field. Once verified we fix it right away and log it in the correction record below.'],

@@ -90,7 +90,7 @@ function build(lang, nextRaw) {
     + '<p class="p-note" style="margin-top:10px">' + (en
       ? 'Your email is used only to log you in and to sync your list and profile across your devices.'
       : '你的電郵只會用於登入，以及在你的裝置之間同步你的清單與個人檔案。') + '</p>'
-    + '<div style="margin-top:12px"><button type="button" class="btn btn-red" id="rg-btn">' + (en ? 'Register' : '登記') + '</button></div>'
+    + '<div style="margin-top:12px"><button type="button" class="btn btn-red" id="rg-btn">' + (en ? 'Register' : '註冊') + '</button></div>'
     + '<div class="answer" id="rg-out" style="display:none"></div>'
     + '</div>'
     + '</div>'

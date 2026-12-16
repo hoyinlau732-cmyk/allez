@@ -21,10 +21,10 @@ function wrap(lang, title, heading, inner) {
 function about(lang) {
   const en = lang === 'en';
   const inner = en
-    ? '<p style="' + P + '">ALLEZ is a race calendar and entry-information platform. For everyday runners racing in Hong Kong and overseas, it brings together race dates, entry methods, ballots and deadlines in one place.</p>'
+    ? '<p style="' + P + '">ALLEZ is a race calendar and entry-information platform: race dates, entry methods, ballots and deadlines in one place, for everyday runners racing in Hong Kong and overseas.</p>'
       + '<p style="' + PM + '">Coverage focuses on running, athletics, trail running and triathlon, across Hong Kong, Asia and the rest of the world. Information comes from organisers&rsquo; official announcements; races we have checked show their last-verified date, and the rest are marked as pending verification — see <a href="/trust" style="color:var(--accent);font-weight:700">how we check our data</a>.</p>'
       + '<p style="' + PM + '">ALLEZ is operated by the ALLEZ team. Contact us on Instagram: ' + IG + '.</p>'
-    : '<p style="' + P + '">ALLEZ 是一個比賽日曆與報名資訊平台，為在香港與海外參賽的市民跑手，將各場賽事的比賽日期、報名方法、抽籤與截止日期集中在一處。</p>'
+    : '<p style="' + P + '">ALLEZ 是比賽日曆與報名資訊平台，集中各場賽事的日期、報名方法、抽籤與截止日期，供在香港與海外參賽的市民跑手查閱。</p>'
       + '<p style="' + PM + '">收錄範圍以跑步、田徑、越野跑與三項鐵人為主，涵蓋香港、亞洲與世界各地的賽事。資料來自主辦單位的官方公布；已核實的賽事會標明最後核實日期，其餘會標示為待核實 — 詳見<a href="/trust" style="color:var(--accent);font-weight:700">我們如何核實資料</a>。</p>'
       + '<p style="' + PM + '">ALLEZ 由 ALLEZ 團隊營運。聯絡我們：Instagram ' + IG + '。</p>';
   return wrap(lang, en ? 'About ALLEZ' : '關於 ALLEZ', en ? 'About ALLEZ' : '關於 ALLEZ', inner);
@@ -61,7 +61,7 @@ function terms(lang) {
       + '<p style="' + PM + '">Travel packages are provided and sold by the licensed travel agency Holication — see <a href="/packages" style="color:var(--accent);font-weight:700">overseas race packages</a>. Training classes are provided by Sportiverse — see the <a href="/running-class" style="color:var(--accent);font-weight:700">running class</a> page.</p>'
       + '<p style="' + PM + '"><strong>Comments.</strong> Comments on this site are published immediately and do not need an account. Do not post personal attacks, profanity, advertising, links or anyone else&rsquo;s personal data; comments that break these rules will be removed.</p>'
     : '<p style="' + P + '"><strong>生效日期：2026 年 12 月 16 日。</strong></p>'
-      + '<p style="' + PM + '">本站的賽事資料只供參考。比賽日期、費用、名額與報名安排，一律以主辦單位的官方公布為準；如有出入，以官方公布為準。</p>'
+      + '<p style="' + PM + '">本站的賽事資料只供參考。比賽日期、費用、名額與報名安排，一律以主辦單位的官方公布為準。</p>'
       + '<p style="' + PM + '">報名須於主辦單位的官方渠道完成。ALLEZ 不是本站所列賽事的主辦單位（個別頁面另有註明者除外），亦不會經手任何報名費。</p>'
       + '<p style="' + PM + '">賽事套票由持牌旅行社 Holication 提供及售賣 — 詳見<a href="/packages" style="color:var(--accent);font-weight:700">海外賽事套票</a>；訓練課程由 Sportiverse 提供 — 詳見<a href="/running-class" style="color:var(--accent);font-weight:700">跑步訓練班</a>。</p>'
       + '<p style="' + PM + '"><strong>留言。</strong>本站留言不用開戶口，提交後即時公開。請勿張貼人身攻擊、粗口、廣告、連結或他人的個人資料；違規留言會被移除。</p>';
