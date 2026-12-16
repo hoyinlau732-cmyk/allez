@@ -751,7 +751,7 @@ function ballotStrip(r, lang) {
 }
 function sitemapXml() {
   const base = 'https://allez-kc43.onrender.com';
-  const routes = ['/', '/races', '/calendar', '/leagues', '/packages', '/account', '/running-class', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
+  const routes = ['/', '/races', '/calendar', '/packages', '/account', '/running-class', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/schkm', '/hakone', '/taipei', '/column'];
   const urls = routes.map(p => base + p).concat(RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
@@ -761,7 +761,8 @@ function raceLanding(r, lang) {
   const en = lang === 'en';
   const name = en ? (r.nameEn || r.nameZh || '') : (r.nameZh || r.nameEn || '');
   const ogImg = 'https://allez-kc43.onrender.com/og/race/' + encodeURIComponent(r.sourceKey) + '.svg';
-  const dateTxt = en ? (r.startDate || 'Date TBA') : (r.dateLabel || r.startDate || '日期待公佈');
+  const dateTbcTxt = (r.tbcKind === 'unannounced' || r.lastVerified) ? (en ? 'Date: not yet announced' : '日期：官方未公布') : (en ? 'Date: to be confirmed' : '日期：待核實');
+  const dateTxt = en ? (r.startDate || dateTbcTxt) : (r.dateLabel || r.startDate || dateTbcTxt);
   const meta = '<meta property="og:type" content="website"><meta property="og:site_name" content="ALLEZ">'
     + '<meta property="og:title" content="ALLEZ — ' + svgEsc(name) + '">'
     + '<meta property="og:description" content="' + svgEsc([dateTxt, r.venue || '', r.entryDeadline ? (en ? 'Entry deadline ' : '報名截止 ') + r.entryDeadline : ''].filter(Boolean).join(' · ')) + '">'
@@ -1214,9 +1215,12 @@ const server = http.createServer(async (req, res) => {
       return send(200, require('./pages').build(PAGES[url.pathname], reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/leagues') {
-      bump('page');
-      const sp = String(url.searchParams.get('sport') || '');
-      return send(200, require('./leagues').build(reqLangVal, ['basketball', 'football', 'handball'].indexOf(sp) >= 0 ? sp : ''), 'text/html; charset=utf-8');
+      // Ball-sports leagues are shelved (2026-12-16, Lau): the page is
+      // offline for now; leagues.js and its data stay in the repo so the
+      // section can return later. All league links were removed from
+      // navigation, the tab bar and the home page in the same change.
+      res.writeHead(302, { 'Location': '/' });
+      return res.end();
     }
     if (req.method === 'GET' && url.pathname === '/packages') {
       bump('page');
