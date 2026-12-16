@@ -438,6 +438,30 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cmtbox { scroll-margin-top: 70px; }
   .anchorrow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .sharemenu { gap: 8px; align-items: center; }
+  .act-primary { flex: 1; text-align: center; padding: 13px 20px; font-size: 15.5px; }
+  .esheet { position: fixed; inset: 0; z-index: 96; display: none; }
+  .esheet.open { display: block; }
+  .es-back { position: absolute; inset: 0; background: rgba(12,12,12,.48); }
+  .es-panel { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: 16px 16px 0 0; padding: 10px 16px calc(16px + env(safe-area-inset-bottom)); max-height: 86vh; overflow-y: auto; box-shadow: 0 -10px 34px rgba(0,0,0,.28); }
+  @media (min-width: 901px) { .es-panel { left: 50%; right: auto; bottom: auto; top: 50%; transform: translate(-50%, -50%); width: 430px; max-width: calc(100vw - 32px); border-radius: 16px; } }
+  .es-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 0 6px; }
+  .es-title { font-weight: 900; font-size: 16px; }
+  .es-x { background: none; border: none; font-size: 17px; line-height: 1; cursor: pointer; color: var(--text); min-width: 44px; min-height: 44px; }
+  .es-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; box-sizing: border-box; text-align: left; background: none; border: none; border-bottom: 1px solid var(--border); padding: 12px 4px; font: inherit; font-size: 15px; font-weight: 700; color: var(--text); cursor: pointer; text-decoration: none; min-height: 52px; }
+  .es-row.es-primary { background: var(--accent); color: #fff; border-radius: 12px; border-bottom: none; justify-content: center; margin: 8px 0 6px; padding: 14px; font-size: 15.5px; }
+  .es-tag { font-size: 12px; font-weight: 700; color: var(--dim); flex: none; }
+  .es-sec { border-top: 8px solid var(--surface-alt); margin: 8px -16px 0; padding: 6px 16px 0; }
+  .es-sec .es-row { font-size: 14px; font-weight: 600; min-height: 46px; }
+  .es-sec .es-row:last-child { border-bottom: none; }
+  .segact { display: inline-flex; }
+  .segact .btn:first-child { border-radius: 999px 0 0 999px; }
+  .segact .btn:last-child { border-radius: 0 999px 999px 0; }
+  .segact .btn + .btn { margin-left: -1px; }
+  .moresheet { margin-top: 10px; border: 1px solid var(--border-strong); border-radius: 12px; padding: 6px; flex-direction: column; }
+  .more-item { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; text-align: left; background: none; border: none; border-bottom: 1px solid var(--border); padding: 10px; font: inherit; font-size: 14.5px; font-weight: 700; color: var(--text); cursor: pointer; text-decoration: none; min-height: 44px; }
+  .moresheet .more-item:last-child { border-bottom: none; }
+  .ep-area { padding: 6px 10px 10px; font-size: 13.5px; }
+  .ep-area p { margin: 0; }
   .lifecycle .lc-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
   .docs-list { margin: 6px 0 2px; padding-left: 18px; font-size: 13px; color: var(--ink2); line-height: 1.65; }
   .elig-item { display: flex; gap: 8px; font-size: 13.5px; line-height: 1.6; padding: 3px 0; }
@@ -1013,6 +1037,40 @@ function card(r) {
   if (entOn && dd !== null && dd < 0) prompt = '<div class="promptline"><span>這場已經結束 — 感覺如何？</span><button class="btn btn-ink" data-cmttoggle="' + key + '">留一句</button></div>';
   else if (wantOn && r.entryDeadline && daysTo(r.entryDeadline) !== null && daysTo(r.entryDeadline) >= 0 && !reminderDone(r.sourceKey)) prompt = reminderBox(key, 'want');
   else if (notifyPhase(r)) prompt = notifyBlockHtml(key);
+  // Action hierarchy (2026-12-17): ONE primary action, then one compact
+  // secondary row — the list toggle as a single segmented control, the
+  // share menu, and a More sheet grouping everything else. Nothing that
+  // existed is removed: reminder signup, the entry-pack email, the
+  // official site, the requirements anchor, details, ask and comments
+  // all stay reachable from the sheet.
+  var primaryHtml;
+  if (entryLive(r) && r.sourceUrl) {
+    primaryHtml = '<a class="btn btn-red act-primary" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '" style="text-decoration:none">' + (entryPhase(r) === 'ballot-open' ? '去抽籤 ↗' : '去報名 ↗') + '</a>';
+  } else if (notifyPhase(r)) {
+    primaryHtml = '<button type="button" class="btn btn-red act-primary" data-primarynotify="' + key + '">' + (EN ? 'Notify me — next edition' : '下屆開報通知我') + '</button>';
+  } else {
+    primaryHtml = '<button type="button" class="btn btn-red act-primary" data-guide="' + key + '">' + (EN ? (entryLive(r) ? 'Enter' : 'Entry details') : (entryLive(r) ? '報名' : '報名詳情')) + '</button>';
+  }
+  var moreItems = '';
+  moreItems += '<button type="button" class="more-item" data-guide="' + key + '">' + (EN ? 'Entry guide' : '報名指南') + '</button>';
+  moreItems += '<button type="button" class="more-item" data-moreremind="' + key + '">' + (EN ? 'Email reminders' : '登記提醒') + '</button>';
+  moreItems += '<div class="ep-area" id="mremind-' + key + '" style="display:none"></div>';
+  moreItems += '<button type="button" class="more-item" data-entrypack="' + key + '">' + (EN ? 'Email me the entry details' : '電郵我報名詳情') + '</button>';
+  moreItems += '<div class="ep-area" id="ep-' + key + '"></div>';
+  if (r.sourceUrl) moreItems += '<a class="more-item" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '">' + (EN ? 'Official site ↗' : '官方網站 ↗') + '</a>';
+  if (eligHtml(r)) moreItems += '<button type="button" class="more-item" data-scrollto="rs-elig">' + (EN ? 'Entry requirements' : '資格清單') + '</button>';
+  moreItems += '<button type="button" class="more-item" data-detail="' + key + '">' + (EN ? 'Race details' : '賽事詳情') + '</button>';
+  moreItems += '<button type="button" class="more-item" data-asktoggle="' + key + '">' + (EN ? 'Ask a question' : '提問') + '</button>';
+  moreItems += '<button type="button" class="more-item" data-cmttoggle="' + key + '">' + (EN ? 'Comments' : '留言') + '</button>';
+  if (r.sourceKey === 'schkm-2027' && location.pathname !== '/schkm') moreItems += '<a class="more-item" href="/schkm">' + (EN ? 'SCHKM page →' : '渣馬專頁 →') + '</a>';
+  var actionsHtml = '<div class="card-actions main-actions">' + primaryHtml + '</div>'
+    + '<div class="card-actions sub-actions">'
+    + '<span class="segact"><button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button><button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 已報名' : '已報名') + '</button></span>'
+    + '<button class="btn btn-line" data-sharemenu="' + key + '">分享 ▾</button>'
+    + '<span class="sharemenu" id="sm-' + key + '" style="display:none"><button class="btn btn-line" data-share="' + key + '">分享連結</button><button class="btn btn-line" data-sharecard="' + key + '">分享圖卡</button></span>'
+    + '<button class="btn btn-line" data-moremenu="' + key + '">' + (EN ? 'More ▾' : '更多 ▾') + '</button>'
+    + '</div>'
+    + '<div class="moresheet" id="more-' + key + '" style="display:none">' + moreItems + '</div>';
   return '<div class="card" id="card-' + key + '">' + db + '<div class="card-main">'
     + '<h3>' + esc(dispName(r)) + '</h3>'
     + (r.nameEn && r.nameZh ? '<div class="en">' + esc(r.nameEn) + '</div>' : '')
@@ -1026,12 +1084,7 @@ function card(r) {
     + (dlHtml ? field('截止', dlHtml, true) : '')
     + '</div>'
     + '<div class="card-stars" data-starsfor="' + key + '"></div>'
-    + '<div class="card-actions main-actions">'
-    + '<button class="btn btn-red" data-guide="' + key + '">' + (entryLive(r) ? '報名' : '報名詳情') + '</button>'
-    + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
-    + '<button class="btn ' + (entOn ? 'btn-ok' : 'btn-line') + '" data-entered="' + key + '">' + (entOn ? '✓ 已報名' : '已報名') + '</button>'
-    + (r.sourceKey === 'schkm-2027' && location.pathname !== '/schkm' ? '<a class="btn btn-red" href="/schkm" style="text-decoration:none">渣馬專頁 →</a>' : '')
-    + '</div>'
+    + actionsHtml
     + '<div class="detail" id="d-' + key + '">'
     + '<div class="fields">'
     + field('主辦', r.organiser)
@@ -1058,14 +1111,6 @@ function card(r) {
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
     + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問問這場比賽（例如：外國人能報名嗎？）"><button class="btn btn-red" data-ask="' + key + '">提問</button></div><div class="askans" id="askans-' + key + '"></div></div>'
     + cmtBoxHtml(key)
-    + '<div class="card-actions sub-actions">'
-    + '<button class="btn btn-line" data-detail="' + key + '">詳情</button>'
-    + '<button class="btn btn-line" data-sharemenu="' + key + '">分享 ▾</button>'
-    + '<span class="sharemenu" id="sm-' + key + '" style="display:none"><button class="btn btn-line" data-share="' + key + '">分享連結</button><button class="btn btn-line" data-sharecard="' + key + '">分享圖卡</button></span>'
-    + '<button class="btn btn-line" data-asktoggle="' + key + '">提問</button>'
-    + '<button class="btn btn-line" data-cmttoggle="' + key + '">留言</button>'
-    + (r.sourceUrl ? '<a class="btn btn-line" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '">官方詳情 ↗</a>' : '')
-    + '</div>'
     + prompt
     + '</div></div>';
 }
@@ -1962,7 +2007,102 @@ function bindCardButtons() {
   bindReminderButtons();
   bindLifecycleButtons();
   bindNotifyButtons();
+  bindActionExtras();
   lazyStars();
+}
+
+/* ---------- consolidated card actions: More sheet, primary notify,
+   sheet reminder form and the entry-pack email ----------
+   The More sheet groups what used to be a second row of buttons.
+   Its reminder item never opens a duplicate form: when the page
+   already carries a reminder form for the race (the want prompt,
+   the ballot-cycle form or the next-edition block) it scrolls
+   there; only otherwise does it open its own inline form. */
+function bindActionExtras() {
+  var mm = document.querySelectorAll('[data-moremenu]');
+  for (var i = 0; i < mm.length; i++) mm[i].onclick = function () {
+    var sh = document.getElementById('more-' + this.getAttribute('data-moremenu'));
+    if (sh) sh.style.display = sh.style.display === 'block' ? 'none' : 'block';
+  };
+  var pn = document.querySelectorAll('[data-primarynotify]');
+  for (var j = 0; j < pn.length; j++) pn[j].onclick = function () {
+    var key = this.getAttribute('data-primarynotify');
+    var slot = document.getElementById('notifyform-' + key);
+    if (slot) slot.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var btn = document.querySelector('[data-notify="' + key + '"]');
+    if (btn) btn.click();
+  };
+  var mr = document.querySelectorAll('[data-moreremind]');
+  for (var k = 0; k < mr.length; k++) mr[k].onclick = function () { moreRemindOpen(this.getAttribute('data-moreremind')); };
+  var ep = document.querySelectorAll('[data-entrypack]');
+  for (var n = 0; n < ep.length; n++) ep[n].onclick = function () { entryPackSend(this); };
+}
+function moreRemindOpen(key) {
+  var ids = ['remind-' + key, 'lc-' + key, 'notifyform-' + key];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (ids[i] === 'notifyform-' + key) { var nb = document.querySelector('[data-notify="' + key + '"]'); if (nb) nb.click(); }
+      return;
+    }
+  }
+  var area = document.getElementById('mremind-' + key);
+  if (!area) return;
+  if (area.style.display !== 'none') { area.style.display = 'none'; return; }
+  area.style.display = 'block';
+  area.innerHTML = '<div class="rowin"><input type="email" id="mremindemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
+    + '<button type="button" class="btn btn-red" data-mremindsend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
+    + '<div class="rmsg" id="mremindmsg-' + key + '"></div>';
+  remEmailPrefill('mremindemail-' + key);
+  var sb = document.querySelector('[data-mremindsend="' + key + '"]');
+  if (sb) sb.onclick = function () { moreRemindSubmit(key); };
+}
+function moreRemindSubmit(key) {
+  var emailEl = document.getElementById('mremindemail-' + key);
+  var msg = document.getElementById('mremindmsg-' + key);
+  var email = emailEl ? emailEl.value.trim() : '';
+  if (!emailOk(email)) { if (msg) msg.textContent = EN ? 'That email format looks wrong — please check it.' : '電郵格式不正確，請再檢查。'; return; }
+  var btn = document.querySelector('[data-mremindsend="' + key + '"]');
+  if (btn) btn.disabled = true;
+  if (msg) msg.textContent = EN ? 'Saving…' : '儲存中…';
+  post('/api/reminders', { email: email, raceKey: key, source: 'more' }).then(function (d) {
+    if (d && d.error) { if (btn) btn.disabled = false; if (msg) msg.textContent = d.error; return; }
+    remEmailSet(email);
+    try { var done = JSON.parse(localStorage.getItem('allez-reminders') || '[]'); if (done.indexOf(key) < 0) done.push(key); localStorage.setItem('allez-reminders', JSON.stringify(done)); } catch (e) {}
+    track('reminder_signup', key);
+    var area = document.getElementById('mremind-' + key);
+    var rr = RACE_BY_KEY[key];
+    if (area) area.innerHTML = '<p>' + (EN ? '✓ Signed up — reminders for ' + (rr ? esc(dispName(rr)) : '') + ' will be emailed 7 days and 1 day before each key date.' : '✓ 已登記 — 「' + (rr ? esc(dispName(rr)) : '') + '」的提醒會於每個關鍵日期前 7 日及前 1 日以電郵寄出。') + '</p>';
+  }).catch(function () { if (btn) btn.disabled = false; if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
+}
+/* Entry pack by email: members only. A guest tap shows the sign-in
+   prompt in place and sends NO request; a member tap posts once and
+   the confirmation line reports exactly what the server answered
+   (sent / rate-limited / mail unavailable), never a fake success. */
+function entryPackSend(btn) {
+  var key = btn.getAttribute('data-entrypack');
+  var area = document.getElementById('ep-' + key);
+  if (!area) return;
+  var loginHtml = '<p>' + (EN ? 'Members only — sign in and the entry details will be emailed to your account email. ' : '此功能供會員使用 — 登入後，報名詳情會寄到你的帳戶電郵。') + '<a href="/account?next=' + encodeURIComponent('/race/' + key) + '" style="color:var(--accent);font-weight:700">' + (EN ? 'Sign in / Register' : '登入／登記') + '</a></p>';
+  if (typeof MEMBER === 'undefined' || !MEMBER) { area.innerHTML = loginHtml; return; }
+  btn.disabled = true;
+  area.innerHTML = '<p>' + (EN ? 'Sending…' : '傳送中…') + '</p>';
+  post('/api/entry-pack', { raceKey: key }).then(function (d) {
+    btn.disabled = false;
+    if (d && d.ok && d.sent) {
+      track('entry_pack', key);
+      area.innerHTML = '<p>' + (EN ? '✓ Entry details sent to ' + esc(MEMBER.email) + ' — check your inbox.' : '✓ 報名詳情已寄到 ' + esc(MEMBER.email) + '，請查看收件箱。') + '</p>';
+    } else if (d && d.error === 'not_logged_in') {
+      area.innerHTML = loginHtml;
+    } else if (d && d.error === 'rate_limited') {
+      area.innerHTML = '<p>' + (EN ? 'The entry details for this race were emailed recently — please try again later.' : '這場賽事的報名詳情剛寄出不久，請稍後再試。') + '</p>';
+    } else if (d && d.error === 'mail_unavailable') {
+      area.innerHTML = '<p>' + (EN ? 'Email is not available right now — please try again later.' : '電郵功能暫時未能使用，請稍後再試。') + '</p>';
+    } else {
+      area.innerHTML = '<p>' + (EN ? 'Something went wrong — please try again.' : '出了問題，請再試。') + '</p>';
+    }
+  }).catch(function () { btn.disabled = false; area.innerHTML = '<p>' + (EN ? 'Network error — please try again.' : '網絡錯誤，請再試。') + '</p>'; });
 }
 
 /* ---------- lazy star summary on card faces (existing comments endpoint) ---------- */

@@ -232,7 +232,7 @@ function handleReminderPost(body, req) {
     email: email, raceKey: raceKey,
     raceName: race.nameZh || race.nameEn || '',
     entryDeadline: race.entryDeadline || null,
-    source: ['want', 'outbound', 'openings', 'lifecycle', 'next'].includes(String(body.source)) ? String(body.source) : 'want',
+    source: ['want', 'outbound', 'openings', 'lifecycle', 'next', 'more'].includes(String(body.source)) ? String(body.source) : 'want',
     lang: isEn(body) ? 'en' : 'zh',
     ts: now
   };
@@ -655,36 +655,46 @@ function reminderEmail(signup, stageName, stageDate, daysLeft) {
   const en = signup.lang === 'en';
   const zhSubject = 'ALLEZ 提醒：' + nameZh + ' — ' + lbl.zh + ' ' + stageDate + '（尚餘 ' + daysLeft + ' 天）';
   const enSubject = 'ALLEZ reminder: ' + nameEn + ' — ' + lbl.en + ' ' + stageDate + ' (' + daysLeft + (daysLeft === 1 ? ' day' : ' days') + ' to go)';
+  const packZh = reminderPackLines(signup, race, false);
+  const packEn = reminderPackLines(signup, race, true);
   const zhBody = [
     '你好：',
     '',
     '你曾在 ALLEZ 登記「' + nameZh + '」的提醒。',
     lbl.zh + '日期為 ' + stageDate + '，尚餘 ' + daysLeft + ' 天。',
     '',
-    '賽事詳情：' + url,
+    '賽事詳情：' + url
+  ].concat(packZh ? [''].concat(packZh) : []).concat([
     '',
     '回覆本電郵即可聯絡 ALLEZ 團隊；如不想再收到這場賽事的提醒，回覆本電郵告訴我們即可。',
     '',
     '— ALLEZ 團隊'
-  ].join('\n');
+  ]).join('\n');
   const enBody = [
     'Hello,',
     '',
     'You asked ALLEZ to remind you about ' + nameEn + '.',
     lbl.en + ': ' + stageDate + ' — ' + daysLeft + (daysLeft === 1 ? ' day' : ' days') + ' to go.',
     '',
-    'Race details: ' + url,
+    'Race details: ' + url
+  ].concat(packEn ? [''].concat(packEn) : []).concat([
     '',
     'Reply to this email to reach the ALLEZ team, or to stop reminders for this race.',
     '',
     '— The ALLEZ team'
-  ].join('\n');
+  ]).join('\n');
   const main = en ? enBody : zhBody;
   const short = en
     ? '中文摘要：你曾在 ALLEZ 登記「' + nameZh + '」的提醒；' + lbl.zh + '日期為 ' + stageDate + '，尚餘 ' + daysLeft + ' 天。詳情：' + url
     : 'In English: You asked ALLEZ to remind you about ' + nameEn + '. ' + lbl.en + ': ' + stageDate + ' (' + daysLeft + (daysLeft === 1 ? ' day' : ' days') + ' to go). Details: ' + url;
   const text = main + '\n\n— — —\n' + short + '\n';
-  const htmlMain = (en ? enBody : zhBody).split('\n').map(l => l ? '<p style="margin:0 0 10px">' + escHtml(l).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>') + '</p>' : '').join('');
+  const srcUrl = race && race.sourceUrl ? race.sourceUrl : '';
+  const linkify = l => {
+    let h = escHtml(l).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>');
+    if (srcUrl && srcUrl !== url) h = h.replace(escHtml(srcUrl), '<a href="' + escHtml(srcUrl) + '">' + escHtml(srcUrl) + '</a>');
+    return h;
+  };
+  const htmlMain = (en ? enBody : zhBody).split('\n').map(l => l ? '<p style="margin:0 0 10px">' + linkify(l) + '</p>' : '').join('');
   const html = '<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a">' + htmlMain
     + '<p style="margin:16px 0 0;font-size:13px;color:#666">' + escHtml(short).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>') + '</p></div>';
   return { subject: en ? enSubject : zhSubject, text: text, html: html };
@@ -799,12 +809,14 @@ function statusChangeEmail(signup, race, changes) {
   const linesEn = changes.map(c => '- ' + STATUS_FIELD_LABELS[c.field].en + ': ' + statusValueText(c.field, c.from, true) + ' -> ' + statusValueText(c.field, c.to, true));
   const zhSubject = 'ALLEZ 賽事更新：' + nameZh;
   const enSubject = 'ALLEZ race update: ' + nameEn;
+  const packZh = reminderPackLines(signup, race, false);
+  const packEn = reminderPackLines(signup, race, true);
   const zhBody = [
     '你好：',
     '',
     '你曾在 ALLEZ 登記「' + nameZh + '」的提醒。這場賽事的資料有以下更新：',
     ''
-  ].concat(linesZh).concat([
+  ].concat(linesZh).concat(packZh ? [''].concat(packZh) : []).concat([
     '',
     '賽事詳情：' + url,
     '',
@@ -818,7 +830,7 @@ function statusChangeEmail(signup, race, changes) {
     '',
     'You asked ALLEZ to remind you about ' + nameEn + '. The race details have been updated:',
     ''
-  ].concat(linesEn).concat([
+  ].concat(linesEn).concat(packEn ? [''].concat(packEn) : []).concat([
     '',
     'Race details: ' + url,
     '',
@@ -832,7 +844,13 @@ function statusChangeEmail(signup, race, changes) {
     ? '中文摘要：你曾在 ALLEZ 登記「' + nameZh + '」的提醒；這場賽事的資料有更新。詳情：' + url
     : 'In English: You asked ALLEZ to remind you about ' + nameEn + '; its details have been updated. Details: ' + url;
   const text = main + '\n\n— — —\n' + short + '\n';
-  const htmlMain = (en ? enBody : zhBody).split('\n').map(l => l ? '<p style="margin:0 0 10px">' + escHtml(l).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>') + '</p>' : '').join('');
+  const srcUrl2 = race && race.sourceUrl ? race.sourceUrl : '';
+  const linkify2 = l => {
+    let h = escHtml(l).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>');
+    if (srcUrl2 && srcUrl2 !== url) h = h.replace(escHtml(srcUrl2), '<a href="' + escHtml(srcUrl2) + '">' + escHtml(srcUrl2) + '</a>');
+    return h;
+  };
+  const htmlMain = (en ? enBody : zhBody).split('\n').map(l => l ? '<p style="margin:0 0 10px">' + linkify2(l) + '</p>' : '').join('');
   const html = '<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a">' + htmlMain
     + '<p style="margin:16px 0 0;font-size:13px;color:#666">' + escHtml(short).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>') + '</p></div>';
   return { subject: en ? enSubject : zhSubject, text: text, html: html };
@@ -1012,6 +1030,165 @@ function handleIcsMySubscribe(req) {
   const token = createIcsToken(u.email, true, []);
   bump('event', 'ics_subscribe');
   return { ok: true, url: SITE_BASE + '/api/deadlines.ics?sub=' + token };
+}
+// ============================================================
+// Entry pack by email (2026-12-17): POST /api/entry-pack {raceKey}
+// — a signed-in member taps 「電郵我報名詳情」 on a race page and
+// receives that race's entry pack at their account email. The pack
+// is composed ONLY from the race's stored fields (official link,
+// entry dates with their existing date-nature labels, fee note,
+// guide steps, document checklist, pre-race pack); a field the
+// record does not have is simply absent — never invented, never
+// padded. The SAME composer (entryPackSections) also supplies the
+// pack appended to reminder and status-change emails for signups
+// that express entry intent — one composer, never forked.
+// Language follows the request's page language, the same way
+// reminder signups store theirs (member accounts store no
+// language). Rate limit (in-memory, same pattern as the auth and
+// lookup throttles): the same race at most once per 24 hours per
+// member, at most 10 packs per member per 24 hours; only a
+// successful send is recorded, so a failed send never burns quota.
+// ============================================================
+const entryPackLog = new Map(); // email -> [{ k: raceKey, t: ts }]
+const EP_SAME_RACE_MS = 24 * 3600 * 1000;
+const EP_DAY_MS = 24 * 3600 * 1000;
+const EP_DAY_CAP = 10;
+function entryPackRetryMin(email, raceKey) {
+  const now = Date.now();
+  const arr = (entryPackLog.get(email) || []).filter(x => now - x.t < EP_DAY_MS);
+  entryPackLog.set(email, arr);
+  if (arr.length >= EP_DAY_CAP) return Math.max(1, Math.ceil((arr[0].t + EP_DAY_MS - now) / 60000));
+  for (const x of arr) if (x.k === raceKey && now - x.t < EP_SAME_RACE_MS) return Math.max(1, Math.ceil((x.t + EP_SAME_RACE_MS - now) / 60000));
+  return 0;
+}
+function entryPackRecord(email, raceKey) {
+  const arr = entryPackLog.get(email) || [];
+  arr.push({ k: raceKey, t: Date.now() });
+  entryPackLog.set(email, arr);
+  if (entryPackLog.size > 2000) entryPackLog.clear();
+}
+// The ONE entry-pack composer. Returns the pack's content lines
+// (sections separated by '' lines, no leading/trailing ''), built
+// ONLY from the race's stored fields; a section whose field the
+// record does not have is omitted entirely — no filler, no
+// estimates, no "to be confirmed" padding inside an email. The
+// entry-status line appears only when the status is definitive
+// (open/closed) AND the record has been verified (lastVerified),
+// mirroring the site's own display rule — an unverified "open" is
+// never emailed as fact. Used by the on-demand entry-pack email
+// AND appended to reminder / status-change emails (below).
+function entryPackSections(race, en) {
+  const L = {
+    official: en ? 'Official entry link' : '官方報名連結',
+    dates: en ? 'Entry dates' : '報名日期',
+    status: en ? 'Entry status' : '報名狀態',
+    open: en ? 'Entries open' : '開報',
+    ballotOpen: en ? 'Ballot opens' : '抽籤開始',
+    ballotClose: en ? 'Ballot closes' : '抽籤截止',
+    results: en ? 'Ballot results announced' : '抽籤結果公布',
+    payment: en ? 'Payment deadline' : '繳費期限',
+    payNote: en ? 'Payment' : '繳費',
+    deadline: en ? 'Entry deadline' : '報名截止',
+    method: en ? 'How to enter' : '報名方式',
+    fee: en ? 'Entry fee' : '費用',
+    steps: en ? 'Entry steps' : '報名步驟',
+    docs: en ? 'Documents to prepare' : '文件清單',
+    prerace: en ? 'Pre-race pack' : '賽前資訊'
+  };
+  const out = [];
+  const push = arr => { if (out.length) out.push(''); for (const l of arr) out.push(l); };
+  if (race.sourceUrl) push([L.official + ': ' + race.sourceUrl]);
+  const dateLines = [];
+  if ((race.entryStatus === 'open' || race.entryStatus === 'closed') && race.lastVerified) dateLines.push(L.status + ': ' + statusValueText('entryStatus', race.entryStatus, en));
+  const openDate = race.ballotOpenDate || race.entryOpenDate;
+  if (openDate) dateLines.push((race.ballotOpenDate ? L.ballotOpen : L.open) + ': ' + openDate);
+  if (race.ballotCloseDate) dateLines.push(L.ballotClose + ': ' + race.ballotCloseDate);
+  if (race.ballotResultDate) dateLines.push(L.results + ': ' + race.ballotResultDate);
+  if (race.payDeadline) dateLines.push(L.payment + ': ' + race.payDeadline);
+  else if (race.payNote || race.payNoteEn) dateLines.push(L.payNote + ': ' + (en ? (race.payNoteEn || race.payNote) : race.payNote));
+  if (race.entryDeadline && race.entryDeadline !== race.ballotCloseDate) dateLines.push(L.deadline + ': ' + race.entryDeadline);
+  const method = en ? (race.entryMethodEn || race.entryMethod) : race.entryMethod;
+  if (method) dateLines.push(L.method + ': ' + method);
+  if (dateLines.length) push([L.dates + ':'].concat(dateLines.map(d => '- ' + d)));
+  const fee = en ? (race.feeNoteEn || race.feeNote) : race.feeNote;
+  if (fee) push([L.fee + ': ' + fee]);
+  const steps = en ? (race.guideStepsEn || race.guideSteps) : race.guideSteps;
+  if (steps && steps.length) push([L.steps + ':'].concat(steps.map((s, i) => (i + 1) + '. ' + s)));
+  const docs = en ? (race.docsListEn || race.docsList) : race.docsList;
+  if (docs && docs.length) push([L.docs + ':'].concat(docs.map(d => '- ' + d)));
+  const pp = race.preracePack;
+  if (pp && pp.sections && pp.sections.length) {
+    const secs = en ? (pp.sectionsEn || pp.sections) : pp.sections;
+    const block = [L.prerace + (pp.edition ? ' · ' + pp.edition : '') + ':'];
+    for (const s of secs) {
+      block.push('', s.title);
+      for (const row of (s.rows || [])) block.push('- ' + row[0] + ': ' + row[1]);
+    }
+    push(block);
+  }
+  return out;
+}
+// Which reminder signups receive the pack inside their reminder /
+// status-change emails: the ones expressing intent to enter THIS
+// race — want (race-page reminder), lifecycle (ballot cycle),
+// openings (opening-week table) and more (the same signup form
+// hosted in the card's sheet; same intent, different doorway).
+// Excluded: next (a next-edition alert — this record's pack
+// describes the edition whose entry already closed, so attaching
+// it would mislead) and outbound (a by-the-way signup offered
+// after the visitor already clicked through to the official entry
+// page). Returns the pack lines with their heading, or null.
+function reminderPackLines(signup, race, en) {
+  if (!race) return null;
+  const src = signup.source || 'want';
+  if (['want', 'lifecycle', 'openings', 'more'].indexOf(src) < 0) return null;
+  const secs = entryPackSections(race, en);
+  if (!secs.length) return null;
+  return [(en ? 'Entry details:' : '報名資料：')].concat(secs);
+}
+function entryPackEmail(race, en) {
+  const nameZh = race.nameZh || race.nameEn || race.sourceKey;
+  const nameEn = race.nameEn || race.nameZh || race.sourceKey;
+  const name = en ? nameEn : nameZh;
+  const url = 'https://allez.hk/race/' + encodeURIComponent(race.sourceKey);
+  const L = {
+    intro: en ? 'You tapped "Email me the entry details" on this race\'s page on ALLEZ. Here is its entry pack, for offline reference.' : '你剛在 ALLEZ 的賽事頁按了「電郵我報名詳情」，以下是這場賽事的報名資料，方便你離線查閱。',
+    raceDate: en ? 'Race date' : '比賽日期',
+    page: en ? 'Race page' : '賽事頁',
+    latest: en ? 'Always check the organiser\'s latest announcement for the final word.' : '最新消息以主辦單位官方公布為準。',
+    reply: en ? 'Reply to this email to reach the ALLEZ team.' : '回覆本電郵即可聯絡 ALLEZ 團隊。',
+    sign: en ? '— The ALLEZ team' : '— ALLEZ 團隊'
+  };
+  const lines = ['ALLEZ', '', name];
+  if (race.startDate) lines.push(L.raceDate + ': ' + race.startDate + (race.endDate && race.endDate !== race.startDate ? ' – ' + race.endDate : ''));
+  lines.push('', L.intro);
+  const secs = entryPackSections(race, en);
+  if (secs.length) { lines.push(''); for (const l of secs) lines.push(l); }
+  lines.push('', L.page + ': ' + url, '', L.latest, L.reply, '', L.sign);
+  const short = en
+    ? '中文摘要：你剛在 ALLEZ 按了「電郵我報名詳情」，「' + nameZh + '」的報名資料已整理如上。賽事頁：' + url
+    : 'In English: You asked ALLEZ to email you the entry details for ' + nameEn + '; the full pack is above. Race page: ' + url;
+  const text = lines.join('\n') + '\n\n— — —\n' + short + '\n';
+  const linkify = s => escHtml(s).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>').replace(race.sourceUrl ? escHtml(race.sourceUrl) : '\u0000', race.sourceUrl ? '<a href="' + escHtml(race.sourceUrl) + '">' + escHtml(race.sourceUrl) + '</a>' : '');
+  const htmlMain = lines.map(l => l ? '<p style="margin:0 0 10px">' + linkify(l) + '</p>' : '').join('');
+  const html = '<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a">' + htmlMain
+    + '<p style="margin:16px 0 0;font-size:13px;color:#666">' + linkify(short) + '</p></div>';
+  return { subject: (en ? 'ALLEZ entry details: ' : 'ALLEZ 報名詳情：') + name, text: text, html: html };
+}
+async function handleEntryPack(body, req) {
+  const u = sessionUser(req);
+  if (!u) return { status: 401, ok: false, error: 'not_logged_in' };
+  const race = publicByKey.get(String(body.raceKey || ''));
+  if (!race) return { status: 404, ok: false, error: 'race_not_found' };
+  if (!mail.mailEnabled()) return { status: 503, ok: false, error: 'mail_unavailable' };
+  const retry = entryPackRetryMin(u.email, race.sourceKey);
+  if (retry) return { status: 429, ok: false, error: 'rate_limited', retryAfterMin: retry };
+  const em = entryPackEmail(race, isEn(body));
+  const r = await mail.sendMail({ to: u.email, subject: em.subject, text: em.text, html: em.html });
+  if (!r || !r.ok) return { status: (r && r.skipped) ? 503 : 502, ok: false, error: (r && r.skipped) ? 'mail_unavailable' : 'send_failed' };
+  entryPackRecord(u.email, race.sourceKey);
+  bump('event', 'entry_pack_sent');
+  return { ok: true, sent: true };
 }
 // POST /api/auth/forgot — ALWAYS the same generic answer, whether or
 // not the email has an account, so the endpoint can never be used to
@@ -1981,6 +2158,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/reminders') return send(200, handleReminderPost(await readBody(req), req));
     if (req.method === 'POST' && url.pathname === '/api/ics/subscribe') return send(200, handleIcsSubscribe(await readBody(req)));
     if (req.method === 'GET' && url.pathname === '/api/ics/my-subscribe') return send(200, handleIcsMySubscribe(req));
+    if (req.method === 'POST' && url.pathname === '/api/entry-pack') { const ep = await handleEntryPack(await readBody(req), req); return send(ep.status || 200, ep); }
     if (req.method === 'POST' && url.pathname === '/api/entry-lookup') {
       // Entrant-side status lookup by confirmation code. The token is
       // a 48-char secret, but throttle anyway so the endpoint cannot
