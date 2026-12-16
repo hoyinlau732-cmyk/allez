@@ -3879,6 +3879,55 @@ function wireAccountPage() {
   if (lo) lo.onclick = function () {
     post('/api/auth/logout', {}).then(function () { setMember(null); }).catch(function () { setMember(null); });
   };
+  // Forgot password: reveal the email panel (prefilled from the login
+  // form), post to /api/auth/forgot, and always show the same honest
+  // confirmation — the server never reveals whether the email exists.
+  var fg = document.getElementById('li-forgot');
+  var fpPanel = document.getElementById('acct-form-fp');
+  if (fg && fpPanel) fg.onclick = function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    fpPanel.style.display = fpPanel.style.display === 'none' ? '' : 'none';
+    var le = document.getElementById('li-email'), fe = document.getElementById('fp-email');
+    if (fe && le && !fe.value) fe.value = le.value;
+  };
+  var fpb = document.getElementById('fp-btn');
+  if (fpb) fpb.onclick = function () {
+    var fe = document.getElementById('fp-email');
+    var email = fe ? fe.value.trim() : '';
+    if (!email) { acctMsg('fp-out', EN ? 'Enter your email first.' : '請先填電郵。'); return; }
+    fpb.disabled = true;
+    post('/api/auth/forgot', { email: email }).then(function (d) {
+      fpb.disabled = false;
+      if (d && d.error) { acctMsg('fp-out', d.error); return; }
+      acctMsg('fp-out', EN ? 'If that email is registered, a reset link is on its way — please check your inbox.' : '如電郵已登記，重置連結會寄到該電郵，請查收郵箱。');
+    }).catch(function () { fpb.disabled = false; acctMsg('fp-out', EN ? 'Connection problem — please try again.' : '連線出了問題，請再試。'); });
+  };
+  // Reset landing: /account?reset=<token> swaps the login/register
+  // forms for the set-new-password form.
+  var rsPanel = document.getElementById('acct-form-rs');
+  var rsToken = '';
+  try { rsToken = new URLSearchParams(location.search).get('reset') || ''; } catch (e) { rsToken = ''; }
+  if (rsPanel && rsToken) {
+    rsPanel.style.display = '';
+    if (formLi) formLi.style.display = 'none';
+    if (formRg) formRg.style.display = 'none';
+    if (fg) fg.style.display = 'none';
+    if (fpPanel) fpPanel.style.display = 'none';
+  }
+  var rsb = document.getElementById('rs-btn');
+  if (rsb) rsb.onclick = function () {
+    var rp = document.getElementById('rs-pass');
+    var pw = rp ? rp.value : '';
+    if (pw.length < 8) { acctMsg('rs-out', EN ? 'Password needs at least 8 characters.' : '密碼最少 8 個字。'); return; }
+    rsb.disabled = true;
+    post('/api/auth/reset', { token: rsToken, newPassword: pw }).then(function (d) {
+      rsb.disabled = false;
+      if (d.error) { acctMsg('rs-out', d.error); return; }
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      if (rsPanel) rsPanel.style.display = 'none';
+      afterAuth(d);
+    }).catch(function () { rsb.disabled = false; acctMsg('rs-out', EN ? 'Connection problem — please try again.' : '連線出了問題，請再試。'); });
+  };
   document.querySelectorAll('.pf-chip').forEach(function (c) {
     c.addEventListener('click', function () { c.classList.toggle('on'); });
   });

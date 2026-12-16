@@ -6,8 +6,10 @@
 // account only syncs 我的清單 and the personal profile across the
 // member's devices. The forms are static HTML here; the shared client
 // script (shell.js) checks the session via /api/auth/me and shows the
-// right panel. No password reset exists in v1 (email sending is not
-// live yet) and nothing on this page promises one.
+// right panel. Password reset runs through the email chain: the login
+// form carries a 「忘記密碼？」 link (email → generic confirmation), and
+// a /account?reset=<token> landing shows the set-new-password form.
+// The confirmation copy never reveals whether an email is registered.
 const shell = require('./shell');
 
 // "Sign in with Google" is dark-launched: the button renders ONLY when
@@ -82,6 +84,25 @@ function build(lang, nextRaw) {
     + '</div>'
     + '<div style="margin-top:12px"><button type="button" class="btn btn-red" id="li-btn">' + (en ? 'Log in' : '登入') + '</button></div>'
     + '<div class="answer" id="li-out" style="display:none"></div>'
+    + '<p style="margin-top:12px"><a href="#" id="li-forgot" style="color:var(--accent);font-weight:700;font-size:14px">' + (en ? 'Forgot password?' : '忘記密碼？') + '</a></p>'
+    + '<div id="acct-form-fp" style="display:none">'
+    + '<div class="fgrid" style="margin-top:6px">'
+    + '<div class="fitem"><label>' + (en ? 'Email' : '電郵') + '</label><input id="fp-email" type="email" autocomplete="email"></div>'
+    + '</div>'
+    + '<p class="p-note" style="margin-top:8px">' + (en
+      ? 'Enter your account email and we will send a password-reset link if the email is registered.'
+      : '輸入你的帳戶電郵；如電郵已登記，我們會寄出密碼重設連結。') + '</p>'
+    + '<div style="margin-top:10px"><button type="button" class="btn btn-line" id="fp-btn">' + (en ? 'Send reset link' : '寄出重設連結') + '</button></div>'
+    + '<div class="answer" id="fp-out" style="display:none"></div>'
+    + '</div>'
+    + '<div id="acct-form-rs" style="display:none">'
+    + '<p style="font-size:15px"><strong>' + (en ? 'Set a new password' : '設定新密碼') + '</strong></p>'
+    + '<div class="fgrid" style="margin-top:8px">'
+    + '<div class="fitem"><label>' + (en ? 'New password (at least 8 characters)' : '新密碼（最少 8 個字）') + '</label><input id="rs-pass" type="password" autocomplete="new-password"></div>'
+    + '</div>'
+    + '<div style="margin-top:12px"><button type="button" class="btn btn-red" id="rs-btn">' + (en ? 'Set new password' : '設定新密碼') + '</button></div>'
+    + '<div class="answer" id="rs-out" style="display:none"></div>'
+    + '</div>'
     + '</div>'
     + '<div id="acct-form-rg" style="display:none">'
     + '<div class="fgrid" style="margin-top:10px">'

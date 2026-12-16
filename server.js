@@ -8,6 +8,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const mail = require('./mail');
 
 const PORT = process.env.PORT || 3000;
 const API_KEY = process.env.DEEPSEEK_API_KEY || '';
@@ -215,6 +216,8 @@ function handleReminderPost(body, req) {
   const stages = reminderStagesFor(body, race);
   const existing = remindersStore.signups.find(x => x.email === email && x.raceKey === raceKey);
   if (existing) {
+    const langNow = isEn(body) ? 'en' : 'zh';
+    if (existing.lang !== langNow) { existing.lang = langNow; saveReminders(); }
     if (stages) {
       const have = new Set((existing.stages || []).map(s => s.stage));
       let changed = false;
@@ -228,6 +231,7 @@ function handleReminderPost(body, req) {
     raceName: race.nameZh || race.nameEn || '',
     entryDeadline: race.entryDeadline || null,
     source: ['want', 'outbound', 'openings', 'lifecycle', 'next'].includes(String(body.source)) ? String(body.source) : 'want',
+    lang: isEn(body) ? 'en' : 'zh',
     ts: now
   };
   if (stages) signup.stages = stages;
@@ -374,8 +378,10 @@ function adminMembersPage() {
 // signed in for the cookie's 30 days.
 // Member emails are personal data: they are never exposed by any public
 // endpoint (only counts via /api/stats) and never shared with partners.
-// There is NO password reset in v1 — email sending is not live yet, and
-// no copy anywhere promises one.
+// Password reset exists via the email chain (see the reset block
+// below): it is fully env-gated on the mail module, and until the
+// Resend key is set on the host the forgot endpoint answers generically
+// and sends nothing.
 const USERS_FILE = storeFile('users.json');
 let usersStore = { users: [] };
 try {
@@ -413,8 +419,8 @@ const sessions = new Map(); // token -> { email, exp }
 // set), so a redeploy or restart no longer logs every member out —
 // the 30-day cookie outlives the process. Loaded at boot with expired
 // tokens pruned; writes use the same debounced best-effort pattern as
-// users.json. (Password reset remains impossible until the email chain
-// is live — no reset flow is offered or promised anywhere.)
+// users.json. (A password reset also clears the member's sessions —
+// see the reset block below.)
 const SESSIONS_FILE = storeFile('sessions.json');
 try {
   const loadedS = JSON.parse(fs.readFileSync(SESSIONS_FILE, 'utf8'));
@@ -585,6 +591,251 @@ function handleLogout(req) {
   const tok = parseCookies(req).allez_session;
   if (tok && sessions.delete(tok)) markSessionsDirty();
   return { ok: true, setCookie: sessionClearCookie(req) };
+}
+// ============================================================
+// Email chain (2026-12-17): reminder scheduler + password reset.
+// Everything is env-gated on the mail module (./mail): with no
+// RESEND_API_KEY / MAIL_FROM on the host, the scheduler never runs a
+// send and the forgot endpoint answers generically without creating
+// tokens — the site behaves exactly as before the chain existed.
+// ============================================================
+const MAIL_STAGE_LABELS = {
+  open: { zh: '開報', en: 'Entries open' },
+  ballotClose: { zh: '抽籤截止', en: 'Ballot closes' },
+  results: { zh: '公布結果', en: 'Results announced' },
+  deadline: { zh: '報名截止', en: 'Entry deadline' },
+  payment: { zh: '繳費期限', en: 'Payment deadline' }
+};
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+// "Today" as a Hong Kong calendar date (YYYY-MM-DD), so the 7-day /
+// 1-day offsets land on the reader's dates regardless of where the
+// host runs (Render is UTC).
+function hkTodayStr() {
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  } catch (e) {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+function daysUntilDate(dateStr, todayStr) {
+  const a = Date.parse(String(dateStr || '') + 'T00:00:00Z');
+  const b = Date.parse(String(todayStr || '') + 'T00:00:00Z');
+  if (!isFinite(a) || !isFinite(b)) return null;
+  return Math.round((a - b) / 86400000);
+}
+// --- sent log: one entry per (signup, stage, offset) ever emailed, so
+// restarts and redeploys can never double-send. Persisted like the
+// other stores (mail-sent.json in the store dir).
+const MAIL_SENT_FILE = storeFile('mail-sent.json');
+let mailSentStore = { keys: {} };
+try {
+  const loadedM = JSON.parse(fs.readFileSync(MAIL_SENT_FILE, 'utf8'));
+  if (loadedM && loadedM.keys && typeof loadedM.keys === 'object') mailSentStore = loadedM;
+} catch (e) { /* first run: start empty */ }
+let mailSentDirty = false, mailSentTimer = null;
+function saveMailSent() {
+  if (!mailSentDirty) return;
+  mailSentDirty = false;
+  try { fs.writeFileSync(MAIL_SENT_FILE, JSON.stringify(mailSentStore)); } catch (e) { /* ephemeral fs: ignore */ }
+}
+function markMailSentDirty() {
+  mailSentDirty = true;
+  if (!mailSentTimer) { mailSentTimer = setTimeout(() => { mailSentTimer = null; saveMailSent(); }, 500); if (mailSentTimer.unref) mailSentTimer.unref(); }
+}
+function reminderEmail(signup, stageName, stageDate, daysLeft) {
+  const race = byKey.get(signup.raceKey);
+  const nameZh = signup.raceName || (race && (race.nameZh || race.nameEn)) || signup.raceKey;
+  const nameEn = (race && race.nameEn) || signup.raceName || signup.raceKey;
+  const lbl = MAIL_STAGE_LABELS[stageName] || { zh: stageName, en: stageName };
+  const url = 'https://allez.hk/race/' + encodeURIComponent(signup.raceKey);
+  const en = signup.lang === 'en';
+  const zhSubject = 'ALLEZ 提醒：' + nameZh + ' — ' + lbl.zh + ' ' + stageDate + '（尚餘 ' + daysLeft + ' 天）';
+  const enSubject = 'ALLEZ reminder: ' + nameEn + ' — ' + lbl.en + ' ' + stageDate + ' (' + daysLeft + (daysLeft === 1 ? ' day' : ' days') + ' to go)';
+  const zhBody = [
+    '你好：',
+    '',
+    '你曾在 ALLEZ 登記「' + nameZh + '」的提醒。',
+    lbl.zh + '日期為 ' + stageDate + '，尚餘 ' + daysLeft + ' 天。',
+    '',
+    '賽事詳情：' + url,
+    '',
+    '回覆本電郵即可聯絡 ALLEZ 團隊；如不想再收到這場賽事的提醒，回覆本電郵告訴我們即可。',
+    '',
+    '— ALLEZ 團隊'
+  ].join('\n');
+  const enBody = [
+    'Hello,',
+    '',
+    'You asked ALLEZ to remind you about ' + nameEn + '.',
+    lbl.en + ': ' + stageDate + ' — ' + daysLeft + (daysLeft === 1 ? ' day' : ' days') + ' to go.',
+    '',
+    'Race details: ' + url,
+    '',
+    'Reply to this email to reach the ALLEZ team, or to stop reminders for this race.',
+    '',
+    '— The ALLEZ team'
+  ].join('\n');
+  const main = en ? enBody : zhBody;
+  const short = en
+    ? '中文摘要：你曾在 ALLEZ 登記「' + nameZh + '」的提醒；' + lbl.zh + '日期為 ' + stageDate + '，尚餘 ' + daysLeft + ' 天。詳情：' + url
+    : 'In English: You asked ALLEZ to remind you about ' + nameEn + '. ' + lbl.en + ': ' + stageDate + ' (' + daysLeft + (daysLeft === 1 ? ' day' : ' days') + ' to go). Details: ' + url;
+  const text = main + '\n\n— — —\n' + short + '\n';
+  const htmlMain = (en ? enBody : zhBody).split('\n').map(l => l ? '<p style="margin:0 0 10px">' + escHtml(l).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>') + '</p>' : '').join('');
+  const html = '<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a">' + htmlMain
+    + '<p style="margin:16px 0 0;font-size:13px;color:#666">' + escHtml(short).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>') + '</p></div>';
+  return { subject: en ? enSubject : zhSubject, text: text, html: html };
+}
+// One scheduler pass: for every stored signup, every stored stage date
+// exactly 7 or exactly 1 Hong Kong days away gets its one email per
+// offset. A failed send is NOT logged, so the next pass retries it.
+let reminderRunActive = false;
+async function runReminderScheduler() {
+  if (reminderRunActive) return;
+  if (!mail.mailEnabled()) return;
+  reminderRunActive = true;
+  try {
+    const today = hkTodayStr();
+    for (const signup of remindersStore.signups) {
+      let stages = Array.isArray(signup.stages) ? signup.stages.slice() : [];
+      if (!stages.length && signup.entryDeadline) stages = [{ stage: 'deadline', date: signup.entryDeadline }];
+      for (const st of stages) {
+        if (!st || !st.date) continue;
+        const d = daysUntilDate(st.date, today);
+        if (d !== 7 && d !== 1) continue;
+        const key = signup.email + '|' + signup.raceKey + '|' + st.stage + '|' + st.date + '|' + d;
+        if (mailSentStore.keys[key]) continue;
+        const em = reminderEmail(signup, st.stage, st.date, d);
+        const r = await mail.sendMail({ to: signup.email, subject: em.subject, text: em.text, html: em.html });
+        if (r && r.ok) { mailSentStore.keys[key] = Date.now(); markMailSentDirty(); }
+      }
+    }
+    saveMailSent();
+  } catch (e) { /* a scheduler failure must never take the server down */ }
+  reminderRunActive = false;
+}
+function startMailScheduler() {
+  if (!mail.mailEnabled()) { console.log('ALLEZ mail: disabled (RESEND_API_KEY / MAIL_FROM not set)'); return; }
+  console.log('ALLEZ mail: enabled — reminder scheduler on (boot + every 6h)');
+  runReminderScheduler();
+  const t = setInterval(runReminderScheduler, 6 * 3600 * 1000);
+  if (t.unref) t.unref();
+}
+// --- password reset tokens: only the SHA-256 hash is stored, never
+// the token itself. Single-use, 1-hour expiry, persisted so a redeploy
+// inside the hour does not kill a link already in someone's inbox.
+const RESET_TOKENS_FILE = storeFile('reset-tokens.json');
+let resetTokens = [];
+try {
+  const loadedT = JSON.parse(fs.readFileSync(RESET_TOKENS_FILE, 'utf8'));
+  if (Array.isArray(loadedT)) resetTokens = loadedT.filter(t => t && t.h && t.email && t.exp > Date.now());
+} catch (e) { /* first run: start empty */ }
+let resetDirty = false, resetTimer = null;
+function saveResetTokens() {
+  if (!resetDirty) return;
+  resetDirty = false;
+  try { fs.writeFileSync(RESET_TOKENS_FILE, JSON.stringify(resetTokens)); } catch (e) { /* ephemeral fs: ignore */ }
+}
+function markResetDirty() {
+  resetDirty = true;
+  if (!resetTimer) { resetTimer = setTimeout(() => { resetTimer = null; saveResetTokens(); }, 500); if (resetTimer.unref) resetTimer.unref(); }
+}
+function resetTokenHash(tok) { return crypto.createHash('sha256').update(String(tok)).digest('hex'); }
+function resetEmail(email, link, en) {
+  const zhSubject = 'ALLEZ — 重設你的密碼';
+  const enSubject = 'ALLEZ — Reset your password';
+  const zhBody = [
+    '你好：',
+    '',
+    '我們收到重設 ALLEZ 帳戶密碼的要求。請在一小時內開啟以下連結，設定新密碼：',
+    '',
+    link,
+    '',
+    '如你沒有提出這個要求，可以不用理會本電郵，你的密碼不會有任何更改。',
+    '回覆本電郵即可聯絡 ALLEZ 團隊。',
+    '',
+    '— ALLEZ 團隊'
+  ].join('\n');
+  const enBody = [
+    'Hello,',
+    '',
+    'We received a request to reset the password for your ALLEZ account. Open this link within one hour to set a new password:',
+    '',
+    link,
+    '',
+    'If you did not ask for this, you can ignore this email — your password will not change.',
+    'Reply to this email to reach the ALLEZ team.',
+    '',
+    '— The ALLEZ team'
+  ].join('\n');
+  const main = en ? enBody : zhBody;
+  const short = en
+    ? '中文摘要：重設 ALLEZ 帳戶密碼的連結（提出要求後一小時內有效）：' + link + ' 如非你本人提出，請不用理會。'
+    : 'In English: reset link for your ALLEZ account password (valid for one hour): ' + link + ' If you did not ask for this, please ignore this email.';
+  const text = main + '\n\n— — —\n' + short + '\n';
+  const htmlMain = main.split('\n').map(l => l ? '<p style="margin:0 0 10px">' + escHtml(l).replace(escHtml(link), '<a href="' + link + '">' + link + '</a>') + '</p>' : '').join('');
+  const html = '<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a">' + htmlMain
+    + '<p style="margin:16px 0 0;font-size:13px;color:#666">' + escHtml(short).replace(escHtml(link), '<a href="' + link + '">' + link + '</a>') + '</p></div>';
+  return { subject: en ? enSubject : zhSubject, text: text, html: html };
+}
+// POST /api/auth/forgot — ALWAYS the same generic answer, whether or
+// not the email has an account, so the endpoint can never be used to
+// enumerate members. A token is created only when the account exists
+// AND the mail chain is live; if the send fails the token is removed
+// again (a dead link in no inbox is worse than none).
+async function handleForgot(body, req) {
+  if (authRateLimited(req)) return { status: 429, error: isEn(body) ? 'Too many attempts — wait a minute and try again.' : '嘗試次數太多，等一分鐘再試。' };
+  const email = String(body.email || '').trim().toLowerCase();
+  const generic = { ok: true };
+  if (!EMAIL_RE.test(email) || email.length > 254) return generic;
+  const u = usersStore.users.find(x => x.email === email);
+  if (!u || !mail.mailEnabled()) return generic;
+  const tok = crypto.randomBytes(32).toString('hex');
+  resetTokens = resetTokens.filter(t => t.email !== email && t.exp > Date.now());
+  resetTokens.push({ h: resetTokenHash(tok), email: email, exp: Date.now() + 3600 * 1000 });
+  markResetDirty(); saveResetTokens();
+  const em = resetEmail(email, 'https://allez.hk/account?reset=' + tok, isEn(body));
+  const r = await mail.sendMail({ to: email, subject: em.subject, text: em.text, html: em.html });
+  if (!r || !r.ok) {
+    resetTokens = resetTokens.filter(t => t.h !== resetTokenHash(tok));
+    markResetDirty(); saveResetTokens();
+  }
+  return generic;
+}
+// POST /api/auth/reset { token, newPassword } — validates the token
+// (hash match, unexpired), sets the new password with the same scrypt
+// scheme as registration, burns the token and clears every session
+// for the account. Works for Google-provider accounts too: the token
+// proves control of the mailbox, which is the same trust basis as the
+// Google sign-in itself, so setting a password is legitimate account
+// recovery (reasoning logged in the 2026-12-17 build log).
+function handleReset(body, req) {
+  if (authRateLimited(req)) return { status: 429, error: isEn(body) ? 'Too many attempts — wait a minute and try again.' : '嘗試次數太多，等一分鐘再試。' };
+  const tok = String(body.token || '');
+  const pw = String(body.newPassword || '');
+  const bad = { error: isEn(body) ? 'That reset link is invalid or has expired — please request a new one.' : '這條重設連結無效或已過期，請重新申請。' };
+  if (!tok) return bad;
+  const h = resetTokenHash(tok);
+  const rec = resetTokens.find(t => t.h === h);
+  if (!rec || rec.exp <= Date.now()) {
+    if (rec) { resetTokens = resetTokens.filter(t => t !== rec); markResetDirty(); saveResetTokens(); }
+    return bad;
+  }
+  if (pw.length < 8) return { error: isEn(body) ? 'Password needs at least 8 characters.' : '密碼最少 8 個字。' };
+  if (pw.length > 200) return { error: isEn(body) ? 'Password is too long — keep it under 200 characters.' : '密碼太長，最多 200 個字。' };
+  const u = usersStore.users.find(x => x.email === rec.email);
+  if (!u) { resetTokens = resetTokens.filter(t => t !== rec); markResetDirty(); saveResetTokens(); return bad; }
+  u.pass = hashPassword(pw);
+  if (!u.provider) u.provider = 'email';
+  markUsersDirty(); saveUsers();
+  resetTokens = resetTokens.filter(t => t !== rec);
+  markResetDirty(); saveResetTokens();
+  let cleared = false;
+  for (const [k, v] of sessions) if (v.email === u.email) { sessions.delete(k); cleared = true; }
+  if (cleared) markSessionsDirty();
+  bump('event', 'member_reset');
+  return { ok: true, user: publicUser(u), profile: u.profile || null, list: u.list || {}, setCookie: sessionSetCookie(req, newSession(u.email)) };
 }
 // --- "Sign in with Google" (OAuth 2.0 authorization-code flow,
 // server-side, hand-rolled on the global fetch — no new dependencies).
@@ -1502,6 +1753,15 @@ const server = http.createServer(async (req, res) => {
       if (ro.setCookie) { res.setHeader('Set-Cookie', ro.setCookie); delete ro.setCookie; }
       return send(200, ro);
     }
+    if (req.method === 'POST' && url.pathname === '/api/auth/forgot') {
+      const rf = await handleForgot(await readBody(req), req);
+      return send(rf.status || 200, rf);
+    }
+    if (req.method === 'POST' && url.pathname === '/api/auth/reset') {
+      const rx = handleReset(await readBody(req), req);
+      if (rx.setCookie) { res.setHeader('Set-Cookie', rx.setCookie); delete rx.setCookie; }
+      return send(rx.status || 200, rx);
+    }
     if (req.method === 'GET' && url.pathname === '/api/auth/me') return send(200, handleMe(req));
     if (req.method === 'POST' && url.pathname === '/api/auth/list') {
       const rs = handleListSave(await readBody(req), req);
@@ -1799,4 +2059,5 @@ const server = http.createServer(async (req, res) => {
 process.on('uncaughtException', (e) => { console.error('uncaughtException:', e && e.stack || e); });
 process.on('unhandledRejection', (e) => { console.error('unhandledRejection:', e && e.stack || e); });
 
+startMailScheduler();
 server.listen(PORT, () => console.log('ALLEZ server on :' + PORT + ' (key ' + (API_KEY ? 'set' : 'NOT set') + ', races ' + RACES.length + ')'));
