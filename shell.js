@@ -405,6 +405,10 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .lifecycle { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
   .lifecycle .lc-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
   .docs-list { margin: 6px 0 2px; padding-left: 18px; font-size: 13px; color: var(--ink2); line-height: 1.65; }
+  .pp-sec { margin-top: 10px; }
+  .pp-title { font-weight: 700; font-size: 13.5px; margin-bottom: 4px; }
+  .pp-row { display: flex; gap: 8px; font-size: 13px; color: var(--ink2); line-height: 1.6; padding: 2px 0; }
+  .pp-k { flex: 0 0 auto; min-width: 58px; font-weight: 600; color: var(--ink); }
   .lc-steps { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
   .lc-step { display: flex; flex-direction: column; background: var(--accent-soft); border-radius: 8px; padding: 6px 10px; min-width: 0; }
   .lc-step.past { background: #eef0ea; color: var(--dim); }
@@ -865,6 +869,7 @@ function card(r) {
     + srcLine
     + lifecycleHtml(r)
     + docsHtml(r)
+    + preraceHtml(r)
     + '</div>'
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
     + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問問這場比賽（例如：外國人能報名嗎？）"><button class="btn btn-red" data-ask="' + key + '">提問</button></div><div class="askans" id="askans-' + key + '"></div></div>'
@@ -1268,6 +1273,17 @@ function docsHtml(r) {
   if (!list || !list.length) return '';
   var items = list.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('');
   return '<div class="lifecycle"><div class="lc-title">' + (EN ? 'Entry documents checklist' : '報名文件清單') + '</div><ul class="docs-list">' + items + '</ul></div>';
+}
+function preraceHtml(r) {
+  var p = r.preracePack;
+  if (!p || !p.sections || !p.sections.length) return '';
+  var secs = EN ? (p.sectionsEn || p.sections) : p.sections;
+  var body = secs.map(function (s) {
+    var rows = (s.rows || []).map(function (row) { return '<div class="pp-row"><span class="pp-k">' + esc(row[0]) + '</span><span class="pp-v">' + esc(row[1]) + '</span></div>'; }).join('');
+    return '<div class="pp-sec"><div class="pp-title">' + esc(s.title) + '</div>' + rows + '</div>';
+  }).join('');
+  var src = EN ? (p.sourcesLineEn || p.sourcesLine || '') : (p.sourcesLine || '');
+  return '<div class="lifecycle"><div class="lc-title">' + (EN ? 'Pre-race pack' : '賽前資訊') + (p.edition ? ' · ' + esc(p.edition) : '') + '</div>' + body + (src ? '<div class="lc-note">' + esc(src) + '</div>' : '') + '</div>';
 }
 function lifecycleHtml(r) {
   if (!r.ballotOpenDate && !r.ballotResultDate) return '';

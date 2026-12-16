@@ -921,7 +921,119 @@
     "Search for \"Kaohsiung Marathon\", choose the marathon / half marathon / leisure category and complete your details.",
     "Pay as the platform directs (Taiwanese races commonly accept convenience-store payment or credit card; overseas runners use whichever method the platform accepts).",
     "The 2027 edition closed on 23 October 2026; for the next edition, watch the early-bird period (usually September) for a discount."
-   ]
+   ],
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-16",
+    "sections": [
+     {
+      "title": "領物資（報到）",
+      "rows": [
+       [
+        "地點",
+        "高雄國家體育場（高雄市左營區世運大道 100 號）"
+       ],
+       [
+        "時間",
+        "1 月 7 日（四）12:00–19:00；1 月 8 日（五）09:00–19:00；1 月 9 日（六）12:00–17:00，逾時不候"
+       ],
+       [
+        "要帶什麼",
+        "先於官網查詢報到編號，報到時出示身分證明文件；代領者須出示報名者的身分證明文件影本"
+       ],
+       [
+        "注意",
+        "比賽當天不接受現場報到；另可選擇郵寄報到（只限台灣地址，物資於賽前一星期前寄達）"
+       ]
+      ]
+     },
+     {
+      "title": "起跑安排",
+      "rows": [
+       [
+        "起點",
+        "高雄時代大道（前鎮區）；終點為高雄國家體育場"
+       ],
+       [
+        "全馬",
+        "05:00–05:20 集合，05:20 起跑；限時 6 小時 10 分"
+       ],
+       [
+        "半馬",
+        "05:20–05:50 集合，06:00 起跑；限時 3 小時 10 分"
+       ]
+      ]
+     },
+     {
+      "title": "寄袋（1 月 10 日）",
+      "rows": [
+       [
+        "全馬",
+        "04:00–05:00 於時代大道寄袋（衣保車 05:10 開出），08:00–12:00 於終點體育場領回"
+       ],
+       [
+        "半馬",
+        "04:30–05:20 寄袋（衣保車 05:30 開出），08:00–12:00 於終點體育場領回"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection (check-in)",
+      "rows": [
+       [
+        "Venue",
+        "Kaohsiung National Stadium (No. 100, Shiyun Blvd., Zuoying District, Kaohsiung)"
+       ],
+       [
+        "Hours",
+        "Thu 7 Jan 12:00–19:00; Fri 8 Jan 09:00–19:00; Sat 9 Jan 12:00–17:00 — no check-in after the stated hours"
+       ],
+       [
+        "Bring",
+        "Look up your check-in number on the official website first, and show photo ID at check-in; a proxy must show a copy of the registrant ID"
+       ],
+       [
+        "Note",
+        "No check-in on race day. Mail-in check-in is available for Taiwan addresses only (packets arrive at least one week before the race)"
+       ]
+      ]
+     },
+     {
+      "title": "Start",
+      "rows": [
+       [
+        "Course",
+        "Start: Shidai Boulevard, Qianzhen District; finish: Kaohsiung National Stadium"
+       ],
+       [
+        "Marathon",
+        "Gather 05:00–05:20, start 05:20; time limit 6h10"
+       ],
+       [
+        "Half marathon",
+        "Gather 05:20–05:50, start 06:00; time limit 3h10"
+       ]
+      ]
+     },
+     {
+      "title": "Baggage (10 Jan)",
+      "rows": [
+       [
+        "Marathon",
+        "Drop 04:00–05:00 at Shidai Boulevard (truck departs 05:10); collect 08:00–12:00 at the stadium finish"
+       ],
+       [
+        "Half marathon",
+        "Drop 04:30–05:20 (truck departs 05:30); collect 08:00–12:00 at the stadium finish"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：2027 富邦人壽高雄馬拉松官方活動簡章，2026 年 12 月 16 日核實。",
+    "sourcesLineEn": "Source: official regulations of the 2027 Fubon Kaohsiung Marathon, checked 16 December 2026."
+   }
   },
   {
    "sourceKey": "disney-world-marathon-2027",
@@ -1074,7 +1186,119 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-16",
+    "sections": [
+     {
+      "title": "領物資",
+      "rows": [
+       [
+        "地點",
+        "曼谷華南蓬火車站（Hua Lamphong Railway Station）"
+       ],
+       [
+        "日期",
+        "2027 年 1 月 8–9 日（主辦單位未公布領取時段）"
+       ],
+       [
+        "要帶什麼",
+        "身分證／護照及報名確認電郵"
+       ]
+      ]
+     },
+     {
+      "title": "起跑安排",
+      "rows": [
+       [
+        "集合",
+        "1 月 9 日 23:00 起於 Sanam Chai Road 會場集合及寄袋"
+       ],
+       [
+        "全馬",
+        "1 月 10 日 00:30 起跑"
+       ],
+       [
+        "半馬",
+        "1 月 10 日 03:00 起跑"
+       ],
+       [
+        "10 公里／5 公里",
+        "04:30／05:00 起跑"
+       ],
+       [
+        "起終點",
+        "Sanam Chai Road（大皇宮旁）"
+       ]
+      ]
+     },
+     {
+      "title": "交通",
+      "rows": [
+       [
+        "地鐵",
+        "MRT Sanam Chai 站最接近起終點"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "Venue",
+        "Hua Lamphong Railway Station, Bangkok"
+       ],
+       [
+        "Dates",
+        "8–9 January 2027 (collection hours have not been published by the organiser)"
+       ],
+       [
+        "Bring",
+        "National ID card / passport and your registration confirmation email"
+       ]
+      ]
+     },
+     {
+      "title": "Start",
+      "rows": [
+       [
+        "Assembly",
+        "From 23:00 on 9 January at the Sanam Chai Road venue (baggage drop and preparation)"
+       ],
+       [
+        "Marathon",
+        "Starts 00:30 on 10 January"
+       ],
+       [
+        "Half marathon",
+        "Starts 03:00 on 10 January"
+       ],
+       [
+        "10K / 5K",
+        "Start 04:30 / 05:00"
+       ],
+       [
+        "Start & finish",
+        "Sanam Chai Road, beside the Grand Palace"
+       ]
+      ]
+     },
+     {
+      "title": "Transport",
+      "rows": [
+       [
+        "Metro",
+        "MRT Sanam Chai station is closest to the start and finish"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：曼谷馬拉松官方網站賽事資訊頁（第 37 屆），2026 年 12 月 16 日核實。",
+    "sourcesLineEn": "Source: official race information page of the 37th Bangkok Marathon (bkkmarathon.com), checked 16 December 2026."
+   }
   },
   {
    "sourceKey": "cebu-marathon-2027",
@@ -1265,7 +1489,77 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-16",
+    "sections": [
+     {
+      "title": "領物資",
+      "rows": [
+       [
+        "地點",
+        "Hotel Park 的 Marathon Village（Al Corniche）"
+       ],
+       [
+        "日期",
+        "主辦單位以電郵通知指定領取日；比賽日不設領取，亦不設郵寄"
+       ],
+       [
+        "要帶什麼",
+        "確認電郵及護照"
+       ],
+       [
+        "代領",
+        "可以：須帶簽署授權信、領取電郵列印本、跑手護照影本及代領者本人的護照影本"
+       ]
+      ]
+     },
+     {
+      "title": "起跑安排",
+      "rows": [
+       [
+        "起終點",
+        "Hotel Park（Al Corniche）"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race kit collection",
+      "rows": [
+       [
+        "Venue",
+        "Marathon Village at Hotel Park, Al Corniche"
+       ],
+       [
+        "Dates",
+        "The organiser emails the designated collection days; there is no collection on race day and kits are not posted"
+       ],
+       [
+        "Bring",
+        "Your confirmation email and passport"
+       ],
+       [
+        "Proxy",
+        "Allowed: a signed authorisation letter, a printed copy of the pick-up email, a photocopy of the runner passport, and a photocopy of the collector passport"
+       ]
+      ]
+     },
+     {
+      "title": "Start",
+      "rows": [
+       [
+        "Start & finish",
+        "Hotel Park, Al Corniche"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：Doha Marathon by Ooredoo 官方網站常見問題，2026 年 12 月 16 日核實。",
+    "sourcesLineEn": "Source: official FAQ of the Doha Marathon by Ooredoo, checked 16 December 2026."
+   }
   },
   {
    "sourceKey": "hyrox-noida-2027",
@@ -1608,7 +1902,67 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-16",
+    "sections": [
+     {
+      "title": "領物資",
+      "rows": [
+       [
+        "地點",
+        "PLAYSCAPE – Tata Mumbai Marathon 2027 Expo（孟買大學體育中心對面空地，Vidya Nagari, Kalina, Santacruz East）"
+       ],
+       [
+        "時間",
+        "1 月 14 日 10:30–19:00；1 月 15 日 10:00–19:00；1 月 16 日 10:00–17:00"
+       ],
+       [
+        "預約時段",
+        "須預先選擇領取時段，先到先得；孟買、Navi Mumbai 及 Thane 居民請選 1 月 14–15 日，外地及海外跑手可選 1 月 16 日"
+       ],
+       [
+        "要帶什麼",
+        "報名確認及政府簽發的附相片身分證明；須本人親身領取"
+       ],
+       [
+        "注意",
+        "博覽會 1 月 16 日 17:00 結束後不再派發號碼布；不設郵寄"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Bib collection",
+      "rows": [
+       [
+        "Venue",
+        "PLAYSCAPE – Tata Mumbai Marathon 2027 Expo (ground opposite the University of Mumbai Sports Complex, Vidya Nagari, Kalina, Santacruz East)"
+       ],
+       [
+        "Hours",
+        "14 Jan 10:30–19:00; 15 Jan 10:00–19:00; 16 Jan 10:00–17:00"
+       ],
+       [
+        "Time slots",
+        "Collection is by pre-booked time slot, first come first served; runners from Mumbai, Navi Mumbai and Thane are asked to use 14–15 January, leaving 16 January for outstation and overseas runners"
+       ],
+       [
+        "Bring",
+        "Your application confirmation and a government-issued photo ID; bibs must be collected in person"
+       ],
+       [
+        "Note",
+        "No bib is issued after the expo closes at 17:00 on 16 January; bibs are not posted"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：Tata Mumbai Marathon 官方網站賽事資訊（Procam International）及主辦單位 2026 年 12 月 11 日公布，2026 年 12 月 16 日核實。",
+    "sourcesLineEn": "Source: official race information of the Tata Mumbai Marathon (Procam International) and the organiser announcement of 11 December 2026, checked 16 December 2026."
+   }
   },
   {
    "sourceKey": "tainan-international-marathon-2027",
