@@ -159,7 +159,7 @@ const SEC_RACES = `  <section class="sec" id="sec-races">
   </section>`;
 const SEC_COUNTDOWN = `  <section class="sec" id="sec-countdown">
     <div class="sec-head"><h2>截止倒數</h2><span class="line"></span></div>
-    <p class="sec-sub">最緊急的排在前面。截止日期為主辦單位當地日期，確實時間以官方公佈為準。</p>
+    <p class="sec-sub" id="cd-sub">只列出已核實的報名關鍵日期 — 未開報的數到開報日，抽籤中的數到抽籤截止，接受報名的數到報名截止，最緊急的排在前面。日期為主辦單位當地日期，確實時間以官方公佈為準。</p>
     <div class="cd-list" id="cd-list"></div>
     <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入你的行事曆，每場截止前 7 日與前 1 日都會提醒你。</p></div>
   </section>`;
@@ -543,7 +543,7 @@ const PAGES_EN_SUBS = [
   ["即將開始接受報名的賽事，按開報日期排列。只列出已核實開報日期的賽事；尚未公布開報日期的賽事不會列出，可到", "Races whose entries are about to open, sorted by opening date. Only races with a verified opening date are listed; races without an announced opening date are not shown — see "],
   [">賽事頁</a>查看全部賽事，或看", ">the race list</a> for every race, or the "],
   ["</a>。", "</a>."],
-  ["最緊急的排在前面。截止日期為主辦單位當地日期，確實時間以官方公佈為準。", "Most urgent first. Deadlines are the organiser's local date; exact times are as officially announced."],
+  ["只列出已核實的報名關鍵日期 — 未開報的數到開報日，抽籤中的數到抽籤截止，接受報名的數到報名截止，最緊急的排在前面。日期為主辦單位當地日期，確實時間以官方公佈為準。", "Verified entry dates only — races not yet open count down to their opening day, ballots in progress to the ballot close, and open races to their entry deadline, most urgent first. Dates are the organiser's local date; exact times are as officially announced."],
   ["訂閱截止日曆（全部賽事）</a>", "Subscribe to the deadline calendar (all races)</a>"],
   ["下載 .ics 加入你的行事曆，每場截止前 7 日與前 1 日都會提醒你。", "Add the .ics file to your calendar app — every deadline gets a reminder 7 days and 1 day before."],
   // race finder (SEC_AI)
@@ -722,7 +722,7 @@ function build(name, lang) {
   const ck = name + ':' + lang;
   if (_cache[ck]) return _cache[ck];
   let out;
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: '', lang: lang, hero: T(HERO, lang), body: T(SEC_MINE + HUB_KEY + hubFind(lang) + HUB_CD + HUB_PACKAGES + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang) + HUB_TOP100, lang) });
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T(SEC_MINE + HUB_KEY + hubFind(lang) + HUB_CD + HUB_PACKAGES + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang) + HUB_TOP100, lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });

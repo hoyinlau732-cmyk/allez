@@ -535,7 +535,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
 `;
 const SCRIPT_SRC = `var NL = String.fromCharCode(10);
 var REGION_ZH = { hong_kong: '香港', japan: '日本', taiwan: '台灣', korea: '韓國', china: '中國', thailand: '泰國', singapore: '新加坡', malaysia: '馬來西亞', vietnam: '越南', philippines: '菲律賓', india: '印度', indonesia: '印尼', kazakhstan: '哈薩克', usa: '美國', canada: '加拿大', mexico: '墨西哥', panama: '巴拿馬', brazil: '巴西', chile: '智利', argentina: '阿根廷', peru: '秘魯', ecuador: '厄瓜多爾', uk: '英國', ireland: '愛爾蘭', france: '法國', germany: '德國', spain: '西班牙', portugal: '葡萄牙', italy: '意大利', netherlands: '荷蘭', denmark: '丹麥', sweden: '瑞典', norway: '挪威', finland: '芬蘭', iceland: '冰島', switzerland: '瑞士', austria: '奧地利', czechia: '捷克', poland: '波蘭', latvia: '拉脫維亞', croatia: '克羅地亞', slovenia: '斯洛文尼亞', romania: '羅馬尼亞', greece: '希臘', turkey: '土耳其', andorra: '安道爾', australia: '澳洲', new_zealand: '紐西蘭', south_africa: '南非', oman: '阿曼', qatar: '卡塔爾', uae: '阿聯酋' };
-var SPORT_ZH = { running: '跑步', athletics: '田徑', hyrox: 'HYROX', triathlon: '三鐵', cycling: '單車', swimming: '游泳', basketball: '籃球', football: '足球', volleyball: '排球', handball: '手球', other: '其他' };
+var SPORT_ZH = { running: '跑步', trail: '越野', athletics: '田徑', hyrox: 'HYROX', triathlon: '三鐵', cycling: '單車', swimming: '游泳', basketball: '籃球', football: '足球', volleyball: '排球', handball: '手球', other: '其他' };
 // Public catalogue scope (2026-12-16, Lau): only running, athletics
 // and triathlon are offered as sport filters — trail is covered by the
 // 越野 quick chip / type filter (trail races are sport 'running').
@@ -594,16 +594,17 @@ function fxLine(r) {
   if (r.region === 'china') grab(/([0-9,]+)[ ]?\u5143/g, 'CNY');
   if (!found.length) return '';
   found.sort(function (a, b) { return a.idx - b.idx; });
-  var seen = {}, parts = [];
+  // One conversion per fee amount, in the fee text's own order — the
+  // reader maps conversions to price tiers by position, so duplicates
+  // are kept (two tiers can share a price) and nothing is dropped.
+  var parts = [];
   found.forEach(function (x) {
     var hkd = x.amt * FX[x.code];
     var v = hkd >= 1000 ? Math.round(hkd / 10) * 10 : Math.round(hkd);
-    var k2 = x.code + ':' + v;
-    if (seen[k2]) return; seen[k2] = 1;
     parts.push('HK$' + v.toLocaleString('en-US'));
   });
   if (!parts.length) return '';
-  return '<span class="fx">\u6e2f\u5e63\u7d04 ' + parts.slice(0, 6).join(' / ') + '\uff08\u4f30\u7b97\uff09</span>';
+  return '<span class="fx">\u6e2f\u5e63\u7d04 ' + parts.slice(0, 8).join(' / ') + '\uff08\u4f30\u7b97\uff09</span>';
 }
 /* Lowest stated entry fee converted to HKD, for the 費用最低 sort.
    Parses the same stored feeNote the card renders (plus HK$ amounts);
@@ -1096,15 +1097,53 @@ function filtered() {
 /* The three sort tabs state their trade-off in their labels: earliest
    deadline first (the default — missing a deadline is the costliest
    error), earliest race day, or lowest stated fee. Sorting never
-   changes which races are shown, only their order. */
+   changes which races are shown, only their order. Within the deadline
+   order, actionability outranks the raw date: races that can still be
+   entered lead (nearest deadline first), then races about to open,
+   then the rest, and entry-closed races go last — a past deadline is
+   not "earliest" in any sense a runner can act on. Finished races are
+   last in every mode. */
+function dlKeyOf(r) { return r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null) || '9999-99'; }
+function dlGroup(r) {
+  var p = entryPhase(r);
+  if (p === 'open' || p === 'ballot-open') return 0;
+  if (p === 'upcoming') return 1;
+  if (p === 'closed') return 3;
+  return 2;
+}
+function dlSortKey(r) {
+  var g = dlGroup(r);
+  if (g === 1) return entryOpenDateOf(r) || dlKeyOf(r);
+  if (g === 3) return r.startDate || '9999';
+  var d = dlKeyOf(r);
+  return d !== '9999-99' ? d : (r.startDate || '9999');
+}
 function sortRaces(list) {
   var mode = F.sort || 'deadline';
   var arr = list.slice();
-  function dlKey(r) { return r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null) || '9999-99'; }
-  if (mode === 'date') arr.sort(function (a, b) { return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')); });
-  else if (mode === 'fee') arr.sort(function (a, b) { var fa = feeHkdOf(a), fb = feeHkdOf(b); if (fa === null && fb === null) return 0; if (fa === null) return 1; if (fb === null) return -1; return fa - fb; });
-  else arr.sort(function (a, b) { return dlKey(a).localeCompare(dlKey(b)); });
+  function fin(r) { return raceFinished(r) ? 1 : 0; }
+  if (mode === 'date') arr.sort(function (a, b) { var f = fin(a) - fin(b); if (f) return f; return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')); });
+  else if (mode === 'fee') arr.sort(function (a, b) { var f = fin(a) - fin(b); if (f) return f; var fa = feeHkdOf(a), fb = feeHkdOf(b); if (fa === null && fb === null) return 0; if (fa === null) return 1; if (fb === null) return -1; return fa - fb; });
+  else arr.sort(function (a, b) {
+    var f = fin(a) - fin(b); if (f) return f;
+    var g = dlGroup(a) - dlGroup(b); if (g) return g;
+    var ka = dlSortKey(a), kb = dlSortKey(b);
+    if (ka !== kb) return ka < kb ? -1 : 1;
+    return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999'));
+  });
   return arr;
+}
+/* Editorial picks (home hub, /my empty state): the curated set in the
+   same actionability order as the deadline sort, so closed races never
+   headline the picks. */
+function curatedList() {
+  return RACES.filter(isCurated).sort(function (a, b) {
+    var f = (raceFinished(a) ? 1 : 0) - (raceFinished(b) ? 1 : 0); if (f) return f;
+    var g = dlGroup(a) - dlGroup(b); if (g) return g;
+    var ka = dlSortKey(a), kb = dlSortKey(b);
+    if (ka !== kb) return ka < kb ? -1 : 1;
+    return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999'));
+  });
 }
 function filtersActive() {
   var dsel = Object.keys(F.dist).some(function (k) { return F.dist[k]; });
@@ -1386,7 +1425,7 @@ function remEmailPrefill(id) {
 }
 function reminderBox(key, source) {
   return '<div class="remindbox" id="remind-' + key + '">'
-    + '<div class="rt">驚錯過截止？留低 email 登記提醒 — 電郵提醒功能準備中，開通後會在截止前 7 日同前 1 日以電郵提你。</div>'
+    + '<div class="rt">不想錯過截止日期？留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於截止前 7 日及前 1 日以電郵通知。</div>'
     + '<div class="rowin"><input type="email" id="remindemail-' + key + '" placeholder="你的 email" autocomplete="email">'
     + '<input type="text" id="remindhp-' + key + '" tabindex="-1" autocomplete="off" style="display:none">'
     + '<button class="btn btn-red" data-remind="' + key + '" data-remindsrc="' + source + '">登記</button></div>'
@@ -1413,7 +1452,7 @@ function bindReminderButtons() {
         localStorage.setItem('allez-reminders', JSON.stringify(done));
       } catch (e) {}
       remEmailSet(email);
-      document.getElementById('remind-' + key).innerHTML = '<div class="rt">已登記 — 電郵提醒開通後，會在截止前 7 日同前 1 日提你。</div>';
+      document.getElementById('remind-' + key).innerHTML = '<div class="rt">已登記 — 電郵提醒開通後，將於截止前 7 日及前 1 日以電郵通知。</div>';
     }).catch(function () { btn.disabled = false; msg.textContent = '連線出了問題，請再試。'; });
     };
   }
@@ -1920,7 +1959,7 @@ function renderMine() {
   if (!keys.length && !hasProf) {
     if (document.body.getAttribute('data-page') === 'my') {
       sec.style.display = '';
-      var cur = RACES.filter(isCurated).slice(0, 6);
+      var cur = curatedList().slice(0, 6);
       body.innerHTML = '<p style="font-size:14px">尚未記錄賽事 — 在賽事卡或賽事頁點按「想報名／已報名」，就會記錄在這裡，幫你倒數截止日期。</p>'
         + (cur.length ? '<div class="mine-gt" style="margin-top:16px">編輯精選 — 點按「想報名」加入清單</div><div class="grid" style="margin-top:10px">' + cur.map(cardSlim).join('') + '</div>' : '<p style="font-size:14px;margin-top:10px">去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部賽事。</p>');
       bindCardButtons();
@@ -2046,7 +2085,16 @@ function renderRaceDetail() {
   fetchFullRace(key).then(function (full) { paintRaceDetail(host, key, full || r); });
 }
 function paintRaceDetail(host, key, r) {
-  host.innerHTML = card(r);
+  // The page already heads itself with the race name (H1 + meta line);
+  // the full card repeats both as its own title block, so strip the
+  // card's title lines here — the card keeps them on hub pages, where
+  // it is not under a same-name heading.
+  var html = card(r);
+  var i1 = html.indexOf('<h3>');
+  if (i1 >= 0) { var i2 = html.indexOf('</h3>', i1); if (i2 > i1) html = html.slice(0, i1) + html.slice(i2 + 5); }
+  var j1 = html.indexOf('<div class="en">');
+  if (j1 >= 0) { var j2 = html.indexOf('</div>', j1); if (j2 > j1) html = html.slice(0, j1) + html.slice(j2 + 6); }
+  host.innerHTML = html;
   bindCardButtons();
   try {
     if (new URLSearchParams(location.search).get('cmt')) {
@@ -2098,7 +2146,7 @@ function renderDefaultPreview() {
 function renderHubPreview() {
   var el = document.getElementById('hub-grid');
   if (!el) return;
-  var list = RACES.filter(isCurated).slice(0, 6);
+  var list = curatedList().slice(0, 6);
   el.innerHTML = list.length ? list.map(cardSlim).join('') : '<p style="color:var(--dim);font-size:13.5px">暫時未有精選賽事，去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部。</p>';
   bindCardButtons();
 }
@@ -2750,7 +2798,13 @@ function renderFirst() {
   // that are short/fun or leisure, no qualifying standard, no club-only or
   // registered-athlete entry, not track/trail, not closed. Tighter wins.
   var list = RACES.filter(function (r) {
-    if (r.region !== 'hong_kong' || r.sport !== 'running' || r.entryStatus === 'closed' || !r.startDate) return false;
+    if (r.region !== 'hong_kong' || r.sport !== 'running' || !r.startDate) return false;
+    // Only races whose entry facts are verified enough to act on are
+    // ever recommended to a first-timer: entry open, ballot open, or a
+    // verified opening ahead. Closed, unverified （待核實） and
+    // unannounced races are never recommended.
+    var ph = entryPhase(r);
+    if (ph !== 'open' && ph !== 'ballot-open' && ph !== 'upcoming') return false;
     if (r.raceType === 'track' || r.raceType === 'trail') return false;
     if (r.deep && r.deep.qualify && /(達標|資格時間|邀請制|註冊運動員|最佳時間[^。]*以內|成績[^。]*優次|成績[^。]*選取)/.test(r.deep.qualify)) return false;
     var em = r.entryMethod || '';
@@ -2772,7 +2826,7 @@ function renderFirst() {
   }
   list = list.slice(0, 6);
   var note = document.getElementById('bq-note');
-  if (note) note.textContent = answered ? '按你的答案，這幾場適合你現在試：' : '';
+  if (note) note.textContent = (answered && list.length) ? '按你的答案，這幾場適合你現在試：' : '';
   if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (answered ? '按你的答案，暫時未有完全適合的比賽 — 可嘗試更改答案，或到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>慢慢選。' : '暫時未有適合新手試的香港比賽，稍後回來看看，或者去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>慢慢選。') + '</p>'; return; }
   el.innerHTML = list.map(function (r) {
     var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(r.venue) : '');
@@ -2782,22 +2836,42 @@ function renderFirst() {
       + '</div>';
   }).join('');
 }
+/* The countdown counts to each race's NEXT entry action, and only for
+   races whose dates are verified: a race that has not opened yet counts
+   to its opening day (not a later deadline), a ballot in progress counts
+   to the ballot close, an open race counts to its entry deadline.
+   Unverified （待核實） and unannounced races never appear — a precise
+   countdown on an unchecked date would be a claim the data cannot back. */
+function cdAction(r) {
+  if (raceFinished(r)) return null;
+  var p = entryPhase(r);
+  if (p === 'upcoming') { var od = entryOpenDateOf(r); return od ? { date: od, kind: 'open' } : null; }
+  if (p === 'ballot-open') { var bd = r.ballotCloseDate || r.entryDeadline; return bd ? { date: bd, kind: 'ballot' } : null; }
+  if (p === 'open') { var dd = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null); return dd ? { date: dd, kind: 'deadline' } : null; }
+  return null;
+}
 function cdRow(r) {
+  var a = cdAction(r);
+  if (!a) return '';
   var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
-  var d = daysTo(r.entryDeadline);
+  var d = daysTo(a.date);
+  var lbl = a.kind === 'open' ? (EN ? (r.entryType === 'ballot' ? 'Ballot opens' : 'Entries open') : (r.entryType === 'ballot' ? '抽籤開報' : '報名開報')) : (a.kind === 'ballot' ? (EN ? 'Ballot closes' : '抽籤截止') : dlLabel(r));
+  var unit = a.kind === 'open' ? (EN ? 'opens' : '開報') : (EN ? 'deadline' : '截止');
+  var unitDays = a.kind === 'open' ? (EN ? 'days to opening' : '日後開報') : (EN ? 'days left' : '日後截止');
   return '<a class="cd-row" href="/race/' + esc(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
-    + '<div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + dlLabel(r) + ' ' + fmtMDW(r.entryDeadline) + ' · 比賽日 ' + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div><div style="margin-top:4px">' + statusBadge(r) + '</div></div>'
+    + '<div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + lbl + ' ' + fmtMDW(a.date) + ' · 比賽日 ' + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div><div style="margin-top:4px">' + statusBadge(r) + '</div></div>'
     + (d === 0
-      ? '<div class="cd-days"><div class="n fd" style="color:var(--warn-text)">今日</div><div class="u">截止</div></div>'
-      : '<div class="cd-days"><div class="n fd" style="color:' + (d <= 14 ? 'var(--warn-text)' : 'inherit') + '">' + d + '</div><div class="u">日後截止</div></div>')
+      ? '<div class="cd-days"><div class="n fd" style="color:var(--warn-text)">' + (EN ? 'Today' : '今日') + '</div><div class="u">' + unit + '</div></div>'
+      : '<div class="cd-days"><div class="n fd" style="color:' + (d <= 14 ? 'var(--warn-text)' : 'inherit') + '">' + d + '</div><div class="u">' + unitDays + '</div></div>')
     + '</div></a>';
 }
 function renderCountdown() {
-  var today = new Date(); today.setHours(0, 0, 0, 0);
-  var ups = RACES.filter(function (r) { return r.entryDeadline && r.entryStatus !== 'closed' && daysTo(r.entryDeadline) !== null && daysTo(r.entryDeadline) >= 0; })
-    .sort(function (a, b) { return String(a.entryDeadline).localeCompare(String(b.entryDeadline)); });
+  var ups = RACES.filter(function (r) { var a = cdAction(r); return a && daysTo(a.date) !== null && daysTo(a.date) >= 0; })
+    .sort(function (a, b) { return cdAction(a).date.localeCompare(cdAction(b).date); });
   var el = document.getElementById('cd-list');
-  if (el) el.innerHTML = ups.length ? ups.map(cdRow).join('') : '<div class="empty">暫時沒有已公布截止日期的賽事。</div>';
+  if (el) el.innerHTML = ups.length ? ups.map(cdRow).join('') : '<div class="empty">暫時沒有已核實的報名日期。</div>';
+  var sub = document.getElementById('cd-sub');
+  if (sub && ups.length) sub.textContent += (EN ? ' (' + ups.length + ' races)' : '（共 ' + ups.length + ' 場）');
   var hubEl = document.getElementById('hub-cd-list');
   if (hubEl) hubEl.innerHTML = ups.slice(0, 3).map(cdRow).join('');
 }
@@ -2917,7 +2991,7 @@ function notifyBtnHtml(key) {
 function notifySlotHtml(key) { return '<div class="notify-form" id="notifyform-' + key + '" style="display:none"></div>'; }
 function notifyBlockHtml(key) {
   if (reminderDone(key + ':next')) return '<div class="remindbox"><div class="rt">' + (EN ? 'Signed up — once email reminders launch, we will email you when the next edition opens for entries.' : '已登記 — 電郵提醒開通後，下屆開報時會以電郵通知你。') + '</div></div>';
-  return '<div class="remindbox"><div class="rt">' + (EN ? 'Not open for entries right now. Leave your email — email reminders are in preparation; once live, we will email you when the next edition opens.' : '這場暫時未能報名。留低 email 登記 — 電郵提醒功能準備中，開通後會在下屆開報時提你。') + '</div>'
+  return '<div class="remindbox"><div class="rt">' + (EN ? 'Not open for entries right now. Leave your email — email reminders are in preparation; once live, we will email you when the next edition opens.' : '這場暫時未能報名。留下電郵登記 — 電郵提醒功能尚在準備中，開通後將於下屆開報時以電郵通知。') + '</div>'
     + '<div class="rowin"><button type="button" class="btn btn-red" data-notify="' + key + '">' + (EN ? 'Notify me' : '下屆開報通知我') + '</button></div>'
     + notifySlotHtml(key) + '</div>';
 }
@@ -3798,6 +3872,21 @@ function init(data) {
   var sportKeys = SPORT_ORDER.filter(function (s) { return sps[s]; });
   fillSelect('m-sport', SPORT_ZH, sportKeys);
   fillSelect('p-sport', SPORT_ZH, sportKeys);
+  // The match/profile selects also offer 越野 (trail) — a catalogue
+  // category of its own (sport 'running' with raceType 'trail', the
+  // same split the calendar uses) — so the four public categories
+  // 路跑・田徑・越野・三鐵 are selectable here too.
+  if (cats.trail) {
+    ['m-sport', 'p-sport'].forEach(function (id) {
+      var sel = document.getElementById(id);
+      if (!sel) return;
+      var o = document.createElement('option');
+      o.value = 'trail'; o.textContent = SPORT_ZH.trail;
+      var runOpt = null;
+      for (var oi = 0; oi < sel.options.length; oi++) if (sel.options[oi].value === 'running') runOpt = sel.options[oi];
+      if (runOpt && runOpt.nextSibling) sel.insertBefore(o, runOpt.nextSibling); else sel.appendChild(o);
+    });
+  }
   // month select: distinct year-months from data
   var months = {};
   RACES.forEach(function (r) { if (r.startDate) months[r.startDate.slice(0, 7)] = 1; });
@@ -4468,7 +4557,7 @@ const TB_ICONS = {
 };
 function tabbar(active, lang) {
   const en = lang === 'en';
-  if (!active) active = 'home'; // the hub passes '' — it is the home tab
+  if (!active) active = ''; // only the hub passes 'home'; pages outside the tab set (account, entry, static…) highlight nothing
   const moreOn = MORE.some(function (n) { return n[3] === active; });
   let h = '<nav class="tabbar" aria-label="' + (en ? 'Main sections' : '主要欄目') + '">'
     + TABS.map(function (n) { return '<a href="' + n[0] + '"' + (n[3] === active ? ' class="on" aria-current="page"' : '') + '>' + TB_ICONS[n[3]] + '<span>' + (en ? n[2] : n[1]) + '</span></a>'; }).join('')
@@ -4822,9 +4911,11 @@ function hyroxPanel(lang) {
 }
 const SCRIPT_PREFIX_ZH = "var LANG = 'zh'; var EN = false;\n"
   + "try { var _lq = document.querySelectorAll('[data-langset]'); for (var _li = 0; _li < _lq.length; _li++) { (function (a) { try { var _u = new URL(location.href); _u.searchParams.set('lang', a.getAttribute('data-langset')); a.setAttribute('href', _u.pathname + _u.search + _u.hash); } catch (e) {} })(_lq[_li]); } } catch (e) {}\n"
+  + "try { if (!/[?&]lang=/.test(location.search) && /(?:^|;\\s*)allez_lang=en(?:;|$)/.test(document.cookie)) { var _lu = new URL(location.href); _lu.searchParams.set('lang', 'en'); location.replace(_lu.pathname + _lu.search + _lu.hash); } } catch (e) {}\n"
   + "function NM(r) { return (r.nameZh || r.nameEn || ''); }\n";
 const SCRIPT_PREFIX_EN = "var LANG = 'en'; var EN = true;\n"
   + "try { var _lq = document.querySelectorAll('[data-langset]'); for (var _li = 0; _li < _lq.length; _li++) { (function (a) { try { var _u = new URL(location.href); _u.searchParams.set('lang', a.getAttribute('data-langset')); a.setAttribute('href', _u.pathname + _u.search + _u.hash); } catch (e) {} })(_lq[_li]); } } catch (e) {}\n"
+  + "try { if (!/[?&]lang=/.test(location.search) && /(?:^|;\\s*)allez_lang=zh(?:;|$)/.test(document.cookie)) { var _lu = new URL(location.href); _lu.searchParams.set('lang', 'zh'); location.replace(_lu.pathname + _lu.search + _lu.hash); } } catch (e) {}\n"
   + "function NM(r) { return (r.nameEn || r.nameZh || ''); }\n";
 const SCRIPT_TAIL_EN = "\n"
   + "var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\n"
@@ -5007,12 +5098,12 @@ const EN_SUBS = [
   ["留言暫時無法載入，請稍後再試。", "Comments could not be loaded — please try later."],
   ["載入中…", "Loading…"],
   // reminder box
-  ["驚錯過截止？留低 email 登記提醒 — 電郵提醒功能準備中，開通後會在截止前 7 日同前 1 日以電郵提你。", "Do not miss the deadline — sign up with your email: email reminders are in preparation, and once live we will remind you by email 7 days and 1 day before it."],
+  ["不想錯過截止日期？留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於截止前 7 日及前 1 日以電郵通知。", "Do not miss the deadline — sign up with your email: email reminders are in preparation, and once live we will remind you by email 7 days and 1 day before it."],
   ["placeholder=\"你的 email\"", "placeholder=\"Your email\""],
   [">登記</button>", ">Sign up</button>"],
   ["'請先填 email。'", "'Enter your email first.'"],
   ["'儲存中…'", "'Saving…'"],
-  ["'<div class=\"rt\">已登記 — 電郵提醒開通後，會在截止前 7 日同前 1 日提你。</div>'", "'<div class=\"rt\">Signed up — once email reminders launch, we will remind you 7 days and 1 day before the deadline.</div>'"],
+  ["'<div class=\"rt\">已登記 — 電郵提醒開通後，將於截止前 7 日及前 1 日以電郵通知。</div>'", "'<div class=\"rt\">Signed up — once email reminders launch, we will remind you 7 days and 1 day before the deadline.</div>'"],
   // toolbar / list
   ["+ ' / ' + RACES.length + ' 場'", "+ ' / ' + RACES.length + ' races'"],
   ["'顯示 '", "'Showing '"],
@@ -5101,7 +5192,7 @@ const EN_SUBS = [
   // countdown
   ["' · 比賽日 '", "' · race day '"],
   ["<div class=\"u\">日後截止</div>", "<div class=\"u\">days left</div>"],
-  ["暫時沒有已公布截止日期的賽事。", "No published entry deadlines right now."],
+  ["暫時沒有已核實的報名日期。", "No verified entry dates right now."],
   // calendar
   ["'按你的個人檔案，高亮的是適合你的賽事。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">改檔案 →</a>'",
    "'Based on your profile, the highlighted races suit you. <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Edit profile →</a>'"],
