@@ -2878,9 +2878,10 @@ function init(data) {
   DATA_CHECKED = data.sourceLastCheckedAt ? String(data.sourceLastCheckedAt).slice(0, 10) : '';
   RACES = (data.races || []).slice().sort(function (a, b) { var fa = raceFinished(a) ? 1 : 0, fb = raceFinished(b) ? 1 : 0; if (fa !== fb) return fa - fb; return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')); });
   RACES.forEach(function (r) { r._dist = distBuckets(r); r._method = entryMethodKind(r); RACE_BY_KEY[r.sourceKey] = r; });
-  var regs = {}, cats = {};
+  var regs = {}, cats = {}, sps = {};
   RACES.forEach(function (r) {
     regs[r.region] = 1;
+    sps[r.sport] = 1;
     if (r.sport === 'running' && r.raceType !== 'trail') cats.road = 1;
     if (r.sport === 'athletics') cats.athletics = 1;
     if (r.raceType === 'trail') cats.trail = 1;
