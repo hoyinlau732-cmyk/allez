@@ -210,6 +210,7 @@ function buildBody() {
     <p class="sec-sub">${dateLine} · 市民廣場起步，台北田徑場終點 · 世界田徑總會金標籤賽事</p>
     <div class="panel">
       ${factRow('日期', esc(dateLine))}
+      ${(TP_RACE && TP_RACE.entryStatus === 'closed') ? factRow('報名狀態', '已截止' + (TP_RACE.entryDeadline ? ' · 截止日期：' + esc(TP_RACE.entryDeadline) : '')) : ''}
       ${factRow('路線', '市民廣場起步 → 台北田徑場終點')}
       ${factRow('級別', '世界田徑總會金標籤（Gold Label）')}
       ${factRow('規模', '約 28,000 人（全馬 9,000 人），國際跑者逾 5,100 人')}
@@ -246,7 +247,7 @@ ${intlSection()}
     <div class="panel">
       <p style="font-size:var(--fs-3);margin:0">台北馬前段穿過市中心，之後上環東高架，約 27 公里在南港折返，再沿基隆河河濱回到台北田徑場。去年女子冠軍 Mulu 賽後親口點名：約 25 公里一段的起伏最難跑。高架路段加折返，正正落在全馬的體力臨界點上，去年男女子組的差距都是在這一段之後拉開 — 今年看比賽，留意 25 公里到折返點這一段就夠。</p>
     </div>
-    <p class="srcline">資料來源：世界田徑總會官方成績（2025）、2026 台北馬拉松競賽規程、中央社、聯合新聞網、麗台運動、Don1Don。國際組邀請名單以大會正式公布為準。</p>
+    <p class="srcline">資料來源：<a href="https://worldathletics.org" target="_blank" rel="noopener">世界田徑總會</a>官方成績（2025）、<a href="https://www.taipeicitymarathon.com" target="_blank" rel="noopener">台北馬拉松官方網站</a>與 2026 台北馬拉松競賽規程、中央社、聯合新聞網、麗台運動、Don1Don。國際組邀請名單以大會正式公布為準。</p>
   </section>
 ${preRaceSection()}
 ${postRaceSection()}
@@ -314,8 +315,10 @@ const TAIPEI_EN_SUBS = [
   ['今季最佳 ', 'Season\'s best '],
   ['註：官方紀錄以槍聲時間計：2:20:03；他的晶片時間是 2:19:56。', 'Note: the official record is the gun time, 2:20:03; his chip time was 2:19:56.'],
   ['<h2>賽道看點</h2>', '<h2>Course guide</h2>'],
-  ['資料來源：世界田徑總會官方成績（2025）、2026 台北馬拉松競賽規程、中央社、聯合新聞網、麗台運動、Don1Don。國際組邀請名單以大會正式公布為準。',
-   'Sources: World Athletics official results (2025), the 2026 Taipei Marathon race regulations, CNA, UDN, LTSports and Don1Don. The invited international field is subject to the organiser\'s official announcement.'],
+  ['資料來源：<a href="https://worldathletics.org" target="_blank" rel="noopener">世界田徑總會</a>官方成績（2025）、<a href="https://www.taipeicitymarathon.com" target="_blank" rel="noopener">台北馬拉松官方網站</a>與 2026 台北馬拉松競賽規程、中央社、聯合新聞網、麗台運動、Don1Don。國際組邀請名單以大會正式公布為準。',
+   'Sources: <a href="https://worldathletics.org" target="_blank" rel="noopener">World Athletics</a> official results (2025), the <a href="https://www.taipeicitymarathon.com" target="_blank" rel="noopener">official Taipei Marathon site</a> and the 2026 Taipei Marathon race regulations, CNA, UDN, LTSports and Don1Don. The invited international field is subject to the organiser\'s official announcement.'],
+  ['報名狀態', 'Entry status'],
+  ['已截止 · 截止日期：', 'Closed · Entry deadline: '],
   ['<h2>賽前包</h2>', '<h2>Pre-race pack</h2>'],
   ['領物資、起跑、寄袋、比賽日交通 — 出發前看這一版就夠。', 'Bib collection, start, bag drop and race-day transport — everything you need before you set off.'],
   ['<h2>賽後</h2>', '<h2>After the race</h2>'],

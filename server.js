@@ -902,7 +902,7 @@ function fxEstimate(r) {
     if (seen[k2]) continue; seen[k2] = 1;
     parts.push('HK$' + v.toLocaleString('en-US'));
   }
-  return parts.length ? '港幣約 ' + parts.slice(0, 3).join(' / ') + '（估算）' : '';
+  return parts.length ? '港幣約 ' + parts.slice(0, 6).join(' / ') + '（估算）' : '';
 }
 
 function raceLine(r, withGuide) {

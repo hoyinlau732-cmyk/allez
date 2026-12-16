@@ -48,7 +48,7 @@ function courseSection() {
   const Y = ele => padT + ((yMax - ele) / (yMax - yMin)) * plotH;
   let svg = '';
   // bridge / tunnel spans (terrain data cannot read them — shaded, labelled)
-  const shortName = n => n.replace('（去程）', '').replace('（回程）', '').replace('西區海底隧道', '西隧');
+  const shortName = n => n.replace('西區海底隧道', '西隧');
   (COURSE.spans || []).forEach(s => {
     svg += '<rect x="' + X(s.kmFrom).toFixed(1) + '" y="' + padT + '" width="' + Math.max(2, X(s.kmTo) - X(s.kmFrom)).toFixed(1) + '" height="' + plotH + '" fill="var(--warn)" opacity="0.13"/>';
     svg += '<text x="' + ((X(s.kmFrom) + X(s.kmTo)) / 2).toFixed(1) + '" y="' + (padT - 5) + '" font-size="10" fill="var(--warn-text)" text-anchor="middle">' + esc(shortName(s.name)) + '</text>';
@@ -117,7 +117,7 @@ function fmtYMD(iso) {
   return p.length < 3 ? '' : Number(p[0]) + ' 年 ' + Number(p[1]) + ' 月 ' + Number(p[2]) + ' 日';
 }
 const WD = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-const raceDay = R.startDate ? fmtYMD(R.startDate) + '（' + WD[new Date(R.startDate + 'T12:00:00').getDay()] + '）' : '日期待公佈';
+const raceDay = R.startDate ? fmtYMD(R.startDate) + '（' + WD[new Date(R.startDate + 'T12:00:00').getDay()] + '）' : '日期：官方未公布';
 const introLine = [raceDay, R.venue || '', R.eventsNote || ''].filter(Boolean).join(' · ');
 const dlLine = R.entryDeadline ? fmtYMD(R.entryDeadline) : '';
 
@@ -151,7 +151,7 @@ ${COURSE_SECTION}
 
   <section class="sec" id="sec-schkm-remind">
     <div class="sec-head"><h2>下屆提提你</h2><span class="line"></span></div>
-    <p class="sec-sub">2027 屆公眾抽籤已於 ${esc(dlLine)} 截止。留下 email，下屆渣馬有報名消息即刻通知你。</p>
+    <p class="sec-sub">2027 屆公眾抽籤已於 ${esc(dlLine)} 截止。電郵提醒功能準備中，推出後會在下屆報名截止前 7 日及 1 日發出提醒；現可先登記電郵。</p>
     <div id="schkm-remind"></div>
   </section>
 
@@ -210,7 +210,7 @@ function buildSchkm(lang) {
     title = 'ALLEZ — Standard Chartered Hong Kong Marathon 2027';
     body = body.split(shell.CALC_PANEL).join(shell.calcPanel('en'));
     body = body.split('<p class="sec-sub">' + introLine + '</p>').join('<p class="sec-sub">Sunday, 17 January 2027 · Nathan Road, Tsim Sha Tsui start · Victoria Park finish</p>');
-    body = body.split('2027 屆公眾抽籤已於 ' + dlLine + ' 截止。留下 email，下屆渣馬有報名消息即刻通知你。').join('The 2027 public ballot has closed. Leave your email and we will notify you when entries for the next edition open.');
+    body = body.split('2027 屆公眾抽籤已於 ' + dlLine + ' 截止。電郵提醒功能準備中，推出後會在下屆報名截止前 7 日及 1 日發出提醒；現可先登記電郵。').join('The 2027 public ballot has closed. Email reminders are in preparation — once live, they will be sent 7 days and 1 day before the next edition\'s entry deadline. You can register your email now.');
     for (const p of SCHKM_EN_SUBS) body = body.split(p[0]).join(p[1]);
     const anchor = '  </section>\n\n  <section class="sec" id="sec-schkm-card">';
     body = body.split(anchor).join('  </section>\n' + EN_FACTS + '\n  <section class="sec" id="sec-schkm-card">');

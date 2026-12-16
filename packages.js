@@ -27,7 +27,14 @@ const LOC = {
   'tottori-marathon-2027': ['鳥取，日本', 'Tottori, Japan'],
   'gaomei-wetland-marathon-2027': ['台中，台灣', 'Taichung, Taiwan'],
   'gifu-seiryu-half-marathon-2027': ['岐阜，日本', 'Gifu, Japan'],
-  'huangyaguan-great-wall-marathon-2027': ['天津黃崖關，中國', 'Huangyaguan, Tianjin, China']
+  'huangyaguan-great-wall-marathon-2027': ['天津黃崖關，中國', 'Huangyaguan, Tianjin, China'],
+  'taipei-marathon-2026': ['台北，台灣', 'Taipei, Taiwan'],
+  'kaohsiung-marathon-2027': ['高雄，台灣', 'Kaohsiung, Taiwan'],
+  'sc-taipei-charity-marathon-2027': ['台北，台灣', 'Taipei, Taiwan'],
+  'osaka-marathon-2027': ['大阪，日本', 'Osaka, Japan'],
+  'shizuoka-marathon-2027': ['靜岡，日本', 'Shizuoka, Japan'],
+  'seoul-marathon-2027': ['首爾，韓國', 'Seoul, South Korea'],
+  'sendai-half-2027': ['仙台，日本', 'Sendai, Japan']
 };
 // Distances covered by each package (verified package pages).
 const DIST = {
@@ -39,15 +46,33 @@ const DIST = {
   'tottori-marathon-2027': ['全程馬拉松', 'Marathon'],
   'gaomei-wetland-marathon-2027': ['全程馬拉松／半程馬拉松／10K', 'Marathon / half marathon / 10K'],
   'gifu-seiryu-half-marathon-2027': ['半程馬拉松', 'Half marathon'],
-  'huangyaguan-great-wall-marathon-2027': ['全程馬拉松／半程馬拉松／8.5K', 'Marathon / half marathon / 8.5K']
+  'huangyaguan-great-wall-marathon-2027': ['全程馬拉松／半程馬拉松／8.5K', 'Marathon / half marathon / 8.5K'],
+  'taipei-marathon-2026': ['全程馬拉松／半程馬拉松', 'Marathon / half marathon'],
+  'kaohsiung-marathon-2027': ['全程馬拉松／半程馬拉松', 'Marathon / half marathon'],
+  'sc-taipei-charity-marathon-2027': ['全程馬拉松／半程馬拉松／12K／3K', 'Marathon / half marathon / 12K / 3K'],
+  'osaka-marathon-2027': ['全程馬拉松', 'Marathon'],
+  'shizuoka-marathon-2027': ['全程馬拉松', 'Marathon'],
+  'seoul-marathon-2027': ['全程馬拉松／10K', 'Marathon / 10K'],
+  'sendai-half-2027': ['半程馬拉松', 'Half marathon']
 };
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
+const PKG_WD_ZH = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+const PKG_MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const PKG_WD_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function fmtPkgDate(iso, en) {
+  const p = String(iso).slice(0, 10).split('-');
+  if (p.length < 3) return iso;
+  const wd = new Date(iso + 'T12:00:00').getDay();
+  return en
+    ? Number(p[2]) + ' ' + PKG_MON_EN[Number(p[1]) - 1] + ' ' + p[0] + ' (' + PKG_WD_EN[wd] + ')'
+    : p[0] + ' 年 ' + Number(p[1]) + ' 月 ' + Number(p[2]) + ' 日（' + PKG_WD_ZH[wd] + '）';
+}
 function dateTxt(r, en) {
   if (!r.startDate) return en ? 'Date to be confirmed' : '日期待確認';
-  let t = r.startDate;
-  if (r.endDate && r.endDate !== r.startDate) t += ' – ' + r.endDate;
+  let t = fmtPkgDate(r.startDate, en);
+  if (r.endDate && r.endDate !== r.startDate) t += ' – ' + fmtPkgDate(r.endDate, en);
   return t;
 }
 

@@ -59,7 +59,7 @@ function buildIndex(entries, lang) {
   const en = lang === 'en';
   const cards = entries.length
     ? entries.map(e => entryCard(e, lang)).join('')
-    : '<p style="color:var(--dim);font-size:14px">' + (en ? 'The column is in preparation — the first piece is coming soon.' : '專欄準備中，第一篇即將刊出。') + '</p>';
+    : '<p style="color:var(--dim);font-size:14px">' + (en ? 'No articles published yet.' : '目前未有已刊出的文章。') + '</p>';
   const body = `
   <section class="sec" style="margin-top:26px">
     <div class="sec-head"><h2>${en ? 'Column' : '專欄'}</h2><span class="line"></span></div>

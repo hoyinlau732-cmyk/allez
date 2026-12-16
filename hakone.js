@@ -229,15 +229,6 @@ function buildBody() {
     </div>
   </section>
 
-  <section class="sec" id="sec-hakone-column">
-    <div class="sec-head"><h2>嘉賓點評</h2><span class="line"></span></div>
-    <a class="rk-linkcard" href="/column">
-      <span class="t">Ken 教練點評 — 即將刊出</span><br>
-      <span style="color:var(--dim);font-size:13.5px">點評賽前刊出 — 先看上面的戰力表與名單。</span><br>
-      <span class="go">去專欄 →</span>
-    </a>
-  </section>
-
   <section class="sec" id="sec-hakone-more">
     <div class="sec-head"><h2>其他大賽</h2><span class="line"></span></div>
     <a class="rk-linkcard" href="/schkm">
@@ -275,10 +266,6 @@ const HAKONE_EN_SUBS = [
   ['21 隊、每隊 16 名報名跑手，連學年、10000 米與半馬個人最佳成績。點開一隊即可看到全隊名單；哪 10 人正選跑哪個區間，大會將於 12 月 29 日公佈。',
    '21 teams, 16 entered runners each, with year of study and 10,000m / half-marathon PBs. Open a team to see its full list; the 10 leg assignments will be announced on 29 December.'],
   ['名單來源：関東学生陸上競技連盟官方公佈（2026-12-10）。', 'Entry lists: official announcement by the Kanto Inter-University Athletic Union (10 December 2026).'],
-  ['<h2>嘉賓點評</h2>', '<h2>Guest commentary</h2>'],
-  ['Ken 教練點評 — 即將刊出', 'Coach Ken\'s commentary — coming soon'],
-  ['點評賽前刊出 — 先看上面的戰力表與名單。', 'Published before race day — start with the strength table and entry lists above.'],
-  ['去專欄 →', 'Go to the column →'],
   ['<h2>其他大賽</h2>', '<h2>More big races</h2>'],
   ['渣打香港馬拉松 2027 專頁', 'Standard Chartered Hong Kong Marathon 2027'],
   ['2027 年 1 月 17 日比賽 — 挑戰組達標差多少、參賽後感、下屆提醒。', 'Race day 17 January 2027 — Challenge Group gap calculator, runner reviews, next-edition reminders.'],

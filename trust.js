@@ -48,11 +48,11 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
 
 <div class="wrap">
   <section class="sec" id="sec-trust">
-    <div class="sec-head"><span class="sec-no fd">✦</span><h2>我們如何核實資料</h2><span class="line"></span></div>
+    <div class="sec-head"><span class="sec-no fd">✦</span><h1>我們如何核實資料</h1><span class="line"></span></div>
     <div class="howgrid">
       <div class="howcard"><h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。每張賽事卡展開詳情後，底部都有資料來源與官方網站連結，你可以自己點入去核對。</p></div>
       <div class="howcard"><h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或者費用，我們即刻跟著改。</p></div>
-      <div class="howcard"><h3>未公布就寫未公布</h3><p>官方未公布的欄位，我們會如實標明「待公佈」，不會估、不會作。費用是外幣的，我們會一併列出港幣估算與匯率日期，估算還估算，不會假裝是官方數字。</p></div>
+      <div class="howcard"><h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。費用是外幣的，我們會一併列出港幣估算，估算還估算，不會假裝是官方數字。</p></div>
       <div class="howcard"><h3>排名只做連結</h3><p>各榜單的名單與成績屬於原作者與官方機構。我們只做整理與連結，點入去即回到原站看原文，不會將別人的名單搬過來當成自己的。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
@@ -64,6 +64,14 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
     <div class="sec-head"><span class="sec-no fd">✎</span><h2>更正記錄</h2><span class="line"></span></div>
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 跑步訓練班：學費與堂數更新</div>
+        <div class="meta" style="white-space:normal">Sportiverse 跑步訓練班的學費與堂數已更新：學費 HK$2,040、全期 12 堂（此前為 HK$1,680、8 堂）。本站已按 Sportiverse 官方課程頁面核對，並同步列出最新安排。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 16 日 — 賽事卡費用換算補全</div>
+        <div class="meta" style="white-space:normal">TTRA Sky Hunter 奇岩連峰越野挑戰賽的費用列出四個組別價格（30K NT$3,100／13K NT$2,300／6K NT$1,400／3K NT$650），早前賽事卡的港幣估算只顯示其中三項，3K 組別未有顯示換算。我們已修正，全站賽事卡的換算會逐項對應費用。</div></div>
+      </div></div>
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 16 日 — SKY HUNTER 奇岩連峰越野挑戰賽：早鳥註腳移除</div>
         <div class="meta" style="white-space:normal">這場賽事的費用註腳早前寫有「早鳥價較平，至 2026 年 12 月 15 日」。按大會官方費用表，早鳥優惠（九折）已於 12 月 15 日結束；本站列出的費用一直是一般價（30K NT$3,100／13K NT$2,300／6K NT$1,400／3K NT$650），我們已移除過期的早鳥註腳。全站亦已加上檢查：註明結束日期的限時價格，過期後不會再顯示。</div></div>
@@ -114,7 +122,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
       </div></div>
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 14 日 — 臺灣國際馬拉松（臺南）：日期、名稱及主辦單位更正</div>
-        <div class="meta" style="white-space:normal">這場賽事早前寫成「臺南國際馬拉松」，日期 2027 年 1 月 17 日，主辦單位寫成臺南市政府。經核實，賽事正名是「臺灣國際馬拉松（in 臺南）」，主辦是臺灣國際馬拉松交流協會，而 2027 年屆別日期官方尚未公布，我們已將日期改為待公佈，並更正名稱及主辦單位。</div></div>
+        <div class="meta" style="white-space:normal">這場賽事早前寫成「臺南國際馬拉松」，日期 2027 年 1 月 17 日，主辦單位寫成臺南市政府。經核實，賽事正名是「臺灣國際馬拉松（in 臺南）」，主辦是臺灣國際馬拉松交流協會，而 2027 年屆別日期官方尚未公布，我們已將日期標明為官方未公布，並更正名稱及主辦單位。</div></div>
       </div></div>
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 14 日 — 台北馬拉松：Korir 國籍更正</div>
@@ -160,13 +168,13 @@ const TRUST_EN_SUBS = [
   ['← 返回首頁</a>', '← Back to home</a>'],
   ['<a href="/races">賽事日曆</a>', '<a href="/races">Race calendar</a>'],
   ['<a href="/rankings">達標計數機</a>', '<a href="/rankings">Standards Calculator</a>'],
-  ['<h2>我們如何核實資料</h2>', '<h2>How we verify our data</h2>'],
+  ['<h1>我們如何核實資料</h1>', '<h1>How we verify our data</h1>'],
   ['<h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。每張賽事卡展開詳情後，底部都有資料來源與官方網站連結，你可以自己點入去核對。</p>',
    '<h3>Official sources only</h3><p>Every race\'s date, venue, fees, entry deadline and entry method come from the organiser\'s official pages. Open a race card\'s details and you will find its data source and a link to the official site at the bottom — check it yourself.</p>'],
   ['<h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或者費用，我們即刻跟著改。</p>',
    '<h3>Checked daily, race by race</h3><p>The race database is checked twice a day; each check works through a batch of races in the order Hong Kong runners need them, re-verifying them one by one, with manual spot checks on top — not every race is re-verified every day. Races that have been verified show their last-verified date on the card, and the rest are added as the checks proceed. If an organiser changes a date or a fee, we follow.</p>'],
-  ['<h3>未公布就寫未公布</h3><p>官方未公布的欄位，我們會如實標明「待公佈」，不會估、不會作。費用是外幣的，我們會一併列出港幣估算與匯率日期，估算還估算，不會假裝是官方數字。</p>',
-   '<h3>Not announced means marked as such</h3><p>Fields the organiser has not announced are marked "TBA" — never guessed, never invented. For foreign-currency fees we show a Hong Kong dollar estimate with the rate date; an estimate is labelled as one, never dressed up as an official figure.</p>'],
+  ['<h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。費用是外幣的，我們會一併列出港幣估算，估算還估算，不會假裝是官方數字。</p>',
+   '<h3>Not announced means marked as such</h3><p>Fields the organiser has not announced are marked "Not yet announced", and fields still being verified are marked "Verification pending" — never guessed, never invented. For foreign-currency fees we show a Hong Kong dollar estimate; an estimate is labelled as one, never dressed up as an official figure.</p>'],
   ['<h3>排名只做連結</h3><p>各榜單的名單與成績屬於原作者與官方機構。我們只做整理與連結，點入去即回到原站看原文，不會將別人的名單搬過來當成自己的。</p>',
    '<h3>Rankings are links, not copies</h3><p>Leaderboard names and results belong to their authors and official bodies. We compile and link only — one tap takes you to the original site; we never republish someone else\'s list as our own.</p>'],
   ['<strong>發現資料有錯？</strong>DM 我們 IG ', '<strong>Found an error?</strong> DM us on IG '],
@@ -185,8 +193,8 @@ const TRUST_EN_SUBS = [
   ['雙洋馬拉松早前將比賽日期寫成 4 月 3 日。按大會官方公布，4 月 3 日是半程馬拉松，56K 超級馬拉松於 4 月 4 日舉行，我們已更正。',
    'The Two Oceans Marathon was listed with a race date of 3 April. Under the official announcement, 3 April is the half marathon; the 56K ultra marathon is held on 4 April. Corrected.'],
   ['臺灣國際馬拉松（臺南）：日期、名稱及主辦單位更正', 'Taiwan International Marathon (Tainan): date, name and organiser corrected'],
-  ['這場賽事早前寫成「臺南國際馬拉松」，日期 2027 年 1 月 17 日，主辦單位寫成臺南市政府。經核實，賽事正名是「臺灣國際馬拉松（in 臺南）」，主辦是臺灣國際馬拉松交流協會，而 2027 年屆別日期官方尚未公布，我們已將日期改為待公佈，並更正名稱及主辦單位。',
-   'This race was listed as the "Tainan International Marathon", dated 17 January 2027, organised by the Tainan City Government. On verification, the correct name is the Taiwan International Marathon (in Tainan), the organiser is the Taiwan International Marathon Exchange Association, and no 2027 date has been officially announced. The date is now marked TBA, and the name and organiser are corrected.'],
+  ['這場賽事早前寫成「臺南國際馬拉松」，日期 2027 年 1 月 17 日，主辦單位寫成臺南市政府。經核實，賽事正名是「臺灣國際馬拉松（in 臺南）」，主辦是臺灣國際馬拉松交流協會，而 2027 年屆別日期官方尚未公布，我們已將日期標明為官方未公布，並更正名稱及主辦單位。',
+   'This race was listed as the "Tainan International Marathon", dated 17 January 2027, organised by the Tainan City Government. On verification, the correct name is the Taiwan International Marathon (in Tainan), the organiser is the Taiwan International Marathon Exchange Association, and no 2027 date has been officially announced. The date is now marked as not yet announced, and the name and organiser are corrected.'],
   ['台北馬拉松：Korir 國籍更正', "Taipei Marathon: Korir's nationality corrected"],
   ['台北馬拉松 2026 形勢頁早前將上屆男子亞軍 Jonathan Samanayo Korir 的國籍寫成衣索比亞。按世界田徑總會官方成績，他的國籍是肯亞，我們已更正。',
    "The Taipei Marathon 2026 form page listed last year's men's runner-up Jonathan Samanayo Korir as Ethiopian. Under World Athletics official records, he is Kenyan. Corrected."],
@@ -231,5 +239,12 @@ const TRUST_EN_SUBS = [
   ['本站兩個頁面早前將套票旅行社的英文名稱寫成兩個版本。按旅行社官方網站，其名稱為 Holication Travel Service Limited（牌照編號 354708），我們已統一。',
    'Two pages on this site wrote the package travel agency\'s English name in two different ways. Under the agency\'s official website, its name is Holication Travel Service Limited (licence no. 354708); it has been unified.'],
 
+  ['2026 年 12 月 16 日 — ', '16 December 2026 — '],
+  ['跑步訓練班：學費與堂數更新', 'Running class: fee and number of sessions updated'],
+  ['Sportiverse 跑步訓練班的學費與堂數已更新：學費 HK$2,040、全期 12 堂（此前為 HK$1,680、8 堂）。本站已按 Sportiverse 官方課程頁面核對，並同步列出最新安排。',
+   'The Sportiverse running class fee and number of sessions have been updated: HK$2,040 for 12 sessions (previously HK$1,680 for 8 sessions). We have checked against Sportiverse\'s official course page and updated our listing to match.'],
+  ['賽事卡費用換算補全', 'Race card currency conversions completed'],
+  ['TTRA Sky Hunter 奇岩連峰越野挑戰賽的費用列出四個組別價格（30K NT$3,100／13K NT$2,300／6K NT$1,400／3K NT$650），早前賽事卡的港幣估算只顯示其中三項，3K 組別未有顯示換算。我們已修正，全站賽事卡的換算會逐項對應費用。',
+   'The TTRA Sky Hunter race lists four category prices (30K NT$3,100 / 13K NT$2,300 / 6K NT$1,400 / 3K NT$650), but the race card\'s Hong Kong dollar estimate previously showed only three of them — the 3K category had no conversion. Fixed: conversions on every race card now match its prices item by item.'],
 ];
 module.exports = { build: buildTrust, html: buildTrust('zh') };

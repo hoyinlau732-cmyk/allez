@@ -51,7 +51,7 @@ const HERO = `<header class="hero">
         <div><div class="lab">運動</div><div class="num fd" id="st-sports">–</div></div>
       </div>
     </div>
-    <p style="font-size:15.5px;line-height:1.65;margin-top:18px;max-width:640px">為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。</p>
+    <h1 style="font-size:15.5px;line-height:1.65;margin-top:18px;max-width:640px;font-weight:400">為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。</h1>
     <div style="margin-top:14px"><a class="btn btn-red" href="/races?mode=all" style="text-decoration:none">瀏覽全部賽事 →</a></div>
     <div class="doors">
       <a class="door" href="/beginner" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">未跑過都不用怕，慢慢來。</div><span class="go">由這裡開始 →</span></a>
@@ -336,9 +336,10 @@ try {
   const _fd = JSON.parse(fs.readFileSync(path.join(__dirname, 'races.json'), 'utf8'));
   const _fm = {}, _fr = {};
   _fd.races.forEach(function (r) {
-    if (!r.startDate || r.region === 'hong_kong' || !VIS_SPORTS[r.sport]) return;
-    _fm[r.startDate.slice(0, 7)] = 1;
+    if (!VIS_SPORTS[r.sport]) return;
     if (r.region) _fr[r.region] = (_fr[r.region] || 0) + 1;
+    if (!r.startDate || r.region === 'hong_kong') return;
+    _fm[r.startDate.slice(0, 7)] = 1;
   });
   const _fmk = Object.keys(_fm).filter(function (m) { return m >= '2026-12'; }).sort().slice(0, 14);
   FIND_MONTHS = _fmk.map(function (m) { const p = m.split('-'); return '<option value="' + m + '">' + p[0] + ' 年 ' + Number(p[1]) + ' 月</option>'; }).join('');

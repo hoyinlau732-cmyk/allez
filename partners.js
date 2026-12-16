@@ -48,17 +48,17 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
 
 <div class="wrap">
   <section class="sec" id="sec-partners">
-    <div class="sec-head"><span class="sec-no fd">✦</span><h2>主辦方合作</h2><span class="line"></span></div>
+    <div class="sec-head"><span class="sec-no fd">✦</span><h1>主辦方合作</h1><span class="line"></span></div>
     <p style="font-size:19px;font-weight:900;line-height:1.45">與 ALLEZ 合作 — 把你的比賽，帶到合適的跑手面前。</p>
     <p class="sec-sub" style="margin-top:6px">我們不只列出你的比賽，還會幫你將名額配對給真正合資格、真正想跑的人。</p>
     <div class="howgrid">
       <div class="howcard"><h3>精準參賽者</h3><p>按年齡、資格、PB 與預算配對，不亂推。</p></div>
       <div class="howcard"><h3>截止倒數與重點曝光</h3><p>你的比賽會在日曆、截止倒數與個人篩選推薦介面讓跑手看到，不用自己逐個渠道宣傳。</p></div>
       <div class="howcard"><h3>真人參賽後感</h3><p>跑手賽後在賽事頁留下後感，口碑逐屆累積。</p></div>
-      <div class="howcard"><h3>一個窗口辦妥</h3><p>名額、查詢、出發前跟進，一個聯絡點全部處理，不用逐個跑手回覆。</p></div>
+      <div class="howcard"><h3>合作查詢，一個聯絡點</h3><p>合作安排、名額商議與宣傳配合，經一個聯絡點對接；參賽者的報名、付款與行程，仍由主辦方與持牌旅行社直接處理。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
-      <p style="font-size:15px"><strong>合作核心 — 名額安排：</strong>我們會與主辦方爭取並商議預留一批參賽名額，由我們負責配對與出發前跟進；名額數目與一切安排以正式合作協議為準。</p>
+      <p style="font-size:15px"><strong>合作核心 — 名額安排：</strong>我們會與主辦方爭取並商議預留一批參賽名額，由我們負責配對推介；正式報名、付款與出發前安排由主辦方與持牌旅行社直接處理，名額數目與一切安排以正式合作協議為準。</p>
       <p style="font-size:15px;margin-top:10px"><strong>一站式 Package：</strong>比賽名額 ＋ 賽前訓練班（專業教練團隊帶操）＋ 酒店與行程。資源來自我們的合作伙伴 Sportiverse 運動旅遊平台，與持牌旅行社 Holication Travel Service Limited（牌照 354708），訂房與行程安排合規有保障。</p>
       <p style="font-size:13.5px;color:var(--dim);margin-top:10px">適合哪些主辦方：海外賽事想吸引香港跑手 ・ 本地賽事想填滿冷門組別 ・ 新賽事想要第一批口碑。</p>
       <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
@@ -101,7 +101,7 @@ const PARTNERS_EN_SUBS = [
   ['← 返回首頁</a>', '← Back to home</a>'],
   ['<a href="/races">賽事日曆</a>', '<a href="/races">Race calendar</a>'],
   ['<a href="/rankings">達標計數機</a>', '<a href="/rankings">Standards Calculator</a>'],
-  ['<h2>主辦方合作</h2>', '<h2>Organiser partnerships</h2>'],
+  ['<h1>主辦方合作</h1>', '<h1>Organiser partnerships</h1>'],
   ['全世界比賽日曆。', 'A race calendar for the world.'],
   ['本站資料只供參考之用。排名與賽事資料引述自各官方及公開來源，版權屬原站所有，我們只做整理與連結，並不是官方來源。© 2026 ALLEZ。',
    'Data on this site is for reference only. Rankings and race data are quoted from official and public sources; copyright belongs to the original sites — we compile and link only, and are not an official source. © 2026 ALLEZ.']
