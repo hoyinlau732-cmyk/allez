@@ -246,6 +246,88 @@ function handleRemindersExport(url) {
   for (const x of remindersStore.signups) rows.push([x.email, x.raceKey, x.raceName, x.entryDeadline, x.source, (x.stages || []).map(s => s.stage + ':' + s.date).join(';'), new Date(x.ts).toISOString()]);
   return rows.map(r => r.map(escCsv).join(',')).join('\n') + '\n';
 }
+// --- admin member list (ADMIN_TOKEN, same guard as the reminders
+// export). Lau is the only user. Returns emails + account metadata
+// ONLY: never password hashes, salts or session tokens. Profile data
+// is reduced to which of the 8 account-page fields are filled.
+const PROFILE_FIELD_CHECKS = [
+  ['name', (u, p) => !!(u.name && String(u.name).trim())],
+  ['gender', (u, p) => !!(p && p.gender)],
+  ['birthYear', (u, p) => !!(p && p.birthYear)],
+  ['pb', (u, p) => !!(p && p.pb && ['5k', '10k', 'half', 'marathon'].some(d => Number(p.pb[d]) > 0))],
+  ['runYears', (u, p) => !!(p && p.runYears)],
+  ['distPrefs', (u, p) => !!(p && Array.isArray(p.distPrefs) && p.distPrefs.length)],
+  ['regions', (u, p) => !!(p && Array.isArray(p.regions) && p.regions.length)],
+  ['emailReminders', (u, p) => !!(p && typeof p.emailReminders === 'boolean')]
+];
+function handleAdminMembers(url) {
+  if (!ADMIN_TOKEN || url.searchParams.get('token') !== ADMIN_TOKEN) return null;
+  const users = usersStore.users.map(u => {
+    const p = u.profile || null;
+    const filled = PROFILE_FIELD_CHECKS.filter(pr => { try { return pr[1](u, p); } catch (e) { return false; } }).map(pr => pr[0]);
+    return {
+      email: u.email,
+      name: u.name || '',
+      provider: u.provider === 'google' ? 'google' : 'password',
+      createdAt: u.createdAt ? new Date(u.createdAt).toISOString() : null,
+      profileFilled: filled.length,
+      profileFields: filled,
+      listCount: u.list ? Object.keys(u.list).length : 0
+    };
+  });
+  users.sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+  return { count: users.length, users: users };
+}
+// Standalone admin page for the member list: not linked from any
+// public page, noindex, absent from the sitemap. The page itself is
+// just a shell — all data comes from the token-gated endpoint above.
+function adminMembersPage() {
+  return '<!DOCTYPE html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    + '<meta name="robots" content="noindex, nofollow">\n<title>ALLEZ 管理 — 會員名單</title>\n'
+    + '<style>body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:24px;color:#1c2430;background:#f6f7f5}'
+    + 'h1{font-size:20px}input,button{font-size:15px;padding:8px 10px}'
+    + 'table{border-collapse:collapse;margin-top:16px;background:#fff;width:100%}'
+    + 'th,td{border:1px solid #d8dcd6;padding:6px 9px;font-size:13.5px;text-align:left;vertical-align:top}'
+    + 'th{background:#eef0ec}#msg{margin-top:12px;color:#8a1f1f}.dim{color:#68707a}</style>\n</head>\n<body>\n'
+    + '<h1>ALLEZ 會員名單</h1>\n'
+    + '<form id="f"><label>管理員密鑰 <input id="tok" type="password" autocomplete="off" size="36"></label> '
+    + '<button type="submit">載入</button></form>\n'
+    + '<div id="msg"></div>\n<div id="out"></div>\n'
+    + '<script>\n'
+    + 'var FIELD_LABELS = { name: "顯示名稱", gender: "性別", birthYear: "出生年份", pb: "PB", runYears: "跑齡", distPrefs: "想跑距離", regions: "有興趣地區", emailReminders: "電郵提醒" };\n'
+    + 'function cell(text) { var td = document.createElement("td"); td.textContent = text == null ? "" : String(text); return td; }\n'
+    + 'function render(data) {\n'
+    + '  var out = document.getElementById("out"); out.textContent = "";\n'
+    + '  var p = document.createElement("p"); p.textContent = "共 " + data.count + " 個會員帳戶"; out.appendChild(p);\n'
+    + '  var table = document.createElement("table");\n'
+    + '  var head = document.createElement("tr");\n'
+    + '  ["電郵", "登入方式", "顯示名稱", "註冊日期", "履歷 (已填/8)", "已填欄位", "清單場數"].forEach(function (h) { var th = document.createElement("th"); th.textContent = h; head.appendChild(th); });\n'
+    + '  table.appendChild(head);\n'
+    + '  data.users.forEach(function (u) {\n'
+    + '    var tr = document.createElement("tr");\n'
+    + '    tr.appendChild(cell(u.email));\n'
+    + '    tr.appendChild(cell(u.provider === "google" ? "Google" : "電郵+密碼"));\n'
+    + '    tr.appendChild(cell(u.name || "—"));\n'
+    + '    tr.appendChild(cell(u.createdAt ? u.createdAt.slice(0, 10) : "—"));\n'
+    + '    tr.appendChild(cell(u.profileFilled + " / 8"));\n'
+    + '    tr.appendChild(cell(u.profileFields.map(function (k) { return FIELD_LABELS[k] || k; }).join("、")));\n'
+    + '    tr.appendChild(cell(u.listCount));\n'
+    + '    table.appendChild(tr);\n'
+    + '  });\n'
+    + '  out.appendChild(table);\n'
+    + '}\n'
+    + 'document.getElementById("f").addEventListener("submit", function (ev) {\n'
+    + '  ev.preventDefault();\n'
+    + '  var tok = document.getElementById("tok").value.trim();\n'
+    + '  var msg = document.getElementById("msg"); msg.textContent = "載入中…";\n'
+    + '  fetch("/api/admin/members?token=" + encodeURIComponent(tok)).then(function (r) {\n'
+    + '    if (!r.ok) throw new Error("forbidden");\n'
+    + '    return r.json();\n'
+    + '  }).then(function (data) { msg.textContent = ""; render(data); }).catch(function () { msg.textContent = "密鑰不正確或載入失敗。"; });\n'
+    + '});\n'
+    + '</script>\n</body>\n</html>';
+}
 // --- member accounts (v1, OPTIONAL — guests keep full access to
 // everything; nothing on the site is gated by an account). Persisted to
 // users.json in the store dir (DATA_DIR when set, so accounts survive
@@ -865,9 +947,14 @@ function sitemapXml() {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
 }
+// English venue lines for the key races whose stored venue is Chinese.
+// Mirrors VENUE_EN in shell.js (the client card's map) — keep the two in
+// step; these are plain venue names already in the verified record.
+const VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };
 function raceLanding(r, lang) {
   const shell = require('./shell');
   const en = lang === 'en';
+  const venueTxt = en ? (VENUE_EN[r.sourceKey] || r.venue || '') : (r.venue || '');
   let name = en ? (r.nameEn || r.nameZh || '') : (r.nameZh || r.nameEn || '');
   // Same-name editions (e.g. Honolulu 2026 vs 2027) carry their year in
   // the title so the two can never be mistaken for one another.
@@ -878,7 +965,7 @@ function raceLanding(r, lang) {
   const dateTxt = en ? (r.startDate || dateTbcTxt) : (r.dateLabel || r.startDate || dateTbcTxt);
   const meta = '<meta property="og:type" content="website"><meta property="og:site_name" content="ALLEZ">'
     + '<meta property="og:title" content="ALLEZ — ' + svgEsc(name) + '">'
-    + '<meta property="og:description" content="' + svgEsc([dateTxt, r.venue || '', r.entryDeadline ? (en ? 'Entry deadline ' : '報名截止 ') + r.entryDeadline : ''].filter(Boolean).join(' · ')) + '">'
+    + '<meta property="og:description" content="' + svgEsc([dateTxt, venueTxt, r.entryDeadline ? (en ? 'Entry deadline ' : '報名截止 ') + r.entryDeadline : ''].filter(Boolean).join(' · ')) + '">'
     + '<meta property="og:image" content="' + ogImg + '"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' + ogImg + '">';
   // The detail page: the client script renders the race's FULL card into
   // #race-detail (same component as the /schkm hub) — details, 報名教學,
@@ -888,7 +975,7 @@ function raceLanding(r, lang) {
   const fl = (en ? FORM_PAGE_LINKS_EN : FORM_PAGE_LINKS)[r.sourceKey];
   const formCard = fl ? '<a class="rk-linkcard" href="' + fl.href + '"><span class="t">' + svgEsc(fl.title) + '</span><br><span style="color:var(--dim);font-size:13.5px">' + svgEsc(fl.sub) + '</span><br><span class="go">' + svgEsc(fl.go) + '</span></a>' : '';
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + svgEsc(name) + '</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">' + (en ? '← All races' : '← 全部賽事') + '</a></div>'
-    + '<p class="sec-sub">' + svgEsc([dateTxt, r.venue || '', r.organiser || ''].filter(Boolean).join(' · ')) + '</p>'
+    + '<p class="sec-sub">' + svgEsc([dateTxt, venueTxt, r.organiser || ''].filter(Boolean).join(' · ')) + '</p>'
     + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><p style="color:var(--dim);font-size:13.5px">' + (en ? 'Loading…' : '載入中…') + '</p></div>' + formCard + '</section>'
     + packageSection(r, lang)
     + ballotStrip(r, lang)
@@ -912,7 +999,14 @@ async function deepseek(messages, { temperature = 0.4, maxTokens = 3000 } = {}) 
 }
 
 const REGION_ZH = { hong_kong: '香港', japan: '日本', taiwan: '台灣', korea: '韓國', china: '中國', thailand: '泰國', singapore: '新加坡', malaysia: '馬來西亞', vietnam: '越南', philippines: '菲律賓', india: '印度', indonesia: '印尼', kazakhstan: '哈薩克', usa: '美國', canada: '加拿大', mexico: '墨西哥', panama: '巴拿馬', brazil: '巴西', chile: '智利', argentina: '阿根廷', peru: '秘魯', ecuador: '厄瓜多爾', uk: '英國', ireland: '愛爾蘭', france: '法國', germany: '德國', spain: '西班牙', portugal: '葡萄牙', italy: '意大利', netherlands: '荷蘭', denmark: '丹麥', sweden: '瑞典', norway: '挪威', finland: '芬蘭', iceland: '冰島', switzerland: '瑞士', austria: '奧地利', czechia: '捷克', poland: '波蘭', latvia: '拉脫維亞', croatia: '克羅地亞', slovenia: '斯洛文尼亞', romania: '羅馬尼亞', greece: '希臘', turkey: '土耳其', andorra: '安道爾', australia: '澳洲', new_zealand: '紐西蘭', south_africa: '南非', oman: '阿曼', qatar: '卡塔爾', uae: '阿聯酋' };
-const SPORT_ZH = { running: '跑步', triathlon: '三鐵', hyrox: 'HYROX', athletics: '田徑', cycling: '單車', swimming: '游泳', football: '足球', basketball: '籃球', volleyball: '排球', other: '其他' };
+const SPORT_ZH = { running: '跑步', trail: '越野', triathlon: '三鐵', hyrox: 'HYROX', athletics: '田徑', cycling: '單車', swimming: '游泳', football: '足球', basketball: '籃球', volleyball: '排球', other: '其他' };
+// The public catalogue's four categories: trail is not a stored sport —
+// it is sport 'running' with raceType 'trail' (the calendar's split).
+// A sport filter value of 'trail' must match exactly those races.
+function sportMatches(r, sport) {
+  if (sport === 'trail') return r.sport === 'running' && r.raceType === 'trail';
+  return r.sport === sport;
+}
 
 // Reader-facing entry status for the assistant context — the raw
 // entryStatus code (open/tbc/closed) must never reach the model, or it
@@ -976,7 +1070,7 @@ function raceLine(r, withGuide) {
   const parts = [
     '賽事：' + (r.nameZh || '') + (r.nameEn ? '（' + r.nameEn + '）' : ''),
     '地區：' + (REGION_ZH[r.region] || r.region || '未有提供'),
-    '運動：' + (SPORT_ZH[r.sport] || r.sport || '未有提供'),
+    '運動：' + (SPORT_ZH[r.sport] || r.sport || '未有提供') + (r.raceType === 'trail' ? '（越野）' : ''),
     '日期：' + (r.dateLabel || r.startDate || '待公佈') + (r.endDate && r.endDate !== r.startDate ? ' 至 ' + r.endDate : ''),
     '地點：' + (r.venue || '未有提供'),
     '主辦：' + (r.organiser || '未有提供'),
@@ -1086,7 +1180,7 @@ async function handleMatch(body) {
   if (!level && !goal) return { error: isEn(body) ? 'Please fill in at least your level / PB or your goal' : '請至少填寫你的水平／PB 或者目標' };
 
   let cand = PUBLIC_RACES.filter(r => r.startDate && r.startDate >= hkToday());
-  if (sport && sport !== 'any' && SPORT_ZH[sport]) cand = cand.filter(r => r.sport === sport);
+  if (sport && sport !== 'any' && SPORT_ZH[sport]) cand = cand.filter(r => sportMatches(r, sport));
   if (region && region !== 'any' && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
   const monthNums = (months.match(/\d{1,2}/g) || []).map(Number).filter(m => m >= 1 && m <= 12);
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
@@ -1115,7 +1209,7 @@ async function handleRecommend(body) {
   const region = String(body.region || '').slice(0, 30).trim();
   if (!goal && !pb && !months) return { error: isEn(body) ? 'Please fill in at least a goal, a result, or the months you want to race' : '請至少填寫目標、成績或想參加的月份' };
   let cand = PUBLIC_RACES.filter(r => r.startDate && r.startDate >= hkToday());
-  if (sport && SPORT_ZH[sport]) cand = cand.filter(r => r.sport === sport);
+  if (sport && SPORT_ZH[sport]) cand = cand.filter(r => sportMatches(r, sport));
   if (region && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
   const monthNums = (months.match(/\d{1,2}/g) || []).map(Number);
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
@@ -1196,6 +1290,17 @@ const server = http.createServer(async (req, res) => {
     };
   }
   const url = new URL(req.url, 'http://localhost');
+  // /en and /en/<path> are the English entry points visitors guess:
+  // redirect to the same page with ?lang=en (which also sets the
+  // language cookie on the way through). '/entry/…' is not affected —
+  // only the exact '/en' segment matches.
+  if (url.pathname === '/en' || url.pathname.startsWith('/en/')) {
+    const rest = url.pathname === '/en' ? '/' : url.pathname.slice(3);
+    const sp = new URLSearchParams(url.search);
+    sp.set('lang', 'en');
+    res.writeHead(302, { Location: rest + '?' + sp.toString() });
+    return res.end();
+  }
   // Language: ?lang= wins, then the allez_lang cookie, default zh.
   let reqLangVal = 'zh';
   const langParam = url.searchParams.get('lang');
@@ -1391,6 +1496,14 @@ const server = http.createServer(async (req, res) => {
       if (csv === null) return send(403, { error: 'forbidden' });
       return send(200, csv, 'text/csv; charset=utf-8');
     }
+    if (req.method === 'GET' && url.pathname === '/api/admin/members') {
+      const admM = handleAdminMembers(url);
+      if (admM === null) return send(403, { error: 'forbidden' });
+      return send(200, admM);
+    }
+    if (req.method === 'GET' && url.pathname === '/admin/members') {
+      return send(200, adminMembersPage(), 'text/html; charset=utf-8');
+    }
     if (req.method === 'POST' && url.pathname === '/api/chat') return send(200, await handleChat(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/match') return send(200, await handleMatch(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/recommend') return send(200, await handleRecommend(await readBody(req)));
@@ -1463,7 +1576,7 @@ const server = http.createServer(async (req, res) => {
       res.end(ics);
       return;
     }
-    if (req.method === 'GET' && url.pathname === '/robots.txt') return send(200, 'User-agent: *\nAllow: /\nSitemap: https://allez-kc43.onrender.com/sitemap.xml\n', 'text/plain; charset=utf-8');
+    if (req.method === 'GET' && url.pathname === '/robots.txt') return send(200, 'User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: https://allez-kc43.onrender.com/sitemap.xml\n', 'text/plain; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/sitemap.xml') return send(200, sitemapXml(), 'application/xml; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/schkm') {
       bump('page');
