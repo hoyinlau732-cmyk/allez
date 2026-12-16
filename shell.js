@@ -402,6 +402,16 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .remindbox .rowin { display: flex; gap: 8px; flex-wrap: wrap; }
   .remindbox input { flex: 1 1 200px; }
   .remindbox .rmsg { font-size: 13px; margin-top: 6px; }
+  .lifecycle { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .lifecycle .lc-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+  .lc-steps { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+  .lc-step { display: flex; flex-direction: column; background: var(--accent-soft); border-radius: 8px; padding: 6px 10px; min-width: 0; }
+  .lc-step.past { background: #eef0ea; color: var(--dim); }
+  .lc-step .lc-k { font-size: 11.5px; font-weight: 700; color: var(--dim); }
+  .lc-step .lc-v { font-size: 13.5px; font-weight: 700; }
+  .lc-arrow { align-self: center; color: var(--dim); font-weight: 700; }
+  .lc-checks { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 8px; }
+  .lc-check { font-size: 13.5px; display: inline-flex; align-items: center; gap: 5px; }
   .promptline { margin-top: 10px; font-size: 13.5px; background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 
   /* ---------- comments band / beginner quiz / calculator ---------- */
@@ -852,6 +862,7 @@ function card(r) {
     + deep
     + photoCc
     + srcLine
+    + lifecycleHtml(r)
     + '</div>'
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
     + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問問這場比賽（例如：外國人能報名嗎？）"><button class="btn btn-red" data-ask="' + key + '">提問</button></div><div class="askans" id="askans-' + key + '"></div></div>'
@@ -1239,6 +1250,73 @@ function bindReminderButtons() {
     }).catch(function () { btn.disabled = false; msg.textContent = '連線出了問題，請再試。'; });
   };
 }
+/* ---------- ballot lifecycle: full entry cycle on the detail page ---------- */
+function lifecycleStages(r) {
+  var stages = [];
+  var od = r.ballotOpenDate || r.entryOpenDate;
+  if (od) stages.push({ k: 'open', label: EN ? 'Entries open' : '開報', date: od });
+  if (r.ballotCloseDate) stages.push({ k: 'ballotClose', label: EN ? 'Ballot closes' : '抽籤截止', date: r.ballotCloseDate });
+  if (r.ballotResultDate) stages.push({ k: 'results', label: EN ? 'Results announced' : '公布結果', date: r.ballotResultDate });
+  if (r.payDeadline) stages.push({ k: 'payment', label: EN ? 'Payment deadline' : '繳費期限', date: r.payDeadline });
+  else if (r.payNote || r.payNoteEn) stages.push({ k: 'payment', label: EN ? 'Payment' : '繳費', note: EN ? (r.payNoteEn || r.payNote) : r.payNote });
+  return stages;
+}
+function lifecycleHtml(r) {
+  if (!r.ballotOpenDate && !r.ballotResultDate) return '';
+  var stages = lifecycleStages(r);
+  if (stages.length < 2) return '';
+  var key = esc(r.sourceKey);
+  var steps = stages.map(function (s, i) {
+    var past = s.date ? (daysToDate(s.date) !== null && daysToDate(s.date) < 0) : false;
+    var main = s.date ? fmtMDW(s.date) : esc(s.note || '');
+    return (i ? '<span class="lc-arrow" aria-hidden="true">→</span>' : '')
+      + '<span class="lc-step' + (past ? ' past' : '') + '"><span class="lc-k">' + s.label + '</span><span class="lc-v">' + main + '</span></span>';
+  }).join('');
+  var future = stages.filter(function (s) { return s.date && daysToDate(s.date) !== null && daysToDate(s.date) >= 0; });
+  var form = '';
+  if (future.length && !raceFinished(r)) {
+    if (reminderDone(key + ':lc')) {
+      form = '<p style="font-size:13.5px;margin-top:8px">' + (EN ? 'You are signed up for this ballot cycle — once email reminders launch, we will email you 7 days and 1 day before each stage you picked.' : '已登記此賽事的抽籤週期提醒 — 電郵提醒開通後，將於你所選階段前 7 日及前 1 日以電郵通知。') + '</p>';
+    } else {
+      var checks = future.map(function (s) {
+        return '<label class="lc-check"><input type="checkbox" data-lcstage="' + s.k + '" checked> ' + s.label + '（' + fmtMD(s.date) + '）</label>';
+      }).join('');
+      form = '<div class="remindbox" id="lc-' + key + '"><div class="rt">' + (EN ? 'Sign up once for the whole ballot cycle — email reminders are in preparation; once live, we will email you 7 days and 1 day before each stage you pick.' : '一次登記整個抽籤週期 — 電郵提醒功能尚在準備中，開通後將於你所選的每個階段前 7 日及前 1 日以電郵通知。') + '</div>'
+        + '<div class="lc-checks">' + checks + '</div>'
+        + '<div class="rowin"><input type="email" id="lcemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
+        + '<button type="button" class="btn btn-red" data-lcsend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
+        + '<div class="rmsg" id="lcmsg-' + key + '"></div></div>';
+    }
+  }
+  return '<div class="lifecycle"><div class="lc-title">' + (EN ? 'Ballot timeline' : '抽籤時間表') + '</div>'
+    + '<div class="lc-steps">' + steps + '</div>' + form + '</div>';
+}
+function bindLifecycleButtons() {
+  var bs = document.querySelectorAll('[data-lcsend]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () {
+    var key = this.getAttribute('data-lcsend');
+    var box = document.getElementById('lc-' + key);
+    var emailEl = document.getElementById('lcemail-' + key);
+    var msg = document.getElementById('lcmsg-' + key);
+    var email = emailEl ? emailEl.value.trim() : '';
+    if (!emailOk(email)) { if (msg) msg.textContent = EN ? 'That email format looks wrong — please check it.' : '電郵格式不正確，請再檢查。'; return; }
+    var stages = [];
+    if (box) {
+      var cbs = box.querySelectorAll('[data-lcstage]');
+      for (var j = 0; j < cbs.length; j++) if (cbs[j].checked) stages.push(cbs[j].getAttribute('data-lcstage'));
+    }
+    if (!stages.length) { if (msg) msg.textContent = EN ? 'Pick at least one stage.' : '請至少選擇一個階段。'; return; }
+    var btn = this;
+    btn.disabled = true;
+    if (msg) msg.textContent = EN ? 'Saving…' : '儲存中…';
+    post('/api/reminders', { email: email, raceKey: key, source: 'lifecycle', stages: stages }).then(function (d) {
+      if (d && d.error) { btn.disabled = false; if (msg) msg.textContent = d.error; return; }
+      try { var done = JSON.parse(localStorage.getItem('allez-reminders') || '[]'); if (done.indexOf(key + ':lc') < 0) done.push(key + ':lc'); localStorage.setItem('allez-reminders', JSON.stringify(done)); } catch (e) {}
+      track('reminder_signup', key);
+      if (box) box.innerHTML = '<div class="rt">' + (EN ? 'Signed up — once email reminders launch, we will email you before each stage you picked.' : '已登記 — 電郵提醒開通後，將於你所選階段前 7 日及前 1 日以電郵通知。') + '</div>';
+    }).catch(function () { btn.disabled = false; if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
+  };
+}
 function bindCardButtons() {
   var gs = document.querySelectorAll('[data-guide]');
   for (var i = 0; i < gs.length; i++) gs[i].onclick = function () {
@@ -1393,6 +1471,7 @@ function bindCardButtons() {
     }).catch(function () { btn.disabled = false; msg.textContent = '連線出了問題，請再試。'; });
   };
   bindReminderButtons();
+  bindLifecycleButtons();
   lazyStars();
 }
 

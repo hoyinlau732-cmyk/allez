@@ -78,7 +78,7 @@ const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 // post-race URLs…) stay out of the slim payload; the full card on the
 // detail page / SCHKM hub fetches its one race from /api/race/<key>.
 // races.json itself is never modified here — only what is served.
-const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'qualifyNote', 'tbcKind', 'keyRace'];
+const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack'];
 function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
 const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
