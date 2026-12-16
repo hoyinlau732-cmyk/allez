@@ -35,22 +35,27 @@ function fmtDate(iso, lang) {
 
 function guestLine(e, lang) {
   const g = e.guest || {};
+  if (lang === 'en') {
+    const role = g.roleEn ? ' (' + esc(g.roleEn) + ')' : '';
+    return 'Guest: ' + esc(g.nameEn || g.name || '') + role;
+  }
   const role = g.role ? '（' + esc(g.role) + '）' : '';
-  return (lang === 'en' ? 'Guest: ' : '嘉賓：') + esc(g.name || '') + role;
+  return '嘉賓：' + esc(g.name || '') + role;
 }
+function raceNameOf(e, lang) { return (lang === 'en' && e.raceNameEn) ? e.raceNameEn : (e.raceName || ''); }
 
 function entryCard(e, lang) {
   const en = lang === 'en';
   if (e.status === 'published') {
     return '<a class="rk-linkcard" href="/column/' + encodeURIComponent(e.slug) + '">'
-      + '<span class="t">' + esc(e.raceName) + (en ? ' — form commentary' : ' 形勢點評') + '</span><br>'
+      + '<span class="t">' + esc(raceNameOf(e, lang)) + (en ? ' — form commentary' : ' 形勢點評') + '</span><br>'
       + '<span style="color:var(--dim);font-size:13.5px">' + guestLine(e, lang) + (e.publishedDate ? ' · ' + fmtDate(e.publishedDate, lang) + (en ? ' published' : ' 刊出') : '') + '</span>'
       + (e.pullQuote ? '<br><span style="font-size:14.5px">「' + esc(e.pullQuote) + '」</span>' : '')
       + '<br><span class="go">' + (en ? 'Read the commentary →' : '看點評 →') + '</span></a>';
   }
   return '<a class="rk-linkcard" href="' + esc(e.dataPage || '/column') + '">'
-    + '<span class="t">' + esc(e.raceName) + (en ? ' — form commentary' : ' 形勢點評') + '</span><br>'
-    + '<span style="color:var(--dim);font-size:13.5px">' + guestLine(e, lang) + (e.raceDateLabel ? ' · ' + esc(e.raceDateLabel) : '') + '</span><br>'
+    + '<span class="t">' + esc(raceNameOf(e, lang)) + (en ? ' — form commentary' : ' 形勢點評') + '</span><br>'
+    + '<span style="color:var(--dim);font-size:13.5px">' + guestLine(e, lang) + (e.raceDateLabel ? ' · ' + esc(en && e.raceDateLabelEn ? e.raceDateLabelEn : e.raceDateLabel) : '') + '</span><br>'
     + '<span style="font-size:14.5px">' + (en ? 'Commentary in production — see the data page first; the commentary is published before race day.' : '點評製作中 — 先看數據頁，點評賽前刊出。') + '</span><br>'
     + '<span class="go">' + (en ? 'See the data page →' : '看數據頁 →') + '</span></a>';
 }
@@ -82,13 +87,13 @@ function buildArticle(e, lang) {
     : '';
   const dataBox = e.dataPage
     ? '<div class="panel" style="margin-top:6px"><p style="font-size:var(--fs-3);margin:0">' + (en
-      ? 'This commentary is based on race data compiled by ALLEZ: <a href="' + esc(e.dataPage) + '" style="color:var(--brand-text);font-weight:800">' + esc(e.dataPageLabel || e.raceName + ' data page') + ' →</a>'
-      : '這篇點評建基於 ALLEZ 整理的賽事數據：<a href="' + esc(e.dataPage) + '" style="color:var(--brand-text);font-weight:800">' + esc(e.dataPageLabel || e.raceName + ' 數據頁') + ' →</a>') + '</p></div>'
+      ? 'This commentary is based on race data compiled by ALLEZ: <a href="' + esc(e.dataPage) + '" style="color:var(--brand-text);font-weight:800">' + esc(e.dataPageLabelEn || raceNameOf(e, lang) + ' data page') + ' →</a>'
+      : '這篇點評建基於 ALLEZ 整理的賽事數據：<a href="' + esc(e.dataPage) + '" style="color:var(--brand-text);font-weight:800">' + esc(e.dataPageLabel || raceNameOf(e, lang) + ' 數據頁') + ' →</a>') + '</p></div>'
     : '';
   const body = `
   <section class="sec" style="margin-top:26px">
     <p style="margin-bottom:10px"><a href="/column" style="color:var(--dim);font-size:13.5px;text-decoration:none">← ${en ? 'Column' : '專欄'}</a></p>
-    <div class="sec-head"><h2>${esc(e.raceName)} ${en ? '— form commentary' : '形勢點評'}</h2><span class="line"></span></div>
+    <div class="sec-head"><h2>${esc(raceNameOf(e, lang))} ${en ? '— form commentary' : '形勢點評'}</h2><span class="line"></span></div>
     <p class="sec-sub">${en ? 'Guest: ' : '嘉賓：'}${bylineName}${g.role ? ' · ' + esc(g.role) : ''}${e.publishedDate ? ' · ' + fmtDate(e.publishedDate, lang) + (en ? ' published' : ' 刊出') : ''}</p>
     ${en ? '<p class="p-note" style="margin-bottom:12px">Guest commentary is written in Chinese.</p>' : ''}
     ${quote}
@@ -97,7 +102,7 @@ function buildArticle(e, lang) {
     </div>
     ${dataBox}
   </section>`;
-  return shell.page({ title: 'ALLEZ — ' + (e.raceName || '') + (en ? ' — form commentary' : ' 形勢點評'), page: 'column', active: 'column', lang: en ? 'en' : 'zh', body });
+  return shell.page({ title: 'ALLEZ — ' + (raceNameOf(e, en ? 'en' : 'zh') || '') + (en ? ' — form commentary' : ' 形勢點評'), page: 'column', active: 'column', lang: en ? 'en' : 'zh', body });
 }
 
 function article(slug, lang) {

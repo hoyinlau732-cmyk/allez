@@ -205,8 +205,6 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
             <div class="fitem"><label>性別（選填）</label><select id="p-gender"><option value="">不便透露</option><option value="female">女</option><option value="male">男</option></select></div>
             <div class="fitem"><label>想參加的月份（選填）</label><input id="p-months" placeholder="例如：2027 年 1 至 3 月"></div>
             <div class="fitem"><label>目標賽事（選填）</label><input id="p-target" placeholder="例如：渣打馬拉松 2027"></div>
-            <div class="fitem"><label>鞋碼（選填）</label><input id="p-shoe" placeholder="例如：US 9／UK 8／27cm"></div>
-            <div class="fitem"><label>飲食／恢復習慣（選填）</label><input id="p-diet" placeholder="例如：食齋／賽後鍾意拉筋按摩"></div>
           </div>
           <div class="fitem" style="margin-top:10px"><label>想不想我們幫你找教練／跑班？（選填）</label>
             <div class="chips" style="margin-top:4px"><button type="button" class="chip" id="p-coach-yes">想</button><button type="button" class="chip" id="p-coach-no">不用</button></div>

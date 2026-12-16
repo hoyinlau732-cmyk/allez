@@ -55,11 +55,11 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
       <div class="howcard"><h3>精準參賽者</h3><p>按年齡、資格、PB 與預算配對，不亂推。</p></div>
       <div class="howcard"><h3>截止倒數與重點曝光</h3><p>你的比賽會在日曆、截止倒數與個人篩選推薦介面讓跑手看到，不用自己逐個渠道宣傳。</p></div>
       <div class="howcard"><h3>真人參賽後感</h3><p>跑手賽後在賽事頁留下後感，口碑逐屆累積。</p></div>
-      <div class="howcard"><h3>合作查詢，一個聯絡點</h3><p>合作安排、名額商議與宣傳配合，經一個聯絡點對接；參賽者的報名、付款與行程，仍由主辦方與持牌旅行社直接處理。</p></div>
+      <div class="howcard"><h3>合作查詢，一個聯絡點</h3><p>合作安排與宣傳配合，經一個聯絡點對接；參賽者的報名、付款與行程，仍由主辦方與持牌旅行社直接處理。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
-      <p style="font-size:15px"><strong>合作核心 — 名額安排：</strong>我們會與主辦方爭取並商議預留一批參賽名額，由我們負責配對推介；正式報名、付款與出發前安排由主辦方與持牌旅行社直接處理，名額數目與一切安排以正式合作協議為準。</p>
-      <p style="font-size:15px;margin-top:10px"><strong>一站式 Package：</strong>比賽名額 ＋ 賽前訓練班（專業教練團隊帶操）＋ 酒店與行程。資源來自我們的合作伙伴 Sportiverse 運動旅遊平台，與持牌旅行社 Holication Travel Service Limited（牌照 354708），訂房與行程安排合規有保障。</p>
+      <p style="font-size:15px"><strong>我們今天實際提供的：</strong>經核實的賽事上架（連同最後核實日期）、報名截止倒數、按資格與 PB 的個人配對推介、標準版網上報名表格（試行中），以及賽後參賽者後感累積。我們不承諾預留名額；正式報名與付款，仍由主辦方或其指定渠道直接處理。</p>
+      <p style="font-size:15px;margin-top:10px"><strong>海外賽事套票：</strong>參賽名額 ＋ 酒店與行程，由持牌旅行社 Holication Travel Service Limited（牌照 354708）提供及售賣，訂房與行程安排合規有保障；賽前訓練班則由我們的訓練合作伙伴 Sportiverse 提供。</p>
       <p style="font-size:13.5px;color:var(--dim);margin-top:10px">適合哪些主辦方：海外賽事想吸引香港跑手 ・ 本地賽事想填滿冷門組別 ・ 新賽事想要第一批口碑。</p>
       <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn btn-red" href="https://wa.me/85267960300" target="_blank" rel="noopener">WhatsApp 談合作 ↗</a>

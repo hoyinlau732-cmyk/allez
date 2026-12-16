@@ -925,9 +925,15 @@ function fuzzyHit(text, q) {
   // New York). Subsequence matching stays for CJK names, where a
   // two-character query must find its race inside a longer name.
   if (/[a-z]/.test(n)) return false;
-  var i = 0;
-  for (var j = 0; j < t.length && i < n.length; j++) if (t[j] === n[i]) i++;
-  return i === n.length;
+  // CJK subsequence matches must stay compact: the matched characters
+  // may span at most twice the query length. An unbounded subsequence
+  // let "渣馬" match 渣打臺北公益馬拉松 (渣…馬 six characters apart),
+  // while the real 渣打香港馬拉松 keeps them four apart.
+  var i = 0, first = -1, last = -1;
+  for (var j = 0; j < t.length && i < n.length; j++) {
+    if (t[j] === n[i]) { if (first < 0) first = j; last = j; i++; }
+  }
+  return i === n.length && (last - first) <= n.length * 2;
 }
 function fuzzyRace(r, q) {
   return fuzzyHit((r.nameZh || '') + ' ' + (r.nameEn || ''), q)
@@ -1666,6 +1672,9 @@ function calcRun() {
   else { goal = rd('calc-t-h') * 3600 + rd('calc-t-m') * 60 + rd('calc-t-s'); goalName = '你的自訂目標'; }
   out.style.display = 'block';
   if (!pb || !goal) { out.textContent = '輸入你的 PB 時間（與目標時間）才能計算。'; return; }
+  var crng = CALC_RANGE[dist];
+  if (crng && (pb < crng[0] || pb > crng[1])) { out.textContent = '輸入的 PB 時間似乎不合常理，請確認輸入。'; return; }
+  if (target === 'custom' && crng && (goal < crng[0] || goal > crng[1])) { out.textContent = '輸入的目標時間似乎不合常理，請確認輸入。'; return; }
   var km = CALC_KM[dist];
   var distName = dist === 'marathon' ? '全馬' : (dist === 'half' ? '半馬' : '10K');
   var head = goalName + '（' + distName + '・' + (sex === 'male' ? '男子' : '女子') + '）：' + fmtTime(goal) + '，即是平均 ' + fmtPace(goal / km) + '。';
@@ -1748,13 +1757,23 @@ function hxRenderStd() {
     body.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (EN ? 'No verified official standard is available for this group yet.' : '此組別暫時未有已核實的官方標準。') + '</p>';
     return;
   }
+  var n = d[11] || 0;
   var rows = '';
   rows += '<tr><td style="font-weight:700">' + (EN ? 'Total time' : '總時間') + '</td><td class="rk-res fd">' + fmtTime(d[0]) + '</td></tr>';
   rows += '<tr><td>' + (EN ? 'Running total (8 x 1 km)' : '跑步總時間（8 × 1 公里）') + '</td><td class="fd">' + fmtTime(d[1]) + '</td></tr>';
   rows += '<tr><td>' + (EN ? 'Average per run' : '每圈平均') + '</td><td class="fd">' + fmtTime(d[1] / 8) + '</td></tr>';
-  rows += '<tr><td>' + (EN ? 'Roxzone time' : '轉換區時間') + '</td><td class="fd">' + fmtTime(d[2]) + '</td></tr>';
-  for (var i = 0; i < 8; i++) rows += '<tr><td>' + hxStLbl(i) + '</td><td class="fd">' + fmtTime(d[3 + i]) + '</td></tr>';
-  body.innerHTML = '<div class="rk-tablewrap"><table class="rk"><tbody>' + rows + '</tbody></table></div>';
+  // A standard resting on a single sample race is one race's podium,
+  // not a standard: its station splits (and Roxzone) are suppressed —
+  // only the total and running total are shown, with the sample stated.
+  if (n !== 1) {
+    rows += '<tr><td>' + (EN ? 'Roxzone time' : '轉換區時間') + '</td><td class="fd">' + fmtTime(d[2]) + '</td></tr>';
+    for (var i = 0; i < 8; i++) rows += '<tr><td>' + hxStLbl(i) + '</td><td class="fd">' + fmtTime(d[3 + i]) + '</td></tr>';
+  }
+  var note = n === 1
+    ? (EN ? 'Sample: 1 race only — station standards are not shown for a single-race sample. Source: official HYROX results.' : '樣本只有 1 場賽事 — 單場樣本不列分站標準。來源：HYROX 官方賽果。')
+    : (EN ? 'Standard: median of the 3rd-place finishers across ' + n + ' sample races. Source: official HYROX results.' : '標準為 ' + n + ' 場樣本賽事季軍成績的中位數。來源：HYROX 官方賽果。');
+  body.innerHTML = '<div class="rk-tablewrap"><table class="rk"><tbody>' + rows + '</tbody></table></div>'
+    + '<p style="margin-top:6px;font-size:12.5px;color:var(--dim)">' + note + '</p>';
 }
 function hxReadHMS(p) {
   function rd(x) { var v = parseInt(document.getElementById(p + x).value || '0', 10); return isNaN(v) ? 0 : v; }
@@ -1771,6 +1790,7 @@ function hxGapRun() {
   if (!d) { out.textContent = EN ? 'No verified official standard is available for this group yet.' : '此組別暫時未有已核實的官方標準。'; return; }
   var mine = hxReadHMS('hx-my');
   if (!mine) { out.textContent = EN ? 'Enter your total time first.' : '請先輸入你的總時間。'; return; }
+  if (mine < 2400 || mine > 14400) { out.textContent = EN ? 'That total time looks implausible — please check it.' : '這個總時間似乎不合常理，請確認輸入。'; return; }
   var rows = '';
   var losses = [];
   rows += '<tr><td style="font-weight:700">' + (EN ? 'Total time' : '總時間') + '</td><td class="fd">' + fmtTime(mine) + '</td><td class="fd">' + fmtTime(d[0]) + '</td><td class="rk-res fd">' + hxGapTxt(mine - d[0]) + '</td></tr>';
@@ -1780,7 +1800,8 @@ function hxGapRun() {
     losses.push([myRun - d[1], EN ? 'Running' : '跑步']);
   }
   var anySplit = myRun > 0;
-  for (var i = 0; i < 8; i++) {
+  var singleSample = (d[11] || 0) === 1;
+  for (var i = 0; i < 8 && !singleSample; i++) {
     var v = hxReadMS('hx-my-st' + i);
     if (v > 0) {
       anySplit = true;
@@ -1805,6 +1826,11 @@ function hxGapRun() {
   } else if (!anySplit) {
     html += '<p style="margin-top:6px;font-size:13.5px;color:var(--dim)">' + (EN ? 'Add your split times to see the gap segment by segment.' : '填入分站時間，可逐站計算差距。') + '</p>';
   }
+  if (singleSample) {
+    html += '<p style="margin-top:6px;font-size:12.5px;color:var(--dim)">' + (EN ? 'The standard for this group rests on a single sample race — station-by-station standards are not shown.' : '此組別標準只來自一場樣本賽事 — 不列分站標準。') + '</p>';
+  } else if ((d[11] || 0) > 1) {
+    html += '<p style="margin-top:6px;font-size:12.5px;color:var(--dim)">' + (EN ? 'Standard sample: ' + d[11] + ' races.' : '標準樣本：' + d[11] + ' 場賽事。') + '</p>';
+  }
   out.innerHTML = html;
 }
 function hxChipToggle(i, btn) {
@@ -1827,7 +1853,9 @@ function hxPredRun() {
   var age = document.getElementById('hx-p-age').value;
   var dist = parseInt(document.getElementById('hx-p-dist').value, 10);
   var t = hxReadHMS('hx-p-t');
-  if (!t || t < 600 || t > 10800) { out.textContent = EN ? 'Enter your 5K or 10K time.' : '請輸入你的 5 公里或 10 公里時間。'; return; }
+  if (!t) { out.textContent = EN ? 'Enter your 5K or 10K time.' : '請輸入你的 5 公里或 10 公里時間。'; return; }
+  var tRng = dist === 10000 ? [1500, 9000] : [720, 4500];
+  if (t < tRng[0] || t > tRng[1]) { out.textContent = EN ? 'That time looks implausible — please check it.' : '這個時間似乎不合常理，請確認輸入。'; return; }
   var cal = HYROX_CAL[div + '|' + sex];
   var t10 = dist === 10000 ? t : t * Math.pow(2, 1.06);
   var vRun1 = 0.98 * (10000 / t10);
@@ -1884,6 +1912,12 @@ var PRED_WA = {
   female: { e400: [0.33498, 110], e800: [0.068807, 250], e1500: [0.0134, 540], e5000: [0.00080799, 2100], e10000: [0.0001712, 4500], ehm: [0.0000259627, 10797.3], emar: [0.00000538981, 23399.7] }
 };
 var PRED_WX = null;
+// Plausibility ranges (seconds) for race-result inputs — outside these,
+// the input is almost certainly a typo, and any "prediction" or
+// "standard met" verdict would be nonsense.
+var PRED_RANGE = { e400: [40, 180], e800: [100, 360], e1500: [200, 900], e5000: [720, 4500], e10000: [1500, 9000], ehm: [3000, 14400], emar: [6600, 28800] };
+function predPlausible(k, t) { var r = PRED_RANGE[k]; return !r || (t >= r[0] && t <= r[1]); }
+var CALC_RANGE = { marathon: [6600, 28800], half: [3000, 14400], '10k': [1500, 9000] };
 var PRED_LAST = null;
 function predEv(k) { for (var i = 0; i < PRED_EVENTS.length; i++) if (PRED_EVENTS[i].k === k) return PRED_EVENTS[i]; return null; }
 function predEvName(ev) { return EN ? ev.en : ev.zh; }
@@ -2015,6 +2049,9 @@ function predRunA() {
     var k2 = document.getElementById('pred-ev2').value;
     var t2 = predReadTime('pred-t2');
     if (t2 > 0 && k2 !== k1) inputs.push({ k: k2, t: t2 });
+  }
+  for (var ci = 0; ci < inputs.length; ci++) {
+    if (!predPlausible(inputs[ci].k, inputs[ci].t)) { predFail('這個成績時間似乎不合常理，請確認輸入。'); return; }
   }
   PRED_LAST = 'A';
   predRender(sex, inputs, null, null, 1, false);
@@ -2749,8 +2786,6 @@ function profilePayload(p) {
     goal: p.goal || '',
     budget: p.budget || '',
     months: p.months || '',
-    shoeSize: p.shoe || '',
-    diet: p.diet || '',
     target: p.target || ''
   };
 }
@@ -2832,8 +2867,6 @@ function fillProfileForm(p) {
   var pg = document.getElementById('p-gender'); if (pg) pg.value = p.gender || '';
   var pm = document.getElementById('p-months'); if (pm) pm.value = p.months || '';
   document.getElementById('p-target').value = p.target || '';
-  document.getElementById('p-shoe').value = p.shoe || '';
-  document.getElementById('p-diet').value = p.diet || '';
   P_COACH = p.coach || '';
   var ca = document.getElementById('p-coach-area'); if (ca) ca.value = p.coachArea || '';
   var cg = document.getElementById('p-coach-goal'); if (cg) cg.value = p.coachGoal || '';
@@ -3212,7 +3245,7 @@ function init(data) {
   if (document.getElementById('profile-panel')) {
   document.getElementById('p-exp-pb').addEventListener('click', function () { markProfileStarted(); setExpMode('pb'); });
   document.getElementById('p-exp-new').addEventListener('click', function () { markProfileStarted(); setExpMode('new'); });
-  ['p-sport', 'p-budget', 'p-level', 'p-goalexp', 'p-region', 'p-target', 'p-shoe', 'p-diet', 'p-age', 'p-gender', 'p-months'].forEach(function (id) {
+  ['p-sport', 'p-budget', 'p-level', 'p-goalexp', 'p-region', 'p-target', 'p-age', 'p-gender', 'p-months'].forEach(function (id) {
     var el = document.getElementById(id);
     el.addEventListener('focus', markProfileStarted);
     el.addEventListener('input', markProfileStarted);
@@ -3241,8 +3274,6 @@ function init(data) {
       budget: document.getElementById('p-budget').value.trim(),
       region: document.getElementById('p-region').value,
       target: document.getElementById('p-target').value.trim(),
-      shoe: document.getElementById('p-shoe').value.trim(),
-      diet: document.getElementById('p-diet').value.trim(),
       age: (document.getElementById('p-age') ? document.getElementById('p-age').value : (prev.age || '')),
       gender: (document.getElementById('p-gender') ? document.getElementById('p-gender').value : (prev.gender || '')),
       months: (document.getElementById('p-months') ? document.getElementById('p-months').value.trim() : (prev.months || '')),
@@ -3278,8 +3309,6 @@ function init(data) {
     var pa2 = document.getElementById('p-age'); if (pa2) pa2.value = '';
     var pg2 = document.getElementById('p-gender'); if (pg2) pg2.value = '';
     var pm2 = document.getElementById('p-months'); if (pm2) pm2.value = '';
-    document.getElementById('p-shoe').value = '';
-    document.getElementById('p-diet').value = '';
     P_COACH = '';
     var ca3 = document.getElementById('p-coach-area'); if (ca3) ca3.value = '';
     var cg3 = document.getElementById('p-coach-goal'); if (cg3) cg3.value = '';
@@ -3694,7 +3723,7 @@ function calcPanel(lang) {
 // 「差幾多」calculator panel — shared by /rankings and the /schkm hub
 // (single source; calcRun() + wiring live in the client script above).
 const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>差多少才能入榜？</strong> 輸入 PB、選目標，即刻計算。</p>
+      <p style="font-size:15px"><strong>差多少才能達標？</strong> 輸入 PB、選目標，即刻計算。</p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>距離</label><select id="calc-dist"><option value="marathon">全馬</option><option value="half">半馬</option><option value="10k">10K</option></select></div>
         <div class="fitem"><label>組別</label><select id="calc-sex"><option value="male">男子</option><option value="female">女子</option></select></div>
@@ -4237,6 +4266,9 @@ const EN_SUBS = [
   ["先輸入你的成績時間。", "Enter your race time first."],
   ["兩項測試的數字似乎不合常理，請確認輸入的是全力測試距離。", "Those test numbers look implausible — check that you entered all-out test distances."],
   ["12 分鐘測試距離似乎不合常理，請確認輸入。", "That 12-minute distance looks implausible — please check it."],
+  ["這個成績時間似乎不合常理，請確認輸入。", "That result time looks implausible — please check it."],
+  ["輸入的 PB 時間似乎不合常理，請確認輸入。", "That PB looks implausible — please check it."],
+  ["輸入的目標時間似乎不合常理，請確認輸入。", "That target time looks implausible — please check it."],
   ["只填 3 分鐘測試未能計算 — 請同時填上 12 分鐘測試的距離。", "The 3-minute test alone is not enough — please also enter your 12-minute test distance."],
   ["請填組數（至少 3 組）、每組距離與平均時間。", "Enter reps (at least 3), distance per rep and average rep time."],
   ["請輸入至少 15 分鐘的節奏跑距離與時間。", "Enter a threshold run of at least 15 minutes (distance and time)."],

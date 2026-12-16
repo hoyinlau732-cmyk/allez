@@ -55,7 +55,7 @@ const PILOT = {
   eventName: '茶跑', eventNameEn: 'Tea Run',
   organiser: 'Sportiverse', organiserEn: 'Sportiverse',
   dateLabel: '2027 年 1 月 23 日', dateLabelEn: '23 Jan 2027',
-  enabled: true, unlisted: true, memberGate: false, mergeContact: false,
+  enabled: true, unlisted: true, memberGate: false, mergeContact: true,
   categories: [],
   fields: { roster: false, experience: false, size: false, emergency: false, emergencyRequired: false, paymentProof: false, paymentProofRequired: false, customQuestions: [] },
   payment: { mode: 'confirm', text: '', textEn: '' },
@@ -77,6 +77,16 @@ function init(deps) {
   if (!subsStore.totals || typeof subsStore.totals !== 'object') subsStore.totals = {};
   if (!configsStore.configs.some(c => c.key === PILOT.key)) {
     configsStore.configs.push(JSON.parse(JSON.stringify(PILOT)));
+    saveSoon('configs');
+  }
+  // The tea run is a solo fun run: the participant IS the contact. Older
+  // stored configs seeded it with a separate contact-name field (and the
+  // generic team wording); merge the contact into the participant on
+  // every boot — all other fields, including the organiser token, are
+  // preserved untouched.
+  const pilotCfg = configsStore.configs.find(c => c.key === PILOT.key);
+  if (pilotCfg && pilotCfg.mergeContact !== true) {
+    pilotCfg.mergeContact = true;
     saveSoon('configs');
   }
   cleanup();
@@ -116,6 +126,7 @@ function cleanConfig(input, existing) {
   if (input.unlisted !== undefined) c.unlisted = !!input.unlisted;
   if (input.memberGate !== undefined) c.memberGate = !!input.memberGate;
   if (input.mergeContact !== undefined) c.mergeContact = !!input.mergeContact;
+  if (input.teamEvent !== undefined) c.teamEvent = !!input.teamEvent;
   if (Array.isArray(input.categories)) c.categories = input.categories.map(x => s(x, 40)).filter(Boolean).slice(0, 30);
   if (input.fields && typeof input.fields === 'object') {
     const f = input.fields;
@@ -140,12 +151,15 @@ function cleanConfig(input, existing) {
 // ---------- field schema (drives rendering, cleaning and the CSV) ----------
 function fieldDefs(cfg) {
   const f = cfg.fields || {};
-  const defs = [{ k: 'entrant_name', type: 'text', max: 60, req: true, zh: '參加者姓名／球隊名稱', en: 'Participant name / Team name' }];
+  // Team wording (球隊名稱 / 隊數) only appears for team events; a solo
+  // event like a fun run asks for the participant's own name and count.
+  const team = !!cfg.teamEvent;
+  const defs = [{ k: 'entrant_name', type: 'text', max: 60, req: true, zh: team ? '參加者姓名／球隊名稱' : '參加者姓名', en: team ? 'Participant name / Team name' : 'Participant name' }];
   if (!cfg.mergeContact) defs.push({ k: 'contact_name', type: 'text', max: 60, req: true, zh: '聯絡人姓名', en: 'Contact name' });
   defs.push({ k: 'phone', type: 'tel', req: true, zh: '聯絡電話（WhatsApp）', en: 'Phone (WhatsApp)' });
   defs.push({ k: 'email', type: 'email', req: true, zh: '電郵', en: 'Email' });
   if ((cfg.categories || []).length) defs.push({ k: 'category', type: 'select', req: true, options: cfg.categories, zh: '組別', en: 'Category' });
-  defs.push({ k: 'quantity', type: 'number', req: true, zh: '人數／隊數', en: 'Participants / Teams' });
+  defs.push({ k: 'quantity', type: 'number', req: true, zh: team ? '人數／隊數' : '人數', en: team ? 'Participants / Teams' : 'Participants' });
   if (f.roster) defs.push({ k: 'roster', type: 'textarea', max: 2000, req: false, roster: true, zh: '全隊名單', en: 'Team roster' });
   if (f.size) defs.push({ k: 'size', type: 'select', req: false, options: ['S', 'M', 'L', 'XL'], zh: '衣服尺碼', en: 'T-shirt size' });
   if (f.emergency) {

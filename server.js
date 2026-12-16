@@ -81,9 +81,9 @@ const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'qualifyNote', 'tbcKind', 'keyRace'];
 function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
-const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES }));
+const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
 const RACES_ETAG = etagFor(RACES_JSON);
-const DATA_SLIM = Object.assign({}, DATA, { races: PUBLIC_RACES.map(slimRace) });
+const DATA_SLIM = Object.assign({}, DATA, { races: PUBLIC_RACES.map(slimRace), count: PUBLIC_RACES.length });
 const RACES_SLIM_JSON = JSON.stringify(DATA_SLIM);
 const RACES_SLIM_ETAG = etagFor(RACES_SLIM_JSON);
 const RANKINGS_JSON = JSON.stringify(RANKINGS);
@@ -1116,6 +1116,20 @@ const entryMod = require('./entry');
 entryMod.init({ storeFile, storeDir: STORE_DIR, bump, sessionUser, isEn, adminToken: ADMIN_TOKEN, commentBlocked, stripUrls });
 
 const server = http.createServer(async (req, res) => {
+  // HEAD must mirror GET (same status and headers, no body). Page and
+  // API routes only match on GET, so normalise the method here and
+  // swallow the body at res.end instead of duplicating every route.
+  if (req.method === 'HEAD') {
+    req.method = 'GET';
+    const origEnd = res.end.bind(res);
+    res.end = function (chunk, enc, cb) {
+      if (chunk && !res.hasHeader('Content-Length')) {
+        try { res.setHeader('Content-Length', Buffer.byteLength(chunk)); } catch (e) {}
+      }
+      const callback = typeof enc === 'function' ? enc : cb;
+      return origEnd(undefined, undefined, callback);
+    };
+  }
   const url = new URL(req.url, 'http://localhost');
   // Language: ?lang= wins, then the allez_lang cookie, default zh.
   let reqLangVal = 'zh';
@@ -1135,9 +1149,17 @@ const server = http.createServer(async (req, res) => {
     const msg = code === 404
       ? (en ? 'This page does not exist, or the race has been moved.' : '這一頁不存在，或者賽事已經搬移。')
       : (en ? 'Something went wrong on our side — please try again in a moment.' : '我們這邊出了問題 — 請稍後再試。');
+    const navBar = '<div style="max-width:1060px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px">'
+      + '<a href="/" style="font-size:22px;font-weight:900;letter-spacing:1px;color:inherit;text-decoration:none">ALLEZ<span style="color:#d92323">.</span></a>'
+      + '<span style="font-size:11px;font-weight:700;color:#b01e1e;border:1px solid #d92323;border-radius:20px;padding:2px 9px">Beta</span>'
+      + '<span style="flex:1"></span>'
+      + '<a href="/races" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + (en ? 'Races' : '賽事') + '</a>'
+      + '<a href="/calendar" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + (en ? 'Calendar' : '日曆') + '</a>'
+      + '<a href="/" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + (en ? 'Home' : '主頁') + '</a></div>';
     return '<!DOCTYPE html><html lang="' + (en ? 'en' : 'zh-Hant') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALLEZ — ' + code + '</title></head>'
       + '<body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,\'PingFang HK\',\'Microsoft JhengHei\',sans-serif;background:#f2f4f0;color:#1c1e1a">'
-      + '<div style="max-width:640px;margin:0 auto;padding:64px 20px;text-align:center">'
+      + navBar
+      + '<div style="max-width:640px;margin:0 auto;padding:48px 20px 64px;text-align:center">'
       + '<div style="font-size:34px;font-weight:900;letter-spacing:1px">ALLEZ<span style="color:#d92323">.</span></div>'
       + '<div style="font-size:52px;font-weight:900;margin-top:26px">' + code + '</div>'
       + '<p style="font-size:15px;color:#555;margin-top:10px">' + msg + '</p>'
@@ -1148,7 +1170,14 @@ const server = http.createServer(async (req, res) => {
     const en = lang === 'en';
     return '<!DOCTYPE html><html lang="' + (en ? 'en' : 'zh-Hant') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALLEZ — ' + (en ? 'Race no longer listed' : '賽事已下架') + '</title></head>'
       + '<body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,\'PingFang HK\',\'Microsoft JhengHei\',sans-serif;background:#f2f4f0;color:#1c1e1a">'
-      + '<div style="max-width:640px;margin:0 auto;padding:64px 20px;text-align:center">'
+      + '<div style="max-width:1060px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px">'
+      + '<a href="/" style="font-size:22px;font-weight:900;letter-spacing:1px;color:inherit;text-decoration:none">ALLEZ<span style="color:#d92323">.</span></a>'
+      + '<span style="font-size:11px;font-weight:700;color:#b01e1e;border:1px solid #d92323;border-radius:20px;padding:2px 9px">Beta</span>'
+      + '<span style="flex:1"></span>'
+      + '<a href="/races" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + (en ? 'Races' : '賽事') + '</a>'
+      + '<a href="/calendar" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + (en ? 'Calendar' : '日曆') + '</a>'
+      + '<a href="/" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + (en ? 'Home' : '主頁') + '</a></div>'
+      + '<div style="max-width:640px;margin:0 auto;padding:48px 20px 64px;text-align:center">'
       + '<div style="font-size:34px;font-weight:900;letter-spacing:1px">ALLEZ<span style="color:#d92323">.</span></div>'
       + '<p style="font-size:15px;color:#555;margin-top:26px">' + (en ? 'This race is no longer listed on ALLEZ. The catalogue now focuses on running, athletics, trail running and triathlon.' : '這場賽事已不在 ALLEZ 的收錄範圍。本站現時集中收錄跑步、田徑、越野跑與三項鐵人賽事。') + '</p>'
       + '<p style="margin-top:24px"><a href="/races" style="display:inline-block;background:#d92323;color:#fff;text-decoration:none;font-weight:700;padding:11px 26px;border-radius:8px">' + (en ? 'Browse the race catalogue' : '瀏覽賽事目錄') + '</a></p>'

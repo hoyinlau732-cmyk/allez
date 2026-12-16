@@ -178,6 +178,16 @@ const EN_FACTS = `
     <p style="margin:0"><strong>On this page:</strong> Challenge Group gap calculator, course analysis and runner reviews (reviews in Chinese)</p>
   </div>`;
 const SCHKM_EN_SUBS = [
+  ['西九龍公路：深水埗 → 美孚', 'West Kowloon Highway: Sham Shui Po → Mei Foo'],
+  ['沿西九龍公路向青沙公路方向推進的高架路段，仍屬前段熱身距離，按節奏跑即可。', 'An elevated stretch along the West Kowloon Highway towards the Tsing Sha Highway — still early-race distance; hold your rhythm.'],
+  ['青沙公路（青衣東）', 'Tsing Sha Highway (Tsing Yi East)'],
+  ['青衣東的一小段青沙公路，隨即進入南灣隧道。', 'A short stretch of the Tsing Sha Highway on Tsing Yi East, just before the Nam Wan Tunnel.'],
+  ['青沙公路回程 → 青朗公路入口', 'Tsing Sha Highway (return) → Tsing Long Highway entrance'],
+  ['折返後離開青衣、前往汀九橋之前的一段。', 'After the turnaround, the stretch leaving Tsing Yi towards the Ting Kau Bridge.'],
+  ['長青公路（青衣東南）', 'Cheung Ching Highway (Tsing Yi South-East)'],
+  ['離開汀九橋後沿長青公路跑，隨即進入長青隧道。', 'Along the Cheung Ching Highway after the Ting Kau Bridge, just before the Cheung Tsing Tunnel.'],
+  ['西隧收費廣場／入口', 'Western Harbour Crossing toll plaza / entrance'],
+  ['進入西區海底隧道之前的收費廣場與引道，入隧道後開始落斜。', 'The toll plaza and approach road before the Western Harbour Crossing; the descent starts inside the tunnel.'],
   ['<h2>渣打香港馬拉松 2027</h2>', '<h2>Standard Chartered Hong Kong Marathon 2027</h2>'],
   ['<strong>非官方資訊頁：</strong>', '<strong>Unofficial information page:</strong>'],
   ['這一頁是 ALLEZ 自行整理的資訊頁，與主辦單位（', 'This page is compiled by ALLEZ and is not affiliated with the organiser ('],

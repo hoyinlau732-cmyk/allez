@@ -748,6 +748,17 @@
    "maxGradientPct": 0.6
   },
   {
+   "name": "西九龍公路：深水埗 → 美孚",
+   "kmFrom": 6.3,
+   "kmTo": 8.7,
+   "kind": "road",
+   "note": "沿西九龍公路向青沙公路方向推進的高架路段，仍屬前段熱身距離，按節奏跑即可。",
+   "approx": true,
+   "elevationChangeM": 3,
+   "avgGradientPct": 0.1,
+   "maxGradientPct": 0.7
+  },
+  {
    "name": "昂船洲大橋及引道",
    "kmFrom": 8.7,
    "kmTo": 11.5,
@@ -757,6 +768,17 @@
    "elevationChangeM": null,
    "avgGradientPct": null,
    "maxGradientPct": null
+  },
+  {
+   "name": "青沙公路（青衣東）",
+   "kmFrom": 11.5,
+   "kmTo": 12.1,
+   "kind": "road",
+   "note": "青衣東的一小段青沙公路，隨即進入南灣隧道。",
+   "approx": true,
+   "elevationChangeM": 13,
+   "avgGradientPct": 2.2,
+   "maxGradientPct": 2.3
   },
   {
    "name": "南灣隧道",
@@ -781,6 +803,17 @@
    "maxGradientPct": 6
   },
   {
+   "name": "青沙公路回程 → 青朗公路入口",
+   "kmFrom": 16.3,
+   "kmTo": 18,
+   "kind": "road",
+   "note": "折返後離開青衣、前往汀九橋之前的一段。",
+   "approx": true,
+   "elevationChangeM": -55,
+   "avgGradientPct": -3.2,
+   "maxGradientPct": 7
+  },
+  {
    "name": "汀九橋來回・汀九折返",
    "kmFrom": 18,
    "kmTo": 23,
@@ -790,6 +823,17 @@
    "elevationChangeM": null,
    "avgGradientPct": null,
    "maxGradientPct": null
+  },
+  {
+   "name": "長青公路（青衣東南）",
+   "kmFrom": 23,
+   "kmTo": 24.6,
+   "kind": "road",
+   "note": "離開汀九橋後沿長青公路跑，隨即進入長青隧道。",
+   "approx": true,
+   "elevationChangeM": -3,
+   "avgGradientPct": -0.2,
+   "maxGradientPct": 0.7
   },
   {
    "name": "長青隧道",
@@ -823,6 +867,17 @@
    "elevationChangeM": -5,
    "avgGradientPct": -0.2,
    "maxGradientPct": 1
+  },
+  {
+   "name": "西隧收費廣場／入口",
+   "kmFrom": 31.5,
+   "kmTo": 32.3,
+   "kind": "road",
+   "note": "進入西區海底隧道之前的收費廣場與引道，入隧道後開始落斜。",
+   "approx": true,
+   "elevationChangeM": -5,
+   "avgGradientPct": -0.6,
+   "maxGradientPct": 0.9
   },
   {
    "name": "西區海底隧道",
