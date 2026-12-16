@@ -73,8 +73,8 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .hero-nav a.hn-hot { background: var(--accent); border-color: var(--accent); color: #fff; }
   .hn-new { font-size: 11px; background: #fff; color: var(--accent); border-radius: 4px; padding: 1px 5px; margin-left: 4px; vertical-align: 2px; }
   /* ---------- hero doors ---------- */
-  .doors { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 26px; }
-  @media (min-width: 768px) { .doors { grid-template-columns: 1fr 1fr 1fr; } }
+  .doors { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 26px; }
+  @media (min-width: 768px) { .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .door { display: block; text-decoration: none; color: var(--on-ink); border: 1px solid rgba(127,127,127,.45); border-radius: var(--radius); padding: 16px 18px; background: rgba(127,127,127,.10); }
   .door:active { background: rgba(127,127,127,.22); }
   .door .dt { font-size: 19px; font-weight: 900; }
@@ -167,8 +167,9 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .sec-sub { color: var(--dim); font-size: var(--fs-2); margin-bottom: var(--sp-4); max-width: 720px; }
 
   /* ---------- race cards ---------- */
-  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  @media (min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  @media (min-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .grid > * { min-width: 0; }
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: var(--sp-5); display: flex; gap: var(--sp-4); }
   @media (min-width: 640px) { .card { padding: var(--sp-6); } }
   @media (min-width: 1024px) { .card:hover { box-shadow: var(--shadow-pop); } }
@@ -283,16 +284,16 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .slim h3 a { color: inherit; text-decoration: none; }
   .slim h3 a:hover { color: var(--brand-text); }
   .slim .badges { margin: var(--sp-2) 0 0; }
-  .s-facts { margin-top: var(--sp-2); display: flex; flex-direction: column; gap: 2px; }
-  .s-fact { font-size: var(--fs-2); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .s-facts { margin-top: var(--sp-2); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .s-fact { font-size: var(--fs-2); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .slim .card-actions { margin-top: auto; padding-top: var(--sp-3); }
   .grid.compact .slim h3 { min-height: 0; -webkit-line-clamp: 1; }
   .grid.compact .slim .s-fee { display: none; }
   .grid.compact .slim .card-actions { padding-top: var(--sp-2); }
 
   /* ---------- home type tiles + region entries ---------- */
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); }
-  @media (min-width: 768px) { .tiles { grid-template-columns: repeat(6, 1fr); } }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+  @media (min-width: 768px) { .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   .tile { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: var(--sp-4) var(--sp-2); text-align: center; text-decoration: none; color: var(--text); }
   .tile .tt { font-size: var(--fs-3); font-weight: 900; display: block; }
   .tile .ts { font-size: var(--fs-1); color: var(--dim); display: block; margin-top: 2px; }
@@ -316,8 +317,8 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
   .tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit; }
   .tab.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
-  .fgrid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  @media (min-width: 640px) { .fgrid { grid-template-columns: 1fr 1fr; } }
+  .fgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 640px) { .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .fitem label { display: block; font-size: 12.5px; font-weight: 800; color: var(--dim); margin-bottom: 4px; }
   .fitem .note { font-size: 12px; color: var(--dim); margin-top: 4px; }
   .answer { display: none; background: var(--surface-alt); border-radius: 10px; padding: 14px 16px; margin-top: 14px; font-size: 14px; }
@@ -330,8 +331,8 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .exp-toggle { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 
   /* ---------- how to enter ---------- */
-  .howgrid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  @media (min-width: 768px) { .howgrid { grid-template-columns: 1fr 1fr; } }
+  .howgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  @media (min-width: 768px) { .howgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .howcard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 18px 20px; }
   .howcard h3 { font-size: 16px; font-weight: 900; margin-bottom: 6px; }
   .howcard h3 .n { color: var(--accent); margin-right: 8px; }
@@ -460,7 +461,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cal-head { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
   .cal-head h3 { font-size: 19px; font-weight: 900; }
   .cal-nav { margin-left: auto; display: flex; gap: 8px; }
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
   .cal-wd { text-align: center; font-size: 12px; font-weight: 800; color: var(--dim); padding: 3px 0; }
   .cal-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; min-height: 64px; padding: 4px; text-align: left; font-family: inherit; cursor: pointer; display: block; width: 100%; color: var(--text); }
   .cal-cell.empty { background: transparent; border: none; cursor: default; min-height: 0; }
