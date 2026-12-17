@@ -65,6 +65,34 @@ ${SHELL.sitebar('', lang)}
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 一批 UTMB 及 IRONMAN 賽事：官方連結及報名狀態更正</div>
+        <div class="meta" style="white-space:normal">Tenerife Bluetrail、Desert Rats、Canyons 及 Grand Raid du Ventoux 四場 UTMB 系列賽事，早前均連結至另一場賽事（Zugspitz）的頁面；IRONMAN 德州、70.3 德州、70.3 華倫西亞、70.3 Venice-Jesolo、澎湖及 70.3 利馬六站則只連結至 IRONMAN Pro Series 賽程頁。我們已全部更正為各場的官方賽事頁，並按官方公布更新狀態：Ventoux、德州、華倫西亞及 Venice-Jesolo 名額已售罄；70.3 德州、Tenerife、Desert Rats 及 70.3 利馬現正接受報名（70.3 利馬個人組 US$500.50，已包處理費）。澎湖站早前寫成「一般報名已售罄」，官方並無此公布，我們已更正為接受報名。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 莫干山 by UTMB：報名方式更正</div>
+        <div class="meta" style="white-space:normal">莫干山 by UTMB 早前寫成先到先得。按主辦單位官方報名平台，2027 年屆別採抽籤制：2026 年 11 月 12 日至 12 月 20 日預報名並繳費，抽籤結果 12 月 30 日 10:00 公布，其後設補錄至 2027 年 3 月 15 日。我們已更正報名方式並補上各個日期。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — Canyons Endurance Runs：比賽日期更正</div>
+        <div class="meta" style="white-space:normal">Canyons Endurance Runs by UTMB 早前將比賽日期寫成 2027 年 4 月 22 日，並將 25K 列於 4 月 24 日。按官方報名頁，4 月 22 日只是賽事週末的開始，當日並無賽事；100M 及 25K 於 4 月 23 日舉行，100K 及 50K 於 4 月 24 日舉行。我們已更正日期，並補上網上報名截止時間（4 月 18 日 23:59 太平洋時間）。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — Mt.FUJI100：報名費更正</div>
+        <div class="meta" style="white-space:normal">Mt.FUJI100 早前寫成中籤者須另加 10% 手續費。按大會官方報名頁，各組別費用均已包稅，並無此項收費，我們已刪除，並補上官方公布的捐贈名額費用（FUJI100mi JPY 105,000／KAI70k JPY 81,000／ASUMI40k JPY 60,000）。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 漢堡馬拉松：報名費撤下</div>
+        <div class="meta" style="white-space:normal">漢堡馬拉松 2027 早前列出分級收費「最後一級 €135」，但此金額未能在主辦單位官方網站核實，我們已先行撤下，改為標明官方未有公布金額；賽事日期、售罄狀態及領取選手包安排則已按官方頁面核實補上。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 大蘇爾馬拉松及新加坡公開田徑錦標賽：報名方式更正</div>
+        <div class="meta" style="white-space:normal">大蘇爾馬拉松早前只寫成抽籤制，並附有未能核實的保證名額價格。按大會官方公布，全馬以抽籤為主（2026 年 8 月 19 日至 9 月 2 日，結果 9 月 8 日公布），另設先到先得的保證名額途徑，我們已更正為混合制、補上抽籤日期，並移除未核實的價格。新加坡公開田徑錦標賽早前誤用一般公開報名的說明；按新加坡田徑總會官方公布，此賽事不接受個人報名，只可由屬會／機構代表遞交並須達到參賽標準，我們已更正。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — TriHK 2027 賽季：日期說明更正</div>
+        <div class="meta" style="white-space:normal">「三項鐵人總會 2027 賽季」早前以 2027 年 3 月 1 日為日期，容易誤解為單一賽事。按鐵人會官方賽事列表，2027 年各站逐站公布及報名，並無 3 月 1 日的單一賽事（當日是其中一站顯示的報名日期）。我們已更正說明：此條目為整個賽季的總覽，各站日期以官方列表為準。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 17 日 — 莫干山 by UTMB：官方連結及名稱更正</div>
         <div class="meta" style="white-space:normal">莫干山 by UTMB（浙江德清）早前連結至另一場賽事（Zugspitz）的頁面，英文名稱亦誤加了重音符號，容易與西班牙加那利群島的 Mogán 混淆。我們已更正為賽事官方網站（mogan.utmb.world），名稱改用官方寫法「Mogan by UTMB」，並補上比賽地點（浙江德清 · 莫干山）。賽事地區一直正確列為中國。</div></div>
       </div></div>
@@ -288,6 +316,20 @@ ${SHELL.sitebar('', lang)}
   return html;
 }
 const TRUST_EN_SUBS = [
+  ['2026 年 12 月 17 日 — 一批 UTMB 及 IRONMAN 賽事：官方連結及報名狀態更正', '17 December 2026 — A batch of UTMB and IRONMAN races: official links and entry status corrected'],
+  ['Tenerife Bluetrail、Desert Rats、Canyons 及 Grand Raid du Ventoux 四場 UTMB 系列賽事，早前均連結至另一場賽事（Zugspitz）的頁面；IRONMAN 德州、70.3 德州、70.3 華倫西亞、70.3 Venice-Jesolo、澎湖及 70.3 利馬六站則只連結至 IRONMAN Pro Series 賽程頁。我們已全部更正為各場的官方賽事頁，並按官方公布更新狀態：Ventoux、德州、華倫西亞及 Venice-Jesolo 名額已售罄；70.3 德州、Tenerife、Desert Rats 及 70.3 利馬現正接受報名（70.3 利馬個人組 US$500.50，已包處理費）。澎湖站早前寫成「一般報名已售罄」，官方並無此公布，我們已更正為接受報名。', 'Four UTMB World Series races — Tenerife Bluetrail, Desert Rats, Canyons and Grand Raid du Ventoux — previously linked to another race\'s pages (Zugspitz), while six IRONMAN races (Texas, 70.3 Texas, 70.3 Valencia, 70.3 Venice-Jesolo, Penghu and 70.3 Peru) linked only to the IRONMAN Pro Series schedule. All now link to their own official race pages, with status updated from official announcements: Ventoux, Texas, Valencia and Venice-Jesolo are sold out; 70.3 Texas, Tenerife, Desert Rats and 70.3 Peru are open (70.3 Peru individual entry US$500.50 including processing fees). Penghu was previously described as sold out; no official announcement says so, and it is now shown as open for entry.'],
+  ['2026 年 12 月 17 日 — 莫干山 by UTMB：報名方式更正', '17 December 2026 — Mogan by UTMB: entry method corrected'],
+  ['莫干山 by UTMB 早前寫成先到先得。按主辦單位官方報名平台，2027 年屆別採抽籤制：2026 年 11 月 12 日至 12 月 20 日預報名並繳費，抽籤結果 12 月 30 日 10:00 公布，其後設補錄至 2027 年 3 月 15 日。我們已更正報名方式並補上各個日期。', 'Mogan by UTMB was previously described as first come, first served. The organiser\'s official entry platform shows the 2027 edition is a ballot: pre-registration with payment from 12 November to 20 December 2026, results published at 10:00 on 30 December, followed by a supplementary entry window to 15 March 2027. The entry method and dates have been corrected.'],
+  ['2026 年 12 月 17 日 — Canyons Endurance Runs：比賽日期更正', '17 December 2026 — Canyons Endurance Runs: race dates corrected'],
+  ['Canyons Endurance Runs by UTMB 早前將比賽日期寫成 2027 年 4 月 22 日，並將 25K 列於 4 月 24 日。按官方報名頁，4 月 22 日只是賽事週末的開始，當日並無賽事；100M 及 25K 於 4 月 23 日舉行，100K 及 50K 於 4 月 24 日舉行。我們已更正日期，並補上網上報名截止時間（4 月 18 日 23:59 太平洋時間）。', 'The Canyons Endurance Runs by UTMB previously showed a race date of 22 April 2027 and placed the 25K on 24 April. The official registration page shows 22 April is only the start of the event weekend, with no racing that day: the 100M and 25K run on 23 April and the 100K and 50K on 24 April. The dates have been corrected, and the online entry closing time (18 April, 23:59 Pacific Time) added.'],
+  ['2026 年 12 月 17 日 — Mt.FUJI100：報名費更正', '17 December 2026 — Mt.FUJI100: entry fee corrected'],
+  ['Mt.FUJI100 早前寫成中籤者須另加 10% 手續費。按大會官方報名頁，各組別費用均已包稅，並無此項收費，我們已刪除，並補上官方公布的捐贈名額費用（FUJI100mi JPY 105,000／KAI70k JPY 81,000／ASUMI40k JPY 60,000）。', 'Mt.FUJI100 previously stated that successful ballot entrants pay an additional 10% handling fee. The organiser\'s official entry page shows all fees are tax-included with no such charge; it has been removed, and the officially published donation entry fees have been added (FUJI100mi JPY 105,000 / KAI70k JPY 81,000 / ASUMI40k JPY 60,000).'],
+  ['2026 年 12 月 17 日 — 漢堡馬拉松：報名費撤下', '17 December 2026 — Hamburg Marathon: entry fee withdrawn'],
+  ['漢堡馬拉松 2027 早前列出分級收費「最後一級 €135」，但此金額未能在主辦單位官方網站核實，我們已先行撤下，改為標明官方未有公布金額；賽事日期、售罄狀態及領取選手包安排則已按官方頁面核實補上。', 'The Hamburg Marathon 2027 previously listed tiered pricing with a final tier of €135, but that figure could not be verified on the organiser\'s official website. It has been withdrawn and marked as not published by the organiser; the race date, sold-out status and race pack collection arrangements have been verified against the official pages and completed.'],
+  ['2026 年 12 月 17 日 — 大蘇爾馬拉松及新加坡公開田徑錦標賽：報名方式更正', '17 December 2026 — Big Sur Marathon and Singapore Open: entry methods corrected'],
+  ['大蘇爾馬拉松早前只寫成抽籤制，並附有未能核實的保證名額價格。按大會官方公布，全馬以抽籤為主（2026 年 8 月 19 日至 9 月 2 日，結果 9 月 8 日公布），另設先到先得的保證名額途徑，我們已更正為混合制、補上抽籤日期，並移除未核實的價格。新加坡公開田徑錦標賽早前誤用一般公開報名的說明；按新加坡田徑總會官方公布，此賽事不接受個人報名，只可由屬會／機構代表遞交並須達到參賽標準，我們已更正。', 'The Big Sur Marathon was previously described as ballot-only, with guaranteed-entry prices that could not be verified. The organiser\'s official pages show the marathon is led by a random drawing (19 August to 2 September 2026, results 8 September) alongside first-come-first-served guaranteed-entry paths; it is now shown as mixed entry with the drawing dates added and the unverified prices removed. The Singapore Open Track & Field Championships previously carried generic open-entry wording; Singapore Athletics states there are no individual entries — entries come only from club/institution representatives and are subject to entry standards. Corrected.'],
+  ['2026 年 12 月 17 日 — TriHK 2027 賽季：日期說明更正', '17 December 2026 — TriHK 2027 Season: date explanation corrected'],
+  ['「三項鐵人總會 2027 賽季」早前以 2027 年 3 月 1 日為日期，容易誤解為單一賽事。按鐵人會官方賽事列表，2027 年各站逐站公布及報名，並無 3 月 1 日的單一賽事（當日是其中一站顯示的報名日期）。我們已更正說明：此條目為整個賽季的總覽，各站日期以官方列表為準。', 'The TriHK 2027 Season entry previously carried the date 1 March 2027, which read as a single race. The TriHK official event list shows the 2027 stops are published and entered stop by stop, and there is no single race on 1 March (that date is a registration date shown for one stop). The entry now makes clear it is a season overview, with each stop\'s date as listed officially.'],
   ['2026 年 12 月 17 日 — 莫干山 by UTMB：官方連結及名稱更正', '17 December 2026 — Mogan by UTMB: official link and name corrected'],
   ['莫干山 by UTMB（浙江德清）早前連結至另一場賽事（Zugspitz）的頁面，英文名稱亦誤加了重音符號，容易與西班牙加那利群島的 Mogán 混淆。我們已更正為賽事官方網站（mogan.utmb.world），名稱改用官方寫法「Mogan by UTMB」，並補上比賽地點（浙江德清 · 莫干山）。賽事地區一直正確列為中國。', 'Mogan by UTMB (Deqing, Zhejiang) previously linked to another race (Zugspitz), and its English name carried a wrong accent that invited confusion with Mogán in Gran Canaria, Spain. It now links to the official race site (mogan.utmb.world), the name uses the official spelling “Mogan by UTMB”, and the venue (Moganshan, Deqing, Zhejiang) has been added. The region was, and remains, correctly listed as China.'],
   ['2026 年 12 月 17 日 — IRONMAN 70.3 蘇碧灣：比賽日期更正', '17 December 2026 — IRONMAN 70.3 Subic Bay: race date corrected'],
