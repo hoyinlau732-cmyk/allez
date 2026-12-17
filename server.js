@@ -1807,8 +1807,10 @@ async function deepseekOnce(messages, temperature, maxTokens, timeoutMs) {
 
 async function deepseek(messages, { temperature = 0.4, maxTokens = 3000, timeoutMs = 30000 } = {}) {
   if (!API_KEY) throw new Error('DEEPSEEK_API_KEY not set');
-  const first = await deepseekOnce(messages, temperature, maxTokens, timeoutMs);
-  if (first.content) return first.content;
+  let first = null, firstErr = null;
+  try { first = await deepseekOnce(messages, temperature, maxTokens, timeoutMs); }
+  catch (e) { firstErr = e; }
+  if (first && first.content) return first.content;
   // The model is a reasoning model: its hidden reasoning and the visible
   // answer share the max_tokens budget. On the long matching prompts
   // (/api/match, /api/recommend) the reasoning alone can consume the
@@ -1818,8 +1820,14 @@ async function deepseek(messages, { temperature = 0.4, maxTokens = 3000, timeout
   // 3,100–4,300+ tokens against a 4,500 budget). Retry ONCE with a much
   // larger budget; if it is still empty, fail loudly so the visitor gets
   // a retryable error instead of a blank box.
+  // The retry now also covers a FAILED first attempt (wave 5, 17 Dec):
+  // a slow upstream that hit the abort timeout used to surface as an
+  // instant HTTP 500 ("The operation was aborted due to timeout" —
+  // reproduced live on /api/match) with no second chance, which is what
+  // visitors saw as sporadic "connection errors" on 幫我選/問賽事.
   const retryTokens = Math.min(Math.max(maxTokens * 2, 12000), 16000);
-  console.error('deepseek: empty answer (finish_reason=' + first.finishReason + ', completion_tokens=' + first.completionTokens + '); retrying once with max_tokens=' + retryTokens);
+  if (firstErr) console.error('deepseek: first attempt failed (' + firstErr.message + '); retrying once with max_tokens=' + retryTokens);
+  else console.error('deepseek: empty answer (finish_reason=' + first.finishReason + ', completion_tokens=' + first.completionTokens + '); retrying once with max_tokens=' + retryTokens);
   const retry = await deepseekOnce(messages, temperature, retryTokens, Math.max(timeoutMs, 60000));
   if (retry.content) return retry.content;
   throw new Error('DeepSeek returned an empty answer');
