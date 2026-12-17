@@ -55,17 +55,17 @@ function privacy(lang) {
 function terms(lang) {
   const en = lang === 'en';
   const inner = en
-    ? '<p style="' + P + '"><strong>Effective date: 16 December 2026.</strong></p>'
+    ? '<p style="' + P + '"><strong>Effective date: 18 December 2026.</strong></p>'
       + '<p style="' + PM + '">Race information on this site is for reference only. Dates, fees, quotas and entry arrangements are subject to each organiser&rsquo;s official announcements, which prevail in case of any difference.</p>'
       + '<p style="' + PM + '">Entry is completed on the organiser&rsquo;s official channels. ALLEZ is not the organiser of the races listed here (except where a page states otherwise), and entry fees are never collected by ALLEZ.</p>'
       + '<p style="' + PM + '">Travel packages are provided and sold by the licensed travel agency Holication — see <a href="/packages" style="color:var(--accent);font-weight:700">overseas race packages</a>. Training classes are provided by Sportiverse — see the <a href="/running-class" style="color:var(--accent);font-weight:700">running class</a> page.</p>'
-      + '<p style="' + PM + '"><strong>Comments.</strong> Comments on this site are published immediately and do not need an account. Do not post personal attacks, profanity, advertising, links or anyone else&rsquo;s personal data; comments that break these rules will be removed.</p>'
+      + '<p style="' + PM + '"><strong>Runner reviews.</strong> Reviews on race pages are shared by participants: you need to sign in with a member account, and posting opens after race day. Reviews are published immediately once posted. Do not post personal attacks, profanity, advertising, links or anyone else&rsquo;s personal data; posts that break these rules will be removed.</p>'
       + '<p style="' + PM + '">Contact: ' + MAIL + ' or Instagram ' + IG + '.</p>'
-    : '<p style="' + P + '"><strong>生效日期：2026 年 12 月 16 日。</strong></p>'
+    : '<p style="' + P + '"><strong>生效日期：2026 年 12 月 18 日。</strong></p>'
       + '<p style="' + PM + '">本站的賽事資料只供參考。比賽日期、費用、名額與報名安排，一律以主辦單位的官方公布為準。</p>'
       + '<p style="' + PM + '">報名須於主辦單位的官方渠道完成。ALLEZ 不是本站所列賽事的主辦單位（個別頁面另有註明者除外），亦不會經手任何報名費。</p>'
       + '<p style="' + PM + '">賽事套票由持牌旅行社 Holication 提供及售賣 — 詳見<a href="/packages" style="color:var(--accent);font-weight:700">海外賽事套票</a>；訓練課程由 Sportiverse 提供 — 詳見<a href="/running-class" style="color:var(--accent);font-weight:700">跑步訓練班</a>。</p>'
-      + '<p style="' + PM + '"><strong>留言。</strong>本站留言不用開戶口，提交後即時公開。請勿張貼人身攻擊、粗口、廣告、連結或他人的個人資料；違規留言會被移除。</p>'
+      + '<p style="' + PM + '"><strong>參賽後感。</strong>賽事頁的參賽後感只供參賽者分享：須登入會員帳戶，並於比賽後方可張貼，提交後即時公開。請勿張貼人身攻擊、粗口、廣告、連結或他人的個人資料；違規留言會被移除。</p>'
       + '<p style="' + PM + '">聯絡：電郵 ' + MAIL + '，或 Instagram ' + IG + '。</p>';
   return wrap(lang, en ? 'Terms' : '使用條款', en ? 'Terms' : '使用條款', inner);
 }

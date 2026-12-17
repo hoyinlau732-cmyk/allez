@@ -812,6 +812,7 @@ async function runReminderScheduler() {
     }
     saveMailSent();
     await runStatusChangePass();
+    await runReviewInvitePass();
   } catch (e) { /* a scheduler failure must never take the server down */ }
   reminderRunActive = false;
 }
@@ -994,6 +995,93 @@ async function runStatusChangePass() {
     }
   }
   saveStatusSnapshot(); saveMailSent();
+}
+// ============================================================
+// Post-race review invitations (2026-12-18): reviews are
+// participant-only now, so once a race is over the people closest
+// to it are invited back to share a 後感 — everyone who registered
+// a reminder for the race and every member who saved it, 1–3 days
+// after the race's last day. The link lands on the race page with
+// the review section open. One invite per person per edition,
+// deduped in the same mail-sent log ('rvi|' keys, race end date in
+// the key so the next edition invites afresh); members who turned
+// email reminders off are skipped. A failed send is NOT logged, so
+// the next pass inside the window retries it.
+// ============================================================
+function reviewInviteEmail(race, en) {
+  const nameZh = race.nameZh || race.nameEn || race.sourceKey;
+  const nameEn = race.nameEn || race.nameZh || race.sourceKey;
+  const url = 'https://allez.hk/race/' + encodeURIComponent(race.sourceKey) + '?cmt=' + encodeURIComponent(race.sourceKey);
+  const zhSubject = 'ALLEZ：分享你的「' + nameZh + '」參賽後感';
+  const enSubject = 'ALLEZ: share your runner review of ' + nameEn;
+  const zhBody = [
+    '你好：',
+    '',
+    '「' + nameZh + '」已經結束。ALLEZ 的參賽後感只開放予參賽者分享 — 如你有參賽，誠邀你留下賽後感，幫助其他跑手了解這場賽事。',
+    '登入後如尚未標記，請先在賽事頁標記「已報名」，即可分享。',
+    '',
+    '分享參賽後感：' + url,
+    '',
+    '如你並未參加這場賽事，可忽略此電郵。',
+    '',
+    '— ALLEZ 團隊'
+  ].join('\n');
+  const enBody = [
+    'Hello,',
+    '',
+    nameEn + ' is over. Runner reviews on ALLEZ are shared by participants — if you took part, you are invited to leave your review and help other runners get to know this race.',
+    'After signing in, mark yourself as entered on the race page if you have not already, and you can post right away.',
+    '',
+    'Share your review: ' + url,
+    '',
+    'If you did not take part in this race, please ignore this email.',
+    '',
+    '— The ALLEZ team'
+  ].join('\n');
+  const main = en ? enBody : zhBody;
+  const short = en
+    ? '中文摘要：「' + nameZh + '」已經結束，誠邀參賽者到 ALLEZ 分享參賽後感：' + url
+    : 'In English: ' + nameEn + ' is over — participants are invited to share a runner review on ALLEZ: ' + url;
+  const text = main + '\n\n— — —\n' + short + '\n';
+  const htmlMain = main.split('\n').map(l => l ? '<p style="margin:0 0 10px">' + escHtml(l).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>') + '</p>' : '').join('');
+  const html = '<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a">' + htmlMain
+    + '<p style="margin:16px 0 0;font-size:13px;color:#666">' + escHtml(short).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>') + '</p></div>';
+  return { subject: en ? enSubject : zhSubject, text: text, html: html };
+}
+async function runReviewInvitePass() {
+  const today = hkTodayStr();
+  const optedOut = new Set();
+  for (const u of usersStore.users) {
+    if (u && u.profile && u.profile.emailReminders === false) optedOut.add(String(u.email || '').toLowerCase());
+  }
+  for (const race of PUBLIC_RACES) {
+    if (!race || !race.sourceKey) continue;
+    const endD = race.endDate || race.startDate;
+    if (!endD) continue;
+    const d = daysUntilDate(endD, today);
+    if (d === null || d > -1 || d < -3) continue;
+    const seen = new Map();
+    for (const s of remindersStore.signups) {
+      if (!s || s.raceKey !== race.sourceKey) continue;
+      const em = String(s.email || '').trim().toLowerCase();
+      if (em && !seen.has(em)) seen.set(em, s.lang === 'en' ? 'en' : 'zh');
+    }
+    for (const u of usersStore.users) {
+      if (!u || !u.list || !u.list[race.sourceKey]) continue;
+      const em = String(u.email || '').trim().toLowerCase();
+      if (em && !seen.has(em)) seen.set(em, 'zh');
+    }
+    for (const pair of seen) {
+      const em = pair[0], lang = pair[1];
+      if (optedOut.has(em)) continue;
+      const key = 'rvi|' + em + '|' + race.sourceKey + '|' + endD;
+      if (mailSentStore.keys[key]) continue;
+      const msg = reviewInviteEmail(race, lang === 'en');
+      const r = await mail.sendMail({ to: em, subject: msg.subject, text: msg.text, html: msg.html });
+      if (r && r.ok) { mailSentStore.keys[key] = Date.now(); markMailSentDirty(); }
+    }
+  }
+  saveMailSent();
 }
 // --- password reset tokens: only the SHA-256 hash is stored, never
 // the token itself. Single-use, 1-hour expiry, persisted so a redeploy
@@ -1517,12 +1605,40 @@ function withVerified(pc, raw, vset) {
   pc.verified = !!(raw && raw.aemail && vset.has(String(raw.aemail).toLowerCase()));
   return pc;
 }
+// Review gate (2026-12-18, Lau's decision): 後感 are participant-only.
+// A member may post on a race only once the race is over (Hong Kong
+// date, against the race's end date where it has one) AND they carry a
+// participation signal: (a) an entry-form submission for that race
+// matched server-side by email — those posters keep the 核實參賽
+// badge — or (b) an "entered" mark in their own member list. Page keys
+// with no race record (the Hakone spectator page) are not race reviews
+// and keep the open behaviour they have always had.
+function reviewEligibility(req, raceId) {
+  const race = byKey.get(raceId);
+  if (!race) return { canPost: true, verified: false, reason: 'open' };
+  const user = req ? sessionUser(req) : null;
+  if (!user) return { canPost: false, verified: false, reason: 'anon' };
+  const endD = race.endDate || race.startDate;
+  const d = endD ? daysUntilDate(endD, hkTodayStr()) : null;
+  if (d === null || d >= 0) return { canPost: false, verified: false, reason: 'pre' };
+  const email = String(user.email || '').toLowerCase();
+  if (verifiedSetFor(raceId).has(email)) return { canPost: true, verified: true, reason: 'ok' };
+  const lst = (user.list && typeof user.list === 'object') ? user.list[raceId] : null;
+  if (lst && lst.st === 'entered') return { canPost: true, verified: false, reason: 'ok' };
+  return { canPost: false, verified: false, reason: 'notpart' };
+}
+function reviewGateError(body, reason) {
+  const en = isEn(body);
+  if (reason === 'anon') return en ? 'Runner reviews are for participants — please sign in first.' : '參賽後感只供參賽者分享，請先登入。';
+  if (reason === 'pre') return en ? 'This race has not finished yet — reviews open to participants after race day.' : '這場比賽尚未結束，參賽後感會於比賽後開放予參賽者分享。';
+  return en ? 'Runner reviews are for participants — if you took part, mark yourself as entered on the race page, or sign in with the email you entered with.' : '參賽後感只供參賽者分享。如你有參賽，請先在賽事頁標記已報名，或以報名時使用的電郵登入。';
+}
 // Comment threads keyed by race sourceKey, plus a small allowlist of
 // dedicated page keys for form pages that have no race entry of their
 // own (the Hakone Ekiden page — a spectator event, not an enterable race).
 const PAGE_CMT_KEYS = new Set(['hakone-2027']);
 function cmtKeyOk(id) { return byKey.has(id) || PAGE_CMT_KEYS.has(id); }
-function handleCommentsGet(url) {
+function handleCommentsGet(url, req) {
   const raceId = String(url.searchParams.get('raceId') || '');
   if (!cmtKeyOk(raceId)) return { error: 'race not found' };
   const visible = commentsStore.comments.filter(c => c.raceId === raceId && !c.hidden);
@@ -1552,11 +1668,15 @@ function handleCommentsGet(url) {
     const vals = all.map(c => (c.subs && Number.isInteger(c.subs[f]) && c.subs[f] >= 1 && c.subs[f] <= 5) ? c.subs[f] : null).filter(v => v !== null);
     subAvg[f] = { avg: vals.length ? Math.round((vals.reduce((s, v) => s + v, 0) / vals.length) * 10) / 10 : 0, count: vals.length };
   });
-  return { comments: list, ratingAvg, ratingCount: rated.length, subAvg, segDist, segTotal };
+  return { comments: list, ratingAvg, ratingCount: rated.length, subAvg, segDist, segTotal, elig: reviewEligibility(req, raceId) };
 }
 function handleCommentsPost(body, req) {
   const raceId = String(body.raceId || '');
   if (!cmtKeyOk(raceId)) return { error: 'race not found' };
+  // Participant-only gate (2026-12-18): anonymous, pre-race and
+  // non-participant posts are refused before anything else runs.
+  const elig = reviewEligibility(req, raceId);
+  if (!elig.canPost) return { error: reviewGateError(body, elig.reason) };
   const clientKey = String((req.socket && req.socket.remoteAddress) || 'unknown');
   const now = Date.now();
   if (now - (commentLastPost.get(clientKey) || 0) < 10000) return { error: isEn(body) ? 'No rush — wait a few seconds and post again.' : '不用急，等幾秒再留言。' };
@@ -2607,7 +2727,7 @@ const server = http.createServer(async (req, res) => {
       return sendCachedJson(rp.json, rp.etag);
     }
     if (req.method === 'GET' && url.pathname === '/api/rankings') return sendCachedJson(RANKINGS_JSON, RANKINGS_ETAG);
-    if (req.method === 'GET' && url.pathname === '/api/comments') return send(200, handleCommentsGet(url));
+    if (req.method === 'GET' && url.pathname === '/api/comments') return send(200, handleCommentsGet(url, req));
     if (req.method === 'POST' && url.pathname === '/api/comments') return send(200, handleCommentsPost(await readBody(req), req));
     if (req.method === 'POST' && url.pathname === '/api/comments/useful') return send(200, handleCommentUseful(await readBody(req), req));
     if (req.method === 'GET' && url.pathname === '/api/admin/comments') {

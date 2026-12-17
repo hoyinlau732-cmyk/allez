@@ -229,6 +229,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cmt .tag { background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 11px; padding: 1px 8px; border-radius: 999px; }
   .cmt .tx { font-size: 13.5px; margin-top: 3px; white-space: pre-wrap; word-break: break-word; }
   .cmt-empty { font-size: 13.5px; color: var(--dim); background: var(--surface-alt); border-radius: 10px; padding: 12px 14px; }
+  .cmtgate { font-size: 13.5px; color: var(--dim); background: var(--surface-alt); border-radius: 10px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
   .cmtform { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
   .cmtform .rowin { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .cmtform .rowin input { flex: 1 1 140px; width: auto; }
@@ -1132,7 +1133,8 @@ function cmtBoxHtml(key) {
     : '<button type="button" class="cmtchip" data-cmtchip="最辛苦的是" data-cmtkey="' + key + '">最辛苦的是…</button><button type="button" class="cmtchip" data-cmtchip="大會安排" data-cmtkey="' + key + '">大會安排…</button><button type="button" class="cmtchip" data-cmtchip="下年會／不會再參加，因為" data-cmtkey="' + key + '">下年會否再參加…</button>';
   var ph = spec ? '支持的隊伍、最難忘的一區、今年看點 — 一句即可' : '最辛苦的部分、安排如何、下年會否再參加 — 一句即可';
   return '<div class="cmtbox" id="cmt-' + key + '"><div class="cmt-title">留言</div>'
-    + '<div class="cmtform"><div class="cmt-lead">' + lead + '</div>'
+    + (spec ? '' : '<div class="cmtgate" id="cmtgate-' + key + '"><span>參賽後感會於比賽後開放予參賽者分享。</span></div>')
+    + '<div class="cmtform" id="cmtform-' + key + '"' + (spec ? '' : ' style="display:none"') + '><div class="cmt-lead">' + lead + '</div>'
     + '<div class="cmtchips">' + chips + '</div>'
     + '<textarea id="cmttext-' + key + '" maxlength="300" placeholder="' + ph + '"></textarea>'
     + '<div class="rowin"><input id="cmtname-' + key + '" maxlength="30" placeholder="你的名字（不填則顯示「參加者」）"><button class="btn btn-red" data-cmtpost="' + key + '">留言</button><span class="cmt-msg" id="cmtmsg-' + key + '"></span></div>'
@@ -1142,7 +1144,7 @@ function cmtBoxHtml(key) {
     + '<div class="starpick" id="cmtstars-' + key + '" data-val="0"><span class="lbl">整體評分（可選）</span>' + starBtns(key) + '</div>'
     + subPick(key, 'course', '場地') + subPick(key, 'water', '補給') + subPick(key, 'bags', '配套') + subPick(key, 'transport', '交通')
     + '</div>'
-    + '<div class="hint">留言會即時公開，不用開戶口。說你的經歷即可；不要人身攻擊、粗口或貼連結，不要貼個人資料。</div></div>'
+    + '<div class="hint">留言會即時公開。說你的經歷即可；不要人身攻擊、粗口或貼連結，不要貼個人資料。</div></div>'
     + '<div id="cmtlist-' + key + '" style="margin-top:12px"><div class="cmt-empty">載入中…</div></div></div>';
 }
 
@@ -1808,14 +1810,19 @@ function cmtMetaHtml(c, withReply, key) {
     + (withReply ? '<button type="button" class="replybtn" data-reply="' + esc(c.id) + '" data-replykey="' + esc(key) + '">回覆</button>' : '')
     + '</div>';
 }
-function cmtHtml(c, key) {
+function cmtHtml(c, key, canPost) {
   var reps = (c.replies || []).map(function (r) {
     return '<div class="cmt">' + cmtMetaHtml(r, false, key) + '<div class="tx">' + esc(r.text) + '</div></div>';
   }).join('');
-  return '<div class="cmt">' + cmtMetaHtml(c, true, key) + '<div class="tx">' + esc(c.text) + '</div>' + subLine(c)
-    + (reps ? '<div class="cmt-replies">' + reps + '</div>' : '')
-    + '<div class="cmtreplybox" id="replybox-' + esc(c.id) + '"><textarea id="replytext-' + esc(c.id) + '" maxlength="300" placeholder="回覆一句就得"></textarea>'
+  // Replies are posts too: under the participant-only gate the reply
+  // button and box render only for members who may post on this race.
+  var replyBox = canPost
+    ? '<div class="cmtreplybox" id="replybox-' + esc(c.id) + '"><textarea id="replytext-' + esc(c.id) + '" maxlength="300" placeholder="回覆一句就得"></textarea>'
     + '<div class="rowin"><input id="replyname-' + esc(c.id) + '" maxlength="30" placeholder="你的名字（不填則顯示「參加者」）"><button class="btn btn-red" data-replypost="' + esc(c.id) + '" data-replykey="' + esc(key) + '">回覆</button><span class="cmt-msg" id="replymsg-' + esc(c.id) + '"></span></div></div>'
+    : '';
+  return '<div class="cmt">' + cmtMetaHtml(c, !!canPost, key) + '<div class="tx">' + esc(c.text) + '</div>' + subLine(c)
+    + (reps ? '<div class="cmt-replies">' + reps + '</div>' : '')
+    + replyBox
     + '</div>';
 }
 function usefulVotedSet() { try { return JSON.parse(localStorage.getItem('allez-useful') || '[]'); } catch (e) { return []; } }
@@ -1842,7 +1849,8 @@ function renderComments(key) {
   var list = document.getElementById('cmtlist-' + key);
   var d = CMT_DATA[key];
   if (!list || !d) return;
-  if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">' + (key === 'hakone-2027' ? '尚無人留言 — 支持哪一隊？留第一句。' : '尚無人留言 — 參加過這場？留第一句。') + '</div>'; return; }
+  var canPost = key === 'hakone-2027' || !!(d.elig && d.elig.canPost);
+  if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">' + (key === 'hakone-2027' ? '尚無人留言 — 支持哪一隊？留第一句。' : '尚無參賽後感。') + '</div>'; applyCmtGate(key); return; }
   var avgHtml = (d.ratingCount && d.ratingAvg) ? '<div class="cmt-avg">參加者評分 <span class="stars">' + starsStr(Math.round(d.ratingAvg)) + '</span> ' + Number(d.ratingAvg).toFixed(1) + ' / 5（' + d.ratingCount + ' 個評分）</div>' : '';
   var aggHtml = '';
   if (d.subAvg) {
@@ -1882,9 +1890,10 @@ function renderComments(key) {
   var items = d.comments.slice();
   if (mode === 'top') items.sort(function (a, b) { return ((b.useful || 0) - (a.useful || 0)) || (b.ts - a.ts); });
   else items.sort(function (a, b) { return b.ts - a.ts; });
-  list.innerHTML = sumHtml + avgHtml + aggHtml + segHtml + sortHtml + items.map(function (c) { return cmtHtml(c, key); }).join('');
+  list.innerHTML = sumHtml + avgHtml + aggHtml + segHtml + sortHtml + items.map(function (c) { return cmtHtml(c, key, canPost); }).join('');
   bindUseful(list);
   bindCommentActions(list, key);
+  applyCmtGate(key);
 }
 function bindCommentActions(list, key) {
   var sbs = list.querySelectorAll('[data-cmtsort]');
@@ -1924,6 +1933,50 @@ function bindCommentActions(list, key) {
       track('post_comment');
       loadComments(rkey);
     }).catch(function () { btn.disabled = false; msg.textContent = '連線出了問題，請再試。'; });
+  };
+}
+/* Participant-only review gate (2026-12-18): the server answers
+   every comments fetch with the member's eligibility for this race;
+   the form stays hidden behind one explanatory line until the server
+   confirms the member took part. The Hakone spectator page has no
+   race record and keeps its open box. */
+function applyCmtGate(key) {
+  if (key === 'hakone-2027') return;
+  var form = document.getElementById('cmtform-' + key);
+  var note = document.getElementById('cmtgate-' + key);
+  if (!form || !note) return;
+  var d = CMT_DATA[key];
+  var e = (d && d.elig) || null;
+  if (e && e.canPost) {
+    form.style.display = '';
+    note.style.display = 'none';
+    note.innerHTML = '';
+    try {
+      if (new URLSearchParams(location.search).get('cmt')) {
+        var ta = document.getElementById('cmttext-' + key);
+        if (ta) ta.focus({ preventScroll: true });
+      }
+    } catch (err) {}
+    return;
+  }
+  form.style.display = 'none';
+  note.style.display = '';
+  var reason = e ? e.reason : '';
+  var msg;
+  if (reason === 'anon') msg = EN ? 'Runner reviews are for participants — please sign in first.' : '參賽後感只供參賽者分享，請先登入。';
+  else if (reason === 'notpart') msg = EN ? 'Runner reviews are for participants — if you took part, mark yourself as entered first.' : '參賽後感只供參賽者分享。如你有參賽，請先標記「已報名」。';
+  else msg = EN ? 'Runner reviews open to participants after race day.' : '參賽後感會於比賽後開放予參賽者分享。';
+  note.innerHTML = '<span>' + msg + '</span>' + (reason === 'notpart' ? '<button type="button" class="btn btn-line" data-gateentered="' + esc(key) + '">' + (EN ? 'Mark as entered' : '標記已報名') + '</button>' : '');
+  var bs = note.querySelectorAll('[data-gateentered]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () {
+    var k4 = this.getAttribute('data-gateentered');
+    var cur = listState(k4);
+    if (cur && cur.st === 'entered') setListState(k4, null);
+    else { setListState(k4, 'entered'); track('entered_mark', k4); }
+    this.disabled = true;
+    // The list sync (600ms debounce) lands first; then the server
+    // re-reads eligibility and the form opens in place.
+    setTimeout(function () { loadComments(k4); }, 900);
   };
 }
 function loadComments(key) {
@@ -6786,15 +6839,16 @@ const EN_SUBS = [
   ["placeholder=\"最辛苦的部分、安排如何、下年會否再參加 — 一句即可\"", "placeholder=\"The toughest part, the arrangements, whether you would take part again — one line is enough\""],
   [">加相（可選）<input", ">Add a photo (optional)<input"],
   ["上載相片的話，我授權 ALLEZ 使用這張相（不勾選就不要加相）。", "If I upload a photo, I give ALLEZ permission to use it. (If you do not tick this, do not add a photo.)"],
-  ["留言會即時公開，不用開戶口。說你的經歷即可；不要人身攻擊、粗口或貼連結，不要貼個人資料。",
-   "Comments are published immediately, no account needed. Just share your experience; no personal attacks, profanity or links, and please do not post personal details."],
+  ["留言會即時公開。說你的經歷即可；不要人身攻擊、粗口或貼連結，不要貼個人資料。",
+   "Comments are published immediately. Just share your experience; no personal attacks, profanity or links, and please do not post personal details."],
+  ["參賽後感會於比賽後開放予參賽者分享。", "Runner reviews open to participants after race day."],
   ["'請先寫下一句。'", "'Write a line first.'"],
   ["'已上載相片 — 勾選授權格才能刊登，或不要加相。'", "'You added a photo — tick the permission box to publish, or remove the photo.'"],
   ["'刊登中…'", "'Posting…'"],
   ["'多謝你的留言！'", "'Thanks for your comment!'"],
   ["'已加相 — 記得剔授權格。'", "'Photo added — remember to tick the permission box.'"],
   ["'這張相無法讀取，請試另一張。'", "'That photo could not be read — try another.'"],
-  ["尚無人留言 — 參加過這場？留第一句。", "No comments yet — took part in this one? Leave the first line."],
+  ["尚無參賽後感。", "No runner reviews yet."],
   ["參加者評分 <span class=\"stars\">", "Participant rating <span class=\"stars\">"],
   [" / 5（' + d.ratingCount + ' 個評分）", " / 5 (' + d.ratingCount + ' ratings)"],
   ["'（' + d.ratingCount + ' 則留言）'", "' (' + d.ratingCount + ' comments)'"],
