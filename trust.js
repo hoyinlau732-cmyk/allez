@@ -65,6 +65,18 @@ ${SHELL.sitebar('', lang)}
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — STREETATHON 鄰舍跑：英文版費用更正</div>
+        <div class="meta" style="white-space:normal">STREETATHON「鄰舍跑」2027 的英文版費用早前只寫海外跑手價 HK$390，本地跑手價 HK$350 未有列出，容易誤解。按賽事官方費用，5 公里及 10 公里、個人與二人組均為本地 HK$350／海外 HK$390，我們已更正英文版，兩個價格並列標明。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 阿姆斯特丹馬拉松：開報時間補上分段時間</div>
+        <div class="meta" style="white-space:normal">阿姆斯特丹馬拉松 2027 早前只寫一般報名於 2026 年 12 月 19 日 12:00 開始。按大會官方報名頁，當日分三段開報：半馬 10:00、全馬 12:00、7.5 公里及兒童組 14:00（中歐時間；全馬開報即香港時間 19:00），我們已更正並補上各組時間。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 梅薩馬拉松：英文版費用殘留更正</div>
+        <div class="meta" style="white-space:normal">梅薩馬拉松 2027 的報名費早前已按官方未有公布而撤下，但英文版仍殘留舊的費用數字。我們已移除，英文版與中文版一致：官方未有公布。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 17 日 — IRONMAN 70.3 艾哈邁達巴德：報名費更正</div>
         <div class="meta" style="white-space:normal">IRONMAN 70.3 艾哈邁達巴德 2027 早前列出的報名費，經核實是另一場賽事（清奈站）的金額。按 IRONMAN 官方報名頁，艾哈邁達巴德站個人組為 INR 46,200／41,580、接力隊長 INR 59,950／53,955（已包 18% GST 及處理費），我們已更正。</div></div>
       </div></div>
@@ -260,6 +272,12 @@ ${SHELL.sitebar('', lang)}
   return html;
 }
 const TRUST_EN_SUBS = [
+  ['2026 年 12 月 17 日 — STREETATHON 鄰舍跑：英文版費用更正', '17 December 2026 — STREETATHON Neighbourhood Run: English fee corrected'],
+  ['STREETATHON「鄰舍跑」2027 的英文版費用早前只寫海外跑手價 HK$390，本地跑手價 HK$350 未有列出，容易誤解。按賽事官方費用，5 公里及 10 公里、個人與二人組均為本地 HK$350／海外 HK$390，我們已更正英文版，兩個價格並列標明。', 'The English fee note for the STREETATHON Neighbourhood Run 2027 previously showed only the overseas price, HK$390, and omitted the local price. The official fees for the 5 km and 10 km, individual and two-person entries alike, are HK$350 for local runners and HK$390 for overseas runners; the English note now shows both, labelled.'],
+  ['2026 年 12 月 17 日 — 阿姆斯特丹馬拉松：開報時間補上分段時間', '17 December 2026 — Amsterdam Marathon: phased opening times added'],
+  ['阿姆斯特丹馬拉松 2027 早前只寫一般報名於 2026 年 12 月 19 日 12:00 開始。按大會官方報名頁，當日分三段開報：半馬 10:00、全馬 12:00、7.5 公里及兒童組 14:00（中歐時間；全馬開報即香港時間 19:00），我們已更正並補上各組時間。', 'The Amsterdam Marathon 2027 previously stated only that general entry opens at 12:00 on 19 December 2026. The official registration page phases the opening that day: half marathon 10:00, marathon 12:00, 7.5 km and kids runs 14:00 (CET; the marathon opening is 19:00 Hong Kong time). The entry note now shows each phase.'],
+  ['2026 年 12 月 17 日 — 梅薩馬拉松：英文版費用殘留更正', '17 December 2026 — Mesa Marathon: withdrawn fee removed from the English note'],
+  ['梅薩馬拉松 2027 的報名費早前已按官方未有公布而撤下，但英文版仍殘留舊的費用數字。我們已移除，英文版與中文版一致：官方未有公布。', 'The Mesa Marathon 2027 entry fee was withdrawn earlier because the organiser has not published it, but the old figure remained in the English note. It has been removed; both language versions now state that the fee has not been published.'],
   ['<title>ALLEZ — 我們如何核實資料</title>', '<title>ALLEZ — How we verify our data</title>'],
   ['content="ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法與參賽後感，一站盡覽。"', 'content="ALLEZ — a worldwide race calendar: races, entry deadlines, how to enter and runner reviews, all in one place."'],
   ['這一頁說明我們的資料從哪裡來、如何覆核，以及出錯時會如何處理。', 'This page explains where our data comes from, how it is re-checked, and what happens when something is wrong.'],

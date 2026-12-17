@@ -942,6 +942,24 @@ function restrictionBadge(r) {
 }
 function fmtDateYMD(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); if (p.length < 3) return ''; return Number(p[0]) + ' 年 ' + Number(p[1]) + ' 月 ' + Number(p[2]) + ' 日'; }
 function dlLabel(r) { return r.entryType === 'ballot' ? '抽籤截止' : '報名截止'; }
+/* Stored official times ride beside their dates (wave 4): the local
+   time + timezone the organiser publishes, plus the Hong Kong time
+   conversion where the data carries one (deadlineTimeHkt /
+   openTimeHkt). Fields the data does not carry are simply omitted. */
+function dlTimeTxt(r) {
+  if (!r.deadlineTime) return '';
+  var s = ' ' + esc(r.deadlineTime);
+  var tz = EN && r.deadlineTzEn ? r.deadlineTzEn : r.deadlineTz;
+  if (tz || r.deadlineTimeHkt) s += '（' + esc(tz || '') + (r.deadlineTimeHkt ? (tz ? (EN ? '; ' : '；') : '') + (EN ? 'Hong Kong ' : '香港時間 ') + esc(r.deadlineTimeHkt) : '') + '）';
+  return s;
+}
+function openTimeTxt(r) {
+  if (!r.openTime) return '';
+  var s = ' ' + esc(r.openTime);
+  var tz = EN && r.openTzEn ? r.openTzEn : r.openTz;
+  if (tz || r.openTimeHkt) s += '（' + esc(tz || '') + (r.openTimeHkt ? (tz ? (EN ? '; ' : '；') : '') + (EN ? 'Hong Kong ' : '香港時間 ') + esc(r.openTimeHkt) : '') + '）';
+  return s;
+}
 function dlChip(r) {
   var p = entryPhase(r);
   if (entryWindow(r) && p === 'upcoming') return '<span class="dlchip dl-amber">' + esc(entryWindowText(r)) + '</span>';
@@ -950,8 +968,8 @@ function dlChip(r) {
     var od = entryOpenDateOf(r);
     if (od) {
       var d0 = daysTo(od);
-      if (d0 !== null && d0 >= 0 && d0 <= 30) return '<span class="dlchip dl-amber">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + esc(od) + (d0 === 0 ? ' 今日開始' : ' 開始 · 還有 ' + d0 + ' 日') + '</span>';
-      return '<span class="dlchip">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + esc(od) + ' 開始</span>';
+      if (d0 !== null && d0 >= 0 && d0 <= 30) return '<span class="dlchip dl-amber">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + esc(od) + openTimeTxt(r) + (d0 === 0 ? ' 今日開始' : ' 開始 · 還有 ' + d0 + ' 日') + '</span>';
+      return '<span class="dlchip">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + esc(od) + openTimeTxt(r) + ' 開始</span>';
     }
     return '<span class="dlchip dl-tbc">開報日期：官方未公布</span>';
   }
@@ -962,11 +980,11 @@ function dlChip(r) {
   }
   var d = daysTo(r.entryDeadline);
   if (p === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + esc(r.entryDeadline) + '</span>';
-  if (d === 0) return '<span class="dlchip dl-warn">今日' + dlLabel(r) + ' · ' + esc(r.entryDeadline) + '</span>';
-  if (d !== null && d <= 7) return '<span class="dlchip dl-warn">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + esc(r.entryDeadline) + '</span>';
+  if (d === 0) return '<span class="dlchip dl-warn">今日' + dlLabel(r) + ' · ' + esc(r.entryDeadline) + dlTimeTxt(r) + '</span>';
+  if (d !== null && d <= 7) return '<span class="dlchip dl-warn">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + esc(r.entryDeadline) + dlTimeTxt(r) + '</span>';
   var now = new Date(); var dl = new Date(r.entryDeadline + 'T12:00:00');
-  if (!isNaN(dl) && dl.getFullYear() === now.getFullYear() && dl.getMonth() === now.getMonth()) return '<span class="dlchip dl-amber">今個月' + dlLabel(r) + ' · ' + esc(r.entryDeadline) + '</span>';
-  return '<span class="dlchip">' + dlLabel(r) + ' ' + esc(r.entryDeadline) + '</span>';
+  if (!isNaN(dl) && dl.getFullYear() === now.getFullYear() && dl.getMonth() === now.getMonth()) return '<span class="dlchip dl-amber">今個月' + dlLabel(r) + ' · ' + esc(r.entryDeadline) + dlTimeTxt(r) + '</span>';
+  return '<span class="dlchip">' + dlLabel(r) + ' ' + esc(r.entryDeadline) + dlTimeTxt(r) + '</span>';
 }
 function subPick(key, f, label) {
   var s = '';
@@ -1084,9 +1102,9 @@ function card(r) {
     var dleft = daysTo(r.entryDeadline);
     var cls = (dleft !== null && dleft >= 0 && dleft <= 14 && r.entryStatus !== 'closed') ? ' class="urgent"' : '';
     dlHtml = '<span' + cls + '>' + esc(r.entryDeadline) + (dleft !== null && dleft >= 0 && r.entryStatus !== 'closed' ? (dleft === 0 ? '（今日截止）' : '（還有 ' + dleft + ' 日）') : '') + '</span>';
-    // Official deadline time + timezone, where the organiser publishes
-    // one and it is stored (deadlineTime / deadlineTz in the data).
-    if (r.deadlineTime) dlHtml += ' ' + esc(r.deadlineTime) + (r.deadlineTz ? '（' + esc(EN && r.deadlineTzEn ? r.deadlineTzEn : r.deadlineTz) + '）' : '');
+    // Official deadline time + timezone (+ Hong Kong conversion),
+    // where the organiser publishes one and it is stored.
+    if (r.deadlineTime) dlHtml += dlTimeTxt(r);
   }
   var guide = '';
   var gSteps = (typeof EN !== 'undefined' && EN && r.guideStepsEn && r.guideStepsEn.length) ? r.guideStepsEn : r.guideSteps;
@@ -1114,8 +1132,8 @@ function card(r) {
     + (r.lastVerified ? ' · 資料核實：' + esc(r.lastVerified) : (r.verifiedAt ? ' · 資料核實：' + fmtDateYMD(r.verifiedAt) : ' · 資料核實：待核實'))
     + '</div>';
   var ballotTxt = '';
-  if (r.ballotOpenDate) ballotTxt = fmtDateYMD(r.ballotOpenDate) + (r.ballotCloseDate ? ' 至 ' + fmtDateYMD(r.ballotCloseDate) : '') + (r.ballotResultDate ? '；結果公布：' + fmtDateYMD(r.ballotResultDate) : '');
-  var openTxt = entryWindow(r) ? '' : (entryOpenDateOf(r) ? fmtDateYMD(entryOpenDateOf(r)) : '');
+  if (r.ballotOpenDate) ballotTxt = fmtDateYMD(r.ballotOpenDate) + (r.ballotCloseDate ? ' 至 ' + fmtDateYMD(r.ballotCloseDate) + (r.deadlineTime && r.entryDeadline === r.ballotCloseDate ? dlTimeTxt(r) : '') : '') + (r.ballotResultDate ? '；結果公布：' + fmtDateYMD(r.ballotResultDate) : '');
+  var openTxt = entryWindow(r) ? '' : (entryOpenDateOf(r) ? fmtDateYMD(entryOpenDateOf(r)) + openTimeTxt(r) : '');
   var photoCc = (r.photoCc && r.photoCc.src) ? '<figure class="racephoto"><img src="' + esc(r.photoCc.src) + '" alt="" loading="lazy"><figcaption>相片：' + esc(r.photoCc.credit || '') + (r.photoCc.license ? '（' + esc(r.photoCc.license) + '）' : '') + '</figcaption></figure>' : '';
   var anch = '';
   if (lifecycleHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-ballot">' + (EN ? 'Ballot' : '抽籤安排') + '</button>';
@@ -1784,7 +1802,7 @@ function remDetailGet(marker) { try { var m = JSON.parse(localStorage.getItem('a
 function stageLbl(k) { return { open: EN ? 'Entries open' : '開報', ballotClose: EN ? 'Ballot closes' : '抽籤截止', results: EN ? 'Results announced' : '公布結果', deadline: EN ? 'Entry deadline' : '報名截止', payment: EN ? 'Payment deadline' : '繳費期限' }[k] || ''; }
 function stageItemsTxt(pairs) { var parts = []; for (var i = 0; i < pairs.length; i++) parts.push(stageLbl(pairs[i][0]) + ' ' + fmtMD(pairs[i][1])); return parts.join(EN ? ', ' : '、'); }
 function remindConfirmHtml(r, itemsTxt) {
-  return '<div class="rt">' + (EN ? '✓ Signed up — ' + esc(dispName(r)) + ' reminders: ' + esc(itemsTxt) + '. We will email you 7 days and 1 day before each date.' : '✓ 已登記「' + esc(dispName(r)) + '」提醒：' + esc(itemsTxt) + '。我們將於每項日期前 7 日及前 1 日以電郵通知你。') + '</div>';
+  return '<div class="rt">' + (EN ? '✓ Signed up — ' + esc(dispName(r)) + ' reminders: ' + esc(itemsTxt) + '. We will email you about a week before and 1 day before each date.' : '✓ 已登記「' + esc(dispName(r)) + '」提醒：' + esc(itemsTxt) + '。我們將於每項日期前約一星期及前一日以電郵通知你。') + '</div>';
 }
 /* How to stop, stated on every reminder form — and it is the real
    mechanism: every reminder email the server sends carries the line
@@ -1794,7 +1812,7 @@ function remindFineHtml() {
 }
 function reminderBox(key, source) {
   return '<div class="remindbox" id="remind-' + key + '">'
-    + '<div class="rt">不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前 7 日及前 1 日以電郵通知，共兩封。</div>'
+    + '<div class="rt">不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前約一星期及前一日以電郵通知，共兩封；如登記時已不足一星期，會盡快補寄較早的一封。</div>'
     + '<div class="rowin"><input type="email" id="remindemail-' + key + '" placeholder="你的 email" autocomplete="email">'
     + '<input type="text" id="remindhp-' + key + '" tabindex="-1" autocomplete="off" style="display:none">'
     + '<button class="btn btn-red" data-remind="' + key + '" data-remindsrc="' + source + '">登記</button></div>'
@@ -1824,7 +1842,7 @@ function bindReminderButtons() {
       var rr = RACE_BY_KEY[key];
       var itxt = (rr && rr.entryDeadline) ? stageItemsTxt([['deadline', rr.entryDeadline]]) : '';
       if (itxt) remDetailSet(key, itxt);
-      document.getElementById('remind-' + key).innerHTML = (rr && itxt) ? remindConfirmHtml(rr, itxt) : '<div class="rt">已登記 — 我們將於截止前 7 日及前 1 日以電郵通知。</div>';
+      document.getElementById('remind-' + key).innerHTML = (rr && itxt) ? remindConfirmHtml(rr, itxt) : '<div class="rt">已登記 — 我們將於截止前約一星期及前一日以電郵通知。</div>';
     }).catch(function () { btn.disabled = false; msg.textContent = '連線出了問題，請再試。'; });
     };
   }
@@ -1973,13 +1991,13 @@ function lifecycleHtml(r) {
   if (future.length && !raceFinished(r)) {
     if (reminderDone(key + ':lc')) {
       var ldet = remDetailGet(key + ':lc');
-      form = '<p style="font-size:13.5px;margin-top:8px">' + (EN ? 'You are signed up for this ballot cycle — we will email you 7 days and 1 day before each stage you picked.' : '已登記此賽事的抽籤週期提醒 — 我們將於你所選階段前 7 日及前 1 日以電郵通知。')
+      form = '<p style="font-size:13.5px;margin-top:8px">' + (EN ? 'You are signed up for this ballot cycle — we will email you about a week before and 1 day before each stage you picked.' : '已登記此賽事的抽籤週期提醒 — 我們將於你所選階段前約一星期及前一日以電郵通知。')
         + (ldet ? (EN ? ' Signed up for: ' + esc(ldet) + '.' : ' 已登記：' + esc(ldet) + '。') : '') + '</p>';
     } else {
       var checks = future.map(function (s) {
         return '<label class="lc-check"><input type="checkbox" data-lcstage="' + s.k + '" checked> ' + s.label + '（' + fmtMD(s.date) + '）</label>';
       }).join('');
-      form = '<div class="remindbox" id="lc-' + key + '"><div class="rt">' + (EN ? 'Sign up once for the whole ballot cycle — we will email you 7 days and 1 day before each stage you pick.' : '一次登記整個抽籤週期 — 我們將於你所選的每個階段前 7 日及前 1 日以電郵通知。') + '</div>'
+      form = '<div class="remindbox" id="lc-' + key + '"><div class="rt">' + (EN ? 'Sign up once for the whole ballot cycle — we will email you about a week before and 1 day before each stage you pick.' : '一次登記整個抽籤週期 — 我們將於你所選的每個階段前約一星期及前一日以電郵通知。') + '</div>'
         + '<div class="lc-checks">' + checks + '</div>'
         + '<div class="rowin"><input type="email" id="lcemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
         + '<button type="button" class="btn btn-red" data-lcsend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
@@ -2023,7 +2041,7 @@ function bindLifecycleButtons() {
         ltxt = stageItemsTxt(lpairs);
       }
       if (ltxt) remDetailSet(key + ':lc', ltxt);
-      if (box) box.innerHTML = (lr && ltxt) ? remindConfirmHtml(lr, ltxt) : '<div class="rt">' + (EN ? 'Signed up — we will email you before each stage you picked.' : '已登記 — 我們將於你所選階段前 7 日及前 1 日以電郵通知。') + '</div>';
+      if (box) box.innerHTML = (lr && ltxt) ? remindConfirmHtml(lr, ltxt) : '<div class="rt">' + (EN ? 'Signed up — we will email you before each stage you picked.' : '已登記 — 我們將於你所選階段前約一星期及前一日以電郵通知。') + '</div>';
     }).catch(function () { btn.disabled = false; if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
   };
 }
@@ -2272,9 +2290,9 @@ function oneTapStages(r) {
   return out;
 }
 function oneTapLabel(stages) {
-  if (stages.length === 1 && stages[0] === 'deadline') return EN ? 'Remind me 7 and 1 days before the deadline' : '截止前 7 日同 1 日提我';
-  if (stages.length === 1 && stages[0] === 'open') return EN ? 'Remind me 7 and 1 days before entries open' : '開報前 7 日同 1 日提我';
-  return EN ? 'Remind me 7 and 1 days before each stage' : '各階段前 7 日同 1 日提我';
+  if (stages.length === 1 && stages[0] === 'deadline') return EN ? 'Remind me about a week before and 1 day before the deadline' : '截止前約一星期及前一日提我';
+  if (stages.length === 1 && stages[0] === 'open') return EN ? 'Remind me about a week before and 1 day before entries open' : '開報前約一星期及前一日提我';
+  return EN ? 'Remind me about a week before and 1 day before each stage' : '各階段前約一星期及前一日提我';
 }
 function oneTapHtml(key, r, suffix) {
   var boxId = 'onetap-' + key + '-' + suffix;
@@ -2301,7 +2319,7 @@ function oneTapSubmit(btn) {
     if (d && d.error) { btn.disabled = false; if (msg) msg.textContent = d.error; return; }
     try { var done = JSON.parse(localStorage.getItem('allez-reminders') || '[]'); if (done.indexOf(key) < 0) done.push(key); if (src === 'lifecycle' && done.indexOf(key + ':lc') < 0) done.push(key + ':lc'); localStorage.setItem('allez-reminders', JSON.stringify(done)); } catch (e) {}
     track('reminder_signup', key);
-    var conf = '<p>' + (EN ? '✓ Reminders on — we will email ' + esc(MEMBER.email) + ' 7 days and 1 day before each stage.' : '✓ 已登記 — 會於每個階段前 7 日及前 1 日電郵到 ' + esc(MEMBER.email) + '。') + '</p>';
+    var conf = '<p>' + (EN ? '✓ Reminders on — we will email ' + esc(MEMBER.email) + ' about a week before and 1 day before each stage.' : '✓ 已登記 — 會於每個階段前約一星期及前一日電郵到 ' + esc(MEMBER.email) + '。') + '</p>';
     var box = document.getElementById(boxId);
     if (box) box.innerHTML = conf;
     var area = document.getElementById('mremind-' + key);
@@ -2339,7 +2357,7 @@ function esRemindOpen(key) {
     area.innerHTML = '<p>' + (EN ? '✓ Reminders already on for ' + (rr0 ? esc(dispName(rr0)) : '') + '.' : '✓ 已登記「' + (rr0 ? esc(dispName(rr0)) : '') + '」的提醒。') + '</p>';
     return;
   }
-  area.innerHTML = '<div class="rt" style="margin-bottom:8px">' + (EN ? 'We will email you 7 days and 1 day before each key date of this race.' : '我們將於這場賽事每個關鍵日期前 7 日及前 1 日以電郵通知。') + '</div>'
+  area.innerHTML = '<div class="rt" style="margin-bottom:8px">' + (EN ? 'We will email you about a week before and 1 day before each key date of this race.' : '我們將於這場賽事每個關鍵日期前約一星期及前一日以電郵通知。') + '</div>'
     + '<div class="rowin"><input type="email" id="mremindemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
     + '<button type="button" class="btn btn-red" data-mremindsend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
     + '<div class="rmsg" id="mremindmsg-' + key + '"></div>' + remindFineHtml();
@@ -2362,7 +2380,7 @@ function moreRemindSubmit(key) {
     track('reminder_signup', key);
     var area = document.getElementById('mremind-' + key);
     var rr = RACE_BY_KEY[key];
-    if (area) area.innerHTML = '<p>' + (EN ? '✓ Signed up — reminders for ' + (rr ? esc(dispName(rr)) : '') + ' will be emailed 7 days and 1 day before each key date.' : '✓ 已登記 — 「' + (rr ? esc(dispName(rr)) : '') + '」的提醒會於每個關鍵日期前 7 日及前 1 日以電郵寄出。') + '</p>';
+    if (area) area.innerHTML = '<p>' + (EN ? '✓ Signed up — reminders for ' + (rr ? esc(dispName(rr)) : '') + ' will be emailed about a week before and 1 day before each key date.' : '✓ 已登記 — 「' + (rr ? esc(dispName(rr)) : '') + '」的提醒會於每個關鍵日期前約一星期及前一日以電郵寄出。') + '</p>';
   }).catch(function () { if (btn) btn.disabled = false; if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
 }
 /* Entry pack by email: members only. A guest tap shows the sign-in
@@ -2698,8 +2716,17 @@ function cmpSectionHtml(listKeys) {
    opens on a race nobody can enter. */
 var CMP2 = { a: '', b: '' };
 function cmp2Defaults() {
-  return RACES.filter(function (r) { return entryLive(r) && r.startDate && daysToDate(r.startDate) >= 0; })
-    .sort(function (x, y) { return String(x.startDate).localeCompare(String(y.startDate)); }).slice(0, 2);
+  // Default to a COMPARABLE pair (wave 4): both enterable, and the
+  // second shares a distance bucket (or at least the sport/type) with
+  // the first — not two unrelated races side by side.
+  var soon = RACES.filter(function (r) { return entryLive(r) && r.startDate && daysToDate(r.startDate) >= 0; })
+    .sort(function (x, y) { return String(x.startDate).localeCompare(String(y.startDate)); });
+  if (soon.length < 2) return soon;
+  var first = soon[0], fb = first._dist || [];
+  var second = null, i;
+  for (i = 1; i < soon.length && !second; i++) if ((soon[i]._dist || []).some(function (b) { return fb.indexOf(b) >= 0; })) second = soon[i];
+  if (!second) for (i = 1; i < soon.length && !second; i++) if (soon[i].sport === first.sport && soon[i].raceType === first.raceType) second = soon[i];
+  return [first, second || soon[1]];
 }
 function cmp2Render() {
   var out = document.getElementById('cmp-out');
@@ -2716,7 +2743,7 @@ function cmp2Render() {
     + rowOf(EN ? 'Distances' : '距離', function (r) { if (r._dist && r._dist.length) return r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join(EN ? ', ' : '、'); var ev = (EN && r.eventsNoteEn) ? r.eventsNoteEn : r.eventsNote; return ev ? esc(ev) : (EN ? 'To be confirmed' : '待確認'); })
     + rowOf(EN ? 'Entry status' : '報名狀態', function (r) { return statusBadge(r); })
     + rowOf(EN ? 'Entry method' : '報名方式', function (r) { return esc(entryTypeLabel(r)); })
-    + rowOf(EN ? 'Deadline' : '截止', function (r) { if (entryWindow(r)) return esc(entryWindowText(r)); var d = dlOf(r); if (!d) return EN ? 'To be announced' : '待公布'; var t = fmtMDW(d); if (r.deadlineTime) t += ' ' + esc(r.deadlineTime) + (r.deadlineTz ? '（' + esc(EN && r.deadlineTzEn ? r.deadlineTzEn : r.deadlineTz) + '）' : ''); return t; })
+    + rowOf(EN ? 'Deadline' : '截止', function (r) { if (entryWindow(r)) return esc(entryWindowText(r)); var d = dlOf(r); if (!d) return EN ? 'To be announced' : '待公布'; var t = fmtMDW(d); if (r.deadlineTime) t += dlTimeTxt(r); return t; })
     + rowOf(EN ? 'Fee' : '費用', feeOf)
     + '</table></div>';
 }
@@ -2877,6 +2904,15 @@ function myCountTxt(r) {
   if (d3 !== null && d3 >= 0) return EN ? (d3 === 0 ? 'Race day today' : 'Race day in ' + d3 + ' days') : (d3 === 0 ? '今日比賽' : '還有 ' + d3 + ' 日比賽');
   return '';
 }
+/* Saved-row extras (wave 4): the exact closing date+time where the
+   data carries one, and a direct link to the official entry page. */
+function mineDlLine(r) {
+  var dl = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null);
+  var s = '';
+  if (dl && entryPhase(r) !== 'closed' && !raceFinished(r)) s = '<div class="meta">' + (EN ? 'Entries close ' : '截止：') + fmtMDW(dl) + dlTimeTxt(r) + '</div>';
+  if (entryLive(r) && r.sourceUrl) s += '<div class="meta"><a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '" style="color:var(--accent);font-weight:700">' + (EN ? 'Official entry ↗' : '官方報名 ↗') + '</a></div>';
+  return s;
+}
 function renderMine() {
   renderStrip();
   var sec = document.getElementById('sec-mine');
@@ -2907,7 +2943,7 @@ function renderMine() {
       var dd = daysToDate(r.startDate);
       var big = dd === null ? '日期待核實' : (dd > 0 ? dd + '<small> 日後</small>' : (dd === 0 ? '今日' : '已完賽'));
       var tag = list[r.sourceKey].tag || '';
-      var row = '<div class="mine-item">' + cmpPickHtml(r.sourceKey) + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (r.venue ? ' · ' + esc(dispVenue(r)) : '') + '</div><div class="meta">' + statusBadge(r) + restrictionBadge(r) + '</div></div>'
+      var row = '<div class="mine-item">' + cmpPickHtml(r.sourceKey) + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (r.venue ? ' · ' + esc(dispVenue(r)) : '') + '</div><div class="meta">' + statusBadge(r) + restrictionBadge(r) + '</div>' + mineDlLine(r) + '</div>'
         + '<select class="tagselect" data-tagfor="' + esc(r.sourceKey) + '"><option value="">未分級</option><option value="A"' + (tag === 'A' ? ' selected' : '') + '>A 賽事（主目標）</option><option value="B"' + (tag === 'B' ? ' selected' : '') + '>B 賽事</option><option value="C"' + (tag === 'C' ? ' selected' : '') + '>C 賽事</option></select>'
         + '<div class="mine-days fd">' + big + '</div>';
       if (dd !== null && dd < 0) row += '<button class="btn btn-ink" data-gocmt="' + esc(r.sourceKey) + '">留一句</button>';
@@ -2917,7 +2953,7 @@ function renderMine() {
   if (want.length) {
     listHtml += '<div class="mine-gt" style="margin-top:16px">想報名</div>' + want.map(function (r) {
       var cd = myCountTxt(r);
-      return '<div class="mine-item">' + cmpPickHtml(r.sourceKey) + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + '</div><div class="meta">' + statusBadge(r) + restrictionBadge(r) + (cd ? ' <span class="mcd">' + esc(cd) + '</span>' : '') + '</div></div>'
+      return '<div class="mine-item">' + cmpPickHtml(r.sourceKey) + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + '</div><div class="meta">' + statusBadge(r) + restrictionBadge(r) + (cd ? ' <span class="mcd">' + esc(cd) + '</span>' : '') + '</div>' + mineDlLine(r) + '</div>'
         + '<button class="btn btn-line" data-toentered="' + esc(r.sourceKey) + '">轉做已報名</button>'
         + '<button class="btn btn-line" data-unlist="' + esc(r.sourceKey) + '">移除</button></div>';
     }).join('');
@@ -3151,6 +3187,25 @@ function renderHubPreview() {
   bindCardButtons();
 }
 
+/* Next step after a calculator result (wave 4): the nearest races
+   whose entries are still open at the distance just calculated, from
+   stored data — a verdict must not be a dead end. Races come from the
+   same effective-phase test the cards use; nothing is invented. */
+function nextRacesHtml(bucket, sport) {
+  var list = RACES.filter(function (r) {
+    if (!entryLive(r) || !r.startDate) return false;
+    var dd = daysToDate(r.startDate);
+    if (dd === null || dd < 0) return false;
+    if (sport) return r.sport === sport;
+    return r._dist && r._dist.indexOf(bucket) >= 0;
+  }).sort(function (a, b) { return String(a.startDate).localeCompare(String(b.startDate)); }).slice(0, 3);
+  if (!list.length) return '';
+  return '<div style="margin-top:12px"><div style="font-weight:800;font-size:14px">' + (EN ? 'Next step — races at this distance you can still enter' : '下一步 — 此距離現正接受報名的賽事') + '</div>'
+    + list.map(function (r) {
+      return '<div style="margin-top:6px"><a href="/race/' + esc(r.sourceKey) + '" style="color:var(--accent);font-weight:700">' + esc(dispName(r)) + '</a> <span style="color:var(--dim);font-size:13px">' + fmtMDW(r.startDate) + (r.entryDeadline ? ' · ' + (EN ? 'entries close ' : '截止 ') + fmtMDW(r.entryDeadline) : '') + '</span></div>';
+    }).join('') + '</div>';
+}
+
 /* ---------- 「差幾多」calculator ---------- */
 function calcRun() {
   var dist = document.getElementById('calc-dist').value;
@@ -3169,10 +3224,16 @@ function calcRun() {
   if (crng && (pb < crng[0] || pb > crng[1])) { out.textContent = '輸入的 PB 時間似乎不合常理，請確認輸入。'; return; }
   if (target === 'custom' && crng && (goal < crng[0] || goal > crng[1])) { out.textContent = '輸入的目標時間似乎不合常理，請確認輸入。'; return; }
   var km = CALC_KM[dist];
-  var distName = dist === 'marathon' ? '全馬' : (dist === 'half' ? '半馬' : '10K');
-  var head = goalName + '（' + distName + '・' + (sex === 'male' ? '男子' : '女子') + '）：' + fmtTime(goal) + '，即是平均 ' + fmtPace(goal / km) + '。';
-  if (pb <= goal) out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + ' 已經快過門檻 ' + fmtTime(goal - pb) + ' — 達標了，恭喜！下一步：看看哪場認可賽事適合你再跑快一點。';
-  else out.innerHTML = '<strong>' + esc(head) + '</strong><br>你的 PB ' + fmtTime(pb) + '，還差 ' + fmtTime(pb - goal) + '，即是每公里要快約 ' + Math.round((pb - goal) / km) + ' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。';
+  var distName = EN ? (dist === 'marathon' ? 'Marathon' : (dist === 'half' ? 'Half marathon' : '10K')) : (dist === 'marathon' ? '全馬' : (dist === 'half' ? '半馬' : '10K'));
+  var head = EN
+    ? goalName + ' (' + distName + ' · ' + (sex === 'male' ? 'Men' : 'Women') + '): ' + fmtTime(goal) + ', average pace ' + fmtPace(goal / km) + '.'
+    : goalName + '（' + distName + '・' + (sex === 'male' ? '男子' : '女子') + '）：' + fmtTime(goal) + '，即是平均 ' + fmtPace(goal / km) + '。';
+  if (pb <= goal) out.innerHTML = '<strong>' + esc(head) + '</strong><br>' + (EN
+    ? 'Your PB ' + fmtTime(pb) + ' is already inside the standard by ' + fmtTime(goal - pb) + ' — you qualify. Next: pick a recognised race below and push it further.'
+    : '你的 PB ' + fmtTime(pb) + ' 已經快過門檻 ' + fmtTime(goal - pb) + ' — 達標了，恭喜！下一步：看看哪場認可賽事適合你再跑快一點。');
+  else out.innerHTML = '<strong>' + esc(head) + '</strong><br>' + (EN
+    ? 'Your PB ' + fmtTime(pb) + ' — gap ' + fmtTime(pb - goal) + ', about ' + Math.round((pb - goal) / km) + ' sec/km faster. No need to close it all at once — narrow it season by season.'
+    : '你的 PB ' + fmtTime(pb) + '，還差 ' + fmtTime(pb - goal) + '，即是每公里要快約 ' + Math.round((pb - goal) / km) + ' 秒。不用一次全部追回 — 逐季收窄，千里之行，始於足下。');
   if (target === 'schkm' && pb <= goal) {
     var pbdEl = document.getElementById('calc-pb-date');
     var pbds = pbdEl ? pbdEl.value : '';
@@ -3182,6 +3243,7 @@ function calcRun() {
       out.innerHTML = '<strong>' + esc(head) + '</strong><br>' + (EN ? 'Your PB ' + fmtTime(pb) + ' meets the standard on time, but it was run on ' + pbds + ', outside the Challenge Group qualifying window (1 January 2025 to 31 August 2026) — under the official terms it does not count towards the 2027 Challenge Group.' : '你的 PB ' + fmtTime(pb) + ' 在時間上達到門檻，但 PB 日期（' + pbds + '）不在挑戰組指定期間（2025 年 1 月 1 日至 2026 年 8 月 31 日）之內，按官方條款不計入 2027 挑戰組達標。');
     }
   }
+  out.innerHTML += nextRacesHtml(dist === 'marathon' ? 'full' : dist, null);
   var cbm = {};
   if (dist === 'marathon') cbm.marathon = pb; else if (dist === 'half') cbm.half = pb; else if (dist === '10k') cbm['10k'] = pb;
   calcBridgeOffer('calc-out', cbm);
@@ -3405,6 +3467,7 @@ function qualRun() {
     }
   }
   out.innerHTML = lines.join('<br>');
+  out.innerHTML += nextRacesHtml('full', null);
   calcBridgeOffer('qual-out', { marathon: pb });
   var qlines = [
     { k: EN ? 'Race' : '賽事', v: raceName },
@@ -3514,7 +3577,7 @@ function hxGapRun() {
   } else if ((d[11] || 0) > 1) {
     html += '<p style="margin-top:6px;font-size:12.5px;color:var(--dim)">' + (EN ? 'Standard sample: ' + d[11] + ' races.' : '標準樣本：' + d[11] + ' 場賽事。') + '</p>';
   }
-  out.innerHTML = html;
+  out.innerHTML = html + nextRacesHtml(null, 'hyrox');
   var hxCatEl = document.getElementById('hx-cat'), hxAgeEl = document.getElementById('hx-age');
   var hxGrp = ((hxCatEl && hxCatEl.options && hxCatEl.options[hxCatEl.selectedIndex]) ? hxCatEl.options[hxCatEl.selectedIndex].textContent : '')
     + ' · ' + ((hxAgeEl && hxAgeEl.options && hxAgeEl.options[hxAgeEl.selectedIndex]) ? hxAgeEl.options[hxAgeEl.selectedIndex].textContent : '');
@@ -3581,7 +3644,7 @@ function hxPredRun() {
     var g = total - d[0];
     html += '<p style="margin-top:8px;font-size:13.5px">' + (EN ? 'Gap to the podium standard for your group: ' : '與你組別的頒獎台標準相差：') + '<strong>' + hxGapTxt(g) + '</strong></p>';
   }
-  out.innerHTML = html;
+  out.innerHTML = html + nextRacesHtml(null, 'hyrox');
   var hpb = {};
   if (dist === 5000) hpb['5k'] = t; else if (dist === 10000) hpb['10k'] = t;
   calcBridgeOffer('hx-p-out', hpb);
@@ -3743,6 +3806,8 @@ function predRender(sex, inputs, vdotOpt, csOpt, bandMult, workout) {
   if (wxOn) html += '<p style="margin-top:8px;font-size:13px">天氣調整按所選天氣計算：氣溫 ' + PRED_WX.ta + '°C、相對濕度 ' + PRED_WX.rh + '%、風速 ' + PRED_WX.wind + ' km/h。一般天氣下以上面「預測時間」為準。</p>';
   out.innerHTML = html;
   out.style.display = 'block';
+  var predBucket = { e5000: '10k', e10000: '10k', ehm: 'half', emar: 'full' }[inputs.length ? inputs[0].k : ''] || '10k';
+  out.innerHTML += nextRacesHtml(predBucket, null);
   var pLines = [];
   for (var q2 = 0; q2 < inputs.length; q2++) {
     var iev = predEv(inputs[q2].k);
@@ -3889,8 +3954,16 @@ function renderFirst() {
   if (note) note.textContent = (answered && list.length) ? '按你的答案，這幾場適合你現在試：' : '';
   if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (answered ? '按你的答案，暫時未有完全適合的比賽 — 可更改答案，或到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>瀏覽。' : '暫時未有適合新手的香港比賽，可去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>瀏覽。') + '</p>'; return; }
   el.innerHTML = list.map(function (r) {
-    var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(r.venue) : '');
-    return '<div class="first-row"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + meta + '</div></div>'
+    var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(dispVenue(r)) : '');
+    // A first-timer's first questions are "how far, how much, by when"
+    // (wave 4): distance, fee and entry deadline ride on the card
+    // itself, from the race's stored fields — a field the data does
+    // not carry is simply left off, never filled in.
+    var distTxt = (r._dist && r._dist.length) ? r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join(EN ? ', ' : '、') : '';
+    var feeTxt = feeShort(r);
+    var dlTxt = r.entryDeadline ? (EN ? 'Entries close ' : '截止 ') + fmtMDW(r.entryDeadline) : (r.ballotCloseDate ? (EN ? 'Ballot closes ' : '抽籤截止 ') + fmtMDW(r.ballotCloseDate) : '');
+    var meta2 = [distTxt, feeTxt, dlTxt].filter(Boolean).join(' · ');
+    return '<div class="first-row"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + meta + '</div>' + (meta2 ? '<div class="meta">' + esc(meta2) + '</div>' : '') + '</div>'
       + statusBadge(r)
       + (r.sourceUrl ? '<a class="btn btn-line lk" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方詳情 ↗</a>' : '')
       + '</div>';
@@ -3947,10 +4020,10 @@ function bindCountdown() {
     if (box.style.display !== 'none') { box.style.display = 'none'; return; }
     box.style.display = 'block';
     var rt = kind === 'open'
-      ? (EN ? 'Sign up with your email — we will email you 7 days and 1 day before entries open.' : '留下電郵登記提醒 — 我們將於開報前 7 日及前 1 日以電郵通知。')
+      ? (EN ? 'Sign up with your email — we will email you about a week before and 1 day before entries open; if you sign up with less than a week to go, the earlier reminder follows as soon as possible.' : '留下電郵登記提醒 — 我們將於開報前約一星期及前一日以電郵通知；如登記時已不足一星期，會盡快補寄較早的一封。')
       : kind === 'ballot'
-      ? (EN ? 'Sign up with your email — we will email you 7 days and 1 day before the ballot closes.' : '留下電郵登記提醒 — 我們將於抽籤截止前 7 日及前 1 日以電郵通知。')
-      : (EN ? 'Sign up with your email — we will email you 7 days and 1 day before the entry deadline.' : '留下電郵登記提醒 — 我們將於報名截止前 7 日及前 1 日以電郵通知。');
+      ? (EN ? 'Sign up with your email — we will email you about a week before and 1 day before the ballot closes; if you sign up with less than a week to go, the earlier reminder follows as soon as possible.' : '留下電郵登記提醒 — 我們將於抽籤截止前約一星期及前一日以電郵通知；如登記時已不足一星期，會盡快補寄較早的一封。')
+      : (EN ? 'Sign up with your email — we will email you about a week before and 1 day before the entry deadline; if you sign up with less than a week to go, the earlier reminder follows as soon as possible.' : '留下電郵登記提醒 — 我們將於報名截止前約一星期及前一日以電郵通知；如登記時已不足一星期，會盡快補寄較早的一封。');
     box.innerHTML = '<div class="remindbox"><div class="rt">' + rt + '</div>'
       + '<div class="rowin"><input type="email" id="cdemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
       + '<button type="button" class="btn btn-red" id="cdsend-' + key + '" data-cdkind="' + kind + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
@@ -3984,15 +4057,48 @@ function submitCdReminder(key, kind, btn) {
     if (box2 && r) { box2.style.display = 'block'; box2.innerHTML = '<div class="remindbox">' + remindConfirmHtml(r, itxt) + '</div>'; }
   }).catch(function () { btn.disabled = false; if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
 }
+/* /deadlines filters (wave 4): closings and openings are separate
+   groups — the countdown list holds closings only (openings keep
+   their own section below), tiered by urgency instead of one flat
+   list running hundreds of days out. */
+var CD_F = { hk: false, road: false };
 function renderCountdown() {
   var ups = RACES.filter(function (r) { var a = cdAction(r); return a && daysTo(a.date) !== null && daysTo(a.date) >= 0; })
     .sort(function (a, b) { return cdAction(a).date.localeCompare(cdAction(b).date); });
+  var closings = ups.filter(function (r) { return cdAction(r).kind !== 'open'; });
   var el = document.getElementById('cd-list');
-  if (el) el.innerHTML = ups.length ? ups.map(cdRow).join('') : '<div class="empty">暫時沒有已核實的報名日期。</div>';
+  if (el) {
+    var list = closings;
+    if (CD_F.hk) list = list.filter(function (r) { return r.region === 'hong_kong'; });
+    if (CD_F.road) list = list.filter(function (r) { return r.raceType === 'road'; });
+    if (!list.length) {
+      el.innerHTML = '<div class="empty">' + (EN ? 'No verified closing dates match — loosen a filter to see more.' : '暫時沒有符合的已核實截止日期 — 放寬篩選可看更多。') + '</div>';
+    } else {
+      var tiers = [
+        { max: 7, zh: '7 日內', en: 'Within 7 days' },
+        { max: 30, zh: '8 至 30 日', en: '8–30 days' },
+        { max: Infinity, zh: '30 日後', en: 'More than 30 days away' }
+      ];
+      var html = '', used = {};
+      tiers.forEach(function (t) {
+        var rows = list.filter(function (r) { var d = daysTo(cdAction(r).date); return d !== null && d <= t.max && !used[r.sourceKey]; });
+        rows.forEach(function (r) { used[r.sourceKey] = 1; });
+        if (rows.length) html += '<div class="mine-gt" style="margin:16px 0 8px">' + (EN ? t.en : t.zh) + '</div>' + rows.map(cdRow).join('');
+      });
+      el.innerHTML = html;
+    }
+    var cf = document.querySelectorAll('[data-cdf]');
+    for (var ci = 0; ci < cf.length; ci++) {
+      cf[ci].classList.toggle('on', !!CD_F[cf[ci].getAttribute('data-cdf')]);
+      cf[ci].onclick = function () { var k = this.getAttribute('data-cdf'); CD_F[k] = !CD_F[k]; renderCountdown(); };
+    }
+  }
   var sub = document.getElementById('cd-sub');
-  if (sub && ups.length) sub.textContent += (EN ? ' (' + ups.length + ' races)' : '（共 ' + ups.length + ' 場）');
+  if (sub && closings.length && !sub.getAttribute('data-counted')) { sub.setAttribute('data-counted', '1'); sub.textContent += (EN ? ' (' + closings.length + ' races)' : '（共 ' + closings.length + ' 場）'); }
+  // Home strip is headed 即將截止 (closing soon): openings never
+  // appear in it (wave 4) — closings only, up to six, urgency order.
   var hubEl = document.getElementById('hub-cd-list');
-  if (hubEl) hubEl.innerHTML = ups.slice(0, 3).map(cdRow).join('');
+  if (hubEl) hubEl.innerHTML = closings.slice(0, 6).map(cdRow).join('');
   bindCountdown();
 }
 function keyRow(r) {
@@ -4093,7 +4199,7 @@ function bindOpenings() {
     if (!box) return;
     if (box.style.display !== 'none') { box.style.display = 'none'; return; }
     box.style.display = 'block';
-    box.innerHTML = '<div class="remindbox"><div class="rt">' + (EN ? 'Sign up with your email — we will email you 7 days and 1 day before entries open.' : '留下電郵登記提醒 — 我們將於開報前 7 日及前 1 日以電郵通知。') + '</div>'
+    box.innerHTML = '<div class="remindbox"><div class="rt">' + (EN ? 'Sign up with your email — we will email you about a week before and 1 day before entries open; if you sign up with less than a week to go, the earlier reminder follows as soon as possible.' : '留下電郵登記提醒 — 我們將於開報前約一星期及前一日以電郵通知；如登記時已不足一星期，會盡快補寄較早的一封。') + '</div>'
       + '<div class="rowin"><input type="email" id="opemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
       + '<button type="button" class="btn btn-red" data-opensend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
       + '<div class="rmsg" id="opmsg-' + key + '"></div>' + remindFineHtml() + '</div>';
@@ -4981,7 +5087,22 @@ function fmtChecked(iso) {
   return t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日 ' + ap + h12 + ':' + mm;
 }
 
+/* Cross-tab list sync (wave 4): when the saved list changes in
+   another tab, this tab refreshes its list views and card states
+   without a manual reload. */
+var XTAB_BOUND = false;
+function bindCrossTab() {
+  if (XTAB_BOUND) return;
+  XTAB_BOUND = true;
+  window.addEventListener('storage', function (e) {
+    if (!e.key || e.key !== LIST_KEY) return;
+    if (document.getElementById('mine-body')) renderMine();
+    if (document.getElementById('hub-mine')) renderStrip();
+    if (document.getElementById('grid')) render();
+  });
+}
 function init(data) {
+  bindCrossTab();
   DATA_CHECKED = data.sourceLastCheckedAt ? String(data.sourceLastCheckedAt).slice(0, 10) : '';
   RACES = (data.races || []).slice().sort(function (a, b) { var fa = raceFinished(a) ? 1 : 0, fb = raceFinished(b) ? 1 : 0; if (fa !== fb) return fa - fb; return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')); });
   RACES.forEach(function (r) { r._dist = distBuckets(r); r._method = entryMethodKind(r); RACE_BY_KEY[r.sourceKey] = r; });
@@ -6225,8 +6346,8 @@ const SCRIPT_TAIL_EN = "\n"
   + "WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];\n"
   + "DIST_LABEL = { full: 'Marathon', half: 'Half marathon', '10k': '10K', short: 'Short · Fun run', ultra: 'Ultra · Trail' };\n"
   + "CAL_SPORTS = [{ k: 'running', label: 'Running' }, { k: 'athletics', label: 'Athletics' }, { k: 'trail', label: 'Trail' }, { k: 'triathlon', label: 'Triathlon' }];\n"
-  + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '≈').replace('（估算）', '(est.)'); };\n";
-  + "VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };\n";
+  + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '≈').replace('（估算）', '(est.)'); };\n"
+  + "VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'hkaaa-preseason-trial-2027': 'Wan Chai Sports Ground', 'tcaa-open-championships-r1-2027': 'Wan Chai Sports Ground', 'hkaaa-easy-sports-2027': 'Wan Chai Sports Ground', 'lcsd-kwun-tong-athletics-2027': 'Kowloon Bay Sports Ground', 'hkgsa-division3-sc-part2-2027': 'Shing Mun Valley Swimming Pool', 'hkgsa-age-group-sc-champs-2027': 'Victoria Park Swimming Pool', 'trihk-aquathlon-1-2027': 'Hong Kong Sports Institute', 'run-with-love-2027': 'Hong Kong Science Park', 'uci-track-world-cup-hk-2027': 'Hong Kong Velodrome, Tseung Kwan O', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };\n";
 const SCRIPT_TAIL_CN = "\n"
   + "REGION_ZH = { hong_kong: '香港', japan: '日本', taiwan: '台湾', korea: '韩国', china: '中国', thailand: '泰国', singapore: '新加坡', malaysia: '马来西亞', vietnam: '越南', philippines: '菲律宾', india: '印度', indonesia: '印尼', kazakhstan: '哈薩克', usa: '美国', canada: '加拿大', mexico: '墨西哥', panama: '巴拿马', brazil: '巴西', chile: '智利', argentina: '阿根廷', peru: '秘鲁', ecuador: '厄瓜多尔', uk: '英国', ireland: '爱尔蘭', france: '法国', germany: '德国', spain: '西班牙', portugal: '葡萄牙', italy: '意大利', netherlands: '荷蘭', denmark: '丹麦', sweden: '瑞典', norway: '挪威', finland: '芬蘭', iceland: '冰島', switzerland: '瑞士', austria: '奧地利', czechia: '捷克', poland: '波蘭', latvia: '拉脱維亞', croatia: '克罗地亞', slovenia: '斯洛文尼亞', romania: '罗马尼亞', greece: '希臘', turkey: '土耳其', andorra: '安道尔', australia: '澳洲', new_zealand: '紐西蘭', south_africa: '南非', oman: '阿曼', qatar: '卡塔尔', uae: '阿联酋' };\n"
   + "SPORT_ZH = { running: '跑步', trail: '越野', athletics: '田徑', hyrox: 'HYROX', triathlon: '三铁', cycling: '单车', swimming: '游泳', basketball: '篮球', football: '足球', volleyball: '排球', handball: '手球', other: '其他' };\n"
@@ -6243,7 +6364,7 @@ const SCRIPT_TAIL_KO = "\n"
   + "DIST_LABEL = { full: '마라톤', half: '하프 마라톤', '10k': '10K', short: '단거리 · 펀런', ultra: '울트라 · 트레일' };\n"
   + "CAL_SPORTS = [{ k: 'running', label: '러닝' }, { k: 'athletics', label: '육상' }, { k: 'trail', label: '트레일' }, { k: 'triathlon', label: '트라이애슬론' }];\n"
   + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '약').replace('（估算）', '(추정)') };\n"
-  + "VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };\n";
+  + "VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'hkaaa-preseason-trial-2027': 'Wan Chai Sports Ground', 'tcaa-open-championships-r1-2027': 'Wan Chai Sports Ground', 'hkaaa-easy-sports-2027': 'Wan Chai Sports Ground', 'lcsd-kwun-tong-athletics-2027': 'Kowloon Bay Sports Ground', 'hkgsa-division3-sc-part2-2027': 'Shing Mun Valley Swimming Pool', 'hkgsa-age-group-sc-champs-2027': 'Victoria Park Swimming Pool', 'trihk-aquathlon-1-2027': 'Hong Kong Sports Institute', 'run-with-love-2027': 'Hong Kong Science Park', 'uci-track-world-cup-hk-2027': 'Hong Kong Velodrome, Tseung Kwan O', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };\n";
 const SCRIPT_TAIL_JA = "\n"
   + "REGION_ZH = { hong_kong: '香港', macau: 'マカオ', japan: '日本', taiwan: '台湾', korea: '韓国', china: '中国', thailand: 'タイ', singapore: 'シンガポール', malaysia: 'マレーシア', vietnam: 'ベトナム', philippines: 'フィリピン', india: 'インド', indonesia: 'インドネシア', kazakhstan: 'カザフスタン', usa: 'アメリカ', canada: 'カナダ', mexico: 'メキシコ', panama: 'パナマ', brazil: 'ブラジル', chile: 'チリ', argentina: 'アルゼンチン', peru: 'ペルー', ecuador: 'エクアドル', uk: 'イギリス', ireland: 'アイルランド', france: 'フランス', germany: 'ドイツ', spain: 'スペイン', portugal: 'ポルトガル', italy: 'イタリア', netherlands: 'オランダ', denmark: 'デンマーク', sweden: 'スウェーデン', norway: 'ノルウェー', finland: 'フィンランド', iceland: 'アイスランド', switzerland: 'スイス', austria: 'オーストリア', czechia: 'チェコ', poland: 'ポーランド', latvia: 'ラトビア', croatia: 'クロアチア', slovenia: 'スロベニア', romania: 'ルーマニア', greece: 'ギリシャ', turkey: 'トルコ', andorra: 'アンドラ', australia: 'オーストラリア', new_zealand: 'ニュージーランド', south_africa: '南アフリカ', oman: 'オマーン', qatar: 'カタール', uae: 'UAE', other: 'その他' };\n"
   + "SPORT_ZH = { running: 'ランニング', athletics: '陸上', hyrox: 'HYROX', trail: 'トレイルランニング', triathlon: 'トライアスロン', cycling: 'サイクリング', swimming: '水泳', basketball: 'バスケットボール', football: 'サッカー', volleyball: 'バレーボール', handball: 'ハンドボール', ocr: '障害物レース', duathlon: 'デュアスロン', aquathlon: 'アクアスロン', ultra: 'ウルトラランニング', other: 'その他の競技' };\n"
@@ -6252,7 +6373,7 @@ const SCRIPT_TAIL_JA = "\n"
   + "DIST_LABEL = { full: 'マラソン', half: 'ハーフマラソン', '10k': '10K', short: '短距離・ファンラン', ultra: 'ウルトラ・トレイル' };\n"
   + "CAL_SPORTS = [{ k: 'running', label: 'ランニング' }, { k: 'athletics', label: '陸上' }, { k: 'trail', label: 'トレイル' }, { k: 'triathlon', label: 'トライアスロン' }];\n"
   + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '約').replace('（估算）', '（推定）') };\n"
-  + "VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };\n";
+  + "VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'hkaaa-preseason-trial-2027': 'Wan Chai Sports Ground', 'tcaa-open-championships-r1-2027': 'Wan Chai Sports Ground', 'hkaaa-easy-sports-2027': 'Wan Chai Sports Ground', 'lcsd-kwun-tong-athletics-2027': 'Kowloon Bay Sports Ground', 'hkgsa-division3-sc-part2-2027': 'Shing Mun Valley Swimming Pool', 'hkgsa-age-group-sc-champs-2027': 'Victoria Park Swimming Pool', 'trihk-aquathlon-1-2027': 'Hong Kong Sports Institute', 'run-with-love-2027': 'Hong Kong Science Park', 'uci-track-world-cup-hk-2027': 'Hong Kong Velodrome, Tseung Kwan O', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };\n";
 
 const EN_SUBS = [
   // name display: English-first in EN mode
@@ -6429,13 +6550,25 @@ const EN_SUBS = [
   ["alt=\"參賽者上載的相片\"", "alt=\"Photo uploaded by a participant\""],
   ["留言暫時無法載入，請稍後再試。", "Comments could not be loaded — please try later."],
   ["載入中…", "Loading…"],
+  // wave 4: remaining comment-box + share gaps in EN mode (option
+  // values stay Chinese — they are stored data; only labels change)
+  ["\">頭段</option>", "\">Opening section</option>"],
+  ["\">中段</option>", "\">Middle section</option>"],
+  ["\">尾段</option>", "\">Final section</option>"],
+  ["\">補給</option>", "\">Aid stations</option>"],
+  ["\">天氣</option>", "\">Weather</option>"],
+  ["\">其他</option>", "\">Other</option>"],
+  ["<button type=\"button\" class=\"cmtchip\" data-cmtchip=\"我支持\" data-cmtkey=\"' + key + '\">我支持…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"最難忘的一區是\" data-cmtkey=\"' + key + '\">最難忘的一區…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"今年看點是\" data-cmtkey=\"' + key + '\">今年看點…</button>",
+   "<button type=\"button\" class=\"cmtchip\" data-cmtchip=\"The team I back is\" data-cmtkey=\"' + key + '\">The team I back…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"The most memorable section was\" data-cmtkey=\"' + key + '\">Most memorable section…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"This year\\'s highlight is\" data-cmtkey=\"' + key + '\">This year\\'s highlight…</button>"],
+  ["支持的隊伍、最難忘的一區、今年看點 — 一句即可", "The team you back, the most memorable section, this year\\'s highlight — one line is enough"],
+  ["id=\"p-share-btn\">分享我的推介卡</button>", "id=\"p-share-btn\">Share my picks card</button>"],
   // reminder box
-  ["不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前 7 日及前 1 日以電郵通知，共兩封。", "Do not miss the deadline — sign up with your email: we will remind you by email 7 days and 1 day before it, two emails in total."],
+  ["不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前約一星期及前一日以電郵通知，共兩封；如登記時已不足一星期，會盡快補寄較早的一封。", "Do not miss the deadline — sign up with your email: we will remind you by email about a week before and 1 day before it, two emails in total; if you sign up with less than a week to go, the earlier reminder follows as soon as possible."],
   ["placeholder=\"你的 email\"", "placeholder=\"Your email\""],
   [">登記</button>", ">Sign up</button>"],
   ["'請先填 email。'", "'Enter your email first.'"],
   ["'儲存中…'", "'Saving…'"],
-  ["'<div class=\"rt\">已登記 — 我們將於截止前 7 日及前 1 日以電郵通知。</div>'", "'<div class=\"rt\">Signed up — we will remind you 7 days and 1 day before the deadline.</div>'"],
+  ["'<div class=\"rt\">已登記 — 我們將於截止前約一星期及前一日以電郵通知。</div>'", "'<div class=\"rt\">Signed up — we will remind you about a week before and 1 day before the deadline.</div>'"],
   // toolbar / list
   ["+ ' / ' + RACES.length + ' 場'", "+ ' / ' + RACES.length + ' races'"],
   ["'顯示 '", "'Showing '"],

@@ -48,6 +48,15 @@ const HERO = `<header class="hero">
     </div>
     <h1 style="font-size:15.5px;line-height:1.65;margin-top:18px;max-width:640px;font-weight:400">為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。</h1>
     <div style="margin-top:14px"><a class="btn btn-red" href="/races?mode=all" style="text-decoration:none">瀏覽全部賽事 →</a></div>
+    <form class="hero-search" action="/races" method="get" role="search" style="margin-top:16px;display:flex;gap:8px;max-width:520px">
+      <input type="search" name="q" placeholder="搜尋賽事、城市或主辦單位" aria-label="搜尋賽事" style="flex:1;min-width:0">
+      <button type="submit" class="btn btn-red">搜尋</button>
+    </form>
+    <div class="hero-chips" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <a class="chip" href="/races?region=hong_kong&amp;status=open" style="text-decoration:none">香港・仲報得</a>
+      <a class="chip" href="/deadlines" style="text-decoration:none">即將截止</a>
+      <a class="chip" href="/deadlines#sec-openings" style="text-decoration:none">即將開報</a>
+    </div>
     <div class="doors">
       <a class="door" href="/beginner" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">新手指南，一步一步來。</div><span class="go">由這裡開始 →</span></a>
       <a class="door" href="/races" data-door="regular"><div class="dt">已在跑步</div><div class="ds">精選賽事，點按即選。</div><span class="go">精選賽事 →</span></a>
@@ -151,8 +160,9 @@ const SEC_RACES = `  <section class="sec" id="sec-races">
 const SEC_COUNTDOWN = `  <section class="sec" id="sec-countdown">
     <div class="sec-head"><h2>截止倒數</h2><span class="line"></span></div>
     <p class="sec-sub" id="cd-sub">只列已核實的報名關鍵日期，最緊急排前面。</p>
+    <div class="chips" id="cd-filters" style="margin-bottom:10px"><button type="button" class="chip" data-cdf="hk">只睇香港</button><button type="button" class="chip" data-cdf="road">只睇路跑</button></div>
     <div class="cd-list" id="cd-list"></div>
-    <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入行事曆，每場截止前 7 日及前 1 日提醒。</p><p class="p-note" style="margin-top:8px">未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期，確實時間以官方公布為準。</p></div>
+    <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入行事曆，每場截止前約一星期及前一日提醒；登記時如已不足一星期，會盡快補寄較早的一封。</p><p class="p-note" style="margin-top:8px">未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期，確實時間以官方公布為準。</p></div>
   </section>`;
 const SEC_OPENINGS = `  <section class="sec" id="sec-openings">
     <div class="sec-head"><h2>即將開報</h2><span class="line"></span></div>
@@ -434,6 +444,14 @@ const PAGES_EN_SUBS = [
   ["跑步・田徑・越野・三鐵", "Running · Athletics · Trail · Triathlon"],
   ["為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。", "Entry, ballot and deadline information for everyday runners racing in Hong Kong and overseas."],
   ["瀏覽全部賽事 →", "Browse all races →"],
+  ["搜尋賽事、城市或主辦單位", "Search races, cities or organisers"],
+  ["aria-label=\"搜尋賽事\"", "aria-label=\"Search races\""],
+  [">搜尋</button>", ">Search</button>"],
+  ["香港・仲報得", "Hong Kong · still open"],
+  ["即將截止", "Closing soon"],
+  ["即將開報", "Opening soon"],
+  ["只睇香港", "Hong Kong only"],
+  ["只睇路跑", "Road races only"],
   ["香港・台灣・日本及海外賽事", "Races in Hong Kong, Taiwan, Japan and beyond"],
   ["報名、抽籤與截止日期 — 逐項核實", "Entry, ballot and deadline details — checked item by item"],
   ["排序：<span id=\"tb-sortname\">最快截止</span>", "Sort: <span id=\"tb-sortname\">Earliest deadline</span>"],
@@ -551,7 +569,7 @@ const PAGES_EN_SUBS = [
   ["只列已核實的報名關鍵日期，最緊急排前面。", "Verified entry dates only — most urgent first."],
   ["未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期，確實時間以官方公布為準。", "Unopened races count to their opening day, ballots to the ballot close, open races to their entry deadline. Dates are the organiser's local date; exact times as officially announced."],
   ["訂閱截止日曆（全部賽事）</a>", "Subscribe to the deadline calendar (all races)</a>"],
-  ["下載 .ics 加入行事曆，每場截止前 7 日及前 1 日提醒。", "Add the .ics file to your calendar — every deadline gets a reminder 7 days and 1 day before."],
+  ["下載 .ics 加入行事曆，每場截止前約一星期及前一日提醒；登記時如已不足一星期，會盡快補寄較早的一封。", "Add the .ics file to your calendar — every deadline gets a reminder about a week before and 1 day before; sign up inside the last week and the earlier reminder follows as soon as possible."],
   // race finder (SEC_AI)
   ["<h2>個人篩選</h2>", "<h2>Race Finder</h2>"],
   ["按資格與預算，篩選你能參加的賽事。", "Filtered by eligibility and budget — races you can enter."],

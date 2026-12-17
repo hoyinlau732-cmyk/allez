@@ -93,8 +93,9 @@ try {
   else if (lang === 'zh-cn' || lang === 'ko' || lang === 'ja') html = SHELL.localize(html, lang);
   return html;
 }
-// Phase 1: page chrome in English; the partnership body copy stays
-// Chinese for now (Phase 2).
+// English: page chrome AND the partnership body copy (wave 4) —
+// editorial translations of the existing Chinese copy only; no new
+// claims, no prices, no partnership terms.
 const PARTNERS_EN_SUBS = [
   ['<title>ALLEZ — 主辦方合作</title>', '<title>ALLEZ — Organiser partnerships</title>'],
   ['content="ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法與參賽後感，一站盡覽。"', 'content="ALLEZ — a worldwide race calendar: races, entry deadlines, how to enter and runner reviews, all in one place."'],
@@ -104,6 +105,22 @@ const PARTNERS_EN_SUBS = [
   ['<a href="/rankings">達標計數機</a>', '<a href="/rankings">Standards Calculator</a>'],
   ['<h1>主辦方合作</h1>', '<h1>Organiser partnerships</h1>'],
   ['全世界比賽日曆。', 'A race calendar for the world.'],
+  ['與 ALLEZ 合作 — 把比賽帶到合適的跑手面前。', 'Partner with ALLEZ — put your race in front of the right runners.'],
+  ['精準參賽者', 'The right participants'],
+  ['按年齡、資格、PB 與預算配對，不亂推。', 'Matched by age, eligibility, PB and budget — never pushed at random.'],
+  ['截止倒數與重點曝光', 'Deadline countdowns and featured placement'],
+  ['比賽會出現在日曆、截止倒數與個人篩選，不用逐個渠道宣傳。', 'Your race appears in the calendar, the deadline countdown and personalised picks — no need to promote channel by channel.'],
+  ['真人參賽後感', 'Real runner reviews'],
+  ['跑手賽後在賽事頁留下後感，口碑逐屆累積。', 'Runners leave reviews on the race page after the event; word of mouth builds edition by edition.'],
+  ['合作查詢，一個聯絡點', 'One contact point for partnership enquiries'],
+  ['合作安排與宣傳配合，經一個聯絡點對接；參賽者的報名、付款與行程，仍由主辦方與持牌旅行社直接處理。', 'Partnership arrangements and promotion run through a single contact point; entries, payments and travel remain handled directly by the organiser and the licensed travel agency.'],
+  ['我們今天實際提供的：', 'What we actually provide today:'],
+  ['經核實的賽事上架（連同最後核實日期）、報名截止倒數、按資格與 PB 的個人配對推介、標準版網上報名表格（試行中），以及賽後參賽者後感累積。我們不承諾預留名額。', 'Verified race listings (with the last-checked date), entry-deadline countdowns, personalised recommendations matched on eligibility and PB, a standard online entry form (in trial), and post-race runner reviews that accumulate over time. We do not promise reserved places.'],
+  ['海外賽事套票：', 'Overseas race packages:'],
+  ['參賽名額 ＋ 酒店與行程，由持牌旅行社 Holication Travel Service Limited（牌照 354708）提供及售賣；賽前訓練班由訓練合作伙伴 Sportiverse 提供。', 'Entry places plus hotels and itineraries, provided and sold by the licensed travel agency Holication Travel Service Limited (licence 354708); pre-race training classes are provided by our training partner Sportiverse.'],
+  ['適合哪些主辦方：海外賽事想吸引香港跑手 ・ 本地賽事想填滿冷門組別 ・ 新賽事想要第一批口碑。', 'Who this suits: overseas races that want Hong Kong runners · local races filling less popular categories · new races building their first word of mouth.'],
+  ['WhatsApp 談合作 ↗', 'Talk partnerships on WhatsApp ↗'],
+  ['@allez.sport 私訊我們', 'Message us at @allez.sport'],
   ['資料來自各賽事主辦單位官方頁面；日期、費用與名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用的港幣數字是估算，實際收費以付款時為準。© 2026 ALLEZ。',
    'Race information comes from each event organiser\'s official pages; dates, fees and quotas can change — check the organiser\'s latest announcement before entering. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. © 2026 ALLEZ.']
 ];

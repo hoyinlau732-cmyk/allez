@@ -79,7 +79,7 @@ const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 // post-race URLs…) stay out of the slim payload; the full card on the
 // detail page / SCHKM hub fetches its one race from /api/race/<key>.
 // races.json itself is never modified here — only what is served.
-const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn'];
+const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'deadlineTimeHkt', 'openTime', 'openTz', 'openTzEn', 'openTimeHkt', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn'];
 function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
 const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
@@ -762,8 +762,15 @@ function reminderEmail(signup, stageName, stageDate, daysLeft) {
   return { subject: en ? enSubject : zhSubject, text: text, html: html };
 }
 // One scheduler pass: for every stored signup, every stored stage date
-// exactly 7 or exactly 1 Hong Kong days away gets its one email per
-// offset. A failed send is NOT logged, so the next pass retries it.
+// gets its "about a week before" email (offset 7) and its "day before"
+// email (offset 1). The week-before email fires when the stage is
+// exactly 7 Hong Kong days away — OR, as a catch-up, at the first pass
+// that finds the stage 2–6 days away with the week-before email not yet
+// sent (a signup created inside the 7-day window, or a missed pass, can
+// never otherwise receive it). The catch-up copy carries the true
+// days-left figure, so it never claims to be a 7-day notice. At d === 1
+// only the day-before email fires (it supersedes the catch-up). A
+// failed send is NOT logged, so the next pass retries it.
 let reminderRunActive = false;
 async function runReminderScheduler() {
   if (reminderRunActive) return;
@@ -777,12 +784,15 @@ async function runReminderScheduler() {
       for (const st of stages) {
         if (!st || !st.date) continue;
         const d = daysUntilDate(st.date, today);
-        if (d !== 7 && d !== 1) continue;
-        const key = signup.email + '|' + signup.raceKey + '|' + st.stage + '|' + st.date + '|' + d;
-        if (mailSentStore.keys[key]) continue;
-        const em = reminderEmail(signup, st.stage, st.date, d);
-        const r = await mail.sendMail({ to: signup.email, subject: em.subject, text: em.text, html: em.html });
-        if (r && r.ok) { mailSentStore.keys[key] = Date.now(); markMailSentDirty(); }
+        if (d === null || d < 1) continue;
+        const offsets = d === 1 ? [1] : (d === 7 ? [7] : (d < 7 ? [7] : []));
+        for (const off of offsets) {
+          const key = signup.email + '|' + signup.raceKey + '|' + st.stage + '|' + st.date + '|' + off;
+          if (mailSentStore.keys[key]) continue;
+          const em = reminderEmail(signup, st.stage, st.date, d);
+          const r = await mail.sendMail({ to: signup.email, subject: em.subject, text: em.text, html: em.html });
+          if (r && r.ok) { mailSentStore.keys[key] = Date.now(); markMailSentDirty(); }
+        }
       }
     }
     saveMailSent();
@@ -1940,8 +1950,15 @@ const SPORT_WORDS = [['三鐵', 'triathlon'], ['鐵人', 'triathlon'], ['HYROX',
 
 function retrieve(question, limit) {
   const q = String(question || '');
+  const qBudget = budgetNumOf(q);
   const scored = PUBLIC_RACES.map(r => {
     let s = 0;
+    // A budget named in the question boosts open races inside it, so
+    // the grounded candidates reach the context window (wave 4).
+    if (qBudget) {
+      const p0 = entryPhaseSrv(r);
+      if (p0 === 'open' || p0 === 'ballot-open') { const f0 = feeHkdOf(r); if (f0 !== null && f0 <= qBudget) s += 3; }
+    }
     const monthMatch = q.match(/(\d{1,2})\s*月/);
     if (monthMatch && r.startDate) {
       if (Number(r.startDate.slice(5, 7)) === Number(monthMatch[1])) s += 3;
@@ -1963,16 +1980,49 @@ function retrieve(question, limit) {
   return picked;
 }
 
+// Deterministic digest of every race whose entries are open (or whose
+// ballot is open) right now, built from stored fields only — the same
+// system-check facts the match tool binds to. The per-race assistant
+// gets this alongside its own race, so a general question ("any Hong
+// Kong 10K under HK$500 still open?") is answered from the site's real
+// open list instead of the model's impression of one race's page.
+function openRacesDigest() {
+  const t = hkToday();
+  const open = PUBLIC_RACES.filter(r => {
+    if (!r.startDate || r.startDate < t) return false;
+    const p = entryPhaseSrv(r);
+    return p === 'open' || p === 'ballot-open';
+  }).sort((a, b) => String(a.entryDeadline || a.ballotCloseDate || a.startDate).localeCompare(String(b.entryDeadline || b.ballotCloseDate || b.startDate)));
+  return open.map(r => {
+    const fee = feeHkdOf(r);
+    return '- ' + (r.nameZh || r.nameEn) + '（' + (REGION_ZH[r.region] || r.region) + (r.eventsNote ? '；' + String(r.eventsNote).slice(0, 60) : '') + '）'
+      + '；系統核對：報名狀態＝' + statusLabelForAi(r)
+      + (fee !== null ? '；費用（港幣）＝約 HK$' + fee : '；費用（港幣）＝未有提供')
+      + ((r.entryDeadline || r.ballotCloseDate) ? '；截止＝' + (r.entryDeadline || r.ballotCloseDate) : '');
+  }).join('\n');
+}
+
 async function handleChat(body) {
   const q = String(body.question || '').slice(0, 500).trim();
   if (!q) return { error: 'missing question' };
   const picked = retrieve(q, 12);
-  const context = picked.map(r => raceLine(r, false)).join('\n\n');
+  // Same deterministic discipline as the match tool (wave 4): a budget
+  // named in the question is parsed here, every candidate carries its
+  // system-check line and verdict, and recommendable races are put
+  // first — the model may not deny an open, in-budget race exists when
+  // its own context marks that race 可推介.
+  const budgetNum = budgetNumOf(q);
+  const verdictOf = r => matchVerdict(r, { budgetNum, age: 0, gender: '', level: '' });
+  const ordered = picked.slice().sort((a, b) => (verdictOf(b).ok ? 1 : 0) - (verdictOf(a).ok ? 1 : 0));
+  const context = ordered.map(r => {
+    const v = verdictOf(r);
+    return raceLine(r, false) + '\n' + matchCheckLine(r, budgetNum) + '\n' + (v.ok ? '系統核對・結論：可推介' : '系統核對・結論：未推介 — ' + v.reasons.join('；'));
+  }).join('\n\n');
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: '賽事資料：\n' + context + '\n\n訪客問題：' + q + '\n\n請根據資料回答。如果有符合的賽事，逐場列出名稱、日期、地點、組別、報名方法與費用重點，並提醒報名截止（如有）。' },
+    { role: 'user', content: '賽事資料：\n' + context + '\n\n訪客問題：' + q + '\n\n請根據資料回答。如果有符合的賽事，逐場列出名稱、日期、地點、組別、報名方法與費用重點，並提醒報名截止（如有）。重要：每場賽事附有「系統核對」與「系統核對・結論」兩行，由系統按資料判定。結論為「可推介」的賽事即是現正接受報名（或抽籤進行中）而又符合訪客所講條件（包括預算）的賽事 — 不可說成沒有這類賽事，不可說它未開放或者超出預算；結論為「未推介」的，只可引用該行列出的原因。' },
   ], { temperature: 0.4, maxTokens: 3500 });
-  return { answer, races: picked.map(r => r.sourceKey) };
+  return { answer, races: ordered.map(r => r.sourceKey) };
 }
 
 // --- shared candidate discipline for the matching tools -----------
@@ -2075,7 +2125,23 @@ async function handleMatch(body) {
   // page's own open list shows as enterable and in budget.
   cand = prioritiseCandidates(cand);
   cand.sort((a, b) => (verdicts.get(b.sourceKey).ok ? 1 : 0) - (verdicts.get(a.sourceKey).ok ? 1 : 0));
-  cand = cand.slice(0, 18);
+  // Home-region rule (wave 4): when the visitor asked for Hong Kong, or
+  // set no region at all, Hong Kong races outrank overseas ones inside
+  // the recommendable group — an overseas race must never headline a
+  // Hong Kong beginner's list (the model sees this order, and the
+  // client renders the returned keys in this order). A visitor who
+  // explicitly picked another region already had the list filtered to
+  // it above, so this never overrides an explicit choice.
+  if (!region || region === 'any' || region === 'hong_kong') {
+    cand.sort((a, b) => (verdicts.get(b.sourceKey).ok ? 1 : 0) - (verdicts.get(a.sourceKey).ok ? 1 : 0)
+      || ((b.region === 'hong_kong' ? 1 : 0) - (a.region === 'hong_kong' ? 1 : 0)));
+  }
+  // 12 candidates, not 18 (wave 4): the context is the bulk of the
+  // prompt, and 18 full race lines made answers take 18–30s. Twelve
+  // verdict-ordered candidates keep every recommendable race the old
+  // slice surfaced (recommendable races sort first) while cutting the
+  // prompt — and the reasoning time — by roughly a third.
+  cand = cand.slice(0, 12);
   if (!cand.length) return { answer: isEn(body) ? 'No races on the site match your conditions among those still open. Try widening the region, sport or months.' : '按你填的條件，站內暫時沒有未截止的賽事符合。可以放寬地區、運動或者月份再試。', races: [] };
 
   const context = cand.map(r => raceLine(r, false) + '\n' + matchCheckLine(r, budgetNum) + '\n' + (verdicts.get(r.sourceKey).ok ? '系統核對・結論：可推介' : '系統核對・結論：未推介 — ' + verdicts.get(r.sourceKey).reasons.join('；'))).join('\n\n');
@@ -2103,7 +2169,14 @@ async function handleRecommend(body) {
   if (region && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
   const monthNums = (months.match(/\d{1,2}/g) || []).map(Number);
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
-  cand = prioritiseCandidates(cand).slice(0, 18);
+  cand = prioritiseCandidates(cand);
+  // Same home-region rule as /api/match: no explicit region (or Hong
+  // Kong) → local races first; an explicit other region was filtered
+  // to above. Slice trimmed 18 → 12 for answer speed, as in match.
+  if (!region || region === 'any' || region === 'hong_kong') {
+    cand.sort((a, b) => (b.region === 'hong_kong' ? 1 : 0) - (a.region === 'hong_kong' ? 1 : 0));
+  }
+  cand = cand.slice(0, 12);
   if (!cand.length) return { answer: isEn(body) ? 'No races on the site match your conditions among those still open. Try widening the months or region.' : '按你填的條件，站內暫時沒有未截止的賽事符合。可以放寬月份或者地區再試。', races: [] };
   const context = cand.map(r => raceLine(r, false) + '\n' + matchCheckLine(r, budgetNumOf(budget))).join('\n\n');
   const profile = '訪客資料：現有成績（PB）：' + (pb || '未填') + '；目標：' + (goal || '未填') + '；預算：' + (budget || '未填') + '；偏好月份：' + (months || '未填') + '。';
@@ -2120,8 +2193,8 @@ async function handleAssistant(body) {
   const q = String(body.question || '').slice(0, 500).trim();
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: '賽事資料：\n' + raceLine(r, true) + '\n\n' + (q
-      ? '訪客關於這場賽事報名的問題：' + q + '\n請根據資料逐步解答；如果涉及外國報名平台或者程序，用中文解釋清楚每一步，資料沒有寫的部分要說明以官方頁面為準。'
+    { role: 'user', content: '賽事資料：\n' + raceLine(r, true) + '\n\n站內現正接受報名／抽籤進行中的賽事（系統核對，費用為港幣約數）：\n' + openRacesDigest() + '\n\n' + (q
+      ? '訪客關於這場賽事報名的問題：' + q + '\n請根據資料逐步解答；如果涉及外國報名平台或者程序，用中文解釋清楚每一步，資料沒有寫的部分要說明以官方頁面為準。如果訪客問的是其他賽事（例如有沒有其他開放中、某個預算以內的賽事），按上面「站內現正接受報名」名單回答：名單上有的賽事即是現正開放，不可說成沒有或者未開放；費用按名單上的港幣約數比較，不可另作數字。'
       : '請做這場賽事的報名助手：用中文逐步教訪客如何報名這場賽事（按資料中的報名步驟與方法），解釋清楚是抽籤還是先到先得、是否需要達標、如何付款、何時截止，以及海外參加者要注意什麼。資料沒有寫的不要作，說明以官方頁面為準。') },
   ], { temperature: 0.4, maxTokens: 3500 });
   return { answer };

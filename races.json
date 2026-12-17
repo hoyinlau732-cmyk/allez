@@ -828,7 +828,8 @@
     "Check the ballot result; if drawn, pay or confirm online within the deadline",
     "If places remain, enter during the public entry period, first come, first served",
     "Submit participant details and the declaration before the specified date"
-   ]
+   ],
+   "organiserEn": "Leisure and Cultural Services Department"
   },
   {
    "sourceKey": "unicef-hero-run-2027",
@@ -1282,7 +1283,8 @@
     ],
     "sourcesLine": "資料來源：中國香港田徑總會官方賽事章程（2027 年季前田徑測試賽），2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official HKAAA regulations for the 2027 Pre-season Athletics Trial, checked 17 December 2026."
-   }
+   },
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "kaohsiung-marathon-2027",
@@ -2353,7 +2355,8 @@
    },
    "deadlineTime": "19:00",
    "deadlineTz": "香港時間",
-   "deadlineTzEn": "Hong Kong time"
+   "deadlineTzEn": "Hong Kong time",
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "hkba-league-2026-playoffs",
@@ -3209,7 +3212,8 @@
     "After entry is confirmed, check the HKAAA timetable and start lists to confirm your events and times."
    ],
    "lastVerified": "2026-12-17",
-   "tbcKind": "unannounced"
+   "tbcKind": "unannounced",
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "buriram-marathon-2027",
@@ -3570,7 +3574,8 @@
    ],
    "qualifyNote": "參賽者必須為田總註冊運動員，並經屬會／學校／田總認可單位報名；本屆章程尚未公布，未有公布最低參賽標準。",
    "lastVerified": "2026-12-17",
-   "tbcKind": "unannounced"
+   "tbcKind": "unannounced",
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "run-with-love-2027",
@@ -3837,7 +3842,8 @@
     "Search SmartPLAY by district and \"swimming\" for age-group competitions, and check your age group and the events you want.",
     "Submit online within the entry period; oversubscribed events go to a ballot first, and drawn entrants pay as directed (fees per that district's regulations).",
     "If places remain after the ballot, public entry opens, first come, first served. All 18 districts run their own age-group swimming competitions — you need not enter your own district."
-   ]
+   ],
+   "organiserEn": "Leisure and Cultural Services Department"
   },
   {
    "sourceKey": "cahk-local-season-2027",
@@ -4222,7 +4228,8 @@
     "Arrive on time on the assessment day; events in which you meet the standard are recorded under the HKAAA badge scheme."
    ],
    "lastVerified": "2026-12-17",
-   "tbcKind": "unannounced"
+   "tbcKind": "unannounced",
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "tarawera-ultra-2027",
@@ -4389,7 +4396,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Marathon US$189 (tier until 5 January 2027)",
+   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -4621,7 +4628,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "HK$390 per person (same price for individual and two-person entries in the 5 km and 10 km)",
+   "feeNoteEn": "Local runners HK$350 per person; overseas runners HK$390 per person (same price for individual and two-person entries in the 5 km and 10 km)",
    "guideStepsEn": [
     "Go to the STREETATHON website and choose the Neighbourhood Run",
     "Choose 5K or 10K, and the individual / pair category",
@@ -4847,7 +4854,8 @@
     "After entry is confirmed, check the HKAAA timetable and start lists to confirm your events and times."
    ],
    "lastVerified": "2026-12-17",
-   "tbcKind": "unannounced"
+   "tbcKind": "unannounced",
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "challenge-wanaka-2027",
@@ -5054,7 +5062,8 @@
     "Every LCSD district runs age-group competitions (athletics, badminton, swimming, table tennis, tennis) — you need not enter Kwun Tong; search SmartPLAY by district and sport."
    ],
    "entryType": "ballot",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "organiserEn": "Leisure and Cultural Services Department"
   },
   {
    "sourceKey": "seville-marathon-2027",
@@ -5309,7 +5318,8 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "organiserEn": "Triathlon Association of Hong Kong, China"
   },
   {
    "sourceKey": "napoli-half-2027",
@@ -5923,7 +5933,8 @@
    ],
    "entryType": "ballot",
    "qualifyNote": "只接受香港小學以學校隊伍形式參加（每隊 8–10 人，可混合性別，每校每組最多 2 隊）；曾參加簡易運動大賽／運動體驗計劃田徑訓練課程的學校可獲優先取錄。甲組：2017–2018 年出生（名額 30 隊）；乙組：2019–2020 年出生（名額 15 隊）。不准穿釘鞋。",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "im-nz-2027",
@@ -6593,7 +6604,8 @@
     "Choose your events and give your personal details and HKAAA registration number to your club / school official.",
     "The club / school completes the forms and payment together and submits them to the HKAAA before the deadline in the regulations.",
     "After entry is confirmed, check the HKAAA timetable and start lists to confirm your events and times."
-   ]
+   ],
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "nagoya-womens-marathon-2027",
@@ -7007,7 +7019,8 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "organiserEn": "Triathlon Association of Hong Kong, China"
   },
   {
    "sourceKey": "hyrox-madrid-2027",
@@ -7145,7 +7158,8 @@
     "Choose your events and give your personal details and HKAAA registration number to your club / school official.",
     "The club / school completes the forms and payment together and submits them to the HKAAA before the deadline in the regulations.",
     "After entry is confirmed, check the HKAAA timetable and start lists to confirm your events and times."
-   ]
+   ],
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "im703-doha-2027",
@@ -8459,7 +8473,8 @@
     "Choose your events and give your personal details and HKAAA registration number to your club / school official.",
     "The club / school completes the forms and payment together and submits them to the HKAAA before the deadline in the regulations.",
     "After entry is confirmed, check the HKAAA timetable and start lists to confirm your events and times."
-   ]
+   ],
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "ttra-sky-hunter-2027",
@@ -8848,7 +8863,8 @@
     "Choose your events and give your personal details and HKAAA registration number to your club / school official.",
     "The club / school completes the forms and payment together and submits them to the HKAAA before the deadline in the regulations.",
     "After entry is confirmed, check the HKAAA timetable and start lists to confirm your events and times."
-   ]
+   ],
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "vienna-marathon-2027",
@@ -8940,7 +8956,8 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "organiserEn": "Triathlon Association of Hong Kong, China"
   },
   {
    "sourceKey": "streetathon-inclusion-run-2027",
@@ -10340,7 +10357,8 @@
     "Choose your events and give your personal details and HKAAA registration number to your club / school official.",
     "The club / school completes the forms and payment together and submits them to the HKAAA before the deadline in the regulations.",
     "After entry is confirmed, check the HKAAA timetable and start lists to confirm your events and times."
-   ]
+   ],
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "helsinki-marathon-2027",
@@ -10617,7 +10635,8 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "organiserEn": "Triathlon Association of Hong Kong, China"
   },
   {
    "sourceKey": "sendai-half-2027",
@@ -10997,7 +11016,8 @@
     "Choose your events and give your personal details and HKAAA registration number to your club / school official.",
     "The club / school completes the forms and payment together and submits them to the HKAAA before the deadline in the regulations.",
     "After entry is confirmed, check the HKAAA timetable and start lists to confirm your events and times."
-   ]
+   ],
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
   },
   {
    "sourceKey": "im-lanzarote-2027",
@@ -16411,7 +16431,7 @@
    "venue": "起終點：奧林匹克體育場",
    "organiser": "Le Champion",
    "eventsNote": "全程馬拉松、半程馬拉松、7.5K、兒童跑；比賽週末為 10 月 30–31 日",
-   "entryMethod": "一般報名於2026年12月19日中午12時（中歐時間）於官方網站開放，採先到先得制，不設抽籤，額滿即止。主辦機構Le Champion會員可於12月14日至18日優先報名，名額有限。",
+   "entryMethod": "一般報名於 2026 年 12 月 19 日（星期六）分段開放（中歐時間）：半馬 10:00、全馬 12:00、7.5K 與兒童跑 14:00，經官方網站報名，先到先得，不設抽籤，額滿即止。主辦機構 Le Champion 會員可於 12 月 14 日至 18 日優先報名，名額有限。",
    "feeNote": "全馬 €150（含賽事上衣）",
    "entryDeadline": null,
    "entryOpenDate": "2026-12-19",
@@ -16438,7 +16458,7 @@
    "certUrl": null,
    "tbcKind": "upcoming",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "keyRace": true,
    "feeNoteEn": "Marathon €150 (race top included)",
    "guideStepsEn": [
@@ -16447,8 +16467,12 @@
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
-   "entryMethodEn": "General entry opens at 12:00 noon (CET) on 19 Dec 2026 on the official website, first come, first served, no ballot, until full. Le Champion members may enter with priority from 14 to 18 Dec, places limited.",
-   "eventsNoteEn": "Marathon, half marathon, 7.5K, kids run; race weekend 30-31 Oct"
+   "entryMethodEn": "General entry opens in phases on Saturday 19 Dec 2026 (CET): half marathon 10:00, marathon 12:00, 7.5K and kids runs 14:00, on the official website — first come, first served, no ballot, until full. Le Champion members may enter with priority from 14 to 18 Dec, places limited.",
+   "eventsNoteEn": "Marathon, half marathon, 7.5K, kids run; race weekend 30-31 Oct",
+   "openTime": "12:00",
+   "openTz": "中歐時間",
+   "openTzEn": "CET",
+   "openTimeHkt": "19:00"
   },
   {
    "sourceKey": "frankfurt-marathon-2027",
@@ -17909,12 +17933,16 @@
    "certUrl": null,
    "entryType": "ballot",
    "qualifyNote": null,
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "tbcKind": null,
    "keyRace": true,
    "feeNoteEn": "€180 payable after a successful ballot (waitlist places €200)",
    "entryMethodEn": "Entry in two phases: 2026 participants may enter with priority from 10 to 14 Dec; all other runners register for the ballot on the official platform from 15 to 21 Dec - registration is free but requires a EUR 5 card pre-authorisation hold. Drawn runners receive a link between 13 and 20 Jan 2027 and must pay within the deadline to confirm; unpaid places go to the waiting list.",
-   "eventsNoteEn": "Marathon"
+   "eventsNoteEn": "Marathon",
+   "deadlineTime": "10:59",
+   "deadlineTz": "西班牙本土時間",
+   "deadlineTzEn": "Spanish mainland time",
+   "deadlineTimeHkt": "17:59"
   },
   {
    "sourceKey": "kanazawa-marathon-2027",
