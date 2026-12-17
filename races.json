@@ -38,9 +38,9 @@
    "lastYearNote": null,
    "verifiedAt": "2026-12-16",
    "photoCc": null,
-   "resultsUrl": null,
+   "resultsUrl": "https://www.honolulumarathon.org/results/",
    "photosUrl": null,
-   "certUrl": null,
+   "certUrl": "https://www.honolulumarathon.org/results/",
    "entryType": "fcfs",
    "tbcKind": null,
    "lastVerified": "2026-12-16",
@@ -1685,7 +1685,7 @@
    "photosUrl": null,
    "certUrl": null,
    "feeNoteEn": "Marathon HK$600 / Half marathon HK$520 / 10 km HK$420 (local participants)",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "guideStepsEn": [
     "The Standard Chartered Hong Kong Marathon uses a public ballot: during the entry period, register an account at hkmarathon.com and apply for the marathon / half marathon / 10K category.",
     "Wait for the ballot result (notified by email); if drawn, pay online within the deadline to secure the place.",
@@ -1726,6 +1726,93 @@
     ],
     "sourceNote": "路段與位置按官方公布路線整理，詳見本頁賽道分析。",
     "sourceNoteEn": "Sections and positions compiled from the officially published route — see the course analysis on this page."
+   },
+   "entryType": "ballot",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-17",
+    "sections": [
+     {
+      "title": "領取跑手包",
+      "rows": [
+       [
+        "地點",
+        "九龍啟德體藝館（渣打香港馬拉松博覽會）"
+       ],
+       [
+        "日期",
+        "2027 年 1 月 13–15 日 15:00–21:00；1 月 16 日 08:30–16:00"
+       ],
+       [
+        "預約",
+        "須於 1 月上旬經官方系統預約領取時段；領取電郵將於 2026 年 12 月下旬起寄出，附個人二維碼，亦可登入跑手帳戶下載"
+       ],
+       [
+        "要帶什麼",
+        "附二維碼的跑手包領取電郵及香港身份證或護照"
+       ],
+       [
+        "注意",
+        "比賽日不設領取；如 2027 年 1 月 7 日仍未能下載領取電郵，可致電 (852) 2577 0800 向大會查詢"
+       ]
+      ]
+     },
+     {
+      "title": "起跑安排",
+      "rows": [
+       [
+        "全馬／半馬起點",
+        "尖沙咀彌敦道"
+       ],
+       [
+        "終點",
+        "維多利亞公園"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "Venue",
+        "Kai Tak Arena, Kowloon (Standard Chartered Hong Kong Marathon Expo)"
+       ],
+       [
+        "Dates",
+        "13–15 January 2027, 3:00pm–9:00pm; 16 January 2027, 8:30am–4:00pm"
+       ],
+       [
+        "Booking",
+        "Book a collection slot through the official system in early January. The collection email, with your personal QR code, is sent from late December 2026 and can also be downloaded from the Runner Dashboard"
+       ],
+       [
+        "Bring",
+        "The runner's pack collection email with QR code and your Hong Kong identity card or passport"
+       ],
+       [
+        "Note",
+        "No collection on race day. If you still cannot download the collection email by 7 January 2027, contact the organiser on (852) 2577 0800"
+       ]
+      ]
+     },
+     {
+      "title": "Start",
+      "rows": [
+       [
+        "Marathon / half marathon start",
+        "Nathan Road, Tsim Sha Tsui"
+       ],
+       [
+        "Finish",
+        "Victoria Park"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：渣打香港馬拉松官方網站（hkmarathon.com）賽事重要事項及領取跑手包公布，2026 年 12 月 17 日核實。",
+    "sourcesLineEn": "Source: official Standard Chartered Hong Kong Marathon website (hkmarathon.com), event important notice and runner's pack collection details, checked 17 December 2026."
    }
   },
   {
@@ -4249,7 +4336,8 @@
     "provider": "Holication",
     "url": "https://holication.hk/products/daegu-marathon",
     "contentsZh": "參賽名額（全馬／10K／5K）＋2 晚酒店＋新世界百貨餐飲券",
-    "contentsEn": "Race entry (marathon / 10K / 5K) + 2 nights' hotel + Shinsegae dining voucher"
+    "contentsEn": "Race entry (marathon / 10K / 5K) + 2 nights' hotel + Shinsegae dining voucher",
+    "soldOut": true
    },
    "feeNoteEn": "Marathon KRW 90,000; 10K KRW 60,000; 5K health run KRW 30,000",
    "lastVerified": "2026-12-16",
