@@ -135,7 +135,7 @@ function build(lang) {
     + '</section>';
   return shell.page({
     title: en ? 'ALLEZ — Overseas race packages' : 'ALLEZ — 海外賽事套票',
-    page: 'packages', active: 'packages', lang: en ? 'en' : 'zh', body: body
+    page: 'packages', active: 'packages', lang: lang, body: body
   });
 }
 

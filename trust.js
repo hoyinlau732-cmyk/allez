@@ -65,6 +65,34 @@ ${SHELL.sitebar('', lang)}
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — IRONMAN 70.3 艾哈邁達巴德：報名費更正</div>
+        <div class="meta" style="white-space:normal">IRONMAN 70.3 艾哈邁達巴德 2027 早前列出的報名費，經核實是另一場賽事（清奈站）的金額。按 IRONMAN 官方報名頁，艾哈邁達巴德站個人組為 INR 46,200／41,580、接力隊長 INR 59,950／53,955（已包 18% GST 及處理費），我們已更正。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — Tarawera、Puerto Vallarta 及墾丁越野賽：官方連結更正</div>
+        <div class="meta" style="white-space:normal">這三場 UTMB 系列賽事早前均連結至另一場賽事（Zugspitz）的頁面。我們已更正為各自的官方網站，並按官方公布補上報名安排：Tarawera 一般報名於 2026 年 4 月 16 日開始；Puerto Vallarta 現正接受報名；墾丁越野賽截止報名為 2026 年 12 月 31 日，長距離組別設 UTMB Index 要求。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 拿坡里半程馬拉松：官方連結、費用及狀態更正</div>
+        <div class="meta" style="white-space:normal">拿坡里半程馬拉松 2027 早前只連結至意大利田徑總會的一篇文章，並顯示為接受報名。按主辦單位 Napoli Running 官方公布，一般名額已售罄（尚有少量慈善名額），我們已更正官方連結及報名狀態，並補上分級費用及領取號碼布安排。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 里斯本半程馬拉松：報名狀態更正</div>
+        <div class="meta" style="white-space:normal">里斯本半程馬拉松 2027 早前顯示為接受報名。按 AIMS 引述主辦單位的公布，此賽事改以抽籤分配名額，抽籤已於 2026 年 5 月 19 日截止、中籤名單於 6 月公布，我們已更正為已截止，並補上抽籤日期；現可經大會官方合作旅行社或慈善機構名額參加。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — Mesa 馬拉松：報名費撤下</div>
+        <div class="meta" style="white-space:normal">Mesa 馬拉松 2027 早前列出全馬報名費 US$189，但此金額未能在主辦單位官方網站核實，我們已先行撤下，改為標明官方未有公布金額，待官方頁面確認後再補上。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — IRONMAN 艾哈邁達巴德、巴拿馬、清奈及紐西蘭站：官方連結更正</div>
+        <div class="meta" style="white-space:normal">這四場賽事早前只連結至 IRONMAN Pro Series 賽程頁。我們已更正為各自的官方賽事頁，並按官方公布更新狀態：巴拿馬站一般名額已售罄；艾哈邁達巴德、清奈及紐西蘭站現正接受報名。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — STREETATHON 鄰舍跑：報名費更正</div>
+        <div class="meta" style="white-space:normal">STREETATHON 鄰舍跑 2027 早前只列出海外跑手的費用。按主辦單位官方公布，本地跑手每人 HK$350、海外跑手每人 HK$390，我們已補上本地費用，並補上截止報名日期（2027 年 1 月 14 日）。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 17 日 — 廣州馬拉松：報名截止日期更正</div>
         <div class="meta" style="white-space:normal">廣州馬拉松 2026 早前將報名截止日期寫成 9 月 28 日。按大會官方公布，9 月 28 日是首輪中籤者的繳費限期，抽籤申請於 9 月 11 日截止，我們已更正為 2026 年 9 月 11 日，並補上申請人的成績要求。</div></div>
       </div></div>
@@ -277,6 +305,27 @@ const TRUST_EN_SUBS = [
   ['香港長跑百傑排名改為連結原站', 'Hong Kong Top 100 rankings changed to a link to the original site'],
   ['我們原本將民間整理者馮顯峰的「香港長跑百傑」名單全文刊登在本站。經與原作者溝通之後，我們已將整份名單移除，改為只提供連結去原作者的網站 hktop100.run；名單與成績以原站為準。多謝原作者提醒，亦多謝他多年來義務整理這份名單。',
    'We originally published the full "Hong Kong Long-Distance Top 100" list, compiled by 馮顯峰, on this site. After speaking with the author, we have removed the full list and now link only to the author\'s site, hktop100.run; the list and results there prevail. Thanks to the author for the reminder, and for maintaining the list voluntarily over the years.'],
+  ['2026 年 12 月 17 日 — IRONMAN 70.3 艾哈邁達巴德：報名費更正', '17 December 2026 — IRONMAN 70.3 Amdavad: entry fee corrected'],
+  ['IRONMAN 70.3 艾哈邁達巴德 2027 早前列出的報名費，經核實是另一場賽事（清奈站）的金額。按 IRONMAN 官方報名頁，艾哈邁達巴德站個人組為 INR 46,200／41,580、接力隊長 INR 59,950／53,955（已包 18% GST 及處理費），我們已更正。',
+   'The entry fees previously listed for IRONMAN 70.3 Amdavad 2027 were, on verification, the fees of another race (Chennai). Under the official IRONMAN registration page, Amdavad individual entry is INR 46,200 / 41,580 and the relay team captain INR 59,950 / 53,955 (including 18% GST and processing fees). Corrected.'],
+  ['2026 年 12 月 17 日 — Tarawera、Puerto Vallarta 及墾丁越野賽：官方連結更正', '17 December 2026 — Tarawera, Puerto Vallarta and Kenting trail races: official links corrected'],
+  ['這三場 UTMB 系列賽事早前均連結至另一場賽事（Zugspitz）的頁面。我們已更正為各自的官方網站，並按官方公布補上報名安排：Tarawera 一般報名於 2026 年 4 月 16 日開始；Puerto Vallarta 現正接受報名；墾丁越野賽截止報名為 2026 年 12 月 31 日，長距離組別設 UTMB Index 要求。',
+   'These three UTMB World Series races previously all linked to another race\'s page (Zugspitz). They now link to their own official websites, with entry arrangements added from official publications: Tarawera general entry opened on 16 April 2026; Puerto Vallarta is open for entries; the Kenting race closes entries on 31 December 2026 and its long distances require a UTMB Index.'],
+  ['2026 年 12 月 17 日 — 拿坡里半程馬拉松：官方連結、費用及狀態更正', '17 December 2026 — Napoli City Half Marathon: official link, fees and status corrected'],
+  ['拿坡里半程馬拉松 2027 早前只連結至意大利田徑總會的一篇文章，並顯示為接受報名。按主辦單位 Napoli Running 官方公布，一般名額已售罄（尚有少量慈善名額），我們已更正官方連結及報名狀態，並補上分級費用及領取號碼布安排。',
+   'The Napoli City Half Marathon 2027 previously linked only to an Italian federation article and was shown as open for entries. Under the organiser Napoli Running\'s official publications, general entries have sold out (a small number of charity entries remain). The official link and entry status have been corrected, and tiered fees and bib collection arrangements added.'],
+  ['2026 年 12 月 17 日 — 里斯本半程馬拉松：報名狀態更正', '17 December 2026 — Lisbon Half Marathon: entry status corrected'],
+  ['里斯本半程馬拉松 2027 早前顯示為接受報名。按 AIMS 引述主辦單位的公布，此賽事改以抽籤分配名額，抽籤已於 2026 年 5 月 19 日截止、中籤名單於 6 月公布，我們已更正為已截止，並補上抽籤日期；現可經大會官方合作旅行社或慈善機構名額參加。',
+   'The Lisbon Half Marathon 2027 was previously shown as open for entries. Under AIMS reporting of the organiser\'s publications, places are allocated by ballot: the ballot closed on 19 May 2026 and the selected runners were announced in June. The status has been corrected to closed and the ballot dates added; places remain available through the organiser\'s official tour operators and charities.'],
+  ['2026 年 12 月 17 日 — Mesa 馬拉松：報名費撤下', '17 December 2026 — Mesa Marathon: entry fee withdrawn'],
+  ['Mesa 馬拉松 2027 早前列出全馬報名費 US$189，但此金額未能在主辦單位官方網站核實，我們已先行撤下，改為標明官方未有公布金額，待官方頁面確認後再補上。',
+   'The Mesa Marathon 2027 previously listed a marathon entry fee of US$189, but that figure could not be verified on the organiser\'s official website. It has been withdrawn and replaced with a note that no official fee has been published; it will be restored once confirmed on an official page.'],
+  ['2026 年 12 月 17 日 — IRONMAN 艾哈邁達巴德、巴拿馬、清奈及紐西蘭站：官方連結更正', '17 December 2026 — IRONMAN Amdavad, Panama, Chennai and New Zealand: official links corrected'],
+  ['這四場賽事早前只連結至 IRONMAN Pro Series 賽程頁。我們已更正為各自的官方賽事頁，並按官方公布更新狀態：巴拿馬站一般名額已售罄；艾哈邁達巴德、清奈及紐西蘭站現正接受報名。',
+   'These four races previously linked only to the IRONMAN Pro Series schedule page. They now link to their own official race pages, with statuses updated from official publications: Panama general entry has sold out; Amdavad, Chennai and New Zealand are open for entries.'],
+  ['2026 年 12 月 17 日 — STREETATHON 鄰舍跑：報名費更正', '17 December 2026 — STREETATHON Neighbourhood Run: entry fee corrected'],
+  ['STREETATHON 鄰舍跑 2027 早前只列出海外跑手的費用。按主辦單位官方公布，本地跑手每人 HK$350、海外跑手每人 HK$390，我們已補上本地費用，並補上截止報名日期（2027 年 1 月 14 日）。',
+   'The STREETATHON Neighbourhood Run 2027 previously listed only the overseas runners\' fee. Under the organiser\'s official publications, local runners pay HK$350 and overseas runners HK$390 per person. The local fee has been added, together with the entry closing date (14 January 2027).'],
   ['2026 年 12 月 17 日 — 廣州馬拉松：報名截止日期更正', '17 December 2026 — Guangzhou Marathon: entry closing date corrected'],
   ['廣州馬拉松 2026 早前將報名截止日期寫成 9 月 28 日。按大會官方公布，9 月 28 日是首輪中籤者的繳費限期，抽籤申請於 9 月 11 日截止，我們已更正為 2026 年 9 月 11 日，並補上申請人的成績要求。',
    'The Guangzhou Marathon 2026 entry closing date was previously given as 28 September. Under the organiser\'s official publications, 28 September was the payment deadline for first-draw winners, while ballot applications closed on 11 September. Corrected to 11 September 2026, and the applicant performance requirement has been added.'],

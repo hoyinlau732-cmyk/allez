@@ -135,7 +135,7 @@ function build(lang, nextRaw) {
     + '</section>';
   return shell.page({
     title: en ? 'ALLEZ — Member account' : 'ALLEZ — 會員帳戶',
-    page: 'account', active: '', lang: en ? 'en' : 'zh', body: body
+    page: 'account', active: '', lang: lang, body: body
   });
 }
 

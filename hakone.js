@@ -289,7 +289,7 @@ const HAKONE_EN_SUBS = [
 ];
 const _hakoneCache = {};
 function buildHakone(lang) {
-  lang = lang === 'en' ? 'en' : 'zh';
+  lang = (lang === 'en' || lang === 'zh-cn' || lang === 'ko' || lang === 'ja') ? lang : 'zh';
   if (_hakoneCache[lang]) return _hakoneCache[lang];
   let body = buildBody();
   let title = 'ALLEZ — 第103回箱根駅伝｜戰力表・全名單';

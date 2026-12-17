@@ -513,7 +513,7 @@ function formPage(lang, key, user) {
     let form = '<div class="panel">' + sumBar + '<p style="font-size:14.5px">' + L('在此填表報名，資料會直接交予主辦方（' + esc(org) + '）。', 'Enter here — your details go directly to the organiser (' + esc(org) + ').') + '</p>'
       + '<p style="font-size:13.5px;color:var(--dim);margin-top:6px">' + esc(feesLine(cfg, en)) + '</p>'
       + '<form id="ef-form" method="post" enctype="multipart/form-data" style="margin-top:14px">'
-      + '<input type="hidden" name="lang" value="' + (en ? 'en' : 'zh') + '">'
+      + '<input type="hidden" name="lang" value="' + lang + '">'
       + '<div class="fgrid">' + grid.map(d => fieldHtml(d, en, user)).join('') + '</div>'
       + areas.map(d => fieldHtml(d, en, user)).join('');
     if (cfg.fields.paymentProof) {
@@ -531,7 +531,7 @@ function formPage(lang, key, user) {
     + '<p class="sec-sub">' + esc(org) + (dateTxt ? ' · ' + esc(dateTxt) : '') + '</p>' + stepsHtml(en, 0) + inner + lookupPanel(en) + '</section>';
   const html = shell.page({
     title: 'ALLEZ — ' + evt + L('報名', ' — Entry'),
-    page: 'entry', active: '', lang: en ? 'en' : 'zh', body: body,
+    page: 'entry', active: '', lang: lang, body: body,
     desc: en ? 'Enter ' + evt + ' by ' + org + ' on ALLEZ — your entry goes directly to the organiser.' : '在 ALLEZ 填表報名' + org + '主辦的' + evt + '，資料直接交予主辦方。'
   });
   return html.replace('</title>', '</title>\n<meta name="robots" content="noindex">');
@@ -585,7 +585,7 @@ function confirmationPage(lang, key, token) {
     + '<div style="margin-top:12px"><a class="btn btn-line" href="/account" style="text-decoration:none">' + L('登記／登入', 'Register / Sign in') + '</a></div></div></section>';
   const html = shell.page({
     title: 'ALLEZ — ' + L('報名確認', 'Entry confirmation'),
-    page: 'entry', active: '', lang: en ? 'en' : 'zh', body: body,
+    page: 'entry', active: '', lang: lang, body: body,
     desc: en ? 'Your entry confirmation.' : '你的報名確認。'
   });
   return html.replace('</title>', '</title>\n<meta name="robots" content="noindex">');
@@ -686,7 +686,7 @@ function organiserPage(lang, tok) {
     + '</section>' + organiserScript(tok, en);
   const html = shell.page({
     title: 'ALLEZ — ' + evtName(cfg, en) + L('報名記錄', ' — Entries'),
-    page: 'entry', active: '', lang: en ? 'en' : 'zh', body: body,
+    page: 'entry', active: '', lang: lang, body: body,
     desc: en ? 'Entries for the organiser.' : '主辦方的報名記錄。'
   });
   return html.replace('</title>', '</title>\n<meta name="robots" content="noindex">');

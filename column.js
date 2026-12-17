@@ -72,7 +72,7 @@ function buildIndex(entries, lang) {
     ${en ? '<p class="p-note" style="margin-bottom:12px">Guest commentary is written in Chinese.</p>' : ''}
     ${cards}
   </section>`;
-  return shell.page({ title: en ? 'ALLEZ — Column' : 'ALLEZ — 專欄', page: 'column', active: 'column', lang: en ? 'en' : 'zh', body });
+  return shell.page({ title: en ? 'ALLEZ — Column' : 'ALLEZ — 專欄', page: 'column', active: 'column', lang: lang, body });
 }
 
 function buildArticle(e, lang) {
@@ -102,7 +102,7 @@ function buildArticle(e, lang) {
     </div>
     ${dataBox}
   </section>`;
-  return shell.page({ title: 'ALLEZ — ' + (raceNameOf(e, en ? 'en' : 'zh') || '') + (en ? ' — form commentary' : ' 形勢點評'), page: 'column', active: 'column', lang: en ? 'en' : 'zh', body });
+  return shell.page({ title: 'ALLEZ — ' + (raceNameOf(e, en ? 'en' : 'zh') || '') + (en ? ' — form commentary' : ' 形勢點評'), page: 'column', active: 'column', lang: lang, body });
 }
 
 function article(slug, lang) {

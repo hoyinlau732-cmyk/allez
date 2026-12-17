@@ -212,7 +212,7 @@ const SCHKM_EN_SUBS = [
 ];
 const _schkmCache = {};
 function buildSchkm(lang) {
-  lang = lang === 'en' ? 'en' : 'zh';
+  lang = (lang === 'en' || lang === 'zh-cn' || lang === 'ko' || lang === 'ja') ? lang : 'zh';
   if (_schkmCache[lang]) return _schkmCache[lang];
   let body = BODY;
   let title = 'ALLEZ — 渣打香港馬拉松 2027 專頁';

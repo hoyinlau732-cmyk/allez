@@ -487,7 +487,7 @@ ${postRaceSectionEn()}
 
 const _taipeiCache = {};
 function buildTaipei(lang) {
-  lang = lang === 'en' ? 'en' : 'zh';
+  lang = (lang === 'en' || lang === 'zh-cn' || lang === 'ko' || lang === 'ja') ? lang : 'zh';
   const cacheKey = lang + ':' + hkTodayStr();
   if (_taipeiCache[cacheKey]) return _taipeiCache[cacheKey];
   let body = buildBody();

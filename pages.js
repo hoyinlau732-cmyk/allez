@@ -726,7 +726,7 @@ const TITLES = {
 };
 const _cache = {};
 function build(name, lang) {
-  lang = lang === 'en' ? 'en' : 'zh';
+  lang = (lang === 'en' || lang === 'zh-cn' || lang === 'ko' || lang === 'ja') ? lang : 'zh';
   const ck = name + ':' + lang;
   if (_cache[ck]) return _cache[ck];
   let out;

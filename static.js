@@ -14,7 +14,7 @@ function wrap(lang, title, heading, inner) {
     + '<div class="panel prose">' + inner + '</div></section>';
   return shell.page({
     title: 'ALLEZ — ' + title,
-    page: 'static', active: '', lang: en ? 'en' : 'zh', body: body
+    page: 'static', active: '', lang: lang, body: body
   });
 }
 

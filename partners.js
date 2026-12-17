@@ -11,7 +11,7 @@ const SHELL = require('./shell');
 function buildPartners(lang) {
   const en = lang === 'en';
   let html = `<!DOCTYPE html>
-<html lang="${en ? 'en' : 'zh-Hant'}">
+<html lang="${({ zh: 'zh-Hant', 'zh-cn': 'zh-Hans', en: 'en', ko: 'ko', ja: 'ja' })[lang] || 'zh-Hant'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@ function buildPartners(lang) {
 ${STYLE}
 </head>
 <body>
-${SHELL.sitebar('', en ? 'en' : 'zh')}
+${SHELL.sitebar('', lang)}
 
 <header class="hero">
   <div class="wrap hero-in">
@@ -90,6 +90,7 @@ try {
 </body>
 </html>`;
   if (en) { for (const p of PARTNERS_EN_SUBS) html = html.split(p[0]).join(p[1]); }
+  else if (lang === 'zh-cn' || lang === 'ko' || lang === 'ja') html = SHELL.localize(html, lang);
   return html;
 }
 // Phase 1: page chrome in English; the partnership body copy stays

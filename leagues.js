@@ -100,7 +100,7 @@ function build(lang, sport) {
   const title = en
     ? 'ALLEZ — ' + (titleSport ? titleSport.en + ' leagues' : 'Team-sport leagues')
     : 'ALLEZ — ' + (titleSport ? titleSport.zh + '聯賽' : '球類聯賽');
-  return shell.page({ title: title, page: 'leagues', active: 'leagues', lang: en ? 'en' : 'zh', body: body });
+  return shell.page({ title: title, page: 'leagues', active: 'leagues', lang: lang, body: body });
 }
 
 exports.build = build;
