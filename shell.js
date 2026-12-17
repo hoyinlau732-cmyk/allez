@@ -395,6 +395,9 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .deepbox .dsrc { font-size: var(--fs-1); color: var(--dim); margin-top: 6px; }
   .deepbox .dsrc a { color: var(--dim); font-weight: 700; }
   .grid.compact .srcline, .grid.compact .deepbox { display: none; }
+  /* The verified-date line and the still-open-route note are trust
+     facts, not decoration: they stay visible in compact view too. */
+  .grid.compact .srcline.vshow { display: block; }
 
   /* ---------- my list (personal strip) ---------- */
   .mine-panel { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 18px 20px; }
@@ -1190,8 +1193,8 @@ function card(r) {
     + (r.feeNote ? field('費用', esc(feeText(r)) + fx, true) : '')
     + (dlHtml ? field(entryWindow(r) ? '下一輪' : '截止', dlHtml, true) : '')
     + '</div>'
-    + verifiedLine(r)
-    + openRouteHtml(r)
+    + verifiedLine(r).replace('srcline', 'srcline vshow')
+    + openRouteHtml(r).replace('srcline', 'srcline vshow')
     + '<div class="card-stars" data-starsfor="' + key + '"></div>'
     + actionsHtml
     + '<div class="detail" id="d-' + key + '">'
@@ -1266,8 +1269,8 @@ function cardSlim(r) {
     + (notifyPhase(r) ? notifyBtnHtml(key) : '')
     + '</div>'
     + (notifyPhase(r) ? notifySlotHtml(key) : '')
-    + verifiedLine(r)
-    + openRouteHtml(r)
+    + verifiedLine(r).replace('srcline', 'srcline vshow')
+    + openRouteHtml(r).replace('srcline', 'srcline vshow')
     + '</div></div>';
 }
 
@@ -5787,37 +5790,61 @@ const TB_ICONS = {
   my: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10V21l-5-3.8L7 21z"/></svg>',
   more: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.1"/><circle cx="17.5" cy="6.5" r="2.1"/><circle cx="6.5" cy="17.5" r="2.1"/><circle cx="17.5" cy="17.5" r="2.1"/></svg>'
 };
+const NAV_LBL_KO = { races: '대회', calendar: '캘린더', deadlines: '마감', packages: '패키지', beginner: '첫 대회', match: '대회 찾기', rankings: '기준 계산기', my: '내 목록', home: '홈', 'running-class': '러닝 클래스' };
+const NAV_LBL_JA = { races: '大会', calendar: 'カレンダー', deadlines: '締切', packages: 'パッケージ', beginner: '初心者', match: '大会選び', rankings: '参加標準', my: 'マイリスト', home: 'ホーム', 'running-class': 'ランニング教室' };
+function navLabel(n, lang) {
+  if (lang === 'en') return n[2];
+  if (lang === 'zh-cn') return I18N.convertT2S(n[1]);
+  if (lang === 'ko') return NAV_LBL_KO[n[3]] || n[2];
+  if (lang === 'ja') return NAV_LBL_JA[n[3]] || n[2];
+  return n[1];
+}
+function uiWord(zh, en, ko, ja, lang) {
+  if (lang === 'en') return en;
+  if (lang === 'zh-cn') return I18N.convertT2S(zh);
+  if (lang === 'ko') return ko;
+  if (lang === 'ja') return ja;
+  return zh;
+}
 function tabbar(active, lang) {
   const en = lang === 'en';
   if (!active) active = ''; // only the hub passes 'home'; pages outside the tab set (account, entry, static…) highlight nothing
   const moreOn = MORE.some(function (n) { return n[3] === active; });
-  let h = '<nav class="tabbar" aria-label="' + (en ? 'Main sections' : '主要欄目') + '">'
-    + TABS.map(function (n) { return '<a href="' + n[0] + '"' + (n[3] === active ? ' class="on" aria-current="page"' : '') + '>' + TB_ICONS[n[3]] + '<span>' + (en ? n[2] : n[1]) + '</span></a>'; }).join('')
-    + '<button type="button" id="tb-more" aria-haspopup="true" aria-expanded="false"' + (moreOn ? ' class="on"' : '') + '>' + TB_ICONS.more + '<span>' + (en ? 'More' : '更多') + '</span></button></nav>'
+  let h = '<nav class="tabbar" aria-label="' + uiWord('主要欄目', 'Main sections', '주요 메뉴', 'メインメニュー', lang) + '">'
+    + TABS.map(function (n) { return '<a href="' + n[0] + '"' + (n[3] === active ? ' class="on" aria-current="page"' : '') + '>' + TB_ICONS[n[3]] + '<span>' + navLabel(n, lang) + '</span></a>'; }).join('')
+    + '<button type="button" id="tb-more" aria-haspopup="true" aria-expanded="false"' + (moreOn ? ' class="on"' : '') + '>' + TB_ICONS.more + '<span>' + uiWord('更多', 'More', '더보기', 'もっと見る', lang) + '</span></button></nav>'
     + '<div class="moresheet" id="moresheet" aria-hidden="true"><div class="ms-back" data-ms-close></div><div class="ms-panel" role="menu">'
-    + MORE.map(function (n) { return '<a href="' + n[0] + '" role="menuitem"' + (n[3] === active ? ' class="on"' : '') + '><span>' + (en ? n[2] : n[1]) + '</span><span class="ms-go" aria-hidden="true">→</span></a>'; }).join('')
-    + '<button type="button" class="ms-close" data-ms-close>' + (en ? 'Close' : '關閉') + '</button></div></div>'
+    + MORE.map(function (n) { return '<a href="' + n[0] + '" role="menuitem"' + (n[3] === active ? ' class="on"' : '') + '><span>' + navLabel(n, lang) + '</span><span class="ms-go" aria-hidden="true">→</span></a>'; }).join('')
+    + '<button type="button" class="ms-close" data-ms-close>' + uiWord('關閉', 'Close', '닫기', '閉じる', lang) + '</button></div></div>'
     + '<script>(function(){var b=document.getElementById("tb-more"),s=document.getElementById("moresheet");if(!b||!s)return;function open(){s.classList.add("open");s.setAttribute("aria-hidden","false");b.setAttribute("aria-expanded","true");}function close(){s.classList.remove("open");s.setAttribute("aria-hidden","true");b.setAttribute("aria-expanded","false");}b.addEventListener("click",function(){if(s.classList.contains("open"))close();else open();});var c=s.querySelectorAll("[data-ms-close]");for(var i=0;i<c.length;i++)c[i].addEventListener("click",close);document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script>';
   return h;
 }
 function sitebar(active, lang) {
   const en = lang === 'en';
   return '<header class="sitebar"><div class="wrap sb-in"><a class="sb-logo" href="/">ALLEZ<span>.</span><span class="beta-badge">Beta</span></a><nav class="sb-nav' + (en ? ' en' : '') + '">'
-    + NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[3] === active ? ' class="on"' : '') + '>' + (en ? n[2] : n[1]) + '</a>'; }).join('')
-    + '</nav><span class="sb-acct" id="sb-acct"><a href="/account">' + (en ? 'Log in' : '登入') + '</a></span><span class="sb-lang"><a data-langset="zh" href="?lang=zh"' + (en ? '' : ' class="on"') + '>繁</a><a data-langset="en" href="?lang=en"' + (en ? ' class="on"' : '') + '>EN</a></span></div></header>'
+    + NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[3] === active ? ' class="on"' : '') + '>' + navLabel(n, lang) + '</a>'; }).join('')
+    + '</nav><span class="sb-acct" id="sb-acct"><a href="/account">' + uiWord('登入', 'Log in', '로그인', 'ログイン', lang) + '</a></span><span class="sb-lang"><a data-langset="zh" href="?lang=zh"' + (lang === 'zh' ? ' class="on"' : '') + '>繁</a><a data-langset="zh-cn" href="?lang=zh-cn"' + (lang === 'zh-cn' ? ' class="on"' : '') + '>簡</a><a data-langset="en" href="?lang=en"' + (en ? ' class="on"' : '') + '>EN</a><a data-langset="ko" href="?lang=ko"' + (lang === 'ko' ? ' class="on"' : '') + '>한국어</a><a data-langset="ja" href="?lang=ja"' + (lang === 'ja' ? ' class="on"' : '') + '>日本語</a></span></div></header>'
     + tabbar(active, lang);
 }
 function head(title, page, lang, o) {
   const en = lang === 'en';
   o = o || {};
-  const desc = o.desc || (en
-    ? 'ALLEZ — a worldwide race calendar: races, entry deadlines, how to enter and runner reviews, all in one place.'
-    : 'ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法與參賽後感，一站盡覽。');
-  const ogDesc = o.ogDesc || (en
-    ? 'Races worldwide, in one place: deadline countdowns, entry guides and runner reviews.'
-    : '全世界比賽，一站盡覽：截止倒數、報名教學、參賽後感。');
+  const DESC_I18N = {
+    zh: 'ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法與參賽後感，一站盡覽。',
+    en: 'ALLEZ — a worldwide race calendar: races, entry deadlines, how to enter and runner reviews, all in one place.',
+    ko: 'ALLEZ — 전 세계 대회 캘린더: 대회, 접수 마감, 접수 방법과 참가 후기를 한곳에서.',
+    ja: 'ALLEZ — 世界の大会カレンダー：大会、エントリー締切、申込方法、参加レビューをひとつの場所に。'
+  };
+  const OGDESC_I18N = {
+    zh: '全世界比賽，一站盡覽：截止倒數、報名教學、參賽後感。',
+    en: 'Races worldwide, in one place: deadline countdowns, entry guides and runner reviews.',
+    ko: '전 세계 대회를 한곳에서: 마감 카운트다운, 접수 가이드, 참가 후기.',
+    ja: '世界の大会をひとつの場所に：締切カウントダウン、エントリーガイド、参加レビュー。'
+  };
+  const desc = o.desc || (lang === 'zh-cn' ? I18N.convertT2S(DESC_I18N.zh) : (DESC_I18N[lang] || DESC_I18N.zh));
+  const ogDesc = o.ogDesc || (lang === 'zh-cn' ? I18N.convertT2S(OGDESC_I18N.zh) : (OGDESC_I18N[lang] || OGDESC_I18N.zh));
   const ogImage = o.ogImage || 'https://allez.hk/og.svg';
-  return '<!DOCTYPE html>\n<html lang="' + (en ? 'en' : 'zh-Hant') + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + title + '</title>\n'
+  return '<!DOCTYPE html>\n<html lang="' + ({ zh: 'zh-Hant', 'zh-cn': 'zh-Hans', en: 'en', ko: 'ko', ja: 'ja' }[lang] || 'zh-Hant') + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + title + '</title>\n'
     + '<meta name="description" content="' + desc + '">\n'
     + '<meta property="og:type" content="website">\n<meta property="og:site_name" content="ALLEZ">\n'
     + '<meta property="og:title" content="' + title + '">\n<meta property="og:description" content="' + ogDesc + '">\n'
@@ -5855,7 +5882,41 @@ const FOOTER_EN = `  <footer>
       <div class="src">Race information comes from each event organiser's official pages; dates, fees and quotas can change — check the organiser's latest announcement before entering. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. © 2026 ALLEZ.</div>
     </div>
   </footer>`;
-function footerFor(lang) { return lang === 'en' ? FOOTER_EN : FOOTER; }
+const FOOTER_KO = `  <footer>
+    <div class="foot">
+      <div>
+        <div class="wm fd">ALLEZ<span style="color:var(--accent)">.</span></div>
+        <div style="color:var(--dim);font-size:13px;margin-top:6px">전 세계 대회 캘린더.</div>
+        <div style="color:var(--dim);font-size:13px;margin-top:6px">Beta — 대회 데이터를 계속 확인하고 업데이트하고 있습니다</div>
+        <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">주최자・브랜드 제휴: <a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">제휴 안내 →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">데이터 확인 및 정정 방법: <a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">데이터 확인 방법・정정 기록 →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">해외 대회 참가: <a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">해외 대회 패키지 →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)"><a href="/about" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">ALLEZ 소개</a>・<a href="/privacy" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">개인정보 처리방침</a>・<a href="/terms" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">이용약관</a></div>
+      </div>
+      <div class="src">대회 정보는 각 대회 주최자의 공식 페이지에서 가져옵니다. 날짜, 참가비, 정원은 변경될 수 있으니 접수 전에 주최자의 최신 공지를 확인하세요. 외화 참가비의 홍콩 달러 금액은 추정치이며, 실제 청구 금액은 결제 시점을 기준으로 합니다. © 2026 ALLEZ.</div>
+    </div>
+  </footer>`;
+const FOOTER_JA = `  <footer>
+    <div class="foot">
+      <div>
+        <div class="wm fd">ALLEZ<span style="color:var(--accent)">.</span></div>
+        <div style="color:var(--dim);font-size:13px;margin-top:6px">世界の大会カレンダー。</div>
+        <div style="color:var(--dim);font-size:13px;margin-top:6px">Beta — 大会データを確認しながら随時更新中</div>
+        <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主催者・ブランド提携：<a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">提携プラン →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">データの確認方法と訂正について：<a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">データ確認方法・訂正記録 →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">海外大会への参加：<a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">海外大会パッケージ →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)"><a href="/about" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">ALLEZについて</a>・<a href="/privacy" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">プライバシーポリシー</a>・<a href="/terms" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">利用規約</a></div>
+      </div>
+      <div class="src">大会情報は各大会主催者の公式ページに基づきます。日程、参加費、定員は変更される場合があります。エントリー前に主催者の最新情報をご確認ください。外貨の参加費の香港ドル表示は推定額で、実際の請求額は支払い時点のものが適用されます。© 2026 ALLEZ。</div>
+    </div>
+  </footer>`;
+function footerFor(lang) {
+  if (lang === 'en') return FOOTER_EN;
+  if (lang === 'zh-cn') return I18N.convertT2S(FOOTER);
+  if (lang === 'ko') return FOOTER_KO;
+  if (lang === 'ja') return FOOTER_JA;
+  return FOOTER;
+}
 const QUAL_PANEL = `    <div class="panel" id="qual-panel" style="margin-bottom:16px">
       <p style="font-size:15px"><strong>2 · 海外大賽達標差距：你與達標線相差多少？</strong></p>
       <div class="fgrid" style="margin-top:12px">
@@ -6065,7 +6126,7 @@ function predPanel(lang) {
 // per public page, just before </body>.
 const CF_BEACON = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"cef0c8241ef0468197ee1f7f4198f647\"}'></script>";
 function page(o) {
-  const lang = o.lang === 'en' ? 'en' : 'zh';
+  const lang = (o.lang === 'en' || o.lang === 'zh-cn' || o.lang === 'ko' || o.lang === 'ja') ? o.lang : 'zh';
   // Exactly one H1 per page: promote the first section heading (hero
   // first, then body) unless the page already carries an H1.
   let hero = o.hero || '', body = o.body || '';
@@ -6073,8 +6134,10 @@ function page(o) {
     if (/<h2[\s>]/.test(hero)) hero = hero.replace(/<h2/, '<h1').replace(/<\/h2>/, '</h1>');
     else body = body.replace(/<h2/, '<h1').replace(/<\/h2>/, '</h1>');
   }
-  return head(o.title, o.page, lang, o) + sitebar(o.active, lang) + hero
-    + '<div class="wrap">\n' + body + footerFor(lang) + '\n</div>\n<script>' + buildScript(lang) + '</script>\n' + CF_BEACON + '\n</body>\n</html>';
+  let out = head(o.title, o.page, lang, o) + sitebar(o.active, lang) + hero
+    + '<div class="wrap">\n' + body + footerFor(lang) + '\n</div>\n';
+  if (lang === 'zh-cn' || lang === 'ko' || lang === 'ja') out = applyServerSubs(out, lang);
+  return out + '<script>' + buildScript(lang) + '</script>\n' + CF_BEACON + '\n</body>\n</html>';
 }
 
 // ---------- client script: language builds ----------
@@ -6144,14 +6207,16 @@ function hyroxPanel(lang) {
       <p class="p-note">${en ? 'Predictions are calculated by a quantitative model and are estimates for reference only.' : '預測由計量模型計算，僅供參考。'}</p>
     </div>`;
 }
-const SCRIPT_PREFIX_ZH = "var LANG = 'zh'; var EN = false;\n"
-  + "try { var _lq = document.querySelectorAll('[data-langset]'); for (var _li = 0; _li < _lq.length; _li++) { (function (a) { try { var _u = new URL(location.href); _u.searchParams.set('lang', a.getAttribute('data-langset')); a.setAttribute('href', _u.pathname + _u.search + _u.hash); } catch (e) {} })(_lq[_li]); } } catch (e) {}\n"
-  + "try { if (!/[?&]lang=/.test(location.search) && /(?:^|;\\s*)allez_lang=en(?:;|$)/.test(document.cookie)) { var _lu = new URL(location.href); _lu.searchParams.set('lang', 'en'); location.replace(_lu.pathname + _lu.search + _lu.hash); } } catch (e) {}\n"
-  + "function NM(r) { return (r.nameZh || r.nameEn || ''); }\n";
-const SCRIPT_PREFIX_EN = "var LANG = 'en'; var EN = true;\n"
-  + "try { var _lq = document.querySelectorAll('[data-langset]'); for (var _li = 0; _li < _lq.length; _li++) { (function (a) { try { var _u = new URL(location.href); _u.searchParams.set('lang', a.getAttribute('data-langset')); a.setAttribute('href', _u.pathname + _u.search + _u.hash); } catch (e) {} })(_lq[_li]); } } catch (e) {}\n"
-  + "try { if (!/[?&]lang=/.test(location.search) && /(?:^|;\\s*)allez_lang=zh(?:;|$)/.test(document.cookie)) { var _lu = new URL(location.href); _lu.searchParams.set('lang', 'zh'); location.replace(_lu.pathname + _lu.search + _lu.hash); } } catch (e) {}\n"
-  + "function NM(r) { return (r.nameEn || r.nameZh || ''); }\n";
+const I18N = require('./i18n-subs.js');
+function scriptPrefix(lang) {
+  const nmEn = (lang === 'en' || lang === 'ko' || lang === 'ja');
+  return "var LANG = '" + lang + "'; var EN = " + (lang === 'en' ? 'true' : 'false') + ";\n"
+    + "try { var _lq = document.querySelectorAll('[data-langset]'); for (var _li = 0; _li < _lq.length; _li++) { (function (a) { try { var _u = new URL(location.href); _u.searchParams.set('lang', a.getAttribute('data-langset')); a.setAttribute('href', _u.pathname + _u.search + _u.hash); } catch (e) {} })(_lq[_li]); } } catch (e) {}\n"
+    + "try { if (!/[?&]lang=/.test(location.search)) { var _lm = /(?:^|;\\s*)allez_lang=([a-z-]+)(?:;|$)/.exec(document.cookie); if (_lm && _lm[1] !== '" + lang + "') { var _lu = new URL(location.href); _lu.searchParams.set('lang', _lm[1]); location.replace(_lu.pathname + _lu.search + _lu.hash); } } } catch (e) {}\n"
+    + (nmEn ? "function NM(r) { return (r.nameEn || r.nameZh || ''); }\n" : "function NM(r) { return (r.nameZh || r.nameEn || ''); }\n");
+}
+const SCRIPT_PREFIX_ZH = scriptPrefix('zh');
+const SCRIPT_PREFIX_EN = scriptPrefix('en');
 const SCRIPT_TAIL_EN = "\n"
   + "var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\n"
   + "REGION_ZH = { hong_kong: 'Hong Kong', macau: 'Macau', japan: 'Japan', taiwan: 'Taiwan', korea: 'South Korea', china: 'China', thailand: 'Thailand', singapore: 'Singapore', malaysia: 'Malaysia', vietnam: 'Vietnam', philippines: 'Philippines', india: 'India', indonesia: 'Indonesia', kazakhstan: 'Kazakhstan', usa: 'United States', canada: 'Canada', mexico: 'Mexico', panama: 'Panama', brazil: 'Brazil', chile: 'Chile', argentina: 'Argentina', peru: 'Peru', ecuador: 'Ecuador', uk: 'United Kingdom', ireland: 'Ireland', france: 'France', germany: 'Germany', spain: 'Spain', portugal: 'Portugal', italy: 'Italy', netherlands: 'Netherlands', denmark: 'Denmark', sweden: 'Sweden', norway: 'Norway', finland: 'Finland', iceland: 'Iceland', switzerland: 'Switzerland', austria: 'Austria', czechia: 'Czechia', poland: 'Poland', latvia: 'Latvia', croatia: 'Croatia', slovenia: 'Slovenia', romania: 'Romania', greece: 'Greece', turkey: 'Turkey', andorra: 'Andorra', australia: 'Australia', new_zealand: 'New Zealand', south_africa: 'South Africa', oman: 'Oman', qatar: 'Qatar', uae: 'UAE', other: 'Other' };\n"
@@ -6162,6 +6227,33 @@ const SCRIPT_TAIL_EN = "\n"
   + "CAL_SPORTS = [{ k: 'running', label: 'Running' }, { k: 'athletics', label: 'Athletics' }, { k: 'trail', label: 'Trail' }, { k: 'triathlon', label: 'Triathlon' }];\n"
   + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '≈').replace('（估算）', '(est.)'); };\n";
   + "VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };\n";
+const SCRIPT_TAIL_CN = "\n"
+  + "REGION_ZH = { hong_kong: '香港', japan: '日本', taiwan: '台湾', korea: '韩国', china: '中国', thailand: '泰国', singapore: '新加坡', malaysia: '马来西亞', vietnam: '越南', philippines: '菲律宾', india: '印度', indonesia: '印尼', kazakhstan: '哈薩克', usa: '美国', canada: '加拿大', mexico: '墨西哥', panama: '巴拿马', brazil: '巴西', chile: '智利', argentina: '阿根廷', peru: '秘鲁', ecuador: '厄瓜多尔', uk: '英国', ireland: '爱尔蘭', france: '法国', germany: '德国', spain: '西班牙', portugal: '葡萄牙', italy: '意大利', netherlands: '荷蘭', denmark: '丹麦', sweden: '瑞典', norway: '挪威', finland: '芬蘭', iceland: '冰島', switzerland: '瑞士', austria: '奧地利', czechia: '捷克', poland: '波蘭', latvia: '拉脱維亞', croatia: '克罗地亞', slovenia: '斯洛文尼亞', romania: '罗马尼亞', greece: '希臘', turkey: '土耳其', andorra: '安道尔', australia: '澳洲', new_zealand: '紐西蘭', south_africa: '南非', oman: '阿曼', qatar: '卡塔尔', uae: '阿联酋' };\n"
+  + "SPORT_ZH = { running: '跑步', trail: '越野', athletics: '田徑', hyrox: 'HYROX', triathlon: '三铁', cycling: '单车', swimming: '游泳', basketball: '篮球', football: '足球', volleyball: '排球', handball: '手球', other: '其他' };\n"
+  + "TYPE_ZH = { road: '路跑', trail: '越野跑', track: '田徑场', other: '其他' };\n"
+  + "WD = ['日', '一', '二', '三', '四', '五', '六'];\n"
+  + "DIST_LABEL = { full: '全马', half: '半马', '10k': '10K', short: '短途・欢乐跑', ultra: '超马・越野' };\n"
+  + "CAL_SPORTS = [{ k: 'running', label: '跑步' }, { k: 'athletics', label: '田徑' }, { k: 'trail', label: '越野' }, { k: 'triathlon', label: '三铁' }];\n"
+  + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '港币约') };\n";
+const SCRIPT_TAIL_KO = "\n"
+  + "REGION_ZH = { hong_kong: '홍콩', macau: '마카오', japan: '일본', taiwan: '대만', korea: '한국', china: '중국', thailand: '태국', singapore: '싱가포르', malaysia: '말레이시아', vietnam: '베트남', philippines: '필리핀', india: '인도', indonesia: '인도네시아', kazakhstan: '카자흐스탄', usa: '미국', canada: '캐나다', mexico: '멕시코', panama: '파나마', brazil: '브라질', chile: '칠레', argentina: '아르헨티나', peru: '페루', ecuador: '에콰도르', uk: '영국', ireland: '아일랜드', france: '프랑스', germany: '독일', spain: '스페인', portugal: '포르투갈', italy: '이탈리아', netherlands: '네덜란드', denmark: '덴마크', sweden: '스웨덴', norway: '노르웨이', finland: '핀란드', iceland: '아이슬란드', switzerland: '스위스', austria: '오스트리아', czechia: '체코', poland: '폴란드', latvia: '라트비아', croatia: '크로아티아', slovenia: '슬로베니아', romania: '루마니아', greece: '그리스', turkey: '튀르키예', andorra: '안도라', australia: '호주', new_zealand: '뉴질랜드', south_africa: '남아프리카공화국', oman: '오만', qatar: '카타르', uae: '아랍에미리트', other: '기타' };\n"
+  + "SPORT_ZH = { running: '러닝', athletics: '육상', hyrox: 'HYROX', trail: '트레일 러닝', triathlon: '트라이애슬론', cycling: '사이클링', swimming: '수영', basketball: '농구', football: '축구', volleyball: '배구', handball: '핸드볼', ocr: '장애물 레이스', duathlon: '듀애슬론', aquathlon: '아쿠아슬론', ultra: '울트라 러닝', other: '기타 종목' };\n"
+  + "TYPE_ZH = { road: '로드', trail: '트레일', track: '트랙', mixed: '혼합', other: '기타' };\n"
+  + "WD = ['일', '월', '화', '수', '목', '금', '토'];\n"
+  + "DIST_LABEL = { full: '마라톤', half: '하프 마라톤', '10k': '10K', short: '단거리 · 펀런', ultra: '울트라 · 트레일' };\n"
+  + "CAL_SPORTS = [{ k: 'running', label: '러닝' }, { k: 'athletics', label: '육상' }, { k: 'trail', label: '트레일' }, { k: 'triathlon', label: '트라이애슬론' }];\n"
+  + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '약').replace('（估算）', '(추정)') };\n"
+  + "VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };\n";
+const SCRIPT_TAIL_JA = "\n"
+  + "REGION_ZH = { hong_kong: '香港', macau: 'マカオ', japan: '日本', taiwan: '台湾', korea: '韓国', china: '中国', thailand: 'タイ', singapore: 'シンガポール', malaysia: 'マレーシア', vietnam: 'ベトナム', philippines: 'フィリピン', india: 'インド', indonesia: 'インドネシア', kazakhstan: 'カザフスタン', usa: 'アメリカ', canada: 'カナダ', mexico: 'メキシコ', panama: 'パナマ', brazil: 'ブラジル', chile: 'チリ', argentina: 'アルゼンチン', peru: 'ペルー', ecuador: 'エクアドル', uk: 'イギリス', ireland: 'アイルランド', france: 'フランス', germany: 'ドイツ', spain: 'スペイン', portugal: 'ポルトガル', italy: 'イタリア', netherlands: 'オランダ', denmark: 'デンマーク', sweden: 'スウェーデン', norway: 'ノルウェー', finland: 'フィンランド', iceland: 'アイスランド', switzerland: 'スイス', austria: 'オーストリア', czechia: 'チェコ', poland: 'ポーランド', latvia: 'ラトビア', croatia: 'クロアチア', slovenia: 'スロベニア', romania: 'ルーマニア', greece: 'ギリシャ', turkey: 'トルコ', andorra: 'アンドラ', australia: 'オーストラリア', new_zealand: 'ニュージーランド', south_africa: '南アフリカ', oman: 'オマーン', qatar: 'カタール', uae: 'UAE', other: 'その他' };\n"
+  + "SPORT_ZH = { running: 'ランニング', athletics: '陸上', hyrox: 'HYROX', trail: 'トレイルランニング', triathlon: 'トライアスロン', cycling: 'サイクリング', swimming: '水泳', basketball: 'バスケットボール', football: 'サッカー', volleyball: 'バレーボール', handball: 'ハンドボール', ocr: '障害物レース', duathlon: 'デュアスロン', aquathlon: 'アクアスロン', ultra: 'ウルトラランニング', other: 'その他の競技' };\n"
+  + "TYPE_ZH = { road: 'ロード', trail: 'トレイル', track: 'トラック', mixed: '混合', other: 'その他' };\n"
+  + "WD = ['日', '月', '火', '水', '木', '金', '土'];\n"
+  + "DIST_LABEL = { full: 'マラソン', half: 'ハーフマラソン', '10k': '10K', short: '短距離・ファンラン', ultra: 'ウルトラ・トレイル' };\n"
+  + "CAL_SPORTS = [{ k: 'running', label: 'ランニング' }, { k: 'athletics', label: '陸上' }, { k: 'trail', label: 'トレイル' }, { k: 'triathlon', label: 'トライアスロン' }];\n"
+  + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '約').replace('（估算）', '（推定）') };\n"
+  + "VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };\n";
+
 const EN_SUBS = [
   // name display: English-first in EN mode
   ["r.nameZh || r.nameEn || ''", "NM(r)"],
@@ -6535,10 +6627,25 @@ const EN_SUBS = [
 ];
 
 function buildScript(lang) {
-  if (lang !== 'en') return SCRIPT_PREFIX_ZH + SCRIPT_SRC;
-  let s = SCRIPT_SRC;
-  for (const pair of EN_SUBS) s = s.split(pair[0]).join(pair[1]);
-  return SCRIPT_PREFIX_EN + s + SCRIPT_TAIL_EN;
+  if (lang === 'en') {
+    let s = SCRIPT_SRC;
+    for (const pair of EN_SUBS) s = s.split(pair[0]).join(pair[1]);
+    return SCRIPT_PREFIX_EN + s + SCRIPT_TAIL_EN;
+  }
+  if (lang === 'zh-cn' || lang === 'ko' || lang === 'ja') {
+    const subs = lang === 'zh-cn' ? I18N.CN_SUBS : lang === 'ko' ? I18N.KO_SUBS : I18N.JA_SUBS;
+    const tail = lang === 'zh-cn' ? SCRIPT_TAIL_CN : lang === 'ko' ? SCRIPT_TAIL_KO : SCRIPT_TAIL_JA;
+    let s = SCRIPT_SRC;
+    for (const pair of subs) s = s.split(pair[0]).join(pair[1]);
+    return scriptPrefix(lang) + s + tail;
+  }
+  return SCRIPT_PREFIX_ZH + SCRIPT_SRC;
+}
+function applyServerSubs(html, lang) {
+  const pairs = I18N.SERVER_SUBS[lang === 'zh-cn' ? 'cn' : lang];
+  if (!pairs) return html;
+  for (const p of pairs) html = html.split(p[0]).join(p[1]);
+  return html;
 }
 const SCRIPT = SCRIPT_PREFIX_ZH + SCRIPT_SRC;
-module.exports = { CSS: CSS, SCRIPT: SCRIPT, buildScript: buildScript, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER, footerFor: footerFor, CALC_PANEL: CALC_PANEL, calcPanel: calcPanel, PRED_PANEL: PRED_PANEL, predPanel: predPanel, hyroxPanel: hyroxPanel, qualPanel: qualPanel };
+module.exports = { CSS: CSS, SCRIPT: SCRIPT, buildScript: buildScript, localize: applyServerSubs, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER, footerFor: footerFor, CALC_PANEL: CALC_PANEL, calcPanel: calcPanel, PRED_PANEL: PRED_PANEL, predPanel: predPanel, hyroxPanel: hyroxPanel, qualPanel: qualPanel };

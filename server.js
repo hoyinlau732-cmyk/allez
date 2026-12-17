@@ -1773,7 +1773,7 @@ function raceLanding(r, lang) {
     // Standard entry form: non-empty only when a listed organiser
     // config is bound to this race (the unlisted pilot never shows).
     + entryMod.entrySection(r, lang);
-  return shell.page({ title: 'ALLEZ — ' + name, page: 'race', active: 'races', lang: en ? 'en' : 'zh', body }).replace('</title>', '</title>\n' + meta);
+  return shell.page({ title: 'ALLEZ — ' + name, page: 'race', active: 'races', lang: lang, body }).replace('</title>', '</title>\n' + meta);
 }
 
 async function deepseek(messages, { temperature = 0.4, maxTokens = 3000 } = {}) {
@@ -1979,6 +1979,36 @@ function prioritiseCandidates(cand) {
   cand.sort((a, b) => phaseRankSrv(a) - phaseRankSrv(b) || String(a.startDate).localeCompare(String(b.startDate)));
   return cand;
 }
+// Deterministic per-race verdict for the matching tools, computed from
+// the stored data only — never left to the model to infer from prose.
+// A race is recommendable when it is open (or in ballot), within the
+// visitor's budget, and no stated requirement in the data excludes this
+// visitor. An age limit or a sex-specific field only excludes when the
+// visitor actually supplied the value that fails it; an unknown age or
+// gender is a "confirm at the official page" note, not an exclusion.
+// Every exclusion carries the specific verified reason, so the answer
+// can never flatly contradict the open-race list on the same page.
+function matchVerdict(r, opts) {
+  const reasons = [];
+  const p = entryPhaseSrv(r);
+  if (p === 'closed') reasons.push('報名已截止');
+  else if (p === 'upcoming') reasons.push('尚未開報');
+  else if (p !== 'open' && p !== 'ballot-open') reasons.push('報名安排尚未核實');
+  const fee = feeHkdOf(r);
+  if (opts.budgetNum && fee !== null && fee > opts.budgetNum) reasons.push('費用約 HK$' + fee + '，超出預算 HK$' + opts.budgetNum);
+  const nameHay = ((r.nameZh || '') + ' ' + (r.nameEn || '')).toLowerCase();
+  if (opts.gender === 'male' && /(女子|女性|women|ladies)/.test(nameHay)) reasons.push('賽事只設女子組別');
+  if (opts.age) {
+    const txt = ((r.eventsNote || '') + ' ' + (r.qualifyNote || '') + ' ' + ((r.deep && r.deep.qualify) || ''));
+    const mm = txt.match(/年滿\s*(\d{1,2})\s*歲/) || txt.match(/(\d{1,2})\s*歲或以上/);
+    if (mm && opts.age < Number(mm[1])) reasons.push('年齡下限為 ' + mm[1] + ' 歲，訪客年齡未達');
+  }
+  if (!opts.level) {
+    const q = String(r.qualifyNote || '') + ' ' + String((r.deep && r.deep.qualify) || '');
+    if (q && !/未有成績門檻|無成績門檻|沒有成績門檻/.test(q) && /(達標|資格成績|成績門檻|qualifying)/i.test(q)) reasons.push('須達標或資格成績，訪客未有提供成績');
+  }
+  return { ok: reasons.length === 0, reasons };
+}
 function matchCheckLine(r, budgetNum) {
   const fee = feeHkdOf(r);
   let s = '系統核對：報名狀態＝' + statusLabelForAi(r);
@@ -2014,18 +2044,24 @@ async function handleMatch(body) {
   if (region && region !== 'any' && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
   const monthNums = (months.match(/\d{1,2}/g) || []).map(Number).filter(m => m >= 1 && m <= 12);
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
-  cand = prioritiseCandidates(cand).slice(0, 18);
+  const budgetNum = budgetNumOf(budget);
+  const verdicts = new Map(cand.map(r => [r.sourceKey, matchVerdict(r, { budgetNum, age: hasAge ? age : 0, gender, level })]));
+  // Recommendable races first (stable sort keeps the phase/date order
+  // inside each group), so a slice can never cut the very races the
+  // page's own open list shows as enterable and in budget.
+  cand = prioritiseCandidates(cand);
+  cand.sort((a, b) => (verdicts.get(b.sourceKey).ok ? 1 : 0) - (verdicts.get(a.sourceKey).ok ? 1 : 0));
+  cand = cand.slice(0, 18);
   if (!cand.length) return { answer: isEn(body) ? 'No races on the site match your conditions among those still open. Try widening the region, sport or months.' : '按你填的條件，站內暫時沒有未截止的賽事符合。可以放寬地區、運動或者月份再試。', races: [] };
 
-  const budgetNum = budgetNumOf(budget);
-  const context = cand.map(r => raceLine(r, false) + '\n' + matchCheckLine(r, budgetNum)).join('\n\n');
+  const context = cand.map(r => raceLine(r, false) + '\n' + matchCheckLine(r, budgetNum) + '\n' + (verdicts.get(r.sourceKey).ok ? '系統核對・結論：可推介' : '系統核對・結論：未推介 — ' + verdicts.get(r.sourceKey).reasons.join('；'))).join('\n\n');
   const profile = '訪客資料：年齡 ' + (hasAge ? age + ' 歲' : '未填') + '；性別 ' + (gender ? (gender === 'male' ? '男' : gender === 'female' ? '女' : gender) : '未填')
     + '；水平／PB：' + (level || '未填') + '；目標：' + (goal || '未填')
     + '；預算（報名費上限）：' + (budget || '未填') + '；偏好月份：' + (months || '未填')
     + (shoeSize ? '；鞋碼：' + shoeSize : '') + (diet ? '；飲食／恢復習慣：' + diet : '') + (target ? '；目標賽事：' + target : '') + '。';
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。候選中如有報名已截止的賽事（例如渣打香港馬拉松），絕對不可以說成可以報名；如它配合訪客的目標，可以簡短提及它已截止、建議留意下屆，主要推介仍以未截止的賽事為準。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。重要：每場候選都附有「系統核對」一行。凡系統核對標示為「接受報名中」或「抽籤進行中」、費用屬「預算內」、而賽事資料未有列明資格限制的賽事，必須列入推介，不可以「未能確認資格」為由拒絕 — 資格一項照上文說明資料未有列明、報名前去官方頁面確認即可。只有在候選中完全沒有這類賽事時，才可以說沒有可以推介的賽事，而且要逐場說明最接近的賽事各自因為哪個已核實原因（已截止／超出預算／組別不合）未被推介。' },
+    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。候選中如有報名已截止的賽事（例如渣打香港馬拉松），絕對不可以說成可以報名；如它配合訪客的目標，可以簡短提及它已截止、建議留意下屆，主要推介仍以未截止的賽事為準。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。重要：每場候選都附有「系統核對」一行。凡系統核對標示為「接受報名中」或「抽籤進行中」、費用屬「預算內」、而賽事資料未有列明資格限制的賽事，必須列入推介，不可以「未能確認資格」為由拒絕 — 資格一項照上文說明資料未有列明、報名前去官方頁面確認即可。只有在候選中完全沒有這類賽事時，才可以說沒有可以推介的賽事，而且要逐場說明最接近的賽事各自因為哪個已核實原因（已截止／超出預算／組別不合）未被推介。每場候選另附「系統核對・結論」一行，由系統按資料判定：結論為「可推介」的賽事必須列入推介，不可以任何理由略過或者改稱未能確認；結論為「未推介」的，只可引用該行列出的原因說明，不可另加理由。' },
   ], { temperature: 0.4, maxTokens: 4500 });
   return { answer, races: cand.map(r => r.sourceKey) };
 }
@@ -2133,53 +2169,61 @@ const server = http.createServer(async (req, res) => {
   // Language: ?lang= wins, then the allez_lang cookie, default zh.
   let reqLangVal = 'zh';
   const langParam = url.searchParams.get('lang');
-  if (langParam === 'en' || langParam === 'zh') reqLangVal = langParam;
+  const LANGS_OK = ['en', 'zh', 'zh-cn', 'ko', 'ja'];
+  if (LANGS_OK.includes(langParam)) reqLangVal = langParam;
   else {
-    const ck = String(req.headers.cookie || '').match(/(?:^|;\s*)allez_lang=(en|zh)(?:;|$)/);
+    const ck = String(req.headers.cookie || '').match(/(?:^|;\s*)allez_lang=(zh-cn|en|ko|ja|zh)(?:;|$)/);
     if (ck) reqLangVal = ck[1];
   }
-  const langCookie = (langParam === 'en' || langParam === 'zh')
+  const langCookie = LANGS_OK.includes(langParam)
     ? 'allez_lang=' + langParam + '; Path=/; Max-Age=31536000; SameSite=Lax' : null;
   // Branded error page for page routes: a bare JSON error (or worse, the
   // host's bare 502) leaves a visitor with no way back. API routes keep
   // JSON errors; pages always get the wordmark and a way home.
+  const I18N_SRV = require('./i18n-subs.js');
+  const EP_TXT = {
+    zh: { r: '賽事', c: '日曆', h: '主頁', back: '返回主頁', m404: '這一頁不存在，或者賽事已經搬移。', m500: '我們這邊出了問題 — 請稍後再試。', shT: '賽事已下架', shB: '這場賽事已不在 ALLEZ 的收錄範圍。本站現時集中收錄跑步、田徑、越野跑與三項鐵人賽事。', shBtn: '瀏覽賽事目錄' },
+    en: { r: 'Races', c: 'Calendar', h: 'Home', back: 'Back to home', m404: 'This page does not exist, or the race has been moved.', m500: 'Something went wrong on our side — please try again in a moment.', shT: 'Race no longer listed', shB: 'This race is no longer listed on ALLEZ. The catalogue now focuses on running, athletics, trail running and triathlon.', shBtn: 'Browse the race catalogue' },
+    ko: { r: '대회', c: '캘린더', h: '홈', back: '홈으로 돌아가기', m404: '이 페이지가 없거나 대회가 이동했습니다.', m500: '저희 쪽에 문제가 생겼습니다 — 잠시 후 다시 시도해 주세요.', shT: '더 이상 수록되지 않은 대회', shB: '이 대회는 더 이상 ALLEZ에 수록되어 있지 않습니다. 현재 러닝, 육상, 트레일 러닝, 트라이애슬론 대회에 집중하고 있습니다.', shBtn: '대회 목록 보기' },
+    ja: { r: '大会', c: 'カレンダー', h: 'ホーム', back: 'ホームに戻る', m404: 'このページは存在しないか、大会が移動しました。', m500: 'こちら側で問題が発生しました — しばらくしてからもう一度お試しください。', shT: '掲載終了の大会', shB: 'この大会は ALLEZ の収録対象外になりました。現在はランニング、陸上、トレイルランニング、トライアスロンの大会に集中しています。', shBtn: '大会一覧を見る' }
+  };
+  const epTxt = (lang) => lang === 'zh-cn' ? Object.fromEntries(Object.entries(EP_TXT.zh).map(([k, v]) => [k, I18N_SRV.convertT2S(v)])) : (EP_TXT[lang] || EP_TXT.zh);
+  const HTML_LANG_SRV = { zh: 'zh-Hant', 'zh-cn': 'zh-Hans', en: 'en', ko: 'ko', ja: 'ja' };
   const errorPage = (lang, code) => {
-    const en = lang === 'en';
-    const msg = code === 404
-      ? (en ? 'This page does not exist, or the race has been moved.' : '這一頁不存在，或者賽事已經搬移。')
-      : (en ? 'Something went wrong on our side — please try again in a moment.' : '我們這邊出了問題 — 請稍後再試。');
+    const T = epTxt(lang);
+    const msg = code === 404 ? T.m404 : T.m500;
     const navBar = '<div style="max-width:1060px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px">'
       + '<a href="/" style="font-size:22px;font-weight:900;letter-spacing:1px;color:inherit;text-decoration:none">ALLEZ<span style="color:#d92323">.</span></a>'
       + '<span style="font-size:11px;font-weight:700;color:#b01e1e;border:1px solid #d92323;border-radius:20px;padding:2px 9px">Beta</span>'
       + '<span style="flex:1"></span>'
-      + '<a href="/races" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + (en ? 'Races' : '賽事') + '</a>'
-      + '<a href="/calendar" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + (en ? 'Calendar' : '日曆') + '</a>'
-      + '<a href="/" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + (en ? 'Home' : '主頁') + '</a></div>';
-    return '<!DOCTYPE html><html lang="' + (en ? 'en' : 'zh-Hant') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALLEZ — ' + code + '</title></head>'
+      + '<a href="/races" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + T.r + '</a>'
+      + '<a href="/calendar" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + T.c + '</a>'
+      + '<a href="/" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + T.h + '</a></div>';
+    return '<!DOCTYPE html><html lang="' + (HTML_LANG_SRV[lang] || 'zh-Hant') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALLEZ — ' + code + '</title></head>'
       + '<body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,\'PingFang HK\',\'Microsoft JhengHei\',sans-serif;background:#f2f4f0;color:#1c1e1a">'
       + navBar
       + '<div style="max-width:640px;margin:0 auto;padding:48px 20px 64px;text-align:center">'
       + '<div style="font-size:34px;font-weight:900;letter-spacing:1px">ALLEZ<span style="color:#d92323">.</span></div>'
       + '<div style="font-size:52px;font-weight:900;margin-top:26px">' + code + '</div>'
       + '<p style="font-size:15px;color:#555;margin-top:10px">' + msg + '</p>'
-      + '<p style="margin-top:24px"><a href="/" style="display:inline-block;background:#d92323;color:#fff;text-decoration:none;font-weight:700;padding:11px 26px;border-radius:8px">' + (en ? 'Back to home' : '返回主頁') + '</a></p>'
+      + '<p style="margin-top:24px"><a href="/" style="display:inline-block;background:#d92323;color:#fff;text-decoration:none;font-weight:700;padding:11px 26px;border-radius:8px">' + T.back + '</a></p>'
       + '</div></body></html>';
   };
   const shelvedPage = (lang) => {
-    const en = lang === 'en';
-    return '<!DOCTYPE html><html lang="' + (en ? 'en' : 'zh-Hant') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALLEZ — ' + (en ? 'Race no longer listed' : '賽事已下架') + '</title></head>'
+    const T = epTxt(lang);
+    return '<!DOCTYPE html><html lang="' + (HTML_LANG_SRV[lang] || 'zh-Hant') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALLEZ — ' + T.shT + '</title></head>'
       + '<body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,\'PingFang HK\',\'Microsoft JhengHei\',sans-serif;background:#f2f4f0;color:#1c1e1a">'
       + '<div style="max-width:1060px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px">'
       + '<a href="/" style="font-size:22px;font-weight:900;letter-spacing:1px;color:inherit;text-decoration:none">ALLEZ<span style="color:#d92323">.</span></a>'
       + '<span style="font-size:11px;font-weight:700;color:#b01e1e;border:1px solid #d92323;border-radius:20px;padding:2px 9px">Beta</span>'
       + '<span style="flex:1"></span>'
-      + '<a href="/races" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + (en ? 'Races' : '賽事') + '</a>'
-      + '<a href="/calendar" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + (en ? 'Calendar' : '日曆') + '</a>'
-      + '<a href="/" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + (en ? 'Home' : '主頁') + '</a></div>'
+      + '<a href="/races" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + T.r + '</a>'
+      + '<a href="/calendar" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + T.c + '</a>'
+      + '<a href="/" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + T.h + '</a></div>'
       + '<div style="max-width:640px;margin:0 auto;padding:48px 20px 64px;text-align:center">'
       + '<div style="font-size:34px;font-weight:900;letter-spacing:1px">ALLEZ<span style="color:#d92323">.</span></div>'
-      + '<p style="font-size:15px;color:#555;margin-top:26px">' + (en ? 'This race is no longer listed on ALLEZ. The catalogue now focuses on running, athletics, trail running and triathlon.' : '這場賽事已不在 ALLEZ 的收錄範圍。本站現時集中收錄跑步、田徑、越野跑與三項鐵人賽事。') + '</p>'
-      + '<p style="margin-top:24px"><a href="/races" style="display:inline-block;background:#d92323;color:#fff;text-decoration:none;font-weight:700;padding:11px 26px;border-radius:8px">' + (en ? 'Browse the race catalogue' : '瀏覽賽事目錄') + '</a></p>'
+      + '<p style="font-size:15px;color:#555;margin-top:26px">' + T.shB + '</p>'
+      + '<p style="margin-top:24px"><a href="/races" style="display:inline-block;background:#d92323;color:#fff;text-decoration:none;font-weight:700;padding:11px 26px;border-radius:8px">' + T.shBtn + '</a></p>'
       + '</div></body></html>';
   };
   const send = (code, obj, type) => {
