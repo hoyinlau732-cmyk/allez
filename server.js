@@ -79,7 +79,7 @@ const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 // post-race URLs…) stay out of the slim payload; the full card on the
 // detail page / SCHKM hub fetches its one race from /api/race/<key>.
 // races.json itself is never modified here — only what is served.
-const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn'];
+const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn'];
 function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
 const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
@@ -1782,6 +1782,9 @@ async function deepseek(messages, { temperature = 0.4, maxTokens = 3000 } = {}) 
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
     body: JSON.stringify({ model: MODEL, messages, temperature, max_tokens: maxTokens }),
+    // A hung upstream must surface as an error the visitor can retry,
+    // not as a page that spins forever.
+    signal: AbortSignal.timeout(30000),
   });
   if (!res.ok) throw new Error('DeepSeek HTTP ' + res.status);
   const data = await res.json();
@@ -1948,6 +1951,42 @@ async function handleChat(body) {
   return { answer, races: picked.map(r => r.sourceKey) };
 }
 
+// --- shared candidate discipline for the matching tools -----------
+// The candidate list must never contradict the site's own race list:
+// races that are actually open come first (by date), then upcoming,
+// then unverified, then closed — and the budget comparison is done
+// here, in numbers, not left for the model to guess from prose.
+function budgetNumOf(s) {
+  const m = String(s || '').replace(/,/g, '').match(/\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) : null;
+}
+function feeHkdOf(r) {
+  const f = String(r.feeNote || '');
+  const hk = [...f.matchAll(/HK\$\s?([0-9,]+(?:\.[0-9]+)?)/g)].map(x => Number(x[1].replace(/,/g, ''))).filter(n => n > 0);
+  if (hk.length) return Math.min(...hk);
+  const fx = fxEstimate(r);
+  const m = fx.match(/HK\$([0-9,]+)/);
+  return m ? Number(m[1].replace(/,/g, '')) : null;
+}
+function phaseRankSrv(r) {
+  const p = entryPhaseSrv(r);
+  if (p === 'open' || p === 'ballot-open') return 0;
+  if (p === 'upcoming') return 1;
+  if (p === 'closed') return 3;
+  return 2;
+}
+function prioritiseCandidates(cand) {
+  cand.sort((a, b) => phaseRankSrv(a) - phaseRankSrv(b) || String(a.startDate).localeCompare(String(b.startDate)));
+  return cand;
+}
+function matchCheckLine(r, budgetNum) {
+  const fee = feeHkdOf(r);
+  let s = '系統核對：報名狀態＝' + statusLabelForAi(r);
+  s += fee !== null ? '；費用（港幣）＝約 HK$' + fee : '；費用（港幣）＝未有提供';
+  if (budgetNum) s += '；相對訪客預算＝' + (fee === null ? '未能判斷' : (fee <= budgetNum ? '預算內' : '超出預算'));
+  return s;
+}
+
 // --- 個人篩選：profile form -> eligibility + preference + budget matching ---
 async function handleMatch(body) {
   // Age/gender are optional: the personal-profile flow collects only sport,
@@ -1975,18 +2014,18 @@ async function handleMatch(body) {
   if (region && region !== 'any' && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
   const monthNums = (months.match(/\d{1,2}/g) || []).map(Number).filter(m => m >= 1 && m <= 12);
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
-  cand.sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)));
-  cand = cand.slice(0, 18);
+  cand = prioritiseCandidates(cand).slice(0, 18);
   if (!cand.length) return { answer: isEn(body) ? 'No races on the site match your conditions among those still open. Try widening the region, sport or months.' : '按你填的條件，站內暫時沒有未截止的賽事符合。可以放寬地區、運動或者月份再試。', races: [] };
 
-  const context = cand.map(r => raceLine(r, false)).join('\n\n');
+  const budgetNum = budgetNumOf(budget);
+  const context = cand.map(r => raceLine(r, false) + '\n' + matchCheckLine(r, budgetNum)).join('\n\n');
   const profile = '訪客資料：年齡 ' + (hasAge ? age + ' 歲' : '未填') + '；性別 ' + (gender ? (gender === 'male' ? '男' : gender === 'female' ? '女' : gender) : '未填')
     + '；水平／PB：' + (level || '未填') + '；目標：' + (goal || '未填')
     + '；預算（報名費上限）：' + (budget || '未填') + '；偏好月份：' + (months || '未填')
     + (shoeSize ? '；鞋碼：' + shoeSize : '') + (diet ? '；飲食／恢復習慣：' + diet : '') + (target ? '；目標賽事：' + target : '') + '。';
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。候選中如有報名已截止的賽事（例如渣打香港馬拉松），絕對不可以說成可以報名；如它配合訪客的目標，可以簡短提及它已截止、建議留意下屆，主要推介仍以未截止的賽事為準。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。' },
+    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。候選中如有報名已截止的賽事（例如渣打香港馬拉松），絕對不可以說成可以報名；如它配合訪客的目標，可以簡短提及它已截止、建議留意下屆，主要推介仍以未截止的賽事為準。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。重要：每場候選都附有「系統核對」一行。凡系統核對標示為「接受報名中」或「抽籤進行中」、費用屬「預算內」、而賽事資料未有列明資格限制的賽事，必須列入推介，不可以「未能確認資格」為由拒絕 — 資格一項照上文說明資料未有列明、報名前去官方頁面確認即可。只有在候選中完全沒有這類賽事時，才可以說沒有可以推介的賽事，而且要逐場說明最接近的賽事各自因為哪個已核實原因（已截止／超出預算／組別不合）未被推介。' },
   ], { temperature: 0.4, maxTokens: 4500 });
   return { answer, races: cand.map(r => r.sourceKey) };
 }
@@ -2004,10 +2043,9 @@ async function handleRecommend(body) {
   if (region && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
   const monthNums = (months.match(/\d{1,2}/g) || []).map(Number);
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
-  cand.sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)));
-  cand = cand.slice(0, 18);
+  cand = prioritiseCandidates(cand).slice(0, 18);
   if (!cand.length) return { answer: isEn(body) ? 'No races on the site match your conditions among those still open. Try widening the months or region.' : '按你填的條件，站內暫時沒有未截止的賽事符合。可以放寬月份或者地區再試。', races: [] };
-  const context = cand.map(r => raceLine(r, false)).join('\n\n');
+  const context = cand.map(r => raceLine(r, false) + '\n' + matchCheckLine(r, budgetNumOf(budget))).join('\n\n');
   const profile = '訪客資料：現有成績（PB）：' + (pb || '未填') + '；目標：' + (goal || '未填') + '；預算：' + (budget || '未填') + '；偏好月份：' + (months || '未填') + '。';
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },

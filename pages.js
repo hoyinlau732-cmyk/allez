@@ -44,7 +44,7 @@ const HERO = `<header class="hero">
       <div>
         <div class="wordmark fd">ALLEZ<span class="dot">.</span><span class="beta-badge">Beta</span></div>
         <div class="subtitle">跑步・田徑・越野・三鐵</div>
-      <div class="hero-statsline"><span>賽事 <b class="fd" id="st-races">–</b></span><span>地區 <b class="fd" id="st-regions">–</b></span><span>運動 <b class="fd" id="st-sports">–</b></span></div>
+      <div class="hero-statsline"><span>香港・台灣・日本及海外賽事</span><span>報名、抽籤與截止日期 — 逐項核實</span></div>
     </div>
     <h1 style="font-size:15.5px;line-height:1.65;margin-top:18px;max-width:640px;font-weight:400">為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。</h1>
     <div style="margin-top:14px"><a class="btn btn-red" href="/races?mode=all" style="text-decoration:none">瀏覽全部賽事 →</a></div>
@@ -301,7 +301,7 @@ const HUB_SCHKM = `  <section class="sec">
       <span class="go">套票 →</span>
     </a>
     <a class="rk-linkcard" href="/running-class">
-      <span class="t">Sportiverse 跑步訓練班</span><br>
+      <span class="t">Sportiverse 跑步訓練班</span> <span class="badge b-tbc" style="vertical-align:2px">合作</span><br>
       <span style="color:var(--dim);font-size:13.5px">2027 新一期 — 為海外馬拉松做好準備，全期 12 堂，由 Sportiverse 提供。</span><br>
       <span class="go">課程與報名 →</span>
     </a>
@@ -434,9 +434,8 @@ const PAGES_EN_SUBS = [
   ["跑步・田徑・越野・三鐵", "Running · Athletics · Trail · Triathlon"],
   ["為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。", "Entry, ballot and deadline information for everyday runners racing in Hong Kong and overseas."],
   ["瀏覽全部賽事 →", "Browse all races →"],
-  ["賽事 <b class=\"fd\" id=\"st-races\">", "Races <b class=\"fd\" id=\"st-races\">"],
-  ["地區 <b class=\"fd\" id=\"st-regions\">", "Regions <b class=\"fd\" id=\"st-regions\">"],
-  ["運動 <b class=\"fd\" id=\"st-sports\">", "Sports <b class=\"fd\" id=\"st-sports\">"],
+  ["香港・台灣・日本及海外賽事", "Races in Hong Kong, Taiwan, Japan and beyond"],
+  ["報名、抽籤與截止日期 — 逐項核實", "Entry, ballot and deadline details — checked item by item"],
   ["排序：<span id=\"tb-sortname\">最快截止</span>", "Sort: <span id=\"tb-sortname\">Earliest deadline</span>"],
   ["<div class=\"lab\">賽事</div>", "<div class=\"lab\">Races</div>"],
   ["<div class=\"lab\">地區</div>", "<div class=\"lab\">Regions</div>"],
@@ -660,6 +659,7 @@ const PAGES_EN_SUBS = [
   ["參賽名額＋酒店 — 悉尼、大邱、名古屋等海外賽事。", "Race entry + hotel — Sydney, Daegu, Nagoya and more."],
   ["套票 →", "Packages →"],
   ["<span class=\"t\">Sportiverse 跑步訓練班</span>", "<span class=\"t\">Sportiverse running class</span>"],
+  ["style=\"vertical-align:2px\">合作</span>", "style=\"vertical-align:2px\">Partner</span>"],
   ["2027 新一期 — 為海外馬拉松做好準備，全期 12 堂，由 Sportiverse 提供。", "New 2027 term — get ready for an overseas marathon over 12 sessions, provided by Sportiverse."],
   ["課程與報名 →", "Class & sign up →"],
   ["<h2>今季香港精選</h2>", "<h2>Hong Kong picks this season</h2>"],

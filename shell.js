@@ -905,7 +905,18 @@ function entryPhase(r) {
 function dateTbc(r) { return entryPhase(r) === 'unannounced' ? '官方未公布' : '待核實'; }
 function raceFinished(r) { var d = r.endDate || r.startDate; return !!(d && daysToDate(d) !== null && daysToDate(d) < 0); }
 function entryLive(r) { var p = entryPhase(r); return (p === 'open' || p === 'ballot-open') && !raceFinished(r); }
-function verifiedLine(r) { var v = r.lastVerified || r.verifiedAt; return v ? '<div class="srcline" style="margin-top:6px">資料核實：' + esc(String(v).slice(0, 10)) + '</div>' : ''; }
+function verifiedDateOf(r) { var v = r.lastVerified || r.verifiedAt; return v ? String(v).slice(0, 10) : ''; }
+function verifiedLine(r) { var v = verifiedDateOf(r); return v ? '<div class="srcline" style="margin-top:6px">資料核實：' + esc(v) + '</div>' : ''; }
+/* A race whose general entry has closed can still have an official
+   route open (charity places, official tour operators). The note is
+   stored per race and only ever set from official sources; the badge
+   keeps saying 已截止 for the general route — the note adds the open
+   route underneath instead of hiding the closure. */
+function openRouteHtml(r) {
+  if (!r.openRouteNote || entryPhase(r) !== 'closed' || raceFinished(r)) return '';
+  var t = (EN && r.openRouteNoteEn) ? r.openRouteNoteEn : r.openRouteNote;
+  return '<div class="srcline" style="margin-top:6px;font-weight:600">' + esc(t) + '</div>';
+}
 function statusBadge(r) {
   if (raceFinished(r)) return '<span class="badge b-closed">' + (EN ? 'Finished' : '已完賽') + '</span>';
   var p = entryPhase(r);
@@ -1180,6 +1191,7 @@ function card(r) {
     + (dlHtml ? field(entryWindow(r) ? '下一輪' : '截止', dlHtml, true) : '')
     + '</div>'
     + verifiedLine(r)
+    + openRouteHtml(r)
     + '<div class="card-stars" data-starsfor="' + key + '"></div>'
     + actionsHtml
     + '<div class="detail" id="d-' + key + '">'
@@ -1255,6 +1267,7 @@ function cardSlim(r) {
     + '</div>'
     + (notifyPhase(r) ? notifySlotHtml(key) : '')
     + verifiedLine(r)
+    + openRouteHtml(r)
     + '</div></div>';
 }
 
@@ -2033,12 +2046,21 @@ function bindCardButtons() {
     var key = this.getAttribute('data-ask');
     var q = document.getElementById('askq-' + key).value.trim();
     var ans = document.getElementById('askans-' + key);
-    ans.style.display = 'block'; ans.textContent = '搜尋中…';
-    this.disabled = true; var btn = this;
+    var pend = aiPending(ans);
+    this.disabled = true; var btn = this; var settled = false;
+    var to = setTimeout(function () {
+      if (settled) return; settled = true; pend.stop();
+      ans.style.display = 'block'; ans.textContent = aiTimeoutMsg(); btn.disabled = false;
+    }, 40000);
     post('/api/assistant', { key: key, question: q }).then(function (d) {
+      if (settled) return; settled = true; clearTimeout(to); pend.stop();
+      ans.style.display = 'block';
       ans.innerHTML = d.answer ? fmtAnswer(d.answer) : '出了問題：' + esc(d.error || '未知錯誤');
       btn.disabled = false;
-    }).catch(function () { ans.textContent = '連線出了問題，請再試。'; btn.disabled = false; });
+    }).catch(function () {
+      if (settled) return; settled = true; clearTimeout(to); pend.stop();
+      ans.textContent = EN ? 'Something went wrong with the connection — please try again.' : '連線出了問題，請再試。'; btn.disabled = false;
+    });
   };
   var cs = document.querySelectorAll('[data-cmttoggle]');
   for (var m = 0; m < cs.length; m++) cs[m].onclick = function () {
@@ -3982,7 +4004,7 @@ function keyRow(r) {
   else if (n !== null && n > 0) days = '<div class="cd-days"><div class="n fd">' + n + '</div><div class="u">' + unit + '</div></div>';
   return '<div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + esc(r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
-    + '<div class="meta">' + esc(REGION_ZH[r.region] || r.region || '') + ' · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (r.lastVerified ? ' · 資料核實：' + esc(r.lastVerified) : '') + '</div>'
+    + '<div class="meta">' + esc(REGION_ZH[r.region] || r.region || '') + ' · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (verifiedDateOf(r) ? ' · 資料核實：' + esc(verifiedDateOf(r)) : '') + '</div>'
     + '<div style="margin-top:4px">' + statusBadge(r) + (entryPhase(r) !== 'closed' && !raceFinished(r) ? ' ' + dlChip(r) : '') + '</div></div>'
     + days
     + '</div></div>';
@@ -4037,7 +4059,7 @@ function openingRow(r) {
     + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
     + '<div class="meta">' + (entryWindow(r) ? esc(entryWindowText(r)) : (EN ? 'Entries open: ' : '開報：') + fmtMDW(od)) + ' · ' + days + ' · ' + entryTypeLabel(r)
     + (r.startDate ? ' · ' + (EN ? 'Race day ' : '比賽 ') + fmtMDW(r.startDate) : '')
-    + (r.lastVerified ? ' · ' + (EN ? 'Verified ' : '資料核實：') + esc(r.lastVerified) : '') + '</div></div>'
+    + (verifiedDateOf(r) ? ' · ' + (EN ? 'Verified ' : '資料核實：') + esc(verifiedDateOf(r)) : '') + '</div></div>'
     + (done ? '<span class="badge b-ok">' + (EN ? 'Signed up' : '已登記') + '</span>'
       : '<button type="button" class="btn btn-line" data-openremind="' + key + '">' + (EN ? 'Remind me' : '登記開報提醒') + '</button>')
     + '</div>'
@@ -4082,7 +4104,15 @@ function bindOpenings() {
    not yet announced, and the /races zero-results state. One tap opens
    the shared reminder form (email prefilled); the signup reuses the
    reminder store with source 'next', done-marker key+':next'. */
-function notifyPhase(r) { var p = entryPhase(r); return (p === 'closed' || p === 'unannounced') && !raceFinished(r); }
+function notifyPhase(r) {
+  var p = entryPhase(r);
+  if (!((p === 'closed' || p === 'unannounced') && !raceFinished(r))) return false;
+  // A race with a dated stage still ahead in THIS edition (a ballot
+  // that opens in January, a deadline still to come) is not a
+  // next-edition case: its reminders must target this edition's dates.
+  var fut = [r.entryDeadline, r.ballotCloseDate, r.ballotOpenDate, r.entryOpenDate].some(function (d) { return d && daysToDate(d) !== null && daysToDate(d) >= 0; });
+  return !fut;
+}
 function notifyBtnHtml(key) {
   if (reminderDone(key + ':next')) return '<span class="badge b-ok">' + (EN ? '✓ Next-edition alerts on' : '✓ 已登記下屆通知') + '</span>';
   return '<button type="button" class="btn btn-line" data-notify="' + key + '">' + (EN ? 'Notify me' : '下屆開報通知我') + '</button>';
@@ -4896,6 +4926,26 @@ function showAnswer(el, data) {
   el.style.display = 'block';
   el.innerHTML = data && data.answer ? fmtAnswer(data.answer) : '出了問題：' + esc((data && data.error) || '未知錯誤');
 }
+/* Visible pending state for the AI tools: an animated "checking"
+   line, a slower-progress note after 15 seconds, and an honest
+   give-up message at 40 seconds — a slow answer must never look
+   like a dead page. Returns a handle whose stop() ends the cycle. */
+function aiPending(el) {
+  var t0 = Date.now(), dead = false;
+  function paint() {
+    if (dead) return;
+    var s = Math.floor((Date.now() - t0) / 1000);
+    var dots = ['…', '……', '………'][Math.floor(s / 2) % 3];
+    el.style.display = 'block';
+    el.textContent = s >= 15
+      ? (EN ? 'Still working — this lookup is taking longer than usual' + dots : '仍在處理 — 今次查閱需時較長' + dots)
+      : (EN ? 'Checking the race data' + dots : '正在查閱賽事資料' + dots);
+  }
+  paint();
+  var iv = setInterval(paint, 600);
+  return { stop: function () { dead = true; clearInterval(iv); } };
+}
+function aiTimeoutMsg() { return EN ? 'This lookup took too long and did not finish — please try again.' : '今次查詢需時太久，未能完成 — 請再試一次。'; }
 function wireAiButton(btnId, ansId, build) {
   var btn0 = document.getElementById(btnId);
   if (!btn0) return;
@@ -4903,10 +4953,19 @@ function wireAiButton(btnId, ansId, build) {
     var el = document.getElementById(ansId);
     var payload = build();
     if (payload === null) return;
-    el.style.display = 'block'; el.textContent = '搜尋中…';
-    this.disabled = true; var btn = this;
-    post(payload.path, payload.body).then(function (d) { showAnswer(el, d); btn.disabled = false; })
-      .catch(function () { el.textContent = '連線出了問題，請再試。'; btn.disabled = false; });
+    var pend = aiPending(el);
+    this.disabled = true; var btn = this; var settled = false;
+    var to = setTimeout(function () {
+      if (settled) return; settled = true; pend.stop();
+      el.style.display = 'block'; el.textContent = aiTimeoutMsg(); btn.disabled = false;
+    }, 40000);
+    post(payload.path, payload.body).then(function (d) {
+      if (settled) return; settled = true; clearTimeout(to); pend.stop();
+      showAnswer(el, d); btn.disabled = false;
+    }).catch(function () {
+      if (settled) return; settled = true; clearTimeout(to); pend.stop();
+      el.textContent = EN ? 'Something went wrong with the connection — please try again.' : '連線出了問題，請再試。'; btn.disabled = false;
+    });
   });
 }
 
@@ -4932,12 +4991,9 @@ function init(data) {
     if (r.raceType === 'trail') cats.trail = 1;
     if (r.sport === 'triathlon') cats.triathlon = 1;
   });
-  var stR = document.getElementById('st-races');
-  if (stR) {
-    stR.textContent = RACES.length;
-    document.getElementById('st-regions').textContent = Object.keys(regs).length;
-    document.getElementById('st-sports').textContent = Object.keys(cats).length;
-  }
+  // The hero carries no catalogue counts: breadth numbers are not the
+  // promise — checked entry and deadline facts are (pages.js hero line
+  // is qualitative on purpose).
   if (document.getElementById('toolbar')) {
   var searchEl = document.getElementById('f-search');
   if (searchEl) {

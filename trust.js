@@ -65,6 +65,14 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — Great North Run：第二輪抽籤日期與提醒更正</div>
+        <div class="meta" style="white-space:normal">Great North Run 2027 第二輪抽籤的日期與費用早前只寫在報名方法文字內，提醒登記因此未能按本屆抽籤的關鍵日期運作。我們按主辦單位官方資料核實：第二輪抽籤於 2027 年 1 月 4 日 08:00 至 1 月 10 日 12:00（英國時間）舉行，結果於 1 月 13 日或之前以電郵公布，費用 £70（中籤才收費）。相關日期已正式記錄，提醒登記會按本屆抽籤的開報與截止日期發出；同類問題亦已在 Zegama-Aizkorri 一併修正。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 倫敦、芝加哥、柏林、波士頓馬拉松：補上仍開放的官方途徑</div>
+        <div class="meta" style="white-space:normal">這四場馬拉松的一般報名（抽籤／達標）已經截止，賽事卡早前只顯示「已截止」，沒有提及仍可參加的官方途徑。按各主辦單位官方公布：四場均仍可經官方慈善名額參加，倫敦、芝加哥與柏林另可經官方旅行社取得名額。我們已在賽事卡補上有關說明；一般報名的「已截止」標示維持不變。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 17 日 — 大邱馬拉松：報名狀態更正</div>
         <div class="meta" style="white-space:normal">大邱馬拉松 2027 第一、二輪報名已結束，第三輪（最後一輪）於 2026 年 12 月 22 日 10:00–18:00（韓國時間，即香港 09:00–17:00）才接受申請，12 月 23–24 日繳費。早前本站在第三輪開始前已顯示「接受報名」，並列入「報名中」篩選，容易誤導。我們已更正為「尚未開報」並標明下一輪時間；窗口開始時會自動顯示接受報名，結束後顯示已截止。全站亦已加上同一檢查：分輪報名的賽事在輪次之間的空檔不會顯示為接受報名。</div></div>
       </div></div>
@@ -236,6 +244,12 @@ const TRUST_EN_SUBS = [
   ['香港長跑百傑排名改為連結原站', 'Hong Kong Top 100 rankings changed to a link to the original site'],
   ['我們原本將民間整理者馮顯峰的「香港長跑百傑」名單全文刊登在本站。經與原作者溝通之後，我們已將整份名單移除，改為只提供連結去原作者的網站 hktop100.run；名單與成績以原站為準。多謝原作者提醒，亦多謝他多年來義務整理這份名單。',
    'We originally published the full "Hong Kong Long-Distance Top 100" list, compiled by 馮顯峰, on this site. After speaking with the author, we have removed the full list and now link only to the author\'s site, hktop100.run; the list and results there prevail. Thanks to the author for the reminder, and for maintaining the list voluntarily over the years.'],
+  ['2026 年 12 月 17 日 — Great North Run：第二輪抽籤日期與提醒更正', '17 December 2026 — Great North Run: second-ballot dates and reminders corrected'],
+  ['Great North Run 2027 第二輪抽籤的日期與費用早前只寫在報名方法文字內，提醒登記因此未能按本屆抽籤的關鍵日期運作。我們按主辦單位官方資料核實：第二輪抽籤於 2027 年 1 月 4 日 08:00 至 1 月 10 日 12:00（英國時間）舉行，結果於 1 月 13 日或之前以電郵公布，費用 £70（中籤才收費）。相關日期已正式記錄，提醒登記會按本屆抽籤的開報與截止日期發出；同類問題亦已在 Zegama-Aizkorri 一併修正。',
+   'The dates and fee for the Great North Run 2027 second ballot previously appeared only inside the entry-method text, so reminder signups could not run against this edition\'s ballot dates. Verified against the organiser\'s official publications: the second ballot runs from 08:00 on 4 January 2027 to 12:00 noon on 10 January 2027 (UK time), results are emailed by 13 January, and the entry price is £70 (charged only if selected). The dates are now recorded properly, so reminders follow this edition\'s ballot opening and closing dates; the same issue has been fixed for Zegama-Aizkorri.'],
+  ['2026 年 12 月 17 日 — 倫敦、芝加哥、柏林、波士頓馬拉松：補上仍開放的官方途徑', '17 December 2026 — London, Chicago, Berlin and Boston Marathons: still-open official routes added'],
+  ['這四場馬拉松的一般報名（抽籤／達標）已經截止，賽事卡早前只顯示「已截止」，沒有提及仍可參加的官方途徑。按各主辦單位官方公布：四場均仍可經官方慈善名額參加，倫敦、芝加哥與柏林另可經官方旅行社取得名額。我們已在賽事卡補上有關說明；一般報名的「已截止」標示維持不變。',
+   'General entry (ballot / qualifying) for these four marathons has closed, and their race cards previously showed only "Entry closed" with no mention of the official routes that remain open. Under each organiser\'s official publications, all four still offer official charity places, and London, Chicago and Berlin also offer places through official tour operators. The notes have been added to the race cards; the general-entry "Entry closed" label is unchanged.'],
   ['2026 年 12 月 17 日 — 大邱馬拉松：報名狀態更正', '17 December 2026 — Daegu Marathon: entry status corrected'],
   ['大邱馬拉松 2027 第一、二輪報名已結束，第三輪（最後一輪）於 2026 年 12 月 22 日 10:00–18:00（韓國時間，即香港 09:00–17:00）才接受申請，12 月 23–24 日繳費。早前本站在第三輪開始前已顯示「接受報名」，並列入「報名中」篩選，容易誤導。我們已更正為「尚未開報」並標明下一輪時間；窗口開始時會自動顯示接受報名，結束後顯示已截止。全站亦已加上同一檢查：分輪報名的賽事在輪次之間的空檔不會顯示為接受報名。',
    'Entry rounds one and two for the Daegu Marathon 2027 have closed. The third (final) round takes applications only on 22 December 2026, 10:00–18:00 Korea time (09:00–17:00 Hong Kong time), with payment on 23–24 December. Before that round opened, this site already showed the race as open for entries and included it in the entries-open filter, which was misleading. It now shows as not yet open, with the next round\'s time stated; it will show as open when the window starts and closed when it ends. The same check now applies site-wide: a race that enters in rounds is never shown as open in the gap between rounds.'],

@@ -7741,7 +7741,7 @@
    "tbcKind": null,
    "entryType": "qualifying",
    "qualifyNote": "參賽者須於認證全馬賽事跑出所屬年齡組別的達標時間，2027年實際取錄門檻為較達標時間快5分17秒，達標本身不保證獲取錄。",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "keyRace": true,
    "guideStepsEn": [
     "This race has no public entry: you must first meet the time standard or earn a place at an officially recognised qualifying race.",
@@ -7760,7 +7760,9 @@
     "Apply through a BAA Athletes Village account during the registration week"
    ],
    "entryMethodEn": "Runners must first run an age-group qualifying time in a certified marathon, then apply via Athletes' Village during the set registration week; the organiser accepts runners by how far inside the standard they are - it is not first come, first served. Runners who miss the standard may apply for an invitational place through the official charity programme and must meet that charity's fundraising requirement.",
-   "eventsNoteEn": "Marathon (42.195 km)"
+   "eventsNoteEn": "Marathon (42.195 km)",
+   "openRouteNote": "達標登記已截止；官方慈善計劃的機構仍在招募跑手，名額與籌款要求由個別機構訂定。",
+   "openRouteNoteEn": "Qualifying registration has closed. Organisations in the official charity program are still recruiting runners; places and fundraising requirements are set by each organisation."
   },
   {
    "sourceKey": "hyrox-ottawa-2027",
@@ -8078,7 +8080,7 @@
    "tbcKind": null,
    "entryType": "ballot",
    "qualifyNote": "Good For Age僅限英國居民，達標成績須於2025年10月1日至2026年9月30日期間取得（18至39歲男子2:52以內、女子3:38以內，按年齡組遞增），名額6,000個按最快成績取錄；錦標賽組標準為全馬男子2:38以內、女子3:10以內（或半馬1:11:30／1:26:00以內），名額1,200個。",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "keyRace": true,
    "feeNoteEn": "UK local £79.99; international runners £275 (carbon offset fee included)",
    "guideStepsEn": [
@@ -8096,7 +8098,9 @@
     "Official race results from a certified course, run between 1 October 2025 and 30 September 2026 (official results must be submitted for verification; training-app records are not accepted)"
    ],
    "entryMethodEn": "The public ballot registered free from 24 Apr to 1 May 2026 (one form for UK and overseas), results emailed on 9 Jul, drawn runners to confirm and pay by 16:00 on 31 Jul; other routes include Good For Age, championship entries, charity places and official overseas travel partners - the ballot and time-based routes are now closed.",
-   "eventsNoteEn": "Marathon; in 2027 exceptionally held over two days (24 and 25 Apr), with ballot entrants assigned a day by the organiser, around 100,000 runners across both days"
+   "eventsNoteEn": "Marathon; in 2027 exceptionally held over two days (24 and 25 Apr), with ballot entrants assigned a day by the organiser, around 100,000 runners across both days",
+   "openRouteNote": "一般抽籤及達標組別已截止；官方慈善名額（星期六場次）仍可經主辦單位的慈善名單申請，另可經官方海外旅行社取得名額。",
+   "openRouteNoteEn": "The public ballot and qualifying entries have closed. Official charity places (for the Saturday race) are still available through the organiser’s charity listings, and official overseas tour operators also offer places."
   },
   {
    "sourceKey": "im-texas-2027",
@@ -10495,9 +10499,9 @@
    "feeNote": "2027 年費用官方未有公布",
    "entryDeadline": "2027-01-22",
    "entryOpenDate": null,
-   "ballotOpenDate": null,
-   "ballotCloseDate": null,
-   "ballotResultDate": null,
+   "ballotOpenDate": "2027-01-11",
+   "ballotCloseDate": "2027-01-22",
+   "ballotResultDate": "2027-02-12",
    "entryMethodType": null,
    "entryStatus": "tbc",
    "prizeNote": null,
@@ -10523,7 +10527,8 @@
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
    ],
-   "entryType": "ballot"
+   "entryType": "ballot",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "im-hamburg-2027",
@@ -13399,13 +13404,13 @@
    "venue": "紐卡素市中心 → South Shields（全球最大半馬）",
    "organiser": "The Great Run Company",
    "eventsNote": "半程馬拉松（63,000 人）",
-   "entryMethod": "抽籤制：第一輪 2026 年 9 月已抽完；第二輪抽籤 2027 年 1 月 4–10 日，可先去官網登記提早通知；另有慈善名額",
+   "entryMethod": "抽籤制：第一輪 2026 年 9 月已抽完；第二輪抽籤 2027 年 1 月 4 日 08:00 至 1 月 10 日 12:00（英國時間），結果於 1 月 13 日或之前以電郵公布；另有慈善名額",
    "feeNote": "£70（中籤先收費）",
    "entryDeadline": "2027-01-10",
    "entryOpenDate": null,
-   "ballotOpenDate": null,
-   "ballotCloseDate": null,
-   "ballotResultDate": null,
+   "ballotOpenDate": "2027-01-04",
+   "ballotCloseDate": "2027-01-10",
+   "ballotResultDate": "2027-01-13",
    "entryMethodType": null,
    "entryStatus": "tbc",
    "prizeNote": null,
@@ -13431,7 +13436,12 @@
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
    ],
-   "entryType": "ballot"
+   "entryType": "ballot",
+   "deadlineTime": "12:00",
+   "deadlineTz": "英國時間",
+   "deadlineTzEn": "UK time",
+   "lastVerified": "2026-12-17",
+   "entryMethodEn": "Ballot entry: the September 2026 ballot has been drawn. A second ballot runs from 08:00 on 4 January 2027 to 12:00 noon on 10 January 2027 (UK time), with results emailed by 13 January. Charity places are also available."
   },
   {
    "sourceKey": "im-france-2027",
@@ -14164,7 +14174,7 @@
    "tbcKind": null,
    "entryType": "ballot",
    "qualifyNote": "快速跑手組須提交2025或2026年在AIMS認證、USATF名錄或世界馬拉松大滿貫年齡組排名賽事跑出的全馬成績（1983至2009年出生：男子2:45、女子3:10；1968至1982年出生：2:55／3:30；1967年或以前：3:25／4:20），惟達標並不保證獲得名額。",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "keyRace": true,
    "feeNoteEn": "€215 (charged only if selected in the ballot)",
    "guideStepsEn": [
@@ -14182,7 +14192,9 @@
     "Fast runners: an official results certificate or official results link from a 2025 or 2026 certified race (AIMS-certified, USATF-listed or AbbottWMM Age Group World Rankings)"
    ],
    "entryMethodEn": "Entrants registered for the ballot with an individual SCC EVENTS account from 1 Oct to 12 Nov 2026, choosing individual, team of two to three, or fast-runner categories; the EUR 215 fee is charged only if drawn; unsuccessful entrants may obtain a guaranteed place via official charities or travel agencies.",
-   "eventsNoteEn": "Marathon; plus an inline skating race the day before"
+   "eventsNoteEn": "Marathon; plus an inline skating race the day before",
+   "openRouteNote": "抽籤已截止；經官方慈善夥伴（Realbuzz、The Human Safety Net）可取得保證名額，官方旅行社亦有套票名額。",
+   "openRouteNoteEn": "The ballot has closed. Guaranteed places remain available through the official charity partners (Realbuzz and The Human Safety Net), and official tour operators also offer packages with entry."
   },
   {
    "sourceKey": "warsaw-marathon-2027",
@@ -14504,7 +14516,7 @@
    "tbcKind": null,
    "entryType": "ballot",
    "qualifyNote": "時間達標組按比賽日年齡分組（16至34歲男子2:50:00、女子3:20:00，隨年齡組遞增至80歲以上4:50:00／5:20:00），成績須於2025年1月1日至2026年10月29日在USATF、世界田聯或同等機構認證賽道取得；另設過去十年完成芝加哥馬拉松五次或以上的Legacy Finisher保證名額。",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "keyRace": true,
    "feeNoteEn": "US$250 (US residents) / US$260 (non-US residents)",
    "guideStepsEn": [
@@ -14522,7 +14534,9 @@
     "Packet pick-up is in person only, with a government-issued photo ID"
    ],
    "entryMethodEn": "Applicants applied on the official website from 8 to 29 Oct 2026; guaranteed places via time qualification, Legacy and series routes, with the rest entering the non-guaranteed ballot; results emailed on 8 Dec, drawn runners to pay by 15 Dec; only charity and official travel-agency places remain.",
-   "eventsNoteEn": "Marathon (49th edition)"
+   "eventsNoteEn": "Marathon (49th edition)",
+   "openRouteNote": "一般申請已截止；官方慈善計劃名額先到先得，至 2027 年 9 月 10 日或額滿為止，另可經官方旅行社取得名額。",
+   "openRouteNoteEn": "General entry has closed. Official charity places remain available, first come first served, until 10 September 2027 or until each charity reaches capacity; official tour operators also offer places."
   },
   {
    "sourceKey": "baie-mont-saint-michel-2027",
