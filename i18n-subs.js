@@ -660,3 +660,18 @@ SERVER_SUBS.ja.unshift(
   ["參賽後感。</strong>賽事頁的參賽後感只供參賽者分享：須登入會員帳戶，並於比賽後方可張貼，提交後即時公開。請勿張貼人身攻擊、粗口、廣告、連結或他人的個人資料；違規留言會被移除。", "参加レビュー。</strong>大会ページの参加レビューは参加者のみ投稿できます。会員アカウントへのログインが必要で、投稿は大会終了後に限られ、送信すると即時公開されます。個人攻撃、暴言、広告、リンク、他人の個人情報は投稿しないでください。違反したコメントは削除されます。"],
   ["生效日期：2026 年 12 月 18 日。", "施行日：2026年12月18日。"]
 );
+
+/* Package badge (2026-12-18): shell.js pkgBadge renders the ternary
+   (EN ? 'Package available' : '有套票') on race cards — client-side
+   only, so the pairs key on the full ternary expression like every
+   other EN-conditional string. Unshifted per the ordering rule.
+   zh-cn value is character-identical (no simplified variants). */
+CN_SUBS.unshift(
+  ["EN ? 'Package available' : '有套票'", "EN ? 'Package available' : '有套票'"]
+);
+KO_SUBS.unshift(
+  ["EN ? 'Package available' : '有套票'", "EN ? 'Package available' : '패키지 있음'"]
+);
+JA_SUBS.unshift(
+  ["EN ? 'Package available' : '有套票'", "EN ? 'Package available' : 'パッケージあり'"]
+);
