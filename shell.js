@@ -178,6 +178,32 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .sec-head .line { flex: 1; border-top: 1px solid var(--border); transform: translateY(-4px); }
   .sec-sub { color: var(--dim); font-size: var(--fs-2); margin-bottom: var(--sp-4); max-width: 720px; }
 
+  /* ---------- home layout system (2026-12-18 overhaul) ----------
+     Home only: the hub is nine blocks on the shared spacing scale
+     (.sec margin + .sec-head everywhere). These rules give the three
+     new home blocks their shape and keep the closing-soon strip a
+     horizontal scroller on phones so nothing stacks into a wall. */
+  .hero-line { font-size: 15.5px; line-height: 1.65; margin-top: 18px; max-width: 640px; font-weight: 400; }
+  .hub-band { background: var(--ink); color: var(--on-ink); border-radius: var(--radius); padding: var(--sp-5); position: relative; overflow: hidden; }
+  @media (min-width: 640px) { .hub-band { padding: var(--sp-6); } }
+  .hub-band:before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.045) 0 2px, transparent 2px 26px); pointer-events: none; }
+  .hub-band-head { position: relative; display: flex; gap: var(--sp-4); align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+  .hub-band h2 { font-size: var(--fs-5); font-weight: 900; }
+  .hub-band-sub { opacity: .75; font-size: var(--fs-2); margin-top: 2px; }
+  .hub-band-cta { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+  .hub-band .doors { position: relative; margin-top: var(--sp-4); }
+  .hub-cd { scrollbar-width: thin; }
+  @media (max-width: 767px) {
+    .hub-cd { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+    .hub-cd > * { flex: 0 0 86%; scroll-snap-align: start; min-width: 0; }
+  }
+  @media (min-width: 768px) { .hub-cd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .hub-cd > * { min-width: 0; } }
+  .hub-two { display: grid; gap: 10px; }
+  @media (min-width: 768px) { .hub-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hub-sublinks { margin-top: var(--sp-3); font-size: var(--fs-2); color: var(--dim); }
+  .hub-sublinks a { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--accent); }
+  .mystrip-in .ms-x { margin-left: 2px; background: none; border: none; color: var(--dim); font-size: 13px; line-height: 1; cursor: pointer; padding: 4px 6px; font-family: inherit; }
+
   /* ---------- race cards ---------- */
   .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
   @media (min-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -2348,7 +2374,7 @@ function bindCardButtons() {
     var cur = listState(k3);
     if (cur && cur.st === 'want') setListState(k3, null);
     else { setListState(k3, 'want'); track('list_add', k3); }
-    renderMine(); render(false); renderHubPreview(); renderRaceDetail();
+    renderMine(); render(false); renderHubPreview(); renderHubBeginner(); renderRaceDetail();
   };
   var eb = document.querySelectorAll('[data-entered]');
   for (var e2 = 0; e2 < eb.length; e2++) eb[e2].onclick = function () {
@@ -2356,7 +2382,7 @@ function bindCardButtons() {
     var cur2 = listState(k4);
     if (cur2 && cur2.st === 'entered') setListState(k4, null);
     else { setListState(k4, 'entered'); track('entered_mark', k4); }
-    renderMine(); render(false); renderHubPreview(); renderRaceDetail();
+    renderMine(); render(false); renderHubPreview(); renderHubBeginner(); renderRaceDetail();
   };
   var shb = document.querySelectorAll('[data-share]');
   for (var h2 = 0; h2 < shb.length; h2++) shb[h2].onclick = function () { shareRace(this.getAttribute('data-share')); };
@@ -3131,12 +3157,20 @@ function renderStrip() {
   sev.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
   var nd = sev[0] || null;
   if (!next && !nd) { box.innerHTML = ''; box.style.display = 'none'; return; }
+  // Dismissible (2026-12-18 home overhaul): the visitor can close the
+  // strip; the dismissal is keyed to the strip's current content and
+  // expires after 7 days, so a new saved race or deadline brings it
+  // back instead of the strip vanishing for good.
+  var stripSig = (next ? next.sourceKey : '-') + '|' + (nd ? nd.r.sourceKey + '@' + nd.date : '-');
+  try { var sx = JSON.parse(localStorage.getItem('allez-strip-x') || 'null'); if (sx && sx.sig === stripSig && (Date.now() - (sx.ts || 0)) < 7 * 864e5) { box.innerHTML = ''; box.style.display = 'none'; return; } } catch (e) {}
   box.style.display = '';
   var h = '<div class="mystrip-in"><span class="ms-t">' + (EN ? 'Your latest' : '我的近況') + '</span>';
   if (next) { var dd = daysToDate(next.startDate); h += '<a class="ms-item" href="/race/' + esc(next.sourceKey) + '">' + esc(dispName(next)) + ' · ' + (dd === 0 ? (EN ? 'today' : '今日') : (EN ? 'in ' + dd + (dd === 1 ? ' day' : ' days') : '還有 ' + dd + ' 日')) + '</a>'; }
   if (nd) h += '<a class="ms-item" href="/race/' + esc(nd.r.sourceKey) + '">' + esc(nd.label) + '：' + esc(dispName(nd.r)) + ' · ' + fmtMDW(nd.date) + '</a>';
-  h += '<a class="ms-item ms-go" href="/my">' + (EN ? 'My list →' : '我的清單 →') + '</a></div>';
+  h += '<a class="ms-item ms-go" href="/my">' + (EN ? 'My list →' : '我的清單 →') + '</a><button type="button" class="ms-x" id="mystrip-x" aria-label="' + (EN ? 'Dismiss' : '關閉') + '">✕</button></div>';
   box.innerHTML = h;
+  var xBtn = document.getElementById('mystrip-x');
+  if (xBtn) xBtn.onclick = function () { try { localStorage.setItem('allez-strip-x', JSON.stringify({ sig: stripSig, ts: Date.now() })); } catch (e) {} box.innerHTML = ''; box.style.display = 'none'; };
 }
 /* /my rows carry each race's live status plus the next countdown that
    matters: the entry deadline while entries are open, the opening day
@@ -4174,13 +4208,9 @@ function predWxPreset(ta, rh, wind) {
 // entry not closed, soonest first. Status is shown with the usual badge so
 // 待公佈 (entry not yet open) is never dressed up as open.
 var BQ = { walk: '', when: '', who: '' };
-function renderFirst() {
-  var el = document.getElementById('first-list');
-  if (!el) return;
-  var answered = BQ.walk || BQ.when || BQ.who;
-  // Hard beginner filter (verified fields only): Hong Kong running races
-  // that are short/fun or leisure, no qualifying standard, no club-only or
-  // registered-athlete entry, not track/trail, not closed. Tighter wins.
+// Beginner candidate list, shared by /beginner (renderFirst) and the
+// home beginner band (renderHubBeginner) so both always agree.
+function beginnerList() {
   var list = RACES.filter(function (r) {
     if (r.region !== 'hong_kong' || r.sport !== 'running' || !r.startDate) return false;
     // Only races whose entry facts are verified enough to act on are
@@ -4208,7 +4238,31 @@ function renderFirst() {
       return String(a.startDate).localeCompare(String(b.startDate));
     });
   }
-  list = list.slice(0, 6);
+  return list;
+}
+function firstRowHtml(r) {
+  var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(dispVenue(r)) : '');
+  // A first-timer's first questions are "how far, how much, by when"
+  // (wave 4): distance, fee and entry deadline ride on the card
+  // itself, from the race's stored fields — a field the data does
+  // not carry is simply left off, never filled in.
+  var distTxt = (r._dist && r._dist.length) ? r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join(EN ? ', ' : '、') : '';
+  var feeTxt = feeShort(r);
+  var dlTxt = r.entryDeadline ? (EN ? 'Entries close ' : '截止 ') + fmtMDW(r.entryDeadline) : (r.ballotCloseDate ? (EN ? 'Ballot closes ' : '抽籤截止 ') + fmtMDW(r.ballotCloseDate) : '');
+  var meta2 = [distTxt, feeTxt, dlTxt].filter(Boolean).join(' · ');
+  return '<div class="first-row"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + meta + '</div>' + (meta2 ? '<div class="meta">' + esc(meta2) + '</div>' : '') + '</div>'
+    + statusBadge(r)
+    + (r.sourceUrl ? '<a class="btn btn-line lk" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方詳情 ↗</a>' : '')
+    + '</div>';
+}
+function renderFirst() {
+  var el = document.getElementById('first-list');
+  if (!el) return;
+  var answered = BQ.walk || BQ.when || BQ.who;
+  // Hard beginner filter (verified fields only): Hong Kong running races
+  // that are short/fun or leisure, no qualifying standard, no club-only or
+  // registered-athlete entry, not track/trail, not closed. Tighter wins.
+  var list = beginnerList().slice(0, 6);
   var note = document.getElementById('bq-note');
   if (note) {
     var noteTxt = (answered && list.length) ? '按你的答案，這幾場適合你現在試：' : '';
@@ -4219,21 +4273,27 @@ function renderFirst() {
     note.textContent = noteTxt;
   }
   if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (answered ? '按你的答案，暫時未有完全適合的比賽 — 可更改答案，或到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>瀏覽。' : '暫時未有適合新手的香港比賽，可去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>瀏覽。') + '</p>'; return; }
-  el.innerHTML = list.map(function (r) {
-    var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(dispVenue(r)) : '');
-    // A first-timer's first questions are "how far, how much, by when"
-    // (wave 4): distance, fee and entry deadline ride on the card
-    // itself, from the race's stored fields — a field the data does
-    // not carry is simply left off, never filled in.
-    var distTxt = (r._dist && r._dist.length) ? r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join(EN ? ', ' : '、') : '';
-    var feeTxt = feeShort(r);
-    var dlTxt = r.entryDeadline ? (EN ? 'Entries close ' : '截止 ') + fmtMDW(r.entryDeadline) : (r.ballotCloseDate ? (EN ? 'Ballot closes ' : '抽籤截止 ') + fmtMDW(r.ballotCloseDate) : '');
-    var meta2 = [distTxt, feeTxt, dlTxt].filter(Boolean).join(' · ');
-    return '<div class="first-row"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + meta + '</div>' + (meta2 ? '<div class="meta">' + esc(meta2) + '</div>' : '') + '</div>'
-      + statusBadge(r)
-      + (r.sourceUrl ? '<a class="btn btn-line lk" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方詳情 ↗</a>' : '')
-      + '</div>';
-  }).join('');
+  el.innerHTML = list.map(firstRowHtml).join('');
+}
+// Home beginner band (2026-12-18): up to three mini-cards from the
+// same beginnerList() /beginner uses (no quiz answers on home, so the
+// base filter), deduped against every home module above it — personal
+// strip, key overseas, closing soon and the featured grid — in the
+// same order those modules claim their keys. An empty result hides
+// the whole band rather than leaving an empty shell.
+function renderHubBeginner() {
+  var el = document.getElementById('hub-first-list');
+  if (!el) return;
+  var excl = hubPersonalKeys();
+  excl = excl.concat(hubKeyKeys(excl));
+  excl = excl.concat(hubCdKeys(excl));
+  var gridKeys = curatedList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 6).map(function (r) { return r.sourceKey; });
+  excl = excl.concat(gridKeys);
+  var list = beginnerList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 3);
+  var sec = document.getElementById('sec-hub-first');
+  if (!list.length) { if (sec) sec.style.display = 'none'; return; }
+  if (sec) sec.style.display = '';
+  el.innerHTML = list.map(firstRowHtml).join('');
 }
 /* The countdown counts to each race's NEXT entry action, and only for
    races whose dates are verified: a race that has not opened yet counts
@@ -5875,6 +5935,7 @@ function init(data) {
     location.href = '/races' + (qs.length ? '?' + qs.join('&') : '');
   });
   renderHubPreview();
+  renderHubBeginner();
   renderCalendar();
   // home tiles / region entries land on /races with a filter in the query
   // string (?dist= / ?type= / ?region= / ?q=) — apply it to the same

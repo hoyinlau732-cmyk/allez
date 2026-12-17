@@ -38,16 +38,20 @@ try {
     return '<a class="chip" href="/races?region=' + code + '">' + (REGION_EN[code] || code) + '</a>';
   }).join('') + '<a class="chip" href="/races">All regions →</a>';
 } catch (e) { HUB_REGION_CHIPS_EN = ''; }
+// Home hero (2026-12-18 layout overhaul): compact by design — wordmark
+// line, ONE line of value copy, the search box and three shortcut chips.
+// The doors moved into the 幫我選 band (HUB_MATCH below); the old
+// statsline and browse-all button were merged away (their destinations
+// stay one tap away via the nav and each section's 全部 link).
 const HERO = `<header class="hero">
   <div class="wrap hero-in">
     <div class="hero-top">
       <div>
         <div class="wordmark fd">ALLEZ<span class="dot">.</span></div>
         <div class="subtitle">跑步・田徑・越野・三鐵</div>
-      <div class="hero-statsline"><span>香港・台灣・日本及海外賽事</span><span>報名、抽籤與截止日期 — 逐項核實</span></div>
+      </div>
     </div>
-    <h1 style="font-size:15.5px;line-height:1.65;margin-top:18px;max-width:640px;font-weight:400">為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。</h1>
-    <div style="margin-top:14px"><a class="btn btn-red" href="/races?mode=all" style="text-decoration:none">瀏覽全部賽事 →</a></div>
+    <h1 class="hero-line">為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。</h1>
     <form class="hero-search" action="/races" method="get" role="search" style="margin-top:16px;display:flex;gap:8px;max-width:640px">
       <input type="search" name="q" placeholder="搜尋賽事、城市、主辦" aria-label="搜尋賽事" style="flex:1;min-width:0">
       <button type="submit" class="btn btn-red">搜尋</button>
@@ -56,11 +60,6 @@ const HERO = `<header class="hero">
       <a class="chip" href="/races?region=hong_kong&amp;status=open" style="text-decoration:none">香港・仲報得</a>
       <a class="chip" href="/deadlines" style="text-decoration:none">即將截止</a>
       <a class="chip" href="/deadlines#sec-openings" style="text-decoration:none">即將開報</a>
-    </div>
-    <div class="doors">
-      <a class="door" href="/beginner" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">新手指南，一步一步來。</div><span class="go">由這裡開始 →</span></a>
-      <a class="door" href="/races" data-door="regular"><div class="dt">已在跑步</div><div class="ds">精選賽事，點按即選。</div><span class="go">精選賽事 →</span></a>
-      <a class="door" href="/races?dist=full" data-door="overseas"><div class="dt">想跑海外馬</div><div class="ds">熱門海外賽事的抽籤、開報與截止日期。</div><span class="go">海外賽事 →</span></a>
     </div>
   </div>
 </header>`;
@@ -323,14 +322,65 @@ const HUB_PACKAGES = `  <section class="sec" id="sec-hub-packages">
   </section>
 `;
 const HUB_RACES = `  <section class="sec" id="sec-hub-races">
-    <div class="sec-head"><h2>今季香港精選</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">全部 →</a></div>
+    <div class="sec-head"><h2>精選賽事</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">全部 →</a></div>
     <div class="grid" id="hub-grid"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
+  </section>
+`;
+// 幫我選 band (2026-12-18): ONE full-width band carrying the match CTA,
+// the 問賽事 entry and the three audience doors (moved out of the hero;
+// data-door attributes and door_* counters unchanged).
+const HUB_MATCH = `  <section class="sec" id="sec-hub-match">
+    <div class="hub-band">
+      <div class="hub-band-head">
+        <div>
+          <h2>幫我選</h2>
+          <p class="hub-band-sub">按資格與預算，篩選你能參加的賽事。</p>
+        </div>
+        <div class="hub-band-cta">
+          <a class="btn btn-red" href="/match" style="text-decoration:none">幫我選 →</a>
+          <a class="btn btn-ghostw" href="/match" style="text-decoration:none">問賽事</a>
+        </div>
+      </div>
+      <div class="doors">
+        <a class="door" href="/beginner" data-door="first"><div class="dt">第一次比賽？</div><div class="ds">新手指南，一步一步來。</div><span class="go">由這裡開始 →</span></a>
+        <a class="door" href="/races" data-door="regular"><div class="dt">已在跑步</div><div class="ds">精選賽事，點按即選。</div><span class="go">精選賽事 →</span></a>
+        <a class="door" href="/races?dist=full" data-door="overseas"><div class="dt">想跑海外馬</div><div class="ds">熱門海外賽事的抽籤、開報與截止日期。</div><span class="go">海外賽事 →</span></a>
+      </div>
+    </div>
+  </section>
+`;
+// 新手入門 band (2026-12-18): one row into /beginner plus up to three
+// beginner race mini-cards from the same verified filter /beginner uses
+// (renderHubBeginner in shell.js; deduped against the modules above).
+const HUB_FIRST = `  <section class="sec" id="sec-hub-first">
+    <div class="sec-head"><h2>新手入門</h2><span class="line"></span><a class="btn btn-line" href="/beginner" style="text-decoration:none">新手指南 →</a></div>
+    <div class="first-list" id="hub-first-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
+  </section>
+`;
+// 旅程與工具 (2026-12-18): two tiles only — packages and the standards
+// calculators. The old 焦點專頁 link cards survive as one quiet link
+// line under the tiles (packages is a tile here; the running class is
+// also in the nav's More sheet).
+const HUB_TOOLS = `  <section class="sec" id="sec-hub-tools">
+    <div class="sec-head"><h2>旅程與工具</h2><span class="line"></span></div>
+    <div class="hub-two">
+      <a class="rk-linkcard" href="/packages" style="margin-bottom:0">
+        <span class="t">海外賽事套票</span><br>
+        <span style="color:var(--dim);font-size:13.5px">參賽名額＋酒店 — 由持牌旅行社 Holication 提供，悉尼、黃金海岸、大邱、名古屋等賽事。</span><br>
+        <span class="go">套票 →</span>
+      </a>
+      <a class="rk-linkcard" href="/rankings" style="margin-bottom:0">
+        <span class="t">達標計數機</span><br>
+        <span style="color:var(--dim);font-size:13.5px">輸入你的成績，計算與各場達標線差多少。</span><br>
+        <span class="go">計數機 →</span>
+      </a>
+    </div>
+    <p class="hub-sublinks">焦點專頁：<a href="/schkm">渣打香港馬拉松 2027 專頁</a>・<a href="/hakone">箱根駅伝 2027 形勢</a>・<a href="/taipei">台北馬拉松 2026 形勢</a>・<a href="/running-class">Sportiverse 跑步訓練班</a></p>
   </section>
 `;
 const HUB_CD = `  <section class="sec" id="sec-hub-cd">
     <div class="sec-head"><h2>即將截止</h2><span class="line"></span><a class="btn btn-line" href="/deadlines" style="text-decoration:none">全部 →</a></div>
-    <div class="cd-list" id="hub-cd-list"></div>
-    <div style="margin-top:10px"><a class="btn btn-line" href="/deadlines#sec-openings" style="text-decoration:none">即將開報的賽事 →</a></div>
+    <div class="cd-list hub-cd" id="hub-cd-list"></div>
   </section>
 `;
 const HUB_KEY = `  <section class="sec" id="sec-hub-key">
@@ -681,6 +731,17 @@ const PAGES_EN_SUBS = [
   ["2027 新一期 — 為海外馬拉松做好準備，全期 12 堂，由 Sportiverse 提供。", "New 2027 term — get ready for an overseas marathon over 12 sessions, provided by Sportiverse."],
   ["課程與報名 →", "Class & sign up →"],
   ["<h2>今季香港精選</h2>", "<h2>Hong Kong picks this season</h2>"],
+  // home overhaul blocks (2026-12-18)
+  ["<h2>精選賽事</h2>", "<h2>Featured races</h2>"],
+  ["<h2>新手入門</h2>", "<h2>New to racing</h2>"],
+  [">新手指南 →</a>", ">Beginner guide →</a>"],
+  ["<h2>旅程與工具</h2>", "<h2>Travel & tools</h2>"],
+  [">幫我選 →</a>", ">Race Finder →</a>"],
+  [">問賽事</a>", ">Ask about races</a>"],
+  ["<span class=\"t\">達標計數機</span>", "<span class=\"t\">Standards Calculator</span>"],
+  ["計數機 →", "Calculator →"],
+  ["焦點專頁：<a href=\"/schkm\">", "Featured pages: <a href=\"/schkm\">"],
+  ["<a href=\"/running-class\">Sportiverse 跑步訓練班</a>", "<a href=\"/running-class\">Sportiverse running class</a>"],
   [">全部 →</a>", ">All →</a>"],
   ["<h2>即將截止</h2>", "<h2>Closing soon</h2>"],
   ["<h2>按類型</h2>", "<h2>By type</h2>"],
@@ -748,7 +809,15 @@ function build(name, lang) {
   const ck = name + ':' + lang;
   if (_cache[ck]) return _cache[ck];
   let out;
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + SEC_MINE + HUB_KEY + HUB_CD + hubFind(lang) + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang) + HUB_TOP100, lang) });
+  // Home = 9 blocks (2026-12-18 overhaul): hero / personal strip /
+  // key overseas / closing soon / 幫我選 band / featured grid /
+  // beginner band / travel & tools / footer (+百傑 line above it).
+  // Removed from home: SEC_MINE full panel (merged into the strip;
+  // the panel itself lives on /my), the overseas finder form (hero
+  // search + /races filters cover it), the 焦點專頁 card stack (its
+  // links survive in the tools block), 按類型 tiles and 按地區 chips
+  // (both duplicate the /races filters).
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + HUB_KEY + HUB_CD + HUB_MATCH + HUB_RACES + HUB_FIRST + HUB_TOOLS + HUB_TOP100, lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });
