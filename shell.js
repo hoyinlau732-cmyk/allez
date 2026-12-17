@@ -946,20 +946,28 @@ function dlLabel(r) { return r.entryType === 'ballot' ? '抽籤截止' : '報名
    time + timezone the organiser publishes, plus the Hong Kong time
    conversion where the data carries one (deadlineTimeHkt /
    openTimeHkt). Fields the data does not carry are simply omitted. */
-function dlTimeTxt(r) {
-  if (!r.deadlineTime) return '';
-  var s = ' ' + esc(r.deadlineTime);
-  var tz = EN && r.deadlineTzEn ? r.deadlineTzEn : r.deadlineTz;
-  if (tz || r.deadlineTimeHkt) s += '（' + esc(tz || '') + (r.deadlineTimeHkt ? (tz ? (EN ? '; ' : '；') : '') + (EN ? 'Hong Kong ' : '香港時間 ') + esc(r.deadlineTimeHkt) : '') + '）';
+/* One formatter for every stored official time (wave 4 + times-
+   everywhere pass): local time, the timezone the organiser publishes,
+   and the Hong Kong conversion where the data carries one. A field
+   the data does not carry is simply omitted — never reconstructed. */
+function timeSuffix(time, tz, tzEn, hkt) {
+  if (!time) return '';
+  var s = ' ' + esc(time);
+  var z = EN && tzEn ? tzEn : tz;
+  if (z || hkt) s += '（' + esc(z || '') + (hkt ? (z ? (EN ? '; ' : '；') : '') + (EN ? 'Hong Kong ' : '香港時間 ') + esc(hkt) : '') + '）';
   return s;
 }
-function openTimeTxt(r) {
-  if (!r.openTime) return '';
-  var s = ' ' + esc(r.openTime);
-  var tz = EN && r.openTzEn ? r.openTzEn : r.openTz;
-  if (tz || r.openTimeHkt) s += '（' + esc(tz || '') + (r.openTimeHkt ? (tz ? (EN ? '; ' : '；') : '') + (EN ? 'Hong Kong ' : '香港時間 ') + esc(r.openTimeHkt) : '') + '）';
-  return s;
+function dlTimeTxt(r) { return timeSuffix(r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt); }
+function openTimeTxt(r) { return timeSuffix(r.openTime, r.openTz, r.openTzEn, r.openTimeHkt); }
+function ballotOpenTimeTxt(r) { return timeSuffix(r.ballotOpenTime, r.ballotOpenTz, r.ballotOpenTzEn, r.ballotOpenTimeHkt); }
+function ballotCloseTimeTxt(r) {
+  var s = timeSuffix(r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt);
+  if (s) return s;
+  // The ballot close often IS the entry deadline; its stored time rides along.
+  if (r.deadlineTime && r.entryDeadline && r.entryDeadline === r.ballotCloseDate) return dlTimeTxt(r);
+  return '';
 }
+function ballotResultTimeTxt(r) { return timeSuffix(r.ballotResultTime, r.ballotResultTz, r.ballotResultTzEn, r.ballotResultTimeHkt); }
 function dlChip(r) {
   var p = entryPhase(r);
   if (entryWindow(r) && p === 'upcoming') return '<span class="dlchip dl-amber">' + esc(entryWindowText(r)) + '</span>';
@@ -1132,7 +1140,7 @@ function card(r) {
     + (r.lastVerified ? ' · 資料核實：' + esc(r.lastVerified) : (r.verifiedAt ? ' · 資料核實：' + fmtDateYMD(r.verifiedAt) : ' · 資料核實：待核實'))
     + '</div>';
   var ballotTxt = '';
-  if (r.ballotOpenDate) ballotTxt = fmtDateYMD(r.ballotOpenDate) + (r.ballotCloseDate ? ' 至 ' + fmtDateYMD(r.ballotCloseDate) + (r.deadlineTime && r.entryDeadline === r.ballotCloseDate ? dlTimeTxt(r) : '') : '') + (r.ballotResultDate ? '；結果公布：' + fmtDateYMD(r.ballotResultDate) : '');
+  if (r.ballotOpenDate) ballotTxt = fmtDateYMD(r.ballotOpenDate) + ballotOpenTimeTxt(r) + (r.ballotCloseDate ? ' 至 ' + fmtDateYMD(r.ballotCloseDate) + ballotCloseTimeTxt(r) : '') + (r.ballotResultDate ? '；結果公布：' + fmtDateYMD(r.ballotResultDate) + ballotResultTimeTxt(r) : '');
   var openTxt = entryWindow(r) ? '' : (entryOpenDateOf(r) ? fmtDateYMD(entryOpenDateOf(r)) + openTimeTxt(r) : '');
   var photoCc = (r.photoCc && r.photoCc.src) ? '<figure class="racephoto"><img src="' + esc(r.photoCc.src) + '" alt="" loading="lazy"><figcaption>相片：' + esc(r.photoCc.credit || '') + (r.photoCc.license ? '（' + esc(r.photoCc.license) + '）' : '') + '</figcaption></figure>' : '';
   var anch = '';
@@ -1851,9 +1859,9 @@ function bindReminderButtons() {
 function lifecycleStages(r) {
   var stages = [];
   var od = entryOpenDateOf(r);
-  if (od) stages.push({ k: 'open', label: entryWindow(r) ? (EN ? 'Next round opens' : '下一輪開報') : (EN ? 'Entries open' : '開報'), date: od });
-  if (r.ballotCloseDate) stages.push({ k: 'ballotClose', label: EN ? 'Ballot closes' : '抽籤截止', date: r.ballotCloseDate });
-  if (r.ballotResultDate) stages.push({ k: 'results', label: EN ? 'Results announced' : '公布結果', date: r.ballotResultDate });
+  if (od) stages.push({ k: 'open', label: entryWindow(r) ? (EN ? 'Next round opens' : '下一輪開報') : (EN ? 'Entries open' : '開報'), date: od, time: entryWindow(r) ? '' : (r.ballotOpenDate && od === r.ballotOpenDate ? ballotOpenTimeTxt(r) : openTimeTxt(r)) });
+  if (r.ballotCloseDate) stages.push({ k: 'ballotClose', label: EN ? 'Ballot closes' : '抽籤截止', date: r.ballotCloseDate, time: ballotCloseTimeTxt(r) });
+  if (r.ballotResultDate) stages.push({ k: 'results', label: EN ? 'Results announced' : '公布結果', date: r.ballotResultDate, time: ballotResultTimeTxt(r) });
   if (r.payDeadline) stages.push({ k: 'payment', label: EN ? 'Payment deadline' : '繳費期限', date: r.payDeadline });
   else if (r.payNote || r.payNoteEn) stages.push({ k: 'payment', label: EN ? 'Payment' : '繳費', note: EN ? (r.payNoteEn || r.payNote) : r.payNote });
   return stages;
@@ -1969,8 +1977,8 @@ function eligHtml(r) {
   if (!q && !flat && r.qualifyNote) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + esc(r.qualifyNote) + '</span></div>');
   if (docs && docs.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Documents' : '所需文件') + '</span><span>' + docs.map(function (d) { return esc(d); }).join('<br>') + '</span></div>');
   var dlParts = [];
-  if (r.ballotOpenDate) dlParts.push((EN ? 'Ballot ' : '抽籤 ') + fmtMDW(r.ballotOpenDate) + (r.ballotCloseDate ? ' – ' + fmtMDW(r.ballotCloseDate) : ''));
-  if (r.entryDeadline) dlParts.push((EN ? 'Deadline ' : '截止 ') + fmtMDW(r.entryDeadline));
+  if (r.ballotOpenDate) dlParts.push((EN ? 'Ballot ' : '抽籤 ') + fmtMDW(r.ballotOpenDate) + ballotOpenTimeTxt(r) + (r.ballotCloseDate ? ' – ' + fmtMDW(r.ballotCloseDate) + ballotCloseTimeTxt(r) : ''));
+  if (r.entryDeadline) dlParts.push((EN ? 'Deadline ' : '截止 ') + fmtMDW(r.entryDeadline) + dlTimeTxt(r));
   if (dlParts.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Key dates' : '關鍵日期') + '</span><span>' + dlParts.join(' · ') + '</span></div>');
   if (!isMember) items.push('<div class="elig-note" style="margin-top:6px">' + (EN ? 'Sign in and complete your profile to see each standard checked against your PB and age group. ' : '登入並填寫個人檔案，即可逐項對照你的 PB 與年齡組別是否符合。') + '<a href="/account?next=' + encodeURIComponent('/race/' + r.sourceKey) + '" style="color:var(--accent);font-weight:700">' + (EN ? 'Sign in / Register' : '登入／登記') + '</a></div>');
   return '<div class="lifecycle" id="rs-elig"><div class="lc-title">' + (EN ? 'Entry requirements' : '報名資格清單') + '</div>' + items.join('') + '</div>';
@@ -1982,7 +1990,7 @@ function lifecycleHtml(r) {
   var key = esc(r.sourceKey);
   var steps = stages.map(function (s, i) {
     var past = s.date ? (daysToDate(s.date) !== null && daysToDate(s.date) < 0) : false;
-    var main = s.date ? fmtMDW(s.date) : esc(s.note || '');
+    var main = s.date ? fmtMDW(s.date) + (s.time || '') : esc(s.note || '');
     return (i ? '<span class="lc-arrow" aria-hidden="true">→</span>' : '')
       + '<span class="lc-step' + (past ? ' past' : '') + '"><span class="lc-k">' + s.label + '</span><span class="lc-v">' + main + '</span></span>';
   }).join('');

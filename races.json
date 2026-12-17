@@ -1105,8 +1105,8 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "deadlineTime": "23:59",
-   "deadlineTz": "當地時間",
-   "deadlineTzEn": "local time",
+   "deadlineTz": "越南時間",
+   "deadlineTzEn": "Vietnam time",
    "entryType": "fcfs",
    "lastVerified": "2026-12-17",
    "preracePack": {
@@ -1170,7 +1170,9 @@
     ],
     "sourcesLine": "資料來源：Vietnam Highlands by UTMB 官方網站，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Vietnam Highlands by UTMB website, checked 17 December 2026."
-   }
+   },
+   "startTime": "03:00（100K）・05:00（50K）・07:30（20K）・08:30（10K）",
+   "startTimeEn": "03:00 (100K) · 05:00 (50K) · 07:30 (20K) · 08:30 (10K)"
   },
   {
    "sourceKey": "hkaaa-preseason-trial-2027",
@@ -1284,7 +1286,10 @@
     "sourcesLine": "資料來源：中國香港田徑總會官方賽事章程（2027 年季前田徑測試賽），2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official HKAAA regulations for the 2027 Pre-season Athletics Trial, checked 17 December 2026."
    },
-   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)",
+   "deadlineTime": "14:00",
+   "deadlineTz": "香港時間",
+   "deadlineTzEn": "Hong Kong time"
   },
   {
    "sourceKey": "kaohsiung-marathon-2027",
@@ -2006,7 +2011,9 @@
     ],
     "sourcesLine": "資料來源：IRONMAN 官方網站 IRONMAN 70.3 Pucón 賽事頁及賽程頁，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official IRONMAN 70.3 Pucón race and schedule pages, checked 17 December 2026."
-   }
+   },
+   "startTime": "08:00（職業男）・08:05（職業女）・08:15（分齡組）",
+   "startTimeEn": "08:00 (pro men) · 08:05 (pro women) · 08:15 (age group)"
   },
   {
    "sourceKey": "doha-marathon-2027",
@@ -2451,7 +2458,9 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "startTime": "05:45（精英組）・06:30（大眾組）",
+   "startTimeEn": "05:45 (elites) · 06:30 (masses)"
   },
   {
    "sourceKey": "houston-marathon-2027",
@@ -2671,7 +2680,9 @@
     ],
     "sourcesLine": "資料來源：Ho Chi Minh City Marathon 官方網站，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Ho Chi Minh City Marathon website, checked 17 December 2026."
-   }
+   },
+   "startTime": "03:00（全馬）・03:30（半馬）・04:15（10K）",
+   "startTimeEn": "03:00 (marathon) · 03:30 (half marathon) · 04:15 (10K)"
   },
   {
    "sourceKey": "mumbai-marathon-2027",
@@ -3118,7 +3129,9 @@
     ],
     "sourcesLine": "資料來源：Arc of Attrition by UTMB 官方網站，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Arc of Attrition by UTMB website, checked 17 December 2026."
-   }
+   },
+   "startTime": "13:00（100M）",
+   "startTimeEn": "13:00 (100M)"
   },
   {
    "sourceKey": "hyrox-amsterdam-2027",
@@ -3261,7 +3274,9 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "startTime": "18:30（全馬）・20:00（半馬）・21:00（10K）",
+   "startTimeEn": "18:30 (marathon) · 20:00 (half marathon) · 21:00 (10K)"
   },
   {
    "sourceKey": "hkgsa-division3-sc-part2-2027",
@@ -3626,7 +3641,7 @@
    "photosUrl": null,
    "certUrl": null,
    "feeNoteEn": "Individual HK$380 per person (early bird HK$350); team fees see official site",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "guideStepsEn": [
     "This race is listed on the HKAAA official calendar, but the calendar itself does not publish entry details — check the organiser's own channels.",
     "Use \"Official details\" to check the date on the HKAAA calendar, then find the organiser's official website or social page by its name.",
@@ -3634,7 +3649,9 @@
     "Enter and pay as the regulations direct, keep the confirmation, and re-check bib collection and start arrangements before the race."
    ],
    "entryMethodEn": "Online entry via the race website, first come, first served",
-   "eventsNoteEn": "10 km / 5 km / 3 km / 1 km (individual and team categories)"
+   "eventsNoteEn": "10 km / 5 km / 3 km / 1 km (individual and team categories)",
+   "startTime": "08:30（10K）・10:00（5K）・11:00（3K）・12:00（1K）",
+   "startTimeEn": "08:30 (10K) · 10:00 (5K) · 11:00 (3K) · 12:00 (1K)"
   },
   {
    "sourceKey": "miami-marathon-2027",
@@ -4031,7 +4048,9 @@
    ],
    "entryType": "fcfs",
    "lastVerified": "2026-12-17",
-   "tbcKind": "unannounced"
+   "tbcKind": "unannounced",
+   "startTime": "06:30",
+   "startTimeEn": "06:30"
   },
   {
    "sourceKey": "beppu-oita-marathon-2027",
@@ -4356,7 +4375,9 @@
     ],
     "sourcesLine": "資料來源：Tarawera Ultra-Trail by UTMB 官方網站（報名資訊及 TMiler 賽事頁），2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Tarawera Ultra-Trail by UTMB website (entry info and TMiler race pages), checked 17 December 2026."
-   }
+   },
+   "startTime": "04:00（163K）",
+   "startTimeEn": "04:00 (163K)"
   },
   {
    "sourceKey": "mesa-marathon-2027",
@@ -4466,7 +4487,9 @@
     ],
     "sourcesLine": "資料來源：Mesa Marathon 官方網站資訊頁，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Mesa Marathon website info page, checked 17 December 2026."
-   }
+   },
+   "startTime": "06:30",
+   "startTimeEn": "06:30"
   },
   {
    "sourceKey": "tcaa-open-championships-r1-2027",
@@ -4576,7 +4599,9 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "startTime": "07:00",
+   "startTimeEn": "07:00"
   },
   {
    "sourceKey": "streetathon-neighbourhood-run-2027",
@@ -4639,7 +4664,12 @@
     "Arrive on race day at your start time"
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "startTime": "09:30（5K）・10:45（10K）",
+   "startTimeEn": "09:30 (5K) · 10:45 (10K)",
+   "deadlineTime": "23:59",
+   "deadlineTz": "香港時間",
+   "deadlineTzEn": "Hong Kong time"
   },
   {
    "sourceKey": "austin-marathon-2027",
@@ -4750,7 +4780,12 @@
     ],
     "sourcesLine": "資料來源：Austin Marathon 官方網站（選手包領取頁及精英組頁），2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Austin Marathon website (packet pick-up and elite pages), checked 17 December 2026."
-   }
+   },
+   "startTime": "07:00",
+   "startTimeEn": "07:00",
+   "deadlineTime": "15:00",
+   "deadlineTz": "當地時間",
+   "deadlineTzEn": "local time"
   },
   {
    "sourceKey": "hyrox-vienna-2027",
@@ -4903,7 +4938,9 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "startTime": "07:05",
+   "startTimeEn": "07:05"
   },
   {
    "sourceKey": "china-coast-marathon-2027",
@@ -4961,7 +4998,9 @@
     "Enter and pay as the regulations direct, keep the confirmation, and re-check bib collection and start arrangements before the race."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "startTime": "06:00（全馬）・07:00（半馬）",
+   "startTimeEn": "06:00 (marathon) · 07:00 (half marathon)"
   },
   {
    "sourceKey": "kyoto-marathon-2027",
@@ -5836,7 +5875,9 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "startTime": "00:00（81K）",
+   "startTimeEn": "00:00 (81K)"
   },
   {
    "sourceKey": "xtrail-kenting-2027",
@@ -5885,7 +5926,9 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "100K 組別須持有有效 UTMB Index（至少 50K 級別）；50K 組別須持有有效 UTMB Index（至少 20K 級別）；25K 及 10K 不設 Index 要求。所有跑手須先開設 MyUTMB 帳戶。",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "startTime": "04:00（100K）・05:30（50K）・06:00（25K）・07:00（10K）",
+   "startTimeEn": "04:00 (100K) · 05:30 (50K) · 06:00 (25K) · 07:00 (10K)"
   },
   {
    "sourceKey": "hkaaa-easy-sports-2027",
@@ -6036,7 +6079,9 @@
     ],
     "sourcesLine": "資料來源：IRONMAN 官方網站 IRONMAN New Zealand 賽程頁，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official IRONMAN New Zealand schedule page on ironman.com, checked 17 December 2026."
-   }
+   },
+   "startTime": "07:45（職業男）・07:50（職業女）・08:00（分齡組）",
+   "startTimeEn": "07:45 (pro men) · 07:50 (pro women) · 08:00 (age group)"
   },
   {
    "sourceKey": "hyrox-hanoi-2027",
@@ -6210,7 +6255,8 @@
    "eventsNoteEn": "Marathon 42.195 km (plus wheelchair marathon); 40,000 places; aged 19+",
    "deadlineTime": "17:00",
    "deadlineTz": "日本時間",
-   "deadlineTzEn": "Japan time"
+   "deadlineTzEn": "Japan time",
+   "deadlineTimeHkt": "16:00"
   },
   {
    "sourceKey": "los-angeles-marathon-2027",
@@ -6361,7 +6407,12 @@
     ],
     "sourcesLine": "資料來源：臺北國道馬拉松官方競賽規程（中華民國路跑協會），2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Taipei Expressway Marathon competition rules (Chinese Taipei Road Running Association), checked 17 December 2026."
-   }
+   },
+   "deadlineTime": "17:00",
+   "deadlineTz": "台灣時間",
+   "deadlineTzEn": "Taiwan time",
+   "startTime": "05:30（全馬）・05:40（半馬）",
+   "startTimeEn": "05:30 (marathon) · 05:40 (half marathon)"
   },
   {
    "sourceKey": "im703-chennai-2027",
@@ -6409,7 +6460,9 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "startTime": "07:00",
+   "startTimeEn": "07:00"
   },
   {
    "sourceKey": "lisbon-half-2027",
@@ -6655,7 +6708,7 @@
    "tbcKind": null,
    "entryType": "mixed",
    "qualifyNote": "精英組別須為2026年度日本陸連註冊選手，並於2025年3月1日或之後在認證賽事跑出指定成績，例如全馬3小時00分00秒以內或半馬1小時20分00秒以內。",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "keyRace": true,
    "feeNoteEn": "General (ballot) ¥19,000 / Overseas ¥25,000",
    "guideStepsEn": [
@@ -6674,7 +6727,13 @@
     "Elite category: proof of the required qualifying result run on or after 1 March 2025 at a certified race"
    ],
    "entryMethodEn": "Runners living in Japan enter via Go Sports Web, with a ballot if general categories are oversubscribed; runners living overseas enter first come, first served via JTB in two phases (early bird and regular), no ballot; overseas entry for the 2027 race closes on 25 Dec 2026.",
-   "eventsNoteEn": "Women's marathon 42.195 km; women only, aged 19+ on race day; 22,000 places in total"
+   "eventsNoteEn": "Women's marathon 42.195 km; women only, aged 19+ on race day; 22,000 places in total",
+   "startTime": "09:10",
+   "startTimeEn": "09:10",
+   "deadlineTime": "23:59",
+   "deadlineTz": "日本時間",
+   "deadlineTzEn": "Japan time",
+   "deadlineTimeHkt": "22:59"
   },
   {
    "sourceKey": "shizuoka-marathon-2027",
@@ -6828,8 +6887,8 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "deadlineTime": "23:59",
-   "deadlineTz": "當地時間",
-   "deadlineTzEn": "local time"
+   "deadlineTz": "意大利時間",
+   "deadlineTzEn": "Italy time"
   },
   {
    "sourceKey": "wuxi-marathon-2027",
@@ -6881,7 +6940,10 @@
    "entryType": "ballot",
    "deadlineTime": "17:00",
    "deadlineTz": "中國時間",
-   "deadlineTzEn": "China time"
+   "deadlineTzEn": "China time",
+   "startTime": "07:00",
+   "startTimeEn": "07:00",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "im703-hengqin-2027",
@@ -7764,7 +7826,10 @@
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
-   ]
+   ],
+   "startTime": "07:00（110K）",
+   "startTimeEn": "07:00 (110K)",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "hyrox-houston-2027",
@@ -8093,8 +8158,8 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "deadlineTime": "23:59",
-   "deadlineTz": "當地時間",
-   "deadlineTzEn": "local time"
+   "deadlineTz": "意大利時間",
+   "deadlineTzEn": "Italy time"
   },
   {
    "sourceKey": "berlin-half-marathon-2027",
@@ -8515,7 +8580,7 @@
    "photosUrl": null,
    "certUrl": null,
    "feeNoteEn": "30K NT$3,100 / 13K NT$2,300 / 6K NT$1,400 / 3K NT$650 (early-bird prices are lower, until 15 December 2026)",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "guideStepsEn": [
     "Non-members go to the E-Better entry platform (bao-ming.com) and search for \"SKY HUNTER\".",
     "Choose your category — 30K Challenge / 13K Race / 6K Leisure / 3K Family — by your ability, and complete your details.",
@@ -8523,7 +8588,9 @@
     "Paying TTRA members entering via the association site get an NT$400 discount; overseas elite runners (meeting the ITRA index standard) may apply by email for a free place."
    ],
    "entryMethodEn": "Online entry via the E-Better platform; TTRA paid members may enter via the association website (NT$400 discount)",
-   "eventsNoteEn": "11 Apr trail races: 30K Challenge (approx. 1,750 m ascent) / 13K Race / 6K Leisure / 3K Family; orienteering and an 8-person relay also on 10 Apr"
+   "eventsNoteEn": "11 Apr trail races: 30K Challenge (approx. 1,750 m ascent) / 13K Race / 6K Leisure / 3K Family; orienteering and an 8-person relay also on 10 Apr",
+   "startTime": "07:00（30K）",
+   "startTimeEn": "07:00 (30K)"
   },
   {
    "sourceKey": "hiroshima-utmb-2027",
@@ -9019,7 +9086,10 @@
     "Pay by credit card or PayMe",
     "Watch your email for the race-pack collection notice",
     "Arrive on race day at your start time"
-   ]
+   ],
+   "startTime": "08:00",
+   "startTimeEn": "08:00",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "im703-valencia-2027",
@@ -9978,8 +10048,8 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "deadlineTime": "23:59",
-   "deadlineTz": "當地時間",
-   "deadlineTzEn": "local time"
+   "deadlineTz": "新加坡時間",
+   "deadlineTzEn": "Singapore time"
   },
   {
    "sourceKey": "amazean-jungle-2027",
@@ -11947,7 +12017,10 @@
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
    ],
    "entryType": "ballot",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "ballotOpenTime": "12:00",
+   "ballotOpenTz": "當地時間",
+   "ballotOpenTzEn": "local time"
   },
   {
    "sourceKey": "im-hamburg-2027",
@@ -13067,7 +13140,7 @@
    },
    "tbcKind": null,
    "entryType": "ballot",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "keyRace": true,
    "feeNoteEn": "Marathon AUD 275 (payable after a successful ballot)",
    "guideStepsEn": [
@@ -13082,7 +13155,17 @@
    "payNote": "中籤通知自 2027 年 1 月 19 日起陸續發出，中籤者須於收到通知後 72 小時內繳費確認，逾期名額作廢。",
    "payNoteEn": "Successful applicants are notified from 19 January 2027 and must complete payment within 72 hours of notification, or the place is forfeited.",
    "entryMethodEn": "For 2027, marathon, half marathon and the 63.3 km Double places are allocated by ballot for the first time: register free on the official website between 8 Dec 2026 and 8 Jan 2027. Drawn runners are notified from 19 Jan and must pay within 72 hours to confirm; other events such as the 10 km and 5 km have no ballot and open for general entry on 2 Feb 2027.",
-   "eventsNoteEn": "3 Jul 2027: half marathon, 10 km, 5 km, 2 km Junior Dash and wheelchair 10 km/5 km; 4 Jul 2027: ASICS Gold Coast Marathon and wheelchair marathon; plus the Fixx Nutrition Gold Coast Double 63.3 km (half + full marathon)"
+   "eventsNoteEn": "3 Jul 2027: half marathon, 10 km, 5 km, 2 km Junior Dash and wheelchair 10 km/5 km; 4 Jul 2027: ASICS Gold Coast Marathon and wheelchair marathon; plus the Fixx Nutrition Gold Coast Double 63.3 km (half + full marathon)",
+   "startTime": "06:15",
+   "startTimeEn": "06:15",
+   "ballotOpenTime": "08:00",
+   "ballotOpenTz": "澳洲東部時間",
+   "ballotOpenTzEn": "AEST",
+   "ballotOpenTimeHkt": "06:00",
+   "ballotCloseTime": "23:59",
+   "ballotCloseTz": "澳洲東部時間",
+   "ballotCloseTzEn": "AEST",
+   "ballotCloseTimeHkt": "21:59"
   },
   {
    "sourceKey": "granfondo-kazakhstan-2027",
@@ -14860,7 +14943,15 @@
    "deadlineTz": "英國時間",
    "deadlineTzEn": "UK time",
    "lastVerified": "2026-12-17",
-   "entryMethodEn": "Ballot entry: the September 2026 ballot has been drawn. A second ballot runs from 08:00 on 4 January 2027 to 12:00 noon on 10 January 2027 (UK time), with results emailed by 13 January. Charity places are also available."
+   "entryMethodEn": "Ballot entry: the September 2026 ballot has been drawn. A second ballot runs from 08:00 on 4 January 2027 to 12:00 noon on 10 January 2027 (UK time), with results emailed by 13 January. Charity places are also available.",
+   "deadlineTimeHkt": "20:00",
+   "ballotOpenTime": "08:00",
+   "ballotOpenTz": "英國時間",
+   "ballotOpenTzEn": "UK time",
+   "ballotOpenTimeHkt": "16:00",
+   "ballotResultTime": "17:00",
+   "ballotResultTz": "英國時間",
+   "ballotResultTzEn": "UK time"
   },
   {
    "sourceKey": "im-france-2027",
@@ -15661,8 +15752,8 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "deadlineTime": "19:00",
-   "deadlineTz": "當地時間",
-   "deadlineTzEn": "local time"
+   "deadlineTz": "波蘭時間",
+   "deadlineTzEn": "Poland time"
   },
   {
    "sourceKey": "cologne-marathon-2027",
@@ -16471,7 +16562,7 @@
    "eventsNoteEn": "Marathon, half marathon, 7.5K, kids run; race weekend 30-31 Oct",
    "openTime": "12:00",
    "openTz": "中歐時間",
-   "openTzEn": "CET",
+   "openTzEn": "Central European Time",
    "openTimeHkt": "19:00"
   },
   {
@@ -16518,7 +16609,10 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "startTime": "10:00",
+   "startTimeEn": "10:00",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "marine-corps-marathon-2027",
@@ -16855,7 +16949,10 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "startTime": "08:00",
+   "startTimeEn": "08:00",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "torino-marathon-2027",
@@ -17177,7 +17274,10 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "startTime": "08:30",
+   "startTimeEn": "08:30",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "cim-2027",
@@ -17940,7 +18040,7 @@
    "entryMethodEn": "Entry in two phases: 2026 participants may enter with priority from 10 to 14 Dec; all other runners register for the ballot on the official platform from 15 to 21 Dec - registration is free but requires a EUR 5 card pre-authorisation hold. Drawn runners receive a link between 13 and 20 Jan 2027 and must pay within the deadline to confirm; unpaid places go to the waiting list.",
    "eventsNoteEn": "Marathon",
    "deadlineTime": "10:59",
-   "deadlineTz": "西班牙本土時間",
+   "deadlineTz": "西班牙時間",
    "deadlineTzEn": "Spanish mainland time",
    "deadlineTimeHkt": "17:59"
   },
@@ -18230,11 +18330,13 @@
    "certUrl": null,
    "entryType": "fcfs",
    "qualifyNote": null,
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "tbcKind": null,
    "keyRace": true,
    "entryMethodEn": "Enter online on the official website by residency category (Hawaii / US mainland and Canada / international), first come, first served, no ballot or qualifying time; online entry for the 2027 race opened on 14 Dec 2026.",
-   "eventsNoteEn": "Marathon, Start to Park 10K"
+   "eventsNoteEn": "Marathon, Start to Park 10K",
+   "startTime": "05:00",
+   "startTimeEn": "05:00"
   }
  ]
 }
