@@ -1776,19 +1776,43 @@ function raceLanding(r, lang) {
   return shell.page({ title: 'ALLEZ — ' + name, page: 'race', active: 'races', lang: lang, body }).replace('</title>', '</title>\n' + meta);
 }
 
-async function deepseek(messages, { temperature = 0.4, maxTokens = 3000 } = {}) {
-  if (!API_KEY) throw new Error('DEEPSEEK_API_KEY not set');
+async function deepseekOnce(messages, temperature, maxTokens, timeoutMs) {
   const res = await fetch('https://api.deepseek.com/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
     body: JSON.stringify({ model: MODEL, messages, temperature, max_tokens: maxTokens }),
     // A hung upstream must surface as an error the visitor can retry,
     // not as a page that spins forever.
-    signal: AbortSignal.timeout(30000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) throw new Error('DeepSeek HTTP ' + res.status);
   const data = await res.json();
-  return (data.choices && data.choices[0] && data.choices[0].message.content || '').trim();
+  const choice = (data.choices && data.choices[0]) || {};
+  return {
+    content: ((choice.message && choice.message.content) || '').trim(),
+    finishReason: choice.finish_reason || '',
+    completionTokens: (data.usage && data.usage.completion_tokens) || 0,
+  };
+}
+
+async function deepseek(messages, { temperature = 0.4, maxTokens = 3000, timeoutMs = 30000 } = {}) {
+  if (!API_KEY) throw new Error('DEEPSEEK_API_KEY not set');
+  const first = await deepseekOnce(messages, temperature, maxTokens, timeoutMs);
+  if (first.content) return first.content;
+  // The model is a reasoning model: its hidden reasoning and the visible
+  // answer share the max_tokens budget. On the long matching prompts
+  // (/api/match, /api/recommend) the reasoning alone can consume the
+  // whole budget — finish_reason comes back "length" and the answer is
+  // an empty string while the candidate list is correct (blank-answer
+  // bug, 17 Dec 2026; measured reasoning on the real match prompt runs
+  // 3,100–4,300+ tokens against a 4,500 budget). Retry ONCE with a much
+  // larger budget; if it is still empty, fail loudly so the visitor gets
+  // a retryable error instead of a blank box.
+  const retryTokens = Math.min(Math.max(maxTokens * 2, 12000), 16000);
+  console.error('deepseek: empty answer (finish_reason=' + first.finishReason + ', completion_tokens=' + first.completionTokens + '); retrying once with max_tokens=' + retryTokens);
+  const retry = await deepseekOnce(messages, temperature, retryTokens, Math.max(timeoutMs, 60000));
+  if (retry.content) return retry.content;
+  throw new Error('DeepSeek returned an empty answer');
 }
 
 const REGION_ZH = { hong_kong: '香港', japan: '日本', taiwan: '台灣', korea: '韓國', china: '中國', thailand: '泰國', singapore: '新加坡', malaysia: '馬來西亞', vietnam: '越南', philippines: '菲律賓', india: '印度', indonesia: '印尼', kazakhstan: '哈薩克', usa: '美國', canada: '加拿大', mexico: '墨西哥', panama: '巴拿馬', brazil: '巴西', chile: '智利', argentina: '阿根廷', peru: '秘魯', ecuador: '厄瓜多爾', uk: '英國', ireland: '愛爾蘭', france: '法國', germany: '德國', spain: '西班牙', portugal: '葡萄牙', italy: '意大利', netherlands: '荷蘭', denmark: '丹麥', sweden: '瑞典', norway: '挪威', finland: '芬蘭', iceland: '冰島', switzerland: '瑞士', austria: '奧地利', czechia: '捷克', poland: '波蘭', latvia: '拉脫維亞', croatia: '克羅地亞', slovenia: '斯洛文尼亞', romania: '羅馬尼亞', greece: '希臘', turkey: '土耳其', andorra: '安道爾', australia: '澳洲', new_zealand: '紐西蘭', south_africa: '南非', oman: '阿曼', qatar: '卡塔爾', uae: '阿聯酋' };
@@ -2062,7 +2086,7 @@ async function handleMatch(body) {
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
     { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。候選中如有報名已截止的賽事（例如渣打香港馬拉松），絕對不可以說成可以報名；如它配合訪客的目標，可以簡短提及它已截止、建議留意下屆，主要推介仍以未截止的賽事為準。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。重要：每場候選都附有「系統核對」一行。凡系統核對標示為「接受報名中」或「抽籤進行中」、費用屬「預算內」、而賽事資料未有列明資格限制的賽事，必須列入推介，不可以「未能確認資格」為由拒絕 — 資格一項照上文說明資料未有列明、報名前去官方頁面確認即可。只有在候選中完全沒有這類賽事時，才可以說沒有可以推介的賽事，而且要逐場說明最接近的賽事各自因為哪個已核實原因（已截止／超出預算／組別不合）未被推介。每場候選另附「系統核對・結論」一行，由系統按資料判定：結論為「可推介」的賽事必須列入推介，不可以任何理由略過或者改稱未能確認；結論為「未推介」的，只可引用該行列出的原因說明，不可另加理由。' },
-  ], { temperature: 0.4, maxTokens: 4500 });
+  ], { temperature: 0.4, maxTokens: 9000, timeoutMs: 45000 });
   return { answer, races: cand.map(r => r.sourceKey) };
 }
 
@@ -2086,7 +2110,7 @@ async function handleRecommend(body) {
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
     { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請推介最適合這位訪客的 3 至 5 場賽事，逐場說明推介理由（如何配合他的成績、目標、預算與月份），以及報名要注意的截止日期。費用只可以引用資料中的數字來與預算比較，不可以自己作費用。候選中如有報名已截止的賽事，不可說成可以報名，只可簡短提及作下屆參考。' },
-  ], { temperature: 0.5, maxTokens: 4000 });
+  ], { temperature: 0.5, maxTokens: 8000, timeoutMs: 45000 });
   return { answer, races: cand.map(r => r.sourceKey) };
 }
 
