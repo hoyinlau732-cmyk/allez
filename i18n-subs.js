@@ -735,3 +735,83 @@ SERVER_SUBS.ja.unshift(
   ["焦點專頁", "注目ページ"],
   ["關閉", "閉じる"]
 );
+
+/* Wave-9 keyStage countdown labels (2026-12-18): shell.js keyStage()
+   names every countdown's stage — 日後X for n>0 days, and for n=0 the
+   number cell shows 今日 while the unit cell shows the zh0 stage noun.
+   Pairs below are composed from the established component wording
+   (KO 日後 = 일 후, 抽籤截止 = 추첨 마감, 公布結果 = 결과 발표,
+   繳費 + 截止 = 결제 마감; JA 日後 = 日後に, 抽籤截止 = 抽選締切,
+   公布結果 = 結果発表, 繳費 + 截止 = 支払締切; 今日 = 오늘 / 本日).
+   日後開報 / 日後比賽 pairs already exist (ternary + unit forms) and
+   are NOT duplicated — but those key forms never match keyStage's
+   object literals, so zh: '日後開報' / zh: '日後比賽' fragment pairs
+   (same established values) are added for this function only.
+   Full combined strings are unshifted first;
+   the zh0: fragment pairs after them cover the n=0 unit cell, whose
+   source form is zh0: '抽籤截止' etc. — the combined 今日X strings
+   never appear literally in the source. */
+CN_SUBS.unshift(
+  ["zh: '日後開報'", "zh: '日后开报'"],
+  ["zh: '日後比賽'", "zh: '日后比赛'"],
+  ["日後抽籤截止", "日后抽签截止"],
+  ["今日抽籤截止", "今日抽签截止"],
+  ["日後繳費截止", "日后缴费截止"],
+  ["今日繳費截止", "今日缴费截止"],
+  ["日後公布結果", "日后公布结果"],
+  ["今日公布結果", "今日公布结果"],
+  ["日後截止", "日后截止"],
+  ["今日截止", "今日截止"],
+  ["今日開報", "今日开报"],
+  ["今日比賽", "今日比赛"],
+  ["繳費截止", "缴费截止"],
+  ["公布結果", "公布结果"],
+  ["zh0: '抽籤截止'", "zh0: '抽签截止'"],
+  ["? '抽籤截止' : '截止'", "? '抽签截止' : '截止'"],
+  ["zh0: '開報'", "zh0: '开报'"],
+  ["zh0: '比賽'", "zh0: '比赛'"],
+  ["zh0: '截止'", "zh0: '截止'"]
+);
+KO_SUBS.unshift(
+  ["zh: '日後開報'", "zh: '일 후 접수 시작'"],
+  ["zh: '日後比賽'", "zh: '일 후 대회'"],
+  ["'（今日截止）'", "' (오늘 마감)'"],
+  ["日後抽籤截止", "일 후 추첨 마감"],
+  ["今日抽籤截止", "오늘 추첨 마감"],
+  ["日後繳費截止", "일 후 결제 마감"],
+  ["今日繳費截止", "오늘 결제 마감"],
+  ["日後公布結果", "일 후 결과 발표"],
+  ["今日公布結果", "오늘 결과 발표"],
+  ["日後截止", "일 후 마감"],
+  ["今日截止", "오늘 마감"],
+  ["今日開報", "오늘 접수 시작"],
+  ["今日比賽", "오늘 대회"],
+  ["繳費截止", "결제 마감"],
+  ["公布結果", "결과 발표"],
+  ["zh0: '抽籤截止'", "zh0: '추첨 마감'"],
+  ["? '抽籤截止' : '截止'", "? '추첨 마감' : '마감'"],
+  ["zh0: '開報'", "zh0: '접수 시작'"],
+  ["zh0: '比賽'", "zh0: '대회일'"],
+  ["zh0: '截止'", "zh0: '마감'"]
+);
+JA_SUBS.unshift(
+  ["zh: '日後開報'", "zh: '日後に受付開始'"],
+  ["zh: '日後比賽'", "zh: '日後にレース'"],
+  ["日後抽籤截止", "日後に抽選締切"],
+  ["今日抽籤截止", "本日抽選締切"],
+  ["日後繳費截止", "日後に支払締切"],
+  ["今日繳費截止", "本日支払締切"],
+  ["日後公布結果", "日後に結果発表"],
+  ["今日公布結果", "本日結果発表"],
+  ["日後截止", "日後に締切"],
+  ["今日截止", "本日締切"],
+  ["今日開報", "本日受付開始"],
+  ["今日比賽", "本日レース"],
+  ["繳費截止", "支払締切"],
+  ["公布結果", "結果発表"],
+  ["zh0: '抽籤截止'", "zh0: '抽選締切'"],
+  ["? '抽籤截止' : '截止'", "? '抽選締切' : '締切'"],
+  ["zh0: '開報'", "zh0: '受付開始'"],
+  ["zh0: '比賽'", "zh0: 'レース当日'"],
+  ["zh0: '截止'", "zh0: '締切'"]
+);
