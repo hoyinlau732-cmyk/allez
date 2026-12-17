@@ -65,6 +65,10 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 26 場賽事：報名方式分類更正</div>
+        <div class="meta" style="white-space:normal">26 場賽事的一般報名均經抽籤分配名額（包括東京、廈門、倫敦、柏林、紐約等城市馬拉松），早前未有按此標示，部分更被列入其他報名方式。我們已按各賽事官方公布，將這 26 場的報名方式更正為「抽籤」，站內的抽籤篩選與賽事卡標示已同步更新。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 16 日 — 別府大分每日馬拉松：抽籤結果公布日期更正</div>
         <div class="meta" style="white-space:normal">別府大分每日馬拉松 2027 早前將組別 4 抽籤結果公布日期寫成 10 月 16 日。按大會官方網站，大會於 10 月 19 日通知抽籤結果，我們已更正為 2026 年 10 月 19 日。</div></div>
       </div></div>
@@ -276,6 +280,9 @@ const TRUST_EN_SUBS = [
   ['賽事卡費用換算補全', 'Race card currency conversions completed'],
   ['TTRA Sky Hunter 奇岩連峰越野挑戰賽的費用列出四個組別價格（30K NT$3,100／13K NT$2,300／6K NT$1,400／3K NT$650），早前賽事卡的港幣估算只顯示其中三項，3K 組別未有顯示換算。我們已修正，全站賽事卡的換算會逐項對應費用。',
    'The TTRA Sky Hunter race lists four category prices (30K NT$3,100 / 13K NT$2,300 / 6K NT$1,400 / 3K NT$650), but the race card\'s Hong Kong dollar estimate previously showed only three of them — the 3K category had no conversion. Fixed: conversions on every race card now match its prices item by item.'],
+  ['2026 年 12 月 17 日 — 26 場賽事：報名方式分類更正', '17 December 2026 — 26 races: entry method classification corrected'],
+  ['26 場賽事的一般報名均經抽籤分配名額（包括東京、廈門、倫敦、柏林、紐約等城市馬拉松），早前未有按此標示，部分更被列入其他報名方式。我們已按各賽事官方公布，將這 26 場的報名方式更正為「抽籤」，站內的抽籤篩選與賽事卡標示已同步更新。',
+   'The general entries of 26 races are all allocated by ballot (including the Tokyo, Xiamen, London, Berlin and New York city marathons), but this was not previously shown — some were listed under other entry methods. We have corrected the entry method of these 26 races to "ballot" against each organiser\'s official announcement, and the site\'s ballot filter and race-card badges have been updated to match.'],
   ['2026 年 12 月 16 日 — 別府大分每日馬拉松：抽籤結果公布日期更正', '16 December 2026 — Beppu-Oita Mainichi Marathon: ballot results date corrected'],
   ['別府大分每日馬拉松 2027 早前將組別 4 抽籤結果公布日期寫成 10 月 16 日。按大會官方網站，大會於 10 月 19 日通知抽籤結果，我們已更正為 2026 年 10 月 19 日。',
    'The Beppu-Oita Mainichi Marathon 2027 listed the Category 4 ballot results date as 16 October. Under the official event website, the organiser notified the ballot results on 19 October; corrected to 19 October 2026.'],

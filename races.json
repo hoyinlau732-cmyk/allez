@@ -269,7 +269,9 @@
     "Qualifying-time entry (no ballot): upload proof of a result from an AIMS-certified or World Athletics Label race in 2025–2026; entry is confirmed after review"
    ],
    "entryMethodEn": "General runners register online for the computer ballot and pay within the set period if drawn; runners meeting the qualifying standard may upload proof of results for priority entry after review; a Gold Label marathon limited group of 1,000 places is ballot-free, first come, first served.",
-   "eventsNoteEn": "Marathon 42.195 km (9,000 runners) / half marathon (19,000 runners); plus Breakfast Run 3 km / 9 km (19 Dec)"
+   "eventsNoteEn": "Marathon 42.195 km (9,000 runners) / half marathon (19,000 runners); plus Breakfast Run 3 km / 9 km (19 Dec)",
+   "startTime": "06:30（全馬）・07:00（半馬）",
+   "startTimeEn": "06:30 (marathon) · 07:00 (half marathon)"
   },
   {
    "sourceKey": "chiang-mai-marathon-2026",
@@ -824,7 +826,10 @@
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
-   ]
+   ],
+   "deadlineTime": "23:59",
+   "deadlineTz": "當地時間",
+   "deadlineTzEn": "local time"
   },
   {
    "sourceKey": "hkaaa-preseason-trial-2027",
@@ -1320,7 +1325,9 @@
     "sourcesLineEn": "Source: official race information page of the 37th Bangkok Marathon (bkkmarathon.com), checked 16 December 2026."
    },
    "entryMethodEn": "Enter online via the organiser website or the thai.run platform it links to; Thai and foreign runners enter separately, first come, first served until full; places for the 2027 (37th) edition have sold out.",
-   "eventsNoteEn": "Marathon, half marathon, 10K, 5K (37th edition)"
+   "eventsNoteEn": "Marathon, half marathon, 10K, 5K (37th edition)",
+   "startTime": "00:30（全馬）",
+   "startTimeEn": "00:30 (marathon)"
   },
   {
    "sourceKey": "cebu-marathon-2027",
@@ -1814,7 +1821,10 @@
     ],
     "sourcesLine": "資料來源：渣打香港馬拉松官方網站（hkmarathon.com）賽事重要事項及領取跑手包公布，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Standard Chartered Hong Kong Marathon website (hkmarathon.com), event important notice and runner's pack collection details, checked 17 December 2026."
-   }
+   },
+   "deadlineTime": "19:00",
+   "deadlineTz": "香港時間",
+   "deadlineTzEn": "Hong Kong time"
   },
   {
    "sourceKey": "hkba-league-2026-playoffs",
@@ -4844,7 +4854,10 @@
     "Common pitfall: using the English site always means an overseas entry at USD 230, regardless of nationality. And if organiser emails do not reach you, whitelist @tokyo42195.org, @onetokyo.org and @or.knt.co.jp, or you may miss the result and payment notices."
    ],
    "entryMethodEn": "General runners first register a free ONE TOKYO account, then join the ballot on the official website from 14 to 28 Aug 2026 and pay if drawn; other routes include charity runners (donation of at least JPY 100,000, 5,000 places), ONE TOKYO member priority and the RUN as ONE semi-elite programme - all now closed.",
-   "eventsNoteEn": "Marathon 42.195 km (plus wheelchair marathon); 40,000 places; aged 19+"
+   "eventsNoteEn": "Marathon 42.195 km (plus wheelchair marathon); 40,000 places; aged 19+",
+   "deadlineTime": "17:00",
+   "deadlineTz": "日本時間",
+   "deadlineTzEn": "Japan time"
   },
   {
    "sourceKey": "los-angeles-marathon-2027",
@@ -5396,7 +5409,10 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "deadlineTime": "23:59",
+   "deadlineTz": "當地時間",
+   "deadlineTzEn": "local time"
   },
   {
    "sourceKey": "wuxi-marathon-2027",
@@ -5445,7 +5461,10 @@
    ],
    "entryMethodEn": "Ballot pre-registration via official channels including the official website and the Race Assistant mini-programme, 8-31 Dec 2026 until 17:00; results announced 12 Jan 2027; drawn runners pay first",
    "eventsNoteEn": "Marathon (27,000 runners), half marathon (9,000 runners)",
-   "entryType": "ballot"
+   "entryType": "ballot",
+   "deadlineTime": "17:00",
+   "deadlineTz": "中國時間",
+   "deadlineTzEn": "China time"
   },
   {
    "sourceKey": "im703-hengqin-2027",
@@ -6653,7 +6672,10 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "deadlineTime": "23:59",
+   "deadlineTz": "當地時間",
+   "deadlineTzEn": "local time"
   },
   {
    "sourceKey": "berlin-half-marathon-2027",
@@ -8528,7 +8550,10 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "deadlineTime": "23:59",
+   "deadlineTz": "當地時間",
+   "deadlineTzEn": "local time"
   },
   {
    "sourceKey": "amazean-jungle-2027",
@@ -14197,7 +14222,10 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "deadlineTime": "19:00",
+   "deadlineTz": "當地時間",
+   "deadlineTzEn": "local time"
   },
   {
    "sourceKey": "cologne-marathon-2027",

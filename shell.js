@@ -583,6 +583,10 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cmp-pick { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--ink2); cursor: pointer; flex: none; }
   .cmp-pick input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
   .cmp-wrap { overflow-x: auto; margin-top: 8px; }
+  .cmp-picks { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .cmp-pick { text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; cursor: pointer; color: var(--ink); font-family: inherit; }
+  .cmp-pick:hover { border-color: var(--accent); }
+  .cmp-none { font-size: 13px; color: var(--dim); margin-top: 6px; }
   .cmp-table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
   .cmp-table th, .cmp-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
   .cmp-table th { background: var(--surface2); font-weight: 800; }
@@ -899,7 +903,6 @@ function subPick(key, f, label) {
   for (var i = 1; i <= 5; i++) s += '<button type="button" data-substar="' + i + '" data-subfield="' + f + '" data-subkey="' + key + '" aria-label="' + label + ' ' + i + ' 星">★</button>';
   return '<div class="subpick" data-subbox="' + f + '-' + key + '" data-val="0"><span class="lbl">' + label + '</span>' + s + '</div>';
 }
-var CMT_PHOTO = {};
 function subVal(key, f) { var b = document.querySelector('[data-subbox="' + f + '-' + key + '"]'); return b ? parseInt(b.getAttribute('data-val') || '0', 10) : 0; }
 var FIELD_CLS = { '日期': 'f-date', '地點': 'f-venue', '主辦': 'f-org', '組別': 'f-events', '費用': 'f-fee', '報名': 'f-entry', '獎金': 'f-prize', '備註': 'f-note', '截止': 'f-deadline' };
 function field(k, v, raw) { if (!v) return ''; return '<div class="field ' + (FIELD_CLS[k] || '') + '"><span class="k">' + k + '</span><span class="v">' + (raw ? v : esc(v)) + '</span></div>'; }
@@ -917,13 +920,11 @@ function cmtBoxHtml(key) {
     + '<div class="cmtchips">' + chips + '</div>'
     + '<textarea id="cmttext-' + key + '" maxlength="300" placeholder="' + ph + '"></textarea>'
     + '<div class="rowin"><input id="cmtname-' + key + '" maxlength="30" placeholder="你的名字（不填則顯示「參加者」）"><button class="btn btn-red" data-cmtpost="' + key + '">留言</button><span class="cmt-msg" id="cmtmsg-' + key + '"></span></div>'
-    + '<div class="rowin"><button type="button" class="btn btn-line" data-cmtrate="' + key + '">加評分／相（可選）▾</button></div>'
+    + '<div class="rowin"><button type="button" class="btn btn-line" data-cmtrate="' + key + '">加評分（可選）▾</button></div>'
     + '<div class="cmtmore" id="cmtmore-' + key + '">'
     + '<div class="rowin"><select id="cmttag-' + key + '"><option value="">標籤（可選）</option><option value="完成">完成</option><option value="PB">PB</option><option value="第一次參加">第一次參加</option><option value="志願者">志願者</option></select><select id="cmtband-' + key + '"><option value="">你的成績（可選，供其他人參考）</option><option value="前三名">前三名</option><option value="前十名">前十名</option><option value="前 50 名">前 50 名</option><option value="順利完成">順利完成</option><option value="不便透露">不便透露</option></select><select id="cmtseg-' + key + '"><option value="">邊段最甘（可選）</option><option value="頭段">頭段</option><option value="中段">中段</option><option value="尾段">尾段</option><option value="補給">補給</option><option value="天氣">天氣</option><option value="其他">其他</option></select></div>'
     + '<div class="starpick" id="cmtstars-' + key + '" data-val="0"><span class="lbl">整體評分（可選）</span>' + starBtns(key) + '</div>'
     + subPick(key, 'course', '場地') + subPick(key, 'water', '補給') + subPick(key, 'bags', '配套') + subPick(key, 'transport', '交通')
-    + '<div class="rowin"><label class="btn btn-line photobtn">加相（可選）<input type="file" id="cmtphoto-' + key + '" accept="image/*" style="display:none"></label><span class="cmt-msg" id="cmtphotomsg-' + key + '"></span></div>'
-    + '<label class="consent"><input type="checkbox" id="cmtconsent-' + key + '"><span>上載相片的話，我授權 ALLEZ 使用這張相（不勾選就不要加相）。</span></label>'
     + '</div>'
     + '<div class="hint">留言會即時公開，不用開戶口。說你的經歷即可；不要人身攻擊、粗口或貼連結，不要貼個人資料。</div></div>'
     + '<div id="cmtlist-' + key + '" style="margin-top:12px"><div class="cmt-empty">載入中…</div></div></div>';
@@ -1010,6 +1011,9 @@ function card(r) {
     var dleft = daysTo(r.entryDeadline);
     var cls = (dleft !== null && dleft >= 0 && dleft <= 14 && r.entryStatus !== 'closed') ? ' class="urgent"' : '';
     dlHtml = '<span' + cls + '>' + esc(r.entryDeadline) + (dleft !== null && dleft >= 0 && r.entryStatus !== 'closed' ? (dleft === 0 ? '（今日截止）' : '（還有 ' + dleft + ' 日）') : '') + '</span>';
+    // Official deadline time + timezone, where the organiser publishes
+    // one and it is stored (deadlineTime / deadlineTz in the data).
+    if (r.deadlineTime) dlHtml += ' ' + esc(r.deadlineTime) + (r.deadlineTz ? '（' + esc(EN && r.deadlineTzEn ? r.deadlineTzEn : r.deadlineTz) + '）' : '');
   }
   var guide = '';
   var gSteps = (typeof EN !== 'undefined' && EN && r.guideStepsEn && r.guideStepsEn.length) ? r.guideStepsEn : r.guideSteps;
@@ -1112,9 +1116,11 @@ function card(r) {
     + '<div class="fields">'
     + field('日期', dateTxt, true)
     + field('地點', dispVenue(r))
+    + (r.startTime ? field('起跑', (EN && r.startTimeEn) ? r.startTimeEn : r.startTime) : '')
     + (r.feeNote ? field('費用', esc(feeText(r)) + fx, true) : '')
     + (dlHtml ? field('截止', dlHtml, true) : '')
     + '</div>'
+    + verifiedLine(r)
     + '<div class="card-stars" data-starsfor="' + key + '"></div>'
     + actionsHtml
     + '<div class="detail" id="d-' + key + '">'
@@ -1346,6 +1352,10 @@ function sortRaces(list) {
 function curatedList() {
   return RACES.filter(isCurated).sort(function (a, b) {
     var f = (raceFinished(a) ? 1 : 0) - (raceFinished(b) ? 1 : 0); if (f) return f;
+    // Editorial order for the picks: road races — what most runners are
+    // looking for — lead; track championships sit behind them.
+    var tr = function (r) { return r.raceType === 'road' ? 0 : (r.raceType === 'track' ? 2 : 1); };
+    var t = tr(a) - tr(b); if (t) return t;
     var g = dlGroup(a) - dlGroup(b); if (g) return g;
     var ka = dlSortKey(a), kb = dlSortKey(b);
     if (ka !== kb) return ka < kb ? -1 : 1;
@@ -1551,7 +1561,6 @@ function cmtHtml(c, key) {
     return '<div class="cmt">' + cmtMetaHtml(r, false, key) + '<div class="tx">' + esc(r.text) + '</div></div>';
   }).join('');
   return '<div class="cmt">' + cmtMetaHtml(c, true, key) + '<div class="tx">' + esc(c.text) + '</div>' + subLine(c)
-    + (c.photo ? '<img class="cmt-photo" src="' + esc(c.photo) + '" alt="參賽者上載的相片" loading="lazy">' : '')
     + (reps ? '<div class="cmt-replies">' + reps + '</div>' : '')
     + '<div class="cmtreplybox" id="replybox-' + esc(c.id) + '"><textarea id="replytext-' + esc(c.id) + '" maxlength="300" placeholder="回覆一句就得"></textarea>'
     + '<div class="rowin"><input id="replyname-' + esc(c.id) + '" maxlength="30" placeholder="你的名字（不填則顯示「參加者」）"><button class="btn btn-red" data-replypost="' + esc(c.id) + '" data-replykey="' + esc(key) + '">回覆</button><span class="cmt-msg" id="replymsg-' + esc(c.id) + '"></span></div></div>'
@@ -1616,14 +1625,12 @@ function renderComments(key) {
     var segParts = segOrder.filter(function (s) { return d.segDist[s]; }).map(function (s) { return s + ' ' + d.segDist[s] + (EN ? '' : ' 人'); });
     if (segParts.length) segHtml = '<div class="aggbox"><strong>' + (EN ? 'Toughest part' : '邊段最甘') + '</strong>' + (EN ? ': ' : '：') + segParts.join(' · ') + '</div>';
   }
-  var photos = d.comments.filter(function (c) { return c.photo; });
-  var stripHtml = photos.length ? '<div class="photostrip">' + photos.map(function (c) { return '<img src="' + esc(c.photo) + '" alt="參賽者上載的相片" loading="lazy">'; }).join('') + '</div><div class="cmt-subs" style="margin-bottom:8px">參賽者相片 — 由上載者授權 ALLEZ 使用</div>' : '';
   var mode = cmtSortMode();
   var sortHtml = '<div class="cmtsort"><button type="button" data-cmtsort="top" data-sortkey="' + esc(key) + '"' + (mode === 'top' ? ' class="on"' : '') + '>熱門</button><button type="button" data-cmtsort="new" data-sortkey="' + esc(key) + '"' + (mode === 'new' ? ' class="on"' : '') + '>最新</button></div>';
   var items = d.comments.slice();
   if (mode === 'top') items.sort(function (a, b) { return ((b.useful || 0) - (a.useful || 0)) || (b.ts - a.ts); });
   else items.sort(function (a, b) { return b.ts - a.ts; });
-  list.innerHTML = sumHtml + avgHtml + aggHtml + segHtml + stripHtml + sortHtml + items.map(function (c) { return cmtHtml(c, key); }).join('');
+  list.innerHTML = sumHtml + avgHtml + aggHtml + segHtml + sortHtml + items.map(function (c) { return cmtHtml(c, key); }).join('');
   bindUseful(list);
   bindCommentActions(list, key);
 }
@@ -2035,26 +2042,6 @@ function bindCardButtons() {
     var bs = box.querySelectorAll('[data-substar]');
     for (var b3 = 0; b3 < bs.length; b3++) bs[b3].className = parseInt(bs[b3].getAttribute('data-substar'), 10) <= v ? 'on' : '';
   };
-  var pf = document.querySelectorAll('input[type="file"][id^="cmtphoto-"]');
-  for (var f2 = 0; f2 < pf.length; f2++) pf[f2].addEventListener('change', function () {
-    var key = this.id.replace('cmtphoto-', '');
-    var msg = document.getElementById('cmtphotomsg-' + key);
-    var file = this.files && this.files[0];
-    if (!file) return;
-    var img = new Image();
-    var url = URL.createObjectURL(file);
-    img.onload = function () {
-      var max = 1000, w = img.width, h = img.height;
-      if (w > max || h > max) { var sc = max / Math.max(w, h); w = Math.round(w * sc); h = Math.round(h * sc); }
-      var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      cv.getContext('2d').drawImage(img, 0, 0, w, h);
-      URL.revokeObjectURL(url);
-      CMT_PHOTO[key] = cv.toDataURL('image/jpeg', 0.72);
-      if (msg) msg.textContent = '已加相 — 記得剔授權格。';
-    };
-    img.onerror = function () { URL.revokeObjectURL(url); if (msg) msg.textContent = '這張相無法讀取，請試另一張。'; };
-    img.src = url;
-  });
   var chips = document.querySelectorAll('[data-cmtchip]');
   for (var c0 = 0; c0 < chips.length; c0++) chips[c0].onclick = function () {
     var k = this.getAttribute('data-cmtkey');
@@ -2090,21 +2077,14 @@ function bindCardButtons() {
     var msg = document.getElementById('cmtmsg-' + key);
     var btn = this;
     if (!text.trim()) { msg.textContent = '請先寫下一句。'; return; }
-    var photo = CMT_PHOTO[key] || '';
-    var consentEl = document.getElementById('cmtconsent-' + key);
-    var consent = !!(consentEl && consentEl.checked);
-    if (photo && !consent) { msg.textContent = '已上載相片 — 勾選授權格才能刊登，或不要加相。'; return; }
     var subs = { course: subVal(key, 'course'), water: subVal(key, 'water'), bags: subVal(key, 'bags'), transport: subVal(key, 'transport') };
     btn.disabled = true; msg.textContent = '刊登中…';
-    post('/api/comments', { raceId: key, name: name, tag: tag, band: band, seg: seg, text: text, rating: rating, subs: subs, photo: photo, photoConsent: consent }).then(function (d) {
+    post('/api/comments', { raceId: key, name: name, tag: tag, band: band, seg: seg, text: text, rating: rating, subs: subs }).then(function (d) {
       btn.disabled = false;
       if (d.error) { msg.textContent = d.error; return; }
       msg.textContent = '多謝你的留言！';
       try { if (name && name.trim()) localStorage.setItem('allez-cmtname', name.trim().slice(0, 30)); } catch (e) {}
       document.getElementById('cmttext-' + key).value = '';
-      delete CMT_PHOTO[key];
-      var pm2 = document.getElementById('cmtphotomsg-' + key); if (pm2) pm2.textContent = '';
-      if (consentEl) consentEl.checked = false;
       ['course', 'water', 'bags', 'transport'].forEach(function (f) { var bx = document.querySelector('[data-subbox="' + f + '-' + key + '"]'); if (bx) { bx.setAttribute('data-val', '0'); var bb = bx.querySelectorAll('[data-substar]'); for (var z = 0; z < bb.length; z++) bb[z].className = ''; } });
       if (bandEl) bandEl.value = '';
       if (segEl) segEl.value = '';
@@ -2626,6 +2606,70 @@ function cmpSectionHtml(listKeys) {
   if (lines.length) h += lines.map(function (t) { return '<div class="cmp-line">· ' + esc(t) + '</div>'; }).join('');
   return h;
 }
+/* ---------- /match compare: two races, searchable pickers ----------
+   Facts only, rendered as a formatted table from the races' own
+   stored fields — no generated prose. Defaults are the two soonest
+   upcoming races whose entries are still open, so the tool never
+   opens on a race nobody can enter. */
+var CMP2 = { a: '', b: '' };
+function cmp2Defaults() {
+  return RACES.filter(function (r) { return entryLive(r) && r.startDate && daysToDate(r.startDate) >= 0; })
+    .sort(function (x, y) { return String(x.startDate).localeCompare(String(y.startDate)); }).slice(0, 2);
+}
+function cmp2Render() {
+  var out = document.getElementById('cmp-out');
+  if (!out) return;
+  var ra = RACE_BY_KEY[CMP2.a], rb = RACE_BY_KEY[CMP2.b];
+  if (!ra || !rb) { out.innerHTML = '<p style="font-size:13.5px;color:var(--dim)">' + (EN ? 'Pick two races above to see them side by side.' : '在上面選兩場賽事，即可並排比較。') + '</p>'; return; }
+  var rs = [ra, rb];
+  function dlOf(r) { return r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null); }
+  function feeOf(r) { var t = feeText(r); if (!t) return EN ? 'To be confirmed' : '待確認'; var fh = feeHkdOf(r); var cur = feeHkd(r); if (fh && cur && cur[1] !== 'HKD') t += (EN ? ' (≈ HK$' : '（約 HK$') + Math.round(fh) + (EN ? ')' : '）'); return esc(t); }
+  function rowOf(label, fn) { return '<tr><td class="k">' + label + '</td>' + rs.map(function (r) { return '<td>' + fn(r) + '</td>'; }).join('') + '</tr>'; }
+  out.innerHTML = '<div class="cmp-wrap"><table class="cmp-table"><tr><th></th>' + rs.map(function (r) { return '<th><a href="/race/' + esc(r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></th>'; }).join('') + '</tr>'
+    + rowOf(EN ? 'Date' : '日期', function (r) { return r.startDate ? fmtMDW(r.startDate) : (EN ? 'To be confirmed' : '待確認'); })
+    + rowOf(EN ? 'City / venue' : '城市／地點', function (r) { var parts = [REGION_ZH[r.region] || '', dispVenue(r)].filter(Boolean); return parts.length ? esc(parts.join(' · ')) : (EN ? 'To be confirmed' : '待確認'); })
+    + rowOf(EN ? 'Distances' : '距離', function (r) { if (r._dist && r._dist.length) return r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join(EN ? ', ' : '、'); var ev = (EN && r.eventsNoteEn) ? r.eventsNoteEn : r.eventsNote; return ev ? esc(ev) : (EN ? 'To be confirmed' : '待確認'); })
+    + rowOf(EN ? 'Entry status' : '報名狀態', function (r) { return statusBadge(r); })
+    + rowOf(EN ? 'Entry method' : '報名方式', function (r) { return esc(entryTypeLabel(r)); })
+    + rowOf(EN ? 'Deadline' : '截止', function (r) { var d = dlOf(r); if (!d) return EN ? 'To be announced' : '待公布'; var t = fmtMDW(d); if (r.deadlineTime) t += ' ' + esc(r.deadlineTime) + (r.deadlineTz ? '（' + esc(EN && r.deadlineTzEn ? r.deadlineTzEn : r.deadlineTz) + '）' : ''); return t; })
+    + rowOf(EN ? 'Fee' : '費用', feeOf)
+    + '</table></div>';
+}
+function cmp2Pick(side, key) {
+  CMP2[side] = key;
+  var r = RACE_BY_KEY[key];
+  var q = document.getElementById('cmp-q-' + side);
+  if (q && r) q.value = dispName(r);
+  var box = document.getElementById('cmp-picks-' + side);
+  if (box) box.innerHTML = '';
+  cmp2Render();
+}
+function cmp2Search(side) {
+  var q = document.getElementById('cmp-q-' + side);
+  var box = document.getElementById('cmp-picks-' + side);
+  if (!q || !box) return;
+  var s = q.value.trim().toLowerCase();
+  if (!s) { box.innerHTML = ''; return; }
+  var hits = RACES.filter(function (r) { return (r.nameZh && r.nameZh.toLowerCase().indexOf(s) >= 0) || (r.nameEn && r.nameEn.toLowerCase().indexOf(s) >= 0); }).slice(0, 8);
+  box.innerHTML = hits.length ? hits.map(function (r) { return '<button type="button" class="cmp-pick" data-cmp2="' + side + '" data-key="' + esc(r.sourceKey) + '">' + esc(dispName(r)) + (r.startDate ? ' · ' + fmtMDW(r.startDate) : '') + '</button>'; }).join('') : '<div class="cmp-none">' + (EN ? 'No race matches — try another name.' : '找不到符合的賽事，試試另一個名稱。') + '</div>';
+  var bs = box.querySelectorAll('[data-cmp2]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () { cmp2Pick(this.getAttribute('data-cmp2'), this.getAttribute('data-key')); };
+}
+function cmpInit() {
+  var defs = cmp2Defaults();
+  if (defs[0]) CMP2.a = defs[0].sourceKey;
+  if (defs[1]) CMP2.b = defs[1].sourceKey;
+  ['a', 'b'].forEach(function (side) {
+    var q = document.getElementById('cmp-q-' + side);
+    if (!q) return;
+    var r = RACE_BY_KEY[CMP2[side]];
+    if (r) q.value = dispName(r);
+    q.addEventListener('input', function () { cmp2Search(side); });
+    q.addEventListener('focus', function () { cmp2Search(side); });
+  });
+  cmp2Render();
+}
+
 /* ---------- personal race-day checklist (2026-12-17) ----------
    Items are generated ONLY from the race's own verified data:
    docsList entries, the preracePack pickup / start / bag sections,
@@ -5132,14 +5176,11 @@ function init(data) {
       t = t.parentNode;
     }
   });
-  // compare + checklist selects
-  if (document.getElementById('cmp-a')) {
-    var opts = RACES.map(function (r) { return '<option value="' + esc(r.sourceKey) + '">' + esc((r.startDate || '待定') + ' · ' + (r.nameZh || r.nameEn || '')) + '</option>'; }).join('');
-    document.getElementById('cmp-a').innerHTML = opts;
-    document.getElementById('cmp-b').innerHTML = opts;
-    document.getElementById('chk-sel').innerHTML = opts;
-    if (RACES.length > 1) document.getElementById('cmp-b').selectedIndex = 1;
+  // checklist select (the compare tab has its own searchable pickers)
+  if (document.getElementById('chk-sel')) {
+    document.getElementById('chk-sel').innerHTML = RACES.map(function (r) { return '<option value="' + esc(r.sourceKey) + '">' + esc((r.startDate || '待定') + ' · ' + (r.nameZh || r.nameEn || '')) + '</option>'; }).join('');
   }
+  if (document.getElementById('cmp-q-a')) cmpInit();
   // assistant tabs
   var tabs = document.querySelectorAll('.tab');
   for (var t = 0; t < tabs.length; t++) tabs[t].onclick = function () {
@@ -5179,9 +5220,6 @@ function init(data) {
     var q = document.getElementById('chat-q').value.trim();
     if (!q) { alert('請先輸入你的問題'); return null; }
     return { path: '/api/chat', body: { question: q } };
-  });
-  wireAiButton('cmp-btn', 'cmp-answer', function () {
-    return { path: '/api/compare', body: { a: document.getElementById('cmp-a').value, b: document.getElementById('cmp-b').value } };
   });
   wireAiButton('chk-btn', 'chk-answer', function () {
     return { path: '/api/checklist', body: { key: document.getElementById('chk-sel').value } };
@@ -5609,9 +5647,9 @@ try {
   }
 } catch (e) {}`;
 const NAV = [
-  ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/packages', '套票', 'Packages', 'packages'], ['/beginner', '新手', 'First race', 'beginner'],
-  ['/match', '幫我選', 'Race Finder', 'match'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/openings', '開報週表', 'Openings', 'openings'], ['/rankings', '達標計數機', 'Standards', 'rankings'],
-  ['/column', '專欄', 'Column', 'column'], ['/my', '我的清單', 'My List', 'my']
+  ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/packages', '套票', 'Packages', 'packages'], ['/beginner', '新手', 'First race', 'beginner'],
+  ['/match', '幫我選', 'Race Finder', 'match'], ['/rankings', '達標計數機', 'Standards', 'rankings'],
+  ['/my', '我的清單', 'My List', 'my']
 ];
 // Phone-first navigation: 4 core sections live in the fixed bottom tab
 // bar; every other destination lives in the More sheet it opens.
@@ -5622,8 +5660,8 @@ const TABS = [
 ];
 const MORE = [
   ['/running-class', '跑班', 'Running Class', 'running-class'], ['/packages', '套票', 'Packages', 'packages'], ['/match', '幫我選', 'Race Finder', 'match'],
-  ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/openings', '開報週表', 'Openings', 'openings'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
-  ['/column', '專欄', 'Column', 'column'], ['/beginner', '新手', 'First race', 'beginner']
+  ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
+  ['/beginner', '新手', 'First race', 'beginner']
 ];
 const TB_ICONS = {
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.8V20h11V9.8"/></svg>',
@@ -6101,7 +6139,7 @@ const EN_SUBS = [
   [">詳情</a>", ">Details</a>"],
   // field labels via field()
   ["function field(k, v, raw) { if (!v) return ''; return '<div class=\"field ' + (FIELD_CLS[k] || '') + '\"><span class=\"k\">' + k + '</span>",
-   "function field(k, v, raw) { if (!v) return ''; var LK = { '日期': 'Date', '地點': 'Venue', '主辦': 'Organiser', '組別': 'Categories', '費用': 'Entry fee', '報名': 'How to enter', '開報': 'Entry opens', '抽籤': 'Ballot', '獎金': 'Prize money', '備註': 'Notes', '截止': 'Deadline', '上屆情況': 'Last edition', '認證': 'Certification', '達標': 'Qualifying', '爬升': 'Elevation gain', '氣溫': 'Weather' }; return '<div class=\"field ' + (FIELD_CLS[k] || '') + '\"><span class=\"k\">' + (EN ? (LK[k] || k) : k) + '</span>"],
+   "function field(k, v, raw) { if (!v) return ''; var LK = { '日期': 'Date', '地點': 'Venue', '主辦': 'Organiser', '組別': 'Categories', '費用': 'Entry fee', '報名': 'How to enter', '開報': 'Entry opens', '抽籤': 'Ballot', '獎金': 'Prize money', '備註': 'Notes', '截止': 'Deadline', '起跑': 'Start', '上屆情況': 'Last edition', '認證': 'Certification', '達標': 'Qualifying', '爬升': 'Elevation gain', '氣溫': 'Weather' }; return '<div class=\"field ' + (FIELD_CLS[k] || '') + '\"><span class=\"k\">' + (EN ? (LK[k] || k) : k) + '</span>"],
   // detail / guide / sources
   ["'<p>請去官方頁面看報名詳情。</p>'", "'<p>See the official page for entry details.</p>'"],
   [">官方頁面 ↗</a>", ">Official page ↗</a>"],
@@ -6131,7 +6169,7 @@ const EN_SUBS = [
   ["<div class=\"cmtchips\"><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"最辛苦的是\" data-cmtkey=\"' + key + '\">最辛苦的是…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"大會安排\" data-cmtkey=\"' + key + '\">大會安排…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"下年會／不會再參加，因為\" data-cmtkey=\"' + key + '\">下年會否再參加…</button></div>",
    "<div class=\"cmtchips\"><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"The toughest part was\" data-cmtkey=\"' + key + '\">The toughest part…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"Event arrangements\" data-cmtkey=\"' + key + '\">Arrangements…</button><button type=\"button\" class=\"cmtchip\" data-cmtchip=\"I would / would not take part again next year, because\" data-cmtkey=\"' + key + '\">Again next year?…</button></div>"],
   ["data-cmtpost=\"' + key + '\">留言</button>", "data-cmtpost=\"' + key + '\">Post</button>"],
-  [">加評分／相（可選）▾</button>", ">Add ratings / a photo (optional) ▾</button>"],
+  [">加評分（可選）▾</button>", ">Add ratings (optional) ▾</button>"],
   ["data-useful=\"' + esc(c.id) + '\">推'", "data-useful=\"' + esc(c.id) + '\">Useful'"],
   ["btn.textContent = '推' + (d.useful", "btn.textContent = 'Useful' + (d.useful"],
   ["data-reply=\"' + esc(c.id) + '\" data-replykey=\"' + esc(key) + '\">回覆</button>", "data-reply=\"' + esc(c.id) + '\" data-replykey=\"' + esc(key) + '\">Reply</button>"],

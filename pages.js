@@ -90,7 +90,7 @@ const SEC_FIRST = `  <section class="sec" id="sec-first">
       <div class="first-list" id="first-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
     </div>
   </section>`;
-const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href="/openings" style="text-decoration:none">開報週表：即將開報的賽事 →</a></div>
+const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href="/deadlines#sec-openings" style="text-decoration:none">即將開報的賽事 →</a></div>
   <div class="toolbar" id="toolbar">
     <div class="tb-row1">
       <span class="tb-title"><span class="bar"></span>篩選</span>
@@ -155,8 +155,8 @@ const SEC_COUNTDOWN = `  <section class="sec" id="sec-countdown">
     <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入行事曆，每場截止前 7 日及前 1 日提醒。</p><p class="p-note" style="margin-top:8px">未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期，確實時間以官方公布為準。</p></div>
   </section>`;
 const SEC_OPENINGS = `  <section class="sec" id="sec-openings">
-    <div class="sec-head"><h2>開報週表</h2><span class="line"></span></div>
-    <p class="sec-sub">即將開報的賽事，按開報日期排列。只列已核實開報日期的賽事；未公布開報日期的賽事不在此列，可到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>查看全部賽事，或看<a href="/deadlines" style="color:var(--accent);font-weight:700">截止倒數</a>。</p>
+    <div class="sec-head"><h2>即將開報</h2><span class="line"></span></div>
+    <p class="sec-sub">只列已核實開報日期的賽事，按開報日期排列；未公布開報日期的賽事不在此列，可到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>查看全部賽事。</p>
     <div class="cd-list" id="openings-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>`;
 const SEC_AI = `  <section class="sec" id="sec-ai">
@@ -238,11 +238,10 @@ const SEC_AI = `  <section class="sec" id="sec-ai">
 
       <div id="tab-compare" style="display:none">
         <div class="fgrid">
-          <div class="fitem"><label>賽事 A</label><select id="cmp-a"></select></div>
-          <div class="fitem"><label>賽事 B</label><select id="cmp-b"></select></div>
+          <div class="fitem"><label>賽事 A</label><input id="cmp-q-a" type="text" placeholder="輸入名稱搜尋賽事" autocomplete="off"><div class="cmp-picks" id="cmp-picks-a"></div></div>
+          <div class="fitem"><label>賽事 B</label><input id="cmp-q-b" type="text" placeholder="輸入名稱搜尋賽事" autocomplete="off"><div class="cmp-picks" id="cmp-picks-b"></div></div>
         </div>
-        <div style="margin-top:12px"><button class="btn btn-ink" id="cmp-btn">比較這兩場</button></div>
-        <div class="answer" id="cmp-answer"></div>
+        <div id="cmp-out" style="margin-top:12px"></div>
       </div>
 
       <div id="tab-checklist" style="display:none">
@@ -324,7 +323,7 @@ const HUB_RACES = `  <section class="sec" id="sec-hub-races">
 const HUB_CD = `  <section class="sec" id="sec-hub-cd">
     <div class="sec-head"><h2>即將截止</h2><span class="line"></span><a class="btn btn-line" href="/deadlines" style="text-decoration:none">全部 →</a></div>
     <div class="cd-list" id="hub-cd-list"></div>
-    <div style="margin-top:10px"><a class="btn btn-line" href="/openings" style="text-decoration:none">開報週表：即將開報的賽事 →</a></div>
+    <div style="margin-top:10px"><a class="btn btn-line" href="/deadlines#sec-openings" style="text-decoration:none">即將開報的賽事 →</a></div>
   </section>
 `;
 const HUB_KEY = `  <section class="sec" id="sec-hub-key">
@@ -423,6 +422,14 @@ const SEC_PBGAP = `  <section class="sec" id="sec-pbgap">
 // Chinese section HTML. Option VALUES in the profile form stay Chinese
 // (they are stored and sent as data); only visible labels change.
 const PAGES_EN_SUBS = [
+  // deadlines page now carries the openings section (wave 2)
+  ["<h2>即將開報</h2>", "<h2>Opening soon</h2>"],
+  ["只列已核實開報日期的賽事，按開報日期排列；未公布開報日期的賽事不在此列，可到<a href=\"/races\" style=\"color:var(--accent);font-weight:700\">賽事頁</a>查看全部賽事。",
+   "Only races with a verified opening date, in opening-date order; races whose opening date is not yet announced are not listed here — see all races on the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a>."],
+  [">即將開報的賽事 →</a>", ">Opening soon →</a>"],
+  ["<label>賽事 A</label>", "<label>Race A</label>"],
+  ["<label>賽事 B</label>", "<label>Race B</label>"],
+  ["輸入名稱搜尋賽事", "Type a race name to search"],
   // hero
   ["跑步・田徑・越野・三鐵", "Running · Athletics · Trail · Triathlon"],
   ["為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。", "Entry, ballot and deadline information for everyday runners racing in Hong Kong and overseas."],
@@ -658,7 +665,6 @@ const PAGES_EN_SUBS = [
   ["<h2>今季香港精選</h2>", "<h2>Hong Kong picks this season</h2>"],
   [">全部 →</a>", ">All →</a>"],
   ["<h2>即將截止</h2>", "<h2>Closing soon</h2>"],
-  ["開報週表：即將開報的賽事 →", "Entry openings: races opening soon →"],
   ["<h2>按類型</h2>", "<h2>By type</h2>"],
   ["<span class=\"tt\">全馬</span>", "<span class=\"tt\">Marathon</span>"],
   ["<span class=\"tt\">半馬</span>", "<span class=\"tt\">Half marathon</span>"],
@@ -724,11 +730,11 @@ function build(name, lang) {
   const ck = name + ':' + lang;
   if (_cache[ck]) return _cache[ck];
   let out;
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + SEC_MINE + HUB_KEY + hubFind(lang) + HUB_CD + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang) + HUB_TOP100, lang) });
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + SEC_MINE + HUB_CD + HUB_KEY + hubFind(lang) + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang) + HUB_TOP100, lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });
-  else if (name === 'deadlines') out = shell.page({ title: TITLES.deadlines[lang === 'en' ? 1 : 0], page: 'deadlines', active: 'deadlines', lang: lang, body: T(SEC_COUNTDOWN, lang) });
+  else if (name === 'deadlines') out = shell.page({ title: TITLES.deadlines[lang === 'en' ? 1 : 0], page: 'deadlines', active: 'deadlines', lang: lang, body: T(SEC_COUNTDOWN + SEC_OPENINGS, lang) });
   else if (name === 'rankings') out = shell.page({ title: TITLES.rankings[lang === 'en' ? 1 : 0], page: 'rankings', active: 'rankings', lang: lang, body: T(secRankings(lang), lang) });
   else if (name === 'my') out = shell.page({ title: TITLES.my[lang === 'en' ? 1 : 0], page: 'my', active: 'my', lang: lang, body: T(SEC_MINE + SEC_PBGAP, lang) });
   else if (name === 'calendar') out = shell.page({ title: TITLES.calendar[lang === 'en' ? 1 : 0], page: 'calendar', active: 'calendar', lang: lang, body: T(CAL_SEC, lang) });

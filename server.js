@@ -79,7 +79,7 @@ const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 // post-race URLs…) stay out of the slim payload; the full card on the
 // detail page / SCHKM hub fetches its one race from /api/race/<key>.
 // races.json itself is never modified here — only what is served.
-const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack'];
+const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'startTime', 'startTimeEn'];
 function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
 const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
@@ -1406,7 +1406,10 @@ function commentBlocked(s) {
   const t = String(s || '').toLowerCase();
   return COMMENT_BLOCKLIST.some(w => t.indexOf(w.toLowerCase()) >= 0);
 }
-function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, band: c.band || '', text: c.text, ts: c.ts, rating: c.rating || 0, subs: c.subs || null, photo: c.photo || '', useful: c.useful || 0, parentId: c.parentId || '', seg: c.seg || '' }; }
+// Photo uploads were retired on 2026-12-17: comments are text-only.
+// Photos stored on older comments stay in the store untouched (no data
+// loss) but are no longer served or rendered.
+function publicComment(c) { return { id: c.id, name: c.name, tag: c.tag, band: c.band || '', text: c.text, ts: c.ts, rating: c.rating || 0, subs: c.subs || null, photo: '', useful: c.useful || 0, parentId: c.parentId || '', seg: c.seg || '' }; }
 // Verified-participation lookup (2026-12-17): the set of emails that
 // hold a non-test entry-form submission for this race, via entry.js.
 // Matching is server-side only; the raw list never leaves the server.
@@ -1427,7 +1430,7 @@ function handleCommentsGet(url) {
   const raceId = String(url.searchParams.get('raceId') || '');
   if (!cmtKeyOk(raceId)) return { error: 'race not found' };
   const visible = commentsStore.comments.filter(c => c.raceId === raceId && !c.hidden);
-  // Top-level comments carry the ratings/photos; replies are plain text
+  // Top-level comments carry the ratings; replies are plain text
   // hanging off a parent. Legacy comments have no parentId — top-level.
   const all = visible.filter(c => !c.parentId);
   const repliesByParent = {};
@@ -1468,7 +1471,7 @@ function handleCommentsPost(body, req) {
   if (commentBlocked(text) || commentBlocked(name)) return { error: isEn(body) ? 'Some words in that comment cannot go up — try rephrasing.' : '留言中有字眼無法發佈，請改一改再試。' };
   // Replies (YouTube-style, one level only): parentId must name a visible
   // top-level comment on the same race. A reply is plain text — ratings,
-  // tags, bands, sub-ratings and photos stay with the top-level form.
+  // tags, bands and sub-ratings stay with the top-level form.
   let parentId = '';
   if (body.parentId) {
     const parent = commentsStore.comments.find(x => x.id === String(body.parentId));
@@ -1488,13 +1491,9 @@ function handleCommentsPost(body, req) {
     const v = Number(subsRaw[f]);
     if (Number.isInteger(v) && v >= 1 && v <= 5) subs[f] = v;
   });
-  let photo = '';
-  const photoRaw = parentId ? '' : String(body.photo || '');
-  if (photoRaw) {
-    if (body.photoConsent !== true) return { error: isEn(body) ? 'Photo uploads need the permission box ticked, authorising us to use it.' : '上載相片要勾選授權格，授權我們使用才可以。' };
-    if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photoRaw) || photoRaw.length > 700000) return { error: isEn(body) ? 'That photo has the wrong format or size — try another.' : '相片格式或者大小不正確，請試另一張。' };
-    photo = photoRaw;
-  }
+  // Photo uploads retired (2026-12-17): any photo field in the request
+  // is ignored — comments are text-only now.
+  const photo = '';
   // The poster's account email is stored server-side only (never in
   // publicComment) so a later read can mark entry-form-verified
   // participants. Guests post without one and simply never match.
@@ -1666,7 +1665,7 @@ function ballotStrip(r, lang) {
 const SITE_BASE = 'https://allez.hk';
 function sitemapXml() {
   const base = SITE_BASE;
-  const routes = ['/', '/races', '/calendar', '/packages', '/account', '/running-class', '/beginner', '/match', '/deadlines', '/openings', '/rankings', '/my', '/partners', '/trust', '/about', '/privacy', '/terms', '/schkm', '/hakone', '/taipei', '/column'];
+  const routes = ['/', '/races', '/calendar', '/packages', '/account', '/running-class', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/about', '/privacy', '/terms', '/schkm', '/hakone', '/taipei', '/column'];
   const urls = routes.map(p => base + p).concat(PUBLIC_RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
@@ -2356,7 +2355,13 @@ const server = http.createServer(async (req, res) => {
       bump('page');
       return send(200, art, 'text/html; charset=utf-8');
     }
-    const PAGES = { '/races': 'races', '/beginner': 'beginner', '/match': 'match', '/deadlines': 'deadlines', '/rankings': 'rankings', '/my': 'my', '/calendar': 'calendar', '/openings': 'openings' };
+    if (req.method === 'GET' && url.pathname === '/openings') {
+      // The openings board folded into the deadlines page (2026-12-17):
+      // one page for every entry date — openings below the countdowns.
+      res.writeHead(302, { 'Location': '/deadlines#sec-openings' });
+      return res.end();
+    }
+    const PAGES = { '/races': 'races', '/beginner': 'beginner', '/match': 'match', '/deadlines': 'deadlines', '/rankings': 'rankings', '/my': 'my', '/calendar': 'calendar' };
     if (req.method === 'GET' && PAGES[url.pathname]) {
       bump('page');
       return send(200, require('./pages').build(PAGES[url.pathname], reqLangVal), 'text/html; charset=utf-8');

@@ -118,9 +118,20 @@ function build(lang) {
     + '<p class="p-note" style="margin:0 0 14px">' + (en
       ? 'Sportiverse is a cooperation partner of ALLEZ; the race training classes linked from this site are provided by Sportiverse.'
       : 'Sportiverse 為 ALLEZ 的合作夥伴；本站所連結的比賽訓練課程由 Sportiverse 提供。') + '</p>'
-    + (list.length
-      ? '<div class="grid">' + list.map(function (r) { return card(r, en); }).join('') + '</div>'
-      : '<p style="color:var(--dim);font-size:13.5px">' + (en ? 'No packages yet.' : '暫時未有套票。') + '</p>')
+    + (function () {
+      // Available packages lead; sold-out ones sit collapsed behind a
+      // toggle so the page is not a wall of sold-out cards.
+      const avail = list.filter(function (r) { return !(r.travelPackage && r.travelPackage.soldOut); });
+      const sold = list.filter(function (r) { return r.travelPackage && r.travelPackage.soldOut; });
+      let h = '';
+      if (avail.length) h += '<div class="grid">' + avail.map(function (r) { return card(r, en); }).join('') + '</div>';
+      else if (!sold.length) h += '<p style="color:var(--dim);font-size:13.5px">' + (en ? 'No packages yet.' : '暫時未有套票。') + '</p>';
+      if (sold.length) {
+        h += '<details style="margin-top:18px"><summary style="cursor:pointer;font-weight:700;font-size:15px;padding:10px 0">' + (en ? 'Sold out (' + sold.length + ')' : '已售罄（' + sold.length + ' 個）') + '</summary>'
+          + '<div class="grid" style="margin-top:10px">' + sold.map(function (r) { return card(r, en); }).join('') + '</div></details>';
+      }
+      return h;
+    })()
     + '</section>';
   return shell.page({
     title: en ? 'ALLEZ — Overseas race packages' : 'ALLEZ — 海外賽事套票',
