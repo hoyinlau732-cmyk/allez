@@ -675,3 +675,63 @@ KO_SUBS.unshift(
 JA_SUBS.unshift(
   ["EN ? 'Package available' : '有套票'", "EN ? 'Package available' : 'パッケージあり'"]
 );
+
+/* Homepage band terms (2026-12-18): the redesigned home bands in pages.js
+   are server-rendered, so these live in SERVER_SUBS. Lau's chosen terms
+   supersede the phase-1 generic ones (e.g. 幫我選 KO 대회 찾기 → 맞춤 추천).
+   Longer keys containing the bare words are re-keyed FIRST inside each
+   unshift block, so the bare pairs below them cannot strand the rest of
+   those strings untranslated; 達標計數機 precedes 計數機 for the same
+   reason. 關閉 already matches the requested values everywhere; the pair
+   is restated here so the whole set sits in one place. */
+SERVER_SUBS.cn.unshift(
+  ["ALLEZ — 達標計數機", "ALLEZ — 达标计数机"],
+  ["ALLEZ — 幫我選", "ALLEZ — 帮我选"],
+  ["精選賽事，點按即選。", "精选赛事，点按即选。"],
+  ["精選賽事 →", "精选赛事 →"],
+  ["新手指南，一步一步來。", "新手指南，一步一步来。"],
+  ["精選賽事", "精选赛事"],
+  ["新手入門", "新手入门"],
+  ["新手指南", "新手指南"],
+  ["旅程與工具", "旅程与工具"],
+  ["幫我選", "帮我选"],
+  ["問賽事", "问赛事"],
+  ["達標計數機", "达标计数机"],
+  ["計數機", "计数机"],
+  ["焦點專頁", "焦点专页"],
+  ["關閉", "关闭"]
+);
+SERVER_SUBS.ko.unshift(
+  ["ALLEZ — 達標計數機", "ALLEZ — 기록 계산기"],
+  ["ALLEZ — 幫我選", "ALLEZ — 맞춤 추천"],
+  ["精選賽事，點按即選。", "엄선 경기 — 눌러서 선택하세요."],
+  ["精選賽事 →", "엄선 경기 →"],
+  ["新手指南，一步一步來。", "초보 가이드로 차근차근 시작하세요."],
+  ["精選賽事", "엄선 경기"],
+  ["新手入門", "입문"],
+  ["新手指南", "초보 가이드"],
+  ["旅程與工具", "여행과 도구"],
+  ["幫我選", "맞춤 추천"],
+  ["問賽事", "경기 문의"],
+  ["達標計數機", "기록 계산기"],
+  ["計數機", "계산기"],
+  ["焦點專頁", "주요 페이지"],
+  ["關閉", "닫기"]
+);
+SERVER_SUBS.ja.unshift(
+  ["ALLEZ — 達標計數機", "ALLEZ — 記録計算機"],
+  ["ALLEZ — 幫我選", "ALLEZ — おすすめ"],
+  ["精選賽事，點按即選。", "厳選レース — タップして選択。"],
+  ["精選賽事 →", "厳選レース →"],
+  ["新手指南，一步一步來。", "初心者ガイドで一歩ずつ始めましょう。"],
+  ["精選賽事", "厳選レース"],
+  ["新手入門", "初心者向け"],
+  ["新手指南", "初心者ガイド"],
+  ["旅程與工具", "旅行とツール"],
+  ["幫我選", "おすすめ"],
+  ["問賽事", "レースについて聞く"],
+  ["達標計數機", "記録計算機"],
+  ["計數機", "計算機"],
+  ["焦點專頁", "注目ページ"],
+  ["關閉", "閉じる"]
+);
