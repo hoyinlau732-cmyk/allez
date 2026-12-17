@@ -815,3 +815,43 @@ JA_SUBS.unshift(
   ["zh0: '比賽'", "zh0: 'レース当日'"],
   ["zh0: '截止'", "zh0: '締切'"]
 );
+
+/* Overhaul-A strings (2026-12-18): calendar match-invite button,
+   consent line and load error, plus the generic-guide label
+   (client, shell.js); the trust page's official-sources how-card
+   and the 18 Dec SCHKM official-link correction entry (server,
+   trust.js). All full strings, unshifted so they run before any
+   substring pair. */
+CN_SUBS.unshift(
+  ["EN ? 'Show races that fit me' : '顯示適合我的賽事'", "EN ? 'Show races that fit me' : '显示适合我的赛事'"],
+  ["EN ? 'Pressing this sends your profile answers to the matching service, which highlights the races that fit you on this calendar.' : '按下後，你的個人檔案答案會傳送至配對服務，在日曆標示適合你的賽事。'", "EN ? 'Pressing this sends your profile answers to the matching service, which highlights the races that fit you on this calendar.' : '按下后，你的个人档案答案会传送至配对服务，在日历标示适合你的赛事。'"],
+  ["EN ? 'That did not load — reload the page and try again.' : '載入失敗，請重新整理頁面再試。'", "EN ? 'That did not load — reload the page and try again.' : '载入失败，请重新整理页面再试。'"],
+  ["EN ? 'General guide' : '通用指南'", "EN ? 'General guide' : '通用指南'"]
+);
+KO_SUBS.unshift(
+  ["EN ? 'Show races that fit me' : '顯示適合我的賽事'", "EN ? 'Show races that fit me' : '나에게 맞는 경기 표시'"],
+  ["EN ? 'Pressing this sends your profile answers to the matching service, which highlights the races that fit you on this calendar.' : '按下後，你的個人檔案答案會傳送至配對服務，在日曆標示適合你的賽事。'", "EN ? 'Pressing this sends your profile answers to the matching service, which highlights the races that fit you on this calendar.' : '버튼을 누르면 당신의 프로필 답변이 매칭 서비스로 전송되어, 이 캘린더에서 당신에게 맞는 경기가 표시됩니다.'"],
+  ["EN ? 'That did not load — reload the page and try again.' : '載入失敗，請重新整理頁面再試。'", "EN ? 'That did not load — reload the page and try again.' : '불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.'"],
+  ["EN ? 'General guide' : '通用指南'", "EN ? 'General guide' : '일반 가이드'"]
+);
+JA_SUBS.unshift(
+  ["EN ? 'Show races that fit me' : '顯示適合我的賽事'", "EN ? 'Show races that fit me' : '自分に合うレースを表示'"],
+  ["EN ? 'Pressing this sends your profile answers to the matching service, which highlights the races that fit you on this calendar.' : '按下後，你的個人檔案答案會傳送至配對服務，在日曆標示適合你的賽事。'", "EN ? 'Pressing this sends your profile answers to the matching service, which highlights the races that fit you on this calendar.' : '押すと、あなたのプロフィール回答がマッチングサービスに送信され、このカレンダーであなたに合うレースが表示されます。'"],
+  ["EN ? 'That did not load — reload the page and try again.' : '載入失敗，請重新整理頁面再試。'", "EN ? 'That did not load — reload the page and try again.' : '読み込みに失敗しました。ページを再読み込みしてもう一度お試しください。'"],
+  ["EN ? 'General guide' : '通用指南'", "EN ? 'General guide' : '一般ガイド'"]
+);
+SERVER_SUBS.cn.unshift(
+  ["<h3>只用官方來源</h3><p>本站顯示的日期、地點、費用、截止日期與報名方法，均取材自主辦單位的官方頁面。已經核實的欄位，賽事卡會標明最後核實日期；尚未核實的標明「待核實」，官方未公布的標明「官方未公布」——未核實的資料，不會當作已核實般展示。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p>", "<h3>只用官方来源</h3><p>本站显示的日期、地点、费用、截止日期与报名方法，均取材自主办单位的官方页面。已经核实的栏位，赛事卡会标明最后核实日期；尚未核实的标明「待核实」，官方未公布的标明「官方未公布」——未核实的资料，不会当作已核实般展示。赛事卡展开详情后，底部会列出资料来源；已附官方网站连结的赛事，可自行点入核对。</p>"],
+  ["2026 年 12 月 18 日 — 渣打香港馬拉松 2027：官方連結更正", "2026 年 12 月 18 日 — 渣打香港马拉松 2027：官方连结更正"],
+  ["本站賽事頁與電郵詳情包所附的「官方頁面」連結，早前指向大會網站的主席獻辭頁，並非賽事資料頁。我們已對照大會官方網站核實，更正為「賽事詳情」頁（www.hkmarathon.com/zh-hant/race-information）；該頁載有比賽日期、名額、報名費與報名日期等官方資料，本站此賽事的相關欄位亦已按該頁重新核對。", "本站赛事页与电邮详情包所附的「官方页面」连结，早前指向大会网站的主席献辞页，并非赛事资料页。我们已对照大会官方网站核实，更正为「赛事详情」页（www.hkmarathon.com/zh-hant/race-information）；该页载有比赛日期、名额、报名费与报名日期等官方资料，本站此赛事的相关栏位亦已按该页重新核对。"]
+);
+SERVER_SUBS.ko.unshift(
+  ["<h3>只用官方來源</h3><p>本站顯示的日期、地點、費用、截止日期與報名方法，均取材自主辦單位的官方頁面。已經核實的欄位，賽事卡會標明最後核實日期；尚未核實的標明「待核實」，官方未公布的標明「官方未公布」——未核實的資料，不會當作已核實般展示。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p>", "<h3>공식 출처만 사용</h3><p>이 사이트에 표시되는 날짜, 장소, 참가비, 마감일과 신청 방법은 모두 주최 측의 공식 페이지에서 가져온 것입니다. 확인이 완료된 항목은 레이스 카드에 최종 확인 날짜가 표시되며, 아직 확인되지 않은 항목은 「확인 대기」로, 주최 측이 발표하지 않은 항목은 「미발표」로 표시합니다 — 확인되지 않은 정보를 확인된 것처럼 표시하지 않습니다. 레이스 카드의 상세 내용을 펼치면 하단에 자료 출처가 나열되며, 공식 웹사이트 링크가 첨부된 레이스는 직접 눌러서 확인할 수 있습니다.</p>"],
+  ["2026 年 12 月 18 日 — 渣打香港馬拉松 2027：官方連結更正", "2026년 12월 18일 — 스탠다드차타드 홍콩 마라톤 2027: 공식 링크 정정"],
+  ["本站賽事頁與電郵詳情包所附的「官方頁面」連結，早前指向大會網站的主席獻辭頁，並非賽事資料頁。我們已對照大會官方網站核實，更正為「賽事詳情」頁（www.hkmarathon.com/zh-hant/race-information）；該頁載有比賽日期、名額、報名費與報名日期等官方資料，本站此賽事的相關欄位亦已按該頁重新核對。", "이 사이트의 레이스 페이지와 이메일 상세 안내에 첨부된 「공식 페이지」 링크는 이전에 주최 측 웹사이트의 회장 인사말 페이지를 가리키고 있어, 레이스 정보 페이지가 아니었습니다. 주최 측 공식 웹사이트와 대조하여 확인한 뒤 「레이스 상세」 페이지(www.hkmarathon.com/zh-hant/race-information)로 정정했습니다. 해당 페이지에는 대회 날짜, 정원, 참가비와 신청 날짜 등 공식 정보가 실려 있으며, 이 사이트의 해당 레이스 관련 항목도 그 페이지에 맞춰 다시 확인했습니다."]
+);
+SERVER_SUBS.ja.unshift(
+  ["<h3>只用官方來源</h3><p>本站顯示的日期、地點、費用、截止日期與報名方法，均取材自主辦單位的官方頁面。已經核實的欄位，賽事卡會標明最後核實日期；尚未核實的標明「待核實」，官方未公布的標明「官方未公布」——未核實的資料，不會當作已核實般展示。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p>", "<h3>公式ソースのみ使用</h3><p>本サイトに表示する日付、会場、費用、締切日と申込方法は、すべて主催者の公式ページから取得しています。確認済みの項目はレースカードに最終確認日が表示され、未確認の項目は「確認中」、主催者がまだ発表していない項目は「未発表」と表示します — 未確認の情報を確認済みのように表示することはありません。レースカードの詳細を開くと、下部に情報源が表示され、公式サイトのリンクが付いているレースは、ご自身でタップして確認できます。</p>"],
+  ["2026 年 12 月 18 日 — 渣打香港馬拉松 2027：官方連結更正", "2026年12月18日 — スタンダードチャータード香港マラソン 2027：公式リンク訂正"],
+  ["本站賽事頁與電郵詳情包所附的「官方頁面」連結，早前指向大會網站的主席獻辭頁，並非賽事資料頁。我們已對照大會官方網站核實，更正為「賽事詳情」頁（www.hkmarathon.com/zh-hant/race-information）；該頁載有比賽日期、名額、報名費與報名日期等官方資料，本站此賽事的相關欄位亦已按該頁重新核對。", "本サイトのレースページとメール詳細パックに添付された「公式ページ」リンクは、以前は主催者ウェブサイトの会長メッセージのページを指しており、レース情報ページではありませんでした。主催者の公式ウェブサイトと照合して確認し、「レース詳細」ページ（www.hkmarathon.com/zh-hant/race-information）に訂正しました。そのページには開催日、定員、参加費、申込日などの公式情報が掲載されており、本サイトのこのレースに関する項目もそのページに合わせて再確認しました。"]
+);
