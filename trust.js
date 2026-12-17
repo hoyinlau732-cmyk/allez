@@ -65,6 +65,10 @@ ${SHELL.sitebar('', lang)}
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 莫干山 by UTMB：官方連結及名稱更正</div>
+        <div class="meta" style="white-space:normal">莫干山 by UTMB（浙江德清）早前連結至另一場賽事（Zugspitz）的頁面，英文名稱亦誤加了重音符號，容易與西班牙加那利群島的 Mogán 混淆。我們已更正為賽事官方網站（mogan.utmb.world），名稱改用官方寫法「Mogan by UTMB」，並補上比賽地點（浙江德清 · 莫干山）。賽事地區一直正確列為中國。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 17 日 — IRONMAN 70.3 蘇碧灣：比賽日期更正</div>
         <div class="meta" style="white-space:normal">IRONMAN 70.3 蘇碧灣早前列出 2027 年 4 月 4 日為比賽日期。按 IRONMAN 官方賽事頁，2027 年屆別的日期尚未公布（上一屆為 2026 年 6 月 7 日），我們已撤下該日期，改為待官方公布；同日的 5150 蘇碧灣三鐵則已核實為 2027 年 4 月 4 日舉行，現正接受報名。</div></div>
       </div></div>
@@ -284,6 +288,8 @@ ${SHELL.sitebar('', lang)}
   return html;
 }
 const TRUST_EN_SUBS = [
+  ['2026 年 12 月 17 日 — 莫干山 by UTMB：官方連結及名稱更正', '17 December 2026 — Mogan by UTMB: official link and name corrected'],
+  ['莫干山 by UTMB（浙江德清）早前連結至另一場賽事（Zugspitz）的頁面，英文名稱亦誤加了重音符號，容易與西班牙加那利群島的 Mogán 混淆。我們已更正為賽事官方網站（mogan.utmb.world），名稱改用官方寫法「Mogan by UTMB」，並補上比賽地點（浙江德清 · 莫干山）。賽事地區一直正確列為中國。', 'Mogan by UTMB (Deqing, Zhejiang) previously linked to another race (Zugspitz), and its English name carried a wrong accent that invited confusion with Mogán in Gran Canaria, Spain. It now links to the official race site (mogan.utmb.world), the name uses the official spelling “Mogan by UTMB”, and the venue (Moganshan, Deqing, Zhejiang) has been added. The region was, and remains, correctly listed as China.'],
   ['2026 年 12 月 17 日 — IRONMAN 70.3 蘇碧灣：比賽日期更正', '17 December 2026 — IRONMAN 70.3 Subic Bay: race date corrected'],
   ['IRONMAN 70.3 蘇碧灣早前列出 2027 年 4 月 4 日為比賽日期。按 IRONMAN 官方賽事頁，2027 年屆別的日期尚未公布（上一屆為 2026 年 6 月 7 日），我們已撤下該日期，改為待官方公布；同日的 5150 蘇碧灣三鐵則已核實為 2027 年 4 月 4 日舉行，現正接受報名。', 'IRONMAN 70.3 Subic Bay previously listed 4 April 2027 as its race date. The official IRONMAN race page shows the 2027 edition date as not yet announced (the last edition was 7 June 2026), so we have withdrawn that date pending the official announcement. The 5150 Subic Bay triathlon on the same weekend is confirmed for 4 April 2027 and is open for entry.'],
   ['2026 年 12 月 17 日 — IRONMAN Oceanside、Vilamoura、吉朗及佬沃站：官方連結、狀態及費用更正', '17 December 2026 — IRONMAN Oceanside, Vilamoura, Geelong and Laoag: official links, status and fees corrected'],

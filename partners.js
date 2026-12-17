@@ -51,13 +51,13 @@ ${SHELL.sitebar('', lang)}
     <div class="sec-head"><span class="sec-no fd">✦</span><h1>主辦方合作</h1><span class="line"></span></div>
     <p style="font-size:19px;font-weight:900;line-height:1.45">與 ALLEZ 合作 — 把比賽帶到合適的跑手面前。</p>
     <div class="howgrid">
-      <div class="howcard"><h3>精準參賽者</h3><p>按年齡、資格、PB 與預算配對，不亂推。</p></div>
+      <div class="howcard"><h3>個人化推介</h3><p>跑手可按年齡、資格、PB 與預算建立個人檔案，系統按檔案推介合適賽事。</p></div>
       <div class="howcard"><h3>截止倒數與重點曝光</h3><p>比賽會出現在日曆、截止倒數與個人篩選，不用逐個渠道宣傳。</p></div>
-      <div class="howcard"><h3>真人參賽後感</h3><p>跑手賽後在賽事頁留下後感，口碑逐屆累積。</p></div>
+      <div class="howcard"><h3>參賽後感</h3><p>每場賽事頁都設有後感欄，跑手可於賽後留下感想；後感現正累積中，逐屆建立口碑。</p></div>
       <div class="howcard"><h3>合作查詢，一個聯絡點</h3><p>合作安排與宣傳配合，經一個聯絡點對接；參賽者的報名、付款與行程，仍由主辦方與持牌旅行社直接處理。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
-      <p style="font-size:15px"><strong>我們今天實際提供的：</strong>經核實的賽事上架（連同最後核實日期）、報名截止倒數、按資格與 PB 的個人配對推介、標準版網上報名表格（試行中），以及賽後參賽者後感累積。我們不承諾預留名額。</p>
+      <p style="font-size:15px"><strong>我們今天實際提供的：</strong>經核實的賽事上架（連同最後核實日期）、報名截止倒數、按資格與 PB 的個人配對推介、標準版網上報名表格（試行中），以及賽事頁的參賽後感欄（後感現正累積中）。我們不承諾預留名額。</p>
       <p style="font-size:15px;margin-top:10px"><strong>海外賽事套票：</strong>參賽名額 ＋ 酒店與行程，由持牌旅行社 Holication Travel Service Limited（牌照 354708）提供及售賣；賽前訓練班由訓練合作伙伴 Sportiverse 提供。</p>
       <p style="font-size:13.5px;color:var(--dim);margin-top:10px">適合哪些主辦方：海外賽事想吸引香港跑手 ・ 本地賽事想填滿冷門組別 ・ 新賽事想要第一批口碑。</p>
       <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
@@ -106,16 +106,16 @@ const PARTNERS_EN_SUBS = [
   ['<h1>主辦方合作</h1>', '<h1>Organiser partnerships</h1>'],
   ['全世界比賽日曆。', 'A race calendar for the world.'],
   ['與 ALLEZ 合作 — 把比賽帶到合適的跑手面前。', 'Partner with ALLEZ — put your race in front of the right runners.'],
-  ['精準參賽者', 'The right participants'],
-  ['按年齡、資格、PB 與預算配對，不亂推。', 'Matched by age, eligibility, PB and budget — never pushed at random.'],
+  ['個人化推介', 'Personalised recommendations'],
+  ['跑手可按年齡、資格、PB 與預算建立個人檔案，系統按檔案推介合適賽事。', 'Runners can build a profile by age, eligibility, PB and budget; the site recommends suitable races from that profile.'],
   ['截止倒數與重點曝光', 'Deadline countdowns and featured placement'],
   ['比賽會出現在日曆、截止倒數與個人篩選，不用逐個渠道宣傳。', 'Your race appears in the calendar, the deadline countdown and personalised picks — no need to promote channel by channel.'],
-  ['真人參賽後感', 'Real runner reviews'],
-  ['跑手賽後在賽事頁留下後感，口碑逐屆累積。', 'Runners leave reviews on the race page after the event; word of mouth builds edition by edition.'],
+  ['參賽後感', 'Runner reviews'],
+  ['每場賽事頁都設有後感欄，跑手可於賽後留下感想；後感現正累積中，逐屆建立口碑。', 'Every race page has a review section where runners can share their experience after the race; reviews are being collected now, building word of mouth edition by edition.'],
   ['合作查詢，一個聯絡點', 'One contact point for partnership enquiries'],
   ['合作安排與宣傳配合，經一個聯絡點對接；參賽者的報名、付款與行程，仍由主辦方與持牌旅行社直接處理。', 'Partnership arrangements and promotion run through a single contact point; entries, payments and travel remain handled directly by the organiser and the licensed travel agency.'],
   ['我們今天實際提供的：', 'What we actually provide today:'],
-  ['經核實的賽事上架（連同最後核實日期）、報名截止倒數、按資格與 PB 的個人配對推介、標準版網上報名表格（試行中），以及賽後參賽者後感累積。我們不承諾預留名額。', 'Verified race listings (with the last-checked date), entry-deadline countdowns, personalised recommendations matched on eligibility and PB, a standard online entry form (in trial), and post-race runner reviews that accumulate over time. We do not promise reserved places.'],
+  ['經核實的賽事上架（連同最後核實日期）、報名截止倒數、按資格與 PB 的個人配對推介、標準版網上報名表格（試行中），以及賽事頁的參賽後感欄（後感現正累積中）。我們不承諾預留名額。', 'Verified race listings (with the last-checked date), entry-deadline countdowns, personalised recommendations matched on eligibility and PB, a standard online entry form (in trial), and a review section on every race page (reviews are being collected now). We do not promise reserved places.'],
   ['海外賽事套票：', 'Overseas race packages:'],
   ['參賽名額 ＋ 酒店與行程，由持牌旅行社 Holication Travel Service Limited（牌照 354708）提供及售賣；賽前訓練班由訓練合作伙伴 Sportiverse 提供。', 'Entry places plus hotels and itineraries, provided and sold by the licensed travel agency Holication Travel Service Limited (licence 354708); pre-race training classes are provided by our training partner Sportiverse.'],
   ['適合哪些主辦方：海外賽事想吸引香港跑手 ・ 本地賽事想填滿冷門組別 ・ 新賽事想要第一批口碑。', 'Who this suits: overseas races that want Hong Kong runners · local races filling less popular categories · new races building their first word of mouth.'],
