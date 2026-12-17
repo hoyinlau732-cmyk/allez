@@ -65,6 +65,14 @@ ${SHELL.sitebar('', lang)}
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 華倫西亞馬拉松：抽籤截止時間更正（補記）</div>
+        <div class="meta" style="white-space:normal">華倫西亞馬拉松的抽籤截止時間，早前標示為 12 月 21 日 17:00（西班牙本土時間）。我們於 12 月 17 日對照主辦單位官方抽籤頁面三度核實，正確時間為 12 月 21 日 10:59（西班牙本土時間；香港時間 17:59），賽事頁已於當日更正並顯示正確時間，惟當時未有同步記入本頁，現補記於此。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — Run With Love 明愛之友慈善跑：費用標示統一</div>
+        <div class="meta" style="white-space:normal">此賽事的官方費用為個人組每人 HK$380（早鳥優惠 HK$350）。我們的賽事列表及詳情一直按官方原文顯示 HK$380，但配對與新手頁面的簡短標示誤以早鳥價作「HK$350 起」，兩個數字並存造成混淆。我們已修正簡短標示的計算方式，各頁面一律以正價 HK$380 標示，早鳥優惠只在詳細費用說明中按官方原文保留。主辦單位官方頁面現時仍列出早鳥優惠，未有公布完結日期；如官方公布完結，我們會即時更新。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 18 日 — 莫干山 by UTMB：截止日期統一</div>
         <div class="meta" style="white-space:normal">莫干山 by UTMB 的賽事頁早前同時列出兩個截止日期：抽籤截止 2026 年 12 月 20 日，以及另一個 2027 年 3 月 15 日。3 月 15 日是抽籤後的補錄時段完結日，並非另一個報名截止；我們已移除該欄位，賽事頁只顯示抽籤截止一個日期，補錄安排保留在報名方法說明內。報名指南中「先到先得」的舊寫法亦已按抽籤制更正。</div></div>
       </div></div>
@@ -324,6 +332,10 @@ ${SHELL.sitebar('', lang)}
   return html;
 }
 const TRUST_EN_SUBS = [
+  ['2026 年 12 月 18 日 — 華倫西亞馬拉松：抽籤截止時間更正（補記）', '18 December 2026 — Valencia Marathon: ballot closing time corrected (logged late)'],
+  ['華倫西亞馬拉松的抽籤截止時間，早前標示為 12 月 21 日 17:00（西班牙本土時間）。我們於 12 月 17 日對照主辦單位官方抽籤頁面三度核實，正確時間為 12 月 21 日 10:59（西班牙本土時間；香港時間 17:59），賽事頁已於當日更正並顯示正確時間，惟當時未有同步記入本頁，現補記於此。', 'The Valencia Marathon ballot closing time was previously shown as 21 December, 17:00 (peninsular Spanish time). On 17 December we checked the organiser\'s official ballot page three times: the correct closing time is 21 December, 10:59 peninsular Spanish time (17:59 Hong Kong time). The race page was corrected that day and has shown the right time since, but the correction was not logged on this page at the time — it is recorded now.'],
+  ['2026 年 12 月 18 日 — Run With Love 明愛之友慈善跑：費用標示統一', '18 December 2026 — Run With Love (Friends of Caritas Charity Run): fee display unified'],
+  ['此賽事的官方費用為個人組每人 HK$380（早鳥優惠 HK$350）。我們的賽事列表及詳情一直按官方原文顯示 HK$380，但配對與新手頁面的簡短標示誤以早鳥價作「HK$350 起」，兩個數字並存造成混淆。我們已修正簡短標示的計算方式，各頁面一律以正價 HK$380 標示，早鳥優惠只在詳細費用說明中按官方原文保留。主辦單位官方頁面現時仍列出早鳥優惠，未有公布完結日期；如官方公布完結，我們會即時更新。', 'The official entry fee for this race is HK$380 per person for individual entries (early bird HK$350). Our race list and detail pages always showed HK$380, as the official text states, but the short fee labels in the match tool and beginner pages wrongly used the early-bird figure (\'from HK$350\'), so two different prices appeared side by side. The short-label calculation has been fixed: every page now shows the regular HK$380, and the early-bird price remains only in the full fee note, worded as the organiser publishes it. The organiser\'s official page still lists the early-bird price with no end date announced; if an end date is published, we will update immediately.'],
   ['2026 年 12 月 18 日 — 莫干山 by UTMB：截止日期統一', '18 December 2026 — Mogan by UTMB: one single closing date'],
   ['莫干山 by UTMB 的賽事頁早前同時列出兩個截止日期：抽籤截止 2026 年 12 月 20 日，以及另一個 2027 年 3 月 15 日。3 月 15 日是抽籤後的補錄時段完結日，並非另一個報名截止；我們已移除該欄位，賽事頁只顯示抽籤截止一個日期，補錄安排保留在報名方法說明內。報名指南中「先到先得」的舊寫法亦已按抽籤制更正。', 'The Mogan by UTMB race page previously showed two closing dates side by side: the ballot close on 20 December 2026 and another date, 15 March 2027. The March date is the end of the post-ballot supplementary entry window, not a second entry deadline; the field has been removed, so the page shows the single ballot closing date, with the supplementary window still described in the entry method. A leftover “first come, first served” line in the entry guide has also been corrected to the ballot system.'],
   ['2026 年 12 月 18 日 — 臺北馬拉松 2026：報名方式分類更正', '18 December 2026 — Taipei Marathon 2026: entry method reclassified'],

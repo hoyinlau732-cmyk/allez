@@ -2329,8 +2329,23 @@ function monthNumsOf(s) {
 }
 function feeHkdOf(r) {
   const f = String(r.feeNote || '');
-  const hk = [...f.matchAll(/HK\$\s?([0-9,]+(?:\.[0-9]+)?)/g)].map(x => Number(x[1].replace(/,/g, ''))).filter(n => n > 0);
+  // Same early-bird rule as the client feeHkd (wave 9): an amount
+  // inside an early-bird parenthesis ("HK$380（早鳥優惠 HK$350）") is
+  // a discounted variant of the headline price, never the figure the
+  // budget gate or the match payload quotes while a regular price
+  // exists. Keep the two implementations in step.
+  const ebSpans = [];
+  const spanRe = /[（(][^（）()]*[）)]/g; let sm;
+  while ((sm = spanRe.exec(f))) { if (/早鳥|早割|early bird/i.test(sm[0])) ebSpans.push([sm.index, sm.index + sm[0].length]); }
+  const inEb = idx => ebSpans.some(s => idx >= s[0] && idx < s[1]);
+  const hk = [], eb = [];
+  for (const x of f.matchAll(/HK\$\s?([0-9,]+(?:\.[0-9]+)?)/g)) {
+    const n = Number(x[1].replace(/,/g, ''));
+    if (!(n > 0)) continue;
+    (inEb(x.index) ? eb : hk).push(n);
+  }
   if (hk.length) return Math.min(...hk);
+  if (eb.length) return Math.min(...eb);
   const fx = fxEstimate(r);
   const m = fx.match(/HK\$([0-9,]+)/);
   return m ? Number(m[1].replace(/,/g, '')) : null;
@@ -2910,7 +2925,10 @@ const server = http.createServer(async (req, res) => {
       const nextDay = d => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + 1); return x.toISOString().slice(0, 10); };
       const evs = [];
       const season = subRec ? true : String(url.searchParams.get('season') || '') === '1';
-      const todayIso = new Date().toISOString().slice(0, 10);
+      // Hong Kong date, not the host's UTC date (wave 9): Render runs
+      // on UTC, so a UTC "today" lagged the reader's date by a day in
+      // the morning hours and past/future stage filtering skewed.
+      const todayIso = hkTodayStr();
       const pushEv = (r, suffix, date, label, alarmText) => {
         const nm = r.nameZh || r.nameEn || '';
         const ev = ['BEGIN:VEVENT', 'UID:' + r.sourceKey + '-' + suffix + '@allez', 'DTSTAMP:' + stamp,

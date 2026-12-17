@@ -734,7 +734,19 @@ function fxLine(r) {
 function feeHkd(r) {
   var f = String((EN && r.feeNoteEn) ? r.feeNoteEn : (r.feeNote || ''));
   if (!f) return null;
-  var vals = [];
+  var vals = [], ebVals = [];
+  // A parenthesised early-bird variant of the headline price —
+  // "HK$380（早鳥優惠 HK$350）" — is the same product at a discount,
+  // not a cheaper entry point: it must never become the "from" price
+  // or the budget-gate figure while the regular price exists (wave 9:
+  // Run With Love showed 380 in the list but "HK$350 起" in match /
+  // beginner). Amounts inside an early-bird parenthesis are collected
+  // separately and used only when no regular amount exists at all.
+  // Tier ladders whose early price is NOT parenthesised (Reykjavik,
+  // Singapore) are untouched: their lead price stays the minimum.
+  var ebSpans = [];
+  (function () { var re = /[（(][^（）()]*[）)]/g, sm; while ((sm = re.exec(f))) { if (/早鳥|早割|early bird/i.test(sm[0])) ebSpans.push([sm.index, sm.index + sm[0].length]); } })();
+  function inEbSpan(idx) { for (var i = 0; i < ebSpans.length; i++) if (idx >= ebSpans[i][0] && idx < ebSpans[i][1]) return true; return false; }
   function grab(re, code) {
     var mm; re.lastIndex = 0;
     while ((mm = re.exec(f))) {
@@ -749,7 +761,7 @@ function feeHkd(r) {
       if (/[+＋][ ]?$/.test(before)) continue;
       if (/^[ ]?[（(、，；]?[ ]?(按金|訂金|行政費|服務費|手續費|平台費|service fee|admin fee)/i.test(after)) continue;
       if (/^[ ]off([ ]|,|$)/i.test(after)) continue;
-      vals.push(code === 'HKD' ? amt : amt * (FX[code] || 0));
+      (inEbSpan(mm.index) ? ebVals : vals).push(code === 'HKD' ? amt : amt * (FX[code] || 0));
     }
   }
   grab(/(?:HK[$]|港幣)[ ]?([0-9,]+(?:[.][0-9]+)?)/g, 'HKD');
@@ -774,7 +786,9 @@ function feeHkd(r) {
   if (r.region === 'china') grab(/([0-9,]+)[ ]?元/g, 'CNY');
   if (r.region === 'hong_kong') grab(/([0-9,]+)[ ]?元/g, 'HKD');
   vals = vals.filter(function (v) { return v > 0; });
-  return vals.length ? Math.min.apply(null, vals) : null;
+  if (vals.length) return Math.min.apply(null, vals);
+  ebVals = ebVals.filter(function (v) { return v > 0; });
+  return ebVals.length ? Math.min.apply(null, ebVals) : null;
 }
 function feeHkdOf(r) { if (r._feeHkd === undefined) r._feeHkd = feeHkd(r); return r._feeHkd; }
 function feeText(r) { return (JA && r.feeNoteJa) ? r.feeNoteJa : ((EN && r.feeNoteEn) ? r.feeNoteEn : (r.feeNote || '')); }
@@ -1149,8 +1163,8 @@ function dlChip(r) {
   if (p === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + fmtMDW(dlDate) + '</span>';
   if (d === 0) return '<span class="dlchip dl-warn">今日' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';
   if (d !== null && d <= 7) return '<span class="dlchip dl-warn">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + fmtMDW(dlDate) + dlT + '</span>';
-  var now = new Date(); var dl = new Date(dlDate + 'T12:00:00');
-  if (!isNaN(dl) && dl.getFullYear() === now.getFullYear() && dl.getMonth() === now.getMonth()) return '<span class="dlchip dl-amber">今個月' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';
+  var hpM = hkTodayParts(); var dl = new Date(dlDate + 'T12:00:00');
+  if (!isNaN(dl) && dl.getFullYear() === hpM[0] && dl.getMonth() === hpM[1] - 1) return '<span class="dlchip dl-amber">今個月' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';
   return '<span class="dlchip">' + dlLabel(r) + ' ' + fmtMDW(dlDate) + dlT + '</span>';
 }
 function subPick(key, f, label) {
@@ -2167,7 +2181,7 @@ function eligAgeAtRace(p, r) {
   var yr = r.startDate ? Number(String(r.startDate).slice(0, 4)) : 0;
   if (!yr) return 0;
   if (p.birthYear) return yr - p.birthYear;
-  if (p.age) return p.age + (yr - new Date().getFullYear());
+  if (p.age) return p.age + (yr - hkTodayParts()[0]);
   return 0;
 }
 function eligMark(st) {
@@ -2197,7 +2211,7 @@ function eligHtml(r) {
       var idx = sex === 'male' ? 1 : 2;
       var row = null, rowLabel = '';
       if (q.byBirthYear) {
-        var by = p.birthYear || (p.age ? (new Date().getFullYear() - p.age) : 0);
+        var by = p.birthYear || (p.age ? (hkTodayParts()[0] - p.age) : 0);
         if (!by) stdMiss = EN ? 'birth year' : '出生年份';
         else for (var bi = 0; bi < q.ages.length; bi++) {
           var bn = eligNums(q.ages[bi][0]);
@@ -2777,7 +2791,7 @@ function shareWhatsApp(key) {
    and generation is fully client-side — nothing is uploaded. Colours and
    the wordmark follow the OG-card language in server.js (ogSvg). */
 function scPad2(n) { return (n < 10 ? '0' : '') + n; }
-function scToday() { var n = new Date(); return n.getFullYear() + '-' + scPad2(n.getMonth() + 1) + '-' + scPad2(n.getDate()); }
+function scToday() { var hp = hkTodayParts(); return hp[0] + '-' + scPad2(hp[1]) + '-' + scPad2(hp[2]); }
 function scFit(ctx, text, maxW, px, weight) {
   var s = px;
   ctx.font = weight + ' ' + s + 'px sans-serif';
@@ -4444,16 +4458,36 @@ function renderCountdown() {
   if (hubEl) { var pk = hubPersonalKeys().concat(hubKeyKeys(hubPersonalKeys())); hubEl.innerHTML = closings.filter(function (r) { return pk.indexOf(r.sourceKey) < 0; }).slice(0, 6).map(cdRow).join(''); }
   bindCountdown();
 }
+/* The next date on this race a runner can still act on, WITH its
+   stage label (wave 9): the old keyRow picked its countdown by phase
+   alone — ballot races counted to entryDeadline (often null or the
+   wrong stage) and closed races counted to race day — then sorted
+   every meaning into one list, so the home module read as a jumble
+   of bare numbers (21, 2, 3, 23, 47…). The countdown now always
+   names its stage: 開報／抽籤截止／截止／繳費截止／公布結果， with
+   race day as the labelled fallback when every stage has passed. */
+function keyStage(r) {
+  var cands = [];
+  var od = entryOpenDateOf(r);
+  if (od) cands.push({ d: od, zh: '日後開報', zh0: '開報', en: 'days to opening', en0: 'Opening' });
+  if (r.ballotCloseDate) cands.push({ d: r.ballotCloseDate, zh: '日後抽籤截止', zh0: '抽籤截止', en: 'days to ballot close', en0: 'Ballot close' });
+  if (r.entryDeadline) cands.push({ d: r.entryDeadline, zh: (r.entryType === 'ballot' ? '日後抽籤截止' : '日後截止'), zh0: (r.entryType === 'ballot' ? '抽籤截止' : '截止'), en: (r.entryType === 'ballot' ? 'days to ballot close' : 'days left'), en0: (r.entryType === 'ballot' ? 'Ballot close' : 'Deadline') });
+  var w = entryWindow(r);
+  if (w) cands.push({ d: String(r.entryWindowClose).slice(0, 10), zh: '日後截止', zh0: '截止', en: 'days left', en0: 'Deadline' });
+  if (r.payDeadline) cands.push({ d: r.payDeadline, zh: '日後繳費截止', zh0: '繳費截止', en: 'days to payment deadline', en0: 'Payment deadline' });
+  if (r.ballotResultDate) cands.push({ d: r.ballotResultDate, zh: '日後公布結果', zh0: '公布結果', en: 'days to results', en0: 'Results' });
+  var best = null;
+  cands.forEach(function (c) { var n = daysToDate(c.d); if (n !== null && n >= 0 && (!best || c.d < best.d)) { c.n = n; best = c; } });
+  if (best) return best;
+  if (r.startDate) { var m = daysToDate(r.startDate); if (m !== null && m >= 0) return { d: r.startDate, n: m, zh: '日後比賽', zh0: '比賽', en: 'days to race day', en0: 'Race day' }; }
+  return null;
+}
 function keyRow(r) {
   var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
-  var p = entryPhase(r);
-  var n = null, unit = '', unit0 = '';
-  if (p === 'upcoming') { n = daysTo(entryOpenDateOf(r)); unit = '日後開報'; unit0 = '開報'; }
-  else if (p === 'closed') { n = daysToDate(r.startDate); unit = '日後比賽'; unit0 = '比賽'; }
-  else { n = daysTo(r.entryDeadline); unit = '日後截止'; unit0 = '截止'; }
+  var st = keyStage(r);
   var days = '';
-  if (n !== null && n === 0) days = '<div class="cd-days"><div class="n fd">今日</div><div class="u">' + unit0 + '</div></div>';
-  else if (n !== null && n > 0) days = '<div class="cd-days"><div class="n fd">' + n + '</div><div class="u">' + unit + '</div></div>';
+  if (st && st.n === 0) days = '<div class="cd-days"><div class="n fd">' + (EN ? 'Today' : '今日') + '</div><div class="u">' + (EN ? st.en0 : st.zh0) + '</div></div>';
+  else if (st) days = '<div class="cd-days"><div class="n fd">' + st.n + '</div><div class="u">' + (EN ? st.en : st.zh) + '</div></div>';
   return '<div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + esc(r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
     + '<div class="meta">' + esc(REGION_ZH[r.region] || r.region || '') + ' · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (verifiedShown(r) ? ' · 資料核實：' + esc(fmtDateYMD(verifiedShown(r))) : '') + '</div>'
@@ -4476,16 +4510,29 @@ function nextKeyDate(r) {
   if (ds.length) return ds[0];
   return r.startDate || '9999';
 }
-/* Overseas module order (18 Dec, Lau): live-package races first —
-   they are the races this audience can act on end-to-end — then by
-   next actionable date. No completeness gate here: this is an
-   editorial module and an unannounced next edition is still the
-   audience's target, shown with its honest stored status. */
+/* Overseas module order (18 Dec, Lau; tiered in wave 9): live-package
+   races lead — they are the races this audience can act on end-to-end.
+   Then races a runner can still act on (entries open, ballot open, or
+   opening soon) by next key date. Editions that can no longer be
+   entered — and unannounced ones — go last, also by next key date: a
+   closed race never sits above an actionable one outside the package
+   group. No completeness gate here: this is an editorial module and
+   an unannounced next edition is still the audience's target, shown
+   with its honest stored status. */
 function featuredOverseasList() {
   var list = FEATURED15.map(function (k) { return RACE_BY_KEY[k]; })
     .filter(function (r) { return r && r.region !== 'hong_kong' && !raceFinished(r); });
-  list.sort(function (a, b) { return String(nextKeyDate(a)).localeCompare(String(nextKeyDate(b))); });
-  return pkgFirst(list);
+  function tier(r) {
+    if (hasLivePackage(r)) return 0;
+    var p = entryPhase(r);
+    return (p === 'open' || p === 'ballot-open' || p === 'upcoming') ? 1 : 2;
+  }
+  list.sort(function (a, b) {
+    var t = tier(a) - tier(b);
+    if (t) return t;
+    return String(nextKeyDate(a)).localeCompare(String(nextKeyDate(b)));
+  });
+  return list;
 }
 function hubKeyKeys(excl) {
   return featuredOverseasList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 8).map(function (r) { return r.sourceKey; });
@@ -4962,7 +5009,7 @@ function saveAcctProfile() {
   var npb = (cur.pb && typeof cur.pb === 'object') ? Object.assign({}, cur.pb) : {};
   if (gender) npb.sex = gender;
   var byv = parseInt(document.getElementById('pf-birthyear').value || '', 10);
-  var yr = new Date().getFullYear();
+  var yr = hkTodayParts()[0];
   if (byv && byv >= 1900 && byv <= yr) {
     cur.birthYear = byv;
     cur.age = yr - byv;
@@ -5338,7 +5385,7 @@ function profileDerived(p) {
   p = p || {};
   var d = {};
   d.age = p.age || '';
-  if (!d.age && p.birthYear) { var a = new Date().getFullYear() - Number(p.birthYear); if (a > 0 && a < 120) d.age = a; }
+  if (!d.age && p.birthYear) { var a = hkTodayParts()[0] - Number(p.birthYear); if (a > 0 && a < 120) d.age = a; }
   d.region = p.region || '';
   if (!d.region && p.regions && p.regions.length) {
     var m = { hong_kong: 'hong_kong', japan: 'japan', taiwan: 'taiwan' };
@@ -6077,7 +6124,7 @@ function renderCalendar() {
     // the other sports until the visitor found the switcher — the
     // 全部 chip now leads the switcher and starts selected.
     CAL.key = 'all';
-    if (!calReadUrl()) { var now0 = new Date(); CAL.y = now0.getFullYear(); CAL.m = now0.getMonth(); }
+    if (!calReadUrl()) { var hp0 = hkTodayParts(); CAL.y = hp0[0]; CAL.m = hp0[1] - 1; }
     calSyncUrl();
     var sw = document.getElementById('cal-sports');
     sw.innerHTML = CAL_SPORTS.map(function (sp) { return '<button type="button" class="chip' + (sp.k === CAL.key ? ' on' : '') + '" data-calsport="' + sp.k + '">' + sp.label + '</button>'; }).join('');
@@ -6101,7 +6148,11 @@ function renderCalendar() {
   var first = new Date(CAL.y, CAL.m, 1);
   var startOffset = (first.getDay() + 6) % 7; // Monday start
   var daysInMonth = new Date(CAL.y, CAL.m + 1, 0).getDate();
-  var today = new Date(); today.setHours(0, 0, 0, 0);
+  // "Today" is the Hong Kong calendar date, never the viewer's local
+  // date: at 01:51 HKT a UTC-clock browser used to highlight the
+  // previous day while the home page (HKT-based) already showed the
+  // new one (wave 9). One site, one today.
+  var hpT = hkTodayParts(); var todayKey = hpT[0] + '-' + ('0' + hpT[1]).slice(-2) + '-' + ('0' + hpT[2]).slice(-2);
   function ds(y, m, d) { return y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2); }
   var byDay = {}, dlDay = {}, kdDay = {};
   function kdPush(dateStr, type, r) { if (!dateStr) return; var a = kdDay[dateStr] = kdDay[dateStr] || {}; (a[type] = a[type] || []).push(r); }
@@ -6121,7 +6172,7 @@ function renderCalendar() {
     var key = ds(CAL.y, CAL.m, d);
     var rs = byDay[key] || [];
     var dls = dlDay[key] || [];
-    var isToday = new Date(CAL.y, CAL.m, d).getTime() === today.getTime();
+    var isToday = key === todayKey;
     var chips = rs.slice(0, 2).map(function (r) {
       var st = list[r.sourceKey] && list[r.sourceKey].st;
       var cls = 'cal-chip' + (st === 'entered' ? ' ent' : (st === 'want' ? ' want' : '')) + (CAL.matchKeys[r.sourceKey] ? ' match' : '');
@@ -6813,12 +6864,7 @@ const EN_SUBS = [
    "return '<span class=\"dlchip dl-amber\">' + dlLabel(r) + ' this month · ' + fmtMDW(dlDate) + dlT + '</span>';"],
   ["return '<span class=\"dlchip\">' + dlLabel(r) + ' ' + fmtMDW(dlDate) + dlT + '</span>';",
    "return '<span class=\"dlchip\">' + dlLabel(r) + ' ' + fmtMDW(dlDate) + dlT + '</span>';"],
-  ["unit = '日後開報';", "unit = (n === 1 ? 'day to opening' : 'days to opening');"],
-  ["unit = '日後比賽';", "unit = (n === 1 ? 'day to race day' : 'days to race day');"],
-  ["unit = '日後截止';", "unit = (n === 1 ? 'day left' : 'days left');"],
-  ["unit0 = '開報';", "unit0 = 'opens';"],
-  ["unit0 = '比賽';", "unit0 = 'race day';"],
-  ["unit0 = '截止';", "unit0 = 'deadline';"],
+
   ["<div class=\"n fd\">今日</div>", "<div class=\"n fd\">Today</div>"],
   ["<div class=\"n fd\" style=\"color:var(--warn-text)\">今日</div>", "<div class=\"n fd\" style=\"color:var(--warn-text)\">Today</div>"],
   ["<div class=\"u\">截止</div>", "<div class=\"u\">deadline</div>"],
