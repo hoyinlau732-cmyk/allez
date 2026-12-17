@@ -50,7 +50,7 @@ ${SHELL.sitebar('', lang)}
   <section class="sec" id="sec-trust">
     <div class="sec-head"><span class="sec-no fd">✦</span><h1>我們如何核實資料</h1><span class="line"></span></div>
     <div class="howgrid">
-      <div class="howcard"><h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p></div>
+      <div class="howcard"><h3>只用官方來源</h3><p>本站顯示的日期、地點、費用、截止日期與報名方法，均取材自主辦單位的官方頁面。已經核實的欄位，賽事卡會標明最後核實日期；尚未核實的標明「待核實」，官方未公布的標明「官方未公布」——未核實的資料，不會當作已核實般展示。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p></div>
       <div class="howcard"><h3>每日檢查、逐場核對</h3><p>賽事資料每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或費用，我們會同步更正。</p></div>
       <div class="howcard"><h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。外幣費用會一併列出港幣估算，並標明是估算，不是官方數字。</p></div>
       <div class="howcard"><h3>排名只做連結</h3><p>名單與成績屬原作者及官方機構，本站只作整理及連結，點入即回原站。</p></div>
@@ -64,6 +64,10 @@ ${SHELL.sitebar('', lang)}
     <div class="sec-head"><span class="sec-no fd">✎</span><h2>更正記錄</h2><span class="line"></span></div>
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 渣打香港馬拉松 2027：官方連結更正</div>
+        <div class="meta" style="white-space:normal">本站賽事頁與電郵詳情包所附的「官方頁面」連結，早前指向大會網站的主席獻辭頁，並非賽事資料頁。我們已對照大會官方網站核實，更正為「賽事詳情」頁（www.hkmarathon.com/zh-hant/race-information）；該頁載有比賽日期、名額、報名費與報名日期等官方資料，本站此賽事的相關欄位亦已按該頁重新核對。</div></div>
+      </div></div>
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 18 日 — 華倫西亞馬拉松：抽籤截止時間更正（補記）</div>
         <div class="meta" style="white-space:normal">華倫西亞馬拉松的抽籤截止時間，早前標示為 12 月 21 日 17:00（西班牙本土時間）。我們於 12 月 17 日對照主辦單位官方抽籤頁面三度核實，正確時間為 12 月 21 日 10:59（西班牙本土時間；香港時間 17:59），賽事頁已於當日更正並顯示正確時間，惟當時未有同步記入本頁，現補記於此。</div></div>
@@ -332,6 +336,8 @@ ${SHELL.sitebar('', lang)}
   return html;
 }
 const TRUST_EN_SUBS = [
+  ['2026 年 12 月 18 日 — 渣打香港馬拉松 2027：官方連結更正', '18 December 2026 — Standard Chartered Hong Kong Marathon 2027: official link corrected'],
+  ['本站賽事頁與電郵詳情包所附的「官方頁面」連結，早前指向大會網站的主席獻辭頁，並非賽事資料頁。我們已對照大會官方網站核實，更正為「賽事詳情」頁（www.hkmarathon.com/zh-hant/race-information）；該頁載有比賽日期、名額、報名費與報名日期等官方資料，本站此賽事的相關欄位亦已按該頁重新核對。', 'The "official page" link on this race\'s page and in its email entry pack previously pointed to the chairman\'s message page on the organiser\'s website, not to a race information page. We checked the organiser\'s official site and corrected the link to the Race Details page (www.hkmarathon.com/zh-hant/race-information), which carries the official race date, quotas, entry fees and entry dates; the fields we show for this race have been re-checked against that page.'],
   ['2026 年 12 月 18 日 — 華倫西亞馬拉松：抽籤截止時間更正（補記）', '18 December 2026 — Valencia Marathon: ballot closing time corrected (logged late)'],
   ['華倫西亞馬拉松的抽籤截止時間，早前標示為 12 月 21 日 17:00（西班牙本土時間）。我們於 12 月 17 日對照主辦單位官方抽籤頁面三度核實，正確時間為 12 月 21 日 10:59（西班牙本土時間；香港時間 17:59），賽事頁已於當日更正並顯示正確時間，惟當時未有同步記入本頁，現補記於此。', 'The Valencia Marathon ballot closing time was previously shown as 21 December, 17:00 (peninsular Spanish time). On 17 December we checked the organiser\'s official ballot page three times: the correct closing time is 21 December, 10:59 peninsular Spanish time (17:59 Hong Kong time). The race page was corrected that day and has shown the right time since, but the correction was not logged on this page at the time — it is recorded now.'],
   ['2026 年 12 月 18 日 — Run With Love 明愛之友慈善跑：費用標示統一', '18 December 2026 — Run With Love (Friends of Caritas Charity Run): fee display unified'],
@@ -375,8 +381,8 @@ const TRUST_EN_SUBS = [
   ['<a href="/races">賽事日曆</a>', '<a href="/races">Race calendar</a>'],
   ['<a href="/rankings">達標計數機</a>', '<a href="/rankings">Standards Calculator</a>'],
   ['<h1>我們如何核實資料</h1>', '<h1>How we verify our data</h1>'],
-  ['<h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p>',
-   '<h3>Official sources only</h3><p>Every race\'s date, venue, fees, entry deadline and entry method come from the organiser\'s official pages. Open a race card\'s details and the data source is listed at the bottom; where an official-site link is attached, you can tap through and check it yourself.</p>'],
+  ['<h3>只用官方來源</h3><p>本站顯示的日期、地點、費用、截止日期與報名方法，均取材自主辦單位的官方頁面。已經核實的欄位，賽事卡會標明最後核實日期；尚未核實的標明「待核實」，官方未公布的標明「官方未公布」——未核實的資料，不會當作已核實般展示。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p>',
+   '<h3>Official sources only</h3><p>Every date, venue, fee, entry deadline and entry method shown on this site is taken from the organiser\'s official pages. A field we have verified carries its last-verified date on the race card; a field not yet verified is marked "Verification pending", and one the organiser has not announced is marked "Not yet announced" — unverified information is never presented as if it were verified. Open a race card\'s details and the data source is listed at the bottom; where an official-site link is attached, you can tap through and check it yourself.</p>'],
   ['<h3>每日檢查、逐場核對</h3><p>賽事資料每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或費用，我們會同步更正。</p>',
    '<h3>Checked daily, race by race</h3><p>Race listings are checked twice a day; each check works through a batch of races in the order Hong Kong runners need them, re-verifying them one by one, with manual spot checks on top — not every race is re-verified every day. Races that have been verified show their last-verified date on the card, and the rest are added as the checks proceed. If an organiser changes a date or a fee, we update ours to match.</p>'],
   ['<h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。外幣費用會一併列出港幣估算，並標明是估算，不是官方數字。</p>',

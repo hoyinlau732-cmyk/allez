@@ -241,6 +241,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cert { margin-top: 8px; font-size: var(--fs-1); line-height: 1.65; color: var(--dim); }
   .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
   .guide { display: none; background: var(--surface-alt); border-radius: 10px; padding: 13px 15px; font-size: 13.5px; margin-top: 12px; }
+  .guide .guide-gen { font-size: 12px; font-weight: 700; letter-spacing: .05em; color: var(--dim); margin-bottom: 6px; }
   .guide ol { margin-left: 18px; }
   .guide li { margin-bottom: 5px; }
   .askbox { display: none; margin-top: 12px; }
@@ -1290,7 +1291,13 @@ function card(r) {
   }
   var guide = '';
   var gSteps = (typeof EN !== 'undefined' && EN && r.guideStepsEn && r.guideStepsEn.length) ? r.guideStepsEn : r.guideSteps;
-  if (gSteps && gSteps.length) guide = '<ol>' + gSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+  // A guide whose text is the shared generic template (the server flags
+  // it guideGeneric / guideGenericEn — same text carried by many races)
+  // is labelled as a general guide, never dressed up as reporting
+  // researched for this specific race. Race-specific guides (flag off)
+  // carry no label.
+  var gGeneric = (typeof EN !== 'undefined' && EN && r.guideStepsEn && r.guideStepsEn.length) ? r.guideGenericEn : r.guideGeneric;
+  if (gSteps && gSteps.length) guide = (gGeneric ? '<p class="guide-gen">' + (EN ? 'General guide' : '通用指南') + '</p>' : '') + '<ol>' + gSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
   else guide = '<p>請去官方頁面看報名詳情。</p>';
   if (r.sourceUrl) guide += '<p style="margin-top:8px"><a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方頁面 ↗</a></p>';
   var key = esc(r.sourceKey);
@@ -6134,10 +6141,24 @@ function renderCalendar() {
     document.getElementById('cal-next').onclick = function () { CAL.m++; if (CAL.m > 11) { CAL.m = 0; CAL.y++; } calSyncUrl(); renderCalendar(); };
     var inv = document.getElementById('cal-invite');
     if (prof && (prof.sport || prof.level || prof.goal || prof.budget)) {
-      inv.innerHTML = '按你的個人檔案，高亮的是適合你的賽事。<a href="/match" style="color:var(--accent);font-weight:700">改檔案 →</a>';
-      post('/api/match', profilePayload(prof)).then(function (d) {
-        if (d && d.races) { d.races.forEach(function (k) { CAL.matchKeys[k] = 1; }); CAL.matchLoaded = true; renderCalendar(); }
-      }).catch(function () {});
+      // Opt-in only (2026-12-18): opening the calendar used to POST the
+      // visitor's profile to /api/match automatically, with no notice at
+      // the moment it happened. Nothing is sent now until the visitor
+      // presses the button, and the line beside it says exactly what
+      // pressing it does before anything leaves the browser.
+      inv.innerHTML = '<button type="button" class="btn btn-ink" id="cal-match-btn" style="padding:7px 14px;font-size:13.5px">' + (EN ? 'Show races that fit me' : '顯示適合我的賽事') + '</button>'
+        + '<span style="margin-left:10px">' + (EN ? 'Pressing this sends your profile answers to the matching service, which highlights the races that fit you on this calendar.' : '按下後，你的個人檔案答案會傳送至配對服務，在日曆標示適合你的賽事。') + '</span>';
+      document.getElementById('cal-match-btn').onclick = function () {
+        track('calendar_match_click');
+        this.disabled = true;
+        post('/api/match', profilePayload(prof)).then(function (d) {
+          if (d && d.races) { d.races.forEach(function (k) { CAL.matchKeys[k] = 1; }); CAL.matchLoaded = true; }
+          inv.innerHTML = (EN ? 'Highlighted races are the ones that fit your profile. ' : '按你的個人檔案，高亮的是適合你的賽事。') + '<a href="/match" style="color:var(--accent);font-weight:700">' + (EN ? 'Edit profile →' : '改檔案 →') + '</a>';
+          renderCalendar();
+        }).catch(function () {
+          inv.innerHTML = EN ? 'That did not load — reload the page and try again.' : '載入失敗，請重新整理頁面再試。';
+        });
+      };
     } else {
       inv.innerHTML = '填寫 3 項個人資料，適合你的賽事會在日曆亮起。<a href="/match" style="color:var(--accent);font-weight:700">去填 →</a>';
     }

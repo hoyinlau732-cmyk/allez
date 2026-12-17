@@ -54,6 +54,33 @@ const RACES = DATA.races || [];
     }
   }
 })();
+// Guide-template flags (2026-12-18): most guideSteps are one of a
+// handful of shared generic templates carried verbatim by dozens of
+// races (measured: the guide texts fall into singleton sets — written
+// for one race — and shared sets of 53–89 races; nothing in between).
+// A guide whose exact text is carried by more than one race is a
+// template, so the detail payload flags it guideGeneric /
+// guideGenericEn and the client labels it 通用指南 / "General guide"
+// instead of presenting it as race-specific reporting. Computed here
+// at boot from the data itself — no hand-maintained list to drift,
+// and races.json on disk is untouched.
+(function flagGenericGuides() {
+  const count = (field) => {
+    const m = new Map();
+    for (const r of RACES) {
+      if (Array.isArray(r[field]) && r[field].length) {
+        const k = JSON.stringify(r[field]);
+        m.set(k, (m.get(k) || 0) + 1);
+      }
+    }
+    return m;
+  };
+  const zh = count('guideSteps'), en = count('guideStepsEn');
+  for (const r of RACES) {
+    if (Array.isArray(r.guideSteps) && r.guideSteps.length) r.guideGeneric = (zh.get(JSON.stringify(r.guideSteps)) || 0) > 1;
+    if (Array.isArray(r.guideStepsEn) && r.guideStepsEn.length) r.guideGenericEn = (en.get(JSON.stringify(r.guideStepsEn)) || 0) > 1;
+  }
+})();
 const RANKINGS = JSON.parse(fs.readFileSync(path.join(__dirname, 'rankings.json'), 'utf8'));
 const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 
@@ -95,7 +122,7 @@ const RACE_JSON_BY_KEY = new Map(PUBLIC_RACES.map(r => { const s = JSON.stringif
 // agents are read or stored). Persisted to stats.json in the store dir
 // (DATA_DIR when set — see above — so counters survive redeploys).
 const STATS_FILE = storeFile('stats.json');
-const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'door_overseas', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'share_whatsapp', 'share_card', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe', 'member_register', 'member_login', 'view_running_class', 'submit_running_class', 'calc_to_profile', 'submit_entry'];
+const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'door_overseas', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'share_whatsapp', 'share_card', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe', 'member_register', 'member_login', 'view_running_class', 'submit_running_class', 'calc_to_profile', 'submit_entry', 'calendar_match_click'];
 let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, outbound: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
@@ -776,7 +803,8 @@ function reminderEmail(signup, stageName, stageDate, daysLeft) {
     + '<p style="margin:16px 0 0;font-size:13px;color:#666">' + escHtml(short).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>') + '</p></div>';
   return { subject: en ? enSubject : zhSubject, text: text, html: html };
 }
-// One scheduler pass: for every stored signup, every stored stage date
+// One scheduler pass: for every stored signup, every stage — its date
+// recomputed from the current race record, see runReminderScheduler —
 // gets its "about a week before" email (offset 7) and its "day before"
 // email (offset 1). The week-before email fires when the stage is
 // exactly 7 Hong Kong days away — OR, as a catch-up, at the first pass
@@ -786,6 +814,20 @@ function reminderEmail(signup, stageName, stageDate, daysLeft) {
 // days-left figure, so it never claims to be a 7-day notice. At d === 1
 // only the day-before email fires (it supersedes the catch-up). A
 // failed send is NOT logged, so the next pass retries it.
+// Has this signup already been sent this stage at this offset, under
+// ANY date? Reminder sent-log keys embed the stage date, and a date
+// that moved after an earlier send would otherwise mint a fresh key
+// and mail the same notice twice. Reminder keys are the only ones in
+// the log shaped email|raceKey|stage|date|offset (the others carry
+// 'chg|' / 'rvi|' style prefixes), so the five-part shape is a safe
+// discriminator.
+function reminderAlreadySent(email, raceKey, stage, off) {
+  for (const k in mailSentStore.keys) {
+    const p = k.split('|');
+    if (p.length === 5 && p[0] === email && p[1] === raceKey && p[2] === stage && p[4] === String(off)) return true;
+  }
+  return false;
+}
 let reminderRunActive = false;
 async function runReminderScheduler() {
   if (reminderRunActive) return;
@@ -794,8 +836,24 @@ async function runReminderScheduler() {
   try {
     const today = hkTodayStr();
     for (const signup of remindersStore.signups) {
-      let stages = Array.isArray(signup.stages) ? signup.stages.slice() : [];
-      if (!stages.length && signup.entryDeadline) stages = [{ stage: 'deadline', date: signup.entryDeadline }];
+      // Stage dates are recomputed from the CURRENT race record at
+      // send time (2026-12-18): the dates stored on the signup are a
+      // snapshot from signup day, and race dates move — a deadline
+      // brought forward must remind against the new date, never the
+      // stale one. The stored snapshot survives only as a fallback
+      // for a race that has left the catalogue. A stage the current
+      // record no longer dates simply drops out: no reminder is sent
+      // against a date that no longer exists.
+      let stages;
+      const raceNow = byKey.get(signup.raceKey);
+      if (raceNow) {
+        const names = (Array.isArray(signup.stages) ? signup.stages : []).map(s => s && s.stage).filter(Boolean);
+        if (!names.length && signup.entryDeadline) names.push('deadline');
+        stages = reminderStagesFor({ stages: names }, raceNow) || [];
+      } else {
+        stages = Array.isArray(signup.stages) ? signup.stages.slice() : [];
+        if (!stages.length && signup.entryDeadline) stages = [{ stage: 'deadline', date: signup.entryDeadline }];
+      }
       for (const st of stages) {
         if (!st || !st.date) continue;
         const d = daysUntilDate(st.date, today);
@@ -804,6 +862,7 @@ async function runReminderScheduler() {
         for (const off of offsets) {
           const key = signup.email + '|' + signup.raceKey + '|' + st.stage + '|' + st.date + '|' + off;
           if (mailSentStore.keys[key]) continue;
+          if (reminderAlreadySent(signup.email, signup.raceKey, st.stage, off)) continue;
           const em = reminderEmail(signup, st.stage, st.date, d);
           const r = await mail.sendMail({ to: signup.email, subject: em.subject, text: em.text, html: em.html });
           if (r && r.ok) { mailSentStore.keys[key] = Date.now(); markMailSentDirty(); }
