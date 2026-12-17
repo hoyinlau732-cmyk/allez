@@ -2051,9 +2051,54 @@ async function handleChat(body) {
 // races that are actually open come first (by date), then upcoming,
 // then unverified, then closed — and the budget comparison is done
 // here, in numbers, not left for the model to guess from prose.
+// Budget extraction (wave 6, 17 Dec): the old version took the FIRST
+// number in the text, so "香港 10K 賽事喺 HK$500 以下？" parsed the
+// budget as 10 (from "10K") and the verdict layer then marked HK$350
+// races over-budget. Extraction now (1) erases distance / date / age /
+// counter tokens so their numbers can never be mistaken for money,
+// (2) prefers amounts tied to a budget marker (HK$, 預算, 以下/以內,
+// 元, budget/under), and (3) falls back to the largest remaining
+// plausible money amount (the profile form's budget field is usually
+// just a bare number), or null when nothing money-like remains.
 function budgetNumOf(s) {
-  const m = String(s || '').replace(/,/g, '').match(/\d+(?:\.\d+)?/);
-  return m ? Number(m[0]) : null;
+  const t = String(s || '').replace(/,/g, '')
+    .replace(/\d+(?:\.\d+)?\s*(?:km|公里|公尺|米)/gi, ' ')     // 10km / 10 公里 / 5000 米
+    .replace(/\d+(?:\.\d+)?\s*[kK](?![a-zA-Z0-9])/g, ' ')      // 10K / 21k
+    .replace(/\d{4}\s*年/g, ' ')                               // years: 2027 年
+    .replace(/\d{1,2}\s*月/g, ' ')                             // months: 3 月
+    .replace(/\d{1,2}\s*(?:日|號)/g, ' ')                      // days: 15 日 / 15 號
+    .replace(/\d{1,2}\s*歲/g, ' ')                             // ages: 28 歲
+    .replace(/\d+\s*(?:場|次|個|位|人)/g, ' ');                // counters: 2 場
+  const markerRes = [
+    /HK\$\s*(\d+(?:\.\d+)?)/i,
+    /(?:預算|budget)\s*(?:係|是|為|:|：|of|is)?\s*(?:HK)?\$?\s*(\d+(?:\.\d+)?)/i,
+    /(\d+(?:\.\d+)?)\s*(?:以下|以內|之内)/,
+    /(?:under|below|max(?:imum)?)\s*(?:HK)?\$?\s*(\d+(?:\.\d+)?)/i,
+    /(\d+(?:\.\d+)?)\s*(?:港幣|港元|元|蚊)/,
+    /\$\s*(\d+(?:\.\d+)?)/,
+  ];
+  for (const re of markerRes) { const m = t.match(re); if (m) return Number(m[1]); }
+  const rest = (t.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => n >= 30 && n <= 100000);
+  return rest.length ? Math.max(...rest) : null;
+}
+// Month-list parsing (wave 6, 17 Dec): the old version grabbed every
+// number in the text, so "2027 年 1 至 3 月" became {1, 3} and
+// February races were silently filtered out. Ranges (至/到/-) now
+// expand — wrapping across the year end (11 至 2 月 → {11,12,1,2}) —
+// while explicit lists (1月、3月) stay unexpanded.
+function monthNumsOf(s) {
+  const t = String(s || '').replace(/\d{4}\s*年/g, ' ');
+  const out = new Set();
+  const rest = t.replace(/(\d{1,2})\s*(?:至|到|[-–—~～])\s*(\d{1,2})/g, (m, a, b) => {
+    const A = Number(a), B = Number(b);
+    if (A >= 1 && A <= 12 && B >= 1 && B <= 12) {
+      let cur = A;
+      for (let i = 0; i < 12; i++) { out.add(cur); if (cur === B) break; cur = cur % 12 + 1; }
+    }
+    return ' ';
+  });
+  for (const m of rest.match(/\d{1,2}/g) || []) { const n = Number(m); if (n >= 1 && n <= 12) out.add(n); }
+  return [...out];
 }
 function feeHkdOf(r) {
   const f = String(r.feeNote || '');
@@ -2137,7 +2182,7 @@ async function handleMatch(body) {
   let cand = PUBLIC_RACES.filter(r => r.startDate && r.startDate >= hkToday());
   if (sport && sport !== 'any' && SPORT_ZH[sport]) cand = cand.filter(r => sportMatches(r, sport));
   if (region && region !== 'any' && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
-  const monthNums = (months.match(/\d{1,2}/g) || []).map(Number).filter(m => m >= 1 && m <= 12);
+  const monthNums = monthNumsOf(months);
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
   const budgetNum = budgetNumOf(budget);
   const verdicts = new Map(cand.map(r => [r.sourceKey, matchVerdict(r, { budgetNum, age: hasAge ? age : 0, gender, level })]));
@@ -2192,7 +2237,7 @@ async function handleRecommend(body) {
   let cand = PUBLIC_RACES.filter(r => r.startDate && r.startDate >= hkToday());
   if (sport && SPORT_ZH[sport]) cand = cand.filter(r => sportMatches(r, sport));
   if (region && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
-  const monthNums = (months.match(/\d{1,2}/g) || []).map(Number);
+  const monthNums = monthNumsOf(months);
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
   cand = prioritiseCandidates(cand);
   // Same home-region rule as /api/match: no explicit region (or Hong
