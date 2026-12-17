@@ -748,7 +748,7 @@ function build(name, lang) {
   const ck = name + ':' + lang;
   if (_cache[ck]) return _cache[ck];
   let out;
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + SEC_MINE + HUB_CD + HUB_KEY + hubFind(lang) + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang) + HUB_TOP100, lang) });
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + SEC_MINE + HUB_KEY + HUB_CD + hubFind(lang) + HUB_RACES + HUB_SCHKM + HUB_TILES + hubRegions(lang) + HUB_TOP100, lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });

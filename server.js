@@ -80,7 +80,7 @@ const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 // detail page / SCHKM hub fetches its one race from /api/race/<key>.
 // races.json itself is never modified here — only what is served.
 const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'nameJa', 'organiserJa', 'venueJa', 'feeNoteJa', 'entryMethodJa', 'eventsNoteJa', 'qualifyNoteJa', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'deadlineTimeHkt', 'openTime', 'openTz', 'openTzEn', 'openTimeHkt', 'ballotOpenTime', 'ballotOpenTz', 'ballotOpenTzEn', 'ballotOpenTimeHkt', 'ballotCloseTime', 'ballotCloseTz', 'ballotCloseTzEn', 'ballotCloseTimeHkt', 'ballotResultTime', 'ballotResultTz', 'ballotResultTzEn', 'ballotResultTimeHkt', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn'];
-function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; return o; }
+function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; o.hasPkg = hasLivePackageSrv(r); return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
 const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
 const RACES_ETAG = etagFor(RACES_JSON);
@@ -2256,7 +2256,12 @@ async function handleChat(body) {
   // its own context marks that race 可推介.
   const budgetNum = budgetNumOf(q);
   const verdictOf = r => matchVerdict(r, { budgetNum, age: 0, gender: '', level: '', profileText: q, requireComplete: true });
-  const ordered = picked.slice().sort((a, b) => (verdictOf(b).ok ? 1 : 0) - (verdictOf(a).ok ? 1 : 0));
+  // Package priority (18 Dec): inside the recommendable group, a race
+  // with a live package leads. The package key only ever compares two
+  // recommendable races, so it can never promote a 未推介 race — not
+  // even within the not-recommended tail.
+  const ordered = picked.slice().sort((a, b) => (verdictOf(b).ok ? 1 : 0) - (verdictOf(a).ok ? 1 : 0)
+    || ((verdictOf(a).ok && verdictOf(b).ok) ? (hasLivePackageSrv(b) ? 1 : 0) - (hasLivePackageSrv(a) ? 1 : 0) : 0));
   const context = ordered.map(r => {
     const v = verdictOf(r);
     return raceLine(r, false) + '\n' + matchCheckLine(r, budgetNum) + '\n' + (v.ok ? '系統核對・結論：可推介' : '系統核對・結論：未推介 — ' + v.reasons.join('；'));
@@ -2329,6 +2334,17 @@ function feeHkdOf(r) {
   const fx = fxEstimate(r);
   const m = fx.match(/HK\$([0-9,]+)/);
   return m ? Number(m[1].replace(/,/g, '')) : null;
+}
+// --- live packages (18 Dec, Lau) -----------------------------------
+// A race "has a package" when the catalogue carries a Holication
+// package for it that is not sold out — the same inventory the
+// /packages page lists as available. Package races lead the home
+// overseas module and, inside the recommendable group only, the
+// match/chat candidate order: a package can break a tie, it can
+// never lift a race over a verdict, a budget gate or the beginner
+// home-region filter.
+function hasLivePackageSrv(r) {
+  return !!(r && r.travelPackage && r.travelPackage.url && !r.travelPackage.soldOut);
 }
 // --- completeness gate (wave 8, item H) ---------------------------
 // A race earns recommendation surfaces (精選 / home featured /
@@ -2472,18 +2488,24 @@ async function handleMatch(body) {
   // inside each group), so a slice can never cut the very races the
   // page's own open list shows as enterable and in budget.
   cand = prioritiseCandidates(cand);
-  cand.sort((a, b) => (verdicts.get(b.sourceKey).ok ? 1 : 0) - (verdicts.get(a.sourceKey).ok ? 1 : 0));
-  // Home-region rule (wave 4): when the visitor asked for Hong Kong, or
-  // set no region at all, Hong Kong races outrank overseas ones inside
-  // the recommendable group — an overseas race must never headline a
-  // Hong Kong beginner's list (the model sees this order, and the
-  // client renders the returned keys in this order). A visitor who
-  // explicitly picked another region already had the list filtered to
-  // it above, so this never overrides an explicit choice.
-  if (!region || region === 'any' || region === 'hong_kong') {
-    cand.sort((a, b) => (verdicts.get(b.sourceKey).ok ? 1 : 0) - (verdicts.get(a.sourceKey).ok ? 1 : 0)
-      || ((b.region === 'hong_kong' ? 1 : 0) - (a.region === 'hong_kong' ? 1 : 0)));
-  }
+  // One composite order, stable over the phase/date order above:
+  // recommendable first; then — when the visitor asked for Hong Kong,
+  // or set no region at all — Hong Kong races first inside the
+  // recommendable group (wave 4 home-region rule: an overseas race
+  // must never headline a Hong Kong beginner's list; the model sees
+  // this order, and the client renders the returned keys in it); then
+  // races with a live package (18 Dec). The package key sits last on
+  // purpose: it breaks ties inside a verdict + home-region class and
+  // can never lift a race over a verdict, over the budget gates
+  // inside the verdict, or over the beginner home-region filter
+  // applied above — and it only ever compares two recommendable
+  // races, so the not-recommended tail keeps its phase/date order.
+  // A visitor who explicitly picked another region already had the
+  // list filtered to it, so none of this overrides an explicit choice.
+  const homeFirst = (!region || region === 'any' || region === 'hong_kong');
+  cand.sort((a, b) => (verdicts.get(b.sourceKey).ok ? 1 : 0) - (verdicts.get(a.sourceKey).ok ? 1 : 0)
+    || (homeFirst ? ((b.region === 'hong_kong' ? 1 : 0) - (a.region === 'hong_kong' ? 1 : 0)) : 0)
+    || ((verdicts.get(a.sourceKey).ok && verdicts.get(b.sourceKey).ok) ? (hasLivePackageSrv(b) ? 1 : 0) - (hasLivePackageSrv(a) ? 1 : 0) : 0));
   // 12 candidates, not 18 (wave 4): the context is the bulk of the
   // prompt, and 18 full race lines made answers take 18–30s. Twelve
   // verdict-ordered candidates keep every recommendable race the old

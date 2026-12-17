@@ -204,6 +204,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .b-tbc { background: #fdf0d3; color: #8a5f00; }
   @media (prefers-color-scheme: dark) { .b-tbc { background: #3d2f08; color: #f0c75e; } }
   .b-restr { background: var(--surface); color: var(--dim); border: 1px solid var(--border-strong); }
+  .b-pkg { background: var(--accent-soft); color: var(--brand-text); border: 1px solid var(--accent); text-decoration: none; }
   .fields { margin-top: 6px; }
   .field { display: flex; gap: 10px; font-size: var(--fs-2); padding: 6px 0; border-top: 1px solid var(--border); }
   .field:first-child { border-top: none; }
@@ -1048,6 +1049,17 @@ function statusBadge(r) {
    them outright (e.g. 只限女性 in the events note) — nothing is inferred
    from a race name alone, and a race with ordinary men's/women's
    categories does not count. */
+/* Live-package signal (18 Dec, Lau): the slim payload carries hasPkg,
+   computed server-side from the same Holication inventory the
+   /packages page lists as available (a package on file, not sold
+   out). The badge is a plain fact with a link to that race's package
+   — no availability promise beyond what the package page itself
+   states. */
+function hasLivePackage(r) { return !!(r && r.hasPkg); }
+function pkgBadge(r) {
+  if (!hasLivePackage(r)) return '';
+  return '<a class="badge b-pkg" href="/packages#pkg-' + esc(r.sourceKey) + '" style="text-decoration:none">' + (EN ? 'Package available' : '有套票') + '</a>';
+}
 function restrictionBadge(r) {
   var t = [r.nameZh, r.nameEn, r.eventsNote, r.eventsNoteEn, r.entryMethod, r.entryMethodEn].join(' ');
   if (/只限女性|女性限定|女子限定|女性のみ|女子のみ|women only|women's only|ladies only/i.test(t)) return '<span class="badge b-restr">' + (EN ? 'Women only' : '女性限定') + '</span>';
@@ -1220,7 +1232,7 @@ function card(r) {
   var badges = '<span class="badge badge-sport" style="background:' + col + '">' + esc(SPORT_ZH[r.sport] || r.sport || '') + '</span>'
     + '<span class="badge badge-region">' + esc(REGION_ZH[r.region] || r.region || '') + '</span>';
   if ((r.sport === 'running' || r.sport === 'athletics') && r.raceType && r.raceType !== 'other') badges += '<span class="badge badge-type">' + esc(TYPE_ZH[r.raceType] || r.raceType) + '</span>';
-  badges += statusBadge(r) + restrictionBadge(r);
+  badges += statusBadge(r) + restrictionBadge(r) + pkgBadge(r);
   // A closed race already says 已截止 in its badge and repeats the date
   // in the 截止 field — the deadline chip would print 已截止 a second time.
   if (entryPhase(r) !== 'closed' && !raceFinished(r)) badges += dlChip(r);
@@ -1401,7 +1413,7 @@ function cardSlim(r) {
   var key = esc(r.sourceKey);
   var lst = listState(r.sourceKey);
   var wantOn = !!(lst && lst.st === 'want'), entOn = !!(lst && lst.st === 'entered');
-  var badges = statusBadge(r) + restrictionBadge(r) + '<span class="badge badge-region">' + esc(REGION_ZH[r.region] || r.region || '') + '</span>' + (entryPhase(r) !== 'closed' && !raceFinished(r) ? dlChip(r) : '')
+  var badges = statusBadge(r) + restrictionBadge(r) + pkgBadge(r) + '<span class="badge badge-region">' + esc(REGION_ZH[r.region] || r.region || '') + '</span>' + (entryPhase(r) !== 'closed' && !raceFinished(r) ? dlChip(r) : '')
     + (entOn ? '<span class="badge b-ok">你已報名</span>' : (wantOn ? '<span class="badge b-tbc">想報名</span>' : ''));
   var fact1 = (r._dist && r._dist.length)
     ? r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join('・')
@@ -1564,9 +1576,20 @@ function curatedBalance(list) {
   });
   return lead.concat(rest);
 }
+/* Package priority inside the curated list (18 Dec): races with a
+   live package lead, the existing order preserved inside each group.
+   No Hong Kong race carries a package today and isCurated is a
+   Hong Kong set, so this is structural for now — the same rule bites
+   immediately on the home overseas module and the match/chat order,
+   where package races actually live. */
+function pkgFirst(list) {
+  var lead = [], rest = [];
+  list.forEach(function (r) { (hasLivePackage(r) ? lead : rest).push(r); });
+  return lead.concat(rest);
+}
 function filtered() {
   var list = RACES.filter(function (r) { return matchRace(r, F); });
-  if (MODE === 'curated' && !filtersActive()) return curatedBalance(sortRaces(list.filter(isCurated)));
+  if (MODE === 'curated' && !filtersActive()) return pkgFirst(curatedBalance(sortRaces(list.filter(isCurated))));
   return sortRaces(list);
 }
 /* The three sort tabs state their trade-off in their labels: earliest
@@ -1612,7 +1635,7 @@ function sortRaces(list) {
    same actionability order as the deadline sort, so closed races never
    headline the picks. */
 function curatedList() {
-  return curatedBalance(RACES.filter(isCurated).sort(function (a, b) {
+  return pkgFirst(curatedBalance(RACES.filter(isCurated).sort(function (a, b) {
     var f = (raceFinished(a) ? 1 : 0) - (raceFinished(b) ? 1 : 0); if (f) return f;
     // Wave 8 (F): true deadline order — the same dlGroup/dlSortKey
     // order the /races 最快截止 sort promises. The old road-first tier
@@ -1622,7 +1645,7 @@ function curatedList() {
     var ka = dlSortKey(a), kb = dlSortKey(b);
     if (ka !== kb) return ka < kb ? -1 : 1;
     return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999'));
-  }));
+  })));
 }
 function filtersActive() {
   var dsel = Object.keys(F.dist).some(function (k) { return F.dist[k]; });
@@ -3415,8 +3438,9 @@ function renderDefaultPreview() {
 function renderHubPreview() {
   var el = document.getElementById('hub-grid');
   if (!el) return;
-  var excl = hubPersonalKeys().concat(hubCdKeys(hubPersonalKeys()));
-  RACES.filter(function (r) { return r.keyRace && !raceFinished(r); }).forEach(function (r) { if (excl.indexOf(r.sourceKey) < 0) excl.push(r.sourceKey); });
+  var pk0 = hubPersonalKeys();
+  var excl = pk0.concat(hubKeyKeys(pk0));
+  excl = excl.concat(hubCdKeys(excl));
   var list = curatedList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 6);
   el.innerHTML = list.length ? list.map(cardSlim).join('') : '<p style="color:var(--dim);font-size:13.5px">暫時未有精選賽事，去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部。</p>';
   bindCardButtons();
@@ -4354,8 +4378,10 @@ function renderCountdown() {
   if (sub && closings.length && !sub.getAttribute('data-counted')) { sub.setAttribute('data-counted', '1'); sub.textContent += (EN ? ' (' + closings.length + ' races)' : '（共 ' + closings.length + ' 場）'); }
   // Home strip is headed 即將截止 (closing soon): openings never
   // appear in it (wave 4) — closings only, up to six, urgency order.
+  // The overseas module now sits above this strip (18 Dec), so the
+  // strip also skips the races that module already showed.
   var hubEl = document.getElementById('hub-cd-list');
-  if (hubEl) { var pk = hubPersonalKeys(); hubEl.innerHTML = closings.filter(function (r) { return pk.indexOf(r.sourceKey) < 0; }).slice(0, 6).map(cdRow).join(''); }
+  if (hubEl) { var pk = hubPersonalKeys().concat(hubKeyKeys(hubPersonalKeys())); hubEl.innerHTML = closings.filter(function (r) { return pk.indexOf(r.sourceKey) < 0; }).slice(0, 6).map(cdRow).join(''); }
   bindCountdown();
 }
 function keyRow(r) {
@@ -4371,31 +4397,44 @@ function keyRow(r) {
   return '<div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + esc(r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
     + '<div class="meta">' + esc(REGION_ZH[r.region] || r.region || '') + ' · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (verifiedShown(r) ? ' · 資料核實：' + esc(fmtDateYMD(verifiedShown(r))) : '') + '</div>'
-    + '<div style="margin-top:4px">' + statusBadge(r) + (entryPhase(r) !== 'closed' && !raceFinished(r) ? ' ' + dlChip(r) : '') + '</div></div>'
+    + '<div style="margin-top:4px">' + statusBadge(r) + pkgBadge(r) + (entryPhase(r) !== 'closed' && !raceFinished(r) ? ' ' + dlChip(r) : '') + '</div></div>'
     + days
     + '</div></div>';
+}
+/* The editorial featured-15 (the deep-guide tracker's 精選層）: the
+   home overseas module is built from this set. Hong Kong's own
+   flagship (SCHKM) is the one Hong Kong entry — it has its own hub
+   presence, so the overseas module filters it out by region. */
+var FEATURED15 = ['schkm-2027', 'taipei-marathon-2026', 'xiamen-marathon-2027', 'kyoto-marathon-2027', 'osaka-marathon-2027', 'tokyo-marathon-2027', 'wan-jin-shi-marathon-2027', 'seoul-marathon-2027', 'boston-marathon-2027', 'london-marathon-2027', 'gold-coast-marathon-2027', 'berlin-marathon-2027', 'chicago-marathon-2027', 'nyc-marathon-2027', 'valencia-marathon-2027'];
+/* The next date a runner can act on: the earliest upcoming ballot /
+   entry / payment stage on file. A race whose stages have all passed
+   (or are not yet announced) falls back to its race day; a race with
+   neither shows last. Stored fields only — nothing is reconstructed. */
+function nextKeyDate(r) {
+  var ds = [entryOpenDateOf(r), r.ballotCloseDate, r.entryDeadline, r.payDeadline, r.ballotResultDate]
+    .filter(function (d) { return d && daysToDate(d) !== null && daysToDate(d) >= 0; }).sort();
+  if (ds.length) return ds[0];
+  return r.startDate || '9999';
+}
+/* Overseas module order (18 Dec, Lau): live-package races first —
+   they are the races this audience can act on end-to-end — then by
+   next actionable date. No completeness gate here: this is an
+   editorial module and an unannounced next edition is still the
+   audience's target, shown with its honest stored status. */
+function featuredOverseasList() {
+  var list = FEATURED15.map(function (k) { return RACE_BY_KEY[k]; })
+    .filter(function (r) { return r && r.region !== 'hong_kong' && !raceFinished(r); });
+  list.sort(function (a, b) { return String(nextKeyDate(a)).localeCompare(String(nextKeyDate(b))); });
+  return pkgFirst(list);
+}
+function hubKeyKeys(excl) {
+  return featuredOverseasList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 8).map(function (r) { return r.sourceKey; });
 }
 function renderKeyRaces() {
   var el = document.getElementById('hub-key-list');
   if (!el) return;
-  var list = RACES.filter(function (r) { return r.keyRace && !raceFinished(r); });
-  function score(r) {
-    var p = entryPhase(r);
-    if (p === 'ballot-open') return 0;
-    if (p === 'open') return 1;
-    if (p === 'upcoming') return 2;
-    if (p === 'closed') return 3;
-    return 4;
-  }
-  function nd(r) {
-    var p = entryPhase(r);
-    if (p === 'upcoming') return entryOpenDateOf(r) || '9999';
-    if (p === 'closed') return r.startDate || '9999';
-    return r.entryDeadline || r.startDate || '9999';
-  }
-  list.sort(function (a, b) { var s = score(a) - score(b); if (s) return s; return String(nd(a)).localeCompare(String(nd(b))); });
-  var excl = hubPersonalKeys().concat(hubCdKeys(hubPersonalKeys()));
-  list = list.filter(function (r) { return excl.indexOf(r.sourceKey) < 0; });
+  var excl = hubPersonalKeys();
+  var list = featuredOverseasList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; });
   el.innerHTML = list.length ? list.slice(0, 8).map(keyRow).join('') : '<div class="empty">暫時未有重點賽事資料。</div>';
 }
 
@@ -5301,7 +5340,8 @@ function showAnswer(el, data) {
     if (data.races && data.races.length) {
       var chips = data.races.filter(function (k) { return RACE_BY_KEY[k]; }).slice(0, 6).map(function (k) {
         var r = RACE_BY_KEY[k];
-        return '<a class="chip" href="/race/' + esc(k) + '" style="text-decoration:none">' + esc(dispName(r)) + (r.startDate ? ' · ' + fmtMDW(r.startDate) : '') + '</a>';
+        return '<a class="chip" href="/race/' + esc(k) + '" style="text-decoration:none">' + esc(dispName(r)) + (r.startDate ? ' · ' + fmtMDW(r.startDate) : '') + '</a>'
+          + (hasLivePackage(r) ? ' ' + pkgBadge(r) : '');
       }).join('');
       if (chips) h += '<div class="chips" style="margin-top:10px">' + chips + '</div>';
     }

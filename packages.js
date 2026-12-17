@@ -83,7 +83,7 @@ function card(r, en) {
   const dist = DIST[r.sourceKey] ? DIST[r.sourceKey][en ? 1 : 0] : '';
   const contents = en ? (tp.contentsEn || '') : (tp.contentsZh || '');
   const meta = [dateTxt(r, en), loc].filter(Boolean).map(esc).join(' · ');
-  return '<div class="panel" style="margin:0">'
+  return '<div class="panel" id="pkg-' + esc(r.sourceKey) + '" style="margin:0;scroll-margin-top:90px">'
     + '<div style="font-weight:900;font-size:16.5px">' + esc(name) + '</div>'
     + (meta ? '<div style="color:var(--dim);font-size:13px;margin-top:3px">' + meta + '</div>' : '')
     + (dist ? '<div style="font-size:13.5px;margin-top:8px">' + (en ? 'Distances: ' : '距離：') + esc(dist) + '</div>' : '')
