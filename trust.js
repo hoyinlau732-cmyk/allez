@@ -51,7 +51,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
     <div class="sec-head"><span class="sec-no fd">✦</span><h1>我們如何核實資料</h1><span class="line"></span></div>
     <div class="howgrid">
       <div class="howcard"><h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p></div>
-      <div class="howcard"><h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或費用，我們會同步更正。</p></div>
+      <div class="howcard"><h3>每日檢查、逐場核對</h3><p>賽事資料每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或費用，我們會同步更正。</p></div>
       <div class="howcard"><h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。外幣費用會一併列出港幣估算，並標明是估算，不是官方數字。</p></div>
       <div class="howcard"><h3>排名只做連結</h3><p>名單與成績屬原作者及官方機構，本站只作整理及連結，點入即回原站。</p></div>
     </div>
@@ -64,6 +64,10 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
     <div class="sec-head"><span class="sec-no fd">✎</span><h2>更正記錄</h2><span class="line"></span></div>
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 大邱馬拉松：報名狀態更正</div>
+        <div class="meta" style="white-space:normal">大邱馬拉松 2027 第一、二輪報名已結束，第三輪（最後一輪）於 2026 年 12 月 22 日 10:00–18:00（韓國時間，即香港 09:00–17:00）才接受申請，12 月 23–24 日繳費。早前本站在第三輪開始前已顯示「接受報名」，並列入「報名中」篩選，容易誤導。我們已更正為「尚未開報」並標明下一輪時間；窗口開始時會自動顯示接受報名，結束後顯示已截止。全站亦已加上同一檢查：分輪報名的賽事在輪次之間的空檔不會顯示為接受報名。</div></div>
+      </div></div>
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 17 日 — 26 場賽事：報名方式分類更正</div>
         <div class="meta" style="white-space:normal">26 場賽事的一般報名均經抽籤分配名額（包括東京、廈門、倫敦、柏林、紐約等城市馬拉松），早前未有按此標示，部分更被列入其他報名方式。我們已按各賽事官方公布，將這 26 場的報名方式更正為「抽籤」，站內的抽籤篩選與賽事卡標示已同步更新。</div></div>
@@ -196,8 +200,8 @@ const TRUST_EN_SUBS = [
   ['<h1>我們如何核實資料</h1>', '<h1>How we verify our data</h1>'],
   ['<h3>只用官方來源</h3><p>每場賽事的日期、地點、費用、截止日期與報名方法，都來自主辦單位的官方頁面。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p>',
    '<h3>Official sources only</h3><p>Every race\'s date, venue, fees, entry deadline and entry method come from the organiser\'s official pages. Open a race card\'s details and the data source is listed at the bottom; where an official-site link is attached, you can tap through and check it yourself.</p>'],
-  ['<h3>每日檢查、逐場核對</h3><p>賽事庫每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或費用，我們會同步更正。</p>',
-   '<h3>Checked daily, race by race</h3><p>The race database is checked twice a day; each check works through a batch of races in the order Hong Kong runners need them, re-verifying them one by one, with manual spot checks on top — not every race is re-verified every day. Races that have been verified show their last-verified date on the card, and the rest are added as the checks proceed. If an organiser changes a date or a fee, we update ours to match.</p>'],
+  ['<h3>每日檢查、逐場核對</h3><p>賽事資料每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或費用，我們會同步更正。</p>',
+   '<h3>Checked daily, race by race</h3><p>Race listings are checked twice a day; each check works through a batch of races in the order Hong Kong runners need them, re-verifying them one by one, with manual spot checks on top — not every race is re-verified every day. Races that have been verified show their last-verified date on the card, and the rest are added as the checks proceed. If an organiser changes a date or a fee, we update ours to match.</p>'],
   ['<h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。外幣費用會一併列出港幣估算，並標明是估算，不是官方數字。</p>',
    '<h3>Not announced means marked as such</h3><p>Fields the organiser has not announced are marked "Not yet announced", and fields still being verified are marked "Verification pending" — never guessed, never invented. For foreign-currency fees we show a Hong Kong dollar estimate; an estimate is labelled as one, never dressed up as an official figure.</p>'],
   ['<h3>排名只做連結</h3><p>名單與成績屬原作者及官方機構，本站只作整理及連結，點入即回原站。</p>',
@@ -232,6 +236,9 @@ const TRUST_EN_SUBS = [
   ['香港長跑百傑排名改為連結原站', 'Hong Kong Top 100 rankings changed to a link to the original site'],
   ['我們原本將民間整理者馮顯峰的「香港長跑百傑」名單全文刊登在本站。經與原作者溝通之後，我們已將整份名單移除，改為只提供連結去原作者的網站 hktop100.run；名單與成績以原站為準。多謝原作者提醒，亦多謝他多年來義務整理這份名單。',
    'We originally published the full "Hong Kong Long-Distance Top 100" list, compiled by 馮顯峰, on this site. After speaking with the author, we have removed the full list and now link only to the author\'s site, hktop100.run; the list and results there prevail. Thanks to the author for the reminder, and for maintaining the list voluntarily over the years.'],
+  ['2026 年 12 月 17 日 — 大邱馬拉松：報名狀態更正', '17 December 2026 — Daegu Marathon: entry status corrected'],
+  ['大邱馬拉松 2027 第一、二輪報名已結束，第三輪（最後一輪）於 2026 年 12 月 22 日 10:00–18:00（韓國時間，即香港 09:00–17:00）才接受申請，12 月 23–24 日繳費。早前本站在第三輪開始前已顯示「接受報名」，並列入「報名中」篩選，容易誤導。我們已更正為「尚未開報」並標明下一輪時間；窗口開始時會自動顯示接受報名，結束後顯示已截止。全站亦已加上同一檢查：分輪報名的賽事在輪次之間的空檔不會顯示為接受報名。',
+   'Entry rounds one and two for the Daegu Marathon 2027 have closed. The third (final) round takes applications only on 22 December 2026, 10:00–18:00 Korea time (09:00–17:00 Hong Kong time), with payment on 23–24 December. Before that round opened, this site already showed the race as open for entries and included it in the entries-open filter, which was misleading. It now shows as not yet open, with the next round\'s time stated; it will show as open when the window starts and closed when it ends. The same check now applies site-wide: a race that enters in rounds is never shown as open in the gap between rounds.'],
   ['2026 年 12 月 16 日 — 明愛之友慈善跑：主辦單位更正', '16 December 2026 — Run With Love Charity Run: organiser corrected'],
   ['「Run With Love — 明愛之友慈善跑 2027」早前將主辦單位寫成張振興伉儷書院田徑會。按賽事官網，主辦單位是明愛之友，張振興伉儷書院田徑會是協辦單位，我們已更正，並按官網補上組別、費用與場地資料，報名狀態亦已按官方公布更新為接受報名（截止日期 2026 年 12 月 31 日）。',
    'The Run With Love — Friends of Caritas Charity Run 2027 listed its organiser as the Chong Gene Hang College Athletics Club. Under the official event site, the organiser is Friends of Caritas and the college athletics club is a co-organiser. Corrected; the categories, fees and venue have been filled in from the official site, and the entry status updated to open (deadline 31 December 2026).'],

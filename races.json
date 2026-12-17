@@ -4353,7 +4353,7 @@
     "soldOut": true
    },
    "feeNoteEn": "Marathon KRW 90,000; 10K KRW 60,000; 5K health run KRW 30,000",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -4361,7 +4361,13 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryMethodEn": "First come, first served via \"Foreigner Registration\" on the official website; rounds 1 and 2 have ended, round 3 (the final round) accepts applications on 22 Dec 2026, 10:00-18:00 (Korea time), with payment on 23-24 Dec",
-   "eventsNoteEn": "Marathon, 10K, 5K health run"
+   "eventsNoteEn": "Marathon, 10K, 5K health run",
+   "entryWindowOpen": "2026-12-22T10:00:00+09:00",
+   "entryWindowClose": "2026-12-22T18:00:00+09:00",
+   "entryWindowLabelZh": "第三輪（最後一輪）",
+   "entryWindowLabelEn": "Round 3 (final round)",
+   "entryWindowTzZh": "韓國時間",
+   "entryWindowTzEn": "Korea time"
   },
   {
    "sourceKey": "metasprint-duathlon-2027",

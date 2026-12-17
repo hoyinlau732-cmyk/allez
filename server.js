@@ -79,7 +79,7 @@ const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 // post-race URLs…) stay out of the slim payload; the full card on the
 // detail page / SCHKM hub fetches its one race from /api/race/<key>.
 // races.json itself is never modified here — only what is served.
-const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'startTime', 'startTimeEn'];
+const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn'];
 function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
 const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
@@ -184,8 +184,70 @@ function saveReminders() {
 // Lifecycle stages a signup can cover. Dates are ALWAYS derived here
 // from the race record — the client only names the stages it wants, so a
 // stored stage date can never disagree with the published race data.
+/* Server mirror of the client's entryPhase/window rules (shell.js):
+   a stored multi-round window decides upcoming/open/closed by the
+   clock, and a future opening date beats a stored "open". Reminder
+   stages, the entry pack, status notices and the assistant context
+   all read this, so an email can never claim entries are open in a
+   gap between rounds. */
+function entryWindowSrv(r) {
+  if (!r.entryWindowOpen || !r.entryWindowClose) return null;
+  const o = Date.parse(r.entryWindowOpen), c = Date.parse(r.entryWindowClose);
+  if (isNaN(o) || isNaN(c) || c < o) return null;
+  return { open: o, close: c };
+}
+function entryOpenDateSrv(r) {
+  if (entryWindowSrv(r)) return String(r.entryWindowOpen).slice(0, 10);
+  return r.ballotOpenDate || r.entryOpenDate || null;
+}
+function entryPhaseSrv(r) {
+  const w = entryWindowSrv(r);
+  if (w) {
+    const nowMs = Date.now();
+    if (nowMs < w.open) return 'upcoming';
+    if (nowMs <= w.close) return r.entryType === 'ballot' ? 'ballot-open' : 'open';
+    return 'closed';
+  }
+  if (r.entryStatus === 'closed') return 'closed';
+  const effDl = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null);
+  if (effDl && effDl < hkToday()) return 'closed';
+  const od = entryOpenDateSrv(r);
+  if (od && od > hkToday()) return 'upcoming';
+  const openSupported = !!(r.entryDeadline || r.ballotCloseDate || r.ballotOpenDate || r.lastVerified || r.verifiedAt);
+  if (r.entryStatus === 'open' && openSupported) return r.entryType === 'ballot' ? 'ballot-open' : 'open';
+  if (od) return 'upcoming';
+  if (r.tbcKind === 'upcoming') return 'upcoming';
+  if (r.tbcKind === 'unannounced') return 'unannounced';
+  if (r.tbcKind === 'unchecked') return 'unchecked';
+  return (r.lastVerified || r.verifiedAt) ? 'unannounced' : 'unchecked';
+}
+function entryWindowTextSrv(r, en) {
+  const w = entryWindowSrv(r);
+  if (!w) return '';
+  const oStr = String(r.entryWindowOpen), cStr = String(r.entryWindowClose);
+  const oDate = oStr.slice(0, 10), oTime = oStr.slice(11, 16), cTime = cStr.slice(11, 16);
+  const label = en ? (r.entryWindowLabelEn || r.entryWindowLabelZh || '') : (r.entryWindowLabelZh || '');
+  const tz = en ? (r.entryWindowTzEn || r.entryWindowTzZh || '') : (r.entryWindowTzZh || '');
+  const hkParts = t => {
+    try {
+      const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+      const parts = {}; f.formatToParts(new Date(t)).forEach(x => { parts[x.type] = x.value; });
+      return { date: parts.year + '-' + parts.month + '-' + parts.day, time: parts.hour + ':' + parts.minute };
+    } catch (e) { return null; }
+  };
+  const hkO = hkParts(w.open), hkC = hkParts(w.close);
+  const md = d => en ? (Number(d.slice(8, 10)) + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(d.slice(5, 7)) - 1]) : (Number(d.slice(5, 7)) + '月' + Number(d.slice(8, 10)) + '日');
+  let hkTxt = '';
+  if (hkO && hkC) {
+    const hkRange = (hkO.date !== oDate ? md(hkO.date) + ' ' : '') + hkO.time + '–' + (hkC.date !== hkO.date ? md(hkC.date) + ' ' : '') + hkC.time;
+    hkTxt = en ? ' (' + hkRange + ' Hong Kong time)' : '（香港 ' + hkRange + '）';
+  }
+  const upcoming = entryPhaseSrv(r) === 'upcoming';
+  if (en) return (upcoming ? 'Next round: ' : '') + (label ? label + ', ' : '') + md(oDate) + ', ' + oTime + '–' + cTime + (tz ? ' ' + tz : '') + hkTxt;
+  return (upcoming ? '下一輪：' : '') + (label ? label + ' ' : '') + md(oDate) + ' ' + oTime + '–' + cTime + (tz ? ' ' + tz : '') + hkTxt;
+}
 const REMINDER_STAGE_DATES = {
-  open: r => r.ballotOpenDate || r.entryOpenDate || null,
+  open: r => entryOpenDateSrv(r),
   ballotClose: r => r.ballotCloseDate || null,
   results: r => r.ballotResultDate || null,
   deadline: r => r.entryDeadline || null,
@@ -749,7 +811,7 @@ function startMailScheduler() {
 // A patrol data update + deploy therefore triggers notices on the
 // next scheduler pass (boot pass included) with no extra wiring.
 // ============================================================
-const STATUS_FIELDS = ['entryStatus', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'payDeadline', 'entryDeadline', 'startDate', 'endDate'];
+const STATUS_FIELDS = ['entryStatus', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'payDeadline', 'entryDeadline', 'entryWindowOpen', 'entryWindowClose', 'startDate', 'endDate'];
 const STATUS_FIELD_LABELS = {
   entryStatus: { zh: '報名狀態', en: 'Entry status' },
   entryType: { zh: '報名方式', en: 'Entry method' },
@@ -759,6 +821,8 @@ const STATUS_FIELD_LABELS = {
   ballotResultDate: { zh: '抽籤結果公布', en: 'Ballot results' },
   payDeadline: { zh: '繳費期限', en: 'Payment deadline' },
   entryDeadline: { zh: '報名截止', en: 'Entry deadline' },
+  entryWindowOpen: { zh: '下一輪開始', en: 'Next round opens' },
+  entryWindowClose: { zh: '下一輪結束', en: 'Next round closes' },
   startDate: { zh: '比賽日期', en: 'Race date' },
   endDate: { zh: '比賽日期（完）', en: 'Race end date' }
 };
@@ -769,6 +833,7 @@ function statusValueText(field, v, en) {
     if (v === 'closed') return en ? 'Entries closed' : '報名已截止';
     return en ? 'To be confirmed' : '待核實';
   }
+  if (field === 'entryWindowOpen' || field === 'entryWindowClose') return String(v).slice(0, 10) + ' ' + String(v).slice(11, 16);
   if (field === 'entryType') {
     if (v === 'ballot') return en ? 'Ballot' : '抽籤';
     if (v === 'fcfs') return en ? 'First come, first served' : '先到先得';
@@ -1099,14 +1164,16 @@ function entryPackSections(race, en) {
   const push = arr => { if (out.length) out.push(''); for (const l of arr) out.push(l); };
   if (race.sourceUrl) push([L.official + ': ' + race.sourceUrl]);
   const dateLines = [];
-  if ((race.entryStatus === 'open' || race.entryStatus === 'closed') && race.lastVerified) dateLines.push(L.status + ': ' + statusValueText('entryStatus', race.entryStatus, en));
-  const openDate = race.ballotOpenDate || race.entryOpenDate;
+  const _phase = entryPhaseSrv(race);
+  if (race.lastVerified && (_phase === 'open' || _phase === 'ballot-open' || _phase === 'closed' || _phase === 'upcoming')) dateLines.push(L.status + ': ' + (_phase === 'ballot-open' ? (en ? 'Ballot open' : '抽籤進行中') : _phase === 'open' ? (en ? 'Open for entries' : '接受報名中') : _phase === 'upcoming' ? (en ? 'Not yet open' : '尚未開報') : (en ? 'Entries closed' : '報名已截止')));
+  if (entryWindowSrv(race)) dateLines.push(entryWindowTextSrv(race, en));
+  const openDate = entryWindowSrv(race) ? null : (race.ballotOpenDate || race.entryOpenDate);
   if (openDate) dateLines.push((race.ballotOpenDate ? L.ballotOpen : L.open) + ': ' + openDate);
   if (race.ballotCloseDate) dateLines.push(L.ballotClose + ': ' + race.ballotCloseDate);
   if (race.ballotResultDate) dateLines.push(L.results + ': ' + race.ballotResultDate);
   if (race.payDeadline) dateLines.push(L.payment + ': ' + race.payDeadline);
   else if (race.payNote || race.payNoteEn) dateLines.push(L.payNote + ': ' + (en ? (race.payNoteEn || race.payNote) : race.payNote));
-  if (race.entryDeadline && race.entryDeadline !== race.ballotCloseDate) dateLines.push(L.deadline + ': ' + race.entryDeadline);
+  if (!entryWindowSrv(race) && race.entryDeadline && race.entryDeadline !== race.ballotCloseDate) dateLines.push(L.deadline + ': ' + race.entryDeadline);
   const method = en ? (race.entryMethodEn || race.entryMethod) : race.entryMethod;
   if (method) dateLines.push(L.method + ': ' + method);
   if (dateLines.length) push([L.dates + ':'].concat(dateLines.map(d => '- ' + d)));
@@ -1688,7 +1755,7 @@ function raceLanding(r, lang) {
   const dateTxt = en ? (r.startDate || dateTbcTxt) : (r.dateLabel || r.startDate || dateTbcTxt);
   const meta = '<meta property="og:type" content="website"><meta property="og:site_name" content="ALLEZ">'
     + '<meta property="og:title" content="ALLEZ — ' + svgEsc(name) + '">'
-    + '<meta property="og:description" content="' + svgEsc([dateTxt, venueTxt, r.entryDeadline ? (en ? 'Entry deadline ' : '報名截止 ') + r.entryDeadline : ''].filter(Boolean).join(' · ')) + '">'
+    + '<meta property="og:description" content="' + svgEsc([dateTxt, venueTxt, entryWindowSrv(r) ? entryWindowTextSrv(r, en) : (r.entryDeadline ? (en ? 'Entry deadline ' : '報名截止 ') + r.entryDeadline : '')].filter(Boolean).join(' · ')) + '">'
     + '<meta property="og:image" content="' + ogImg + '"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' + ogImg + '">';
   // The detail page: the client script renders the race's FULL card into
   // #race-detail (same component as the /schkm hub) — details, 報名教學,
@@ -1737,10 +1804,11 @@ function sportMatches(r, sport) {
 function statusLabelForAi(r) {
   const day = r.endDate || r.startDate;
   if (day && day < hkToday()) return '賽事已完結';
-  if (r.entryStatus === 'closed') return '報名已截止（比賽尚未舉行）';
-  // Mirror of the card rule: "open" counts only with a verified entry
-  // window or a last-verified date behind it.
-  if (r.entryStatus === 'open' && (r.entryDeadline || r.ballotCloseDate || r.ballotOpenDate || r.lastVerified || r.verifiedAt)) return r.entryType === 'ballot' ? '抽籤進行中' : '接受報名中';
+  const p = entryPhaseSrv(r);
+  if (p === 'closed') return '報名已截止（比賽尚未舉行）';
+  if (p === 'ballot-open') return '抽籤進行中';
+  if (p === 'open') return '接受報名中';
+  if (p === 'upcoming') return entryWindowSrv(r) ? '尚未開報（' + entryWindowTextSrv(r, false) + '）' : '尚未開報';
   return (r.tbcKind === 'unannounced' || r.lastVerified) ? '官方尚未公布報名安排' : '報名安排待核實';
 }
 // HKD estimate for the assistant context, mirroring the card's fxLine
@@ -1857,12 +1925,12 @@ function retrieve(question, limit) {
     if ((q.includes('半馬')) && r.eventsNote && r.eventsNote.includes('半')) s += 1;
     const hay = ((r.nameZh || '') + ' ' + (r.nameEn || '') + ' ' + (r.venue || '')).toLowerCase();
     for (const tok of q.toLowerCase().split(/[\s,，、]+/)) if (tok.length >= 2 && hay.includes(tok)) s += 2;
-    if (r.entryStatus === 'open') s += 0.5;
+    if (entryPhaseSrv(r) === 'open' || entryPhaseSrv(r) === 'ballot-open') s += 0.5;
     return { r, s };
   }).filter(x => x.s > 0).sort((a, b) => b.s - a.s || String(a.r.startDate).localeCompare(String(b.r.startDate)));
   let picked = scored.slice(0, limit).map(x => x.r);
   if (!picked.length) {
-    picked = PUBLIC_RACES.filter(r => r.entryStatus === 'open' && r.startDate)
+    picked = PUBLIC_RACES.filter(r => (entryPhaseSrv(r) === 'open' || entryPhaseSrv(r) === 'ballot-open') && r.startDate)
       .sort((a, b) => String(a.startDate).localeCompare(String(b.startDate))).slice(0, limit);
   }
   return picked;
@@ -2295,12 +2363,12 @@ const server = http.createServer(async (req, res) => {
         if (season) {
           // Personal season calendar: every verified key date of the race,
           // past stages skipped. Default (non-season) output is unchanged.
-          const openD = r.ballotOpenDate || r.entryOpenDate;
-          if (openD && openD >= todayIso) pushEv(r, 'open', openD, '開報', '開報');
+          const openD = entryOpenDateSrv(r);
+          if (openD && openD >= todayIso) pushEv(r, 'open', openD, entryWindowSrv(r) ? '下一輪開報' : '開報', '開報');
           if (r.ballotCloseDate && r.ballotCloseDate >= todayIso) pushEv(r, 'ballotclose', r.ballotCloseDate, '抽籤截止', '抽籤截止');
           if (r.ballotResultDate && r.ballotResultDate >= todayIso) pushEv(r, 'results', r.ballotResultDate, '公布結果', '公布結果');
           if (r.payDeadline && r.payDeadline >= todayIso) pushEv(r, 'payment', r.payDeadline, '繳費期限', '繳費期限');
-          if (r.entryDeadline && r.entryStatus !== 'closed' && r.entryDeadline >= todayIso && r.entryDeadline !== r.ballotCloseDate) pushEv(r, 'deadline', r.entryDeadline, '報名截止', '截止');
+          if (!entryWindowSrv(r) && r.entryDeadline && entryPhaseSrv(r) !== 'closed' && r.entryDeadline >= todayIso && r.entryDeadline !== r.ballotCloseDate) pushEv(r, 'deadline', r.entryDeadline, '報名截止', '截止');
           if (r.startDate && r.startDate >= todayIso) pushEv(r, 'raceday', r.startDate, '比賽日', null);
           return;
         }
