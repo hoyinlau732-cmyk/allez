@@ -590,3 +590,23 @@ JA_SUBS.push(
   ["榜單暫時無法載入，請稍後再試。", "ランキングを読み込めませんでした。しばらくしてからもう一度お試しください。"],
   ["EN ? 'No verified closing dates match — loosen a filter to see more.' : '暫時沒有符合的已核實截止日期 — 放寬篩選可看更多。'", "EN ? 'No verified closing dates match — loosen a filter to see more.' : '条件に合う確認済みの締切がありません — フィルターを緩めるともっと表示されます。'"]
 );
+// --- Wave 8 re-key (2026-12-18): shell.js consent copy changed (one-click
+// unsubscribe wording, two variants) and the search-suggestion header changed
+// 你是否想找： → 你係咪想搵： in wave 7. Pairs keyed to the old source strings
+// no longer match; the pairs below are keyed to the NEW source strings and are
+// unshifted so full-string pairs run before any substring pair.
+CN_SUBS.unshift(
+  ["EN ? 'Used only for your reminders and status updates. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '電郵只用於你的提醒與狀態更新；每封提醒電郵底部都有一鍵取消連結，撳連結即可取消，回覆電郵亦可。'", "EN ? 'Used only for your reminders and status updates. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '电邮只用于你的提醒与状态更新；每封提醒电邮底部都有一键取消链接，点击链接即可取消，回复电邮亦可。'"],
+  ["EN ? 'Used only for reminders and status updates for this race. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '電郵只用於這場賽事的提醒與狀態更新；每封提醒電郵底部都有一鍵取消連結，撳連結即可取消，回覆電郵亦可。'", "EN ? 'Used only for reminders and status updates for this race. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '电邮只用于这场赛事的提醒与状态更新；每封提醒电邮底部都有一键取消链接，点击链接即可取消，回复电邮亦可。'"],
+  ["'找不到「' + esc(F.q) + '」的賽事。你係咪想搵：<a href=\"#\" id=\"ge-sug\"", "'找不到「' + esc(F.q) + '」的赛事。你是不是想找：<a href=\"#\" id=\"ge-sug\""]
+);
+KO_SUBS.unshift(
+  ["EN ? 'Used only for your reminders and status updates. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '電郵只用於你的提醒與狀態更新；每封提醒電郵底部都有一鍵取消連結，撳連結即可取消，回覆電郵亦可。'", "EN ? 'Used only for your reminders and status updates. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '이메일은 회원님의 알림과 상태 변경에만 사용됩니다. 모든 알림 이메일 하단에 원클릭 구독 취소 링크가 있습니다. 링크를 누르면 취소되며, 이메일 답장으로도 취소할 수 있습니다.'"],
+  ["EN ? 'Used only for reminders and status updates for this race. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '電郵只用於這場賽事的提醒與狀態更新；每封提醒電郵底部都有一鍵取消連結，撳連結即可取消，回覆電郵亦可。'", "EN ? 'Used only for reminders and status updates for this race. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '이메일은 이 대회의 알림과 상태 변경에만 사용됩니다. 모든 알림 이메일 하단에 원클릭 구독 취소 링크가 있습니다. 링크를 누르면 취소되며, 이메일 답장으로도 취소할 수 있습니다.'"],
+  ["'找不到「' + esc(F.q) + '」的賽事。你係咪想搵：<a href=\"#\" id=\"ge-sug\"", "'「' + esc(F.q) + '」 대회를 찾을 수 없습니다. 찾으시는 대회가 이것인가요: <a href=\"#\" id=\"ge-sug\""]
+);
+JA_SUBS.unshift(
+  ["EN ? 'Used only for your reminders and status updates. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '電郵只用於你的提醒與狀態更新；每封提醒電郵底部都有一鍵取消連結，撳連結即可取消，回覆電郵亦可。'", "EN ? 'Used only for your reminders and status updates. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : 'メールアドレスはあなたのリマインダーとステータス変更のお知らせにのみ使用します。すべての通知メール下部にワンクリック解除リンクがあります。リンクを押すだけで解除でき、メールへの返信でも解除できます。'"],
+  ["EN ? 'Used only for reminders and status updates for this race. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '電郵只用於這場賽事的提醒與狀態更新；每封提醒電郵底部都有一鍵取消連結，撳連結即可取消，回覆電郵亦可。'", "EN ? 'Used only for reminders and status updates for this race. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : 'メールアドレスはこのレースのリマインダーとステータス変更のお知らせにのみ使用します。すべての通知メール下部にワンクリック解除リンクがあります。リンクを押すだけで解除でき、メールへの返信でも解除できます。'"],
+  ["'找不到「' + esc(F.q) + '」的賽事。你係咪想搵：<a href=\"#\" id=\"ge-sug\"", "'「' + esc(F.q) + '」の大会が見つかりません。お探しは：<a href=\"#\" id=\"ge-sug\""]
+);
