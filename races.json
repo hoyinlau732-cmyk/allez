@@ -251,7 +251,7 @@
     "contentsEn": "Race entry (marathon / half) + 3 nights' hotel with breakfast"
    },
    "tbcKind": null,
-   "entryType": "mixed",
+   "entryType": "ballot",
    "qualifyNote": "成績達標跑手可免抽籤優先報名，須於2025至2026年AIMS認證或世界田聯標籤賽事達標，例如18至39歲全馬男子3小時10分內、女子4小時00分內，並按年齡組別遞增寬限。",
    "lastVerified": "2026-12-16",
    "keyRace": true,
@@ -414,7 +414,8 @@
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
    ],
    "entryMethodEn": "Ballot entry via the official website and partner apps (2-11 Sep 2026, now closed; results announced 22 Sep)",
-   "eventsNoteEn": "Marathon (30,000 runners)"
+   "eventsNoteEn": "Marathon (30,000 runners)",
+   "entryType": "ballot"
   },
   {
    "sourceKey": "garmin-run-hk-2026",
@@ -1137,7 +1138,7 @@
    "photosUrl": null,
    "certUrl": null,
    "tbcKind": null,
-   "entryType": "mixed",
+   "entryType": "ballot",
    "qualifyNote": "賽事設10,000個成績直通名額，按年齡組別設直通成績線，例如20至29歲男子2小時50分08秒、女子3小時15分13秒，達標者仍須於預報名期內報名並按排名錄取。",
    "lastVerified": "2026-12-16",
    "keyRace": true,
@@ -2298,7 +2299,8 @@
     "If not drawn, consider a charity place (HK$5,180), as announced on the official site."
    ],
    "entryMethodEn": "All places by ballot, entered via hk100ultra.com (ballot 30 Jul - 4 Aug 2026, results 17 Aug, drawn runners to complete entry by 23 Aug); charity places also available",
-   "eventsNoteEn": "HK100 approx. 100K (23 Jan), The Half 53K (22 Jan), The Third 34K (21 Jan), Grand Sam (all three races)"
+   "eventsNoteEn": "HK100 approx. 100K (23 Jan), The Half 53K (22 Jan), The Third 34K (21 Jan), Grand Sam (all three races)",
+   "entryType": "ballot"
   },
   {
    "sourceKey": "arc-of-attrition-2027",
@@ -3924,7 +3926,8 @@
     "Submit online within the entry period; oversubscribed events go to a ballot first, and drawn entrants pay as directed (district age-group athletics fees are generally HK$20 per person, per the Kwun Tong regulations).",
     "If places remain after the ballot, public entry opens, first come, first served.",
     "Every LCSD district runs age-group competitions (athletics, badminton, swimming, table tennis, tennis) — you need not enter Kwun Tong; search SmartPLAY by district and sport."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "seville-marathon-2027",
@@ -4268,7 +4271,7 @@
     "contentsEn": "Marathon entry + 2 or 3 nights' hotel"
    },
    "tbcKind": null,
-   "entryType": "mixed",
+   "entryType": "ballot",
    "qualifyNote": "「市民運動員」組別須達主辦單位按年齡組別訂定之成績標準，例如18至39歲男子3小時內、女子3小時45分內，成績須為2024年8月1日或之後於認證賽道跑出，並經資格審查。",
    "lastVerified": "2026-12-16",
    "keyRace": true,
@@ -4822,7 +4825,7 @@
    "photosUrl": null,
    "certUrl": null,
    "tbcKind": null,
-   "entryType": "mixed",
+   "entryType": "ballot",
    "qualifyNote": "半菁英組（RUN as ONE）海外組須於2024年7月至2026年6月期間，在世界田聯標籤賽事以槍聲時間跑出男子2:22:00以內或女子2:50:00以內，名額男女各25個，按成績最快者優先取錄。",
    "lastVerified": "2026-12-16",
    "keyRace": true,
@@ -5441,7 +5444,8 @@
     "Check the ballot result on 12 January 2027; if drawn, pay to confirm before 17:00 on 17 January 2027."
    ],
    "entryMethodEn": "Ballot pre-registration via official channels including the official website and the Race Assistant mini-programme, 8-31 Dec 2026 until 17:00; results announced 12 Jan 2027; drawn runners pay first",
-   "eventsNoteEn": "Marathon (27,000 runners), half marathon (9,000 runners)"
+   "eventsNoteEn": "Marathon (27,000 runners), half marathon (9,000 runners)",
+   "entryType": "ballot"
   },
   {
    "sourceKey": "im703-hengqin-2027",
@@ -5948,7 +5952,8 @@
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "im703-geelong-2027",
@@ -6412,7 +6417,8 @@
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "im703-oceanside-2027",
@@ -6693,7 +6699,8 @@
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "im703-subic-bay-2027",
@@ -8041,7 +8048,7 @@
    "photosUrl": null,
    "certUrl": null,
    "tbcKind": null,
-   "entryType": "mixed",
+   "entryType": "ballot",
    "qualifyNote": "Good For Age僅限英國居民，達標成績須於2025年10月1日至2026年9月30日期間取得（18至39歲男子2:52以內、女子3:38以內，按年齡組遞增），名額6,000個按最快成績取錄；錦標賽組標準為全馬男子2:38以內、女子3:10以內（或半馬1:11:30／1:26:00以內），名額1,200個。",
    "lastVerified": "2026-12-16",
    "keyRace": true,
@@ -8428,7 +8435,8 @@
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "im703-peru-2027",
@@ -9082,7 +9090,8 @@
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "im703-danang-2027",
@@ -9831,7 +9840,8 @@
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "im703-aix-2027",
@@ -10481,7 +10491,8 @@
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "im-hamburg-2027",
@@ -11318,7 +11329,8 @@
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "torrencial-2027",
@@ -11456,7 +11468,8 @@
     "See the official page for the list of qualifying races and the time standards, and choose one to race.",
     "Once qualified, register and pay within the registration period and by the method officially announced.",
     "Place allocation and roll-down arrangements are as officially announced."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "im-frankfurt-2027",
@@ -12763,7 +12776,8 @@
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "im-copenhagen-2027",
@@ -12951,7 +12965,7 @@
     "contentsEn": "Marathon entry + 3 nights' hotel + Sydney Harbour cruise afternoon tea"
    },
    "tbcKind": null,
-   "entryType": "mixed",
+   "entryType": "ballot",
    "qualifyNote": "高表現計劃（High Performance Program）設1,200個名額，須提交2025年7月1日後在世界田聯認證賽道取得的成績（18至34歲男子2:45:00、女子及非二元3:18:00，按年齡組遞增），按最快成績取錄，未獲選者自動進入抽籤。",
    "lastVerified": "2026-12-16",
    "keyRace": true,
@@ -13385,7 +13399,8 @@
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "im-france-2027",
@@ -14116,7 +14131,7 @@
    "photosUrl": null,
    "certUrl": null,
    "tbcKind": null,
-   "entryType": "mixed",
+   "entryType": "ballot",
    "qualifyNote": "快速跑手組須提交2025或2026年在AIMS認證、USATF名錄或世界馬拉松大滿貫年齡組排名賽事跑出的全馬成績（1983至2009年出生：男子2:45、女子3:10；1968至1982年出生：2:55／3:30；1967年或以前：3:25／4:20），惟達標並不保證獲得名額。",
    "lastVerified": "2026-12-16",
    "keyRace": true,
@@ -14453,7 +14468,7 @@
    "photosUrl": null,
    "certUrl": null,
    "tbcKind": null,
-   "entryType": "mixed",
+   "entryType": "ballot",
    "qualifyNote": "時間達標組按比賽日年齡分組（16至34歲男子2:50:00、女子3:20:00，隨年齡組遞增至80歲以上4:50:00／5:20:00），成績須於2025年1月1日至2026年10月29日在USATF、世界田聯或同等機構認證賽道取得；另設過去十年完成芝加哥馬拉松五次或以上的Legacy Finisher保證名額。",
    "lastVerified": "2026-12-16",
    "keyRace": true,
@@ -14795,7 +14810,8 @@
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
-   ]
+   ],
+   "entryType": "ballot"
   },
   {
    "sourceKey": "im703-florianopolis-2027",
@@ -15256,7 +15272,7 @@
    "photosUrl": null,
    "certUrl": null,
    "tbcKind": "upcoming",
-   "entryType": "mixed",
+   "entryType": "ballot",
    "qualifyNote": "於NYRR賽事跑出達標時間者可獲保證名額並於2027年2月3日至24日領取；於其他認證全馬達標者須於2月3日至10日申請，名額有限且不保證獲取錄（18至34歲標準：男子2小時53分、女子及非二元性別3小時13分）。",
    "lastVerified": "2026-12-16",
    "keyRace": true,
@@ -16696,7 +16712,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "entryType": "mixed",
+   "entryType": "ballot",
    "qualifyNote": "賽事設成績達標途徑，跑手可於指定資格期內以合資格賽事成績申請馬拉松或半馬拉松參賽資格，另設慈善、旅行套票及Spartan等保證名額途徑。",
    "lastVerified": "2026-12-16",
    "tbcKind": "upcoming",

@@ -747,7 +747,12 @@ function isRecognised(r) {
 function isCurated(r) {
   if (r.region !== 'hong_kong' || !r.startDate) return false;
   var dd = daysToDate(r.startDate);
-  return dd !== null && dd >= 0 && dd <= 120 && isRecognised(r);
+  if (dd === null || dd < 0 || dd > 120 || !isRecognised(r)) return false;
+  // The featured default leads with races a visitor can still act on:
+  // an entry-closed race (e.g. SCHKM after its ballot) never headlines
+  // the picks — it stays one tap away in 全部賽事 with its real status.
+  if (entryPhase(r) === 'closed' || raceFinished(r)) return false;
+  return true;
 }
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -810,7 +815,7 @@ function distBuckets(r) {
   return b;
 }
 function entryMethodKind(r) {
-  var m = String(r.entryMethod || '').replace(/冇抽籤|無抽籤|不設抽籤|沒有抽籤|没抽籤/g, '');
+  var m = String(r.entryMethod || '').replace(/冇抽籤|無抽籤|不設抽籤|沒有抽籤|没抽籤|非抽籤|不經抽籤/g, '');
   if (/抽籤|抽選|lottery/i.test(m)) return 'lottery';
   // fcfs only on explicit first-come wording; bare channel mentions (網上報名/購票/開賣) do not count.
   if (/先到先得|先着順|先着|額滿即止|first[\\s-]?come/i.test(m)) return 'fcfs';
@@ -852,6 +857,16 @@ function statusBadge(r) {
   if (p === 'upcoming') return '<span class="badge b-tbc">尚未開報</span>';
   if (p === 'unannounced') return '<span class="badge b-tbc">官方未公布</span>';
   return '<span class="badge b-tbc">待核實</span>';
+}
+/* Entry restrictions are shown only where the stored race data states
+   them outright (e.g. 只限女性 in the events note) — nothing is inferred
+   from a race name alone, and a race with ordinary men's/women's
+   categories does not count. */
+function restrictionBadge(r) {
+  var t = [r.nameZh, r.nameEn, r.eventsNote, r.eventsNoteEn, r.entryMethod, r.entryMethodEn].join(' ');
+  if (/只限女性|女性限定|女子限定|女性のみ|女子のみ|women only|women's only|ladies only/i.test(t)) return '<span class="badge b-tbc">' + (EN ? 'Women only' : '女性限定') + '</span>';
+  if (/只限男性|男性限定|男性のみ|men only/i.test(t)) return '<span class="badge b-tbc">' + (EN ? 'Men only' : '男性限定') + '</span>';
+  return '';
 }
 function fmtDateYMD(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); if (p.length < 3) return ''; return Number(p[0]) + ' 年 ' + Number(p[1]) + ' 月 ' + Number(p[2]) + ' 日'; }
 function dlLabel(r) { return r.entryType === 'ballot' ? '抽籤截止' : '報名截止'; }
@@ -986,7 +1001,7 @@ function card(r) {
   var badges = '<span class="badge badge-sport" style="background:' + col + '">' + esc(SPORT_ZH[r.sport] || r.sport || '') + '</span>'
     + '<span class="badge badge-region">' + esc(REGION_ZH[r.region] || r.region || '') + '</span>';
   if ((r.sport === 'running' || r.sport === 'athletics') && r.raceType && r.raceType !== 'other') badges += '<span class="badge badge-type">' + esc(TYPE_ZH[r.raceType] || r.raceType) + '</span>';
-  badges += statusBadge(r);
+  badges += statusBadge(r) + restrictionBadge(r);
   // A closed race already says 已截止 in its badge and repeats the date
   // in the 截止 field — the deadline chip would print 已截止 a second time.
   if (entryPhase(r) !== 'closed' && !raceFinished(r)) badges += dlChip(r);
@@ -1149,7 +1164,7 @@ function cardSlim(r) {
   var key = esc(r.sourceKey);
   var lst = listState(r.sourceKey);
   var wantOn = !!(lst && lst.st === 'want'), entOn = !!(lst && lst.st === 'entered');
-  var badges = statusBadge(r) + '<span class="badge badge-region">' + esc(REGION_ZH[r.region] || r.region || '') + '</span>' + (entryPhase(r) !== 'closed' && !raceFinished(r) ? dlChip(r) : '')
+  var badges = statusBadge(r) + restrictionBadge(r) + '<span class="badge badge-region">' + esc(REGION_ZH[r.region] || r.region || '') + '</span>' + (entryPhase(r) !== 'closed' && !raceFinished(r) ? dlChip(r) : '')
     + (entOn ? '<span class="badge b-ok">你已報名</span>' : (wantOn ? '<span class="badge b-tbc">想報名</span>' : ''));
   var fact1 = (r._dist && r._dist.length)
     ? r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join('・')
@@ -1243,27 +1258,46 @@ function syncUrl() {
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
   } catch (e) {}
 }
+/* Status filters match the status a visitor actually sees on the card
+   (entryPhase), never the raw stored status: the 報名中 filter returns
+   only races whose entry is verifiably open right now, and a stored
+   "open" that still lacks verification stays in the pending group with
+   its 待核實 badge. Finished races carry their own 已完賽 badge and
+   match none of the three status filters. */
+function statusFilterMatch(r, st) {
+  if (raceFinished(r)) return false;
+  var p = entryPhase(r);
+  if (st === 'open') return p === 'open' || p === 'ballot-open';
+  if (st === 'closed') return p === 'closed';
+  if (st === 'tbc') return p === 'upcoming' || p === 'unannounced' || p === 'unchecked';
+  return true;
+}
+function matchRace(r, f) {
+  if (f.sport && r.sport !== f.sport) return false;
+  if (f.leisure && !isLeisure(r)) return false;
+  if (f.region && r.region !== f.region) return false;
+  if (f.type && r.raceType !== f.type) return false;
+  if (f.month && (!r.startDate || r.startDate.slice(0, 7) !== f.month)) return false;
+  if (f.status) { if (!statusFilterMatch(r, f.status)) return false; }
+  // Default visibility is by RACE DATE, not entry status: a race whose
+  // day has passed drops out of the default view, while an
+  // entry-closed-but-upcoming race (e.g. SCHKM) stays visible with its
+  // status badge. The date rule applies to search results too; only an
+  // explicit status filter overrides it.
+  else if (f.hidePast) { var endD = r.endDate || r.startDate; if (endD && daysToDate(endD) !== null && daysToDate(endD) < 0) return false; }
+  // The ballot filter keys off the verified entry type — the same
+  // field that drives the 抽籤中 badge — so a race can never appear
+  // under 抽籤 while wearing an 接受報名 badge.
+  if (f.method === 'lottery') { if (r.entryType !== 'ballot') return false; }
+  else if (f.method && r._method !== f.method) return false;
+  if (f.relay && !/接力|relay/i.test((r.eventsNote || '') + ' ' + (r.eventsNoteEn || '') + ' ' + (r.nameZh || '') + ' ' + (r.nameEn || ''))) return false;
+  if (f.q && !fuzzyRace(r, f.q)) return false;
+  var dsel = Object.keys(f.dist).filter(function (k) { return f.dist[k]; });
+  if (dsel.length && !r._dist.some(function (bk) { return f.dist[bk]; })) return false;
+  return true;
+}
 function filtered() {
-  var list = RACES.filter(function (r) {
-    if (F.sport && r.sport !== F.sport) return false;
-    if (F.leisure && !isLeisure(r)) return false;
-    if (F.region && r.region !== F.region) return false;
-    if (F.type && r.raceType !== F.type) return false;
-    if (F.month && (!r.startDate || r.startDate.slice(0, 7) !== F.month)) return false;
-    if (F.status) { if (raceStatus(r) !== F.status) return false; }
-    // Default visibility is by RACE DATE, not entry status: a race whose
-    // day has passed drops out of the default view, while an
-    // entry-closed-but-upcoming race (e.g. SCHKM) stays visible with its
-    // status badge. The date rule applies to search results too; only an
-    // explicit status filter overrides it.
-    else if (F.hidePast) { var endD = r.endDate || r.startDate; if (endD && daysToDate(endD) !== null && daysToDate(endD) < 0) return false; }
-    if (F.method && r._method !== F.method) return false;
-    if (F.relay && !/接力|relay/i.test((r.eventsNote || '') + ' ' + (r.eventsNoteEn || '') + ' ' + (r.nameZh || '') + ' ' + (r.nameEn || ''))) return false;
-    if (F.q && !fuzzyRace(r, F.q)) return false;
-    var dsel = Object.keys(F.dist).filter(function (k) { return F.dist[k]; });
-    if (dsel.length && !r._dist.some(function (bk) { return F.dist[bk]; })) return false;
-    return true;
-  });
+  var list = RACES.filter(function (r) { return matchRace(r, F); });
   if (MODE === 'curated' && !filtersActive()) return sortRaces(list.filter(isCurated));
   return sortRaces(list);
 }
@@ -1372,6 +1406,51 @@ function saveRacesPos(updateShown) {
     sessionStorage.setItem('allez-races-pos', JSON.stringify({ search: location.search, shown: updateShown === false ? (cur.shown || 0) : shown, y: window.scrollY || 0 }));
   } catch (e) {}
 }
+/* Zero results must not be a dead end: compute which single filter,
+   relaxed on its own, yields races, and offer exactly that one tap. */
+var RELAX_DIMS = [
+  { k: 'status', zh: '報名狀態', en: 'entry status', on: function (f) { return !!f.status; }, off: function (f) { f.status = ''; } },
+  { k: 'dist', zh: '距離', en: 'distance', on: function (f) { return Object.keys(f.dist).some(function (k) { return f.dist[k]; }); }, off: function (f) { f.dist = {}; } },
+  { k: 'region', zh: '地區', en: 'region', on: function (f) { return !!f.region; }, off: function (f) { f.region = ''; } },
+  { k: 'type', zh: '類型', en: 'type', on: function (f) { return !!f.type; }, off: function (f) { f.type = ''; } },
+  { k: 'month', zh: '月份', en: 'month', on: function (f) { return !!f.month; }, off: function (f) { f.month = ''; } },
+  { k: 'method', zh: '報名方式', en: 'entry method', on: function (f) { return !!f.method; }, off: function (f) { f.method = ''; } },
+  { k: 'sport', zh: '運動', en: 'sport', on: function (f) { return !!f.sport; }, off: function (f) { f.sport = ''; } },
+  { k: 'q', zh: '搜尋字眼', en: 'search text', on: function (f) { return !!f.q; }, off: function (f) { f.q = ''; } },
+  { k: 'leisure', zh: '只看休閒跑', en: 'leisure-only filter', on: function (f) { return !!f.leisure; }, off: function (f) { f.leisure = false; } },
+  { k: 'relay', zh: '接力', en: 'relay filter', on: function (f) { return !!f.relay; }, off: function (f) { f.relay = false; } },
+  { k: 'hidePast', zh: '隱藏已完結賽事', en: 'finished races hidden', on: function (f) { return !!f.hidePast; }, off: function (f) { f.hidePast = false; } }
+];
+function cloneF(f) { var o = {}; for (var k in f) o[k] = (k === 'dist') ? Object.assign({}, f.dist) : f[k]; return o; }
+function bestRelaxation() {
+  var best = null;
+  RELAX_DIMS.forEach(function (d) {
+    if (!d.on(F)) return;
+    var f2 = cloneF(F); d.off(f2);
+    var n = 0;
+    for (var i = 0; i < RACES.length; i++) if (matchRace(RACES[i], f2)) n++;
+    if (n > 0 && (!best || n > best.n)) best = { dim: d, n: n };
+  });
+  return best;
+}
+function applyRelaxation(dimKey) {
+  var d = null;
+  RELAX_DIMS.forEach(function (x) { if (x.k === dimKey) d = x; });
+  if (!d) return;
+  d.off(F);
+  if (dimKey === 'status') { var scs = document.querySelectorAll('#chips-status .chip'); for (var i = 0; i < scs.length; i++) scs[i].classList.toggle('on', scs[i].getAttribute('data-status') === ''); }
+  if (dimKey === 'dist') { var dcs = document.querySelectorAll('#chips-dist .chip'); for (var j = 0; j < dcs.length; j++) dcs[j].classList.remove('on'); }
+  if (dimKey === 'region') { var e1 = document.getElementById('f-region'); if (e1) e1.value = ''; }
+  if (dimKey === 'type') { var e2 = document.getElementById('f-type'); if (e2) e2.value = ''; }
+  if (dimKey === 'month') { var e3 = document.getElementById('f-month'); if (e3) e3.value = ''; }
+  if (dimKey === 'method') { var e4 = document.getElementById('f-method'); if (e4) e4.value = ''; }
+  if (dimKey === 'sport') { var cs = document.querySelectorAll('#chips .chip'); for (var m = 0; m < cs.length; m++) cs[m].classList.toggle('on', cs[m].getAttribute('data-sport') === ''); }
+  if (dimKey === 'q') { var se = document.getElementById('f-search'); if (se) se.value = ''; }
+  if (dimKey === 'leisure') { var tg = document.getElementById('tg-leisure'); if (tg) tg.classList.remove('on'); }
+  if (dimKey === 'relay') { var rq = document.querySelector('[data-quick="relay"]'); if (rq) rq.classList.remove('on'); }
+  if (dimKey === 'hidePast') { var tg2 = document.getElementById('tg-hideclosed'); if (tg2) tg2.classList.remove('on'); }
+  applyFilter(true);
+}
 function render(reset, appendMore) {
   if (!document.getElementById('grid')) return;
   var list = filtered();
@@ -1415,6 +1494,13 @@ function render(reset, appendMore) {
         geEl.innerHTML += '<div style="margin-top:12px;max-width:520px">' + notifyBlockHtml(esc(sugRace.sourceKey)) + '</div>';
         bindNotifyButtons();
       }
+    }
+    var relax = bestRelaxation();
+    if (relax) {
+      geEl.innerHTML += '<div style="margin-top:12px">' + (EN ? 'Loosening just the ' + relax.dim.en + ' gives ' + relax.n + (relax.n === 1 ? ' race' : ' races') + '.' : '只放寬「' + relax.dim.zh + '」一項，可找到 ' + relax.n + ' 場。')
+        + '<button type="button" class="btn btn-line" id="ge-relax" style="margin-left:8px">' + (EN ? 'Loosen it' : '放寬這一項') + '</button></div>';
+      var geRelaxBtn = document.getElementById('ge-relax');
+      if (geRelaxBtn) geRelaxBtn.addEventListener('click', function () { applyRelaxation(relax.dim.k); });
     }
   }
   syncUrl();
@@ -1618,13 +1704,19 @@ function stageItemsTxt(pairs) { var parts = []; for (var i = 0; i < pairs.length
 function remindConfirmHtml(r, itemsTxt) {
   return '<div class="rt">' + (EN ? '✓ Signed up — ' + esc(dispName(r)) + ' reminders: ' + esc(itemsTxt) + '. We will email you 7 days and 1 day before each date.' : '✓ 已登記「' + esc(dispName(r)) + '」提醒：' + esc(itemsTxt) + '。我們將於每項日期前 7 日及前 1 日以電郵通知你。') + '</div>';
 }
+/* How to stop, stated on every reminder form — and it is the real
+   mechanism: every reminder email the server sends carries the line
+   "Reply to this email … to stop reminders for this race." */
+function remindFineHtml() {
+  return '<div class="rmsg" style="color:var(--dim)">' + (EN ? 'To stop reminders for this race, reply to any reminder email.' : '如不想再收到這場賽事的提醒，回覆任何一封提醒電郵即可取消。') + '</div>';
+}
 function reminderBox(key, source) {
   return '<div class="remindbox" id="remind-' + key + '">'
-    + '<div class="rt">不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前 7 日及前 1 日以電郵通知。</div>'
+    + '<div class="rt">不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前 7 日及前 1 日以電郵通知，共兩封。</div>'
     + '<div class="rowin"><input type="email" id="remindemail-' + key + '" placeholder="你的 email" autocomplete="email">'
     + '<input type="text" id="remindhp-' + key + '" tabindex="-1" autocomplete="off" style="display:none">'
     + '<button class="btn btn-red" data-remind="' + key + '" data-remindsrc="' + source + '">登記</button></div>'
-    + '<div class="rmsg" id="remindmsg-' + key + '"></div></div>';
+    + '<div class="rmsg" id="remindmsg-' + key + '"></div>' + remindFineHtml() + '</div>';
 }
 function bindReminderButtons() {
   var bs = document.querySelectorAll('[data-remind]');
@@ -1809,7 +1901,7 @@ function lifecycleHtml(r) {
         + '<div class="lc-checks">' + checks + '</div>'
         + '<div class="rowin"><input type="email" id="lcemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
         + '<button type="button" class="btn btn-red" data-lcsend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
-        + '<div class="rmsg" id="lcmsg-' + key + '"></div></div>';
+        + '<div class="rmsg" id="lcmsg-' + key + '"></div>' + remindFineHtml() + '</div>';
     }
   }
   return '<div class="lifecycle" id="rs-ballot"><div class="lc-title">' + (EN ? 'Ballot timeline' : '抽籤時間表') + '</div>'
@@ -2124,7 +2216,7 @@ function oneTapHtml(key, r, suffix) {
   var boxId = 'onetap-' + key + '-' + suffix;
   return '<div class="remindbox" id="' + boxId + '"><div class="rt">' + (EN ? 'Reminders to ' + esc(MEMBER.email) + ' — one tap, no typing:' : '提醒寄到 ' + esc(MEMBER.email) + '，一撳登記，唔使打字：') + '</div>'
     + '<div class="rowin"><button type="button" class="btn btn-red" data-onetap="' + key + '" data-otbox="' + boxId + '">' + oneTapLabel(oneTapStages(r)) + '</button></div>'
-    + '<div class="rmsg" id="' + boxId + 'msg"></div></div>';
+    + '<div class="rmsg" id="' + boxId + 'msg"></div>' + remindFineHtml() + '</div>';
 }
 function bindOneTapButtons() {
   var bs = document.querySelectorAll('[data-onetap]');
@@ -2183,9 +2275,10 @@ function esRemindOpen(key) {
     area.innerHTML = '<p>' + (EN ? '✓ Reminders already on for ' + (rr0 ? esc(dispName(rr0)) : '') + '.' : '✓ 已登記「' + (rr0 ? esc(dispName(rr0)) : '') + '」的提醒。') + '</p>';
     return;
   }
-  area.innerHTML = '<div class="rowin"><input type="email" id="mremindemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
+  area.innerHTML = '<div class="rt" style="margin-bottom:8px">' + (EN ? 'We will email you 7 days and 1 day before each key date of this race.' : '我們將於這場賽事每個關鍵日期前 7 日及前 1 日以電郵通知。') + '</div>'
+    + '<div class="rowin"><input type="email" id="mremindemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
     + '<button type="button" class="btn btn-red" data-mremindsend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
-    + '<div class="rmsg" id="mremindmsg-' + key + '"></div>';
+    + '<div class="rmsg" id="mremindmsg-' + key + '"></div>' + remindFineHtml();
   remEmailPrefill('mremindemail-' + key);
   var sb = document.querySelector('[data-mremindsend="' + key + '"]');
   if (sb) sb.onclick = function () { moreRemindSubmit(key); };
@@ -2635,6 +2728,26 @@ function renderStrip() {
   h += '<a class="ms-item ms-go" href="/my">' + (EN ? 'My list →' : '我的清單 →') + '</a></div>';
   box.innerHTML = h;
 }
+/* /my rows carry each race's live status plus the next countdown that
+   matters: the entry deadline while entries are open, the opening day
+   while they are not, otherwise race day. All counts use the Hong Kong
+   date arithmetic (daysTo). */
+function myCountTxt(r) {
+  var p = entryPhase(r);
+  if (p === 'open' || p === 'ballot-open') {
+    var dl = r.entryDeadline || r.ballotCloseDate;
+    var d1 = daysTo(dl);
+    if (d1 !== null && d1 >= 0) return EN ? (d1 === 0 ? 'Entries close today' : 'Entries close in ' + d1 + ' days') : (d1 === 0 ? '今日截止' : '還有 ' + d1 + ' 日截止');
+  }
+  if (p === 'upcoming') {
+    var d2 = daysTo(entryOpenDateOf(r));
+    if (d2 !== null && d2 >= 0) return EN ? (d2 === 0 ? 'Entries open today' : 'Entries open in ' + d2 + ' days') : (d2 === 0 ? '今日開報' : '還有 ' + d2 + ' 日開報');
+  }
+  if (raceFinished(r)) return EN ? 'Finished' : '已完賽';
+  var d3 = daysToDate(r.startDate);
+  if (d3 !== null && d3 >= 0) return EN ? (d3 === 0 ? 'Race day today' : 'Race day in ' + d3 + ' days') : (d3 === 0 ? '今日比賽' : '還有 ' + d3 + ' 日比賽');
+  return '';
+}
 function renderMine() {
   renderStrip();
   var sec = document.getElementById('sec-mine');
@@ -2665,7 +2778,7 @@ function renderMine() {
       var dd = daysToDate(r.startDate);
       var big = dd === null ? '日期待核實' : (dd > 0 ? dd + '<small> 日後</small>' : (dd === 0 ? '今日' : '已完賽'));
       var tag = list[r.sourceKey].tag || '';
-      var row = '<div class="mine-item">' + cmpPickHtml(r.sourceKey) + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (r.venue ? ' · ' + esc(dispVenue(r)) : '') + '</div></div>'
+      var row = '<div class="mine-item">' + cmpPickHtml(r.sourceKey) + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (r.venue ? ' · ' + esc(dispVenue(r)) : '') + '</div><div class="meta">' + statusBadge(r) + restrictionBadge(r) + '</div></div>'
         + '<select class="tagselect" data-tagfor="' + esc(r.sourceKey) + '"><option value="">未分級</option><option value="A"' + (tag === 'A' ? ' selected' : '') + '>A 賽事（主目標）</option><option value="B"' + (tag === 'B' ? ' selected' : '') + '>B 賽事</option><option value="C"' + (tag === 'C' ? ' selected' : '') + '>C 賽事</option></select>'
         + '<div class="mine-days fd">' + big + '</div>';
       if (dd !== null && dd < 0) row += '<button class="btn btn-ink" data-gocmt="' + esc(r.sourceKey) + '">留一句</button>';
@@ -2674,7 +2787,8 @@ function renderMine() {
   }
   if (want.length) {
     listHtml += '<div class="mine-gt" style="margin-top:16px">想報名</div>' + want.map(function (r) {
-      return '<div class="mine-item">' + cmpPickHtml(r.sourceKey) + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + '</div></div>'
+      var cd = myCountTxt(r);
+      return '<div class="mine-item">' + cmpPickHtml(r.sourceKey) + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + '</div><div class="meta">' + statusBadge(r) + restrictionBadge(r) + (cd ? ' <span class="mcd">' + esc(cd) + '</span>' : '') + '</div></div>'
         + '<button class="btn btn-line" data-toentered="' + esc(r.sourceKey) + '">轉做已報名</button>'
         + '<button class="btn btn-line" data-unlist="' + esc(r.sourceKey) + '">移除</button></div>';
     }).join('');
@@ -3711,7 +3825,7 @@ function bindCountdown() {
     box.innerHTML = '<div class="remindbox"><div class="rt">' + rt + '</div>'
       + '<div class="rowin"><input type="email" id="cdemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
       + '<button type="button" class="btn btn-red" id="cdsend-' + key + '" data-cdkind="' + kind + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
-      + '<div class="rmsg" id="cdmsg-' + key + '"></div></div>';
+      + '<div class="rmsg" id="cdmsg-' + key + '"></div>' + remindFineHtml() + '</div>';
     remEmailPrefill('cdemail-' + key);
     var sb = document.getElementById('cdsend-' + key);
     if (sb) sb.onclick = function () { submitCdReminder(key, this.getAttribute('data-cdkind'), this); };
@@ -3853,7 +3967,7 @@ function bindOpenings() {
     box.innerHTML = '<div class="remindbox"><div class="rt">' + (EN ? 'Sign up with your email — we will email you 7 days and 1 day before entries open.' : '留下電郵登記提醒 — 我們將於開報前 7 日及前 1 日以電郵通知。') + '</div>'
       + '<div class="rowin"><input type="email" id="opemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
       + '<button type="button" class="btn btn-red" data-opensend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
-      + '<div class="rmsg" id="opmsg-' + key + '"></div></div>';
+      + '<div class="rmsg" id="opmsg-' + key + '"></div>' + remindFineHtml() + '</div>';
     remEmailPrefill('opemail-' + key);
     var sb = box.querySelector('[data-opensend]');
     if (sb) sb.onclick = function () { submitOpeningReminder(this.getAttribute('data-opensend')); };
@@ -3873,6 +3987,7 @@ function notifySlotHtml(key) { return '<div class="notify-form" id="notifyform-'
 function notifyBlockHtml(key) {
   if (reminderDone(key + ':next')) { var nr = RACE_BY_KEY[key]; var nnm = nr ? esc(dispName(nr)) : ''; return '<div class="remindbox"><div class="rt">' + (EN ? '✓ Signed up — ' + nnm + ' next-edition alerts: we will email you when the next edition opens for entries.' : '✓ 已登記「' + nnm + '」下屆開報通知 — 下屆開報時會以電郵通知你。') + '</div></div>'; }
   return '<div class="remindbox"><div class="rt">' + (EN ? 'Not open for entries right now. Leave your email — we will email you when the next edition opens.' : '這場暫時未能報名。留下電郵登記 — 我們將於下屆開報時以電郵通知。') + '</div>'
+    + '<div class="rmsg" style="color:var(--dim)">' + (EN ? 'This is a next-edition signup: one email when the next edition opens. To cancel, reply to that email.' : '此為下屆提醒登記：下屆開報時只會發出一封電郵；如不想再收到，回覆該電郵即可取消。') + '</div>'
     + '<div class="rowin"><button type="button" class="btn btn-red" data-notify="' + key + '">' + (EN ? 'Notify me' : '下屆開報通知我') + '</button></div>'
     + notifySlotHtml(key) + '</div>';
 }
@@ -3899,7 +4014,7 @@ function bindNotifyButtons() {
     box.style.display = 'block';
     box.innerHTML = '<div class="rowin" style="margin-top:8px"><input type="email" id="notifyemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
       + '<button type="button" class="btn btn-red" data-notifysend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
-      + '<div class="rmsg" id="notifymsg-' + key + '"></div>';
+      + '<div class="rmsg" id="notifymsg-' + key + '"></div>' + remindFineHtml();
     remEmailPrefill('notifyemail-' + key);
     var sb = box.querySelector('[data-notifysend]');
     if (sb) sb.onclick = function () { submitNotify(this.getAttribute('data-notifysend')); };
@@ -6069,7 +6184,7 @@ const EN_SUBS = [
   ["留言暫時無法載入，請稍後再試。", "Comments could not be loaded — please try later."],
   ["載入中…", "Loading…"],
   // reminder box
-  ["不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前 7 日及前 1 日以電郵通知。", "Do not miss the deadline — sign up with your email: we will remind you by email 7 days and 1 day before it."],
+  ["不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前 7 日及前 1 日以電郵通知，共兩封。", "Do not miss the deadline — sign up with your email: we will remind you by email 7 days and 1 day before it, two emails in total."],
   ["placeholder=\"你的 email\"", "placeholder=\"Your email\""],
   [">登記</button>", ">Sign up</button>"],
   ["'請先填 email。'", "'Enter your email first.'"],

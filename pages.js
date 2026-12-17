@@ -126,7 +126,7 @@ const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href=
       <span class="tb-label">報名</span>
       <button class="chip on" data-status="">全部</button>
       <button class="chip" data-status="open">報名中</button>
-      <button class="chip" data-status="tbc">尚未開報・未公布</button>
+      <button class="chip" data-status="tbc">尚未開報・待核實</button>
       <button class="chip" data-status="closed">已截止</button>
       <button class="toggle on" id="tg-hideclosed">隱藏已完結賽事</button>
     </div>
@@ -515,7 +515,7 @@ const PAGES_EN_SUBS = [
   ["<span class=\"tb-label\">報名</span>", "<span class=\"tb-label\">Entry status</span>"],
   [">全部</button>", ">All</button>"],
   [">報名中</button>", ">Entries open</button>"],
-  [">尚未開報・未公布</button>", ">Not yet open · Unconfirmed</button>"],
+  [">尚未開報・待核實</button>", ">Not yet open · Unverified</button>"],
   [">已截止</button>", ">Closed</button>"],
   [">隱藏已完結賽事</button>", ">Hide finished races</button>"],
   [">只看休閒跑</button>", ">Leisure runs only</button>"],
