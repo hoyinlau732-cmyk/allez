@@ -184,9 +184,11 @@ function buildBody() {
   // fetched per team from /api/hakone/team on first open (see the script
   // at the end of the body), keeping ~150 KB out of the initial page. ---
   const teamBlocks = stats.map((s, i) => {
+    // Wave 7: the fold summary used to repeat the strength table's row
+    // (average + qualification label) verbatim — the table directly
+    // above carries both, so the summary is just the team name.
     return '<details data-hakone-team="' + s.team.team_no + '" style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:10px;background:var(--surface)">'
-      + '<summary style="cursor:pointer;font-size:var(--fs-3)"><strong>' + (i + 1) + '. ' + esc(tcName(s.team.team)) + '</strong>'
-      + ' <span style="font-size:var(--fs-2);color:var(--dim)">上位 10 人平均 ' + fmtAvg(s.avg) + ' · ' + esc(qualLabel(s.team)) + '</span></summary>'
+      + '<summary style="cursor:pointer;font-size:var(--fs-3)"><strong>' + (i + 1) + '. ' + esc(tcName(s.team.team)) + '</strong></summary>'
       + '<div class="hk-team-body" style="margin-top:8px"><p style="font-size:var(--fs-2);color:var(--dim);margin:0">載入中…</p></div></details>';
   }).join('');
 
@@ -198,7 +200,6 @@ function buildBody() {
   <section class="sec" style="margin-top:26px">
     <div class="sec-head"><h2>第 103 回箱根駅伝</h2><span class="line"></span></div>
     <p class="sec-sub">${d1} 往路 · ${d2} 復路</p>
-    <div class="rk-attr"><strong>非官方資訊頁：</strong>這一頁是 ALLEZ 自行整理的資訊頁，與主辦單位（関東学生陸上競技連盟）、賽事贊助商與任何官方機構都沒有關係，亦不代表得到他們認可。賽事名稱只用來說明是哪一場比賽；資料來自官方公布，我們以自己的文字重新整理，一律以官方最新公布為準。</div>
     <div class="panel">
       <p style="font-size:var(--fs-3);margin:0">箱根駅伝是日本最具代表性的大學長跑接力賽，每年新年舉行。21 支大學隊伍由東京大手町出發，跑入箱根蘆之湖再折返，全程約 217 公里，分成 10 個區間，每隊派 10 名跑手，一人跑一區，將一條稱為「襷」的布帶傳下去。第一天跑往路（前 5 區），第二天跑復路（後 5 區），兩天總時間最快的那隊勝出。</p>
     </div>
@@ -241,6 +242,10 @@ function buildBody() {
       <span style="color:var(--dim);font-size:13.5px">2026 年 12 月 20 日 — 精英陣容、賽會紀錄、賽道看點。</span><br>
       <span class="go">形勢 →</span>
     </a>
+  </section>
+
+  <section class="sec" id="sec-hakone-note">
+    <div class="rk-attr"><strong>非官方資訊頁：</strong>這一頁是 ALLEZ 自行整理的資訊頁，與主辦單位（関東学生陸上競技連盟）、賽事贊助商與任何官方機構都沒有關係，亦不代表得到他們認可。賽事名稱只用來說明是哪一場比賽；資料來自官方公布，我們以自己的文字重新整理，一律以官方最新公布為準。</div>
   </section>` + HAKONE_LAZY_SCRIPT;
 }
 

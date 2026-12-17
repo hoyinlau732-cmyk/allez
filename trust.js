@@ -34,7 +34,7 @@ ${SHELL.sitebar('', lang)}
   <div class="wrap hero-in">
     <div class="hero-top">
       <div>
-        <div class="wordmark fd">ALLEZ<span class="dot">.</span><span class="beta-badge">Beta</span></div>
+        <div class="wordmark fd">ALLEZ<span class="dot">.</span></div>
         <div class="subtitle">這一頁說明我們的資料從哪裡來、如何覆核，以及出錯時會如何處理。</div>
       </div>
     </div>

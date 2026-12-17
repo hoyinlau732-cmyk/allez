@@ -307,6 +307,16 @@ function handleReminderPost(body, req) {
   }
   return { ok: true };
 }
+/* One-click unsubscribe (wave 7): every signup carries a random token;
+   reminder and status-change emails link to /unsubscribe?t=<token>,
+   which removes exactly that signup. The token is generated lazily for
+   signups that predate the field, the first time an email is composed
+   for them. Replying to an email stays as the manual fallback. */
+function unsubTokenFor(signup) {
+  if (!signup.unsub) { signup.unsub = crypto.randomBytes(16).toString('hex'); saveReminders(); }
+  return signup.unsub;
+}
+function unsubUrlFor(signup) { return 'https://allez.hk/unsubscribe?t=' + unsubTokenFor(signup); }
 function handleRemindersExport(url) {
   if (!ADMIN_TOKEN || url.searchParams.get('token') !== ADMIN_TOKEN) return null;
   const escCsv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
@@ -634,6 +644,7 @@ function handleRegister(body, req) {
   if (!EMAIL_RE.test(email) || email.length > 254) return { error: isEn(body) ? 'That email format looks wrong — please check it.' : 'email 格式不正確，請再檢查。' };
   if (pw.length < 8) return { error: isEn(body) ? 'Password needs at least 8 characters.' : '密碼最少 8 個字。' };
   if (pw.length > 200) return { error: isEn(body) ? 'Password is too long — keep it under 200 characters.' : '密碼太長，最多 200 個字。' };
+  if (body.terms !== true) return { error: isEn(body) ? 'Please agree to the Terms and Privacy Policy first.' : '請先同意使用條款與私隱政策。' };
   if (usersStore.users.some(u => u.email === email)) return { error: isEn(body) ? 'This email is already registered — try logging in.' : '這個電郵已經登記 — 請嘗試登入。' };
   const u = { email: email, pass: hashPassword(pw), name: name, createdAt: Date.now(), profile: null, list: {} };
   usersStore.users.push(u);
@@ -728,7 +739,8 @@ function reminderEmail(signup, stageName, stageDate, daysLeft) {
     '賽事詳情：' + url
   ].concat(packZh ? [''].concat(packZh) : []).concat([
     '',
-    '回覆本電郵即可聯絡 ALLEZ 團隊；如不想再收到這場賽事的提醒，回覆本電郵告訴我們即可。',
+    '一鍵取消這場賽事的提醒：' + unsubUrlFor(signup),
+    '回覆本電郵亦可聯絡 ALLEZ 團隊，或告訴我們取消提醒。',
     '',
     '— ALLEZ 團隊'
   ]).join('\n');
@@ -741,7 +753,8 @@ function reminderEmail(signup, stageName, stageDate, daysLeft) {
     'Race details: ' + url
   ].concat(packEn ? [''].concat(packEn) : []).concat([
     '',
-    'Reply to this email to reach the ALLEZ team, or to stop reminders for this race.',
+    'Stop reminders for this race in one click: ' + unsubUrlFor(signup),
+    'You can also reply to this email to reach the ALLEZ team, or to stop reminders.',
     '',
     '— The ALLEZ team'
   ]).join('\n');
@@ -751,9 +764,11 @@ function reminderEmail(signup, stageName, stageDate, daysLeft) {
     : 'In English: You asked ALLEZ to remind you about ' + nameEn + '. ' + lbl.en + ': ' + stageDate + ' (' + daysLeft + (daysLeft === 1 ? ' day' : ' days') + ' to go). Details: ' + url;
   const text = main + '\n\n— — —\n' + short + '\n';
   const srcUrl = race && race.sourceUrl ? race.sourceUrl : '';
+  const unsubUrl = unsubUrlFor(signup);
   const linkify = l => {
     let h = escHtml(l).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>');
     if (srcUrl && srcUrl !== url) h = h.replace(escHtml(srcUrl), '<a href="' + escHtml(srcUrl) + '">' + escHtml(srcUrl) + '</a>');
+    h = h.replace(escHtml(unsubUrl), '<a href="' + unsubUrl + '">' + unsubUrl + '</a>');
     return h;
   };
   const htmlMain = (en ? enBody : zhBody).split('\n').map(l => l ? '<p style="margin:0 0 10px">' + linkify(l) + '</p>' : '').join('');
@@ -896,7 +911,8 @@ function statusChangeEmail(signup, race, changes) {
     '賽事詳情：' + url,
     '',
     '最新消息以主辦單位官方公布為準。',
-    '回覆本電郵即可聯絡 ALLEZ 團隊；如不想再收到這場賽事的提醒，回覆本電郵告訴我們即可。',
+    '一鍵取消這場賽事的提醒：' + unsubUrlFor(signup),
+    '回覆本電郵亦可聯絡 ALLEZ 團隊，或告訴我們取消提醒。',
     '',
     '— ALLEZ 團隊'
   ]).join('\n');
@@ -910,7 +926,8 @@ function statusChangeEmail(signup, race, changes) {
     'Race details: ' + url,
     '',
     'Always check the organiser\'s latest announcement for the final word.',
-    'Reply to this email to reach the ALLEZ team, or to stop reminders for this race.',
+    'Stop reminders for this race in one click: ' + unsubUrlFor(signup),
+    'You can also reply to this email to reach the ALLEZ team, or to stop reminders.',
     '',
     '— The ALLEZ team'
   ]).join('\n');
@@ -920,9 +937,11 @@ function statusChangeEmail(signup, race, changes) {
     : 'In English: You asked ALLEZ to remind you about ' + nameEn + '; its details have been updated. Details: ' + url;
   const text = main + '\n\n— — —\n' + short + '\n';
   const srcUrl2 = race && race.sourceUrl ? race.sourceUrl : '';
+  const unsubUrl2 = unsubUrlFor(signup);
   const linkify2 = l => {
     let h = escHtml(l).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>');
     if (srcUrl2 && srcUrl2 !== url) h = h.replace(escHtml(srcUrl2), '<a href="' + escHtml(srcUrl2) + '">' + escHtml(srcUrl2) + '</a>');
+    h = h.replace(escHtml(unsubUrl2), '<a href="' + unsubUrl2 + '">' + unsubUrl2 + '</a>');
     return h;
   };
   const htmlMain = (en ? enBody : zhBody).split('\n').map(l => l ? '<p style="margin:0 0 10px">' + linkify2(l) + '</p>' : '').join('');
@@ -1776,7 +1795,7 @@ function raceLanding(r, lang) {
   const formCard = fl ? '<a class="rk-linkcard" href="' + fl.href + '"><span class="t">' + svgEsc(fl.title) + '</span><br><span style="color:var(--dim);font-size:13.5px">' + svgEsc(fl.sub) + '</span><br><span class="go">' + svgEsc(fl.go) + '</span></a>' : '';
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + svgEsc(name) + '</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">' + (en ? '← All races' : '← 全部賽事') + '</a></div>'
     + '<p class="sec-sub">' + svgEsc([dateTxt, venueTxt, r.organiser || ''].filter(Boolean).join(' · ')) + '</p>'
-    + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><p style="color:var(--dim);font-size:13.5px">' + (en ? 'Loading…' : '載入中…') + '</p></div>' + formCard + '</section>'
+    + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><div class="skel" aria-hidden="true"><div class="sk-bar w40"></div><div class="sk-bar w70"></div><div class="sk-bar w55"></div><div class="sk-bar"></div><div class="sk-bar w70"></div></div></div>' + formCard + '</section>'
     + packageSection(r, lang)
     + ballotStrip(r, lang)
     + postRaceSection(r, lang)
@@ -1952,7 +1971,8 @@ const GROUND_RULES = '你是 ALLEZ 的助手，協助回答訪客關於比賽與
   + '（2）日期、費用、獎金、截止日期只可以照抄資料，資料沒有寫就說明「站內資料未有提供／以官方公布為準」，絕對不可以估或者作；'
   + '（3）用繁體中文（廣東話書面語）回答，簡潔清楚；'
   + '（4）如果資料中沒有符合條件的賽事，老實說沒有，不要勉強推介。'
-  + '（5）資料如有「費用（港幣估算）」，回答費用時要一併引用，不可說沒有港幣換算；報名狀態只可照資料的說法，不可用英文代碼或者其他字眼。';
+  + '（5）資料如有「費用（港幣估算）」，回答費用時要一併引用，不可說沒有港幣換算；報名狀態只可照資料的說法，不可用英文代碼或者其他字眼。'
+  + '（6）資料中的「系統核對」行只是給你的內部判定依據，回答時絕對不可引用、複述或提及「系統核對」四字，也不可重複同一句說話，不可中途道歉重答 — 一次過寫完最終答案。';
 
 // English-mode visitors (body.lang === 'en', set by the client from the
 // page language): rule (3) is overridden — answer in English. All other
@@ -2217,7 +2237,7 @@ async function handleMatch(body) {
     + (shoeSize ? '；鞋碼：' + shoeSize : '') + (diet ? '；飲食／恢復習慣：' + diet : '') + (target ? '；目標賽事：' + target : '') + '。';
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「個人篩選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。候選中如有報名已截止的賽事（例如渣打香港馬拉松），絕對不可以說成可以報名；如它配合訪客的目標，可以簡短提及它已截止、建議留意下屆，主要推介仍以未截止的賽事為準。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。重要：每場候選都附有「系統核對」一行。凡系統核對標示為「接受報名中」或「抽籤進行中」、費用屬「預算內」、而賽事資料未有列明資格限制的賽事，必須列入推介，不可以「未能確認資格」為由拒絕 — 資格一項照上文說明資料未有列明、報名前去官方頁面確認即可。只有在候選中完全沒有這類賽事時，才可以說沒有可以推介的賽事，而且要逐場說明最接近的賽事各自因為哪個已核實原因（已截止／超出預算／組別不合）未被推介。每場候選另附「系統核對・結論」一行，由系統按資料判定：結論為「可推介」的賽事必須列入推介，不可以任何理由略過或者改稱未能確認；結論為「未推介」的，只可引用該行列出的原因說明，不可另加理由。' },
+    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「幫我選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。候選中如有報名已截止的賽事（例如渣打香港馬拉松），絕對不可以說成可以報名；如它配合訪客的目標，可以簡短提及它已截止、建議留意下屆，主要推介仍以未截止的賽事為準。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。重要：每場候選都附有「系統核對」一行。凡系統核對標示為「接受報名中」或「抽籤進行中」、費用屬「預算內」、而賽事資料未有列明資格限制的賽事，必須列入推介，不可以「未能確認資格」為由拒絕 — 資格一項照上文說明資料未有列明、報名前去官方頁面確認即可。只有在候選中完全沒有這類賽事時，才可以說沒有可以推介的賽事，而且要逐場說明最接近的賽事各自因為哪個已核實原因（已截止／超出預算／組別不合）未被推介。每場候選另附「系統核對・結論」一行，由系統按資料判定：結論為「可推介」的賽事必須列入推介，不可以任何理由略過或者改稱未能確認；結論為「未推介」的，只可引用該行列出的原因說明，不可另加理由。' },
   // maxTokens is now a pure writing cap (thinking disabled): measured
   // match answers run ~1,600 chars (~1,100 tokens); 3,000 leaves ample
   // headroom for a full 5-race answer without letting a rambling tail
@@ -2358,43 +2378,27 @@ const server = http.createServer(async (req, res) => {
     ja: { r: '大会', c: 'カレンダー', h: 'ホーム', back: 'ホームに戻る', m404: 'このページは存在しないか、大会が移動しました。', m500: 'こちら側で問題が発生しました — しばらくしてからもう一度お試しください。', shT: '掲載終了の大会', shB: 'この大会は ALLEZ の収録対象外になりました。現在はランニング、陸上、トレイルランニング、トライアスロンの大会に集中しています。', shBtn: '大会一覧を見る' }
   };
   const epTxt = (lang) => lang === 'zh-cn' ? Object.fromEntries(Object.entries(EP_TXT.zh).map(([k, v]) => [k, I18N_SRV.convertT2S(v)])) : (EP_TXT[lang] || EP_TXT.zh);
-  const HTML_LANG_SRV = { zh: 'zh-Hant', 'zh-cn': 'zh-Hans', en: 'en', ko: 'ko', ja: 'ja' };
+  // Wave 7 (H32): error pages now use the full site shell — the old
+  // hand-rolled mini-nav had three links and no footer, stranding the
+  // visitor. Same chrome as every other page: site bar, tab bar, footer.
   const errorPage = (lang, code) => {
     const T = epTxt(lang);
     const msg = code === 404 ? T.m404 : T.m500;
-    const navBar = '<div style="max-width:1060px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px">'
-      + '<a href="/" style="font-size:22px;font-weight:900;letter-spacing:1px;color:inherit;text-decoration:none">ALLEZ<span style="color:#d92323">.</span></a>'
-      + '<span style="font-size:11px;font-weight:700;color:#b01e1e;border:1px solid #d92323;border-radius:20px;padding:2px 9px">Beta</span>'
-      + '<span style="flex:1"></span>'
-      + '<a href="/races" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + T.r + '</a>'
-      + '<a href="/calendar" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + T.c + '</a>'
-      + '<a href="/" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + T.h + '</a></div>';
-    return '<!DOCTYPE html><html lang="' + (HTML_LANG_SRV[lang] || 'zh-Hant') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALLEZ — ' + code + '</title></head>'
-      + '<body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,\'PingFang HK\',\'Microsoft JhengHei\',sans-serif;background:#f2f4f0;color:#1c1e1a">'
-      + navBar
-      + '<div style="max-width:640px;margin:0 auto;padding:48px 20px 64px;text-align:center">'
-      + '<div style="font-size:34px;font-weight:900;letter-spacing:1px">ALLEZ<span style="color:#d92323">.</span></div>'
-      + '<div style="font-size:52px;font-weight:900;margin-top:26px">' + code + '</div>'
-      + '<p style="font-size:15px;color:#555;margin-top:10px">' + msg + '</p>'
-      + '<p style="margin-top:24px"><a href="/" style="display:inline-block;background:#d92323;color:#fff;text-decoration:none;font-weight:700;padding:11px 26px;border-radius:8px">' + T.back + '</a></p>'
-      + '</div></body></html>';
+    const body = '<section class="sec"><div style="max-width:640px;margin:0 auto;padding:32px 0 48px;text-align:center">'
+      + '<div style="font-size:52px;font-weight:900" class="fd">' + code + '</div>'
+      + '<p style="font-size:15px;color:var(--dim);margin-top:10px">' + msg + '</p>'
+      + '<p style="margin-top:24px"><a href="/" class="btn btn-red" style="text-decoration:none">' + T.back + '</a></p>'
+      + '</div></section>';
+    return require('./shell').page({ title: 'ALLEZ — ' + code, page: 'error', active: '', lang: lang, body: body });
   };
   const shelvedPage = (lang) => {
     const T = epTxt(lang);
-    return '<!DOCTYPE html><html lang="' + (HTML_LANG_SRV[lang] || 'zh-Hant') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALLEZ — ' + T.shT + '</title></head>'
-      + '<body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,\'PingFang HK\',\'Microsoft JhengHei\',sans-serif;background:#f2f4f0;color:#1c1e1a">'
-      + '<div style="max-width:1060px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px">'
-      + '<a href="/" style="font-size:22px;font-weight:900;letter-spacing:1px;color:inherit;text-decoration:none">ALLEZ<span style="color:#d92323">.</span></a>'
-      + '<span style="font-size:11px;font-weight:700;color:#b01e1e;border:1px solid #d92323;border-radius:20px;padding:2px 9px">Beta</span>'
-      + '<span style="flex:1"></span>'
-      + '<a href="/races" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + T.r + '</a>'
-      + '<a href="/calendar" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + T.c + '</a>'
-      + '<a href="/" style="color:inherit;text-decoration:none;font-size:14px;font-weight:600">' + T.h + '</a></div>'
-      + '<div style="max-width:640px;margin:0 auto;padding:48px 20px 64px;text-align:center">'
-      + '<div style="font-size:34px;font-weight:900;letter-spacing:1px">ALLEZ<span style="color:#d92323">.</span></div>'
-      + '<p style="font-size:15px;color:#555;margin-top:26px">' + T.shB + '</p>'
-      + '<p style="margin-top:24px"><a href="/races" style="display:inline-block;background:#d92323;color:#fff;text-decoration:none;font-weight:700;padding:11px 26px;border-radius:8px">' + T.shBtn + '</a></p>'
-      + '</div></body></html>';
+    const body = '<section class="sec"><div style="max-width:640px;margin:0 auto;padding:32px 0 48px;text-align:center">'
+      + '<div style="font-size:26px;font-weight:900">' + T.shT + '</div>'
+      + '<p style="font-size:15px;color:var(--dim);margin-top:12px">' + T.shB + '</p>'
+      + '<p style="margin-top:24px"><a href="/races" class="btn btn-red" style="text-decoration:none">' + T.shBtn + '</a></p>'
+      + '</div></section>';
+    return require('./shell').page({ title: 'ALLEZ — ' + T.shT, page: 'error', active: '', lang: lang, body: body });
   };
   const send = (code, obj, type) => {
     const body = Buffer.isBuffer(obj) ? obj : (type && typeof obj === 'string') ? obj : JSON.stringify(obj);
@@ -2550,6 +2554,30 @@ const server = http.createServer(async (req, res) => {
       const csv = handleRemindersExport(url);
       if (csv === null) return send(403, { error: 'forbidden' });
       return send(200, csv, 'text/csv; charset=utf-8');
+    }
+    if (req.method === 'GET' && url.pathname === '/unsubscribe') {
+      const tok = String(url.searchParams.get('t') || '');
+      const ix = tok ? remindersStore.signups.findIndex(x => x && x.unsub && x.unsub === tok) : -1;
+      const ush = require('./shell');
+      const uen = reqLangVal === 'en';
+      let uBody;
+      if (ix >= 0) {
+        const gone = remindersStore.signups[ix];
+        remindersStore.signups.splice(ix, 1);
+        saveReminders();
+        uBody = '<section class="sec"><div class="sec-head"><h2>' + (uen ? 'Reminders stopped' : '已取消提醒') + '</h2><span class="line"></span></div>'
+          + '<div class="panel"><p style="font-size:15px">' + (uen
+            ? 'You will no longer receive reminders for ' + escHtml(gone.raceName || gone.raceKey) + '. Your other reminder signups, if any, are unchanged.'
+            : '你已取消「' + escHtml(gone.raceName || gone.raceKey) + '」的提醒，不會再收到這場賽事的提醒電郵。你的其他提醒登記（如有）不受影響。') + '</p>'
+          + '<p style="margin-top:14px"><a class="btn btn-red" href="/races" style="text-decoration:none">' + (uen ? 'Browse races' : '瀏覽賽事') + '</a></p></div></section>';
+      } else {
+        uBody = '<section class="sec"><div class="sec-head"><h2>' + (uen ? 'Link not recognised' : '連結無法識別') + '</h2><span class="line"></span></div>'
+          + '<div class="panel"><p style="font-size:15px">' + (uen
+            ? 'This unsubscribe link is not valid — the reminders may already have been stopped. If you keep receiving reminders, reply to any of them and we will sort it out.'
+            : '這條取消連結無效 — 提醒可能已經取消。如你仍然收到提醒電郵，回覆任何一封告訴我們，我們會處理。') + '</p>'
+          + '<p style="margin-top:14px"><a class="btn btn-red" href="/races" style="text-decoration:none">' + (uen ? 'Browse races' : '瀏覽賽事') + '</a></p></div></section>';
+      }
+      return send(200, ush.page({ title: uen ? 'ALLEZ — Unsubscribe' : 'ALLEZ — 取消提醒', page: 'static', active: '', lang: reqLangVal, body: uBody }), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/api/admin/members') {
       const admM = handleAdminMembers(url, req);

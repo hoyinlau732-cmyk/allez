@@ -113,6 +113,12 @@ function build(lang, nextRaw) {
     + '<p class="p-note" style="margin-top:10px">' + (en
       ? 'Your email is used only to log you in and to sync your list and profile across your devices.'
       : '你的電郵只會用於登入，以及在你的裝置之間同步你的清單與個人檔案。') + '</p>'
+    + '<p class="p-note" style="margin-top:6px">' + (en
+      ? 'Password: 8 to 200 characters.'
+      : '密碼規則：最少 8 個字，最多 200 個字。') + '</p>'
+    + '<label class="consent" style="margin-top:10px"><input type="checkbox" id="rg-terms" style="width:18px;height:18px;flex:none;margin-top:2px"><span>' + (en
+      ? 'I have read and agree to the <a href="/terms" style="color:var(--accent);font-weight:700">Terms</a> and <a href="/privacy" style="color:var(--accent);font-weight:700">Privacy Policy</a>.'
+      : '我已閱讀並同意<a href="/terms" style="color:var(--accent);font-weight:700">使用條款</a>與<a href="/privacy" style="color:var(--accent);font-weight:700">私隱政策</a>。') + '</span></label>'
     + '<div style="margin-top:12px"><button type="button" class="btn btn-red" id="rg-btn">' + (en ? 'Register' : '註冊') + '</button></div>'
     + '<div class="answer" id="rg-out" style="display:none"></div>'
     + '</div>'

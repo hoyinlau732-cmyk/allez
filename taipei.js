@@ -430,7 +430,7 @@ function postRaceSectionEn() {
 function countdownChipEn() {
   if (!DATA || !DATA.race || !DATA.race.date) return '';
   const days = Math.round((new Date(DATA.race.date + 'T12:00:00') - new Date(hkTodayStr() + 'T12:00:00')) / 86400000);
-  if (days > 0) return '<div style="margin-top:10px"><span class="dchip">Race day in ' + days + ' days</span></div>';
+  if (days > 0) return '<div style="margin-top:10px"><span class="dchip">Race day in ' + days + (days === 1 ? ' day' : ' days') + '</span></div>';
   if (days === 0) return '<div style="margin-top:10px"><span class="dchip">Race day today</span></div>';
   return '';
 }

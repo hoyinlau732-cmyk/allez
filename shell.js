@@ -17,7 +17,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
     /* brand red scale (identity: base #d92323) */
     --brand: #d92323; --brand-hover: #b01e1e; --brand-text: #b01e1e; --brand-tint: #fbe9e9; --brand-bright: #ff6b64; --on-brand: #ffffff;
     /* warm-grey neutral scale (#f2f4f0 / #10130e lineage; no pure black/white) */
-    --n-100: #f2f4f0; --n-50: #fcfcfa; --n-200: #e9ece5; --n-300: #d8dcd2; --n-400: #b9beb0; --n-600: #545b52; --n-900: #171a16; --n-950: #10130e; --on-ink: #f5f7f1;
+    --n-100: #f2f4f0; --n-50: #fcfcfa; --n-200: #e9ece5; --n-300: #d8dcd2; --n-400: #b9beb0; --n-600: #454b44; --n-900: #171a16; --n-950: #10130e; --on-ink: #f5f7f1;
     /* semantic colours — separate from brand */
     --warn: #e8590c; --warn-strong: #c2410c; --warn-text: #c2410c; /* deep-orange warning family; #e8590c is accents/bars only (white text on it fails AA), chips use the darker shade, text uses --warn-text */
     --amber: #e8a13a; --amber-text: #231600;
@@ -38,7 +38,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
       --warn: #f0762a; --warn-strong: #c2410c; --warn-text: #f0762a;
       --ok-bg: #17351d; --ok-text: #7ed492;
       --bg: #131511; --surface: #1f211d; --surface-alt: #2b2d27;
-      --text: #f2f3ed; --dim: #a9aea1;
+      --text: #f2f3ed; --dim: #bcc0b4;
       --border: #3b3e36; --border-strong: #4a4d43;
       --accent: var(--brand); --accent-soft: var(--brand-tint); --accent-bright: var(--brand-bright);
       --ink: #f2f3ed; --on-ink: #14160f;
@@ -130,7 +130,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   #tb-toggle { display: inline-flex; margin-left: auto; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); border-radius: 999px; padding: 6px 13px; min-height: 44px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; }
   .tb-badge { display: none; background: var(--accent); color: var(--on-accent); border-radius: 999px; font-size: 11px; font-weight: 800; min-width: 18px; height: 18px; padding: 0 5px; align-items: center; justify-content: center; }
   #filter-body { display: none; }
-  .toolbar.open #filter-body { display: block; }
+  .toolbar.open #filter-body { display: block; max-height: 46vh; overflow-y: auto; }
   .toolbar:not(.open) { padding: 8px 0 10px; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .chip { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px; }
@@ -145,6 +145,12 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .tb-selects select { flex: 1 1 150px; }
   .tb-label { align-self: center; font-size: 12.5px; font-weight: 800; color: var(--dim); margin-right: 2px; }
   select, input, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; font-family: inherit; background: var(--surface); color: var(--text); }
+  /* hero search: the global width:100% would squeeze the placeholder out
+     of the flex row — the input takes the free space, the button its own */
+  .hero-search input[type="search"] { flex: 1 1 0; min-width: 0; width: auto; }
+  .hero-search .btn { flex: none; }
+  .tb-sortwrap { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); font-size: 13px; font-weight: 700; min-height: 44px; }
+  .tb-sortwrap select { width: auto; min-height: 44px; padding: 6px 8px; font-size: 13.5px; font-weight: 700; }
   textarea { min-height: 48px; resize: vertical; }
 
   /* ---------- rankings ---------- */
@@ -185,7 +191,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .datebox.tbc { font-size: 12px; font-weight: 800; line-height: 1.5; padding: 12px 4px; }
   .card-main { flex: 1; min-width: 0; }
   .card h3 { font-size: var(--fs-4); font-weight: 900; line-height: 1.35; }
-  .card .en { color: var(--dim); font-size: var(--fs-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .en { color: var(--dim); font-size: var(--fs-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* badges / chips share one baseline style: --fs-1, same padding + pill */
   .badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 9px 0 4px; align-items: center; }
   .badge { font-size: var(--fs-1); font-weight: 800; padding: 2px 9px; border-radius: 999px; white-space: nowrap; line-height: 1.5; }
@@ -358,7 +364,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .empty { color: var(--dim); text-align: center; padding: 34px 0; font-size: 14px; }
 
   /* ---------- source line / fx / deep fields ---------- */
-  .srcline { margin-top: 10px; font-size: var(--fs-1); color: var(--dim); border-top: 1px solid var(--border); padding-top: 8px; }
+  .srcline { margin-top: 10px; font-size: 12.5px; color: var(--dim); border-top: 1px solid var(--border); padding-top: 8px; }
   .srcline a { color: var(--dim); font-weight: 700; }
   /* deadline chips: semantic warning family only — brand red never appears here */
   .dlchip { display: inline-block; font-size: var(--fs-1); font-weight: 700; border-radius: 999px; padding: 2px 9px; line-height: 1.5; border: 1px solid var(--border-strong); color: var(--dim); vertical-align: 1px; }
@@ -392,7 +398,14 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
     #stickybar .btn-line { color: var(--on-ink); border-color: var(--on-ink); }
   }
   .lastyear { margin-top: 4px; }
-  .fx { font-size: var(--fs-1); color: var(--dim); font-weight: 700; display: block; }
+  .fx { font-size: 12.5px; color: var(--dim); font-weight: 700; display: block; }
+  /* detail loading skeleton (wave 7): reserve the card's height so the
+     footer does not jump while the full race record loads */
+  #race-detail { min-height: 430px; }
+  .skel { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: var(--sp-5); }
+  .skel .sk-bar { height: 14px; border-radius: 6px; background: var(--surface-alt); margin-bottom: 12px; animation: skpulse 1.2s ease-in-out infinite; }
+  .skel .sk-bar.w40 { width: 40%; } .skel .sk-bar.w70 { width: 70%; } .skel .sk-bar.w55 { width: 55%; }
+  @keyframes skpulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
   .deepbox { margin-top: 10px; border: 1px dashed var(--border-strong); border-radius: 10px; padding: 4px 12px 8px; }
   .deepbox .dt2 { font-size: var(--fs-1); font-weight: 800; color: var(--dim); letter-spacing: 1px; margin-top: 6px; }
   .deepbox .dsrc { font-size: var(--fs-1); color: var(--dim); margin-top: 6px; }
@@ -560,6 +573,9 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cal-head h3 { font-size: 19px; font-weight: 900; }
   .cal-nav { margin-left: auto; display: flex; gap: 8px; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
+  #cal-day { border-radius: var(--radius); scroll-margin-top: 70px; }
+  #cal-day.cal-flash { animation: calflash 1.6s ease-out; }
+  @keyframes calflash { 0% { background: var(--accent-soft); } 100% { background: transparent; } }
   .cal-wd { text-align: center; font-size: 12px; font-weight: 800; color: var(--dim); padding: 3px 0; }
   .cal-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; min-height: 64px; padding: 4px; text-align: left; font-family: inherit; cursor: pointer; display: block; width: 100%; color: var(--text); }
   .cal-cell.empty { background: transparent; border: none; cursor: default; min-height: 0; }
@@ -792,12 +808,38 @@ function isCurated(r) {
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function fmtAnswer(t) {
-  var s = esc(String(t == null ? '' : t));
-  s = s.split(String.fromCharCode(96)).join('');
-  s = s.replace(/\\*\\*([^*]+)\\*\\*/g, '<strong>$1</strong>');
-  s = s.replace(/^#{1,4} *(.*)$/gm, '<strong>$1</strong>');
-  s = s.replace(/^\\s*[-*] +(.*)$/gm, '・$1');
-  return s.split(NL).join('<br>');
+  var raw = String(t == null ? '' : t);
+  // Wave 7 (G23): never render the raw system-check scaffolding. Lines
+  // carrying 系統核對 are the model's context, not its answer; a line
+  // repeated verbatim, or an apology restart (the model correcting
+  // itself mid-answer), is dropped the same way.
+  var srcLines = raw.split('\\n'), kept = [];
+  srcLines.forEach(function (ln, i) {
+    if (ln.indexOf('系統核對') >= 0) return;
+    var tr = ln.replace(/^\\s+|\\s+$/g, '');
+    if (i > 0 && tr && /^(抱歉|不好意思|唔好意思|對不起)/.test(tr)) return;
+    if (tr && kept.length && kept[kept.length - 1].replace(/^\\s+|\\s+$/g, '') === tr) return;
+    kept.push(ln);
+  });
+  var out = kept.map(function (ln) {
+    // G25: checklist-style lines ([ ] … / ☐ …) become real checkboxes;
+    // bare URLs become links. Both used to render as literal text.
+    var m = ln.match(/^\\s*(?:[-*]\\s*)?\\[\\s?\\]\\s*(.+)$/) || ln.match(/^\\s*☐\\s*(.+)$/);
+    var s = esc(m ? m[1] : ln);
+    s = s.split(String.fromCharCode(96)).join('');
+    s = s.replace(/\\*\\*([^*]+)\\*\\*/g, '<strong>$1</strong>');
+    if (!m) {
+      s = s.replace(/^#{1,4} *(.*)$/, '<strong>$1</strong>');
+      s = s.replace(/^\\s*[-*] +(.*)$/, '・$1');
+    }
+    s = s.replace(/https?:\\/\\/[^\\s<，。；：、）】」』]+/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>'; });
+    if (m) return '<label class="checkitem"><input type="checkbox"><span>' + s + '</span></label>';
+    return s;
+  });
+  return out.join('<br>');
+}
+function aiDisclaimerHtml() {
+  return '<div style="margin-top:10px;font-size:12px;color:var(--dim)">' + (EN ? 'Generated from this site’s verified race data — check the organiser’s official announcement before entering.' : '內容按本站已核實的賽事資料生成；報名前請以主辦單位官方公布為準。') + '</div>';
 }
 function hexA(hex, a) {
   var n = parseInt(hex.slice(1), 16);
@@ -1234,17 +1276,22 @@ function card(r) {
     + '<div class="ep-area" id="ep-' + key + '"></div>';
   if (!isFinished && entryLive(r)) esRows += '<button type="button" class="es-row" data-esremind="' + key + '">' + (EN ? 'Email reminders' : '登記提醒') + '</button>';
   else if (!entryLive(r) || isFinished) esRows += officialRow;
-  esRows += '<button type="button" class="es-row" data-want="' + key + '">' + (wantOn ? (EN ? '✓ In my list' : '✓ 已加入清單') : (EN ? 'Add to my list' : '加入我的清單')) + '</button>';
+  /* Wave 7 dedupe: no 加入我的清單 row in the sheet — the 想報名 toggle
+     sits directly beside the 報名 button that opens this sheet, on the
+     same card. */
   var esSec = '';
   esSec += '<button type="button" class="es-row es-nav" data-guide="' + key + '" data-esgoto="g-' + key + '">' + (EN ? 'Entry guide' : '報名指南') + '</button>';
   esSec += '<button type="button" class="es-row" data-entered="' + key + '">' + (entOn ? (EN ? '✓ Entered' : '✓ 已報名') : (EN ? 'Mark as entered' : '標記已報名')) + '</button>';
   if (eligHtml(r)) esSec += '<button type="button" class="es-row es-nav" data-scrollto="rs-elig" data-esgoto="rs-elig">' + (EN ? 'Entry requirements' : '資格清單') + '</button>';
-  esSec += '<button type="button" class="es-row es-nav" data-detail="' + key + '" data-esgoto="d-' + key + '">' + (EN ? 'Race details' : '賽事詳情') + '</button>';
+  /* Wave 7 dedupe: no 賽事詳情 row — the sheet only exists on the race
+     detail page itself, so a row scrolling to the details block of the
+     page the visitor is already reading is a duplicate action. */
   esSec += '<button type="button" class="es-row" data-esshare="' + key + '">' + (EN ? 'Share ▾' : '分享 ▾') + '</button>'
     + '<span class="sharemenu" id="esm-' + key + '" style="display:none"><button class="btn btn-line" data-share="' + key + '">' + (EN ? 'Copy link' : '分享連結') + '</button><button class="btn btn-line" data-sharecard="' + key + '">' + (EN ? 'Share card' : '分享圖卡') + '</button></span>';
   esSec += '<button type="button" class="es-row es-nav" data-asktoggle="' + key + '" data-esgoto="ask-' + key + '">' + (EN ? 'Ask a question' : '提問') + '</button>';
   esSec += '<button type="button" class="es-row es-nav" data-cmttoggle="' + key + '" data-esgoto="cmt-' + key + '">' + (EN ? 'Comments' : '留言') + '</button>';
-  if (!isFinished && entryLive(r)) esSec += officialRow;
+  /* Wave 7 dedupe: no second 官方網站 row here — for an entry-live race
+     the sheet's primary row already goes to the same official URL. */
   if (r.sourceKey === 'schkm-2027' && location.pathname !== '/schkm') esSec += '<a class="es-row" href="/schkm">' + (EN ? 'SCHKM page →' : '渣馬專頁 →') + '</a>';
   var sheetHtml = '<div class="esheet" id="es-' + key + '" aria-hidden="true"><div class="es-back" data-esclose="' + key + '"></div>'
     + '<div class="es-panel" role="dialog" aria-modal="true" aria-label="' + (EN ? 'Entry options' : '報名選項') + '">'
@@ -1380,19 +1427,29 @@ function fuzzyRace(r, q) {
 function suggestRace(q) {
   var n = normQ(q);
   if (!n || n.length < 2) return null;
-  var best = null, bestScore = 0;
+  var best = null, bestPrefix = 0, bestContain = false;
   RACES.forEach(function (r) {
     [r.nameZh, r.nameEn].forEach(function (nm) {
       if (!nm) return;
       var t = normQ(nm);
-      var sc = 0, i = 0;
-      while (i < Math.min(n.length, t.length) && n.charAt(i) === t.charAt(i)) { sc++; i++; }
-      if (n.length >= 3 && t.indexOf(n.slice(0, 3)) >= 0) sc += 2;
-      if (sc > bestScore) { bestScore = sc; best = { name: nm, q: nm }; }
+      var pre = 0;
+      while (pre < Math.min(n.length, t.length) && n.charAt(pre) === t.charAt(pre)) pre++;
+      var contain = t.indexOf(n) >= 0 || (t.length >= 3 && n.indexOf(t) >= 0);
+      if ((contain && !bestContain) || (contain === bestContain && pre > bestPrefix)) {
+        best = { name: nm, q: nm }; bestPrefix = pre; bestContain = contain;
+      }
     });
   });
-  if (bestScore >= 2 || (bestScore >= 1 && !/[a-z]/.test(n) && n.length <= 3)) return best;
-  return null;
+  // Suggest only when confident (wave 7, tightened after the first
+  // pass still guessed): full containment either way, or a shared
+  // prefix covering most of what the visitor typed. A bare 5-letter
+  // prefix on a 16-letter query ("Standrd Chartered" -> a Taipei race
+  // sharing only "stand") is a guess, not a suggestion. CJK queries
+  // keep the lower bar: a 2+ character prefix on a 3+ character query.
+  if (!best) return null;
+  if (bestContain) return best;
+  if (/[a-z]/.test(n)) return (bestPrefix >= 4 && bestPrefix >= n.length * 0.6) ? best : null;
+  return (n.length >= 3 && bestPrefix >= 2) ? best : null;
 }
 function syncUrl() {
   if (!document.getElementById('grid')) return;
@@ -1453,9 +1510,23 @@ function matchRace(r, f) {
   if (dsel.length && !r._dist.some(function (bk) { return f.dist[bk]; })) return false;
   return true;
 }
+/* 精選 balance (wave 7): the curated set is small and HKAAA's athletics
+   series can fill most of it, which reads as a trials calendar rather
+   than featured races. At most 2 athletics/track races lead the curated
+   default; the rest stay in the list, behind everything else. The
+   deadline order itself is untouched, so the visible order still
+   matches the 最快截止 label for the races that lead. */
+function curatedBalance(list) {
+  var ath = 0, lead = [], rest = [];
+  list.forEach(function (r) {
+    if ((r.sport === 'athletics' || r.raceType === 'track') && ++ath > 2) rest.push(r);
+    else lead.push(r);
+  });
+  return lead.concat(rest);
+}
 function filtered() {
   var list = RACES.filter(function (r) { return matchRace(r, F); });
-  if (MODE === 'curated' && !filtersActive()) return sortRaces(list.filter(isCurated));
+  if (MODE === 'curated' && !filtersActive()) return curatedBalance(sortRaces(list.filter(isCurated)));
   return sortRaces(list);
 }
 /* The three sort tabs state their trade-off in their labels: earliest
@@ -1501,7 +1572,7 @@ function sortRaces(list) {
    same actionability order as the deadline sort, so closed races never
    headline the picks. */
 function curatedList() {
-  return RACES.filter(isCurated).sort(function (a, b) {
+  return curatedBalance(RACES.filter(isCurated).sort(function (a, b) {
     var f = (raceFinished(a) ? 1 : 0) - (raceFinished(b) ? 1 : 0); if (f) return f;
     // Editorial order for the picks: road races — what most runners are
     // looking for — lead; track championships sit behind them.
@@ -1511,7 +1582,7 @@ function curatedList() {
     var ka = dlSortKey(a), kb = dlSortKey(b);
     if (ka !== kb) return ka < kb ? -1 : 1;
     return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999'));
-  });
+  }));
 }
 function filtersActive() {
   var dsel = Object.keys(F.dist).some(function (k) { return F.dist[k]; });
@@ -1645,17 +1716,9 @@ function render(reset, appendMore) {
       : (EN ? 'No races match. Try loosening the filters or clearing them.' : '沒有符合的賽事，試試放寬條件或清除篩選。');
     var sgEl = document.getElementById('ge-sug');
     if (sgEl) sgEl.addEventListener('click', function (ev) { ev.preventDefault(); var se = document.getElementById('f-search'); if (se) se.value = sug.q; F.q = sug.q; var sr = null; for (var i = 0; i < RACES.length; i++) { if (RACES[i].nameZh === sug.name || RACES[i].nameEn === sug.name) { sr = RACES[i]; break; } } if (sr && raceFinished(sr) && F.hidePast) { F.hidePast = false; var tg = document.getElementById('tg-hideclosed'); if (tg) tg.classList.remove('on'); } applyFilter(false); });
-    // Zero results is a dead end at the moment of strongest intent:
-    // when the closest match is a closed / unannounced race, offer the
-    // next-edition notify right here instead of losing the visitor.
-    if (sug) {
-      var sugRace = null;
-      for (var sri = 0; sri < RACES.length; sri++) { if (RACES[sri].nameZh === sug.name || RACES[sri].nameEn === sug.name) { sugRace = RACES[sri]; break; } }
-      if (sugRace && notifyPhase(sugRace)) {
-        geEl.innerHTML += '<div style="margin-top:12px;max-width:520px">' + notifyBlockHtml(esc(sugRace.sourceKey)) + '</div>';
-        bindNotifyButtons();
-      }
-    }
+    // Wave 7: no email capture on a zero-result search — the visitor
+    // just failed to find something; asking for an email here reads as
+    // a trap. The suggestion and the one-tap relaxation stay.
     var relax = bestRelaxation();
     if (relax) {
       geEl.innerHTML += '<div style="margin-top:12px">' + (EN ? 'Loosening just the ' + relax.dim.en + ' gives ' + relax.n + (relax.n === 1 ? ' race' : ' races') + '.' : '只放寬「' + relax.dim.zh + '」一項，可找到 ' + relax.n + ' 場。')
@@ -2148,7 +2211,7 @@ function bindCardButtons() {
     post('/api/assistant', { key: key, question: q }).then(function (d) {
       if (settled) return; settled = true; clearTimeout(to); pend.stop();
       ans.style.display = 'block';
-      ans.innerHTML = d.answer ? fmtAnswer(d.answer) : '出了問題：' + esc(d.error || '未知錯誤');
+      ans.innerHTML = d.answer ? fmtAnswer(d.answer) + aiDisclaimerHtml() : '出了問題：' + esc(d.error || '未知錯誤');
       btn.disabled = false;
     }).catch(function () {
       if (settled) return; settled = true; clearTimeout(to); pend.stop();
@@ -2951,7 +3014,7 @@ function renderStrip() {
   if (!next && !nd) { box.innerHTML = ''; box.style.display = 'none'; return; }
   box.style.display = '';
   var h = '<div class="mystrip-in"><span class="ms-t">' + (EN ? 'Your latest' : '我的近況') + '</span>';
-  if (next) { var dd = daysToDate(next.startDate); h += '<a class="ms-item" href="/race/' + esc(next.sourceKey) + '">' + esc(dispName(next)) + ' · ' + (dd === 0 ? (EN ? 'today' : '今日') : (EN ? 'in ' + dd + ' days' : '還有 ' + dd + ' 日')) + '</a>'; }
+  if (next) { var dd = daysToDate(next.startDate); h += '<a class="ms-item" href="/race/' + esc(next.sourceKey) + '">' + esc(dispName(next)) + ' · ' + (dd === 0 ? (EN ? 'today' : '今日') : (EN ? 'in ' + dd + (dd === 1 ? ' day' : ' days') : '還有 ' + dd + ' 日')) + '</a>'; }
   if (nd) h += '<a class="ms-item" href="/race/' + esc(nd.r.sourceKey) + '">' + esc(nd.label) + '：' + esc(dispName(nd.r)) + ' · ' + fmtMDW(nd.date) + '</a>';
   h += '<a class="ms-item ms-go" href="/my">' + (EN ? 'My list →' : '我的清單 →') + '</a></div>';
   box.innerHTML = h;
@@ -2965,15 +3028,15 @@ function myCountTxt(r) {
   if (p === 'open' || p === 'ballot-open') {
     var dl = r.entryDeadline || r.ballotCloseDate;
     var d1 = daysTo(dl);
-    if (d1 !== null && d1 >= 0) return EN ? (d1 === 0 ? 'Entries close today' : 'Entries close in ' + d1 + ' days') : (d1 === 0 ? '今日截止' : '還有 ' + d1 + ' 日截止');
+    if (d1 !== null && d1 >= 0) return EN ? (d1 === 0 ? 'Entries close today' : 'Entries close in ' + d1 + (d1 === 1 ? ' day' : ' days')) : (d1 === 0 ? '今日截止' : '還有 ' + d1 + ' 日截止');
   }
   if (p === 'upcoming') {
     var d2 = daysTo(entryOpenDateOf(r));
-    if (d2 !== null && d2 >= 0) return EN ? (d2 === 0 ? 'Entries open today' : 'Entries open in ' + d2 + ' days') : (d2 === 0 ? '今日開報' : '還有 ' + d2 + ' 日開報');
+    if (d2 !== null && d2 >= 0) return EN ? (d2 === 0 ? 'Entries open today' : 'Entries open in ' + d2 + (d2 === 1 ? ' day' : ' days')) : (d2 === 0 ? '今日開報' : '還有 ' + d2 + ' 日開報');
   }
   if (raceFinished(r)) return EN ? 'Finished' : '已完賽';
   var d3 = daysToDate(r.startDate);
-  if (d3 !== null && d3 >= 0) return EN ? (d3 === 0 ? 'Race day today' : 'Race day in ' + d3 + ' days') : (d3 === 0 ? '今日比賽' : '還有 ' + d3 + ' 日比賽');
+  if (d3 !== null && d3 >= 0) return EN ? (d3 === 0 ? 'Race day today' : 'Race day in ' + d3 + (d3 === 1 ? ' day' : ' days')) : (d3 === 0 ? '今日比賽' : '還有 ' + d3 + ' 日比賽');
   return '';
 }
 /* Saved-row extras (wave 4): the exact closing date+time where the
@@ -3048,7 +3111,7 @@ function renderMine() {
     seasonHtml += '<div class="mine-gt" style="margin-top:16px">' + (EN ? 'My season timeline' : '我的賽季時間表') + '</div>'
       + sev.map(function (e) {
         var d = daysToDate(e.date);
-        var when = d === 0 ? (EN ? 'Today' : '今日') : (EN ? 'in ' + d + ' days' : '還有 ' + d + ' 日');
+        var when = d === 0 ? (EN ? 'Today' : '今日') : (EN ? 'in ' + d + (d === 1 ? ' day' : ' days') : '還有 ' + d + ' 日');
         return '<div class="mine-item"><div class="mine-info"><div class="nm"><a href="/race/' + esc(e.r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(e.r)) + '</a></div>'
           + '<div class="meta">' + e.label + ' · ' + fmtMDW(e.date) + '</div></div>'
           + '<div class="mine-days fd">' + when + '</div></div>';
@@ -3064,7 +3127,7 @@ function renderMine() {
   }
   var profHtml = '';
   if (hasProf && !entered.length && !want.length) {
-    profHtml = '<p style="font-size:14px">個人檔案已記錄。<a href="/match" style="color:var(--accent);font-weight:700">去個人篩選重新選擇 →</a></p>';
+    profHtml = '<p style="font-size:14px">個人檔案已記錄。<a href="/match" style="color:var(--accent);font-weight:700">去幫我選重新選擇 →</a></p>';
   }
   // /my is tabbed (2026-12-17): 清單 / 賽季曆 / 起跑清單 / 訂閱.
   // The hub keeps the original single-scroll composition.
@@ -3256,7 +3319,9 @@ function renderDefaultPreview() {
 function renderHubPreview() {
   var el = document.getElementById('hub-grid');
   if (!el) return;
-  var list = curatedList().slice(0, 6);
+  var excl = hubPersonalKeys().concat(hubCdKeys(hubPersonalKeys()));
+  RACES.filter(function (r) { return r.keyRace && !raceFinished(r); }).forEach(function (r) { if (excl.indexOf(r.sourceKey) < 0) excl.push(r.sourceKey); });
+  var list = curatedList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 6);
   el.innerHTML = list.length ? list.map(cardSlim).join('') : '<p style="color:var(--dim);font-size:13.5px">暫時未有精選賽事，去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部。</p>';
   bindCardButtons();
 }
@@ -4025,7 +4090,14 @@ function renderFirst() {
   }
   list = list.slice(0, 6);
   var note = document.getElementById('bq-note');
-  if (note) note.textContent = (answered && list.length) ? '按你的答案，這幾場適合你現在試：' : '';
+  if (note) {
+    var noteTxt = (answered && list.length) ? '按你的答案，這幾場適合你現在試：' : '';
+    // Wave 7 (H34): low current capacity + a near-term first race gets
+    // one gentle health line — encouragement with a safety note, never
+    // a warning wall.
+    if (BQ.walk === 'no' && BQ.when === 'soon') noteTxt = (noteTxt ? noteTxt + ' ' : '') + (EN ? 'One gentle note: if 30 minutes of walking is not there yet and race day is close, build up gradually first — and if anything feels unwell, check with a doctor before deciding to race.' : '溫馨提示：暫時未能走 30 分鐘、比賽日子又近，不妨先循序漸進練好體能；身體如有不適，先諮詢醫生意見再決定參賽。');
+    note.textContent = noteTxt;
+  }
   if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (answered ? '按你的答案，暫時未有完全適合的比賽 — 可更改答案，或到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>瀏覽。' : '暫時未有適合新手的香港比賽，可去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>瀏覽。') + '</p>'; return; }
   el.innerHTML = list.map(function (r) {
     var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(dispVenue(r)) : '');
@@ -4136,10 +4208,25 @@ function submitCdReminder(key, kind, btn) {
    their own section below), tiered by urgency instead of one flat
    list running hundreds of days out. */
 var CD_F = { hk: false, road: false };
-function renderCountdown() {
+/* Home dedupe (wave 7): a saved race used to appear up to four times on
+   the home page (strip, 我的比賽, countdown strip, key races, featured
+   grid). Discovery modules now exclude races already shown by the
+   modules above them: personal modules claim the visitor's saved list,
+   the countdown strip claims its six, key races claim theirs. */
+function hubPersonalKeys() {
+  var list = loadList();
+  return Object.keys(list).filter(function (k) { return RACE_BY_KEY[k]; });
+}
+function cdClosings() {
   var ups = RACES.filter(function (r) { var a = cdAction(r); return a && daysTo(a.date) !== null && daysTo(a.date) >= 0; })
     .sort(function (a, b) { return cdAction(a).date.localeCompare(cdAction(b).date); });
-  var closings = ups.filter(function (r) { return cdAction(r).kind !== 'open'; });
+  return ups.filter(function (r) { return cdAction(r).kind !== 'open'; });
+}
+function hubCdKeys(excl) {
+  return cdClosings().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 6).map(function (r) { return r.sourceKey; });
+}
+function renderCountdown() {
+  var closings = cdClosings();
   var el = document.getElementById('cd-list');
   if (el) {
     var list = closings;
@@ -4172,7 +4259,7 @@ function renderCountdown() {
   // Home strip is headed 即將截止 (closing soon): openings never
   // appear in it (wave 4) — closings only, up to six, urgency order.
   var hubEl = document.getElementById('hub-cd-list');
-  if (hubEl) hubEl.innerHTML = closings.slice(0, 6).map(cdRow).join('');
+  if (hubEl) { var pk = hubPersonalKeys(); hubEl.innerHTML = closings.filter(function (r) { return pk.indexOf(r.sourceKey) < 0; }).slice(0, 6).map(cdRow).join(''); }
   bindCountdown();
 }
 function keyRow(r) {
@@ -4211,6 +4298,8 @@ function renderKeyRaces() {
     return r.entryDeadline || r.startDate || '9999';
   }
   list.sort(function (a, b) { var s = score(a) - score(b); if (s) return s; return String(nd(a)).localeCompare(String(nd(b))); });
+  var excl = hubPersonalKeys().concat(hubCdKeys(hubPersonalKeys()));
+  list = list.filter(function (r) { return excl.indexOf(r.sourceKey) < 0; });
   el.innerHTML = list.length ? list.slice(0, 8).map(keyRow).join('') : '<div class="empty">暫時未有重點賽事資料。</div>';
 }
 
@@ -4459,7 +4548,7 @@ function renderPbGap() {
   } else if (Object.keys(pbs).length) {
     h += '<p style="font-size:14px">讀到你的 PB，但還需要性別（與渣馬挑戰組的年齡組別）才能對照 — 在下面補上。</p>';
   } else {
-    h += '<p style="font-size:14px">未有可對照的 PB — 在下面輸入你的最佳時間，即可對照百傑門檻與渣馬挑戰組達標線。還沒有 PB？去<a href="/match" style="color:var(--accent);font-weight:700">個人篩選</a>填寫你的水平。</p>';
+    h += '<p style="font-size:14px">未有可對照的 PB — 在下面輸入你的最佳時間，即可對照百傑門檻與渣馬挑戰組達標線。還沒有 PB？去<a href="/match" style="color:var(--accent);font-weight:700">幫我選</a>填寫你的水平。</p>';
   }
   // Entry form (structured PBs) — always available to add/correct.
   function tInputs(k) {
@@ -4839,8 +4928,10 @@ function wireAccountPage() {
     var name = document.getElementById('rg-name').value.trim();
     if (!email) { acctMsg('rg-out', EN ? 'Enter your email first.' : '請先填電郵。'); return; }
     if (pw.length < 8) { acctMsg('rg-out', EN ? 'Password needs at least 8 characters.' : '密碼最少 8 個字。'); return; }
+    var termsEl = document.getElementById('rg-terms');
+    if (termsEl && !termsEl.checked) { acctMsg('rg-out', EN ? 'Please agree to the Terms and Privacy Policy first.' : '請先同意使用條款與私隱政策。'); return; }
     rb.disabled = true;
-    post('/api/auth/register', { email: email, password: pw, name: name }).then(function (d) {
+    post('/api/auth/register', { email: email, password: pw, name: name, terms: termsEl ? termsEl.checked : false }).then(function (d) {
       rb.disabled = false;
       if (d.error) { acctMsg('rg-out', d.error); return; }
       afterAuth(d);
@@ -4998,7 +5089,7 @@ function shareMatchCard() {
   x.fillStyle = '#10130e'; x.fillRect(0, 0, 1200, 630);
   x.fillStyle = '#d92323'; x.fillRect(0, 0, 1200, 10);
   x.fillStyle = '#f5f7f1'; x.font = '900 64px Archivo, sans-serif'; x.fillText('ALLEZ.', 56, 100);
-  x.font = '700 34px sans-serif'; x.fillText('個人篩選 — 適合我的比賽', 56, 162);
+  x.font = '700 34px sans-serif'; x.fillText('幫我選 — 適合我的比賽', 56, 162);
   x.font = '400 25px sans-serif'; x.fillStyle = '#c9cdc2';
   var sum = profileSummary(p).replace('我們記錄了你的資料：', '');
   if (sum.length > 44) sum = sum.slice(0, 44) + '…';
@@ -5016,11 +5107,11 @@ function shareMatchCard() {
   x.fillStyle = '#ff6b64'; x.font = '700 26px Archivo, sans-serif';
   x.fillText('allez.hk/match', 56, 592);
   var done = function (blob) {
-    var text = 'ALLEZ 個人篩選為我選了這幾場，你也試試：';
+    var text = 'ALLEZ 幫我選為我選了這幾場，你也試試：';
     var url = location.origin + '/match';
     if (blob && navigator.canShare) {
       var file = new File([blob], 'allez-match.png', { type: 'image/png' });
-      if (navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'ALLEZ 個人篩選', text: text }).catch(function () {}); return; }
+      if (navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'ALLEZ 幫我選', text: text }).catch(function () {}); return; }
     }
     if (blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'allez-match.png'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
     else if (navigator.share) { navigator.share({ title: 'ALLEZ', text: text, url: url }).catch(function () {}); }
@@ -5107,7 +5198,22 @@ function refreshProfileUI() {
 }
 function showAnswer(el, data) {
   el.style.display = 'block';
-  el.innerHTML = data && data.answer ? fmtAnswer(data.answer) : '出了問題：' + esc((data && data.error) || '未知錯誤');
+  if (data && data.answer) {
+    var h = fmtAnswer(data.answer);
+    // G23: races the answer is grounded in become tappable chips, so
+    // the visitor can act on a named race without searching for it.
+    if (data.races && data.races.length) {
+      var chips = data.races.filter(function (k) { return RACE_BY_KEY[k]; }).slice(0, 6).map(function (k) {
+        var r = RACE_BY_KEY[k];
+        return '<a class="chip" href="/race/' + esc(k) + '" style="text-decoration:none">' + esc(dispName(r)) + (r.startDate ? ' · ' + fmtMDW(r.startDate) : '') + '</a>';
+      }).join('');
+      if (chips) h += '<div class="chips" style="margin-top:10px">' + chips + '</div>';
+    }
+    h += aiDisclaimerHtml();
+    el.innerHTML = h;
+  } else {
+    el.innerHTML = '出了問題：' + esc((data && data.error) || '未知錯誤');
+  }
 }
 /* Visible pending state for the AI tools: an animated "checking"
    line, a slower-progress note after 15 seconds, and an honest
@@ -5224,15 +5330,10 @@ function init(data) {
     F.sport = this.getAttribute('data-sport');
     applyFilter(true);
   };
-  // sort tabs (single-select): the labels state the trade-off
-  var sotabs = document.querySelectorAll('#sorttabs .chip');
-  for (var soi2 = 0; soi2 < sotabs.length; soi2++) sotabs[soi2].onclick = function () {
-    for (var soj = 0; soj < sotabs.length; soj++) sotabs[soj].classList.remove('on');
-    this.classList.add('on');
-    F.sort = this.getAttribute('data-sort');
-    var sn = document.getElementById('tb-sortname'); if (sn) sn.textContent = this.textContent;
-    render(true);
-  };
+  // sort: one select in the toolbar row (wave 7 — the duplicate chip
+  // row inside the panel is gone; this select is the only control)
+  var sortSel = document.getElementById('tb-sortsel');
+  if (sortSel) sortSel.addEventListener('change', function () { F.sort = this.value; render(true); });
   // leisure toggle
   document.getElementById('tg-leisure').addEventListener('click', function () {
     F.leisure = !F.leisure;
@@ -5308,8 +5409,14 @@ function init(data) {
   document.getElementById('tb-toggle').addEventListener('click', function () {
     setToolbarOpen(!document.getElementById('toolbar').classList.contains('open'));
   });
-  var sortsumEl = document.getElementById('tb-sortsum');
-  if (sortsumEl) sortsumEl.addEventListener('click', function () { setToolbarOpen(true); });
+  var mfBtn = document.getElementById('more-filters-btn');
+  if (mfBtn) mfBtn.addEventListener('click', function () {
+    var mf = document.getElementById('more-filters');
+    var open = mf && mf.style.display !== 'none';
+    if (mf) mf.style.display = open ? 'none' : 'block';
+    mfBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    mfBtn.textContent = (EN ? 'More filters ' : '更多篩選 ') + (open ? '▾' : '▴');
+  });
   try { if (sessionStorage.getItem('allez-tb-open') === '1') setToolbarOpen(true); } catch (e) {}
   // remember list depth + scroll so coming back from a race restores both
   var posTicking = false;
@@ -5326,8 +5433,7 @@ function init(data) {
   document.getElementById('view-compact').addEventListener('click', function () { track('view_compact_toggle'); setView('compact'); });
   document.getElementById('tb-clear').addEventListener('click', function () {
     F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '', relay: false, sort: 'deadline' };
-    var sts = document.querySelectorAll('#sorttabs .chip');
-    for (var sti = 0; sti < sts.length; sti++) { sts[sti].classList.toggle('on', sts[sti].getAttribute('data-sort') === 'deadline'); if (sts[sti].getAttribute('data-sort') === 'deadline') { var sn2 = document.getElementById('tb-sortname'); if (sn2) sn2.textContent = sts[sti].textContent; } }
+    var ssel = document.getElementById('tb-sortsel'); if (ssel) ssel.value = 'deadline';
     var rq = document.querySelector('[data-quick="relay"]'); if (rq) rq.classList.remove('on');
     var se = document.getElementById('f-search'); if (se) se.value = '';
     setModeUI('curated');
@@ -5658,7 +5764,7 @@ function init(data) {
       var qmt = qp.get('method');
       if (qmt) { F.method = qmt; var fme = document.getElementById('f-method'); if (fme) fme.value = qmt; applied = true; }
       var qso = qp.get('sort');
-      if (qso && ['deadline', 'date', 'fee'].indexOf(qso) >= 0) { F.sort = qso; var sso = document.querySelectorAll('#sorttabs .chip'); for (var soi = 0; soi < sso.length; soi++) { sso[soi].classList.toggle('on', sso[soi].getAttribute('data-sort') === qso); if (sso[soi].getAttribute('data-sort') === qso) { var sn3 = document.getElementById('tb-sortname'); if (sn3) sn3.textContent = sso[soi].textContent; } } }
+      if (qso && ['deadline', 'date', 'fee'].indexOf(qso) >= 0) { F.sort = qso; var ssel2 = document.getElementById('tb-sortsel'); if (ssel2) ssel2.value = qso; }
       if (qp.get('mode') === 'all') applied = true;
       if (applied) {
         setModeUI('all');
@@ -5854,7 +5960,7 @@ function calShowDay(key) {
   });
   var p = key.split('-');
   var head = EN ? (Number(p[1]) + '/' + Number(p[2])) : (Number(p[1]) + '月' + Number(p[2]) + '日');
-  if (!rs.length && !dls.length && !kdRows.length) { box.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + head + (EN ? ' — no races or key dates.' : ' — 沒有賽事或關鍵日期。') + '</p>'; return; }
+  if (!rs.length && !dls.length && !kdRows.length) { box.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + head + (EN ? ' — no races or key dates.' : ' — 沒有賽事或關鍵日期。') + '</p>'; calFocusDay(box); return; }
   var rows = rs.map(function (r) {
     return '<a class="first-row" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + esc(calDistLabel(r)) + (r.venue ? ' · ' + esc(r.venue) : '') + '</div></div>' + statusBadge(r) + '</a>';
   }).join('');
@@ -5865,6 +5971,16 @@ function calShowDay(key) {
     return '<a class="first-row" href="/race/' + encodeURIComponent(k.r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(k.r)) + '</div><div class="meta">' + k.t + (k.r.startDate ? (EN ? ' · race ' : ' · 比賽 ') + fmtMDW(k.r.startDate) : '') + '</div></div>' + statusBadge(k.r) + '</a>';
   }).join('');
   box.innerHTML = '<div class="mine-gt">' + head + '</div>' + rows;
+  calFocusDay(box);
+}
+/* Wave 7 (H31): a day tap used to update the results box silently —
+   on a phone the box sits below the fold, so the tap felt dead. Now
+   it scrolls into view and flashes once. */
+function calFocusDay(box) {
+  try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  box.classList.remove('cal-flash');
+  void box.offsetWidth;
+  box.classList.add('cal-flash');
 }
 
 /* ---------- rankings (section 05) ---------- */
@@ -5964,7 +6080,7 @@ try {
   }
 } catch (e) {}`;
 const NAV = [
-  ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/packages', '套票', 'Packages', 'packages'], ['/beginner', '新手', 'First race', 'beginner'],
+  ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/deadlines', '截止倒數', 'Deadlines', 'deadlines'], ['/packages', '套票', 'Packages', 'packages'], ['/beginner', '新手', 'First race', 'beginner'],
   ['/match', '幫我選', 'Race Finder', 'match'], ['/rankings', '達標計數機', 'Standards', 'rankings'],
   ['/my', '我的清單', 'My List', 'my']
 ];
@@ -5977,7 +6093,7 @@ const TABS = [
 ];
 const MORE = [
   ['/running-class', '跑班', 'Running Class', 'running-class'], ['/packages', '套票', 'Packages', 'packages'], ['/match', '幫我選', 'Race Finder', 'match'],
-  ['/deadlines', '倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
+  ['/deadlines', '截止倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
   ['/beginner', '新手', 'First race', 'beginner']
 ];
 const TB_ICONS = {
@@ -6427,11 +6543,11 @@ const SCRIPT_TAIL_EN = "\n"
   + "VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'streetathon-neighbourhood-run-2027': 'Start/finish: Tseung Lam Highway cycle track, Tseung Kwan O', 'streetathon-inclusion-run-2027': 'Start/finish: Lung Wo Road, Central', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'hkaaa-preseason-trial-2027': 'Wan Chai Sports Ground', 'tcaa-open-championships-r1-2027': 'Wan Chai Sports Ground', 'hkaaa-easy-sports-2027': 'Wan Chai Sports Ground', 'lcsd-kwun-tong-athletics-2027': 'Kowloon Bay Sports Ground', 'hkgsa-division3-sc-part2-2027': 'Shing Mun Valley Swimming Pool', 'hkgsa-age-group-sc-champs-2027': 'Victoria Park Swimming Pool', 'trihk-aquathlon-1-2027': 'Hong Kong Sports Institute', 'run-with-love-2027': 'Hong Kong Science Park', 'uci-track-world-cup-hk-2027': 'Hong Kong Velodrome, Tseung Kwan O', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };\n";
 const SCRIPT_TAIL_CN = "\n"
   + "REGION_ZH = { hong_kong: '香港', japan: '日本', taiwan: '台湾', korea: '韩国', china: '中国', thailand: '泰国', singapore: '新加坡', malaysia: '马来西亞', vietnam: '越南', philippines: '菲律宾', india: '印度', indonesia: '印尼', kazakhstan: '哈薩克', usa: '美国', canada: '加拿大', mexico: '墨西哥', panama: '巴拿马', brazil: '巴西', chile: '智利', argentina: '阿根廷', peru: '秘鲁', ecuador: '厄瓜多尔', uk: '英国', ireland: '爱尔蘭', france: '法国', germany: '德国', spain: '西班牙', portugal: '葡萄牙', italy: '意大利', netherlands: '荷蘭', denmark: '丹麦', sweden: '瑞典', norway: '挪威', finland: '芬蘭', iceland: '冰島', switzerland: '瑞士', austria: '奧地利', czechia: '捷克', poland: '波蘭', latvia: '拉脱維亞', croatia: '克罗地亞', slovenia: '斯洛文尼亞', romania: '罗马尼亞', greece: '希臘', turkey: '土耳其', andorra: '安道尔', australia: '澳洲', new_zealand: '紐西蘭', south_africa: '南非', oman: '阿曼', qatar: '卡塔尔', uae: '阿联酋' };\n"
-  + "SPORT_ZH = { running: '跑步', trail: '越野', athletics: '田徑', hyrox: 'HYROX', triathlon: '三铁', cycling: '单车', swimming: '游泳', basketball: '篮球', football: '足球', volleyball: '排球', handball: '手球', other: '其他' };\n"
-  + "TYPE_ZH = { road: '路跑', trail: '越野跑', track: '田徑场', other: '其他' };\n"
+  + "SPORT_ZH = { running: '跑步', trail: '越野', athletics: '田径', hyrox: 'HYROX', triathlon: '三铁', cycling: '单车', swimming: '游泳', basketball: '篮球', football: '足球', volleyball: '排球', handball: '手球', other: '其他' };\n"
+  + "TYPE_ZH = { road: '路跑', trail: '越野跑', track: '田径场', other: '其他' };\n"
   + "WD = ['日', '一', '二', '三', '四', '五', '六'];\n"
   + "DIST_LABEL = { full: '全马', half: '半马', '10k': '10K', short: '短途・欢乐跑', ultra: '超马・越野' };\n"
-  + "CAL_SPORTS = [{ k: 'all', label: '全部' }, { k: 'running', label: '跑步' }, { k: 'athletics', label: '田徑' }, { k: 'trail', label: '越野' }, { k: 'triathlon', label: '三铁' }];\n"
+  + "CAL_SPORTS = [{ k: 'all', label: '全部' }, { k: 'running', label: '跑步' }, { k: 'athletics', label: '田径' }, { k: 'trail', label: '越野' }, { k: 'triathlon', label: '三铁' }];\n"
   + "var _fxLine = fxLine; fxLine = function (r) { return _fxLine(r).replace('港幣約', '港币约').replace('匯率以 2026 年 12 月為準', '汇率以 2026 年 12 月为准') };\n";
 const SCRIPT_TAIL_KO = "\n"
   + "REGION_ZH = { hong_kong: '홍콩', macau: '마카오', japan: '일본', taiwan: '대만', korea: '한국', china: '중국', thailand: '태국', singapore: '싱가포르', malaysia: '말레이시아', vietnam: '베트남', philippines: '필리핀', india: '인도', indonesia: '인도네시아', kazakhstan: '카자흐스탄', usa: '미국', canada: '캐나다', mexico: '멕시코', panama: '파나마', brazil: '브라질', chile: '칠레', argentina: '아르헨티나', peru: '페루', ecuador: '에콰도르', uk: '영국', ireland: '아일랜드', france: '프랑스', germany: '독일', spain: '스페인', portugal: '포르투갈', italy: '이탈리아', netherlands: '네덜란드', denmark: '덴마크', sweden: '스웨덴', norway: '노르웨이', finland: '핀란드', iceland: '아이슬란드', switzerland: '스위스', austria: '오스트리아', czechia: '체코', poland: '폴란드', latvia: '라트비아', croatia: '크로아티아', slovenia: '슬로베니아', romania: '루마니아', greece: '그리스', turkey: '튀르키예', andorra: '안도라', australia: '호주', new_zealand: '뉴질랜드', south_africa: '남아프리카공화국', oman: '오만', qatar: '카타르', uae: '아랍에미리트', other: '기타' };\n"
@@ -6482,7 +6598,7 @@ const EN_SUBS = [
   ["function dlLabel(r) { return r.entryType === 'ballot' ? '抽籤截止' : '報名截止'; }",
    "function dlLabel(r) { return r.entryType === 'ballot' ? 'Ballot closes' : 'Entry closes'; }"],
   ["return '<span class=\"dlchip dl-amber\">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' 今日開始' : ' 開始 · 還有 ' + d0 + ' 日') + '</span>';",
-   "return '<span class=\"dlchip dl-amber\">' + (r.entryType === 'ballot' ? 'Ballot' : 'Entry') + ' opens ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' today' : ' · ' + d0 + ' days to go') + '</span>';"],
+   "return '<span class=\"dlchip dl-amber\">' + (r.entryType === 'ballot' ? 'Ballot' : 'Entry') + ' opens ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' today' : ' · ' + d0 + (d0 === 1 ? ' day' : ' days') + ' to go') + '</span>';"],
   ["return '<span class=\"dlchip\">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + ' 開始</span>';",
    "return '<span class=\"dlchip\">' + (r.entryType === 'ballot' ? 'Ballot' : 'Entry') + ' opens ' + fmtMDW(od) + openTimeTxt(r) + '</span>';"],
   ["return '<span class=\"dlchip dl-tbc\">' + (p === 'ballot-open' ? '抽籤進行中' : '接受報名中') + ' · 截止日期' + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實') + '</span>';",
@@ -6495,14 +6611,14 @@ const EN_SUBS = [
   ["'<span class=\"dlchip dl-tbc\">截止：官方未公布</span>'", "'<span class=\"dlchip dl-tbc\">Deadline: not yet announced</span>'"],
   ["'<span class=\"dlchip dl-tbc\">截止：待核實</span>'", "'<span class=\"dlchip dl-tbc\">Deadline: verification pending</span>'"],
   ["return '<span class=\"dlchip dl-warn\">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + fmtMDW(dlDate) + dlT + '</span>';",
-   "return '<span class=\"dlchip dl-warn\">' + dlLabel(r) + ': ' + d + ' days left · ' + fmtMDW(dlDate) + dlT + '</span>';"],
+   "return '<span class=\"dlchip dl-warn\">' + dlLabel(r) + ': ' + d + (d === 1 ? ' day' : ' days') + ' left · ' + fmtMDW(dlDate) + dlT + '</span>';"],
   ["return '<span class=\"dlchip dl-amber\">今個月' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';",
    "return '<span class=\"dlchip dl-amber\">' + dlLabel(r) + ' this month · ' + fmtMDW(dlDate) + dlT + '</span>';"],
   ["return '<span class=\"dlchip\">' + dlLabel(r) + ' ' + fmtMDW(dlDate) + dlT + '</span>';",
    "return '<span class=\"dlchip\">' + dlLabel(r) + ' ' + fmtMDW(dlDate) + dlT + '</span>';"],
-  ["unit = '日後開報';", "unit = 'days to opening';"],
-  ["unit = '日後比賽';", "unit = 'days to race day';"],
-  ["unit = '日後截止';", "unit = 'days left';"],
+  ["unit = '日後開報';", "unit = (n === 1 ? 'day to opening' : 'days to opening');"],
+  ["unit = '日後比賽';", "unit = (n === 1 ? 'day to race day' : 'days to race day');"],
+  ["unit = '日後截止';", "unit = (n === 1 ? 'day left' : 'days left');"],
   ["unit0 = '開報';", "unit0 = 'opens';"],
   ["unit0 = '比賽';", "unit0 = 'race day';"],
   ["unit0 = '截止';", "unit0 = 'deadline';"],
@@ -6524,13 +6640,13 @@ const EN_SUBS = [
   ["今個月截止 · '", "Closes this month · '"],
   ["'<span class=\"dlchip\">截止 '", "'<span class=\"dlchip\">Deadline '"],
   ["' · 截止 '", "' · deadline '"],
-  ["'（還有 ' + dleft + ' 日）'", "' (' + dleft + ' days left)'"],
+  ["'（還有 ' + dleft + ' 日）'", "' (' + dleft + (dleft === 1 ? ' day' : ' days') + ' left)'"],
   ["'（今日截止）'", "' (closes today)'"],
   // card chrome
   ["'<span class=\"badge b-ok\">你已報名</span>'", "'<span class=\"badge b-ok\">You entered</span>'"],
   ["'<span class=\"badge b-tbc\">想報名</span>'", "'<span class=\"badge b-tbc\">On my list</span>'"],
-  ["· 你已報名，還有 ' + dd + ' 日</span>", "· You entered — ' + dd + ' days to go</span>"],
-  ["· ' + dd + ' 日後</span>", "· in ' + dd + ' days</span>"],
+  ["· 你已報名，還有 ' + dd + ' 日</span>", "· You entered — ' + dd + (dd === 1 ? ' day' : ' days') + ' to go</span>"],
+  ["· ' + dd + ' 日後</span>", "· in ' + dd + (dd === 1 ? ' day' : ' days') + '</span>"],
   ["· 今日</span>", "· Today</span>"],
   ["'<button class=\"btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '\" data-want=\"' + key + '\">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'",
    "'<button class=\"btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '\" data-want=\"' + key + '\">' + (wantOn ? '✓ Saved' : 'Save') + '</button>'"],
@@ -6682,7 +6798,7 @@ const EN_SUBS = [
    "See all races on the <a href=\"/races\" style=\"color:var(--accent);font-weight:700\">races page</a>."],
   ["'<div class=\"mine-gt\">已報名 — 你的倒數</div>'", "'<div class=\"mine-gt\">Entered — your countdown</div>'"],
   ["(dd === 0 ? '今日' : '已完賽')", "(dd === 0 ? 'Today' : 'Finished')"],
-  ["dd + '<small> 日後</small>'", "dd + '<small> days to go</small>'"],
+  ["dd + '<small> 日後</small>'", "dd + '<small>' + (dd === 1 ? ' day to go' : ' days to go') + '</small>'"],
   [">未分級</option>", ">No grade</option>"],
   [">A 賽事（主目標）</option>", ">A race (main goal)</option>"],
   [">B 賽事</option>", ">B race</option>"],
@@ -6692,7 +6808,7 @@ const EN_SUBS = [
   ["'<div class=\"mine-gt\" style=\"margin-top:16px\">想報名</div>'", "'<div class=\"mine-gt\" style=\"margin-top:16px\">Want to enter</div>'"],
   [">轉做已報名</button>", ">Mark as entered</button>"],
   [">移除</button>", ">Remove</button>"],
-  ["個人檔案已記錄。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">去個人篩選重新選擇 →</a>",
+  ["個人檔案已記錄。<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">去幫我選重新選擇 →</a>",
    "Your profile is saved. <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Pick again in Race Finder →</a>"],
   // PB gap panel
   ["'<span style=\"color:var(--ok,#1a7f37);font-weight:800\">已達標</span>（快 ' + fmtTime(goal - pb) + '）'",
@@ -6706,7 +6822,7 @@ const EN_SUBS = [
    "Standards are the same as the gap calculator: the Top 100 thresholds (compiled by hktop100.run) and the SCHKM Challenge Group standards (Standard Chartered Hong Kong Marathon 2027 Terms & Conditions), for your age group."],
   ["讀到你的 PB，但還需要性別（與渣馬挑戰組的年齡組別）才能對照 — 在下面補上。",
    "We have your PB — add your group (and age group for the SCHKM standards) below to compare."],
-  ["未有可對照的 PB — 在下面輸入你的最佳時間，即可對照百傑門檻與渣馬挑戰組達標線。還沒有 PB？去<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">個人篩選</a>填寫你的水平。",
+  ["未有可對照的 PB — 在下面輸入你的最佳時間，即可對照百傑門檻與渣馬挑戰組達標線。還沒有 PB？去<a href=\"/match\" style=\"color:var(--accent);font-weight:700\">幫我選</a>填寫你的水平。",
    "No PB to compare yet — enter your best times below to check them against the Top 100 thresholds and the SCHKM Challenge Group standards. No PB yet? Tell us your level in <a href=\"/match\" style=\"color:var(--accent);font-weight:700\">Race Finder</a>."],
   [">按你的 PB 對照</div>", ">Against your PB</div>"],
   ["<label>組別</label><select id=\"pbg-sex\">", "<label>Group</label><select id=\"pbg-sex\">"],
@@ -6805,9 +6921,9 @@ const EN_SUBS = [
   ["'我們記錄了你的資料：'", "'Your saved details: '"],
   [".replace('我們記錄了你的資料：', '')", ".replace('Your saved details: ', '')"],
   ["'對照中…'", "'Matching…'"],
-  ["'個人篩選 — 適合我的比賽'", "'Race Finder — races that suit me'"],
-  ["'ALLEZ 個人篩選為我選了這幾場，你也試試：'", "'ALLEZ Race Finder picked these races for me — try it:'"],
-  ["title: 'ALLEZ 個人篩選'", "title: 'ALLEZ Race Finder'"],
+  ["'幫我選 — 適合我的比賽'", "'Race Finder — races that suit me'"],
+  ["'ALLEZ 幫我選為我選了這幾場，你也試試：'", "'ALLEZ Race Finder picked these races for me — try it:'"],
+  ["title: 'ALLEZ 幫我選'", "title: 'ALLEZ Race Finder'"],
   // misc
   ["你已經登記了渣馬提醒 — 有下屆報名消息會以電郵通知你。", "You are signed up for SCHKM reminders — we will email you when entries for the next edition open."],
   [">全部運動</button>", ">All sports</button>"],

@@ -42,14 +42,14 @@ const HERO = `<header class="hero">
   <div class="wrap hero-in">
     <div class="hero-top">
       <div>
-        <div class="wordmark fd">ALLEZ<span class="dot">.</span><span class="beta-badge">Beta</span></div>
+        <div class="wordmark fd">ALLEZ<span class="dot">.</span></div>
         <div class="subtitle">跑步・田徑・越野・三鐵</div>
       <div class="hero-statsline"><span>香港・台灣・日本及海外賽事</span><span>報名、抽籤與截止日期 — 逐項核實</span></div>
     </div>
     <h1 style="font-size:15.5px;line-height:1.65;margin-top:18px;max-width:640px;font-weight:400">為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。</h1>
     <div style="margin-top:14px"><a class="btn btn-red" href="/races?mode=all" style="text-decoration:none">瀏覽全部賽事 →</a></div>
-    <form class="hero-search" action="/races" method="get" role="search" style="margin-top:16px;display:flex;gap:8px;max-width:520px">
-      <input type="search" name="q" placeholder="搜尋賽事、城市或主辦單位" aria-label="搜尋賽事" style="flex:1;min-width:0">
+    <form class="hero-search" action="/races" method="get" role="search" style="margin-top:16px;display:flex;gap:8px;max-width:640px">
+      <input type="search" name="q" placeholder="搜尋賽事、城市、主辦" aria-label="搜尋賽事" style="flex:1;min-width:0">
       <button type="submit" class="btn btn-red">搜尋</button>
     </form>
     <div class="hero-chips" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
@@ -104,18 +104,12 @@ const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href=
     <div class="tb-row1">
       <span class="tb-title"><span class="bar"></span>篩選</span>
       <span class="tb-count" id="tb-count"></span>
-      <button type="button" class="tb-sortsum" id="tb-sortsum">排序：<span id="tb-sortname">最快截止</span> ▾</button>
+      <label class="tb-sortwrap">排序：<select id="tb-sortsel" aria-label="排序"><option value="deadline">最快截止</option><option value="date">最早比賽</option><option value="fee">費用最低</option></select></label>
       <button id="tb-toggle" aria-expanded="false"><span id="tb-toggle-label">展開</span><span id="tb-chev">▾</span><span class="tb-badge" id="tb-badge"></span></button>
       <span class="view-toggle"><button class="vbtn on" id="mode-curated">精選</button><button class="vbtn" id="mode-all">全部賽事</button><button class="vbtn on" id="view-card">卡片</button><button class="vbtn" id="view-compact">緊湊</button></span>
       <button class="tb-clear" id="tb-clear">✕ 清除篩選</button>
     </div>
     <div id="filter-body">
-    <div class="chips" id="sorttabs" style="margin-top:10px">
-      <span class="tb-label">排序</span>
-      <button type="button" class="chip on" data-sort="deadline">最快截止</button>
-      <button type="button" class="chip" data-sort="date">最早比賽</button>
-      <button type="button" class="chip" data-sort="fee">費用最低</button>
-    </div>
     <div class="searchrow"><input id="f-search" type="search" placeholder="賽事名、地點、主辦" autocomplete="off"></div>
     <div class="chips" id="chips-quick">
       <span class="tb-label">熱門</span>
@@ -139,6 +133,8 @@ const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href=
       <button class="chip" data-status="closed">已截止</button>
       <button class="toggle on" id="tg-hideclosed">隱藏已完結賽事</button>
     </div>
+    <div style="margin-top:10px"><button type="button" class="btn btn-line" id="more-filters-btn" aria-expanded="false">更多篩選 ▾</button></div>
+    <div id="more-filters" style="display:none">
     <div class="toggles">
       <button class="toggle" id="tg-leisure">只看休閒跑</button>
     </div>
@@ -147,6 +143,7 @@ const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href=
       <select id="f-type"><option value="">全部類型</option><option value="track">田徑場</option><option value="road">路跑</option><option value="trail">越野跑</option><option value="other">其他</option></select>
       <select id="f-month"><option value="">全部月份</option></select>
       <select id="f-method"><option value="">全部方式</option><option value="lottery">抽籤</option><option value="fcfs">先到先得</option></select>
+    </div>
     </div>
     </div>
   </div>`;
@@ -170,7 +167,7 @@ const SEC_OPENINGS = `  <section class="sec" id="sec-openings">
     <div class="cd-list" id="openings-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>`;
 const SEC_AI = `  <section class="sec" id="sec-ai">
-    <div class="sec-head"><h2>個人篩選</h2><span class="line"></span></div>
+    <div class="sec-head"><h2>幫我選</h2><span class="line"></span></div>
     <p class="sec-sub">按資格與預算，篩選你能參加的賽事。</p>
     <div class="panel" id="ai-default" style="margin-bottom:14px">
       <p style="font-size:14.5px"><strong>未填資料也可看</strong> — 接下來幾場香港賽事，按日子排列。</p>
@@ -277,7 +274,7 @@ function secRankings(lang) {
   return `  <section class="sec" id="sec-rankings">
     <div class="sec-head"><h2>達標計數機</h2><span class="line"></span></div>
     <p class="sec-sub">輸入你的成績，計算與各場達標線差多少。</p>
-    <div class="chips rk-index" style="margin-top:0;margin-bottom:14px"><button type="button" class="chip rk-tab on" data-rktab="calc">${lang === 'en' ? '1 · Gap check' : '1 · 差多少'}</button><button type="button" class="chip rk-tab" data-rktab="qual">${lang === 'en' ? '2 · Qualifying gap' : '2 · 達標差距'}</button><button type="button" class="chip rk-tab" data-rktab="pred">${lang === 'en' ? '3 · Predictor' : '3 · 成績預測'}</button><button type="button" class="chip rk-tab" data-rktab="hyrox">4 · HYROX</button><button type="button" class="chip rk-tab" data-rktab="boards">${lang === 'en' ? '5 · Leaderboards' : '5 · 榜單'}</button></div>
+    <div class="chips rk-index" style="margin-top:0;margin-bottom:14px"><button type="button" class="chip rk-tab on" data-rktab="calc">${lang === 'en' ? '1 · Gap check (Top 100 · SCHKM)' : '1 · 差多少（百傑・渣馬）'}</button><button type="button" class="chip rk-tab" data-rktab="qual">${lang === 'en' ? '2 · Overseas qualifying gap' : '2 · 海外大賽達標差距'}</button><button type="button" class="chip rk-tab" data-rktab="pred">${lang === 'en' ? '3 · Predictor' : '3 · 成績預測'}</button><button type="button" class="chip rk-tab" data-rktab="hyrox">4 · HYROX</button><button type="button" class="chip rk-tab" data-rktab="boards">${lang === 'en' ? '5 · Leaderboards' : '5 · 榜單'}</button></div>
     ` + '<div class="rkpane" data-rkpane="calc">' + shell.calcPanel(lang) + '</div>'
     + '<div class="rkpane" data-rkpane="qual" style="display:none">' + shell.qualPanel(lang) + '</div>'
     + '<div class="rkpane" data-rkpane="pred" style="display:none">' + shell.predPanel(lang) + '</div>'
@@ -444,7 +441,7 @@ const PAGES_EN_SUBS = [
   ["跑步・田徑・越野・三鐵", "Running · Athletics · Trail · Triathlon"],
   ["為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。", "Entry, ballot and deadline information for everyday runners racing in Hong Kong and overseas."],
   ["瀏覽全部賽事 →", "Browse all races →"],
-  ["搜尋賽事、城市或主辦單位", "Search races, cities or organisers"],
+  ["搜尋賽事、城市、主辦", "Search races, cities, organisers"],
   ["aria-label=\"搜尋賽事\"", "aria-label=\"Search races\""],
   [">搜尋</button>", ">Search</button>"],
   ["香港・仲報得", "Hong Kong · still open"],
@@ -454,7 +451,11 @@ const PAGES_EN_SUBS = [
   ["只睇路跑", "Road races only"],
   ["香港・台灣・日本及海外賽事", "Races in Hong Kong, Taiwan, Japan and beyond"],
   ["報名、抽籤與截止日期 — 逐項核實", "Entry, ballot and deadline details — checked item by item"],
-  ["排序：<span id=\"tb-sortname\">最快截止</span>", "Sort: <span id=\"tb-sortname\">Earliest deadline</span>"],
+  ["排序：<select id=\"tb-sortsel\" aria-label=\"排序\">", "Sort: <select id=\"tb-sortsel\" aria-label=\"Sort\">"],
+  ["<option value=\"deadline\">最快截止</option>", "<option value=\"deadline\">Earliest deadline</option>"],
+  ["<option value=\"date\">最早比賽</option>", "<option value=\"date\">Earliest race day</option>"],
+  ["<option value=\"fee\">費用最低</option>", "<option value=\"fee\">Lowest fee</option>"],
+  [">更多篩選 ▾</button>", ">More filters ▾</button>"],
   ["<div class=\"lab\">賽事</div>", "<div class=\"lab\">Races</div>"],
   ["<div class=\"lab\">地區</div>", "<div class=\"lab\">Regions</div>"],
   ["<div class=\"lab\">運動</div>", "<div class=\"lab\">Sports</div>"],
@@ -487,7 +488,7 @@ const PAGES_EN_SUBS = [
   ["去達標計數機 →", "Open the standards calculator →"],
   [">賽事日曆</a>", ">Race calendar</a>"],
   [">截止倒數</a>", ">Deadline countdown</a>"],
-  [">個人篩選</a>", ">Race Finder</a>"],
+  [">幫我選</a>", ">Race Finder</a>"],
   ["<a href=\"/rankings\">達標計數機</a>", "<a href=\"/rankings\">Standards Calculator</a>"],
   // my races strip
   ["<h2>我的比賽</h2>", "<h2>My races</h2>"],
@@ -525,8 +526,6 @@ const PAGES_EN_SUBS = [
   ["✕ 清除篩選", "✕ Clear filters"],
   ["<span class=\"tb-label\">排序</span>", "<span class=\"tb-label\">Sort</span>"],
   [">最快截止</button>", ">Earliest deadline</button>"],
-  [">最早比賽</button>", ">Earliest race day</button>"],
-  [">費用最低</button>", ">Lowest fee</button>"],
   ["placeholder=\"賽事名、地點、主辦\"", "placeholder=\"Race name, venue, organiser\""],
   ["<span class=\"tb-label\">熱門</span>", "<span class=\"tb-label\">Popular</span>"],
   [">半馬</button>", ">Half marathon</button>"],
@@ -571,7 +570,7 @@ const PAGES_EN_SUBS = [
   ["訂閱截止日曆（全部賽事）</a>", "Subscribe to the deadline calendar (all races)</a>"],
   ["下載 .ics 加入行事曆，每場截止前約一星期及前一日提醒；登記時如已不足一星期，會盡快補寄較早的一封。", "Add the .ics file to your calendar — every deadline gets a reminder about a week before and 1 day before; sign up inside the last week and the earlier reminder follows as soon as possible."],
   // race finder (SEC_AI)
-  ["<h2>個人篩選</h2>", "<h2>Race Finder</h2>"],
+  ["<h2>幫我選</h2>", "<h2>Race Finder</h2>"],
   ["按資格與預算，篩選你能參加的賽事。", "Filtered by eligibility and budget — races you can enter."],
   ["<strong>未填資料也可看</strong> — 接下來幾場香港賽事，按日子排列。", "<strong>No details needed</strong> — the next Hong Kong races, soonest first."],
   [">重新選擇</button>", ">Pick again</button>"],
@@ -612,6 +611,7 @@ const PAGES_EN_SUBS = [
   ["未登入時只存在你的裝置；登入後會同步到你的帳戶。", "Signed out, stored only on this device; once you log in, synced to your account."],
   [">幫我選</button>", ">Pick for me</button>"],
   [">個人篩選</button>", ">Race Finder</button>"],
+  [">幫我選</a>", ">Race Finder</a>"],
   [">問賽事</button>", ">Ask about races</button>"],
   [">比較賽事</button>", ">Compare races</button>"],
   [">賽前清單</button>", ">Pre-race checklist</button>"],

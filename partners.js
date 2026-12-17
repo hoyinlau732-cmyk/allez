@@ -52,7 +52,7 @@ ${SHELL.sitebar('', lang)}
     <p style="font-size:19px;font-weight:900;line-height:1.45">與 ALLEZ 合作 — 把比賽帶到合適的跑手面前。</p>
     <div class="howgrid">
       <div class="howcard"><h3>個人化推介</h3><p>跑手可按年齡、資格、PB 與預算建立個人檔案，系統按檔案推介合適賽事。</p></div>
-      <div class="howcard"><h3>截止倒數與重點曝光</h3><p>比賽會出現在日曆、截止倒數與個人篩選，不用逐個渠道宣傳。</p></div>
+      <div class="howcard"><h3>截止倒數與重點曝光</h3><p>比賽會出現在日曆、截止倒數與幫我選，不用逐個渠道宣傳。</p></div>
       <div class="howcard"><h3>參賽後感</h3><p>每場賽事頁都設有後感欄，跑手可於賽後留下感想；後感現正累積中，逐屆建立口碑。</p></div>
       <div class="howcard"><h3>合作查詢，一個聯絡點</h3><p>合作安排與宣傳配合，經一個聯絡點對接；參賽者的報名、付款與行程，仍由主辦方與持牌旅行社直接處理。</p></div>
     </div>
@@ -109,7 +109,7 @@ const PARTNERS_EN_SUBS = [
   ['個人化推介', 'Personalised recommendations'],
   ['跑手可按年齡、資格、PB 與預算建立個人檔案，系統按檔案推介合適賽事。', 'Runners can build a profile by age, eligibility, PB and budget; the site recommends suitable races from that profile.'],
   ['截止倒數與重點曝光', 'Deadline countdowns and featured placement'],
-  ['比賽會出現在日曆、截止倒數與個人篩選，不用逐個渠道宣傳。', 'Your race appears in the calendar, the deadline countdown and personalised picks — no need to promote channel by channel.'],
+  ['比賽會出現在日曆、截止倒數與幫我選，不用逐個渠道宣傳。', 'Your race appears in the calendar, the deadline countdown and Race Finder picks — no need to promote channel by channel.'],
   ['參賽後感', 'Runner reviews'],
   ['每場賽事頁都設有後感欄，跑手可於賽後留下感想；後感現正累積中，逐屆建立口碑。', 'Every race page has a review section where runners can share their experience after the race; reviews are being collected now, building word of mouth edition by edition.'],
   ['合作查詢，一個聯絡點', 'One contact point for partnership enquiries'],
