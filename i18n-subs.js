@@ -374,3 +374,219 @@ JA_SUBS.push(
 CN_SUBS.push(
   ["還有", "还有"]
 );
+
+/* 18 Dec JA/KO rendered-UI leak sweep: the EN-conditional pairs never
+   matched bare Chinese literals in the client script (dlChip status,
+   feeShort, comment box, countdown fragments, date formatters), and
+   several SERVER_SUBS strings were mangled by earlier substring pairs
+   before their full-string pairs could fire (unshift fixes those). */
+KO_SUBS.push(
+  ["不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前約一星期及前一日以電郵通知，共兩封；如登記時已不足一星期，會盡快補寄較早的一封。", "마감일을 놓치고 싶지 않으신가요? 이메일을 남겨 리마인더를 등록하세요 — 마감 약 1주일 전과 1일 전에 이메일로 알려 드립니다(총 2통). 등록 시점에 1주일이 채 남지 않았다면, 더 이른 알림을 가능한 한 빨리 보내 드립니다."],
+  ["尚無人留言 — 支持哪一隊？留第一句。", "아직 댓글이 없습니다 — 어느 팀을 응원하시나요? 첫 댓글을 남겨 주세요."],
+  ["尚無人留言 — 參加過這場？留第一句。", "아직 댓글이 없습니다 — 참가해 보셨나요? 첫 댓글을 남겨 주세요."],
+  ["找不到這場賽事。", "이 대회를 찾을 수 없습니다."],
+  ["已截止", "접수 종료"],
+  ["地圖 ↗", "지도 ↗"],
+  ["EN ? 'Deadline ' : '截止 '", "EN ? 'Deadline ' : '마감 '"],
+  ["EN ? 'Entries close ' : '截止 '", "EN ? 'Entries close ' : '마감 '"],
+  ["官方詳情 ↗", "공식 상세 ↗"],
+  ["官方頁面", "공식 페이지"],
+  ["官方網站", "공식 웹사이트"],
+  ["主辦單位公布", "주최 측 발표"],
+  ["來源：", "출처: "],
+  ["深度資料", "상세 정보"],
+  ["field('日期',", "field('날짜',"],
+  ["field('地點',", "field('장소',"],
+  ["\">留言</div>", "\">댓글</div>"],
+  ["\">留言</button>", "\">댓글</button>"],
+  ["\">登記</button>", "\">등록</button>"],
+  ["data-cmtchip=\"今年看點是\"", "data-cmtchip=\"올해의 관전 포인트는\""],
+  [">今年看點…</button>", ">올해의 관전 포인트…</button>"],
+  [">我支持…</button>", ">응원합니다…</button>"],
+  [">最難忘的一區…</button>", ">가장 기억에 남는 구간은…</button>"],
+  ["data-cmtchip=\"大會安排\"", "data-cmtchip=\"대회 운영\""],
+  [">大會安排…</button>", ">대회 운영…</button>"],
+  ["data-cmtchip=\"下年會／不會再參加，因為\"", "data-cmtchip=\"내년에 또 참가할게요/안 할래요, 왜냐하면\""],
+  [">下年會否再參加…</button>", ">내년에 또 참가할지…</button>"],
+  [">完成</option>", ">완료</option>"],
+  [">前三名</option>", ">상위 3명</option>"],
+  [">前 50 名</option>", ">상위 50명</option>"],
+  [">補給</option>", ">보급</option>"],
+  [">天氣</option>", ">날씨</option>"],
+  [">其他</option>", ">기타</option>"],
+  ["7 日內", "7일 이내"],
+  ["8 至 30 日", "8~30일"],
+  ["30 日後", "30일 이후"],
+  ["'（共 '", "'(총 '"],
+  ["' 場）'", "'개 대회)'"],
+  ["? '抽籤' : '報名'", "? '추첨' : '접수'"],
+  ["? '抽籤進行中' : '接受報名中'", "? '추첨 진행 중' : '접수 중'"],
+  ["'>今個月'", "'>이번 달'"],
+  [" 今日開始", " 오늘 시작"],
+  [" 開始 · 還有 ", " 시작 · 남은 "],
+  ["'（還有 '", "'(남은 '"],
+  ["'：還有 '", "': 남은 '"],
+  ["' 日 · '", "'일 · '"],
+  ["' 日）'", "'일)'"],
+  ["+ ' 日'", "+ '일'"],
+  ["return '先到先得';", "return '선착순';"],
+  ["'報名費' + (approx ? '約 ' : '')", "'참가비' + (approx ? '약 ' : '')"],
+  ["+ ' 起';", "+ '부터';"],
+  ["return Number(p[0]) + '年' + Number(p[1]) + '月' + Number(p[2]) + '日';", "return Number(p[0]) + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일';"],
+  ["return Number(p[1]) + '月' + Number(p[2]) + '日';", "return Number(p[1]) + '월 ' + Number(p[2]) + '일';"],
+  ["return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';", "return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';"],
+  ["return t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日 ' + ap + h12 + ':' + mm;", "return t.getFullYear() + '년 ' + (t.getMonth() + 1) + '월 ' + t.getDate() + '일 ' + ap + h12 + ':' + mm;"],
+  ["var h = t.getHours(); var ap = h < 12 ? '上午' : '下午';", "var h = t.getHours(); var ap = h < 12 ? '오전' : '오후';"],
+  ["o.textContent = p[0] + '年' + Number(p[1]) + '月';", "o.textContent = p[0] + '년 ' + Number(p[1]) + '월';"],
+  ["(EN ? 'Hong Kong ' : '香港時間 ')", "(EN ? 'Hong Kong ' : '홍콩 시간 ')"],
+  ["'/match', '幫我選', 'Race Finder'", "'/match', '대회 찾기', 'Race Finder'"],
+  ["'，男子'", "'、남성'"],
+  ["'，女子'", "'、여성'"],
+  ["? '男子' : '女子'", "? '남성' : '여성'"],
+  ["詳情", "상세"]
+);
+JA_SUBS.push(
+  ["不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前約一星期及前一日以電郵通知，共兩封；如登記時已不足一星期，會盡快補寄較早的一封。", "締切を見逃したくないですか？メールアドレスを登録してリマインダーを受け取りましょう — 締切の約1週間前と前日にメールでお知らせします（全2通）。登録時点で1週間を切っている場合は、早い方の通知をできるだけ早くお送りします。"],
+  ["尚無人留言 — 支持哪一隊？留第一句。", "まだコメントがありません — どのチームを応援しますか？最初の一言をどうぞ。"],
+  ["尚無人留言 — 參加過這場？留第一句。", "まだコメントがありません — 参加したことがありますか？最初の一言をどうぞ。"],
+  ["找不到這場賽事。", "この大会が見つかりません。"],
+  ["已截止", "締切済み"],
+  ["地圖 ↗", "地図 ↗"],
+  ["EN ? 'Deadline ' : '截止 '", "EN ? 'Deadline ' : '締切 '"],
+  ["EN ? 'Entries close ' : '截止 '", "EN ? 'Entries close ' : '締切 '"],
+  ["官方詳情 ↗", "公式詳細 ↗"],
+  ["官方頁面", "公式ページ"],
+  ["官方網站", "公式サイト"],
+  ["主辦單位公布", "主催者発表"],
+  ["來源：", "出典："],
+  ["深度資料", "詳細情報"],
+  ["field('日期',", "field('日付',"],
+  ["field('地點',", "field('会場',"],
+  ["\">留言</div>", "\">コメント</div>"],
+  ["\">留言</button>", "\">コメント</button>"],
+  ["\">登記</button>", "\">登録</button>"],
+  ["data-cmtchip=\"今年看點是\"", "data-cmtchip=\"今年の見どころは\""],
+  [">今年看點…</button>", ">今年の見どころ…</button>"],
+  [">我支持…</button>", ">応援しています…</button>"],
+  [">最難忘的一區…</button>", ">一番印象に残った区間は…</button>"],
+  ["data-cmtchip=\"大會安排\"", "data-cmtchip=\"大会の運営\""],
+  [">大會安排…</button>", ">大会の運営…</button>"],
+  ["data-cmtchip=\"下年會／不會再參加，因為\"", "data-cmtchip=\"来年も参加する／しない、理由は\""],
+  [">下年會否再參加…</button>", ">来年も参加するか…</button>"],
+  [">完成</option>", ">完了</option>"],
+  [">前三名</option>", ">上位3名</option>"],
+  [">前 50 名</option>", ">上位50名</option>"],
+  [">天氣</option>", ">天気</option>"],
+  [">其他</option>", ">その他</option>"],
+  ["7 日內", "7日以内"],
+  ["8 至 30 日", "8〜30日"],
+  ["30 日後", "30日以降"],
+  ["'（共 '", "'（全'"],
+  ["' 場）'", "' レース）'"],
+  ["? '抽籤' : '報名'", "? '抽選' : 'エントリー'"],
+  ["? '抽籤進行中' : '接受報名中'", "? '抽選受付中' : '受付中'"],
+  ["'>今個月'", "'>今月'"],
+  [" 今日開始", " 本日開始"],
+  [" 開始 · 還有 ", " 開始 · あと "],
+  ["'（還有 '", "'（あと '"],
+  ["'：還有 '", "'：あと '"],
+  ["return '先到先得';", "return '先着順';"],
+  ["'報名費' + (approx ? '約 ' : '')", "'参加費' + (approx ? '約 ' : '')"],
+  ["+ ' 起';", "+ '〜';"],
+  ["var h = t.getHours(); var ap = h < 12 ? '上午' : '下午';", "var h = t.getHours(); var ap = h < 12 ? '午前' : '午後';"],
+  ["'/match', '幫我選', 'Race Finder'", "'/match', '大会選び', 'Race Finder'"],
+  ["'，男子'", "'、男性'"],
+  ["'，女子'", "'、女性'"],
+  ["? '男子' : '女子'", "? '男性' : '女性'"],
+  ["詳情", "詳細"]
+);
+SERVER_SUBS.ko.unshift(
+  ["只睇香港", "홍콩만 보기"],
+  ["只睇路跑", "로드 레이스만 보기"],
+  ["下載 .ics 加入行事曆，每場截止前約一星期及前一日提醒；登記時如已不足一星期，會盡快補寄較早的一封。", ".ics 파일을 다운로드해 캘린더에 추가하면 각 마감 약 1주일 전과 1일 전에 알려 드립니다. 마감까지 1주일이 채 남지 않은 시점에 등록하시면 더 이른 알림을 가능한 한 빨리 보내 드립니다."],
+  ["不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前約一星期及前一日以電郵通知，共兩封；如登記時已不足一星期，會盡快補寄較早的一封。", "마감일을 놓치고 싶지 않으신가요? 이메일을 남겨 리마인더를 등록하세요 — 마감 약 1주일 전과 1일 전에 이메일로 알려 드립니다(총 2통). 등록 시점에 1주일이 채 남지 않았다면, 더 이른 알림을 가능한 한 빨리 보내 드립니다."],
+  ["國內抽籤・海外先到先得", "국내 추첨・해외 선착순"],
+  ["接受報名中", "접수 중"]
+);
+SERVER_SUBS.ja.unshift(
+  ["只睇香港", "香港のみ表示"],
+  ["只睇路跑", "ロードレースのみ表示"],
+  ["下載 .ics 加入行事曆，每場截止前約一星期及前一日提醒；登記時如已不足一星期，會盡快補寄較早的一封。", ".ics をダウンロードしてカレンダーに追加すると、各締切の約1週間前と前日に通知します。締切まで1週間を切って登録した場合は、早い方の通知をできるだけ早くお送りします。"],
+  ["不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前約一星期及前一日以電郵通知，共兩封；如登記時已不足一星期，會盡快補寄較早的一封。", "締切を見逃したくないですか？メールアドレスを登録してリマインダーを受け取りましょう — 締切の約1週間前と前日にメールでお知らせします（全2通）。登録時点で1週間を切っている場合は、早い方の通知をできるだけ早くお送りします。"],
+  ["國內抽籤・海外先到先得", "国内抽選・海外先着順"],
+  ["接受報名中", "受付中"]
+);
+
+/* Leak sweep round 2: openingRow countdown ternary, entryTypeLabel bare
+   returns, dlChip 今日/今個月 prefixes (quoted, not '>'-anchored), the
+   rankings intro's 幫我選 anchor (an earlier pair's own target kept the
+   Chinese link text — this pair runs after it and rewrites the anchor),
+   HYROX form's lowercase-en sex options, detail datebox 日後 suffixes. */
+KO_SUBS.push(
+  [">幫我選</a>", ">대회 찾기</a>"],
+  ["\">今日' + dlLabel(r)", "\">오늘' + dlLabel(r)"],
+  ["\">今個月' + dlLabel(r)", "\">이번 달' + dlLabel(r)"],
+  ["EN ? 'in ' + d + ' days' : '還有 ' + d + ' 日'", "EN ? 'in ' + d + ' days' : '남은 ' + d + '일'"],
+  ["return '抽籤';", "return '추첨';"],
+  ["return '成績達標';", "return '기록 기준 달성';"],
+  ["return '會員優先';", "return '회원 우선';"],
+  ["EN ? 'tomorrow' : '明日開報'", "EN ? 'tomorrow' : '내일 시작'"],
+  ["' 日後</span>'", "'일 후</span>'"],
+  ["'<small> 日後</small>'", "'<small>일 후</small>'"],
+  ["en ? 'Men' : '男子'", "en ? 'Men' : '남성'"],
+  ["en ? 'Women' : '女子'", "en ? 'Women' : '여성'"]
+);
+JA_SUBS.push(
+  [">幫我選</a>", ">大会選び</a>"],
+  ["\">今日' + dlLabel(r)", "\">本日' + dlLabel(r)"],
+  ["\">今個月' + dlLabel(r)", "\">今月' + dlLabel(r)"],
+  ["EN ? 'in ' + d + ' days' : '還有 ' + d + ' 日'", "EN ? 'in ' + d + ' days' : 'あと ' + d + ' 日'"],
+  ["return '抽籤';", "return '抽選';"],
+  ["return '成績達標';", "return '記録基準達成';"],
+  ["EN ? 'tomorrow' : '明日開報'", "EN ? 'tomorrow' : '明日受付開始'"],
+  ["en ? 'Men' : '男子'", "en ? 'Men' : '男性'"],
+  ["en ? 'Women' : '女子'", "en ? 'Women' : '女性'"]
+);
+
+/* Leak sweep round 3: pairs keyed on the intermediate forms earlier
+   pairs leave behind (KO openingRow countdown: 日→일 fired before the
+   full ternary pair could match), the openings chip's plain 開始 tail,
+   and JA sex labels in the standards calculator (KO already covered). */
+KO_SUBS.push(
+  ["EN ? 'in ' + d + ' days' : '還有 ' + d + '일'", "EN ? 'in ' + d + ' days' : '남은 ' + d + '일'"],
+  ["+ ' 開始</span>'", "+ ' 시작</span>'"]
+);
+JA_SUBS.push(
+  ["EN ? 'Women' : '女子'", "EN ? 'Women' : '女性'"],
+  ["EN ? 'Men' : '男子'", "EN ? 'Men' : '男性'"]
+);
+
+/* Leak sweep round 4: entryWindowText's Hong Kong-time suffix (KO) and
+   the sex <option> labels in the rankings selects (JA). */
+KO_SUBS.push(
+  ["EN ? ' (' + hkRange + ' Hong Kong time)' : '（香港 ' + hkRange + '）'", "EN ? ' (' + hkRange + ' Hong Kong time)' : '（홍콩 ' + hkRange + '）'"]
+);
+JA_SUBS.push(
+  [">男子</option>", ">男性</option>"],
+  [">女子</option>", ">女性</option>"]
+);
+
+/* Leak sweep round 5: comment-load error fallback (error path only —
+   never in an initial render, caught by scanning the built script). */
+KO_SUBS.push(
+  ["留言暫時無法載入，請稍後再試。", "댓글을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요."]
+);
+JA_SUBS.push(
+  ["留言暫時無法載入，請稍後再試。", "コメントを読み込めませんでした。しばらくしてからもう一度お試しください。"]
+);
+
+/* Leak sweep round 6: rankings-board load error + deadlines zero-result
+   empty state (interaction/error paths, same class as round 5). */
+KO_SUBS.push(
+  ["榜單暫時無法載入，請稍後再試。", "순위를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요."],
+  ["EN ? 'No verified closing dates match — loosen a filter to see more.' : '暫時沒有符合的已核實截止日期 — 放寬篩選可看更多。'", "EN ? 'No verified closing dates match — loosen a filter to see more.' : '조건에 맞는 확인된 마감일이 없습니다 — 필터를 완화하면 더 많이 볼 수 있습니다.'"]
+);
+JA_SUBS.push(
+  ["榜單暫時無法載入，請稍後再試。", "ランキングを読み込めませんでした。しばらくしてからもう一度お試しください。"],
+  ["EN ? 'No verified closing dates match — loosen a filter to see more.' : '暫時沒有符合的已核實截止日期 — 放寬篩選可看更多。'", "EN ? 'No verified closing dates match — loosen a filter to see more.' : '条件に合う確認済みの締切がありません — フィルターを緩めるともっと表示されます。'"]
+);
