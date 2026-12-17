@@ -270,8 +270,17 @@ SERVER_SUBS.cn.push(
   ["完賽證書", "完赛证书"],
   ["賽事相片", "赛事相片"]
 );
-SERVER_SUBS.ko.push(["搜尋賽事、城市、主辦", "대회, 도시, 주최자 검색"]);
-SERVER_SUBS.ja.push(["搜尋賽事、城市、主辦", "大会・都市・主催者で検索"]);
+/* Hero pairs must run BEFORE the generic substring pairs above
+   （搜尋→검색, 香港→홍콩, 賽事→대회 …): appended at the end they never
+   matched, leaving the KO/JA/zh-cn hero placeholder and the KO
+   香港・仲報得 chip mixed with Chinese. Unshift them to the front of
+   each list so the full strings win over their substrings. */
+SERVER_SUBS.ko.unshift(
+  ["搜尋賽事、城市、主辦", "대회, 도시, 주최자 검색"],
+  ["香港・仲報得", "홍콩・접수 중"]
+);
+SERVER_SUBS.ja.unshift(["搜尋賽事、城市、主辦", "大会・都市・主催者で検索"]);
+SERVER_SUBS.cn.unshift(["搜尋賽事、城市、主辦", "搜索赛事、城市、主办"]);
 /* Wave 7 part 2 follow-ups: renamed 幫我選 strings, AI disclaimer,
    beginner health line, more-filters button label. */
 CN_SUBS.push(
