@@ -767,7 +767,8 @@ function hexA(hex, a) {
 // today in whole calendar days. The deadline day itself is 0 (shown as
 // 今日截止), tomorrow is 1, yesterday is -1. daysTo and daysToDate are the
 // same calendar-day difference; both names are kept for call-site clarity.
-function daysTo(d) { if (!d) return null; var p = String(d).slice(0, 10).split('-'); if (p.length < 3) return null; var t = Date.UTC(+p[0], +p[1] - 1, +p[2]); if (isNaN(t)) return null; var n = new Date(); var today = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); return Math.round((t - today) / 86400000); }
+function hkTodayParts() { try { var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); var p = s.split('-'); if (p.length === 3) return [+p[0], +p[1], +p[2]]; } catch (e) {} var n = new Date(); return [n.getFullYear(), n.getMonth() + 1, n.getDate()]; }
+function daysTo(d) { if (!d) return null; var p = String(d).slice(0, 10).split('-'); if (p.length < 3) return null; var t = Date.UTC(+p[0], +p[1] - 1, +p[2]); if (isNaN(t)) return null; var h = hkTodayParts(); var today = Date.UTC(h[0], h[1] - 1, h[2]); return Math.round((t - today) / 86400000); }
 function daysToDate(d) { return daysTo(d); }
 function fmtMD(dstr) { if (!dstr) return ''; var p = dstr.split('-'); return Number(p[1]) + '月' + Number(p[2]) + '日'; }
 // Display name: when two listed races share a name (different editions of
@@ -1053,7 +1054,7 @@ function card(r) {
   var officialRow = r.sourceUrl ? '<a class="es-row" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '"><span>' + (EN ? 'Official site' : '官方網站') + '</span><span aria-hidden="true">↗</span></a>' : '';
   var esRows = '';
   if (isFinished) {
-    if (postRaceHtml) esRows += '<button type="button" class="es-row es-primary" data-esgoto="rs-post">' + (EN ? 'Results, photos & certificate' : '賽後：成績・相片・證書') + '</button>';
+    if (postRaceHtml(r)) esRows += '<button type="button" class="es-row es-primary" data-esgoto="rs-post">' + (EN ? 'Results, photos & certificate' : '賽後：成績・相片・證書') + '</button>';
     else if (nextEditionOf(r)) esRows += '<a class="es-row es-primary" href="/race/' + nextEditionOf(r).sourceKey + '">' + (EN ? 'Next edition →' : '下屆賽事 →') + '</a>';
     else esRows += '<button type="button" class="es-row es-primary es-nav" data-guide="' + key + '" data-esgoto="g-' + key + '">' + (EN ? 'Entry guide' : '報名指南') + '</button>';
   } else if (entryLive(r) && r.sourceUrl) {
@@ -1403,7 +1404,7 @@ function render(reset, appendMore) {
       ? (EN ? 'No races found for &ldquo;' + esc(F.q) + '&rdquo;. Did you mean: <a href="#" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>?' : '找不到「' + esc(F.q) + '」的賽事。你是否想找：<a href="#" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>？')
       : (EN ? 'No races match. Try loosening the filters or clearing them.' : '沒有符合的賽事，試試放寬條件或清除篩選。');
     var sgEl = document.getElementById('ge-sug');
-    if (sgEl) sgEl.addEventListener('click', function (ev) { ev.preventDefault(); var se = document.getElementById('f-search'); if (se) se.value = sug.q; F.q = sug.q; applyFilter(false); });
+    if (sgEl) sgEl.addEventListener('click', function (ev) { ev.preventDefault(); var se = document.getElementById('f-search'); if (se) se.value = sug.q; F.q = sug.q; var sr = null; for (var i = 0; i < RACES.length; i++) { if (RACES[i].nameZh === sug.name || RACES[i].nameEn === sug.name) { sr = RACES[i]; break; } } if (sr && raceFinished(sr) && F.hidePast) { F.hidePast = false; var tg = document.getElementById('tg-hideclosed'); if (tg) tg.classList.remove('on'); } applyFilter(false); });
     // Zero results is a dead end at the moment of strongest intent:
     // when the closest match is a closed / unannounced race, offer the
     // next-edition notify right here instead of losing the visitor.
@@ -1615,11 +1616,11 @@ function remDetailGet(marker) { try { var m = JSON.parse(localStorage.getItem('a
 function stageLbl(k) { return { open: EN ? 'Entries open' : '開報', ballotClose: EN ? 'Ballot closes' : '抽籤截止', results: EN ? 'Results announced' : '公布結果', deadline: EN ? 'Entry deadline' : '報名截止', payment: EN ? 'Payment deadline' : '繳費期限' }[k] || ''; }
 function stageItemsTxt(pairs) { var parts = []; for (var i = 0; i < pairs.length; i++) parts.push(stageLbl(pairs[i][0]) + ' ' + fmtMD(pairs[i][1])); return parts.join(EN ? ', ' : '、'); }
 function remindConfirmHtml(r, itemsTxt) {
-  return '<div class="rt">' + (EN ? '✓ Signed up — ' + esc(dispName(r)) + ' reminders: ' + esc(itemsTxt) + '. Once email reminders launch, we will email you 7 days and 1 day before each date.' : '✓ 已登記「' + esc(dispName(r)) + '」提醒：' + esc(itemsTxt) + '。電郵提醒開通後，將於每項日期前 7 日及前 1 日以電郵通知你。') + '</div>';
+  return '<div class="rt">' + (EN ? '✓ Signed up — ' + esc(dispName(r)) + ' reminders: ' + esc(itemsTxt) + '. We will email you 7 days and 1 day before each date.' : '✓ 已登記「' + esc(dispName(r)) + '」提醒：' + esc(itemsTxt) + '。我們將於每項日期前 7 日及前 1 日以電郵通知你。') + '</div>';
 }
 function reminderBox(key, source) {
   return '<div class="remindbox" id="remind-' + key + '">'
-    + '<div class="rt">不想錯過截止日期？留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於截止前 7 日及前 1 日以電郵通知。</div>'
+    + '<div class="rt">不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前 7 日及前 1 日以電郵通知。</div>'
     + '<div class="rowin"><input type="email" id="remindemail-' + key + '" placeholder="你的 email" autocomplete="email">'
     + '<input type="text" id="remindhp-' + key + '" tabindex="-1" autocomplete="off" style="display:none">'
     + '<button class="btn btn-red" data-remind="' + key + '" data-remindsrc="' + source + '">登記</button></div>'
@@ -1649,7 +1650,7 @@ function bindReminderButtons() {
       var rr = RACE_BY_KEY[key];
       var itxt = (rr && rr.entryDeadline) ? stageItemsTxt([['deadline', rr.entryDeadline]]) : '';
       if (itxt) remDetailSet(key, itxt);
-      document.getElementById('remind-' + key).innerHTML = (rr && itxt) ? remindConfirmHtml(rr, itxt) : '<div class="rt">已登記 — 電郵提醒開通後，將於截止前 7 日及前 1 日以電郵通知。</div>';
+      document.getElementById('remind-' + key).innerHTML = (rr && itxt) ? remindConfirmHtml(rr, itxt) : '<div class="rt">已登記 — 我們將於截止前 7 日及前 1 日以電郵通知。</div>';
     }).catch(function () { btn.disabled = false; msg.textContent = '連線出了問題，請再試。'; });
     };
   }
@@ -1798,13 +1799,13 @@ function lifecycleHtml(r) {
   if (future.length && !raceFinished(r)) {
     if (reminderDone(key + ':lc')) {
       var ldet = remDetailGet(key + ':lc');
-      form = '<p style="font-size:13.5px;margin-top:8px">' + (EN ? 'You are signed up for this ballot cycle — once email reminders launch, we will email you 7 days and 1 day before each stage you picked.' : '已登記此賽事的抽籤週期提醒 — 電郵提醒開通後，將於你所選階段前 7 日及前 1 日以電郵通知。')
+      form = '<p style="font-size:13.5px;margin-top:8px">' + (EN ? 'You are signed up for this ballot cycle — we will email you 7 days and 1 day before each stage you picked.' : '已登記此賽事的抽籤週期提醒 — 我們將於你所選階段前 7 日及前 1 日以電郵通知。')
         + (ldet ? (EN ? ' Signed up for: ' + esc(ldet) + '.' : ' 已登記：' + esc(ldet) + '。') : '') + '</p>';
     } else {
       var checks = future.map(function (s) {
         return '<label class="lc-check"><input type="checkbox" data-lcstage="' + s.k + '" checked> ' + s.label + '（' + fmtMD(s.date) + '）</label>';
       }).join('');
-      form = '<div class="remindbox" id="lc-' + key + '"><div class="rt">' + (EN ? 'Sign up once for the whole ballot cycle — email reminders are in preparation; once live, we will email you 7 days and 1 day before each stage you pick.' : '一次登記整個抽籤週期 — 電郵提醒功能尚在準備中，開通後將於你所選的每個階段前 7 日及前 1 日以電郵通知。') + '</div>'
+      form = '<div class="remindbox" id="lc-' + key + '"><div class="rt">' + (EN ? 'Sign up once for the whole ballot cycle — we will email you 7 days and 1 day before each stage you pick.' : '一次登記整個抽籤週期 — 我們將於你所選的每個階段前 7 日及前 1 日以電郵通知。') + '</div>'
         + '<div class="lc-checks">' + checks + '</div>'
         + '<div class="rowin"><input type="email" id="lcemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
         + '<button type="button" class="btn btn-red" data-lcsend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
@@ -1848,7 +1849,7 @@ function bindLifecycleButtons() {
         ltxt = stageItemsTxt(lpairs);
       }
       if (ltxt) remDetailSet(key + ':lc', ltxt);
-      if (box) box.innerHTML = (lr && ltxt) ? remindConfirmHtml(lr, ltxt) : '<div class="rt">' + (EN ? 'Signed up — once email reminders launch, we will email you before each stage you picked.' : '已登記 — 電郵提醒開通後，將於你所選階段前 7 日及前 1 日以電郵通知。') + '</div>';
+      if (box) box.innerHTML = (lr && ltxt) ? remindConfirmHtml(lr, ltxt) : '<div class="rt">' + (EN ? 'Signed up — we will email you before each stage you picked.' : '已登記 — 我們將於你所選階段前 7 日及前 1 日以電郵通知。') + '</div>';
     }).catch(function () { btn.disabled = false; if (msg) msg.textContent = EN ? 'Network error — please try again.' : '網絡錯誤，請再試。'; });
   };
 }
@@ -3703,10 +3704,10 @@ function bindCountdown() {
     if (box.style.display !== 'none') { box.style.display = 'none'; return; }
     box.style.display = 'block';
     var rt = kind === 'open'
-      ? (EN ? 'Sign up with your email — email reminders are in preparation; once live, we will email you 7 days and 1 day before entries open.' : '留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於開報前 7 日及前 1 日以電郵通知。')
+      ? (EN ? 'Sign up with your email — we will email you 7 days and 1 day before entries open.' : '留下電郵登記提醒 — 我們將於開報前 7 日及前 1 日以電郵通知。')
       : kind === 'ballot'
-      ? (EN ? 'Sign up with your email — email reminders are in preparation; once live, we will email you 7 days and 1 day before the ballot closes.' : '留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於抽籤截止前 7 日及前 1 日以電郵通知。')
-      : (EN ? 'Sign up with your email — email reminders are in preparation; once live, we will email you 7 days and 1 day before the entry deadline.' : '留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於報名截止前 7 日及前 1 日以電郵通知。');
+      ? (EN ? 'Sign up with your email — we will email you 7 days and 1 day before the ballot closes.' : '留下電郵登記提醒 — 我們將於抽籤截止前 7 日及前 1 日以電郵通知。')
+      : (EN ? 'Sign up with your email — we will email you 7 days and 1 day before the entry deadline.' : '留下電郵登記提醒 — 我們將於報名截止前 7 日及前 1 日以電郵通知。');
     box.innerHTML = '<div class="remindbox"><div class="rt">' + rt + '</div>'
       + '<div class="rowin"><input type="email" id="cdemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
       + '<button type="button" class="btn btn-red" id="cdsend-' + key + '" data-cdkind="' + kind + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
@@ -3849,7 +3850,7 @@ function bindOpenings() {
     if (!box) return;
     if (box.style.display !== 'none') { box.style.display = 'none'; return; }
     box.style.display = 'block';
-    box.innerHTML = '<div class="remindbox"><div class="rt">' + (EN ? 'Sign up with your email — email reminders are in preparation; once live, we will email you 7 days and 1 day before entries open.' : '留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於開報前 7 日及前 1 日以電郵通知。') + '</div>'
+    box.innerHTML = '<div class="remindbox"><div class="rt">' + (EN ? 'Sign up with your email — we will email you 7 days and 1 day before entries open.' : '留下電郵登記提醒 — 我們將於開報前 7 日及前 1 日以電郵通知。') + '</div>'
       + '<div class="rowin"><input type="email" id="opemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
       + '<button type="button" class="btn btn-red" data-opensend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
       + '<div class="rmsg" id="opmsg-' + key + '"></div></div>';
@@ -3870,8 +3871,8 @@ function notifyBtnHtml(key) {
 }
 function notifySlotHtml(key) { return '<div class="notify-form" id="notifyform-' + key + '" style="display:none"></div>'; }
 function notifyBlockHtml(key) {
-  if (reminderDone(key + ':next')) { var nr = RACE_BY_KEY[key]; var nnm = nr ? esc(dispName(nr)) : ''; return '<div class="remindbox"><div class="rt">' + (EN ? '✓ Signed up — ' + nnm + ' next-edition alerts: once email reminders launch, we will email you when the next edition opens for entries.' : '✓ 已登記「' + nnm + '」下屆開報通知 — 電郵提醒開通後，下屆開報時會以電郵通知你。') + '</div></div>'; }
-  return '<div class="remindbox"><div class="rt">' + (EN ? 'Not open for entries right now. Leave your email — email reminders are in preparation; once live, we will email you when the next edition opens.' : '這場暫時未能報名。留下電郵登記 — 電郵提醒功能尚在準備中，開通後將於下屆開報時以電郵通知。') + '</div>'
+  if (reminderDone(key + ':next')) { var nr = RACE_BY_KEY[key]; var nnm = nr ? esc(dispName(nr)) : ''; return '<div class="remindbox"><div class="rt">' + (EN ? '✓ Signed up — ' + nnm + ' next-edition alerts: we will email you when the next edition opens for entries.' : '✓ 已登記「' + nnm + '」下屆開報通知 — 下屆開報時會以電郵通知你。') + '</div></div>'; }
+  return '<div class="remindbox"><div class="rt">' + (EN ? 'Not open for entries right now. Leave your email — we will email you when the next edition opens.' : '這場暫時未能報名。留下電郵登記 — 我們將於下屆開報時以電郵通知。') + '</div>'
     + '<div class="rowin"><button type="button" class="btn btn-red" data-notify="' + key + '">' + (EN ? 'Notify me' : '下屆開報通知我') + '</button></div>'
     + notifySlotHtml(key) + '</div>';
 }
@@ -5226,7 +5227,7 @@ function init(data) {
         skCard.innerHTML = card(skRace);
         var skRemind = document.getElementById('schkm-remind');
         if (skRemind) {
-          if (reminderDone('schkm-2027')) skRemind.innerHTML = '<p style="font-size:14px">你已經登記了渣馬提醒 — 電郵提醒開通後，有下屆報名消息會以電郵通知你。</p>';
+          if (reminderDone('schkm-2027')) skRemind.innerHTML = '<p style="font-size:14px">你已經登記了渣馬提醒 — 有下屆報名消息會以電郵通知你。</p>';
           else skRemind.innerHTML = reminderBox('schkm-2027', 'want');
         }
         bindCardButtons();
@@ -6068,12 +6069,12 @@ const EN_SUBS = [
   ["留言暫時無法載入，請稍後再試。", "Comments could not be loaded — please try later."],
   ["載入中…", "Loading…"],
   // reminder box
-  ["不想錯過截止日期？留下電郵登記提醒 — 電郵提醒功能尚在準備中，開通後將於截止前 7 日及前 1 日以電郵通知。", "Do not miss the deadline — sign up with your email: email reminders are in preparation, and once live we will remind you by email 7 days and 1 day before it."],
+  ["不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前 7 日及前 1 日以電郵通知。", "Do not miss the deadline — sign up with your email: we will remind you by email 7 days and 1 day before it."],
   ["placeholder=\"你的 email\"", "placeholder=\"Your email\""],
   [">登記</button>", ">Sign up</button>"],
   ["'請先填 email。'", "'Enter your email first.'"],
   ["'儲存中…'", "'Saving…'"],
-  ["'<div class=\"rt\">已登記 — 電郵提醒開通後，將於截止前 7 日及前 1 日以電郵通知。</div>'", "'<div class=\"rt\">Signed up — once email reminders launch, we will remind you 7 days and 1 day before the deadline.</div>'"],
+  ["'<div class=\"rt\">已登記 — 我們將於截止前 7 日及前 1 日以電郵通知。</div>'", "'<div class=\"rt\">Signed up — we will remind you 7 days and 1 day before the deadline.</div>'"],
   // toolbar / list
   ["+ ' / ' + RACES.length + ' 場'", "+ ' / ' + RACES.length + ' races'"],
   ["'顯示 '", "'Showing '"],
@@ -6219,7 +6220,7 @@ const EN_SUBS = [
   ["'ALLEZ 個人篩選為我選了這幾場，你也試試：'", "'ALLEZ Race Finder picked these races for me — try it:'"],
   ["title: 'ALLEZ 個人篩選'", "title: 'ALLEZ Race Finder'"],
   // misc
-  ["你已經登記了渣馬提醒 — 電郵提醒開通後，有下屆報名消息會以電郵通知你。", "You are signed up for SCHKM reminders — once email reminders launch, we will email you when entries for the next edition open."],
+  ["你已經登記了渣馬提醒 — 有下屆報名消息會以電郵通知你。", "You are signed up for SCHKM reminders — we will email you when entries for the next edition open."],
   [">全部運動</button>", ">All sports</button>"],
   ["(r.startDate || '待定')", "(r.startDate || 'TBA')"],
   ["'賽事資料載入失敗，請重新整理頁面。'", "'Race data failed to load — please refresh the page.'"],

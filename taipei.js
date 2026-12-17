@@ -172,7 +172,7 @@ function preRaceSection() {
   if (!PRERACE || !TP_RACE) return '';
   const day = TP_RACE.startDate;
   if (!day || day < hkTodayStr()) return '';
-  const blocks = ['expo', 'start', 'bagDrop', 'transport'].map(k => {
+  const blocks = ['expo', 'start', 'cutoffs', 'bagDrop', 'transport'].map(k => {
     const b = PRERACE[k];
     if (!b || !b.rows || !b.rows.length) return '';
     return '<h3 style="margin:16px 0 2px;font-size:var(--fs-3)">' + esc(b.title) + '</h3>'

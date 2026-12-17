@@ -35,7 +35,7 @@ function privacy(lang) {
   const inner = en
     ? '<p style="' + P + '"><strong>Effective date: 16 December 2026.</strong></p>'
       + '<p style="' + PM + '"><strong>What we collect.</strong> (1) Your account email address. (2) The profile fields you choose to fill in — display name, results and preferences; every field is optional. (3) The email address and race you give when you register for a reminder. (4) Where an entry form on this site is used, the entry details you submit for the organiser.</p>'
-      + '<p style="' + PM + '"><strong>Why.</strong> To log you in and sync your list and profile across your devices, to send the reminders you registered for once the reminder service launches (for now we only record your registration; nothing is sent yet), and to pass entry-form submissions to the relevant organiser. We do not use your data for anything else.</p>'
+      + '<p style="' + PM + '"><strong>Why.</strong> To log you in and sync your list and profile across your devices, to send the reminders you registered for, and to pass entry-form submissions to the relevant organiser. We do not use your data for anything else.</p>'
       + '<p style="' + PM + '"><strong>We never sell your personal data.</strong></p>'
       + '<p style="' + PM + '"><strong>How long we keep it.</strong> Account data is kept while your account exists and removed when the account is deleted. For entry forms on this site: submitted files are deleted within 7 days of being passed to the organiser, and submission records within 7 days of export, with a hard cap of 30 days. Reminder email addresses are deleted when you unsubscribe or after the race has taken place.</p>'
       + '<p style="' + PM + '"><strong>AI services.</strong> Features such as the race finder send the details you enter to an AI service to generate recommendations. They are used for that purpose only.</p>'
@@ -43,7 +43,7 @@ function privacy(lang) {
       + '<p style="' + PM + '"><strong>Access and deletion.</strong> To see or delete your data, contact us on Instagram: ' + IG + ' — we will handle your request.</p>'
     : '<p style="' + P + '"><strong>生效日期：2026 年 12 月 16 日。</strong></p>'
       + '<p style="' + PM + '"><strong>我們收集甚麼。</strong>（一）你的帳戶電郵地址；（二）你自願填寫的個人檔案欄位 — 顯示名、成績與偏好，全部欄位均可留空；（三）你登記提醒時所留的電郵地址與所選賽事；（四）如你經本站的報名表格報名，你提交給主辦單位的報名資料。</p>'
-      + '<p style="' + PM + '"><strong>用途。</strong>讓你登入，並在你的裝置之間同步你的清單與個人檔案；在提醒發送功能推出後，寄送你登記的提醒（目前只作登記，尚未開始發送）；將報名資料交予相關主辦單位。除此之外，不會作其他用途。</p>'
+      + '<p style="' + PM + '"><strong>用途。</strong>讓你登入，並在你的裝置之間同步你的清單與個人檔案；寄送你登記的提醒；將報名資料交予相關主辦單位。除此之外，不會作其他用途。</p>'
       + '<p style="' + PM + '"><strong>我們不會出售你的個人資料。</strong></p>'
       + '<p style="' + PM + '"><strong>保存期限。</strong>帳戶資料在你的帳戶存在期間保存，帳戶刪除後會移除。經本站報名表格提交的資料：檔案在傳送予主辦單位後 7 日內刪除，提交紀錄在匯出後 7 日內刪除，最長保存 30 日。提醒登記的電郵地址，會在你取消登記或該場賽事完結後刪除。</p>'
       + '<p style="' + PM + '"><strong>人工智能服務。</strong>「個人篩選」等功能會將你填寫的資料傳送至人工智能服務，以生成推介內容；只作此用途，不作其他用途。</p>'

@@ -142,7 +142,7 @@ ${COURSE_SECTION}
 
   <section class="sec" id="sec-schkm-remind">
     <div class="sec-head"><h2>下屆提提你</h2><span class="line"></span></div>
-    <p class="sec-sub">2027 屆公眾抽籤已於 ${esc(dlLine)} 截止。電郵提醒功能準備中，推出後會在下屆報名截止前 7 日及 1 日發出提醒；現可先登記電郵。</p>
+    <p class="sec-sub">2027 屆公眾抽籤已於 ${esc(dlLine)} 截止。登記電郵提醒，我們會在下屆報名截止前 7 日及 1 日發出提醒。</p>
     <div id="schkm-remind"></div>
   </section>
 
@@ -220,7 +220,7 @@ function buildSchkm(lang) {
     title = 'ALLEZ — Standard Chartered Hong Kong Marathon 2027';
     body = body.split(shell.CALC_PANEL).join(shell.calcPanel('en'));
     body = body.split('<p class="sec-sub">' + introLine + '</p>').join('<p class="sec-sub">Sunday, 17 January 2027 · Nathan Road, Tsim Sha Tsui start · Victoria Park finish</p>');
-    body = body.split('2027 屆公眾抽籤已於 ' + dlLine + ' 截止。電郵提醒功能準備中，推出後會在下屆報名截止前 7 日及 1 日發出提醒；現可先登記電郵。').join('The 2027 public ballot has closed. Email reminders are in preparation — once live, they will be sent 7 days and 1 day before the next edition\'s entry deadline. You can register your email now.');
+    body = body.split('2027 屆公眾抽籤已於 ' + dlLine + ' 截止。登記電郵提醒，我們會在下屆報名截止前 7 日及 1 日發出提醒。').join('The 2027 public ballot has closed. Register for email reminders and we will remind you 7 days and 1 day before the next edition\'s entry deadline.');
     for (const p of SCHKM_EN_SUBS) body = body.split(p[0]).join(p[1]);
     const anchor = '  </section>\n\n  <section class="sec" id="sec-schkm-card">';
     body = body.split(anchor).join('  </section>\n' + EN_FACTS + '\n  <section class="sec" id="sec-schkm-card">');

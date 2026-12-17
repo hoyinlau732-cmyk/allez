@@ -62,8 +62,8 @@ function build(lang, nextRaw) {
     + '</div></div>'
     + '<div style="margin-top:16px"><label style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;cursor:pointer"><input type="checkbox" id="pf-emailrem" style="width:18px;height:18px">' + (en ? 'Email reminders' : '想收到電郵提醒') + '</label>'
     + '<p class="p-note">' + (en
-      ? 'Entry-opening and deadline reminders by email — coming soon; this takes effect once it launches.'
-      : '報名開放與截止的電郵提醒 — 功能準備中，開通之後才生效。') + '</p></div>'
+      ? 'Email reminders before entries open and before deadlines.'
+      : '在報名開放與截止前，以電郵提醒你。') + '</p></div>'
     + '<div style="margin-top:14px"><button type="button" class="btn btn-red" id="pf-save">' + (en ? 'Save profile' : '儲存個人檔案') + '</button></div>'
     + '<div class="answer" id="pf-msg" style="display:none"></div>'
     + '<div class="answer" id="pf-next" style="display:none"></div>'
