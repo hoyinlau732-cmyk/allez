@@ -65,6 +65,18 @@ ${SHELL.sitebar('', lang)}
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — IRONMAN 70.3 蘇碧灣：比賽日期更正</div>
+        <div class="meta" style="white-space:normal">IRONMAN 70.3 蘇碧灣早前列出 2027 年 4 月 4 日為比賽日期。按 IRONMAN 官方賽事頁，2027 年屆別的日期尚未公布（上一屆為 2026 年 6 月 7 日），我們已撤下該日期，改為待官方公布；同日的 5150 蘇碧灣三鐵則已核實為 2027 年 4 月 4 日舉行，現正接受報名。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — IRONMAN Oceanside、Vilamoura、吉朗及佬沃站：官方連結、狀態及費用更正</div>
+        <div class="meta" style="white-space:normal">這四站早前只連結至 IRONMAN Pro Series 賽程頁，狀態亦未更新。我們已更正為各站官方賽事頁：Oceanside 及 Vilamoura 一般名額已售罄（Oceanside 一般組費用為 US$620，另加處理費 US$67.11）；吉朗站一般名額已售罄；佬沃站為首屆賽事，2026 年 8 月 25 日起接受報名，現正報名中。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — Chianti 及 Jujuy 越野賽：官方連結、狀態及費用更正</div>
+        <div class="meta" style="white-space:normal">這兩場 UTMB 系列賽事早前均連結至另一場賽事（Zugspitz）的頁面。我們已更正為各自的官方網站：Chianti 的長距離組別名額已滿；Jujuy 全部六個組別名額已滿，並已按官方報名頁補上各組別費用（US$100–368，分期繳付）。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 17 日 — STREETATHON 鄰舍跑：英文版費用更正</div>
         <div class="meta" style="white-space:normal">STREETATHON「鄰舍跑」2027 的英文版費用早前只寫海外跑手價 HK$390，本地跑手價 HK$350 未有列出，容易誤解。按賽事官方費用，5 公里及 10 公里、個人與二人組均為本地 HK$350／海外 HK$390，我們已更正英文版，兩個價格並列標明。</div></div>
       </div></div>
@@ -272,6 +284,12 @@ ${SHELL.sitebar('', lang)}
   return html;
 }
 const TRUST_EN_SUBS = [
+  ['2026 年 12 月 17 日 — IRONMAN 70.3 蘇碧灣：比賽日期更正', '17 December 2026 — IRONMAN 70.3 Subic Bay: race date corrected'],
+  ['IRONMAN 70.3 蘇碧灣早前列出 2027 年 4 月 4 日為比賽日期。按 IRONMAN 官方賽事頁，2027 年屆別的日期尚未公布（上一屆為 2026 年 6 月 7 日），我們已撤下該日期，改為待官方公布；同日的 5150 蘇碧灣三鐵則已核實為 2027 年 4 月 4 日舉行，現正接受報名。', 'IRONMAN 70.3 Subic Bay previously listed 4 April 2027 as its race date. The official IRONMAN race page shows the 2027 edition date as not yet announced (the last edition was 7 June 2026), so we have withdrawn that date pending the official announcement. The 5150 Subic Bay triathlon on the same weekend is confirmed for 4 April 2027 and is open for entry.'],
+  ['2026 年 12 月 17 日 — IRONMAN Oceanside、Vilamoura、吉朗及佬沃站：官方連結、狀態及費用更正', '17 December 2026 — IRONMAN Oceanside, Vilamoura, Geelong and Laoag: official links, status and fees corrected'],
+  ['這四站早前只連結至 IRONMAN Pro Series 賽程頁，狀態亦未更新。我們已更正為各站官方賽事頁：Oceanside 及 Vilamoura 一般名額已售罄（Oceanside 一般組費用為 US$620，另加處理費 US$67.11）；吉朗站一般名額已售罄；佬沃站為首屆賽事，2026 年 8 月 25 日起接受報名，現正報名中。', 'These four races previously linked only to the IRONMAN Pro Series schedule page, and their entry status was out of date. Each now links to its own official race page: general entry is sold out at Oceanside and Vilamoura (Oceanside general entry was US$620 plus a US$67.11 processing fee) and at Geelong; Laoag is a first edition, open for entry since 25 August 2026.'],
+  ['2026 年 12 月 17 日 — Chianti 及 Jujuy 越野賽：官方連結、狀態及費用更正', '17 December 2026 — Chianti and Jujuy trail races: official links, status and fees corrected'],
+  ['這兩場 UTMB 系列賽事早前均連結至另一場賽事（Zugspitz）的頁面。我們已更正為各自的官方網站：Chianti 的長距離組別名額已滿；Jujuy 全部六個組別名額已滿，並已按官方報名頁補上各組別費用（US$100–368，分期繳付）。', 'These two UTMB World Series races previously linked to another race (Zugspitz). Each now links to its own official site: Chianti’s longer distances are full, and all six Jujuy distances are full, with the official entry fees now listed (US$100–368, payable in instalments).'],
   ['2026 年 12 月 17 日 — STREETATHON 鄰舍跑：英文版費用更正', '17 December 2026 — STREETATHON Neighbourhood Run: English fee corrected'],
   ['STREETATHON「鄰舍跑」2027 的英文版費用早前只寫海外跑手價 HK$390，本地跑手價 HK$350 未有列出，容易誤解。按賽事官方費用，5 公里及 10 公里、個人與二人組均為本地 HK$350／海外 HK$390，我們已更正英文版，兩個價格並列標明。', 'The English fee note for the STREETATHON Neighbourhood Run 2027 previously showed only the overseas price, HK$390, and omitted the local price. The official fees for the 5 km and 10 km, individual and two-person entries alike, are HK$350 for local runners and HK$390 for overseas runners; the English note now shows both, labelled.'],
   ['2026 年 12 月 17 日 — 阿姆斯特丹馬拉松：開報時間補上分段時間', '17 December 2026 — Amsterdam Marathon: phased opening times added'],

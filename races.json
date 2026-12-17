@@ -201,7 +201,7 @@
    "lastYearNote": null,
    "verifiedAt": "2026-12-16",
    "photoCc": null,
-   "resultsUrl": null,
+   "resultsUrl": "https://www.nara-marathon.jp/news_detail.html?id=676",
    "photosUrl": null,
    "certUrl": null,
    "tbcKind": null,
@@ -5346,7 +5346,7 @@
     ]
    },
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -5358,7 +5358,9 @@
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
-   "organiserEn": "Triathlon Association of Hong Kong, China"
+   "organiserEn": "Triathlon Association of Hong Kong, China",
+   "lastVerified": "2026-12-17",
+   "tbcKind": "unannounced"
   },
   {
    "sourceKey": "napoli-half-2027",
@@ -5621,7 +5623,7 @@
     "url": "https://holication.hk/products/daegu-marathon",
     "contentsZh": "參賽名額（全馬／10K／5K）＋2 晚酒店＋新世界百貨餐飲券",
     "contentsEn": "Race entry (marathon / 10K / 5K) + 2 nights' hotel + Shinsegae dining voucher",
-    "soldOut": true
+    "soldOut": false
    },
    "feeNoteEn": "Marathon KRW 90,000; 10K KRW 60,000; 5K health run KRW 30,000",
    "lastVerified": "2026-12-17",
@@ -6175,7 +6177,7 @@
     ]
    },
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -6185,7 +6187,9 @@
     "Use \"Official details\" to check the date on the HKAAA calendar, then find the organiser's official website or social page by its name.",
     "Watch for the organiser's regulations / entry post: distances, categories, fees, the deadline and the assembly point are all as stated there.",
     "Enter and pay as the regulations direct, keep the confirmation, and re-check bib collection and start arrangements before the race."
-   ]
+   ],
+   "lastVerified": "2026-12-17",
+   "tbcKind": "unannounced"
   },
   {
    "sourceKey": "tokyo-marathon-2027",
@@ -6646,7 +6650,7 @@
     ]
    },
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -6658,7 +6662,9 @@
     "The club / school completes the forms and payment together and submits them to the HKAAA before the deadline in the regulations.",
     "After entry is confirmed, check the HKAAA timetable and start lists to confirm your events and times."
    ],
-   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)",
+   "lastVerified": "2026-12-17",
+   "tbcKind": "unannounced"
   },
   {
    "sourceKey": "nagoya-womens-marathon-2027",
@@ -6874,7 +6880,7 @@
    "sourceUrl": "https://www.runromethemarathon.com/en/home-2025-en-2/faq-maratona/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -6888,7 +6894,72 @@
    ],
    "deadlineTime": "23:59",
    "deadlineTz": "意大利時間",
-   "deadlineTzEn": "Italy time"
+   "deadlineTzEn": "Italy time",
+   "entryType": "fcfs",
+   "qualifyNote": "須於 2027 年年滿 20 歲；參加競賽組別須持 FIDAL 會籍、世界田聯屬會會籍（或簽署自我聲明），或持 RUNCARD／RUNCARD-EPS 連合資格的田徑醫療證書；海外居住的跑手可參加非競賽組別（只計時間，不設排名及獎項）。",
+   "lastVerified": "2026-12-17",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-17",
+    "sections": [
+     {
+      "title": "領取選手包",
+      "rows": [
+       [
+        "地點及日期",
+        "Expo Run Rome The Marathon：3 月 11 日 09:00–20:00、3 月 12 日 09:00–20:00、3 月 13 日 09:00–18:00 領取號碼布及選手包"
+       ],
+       [
+        "要帶什麼",
+        "確認信及身分證件；可委託他人代領，須帶證件副本、確認信及簽署授權書；不設郵寄"
+       ]
+      ]
+     },
+     {
+      "title": "比賽日安排",
+      "rows": [
+       [
+        "起步",
+        "08:30 於 Via dei Fori Imperiali 分批起步，終點為 Circo Massimo"
+       ],
+       [
+        "寄物",
+        "只可使用大會選手包背包，並貼上號碼布貼紙；完賽後憑號碼布取回"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "Venue & dates",
+        "Expo Run Rome The Marathon: 11 Mar 09:00–20:00, 12 Mar 09:00–20:00, 13 Mar 09:00–18:00 for bib and race pack collection"
+       ],
+       [
+        "Bring",
+        "Confirmation letter and ID; proxy collection is allowed with a copy of your ID, the confirmation letter and a signed authorisation; no postal delivery"
+       ]
+      ]
+     },
+     {
+      "title": "Race day",
+      "rows": [
+       [
+        "Start",
+        "Waves from 08:30 at Via dei Fori Imperiali; finish at Circo Massimo"
+       ],
+       [
+        "Bag drop",
+        "Only the official race-pack backpack with the bib-number sticker may be used; reclaim after finishing by showing your bib"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：羅馬馬拉松官方網站常見問題及官方競賽規程，2026 年 12 月 17 日核實。",
+    "sourcesLineEn": "Source: official Run Rome The Marathon FAQ and official race rules, checked 17 December 2026."
+   }
   },
   {
    "sourceKey": "wuxi-marathon-2027",
@@ -6959,7 +7030,7 @@
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
    "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
-   "feeNote": "個人組 US$490.60（已包處理費及稅）",
+   "feeNote": "個人組 US$490.60（已包處理費及稅項）；接力組名額有限，金額以官方報名頁顯示為準",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -6975,10 +7046,10 @@
     "以信用卡付款：費用按報名時段分級，越早報名越便宜；確認電郵會即時寄出。",
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
    ],
-   "sourceUrl": "https://register.ironman.com/event/2027-hengqin-703-triathlon",
+   "sourceUrl": "https://www.ironman.com/races/im703-hengqin",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -6989,7 +7060,10 @@
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
     "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "qualifyNote": "須於比賽日年滿 18 歲；賽事設 2027 年 IRONMAN 70.3 世界錦標賽資格名額。",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "im703-laoag-2027",
@@ -7001,13 +7075,13 @@
    "startDate": "2027-03-14",
    "endDate": null,
    "dateLabel": null,
-   "venue": null,
+   "venue": "菲律賓伊羅戈斯北省佬沃市",
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
    "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
    "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
    "entryDeadline": null,
-   "entryOpenDate": null,
+   "entryOpenDate": "2026-08-25",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
@@ -7021,10 +7095,10 @@
     "以信用卡付款：費用按報名時段分級，越早報名越便宜；確認電郵會即時寄出。",
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
    ],
-   "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
+   "sourceUrl": "https://www.ironman.com/races/im703-laoag",
    "note": "首屆賽事。",
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -7035,7 +7109,10 @@
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
     "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "qualifyNote": "須於比賽日年滿 18 歲；賽事設 IRONMAN 70.3 世界錦標賽資格名額，接力隊伍不設資格名額。",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "trihk-duathlon-2-2027",
@@ -7070,7 +7147,7 @@
    "sourceUrl": "https://triathlon.com.hk/en/event/detail/3349",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -7082,7 +7159,9 @@
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
-   "organiserEn": "Triathlon Association of Hong Kong, China"
+   "organiserEn": "Triathlon Association of Hong Kong, China",
+   "lastVerified": "2026-12-17",
+   "tbcKind": "unannounced"
   },
   {
    "sourceKey": "hyrox-madrid-2027",
@@ -7142,7 +7221,7 @@
    "venue": "Radda in Chianti",
    "organiser": "UTMB World Series",
    "eventsNote": "UTCC 123K（爬升 5,200 米）、73K、46K、20K、10K；另有慈善號碼布（捐款 €250，唔包報名費）",
-   "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名；海外跑手可報",
+   "entryMethod": "先到先得，經 UTMB 官方網站報名；20K、46K、73K 及 123K 組別名額已滿，尚設候補安排以官方公布為準；10K 葡萄酒跑組別仍接受報名。",
    "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
    "entryDeadline": null,
    "entryOpenDate": null,
@@ -7150,7 +7229,7 @@
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryStatus": "closed",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -7159,10 +7238,10 @@
     "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
     "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
    ],
-   "sourceUrl": "https://zugspitz.utmb.world/races",
+   "sourceUrl": "https://chianti.utmb.world/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -7173,12 +7252,15 @@
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "qualifyNote": "按意大利法例，參賽須持有效醫療證書，報名未附合資格醫療證書將不獲確認及不發號碼布；另須自備包含搜救保障的個人意外保險。",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "hkaaa-junior-age-group-2-2027",
    "nameZh": "香港青少年田徑分齡賽（二）",
-   "nameEn": "Hong Kong Junior Age Group Athletics Competition 2",
+   "nameEn": "Hong Kong Junior Age Group Athletics Competition (2)",
    "region": "hong_kong",
    "sport": "athletics",
    "raceType": "track",
@@ -7209,7 +7291,7 @@
    "sourceUrl": "https://hkaaa.com/tc/template.php?refid=63&menu_refid=72",
    "note": "田總時間表標示主辦詳情待定。",
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -7221,7 +7303,9 @@
     "The club / school completes the forms and payment together and submits them to the HKAAA before the deadline in the regulations.",
     "After entry is confirmed, check the HKAAA timetable and start lists to confirm your events and times."
    ],
-   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)",
+   "lastVerified": "2026-12-17",
+   "tbcKind": "unannounced"
   },
   {
    "sourceKey": "im703-doha-2027",
@@ -7256,7 +7340,7 @@
    "sourceUrl": "https://www.ironman.com/races/im703-doha",
    "note": "新增首屆賽事：2027年3月20日多哈，主賽已售罄；賽事週末為3月18至20日、主賽3月20日於Old Doha Port，另3月19日有IRONKIDS",
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -7267,7 +7351,10 @@
     "Note the Registration Sold Out status",
     "Click Notify me to register for updates",
     "Wait for the waitlist / next-edition announcement"
-   ]
+   ],
+   "entryType": "fcfs",
+   "qualifyNote": "須於比賽日年滿 18 歲；賽事設 IRONMAN 70.3 世界錦標賽資格名額。",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "wan-jin-shi-marathon-2027",
@@ -7423,11 +7510,11 @@
    "eventsNote": "半程馬拉松",
    "entryMethod": "抽籤制：申請期 2026 年 10 月 21 日至 11 月 11 日，11 月 18 日已抽籤；另有保證名額、慈善及國際旅行社名額",
    "feeNote": "NYRR 會員 US$142.76；非會員 US$169.20",
-   "entryDeadline": null,
-   "entryOpenDate": null,
-   "ballotOpenDate": null,
-   "ballotCloseDate": null,
-   "ballotResultDate": null,
+   "entryDeadline": "2026-11-11",
+   "entryOpenDate": "2026-10-21",
+   "ballotOpenDate": "2026-10-21",
+   "ballotCloseDate": "2026-11-11",
+   "ballotResultDate": "2026-11-18",
    "entryMethodType": null,
    "entryStatus": "closed",
    "prizeNote": null,
@@ -7438,10 +7525,10 @@
     "海外跑手多數設有國際抽籤或國際名額，申請時填寫護照資料並選擇所屬地區。",
     "未中籤者可留意官方慈善名額或認可國際旅行社套餐，費用與條款以官方公布為準。"
    ],
-   "sourceUrl": "http://www.nyrr.org/races-and-events/2027/2027-united-airlines-nyc-half",
+   "sourceUrl": "https://www.nyrr.org/races-and-events/2027/2027-united-airlines-nyc-half",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -7453,7 +7540,71 @@
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
    ],
-   "entryType": "ballot"
+   "entryType": "ballot",
+   "qualifyNote": "除抽籤外，設保證名額途徑：2026 年「4 Out of 6」計劃、9+1 計劃、上屆延期名額，以及非 NYRR 賽事成績達標申請（申請期 2026 年 10 月 21–28 日）、慈善及國際旅行社名額。",
+   "lastVerified": "2026-12-17",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-17",
+    "sections": [
+     {
+      "title": "領取選手包",
+      "rows": [
+       [
+        "地點",
+        "Jacob K. Javits Convention Center — River Pavilion（429 11th Ave, New York）"
+       ],
+       [
+        "日期及時間",
+        "3 月 18 日 10:00–20:00、3 月 19 日 10:00–20:00、3 月 20 日 08:00–17:00，於博覽會領取號碼布"
+       ],
+       [
+        "安排",
+        "須帶附相片證件及 QR code，經 NYRR 帳戶預約時段；此賽事接受代領號碼布"
+       ]
+      ]
+     },
+     {
+      "title": "比賽日安排",
+      "rows": [
+       [
+        "起步",
+        "3 月 21 日 07:00 於布魯克林起步，經布魯克林大橋及 FDR Drive，終點為中央公園"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "Venue",
+        "Jacob K. Javits Convention Center — River Pavilion, 429 11th Ave, New York"
+       ],
+       [
+        "Dates & hours",
+        "Bib collection at the expo: 18 Mar 10:00–20:00, 19 Mar 10:00–20:00, 20 Mar 08:00–17:00"
+       ],
+       [
+        "Arrangements",
+        "Bring photo ID and your QR code and book a slot via your NYRR account; proxy bib collection is allowed for this event"
+       ]
+      ]
+     },
+     {
+      "title": "Race day",
+      "rows": [
+       [
+        "Start",
+        "21 Mar, 07:00 start in Brooklyn, via the Brooklyn Bridge and FDR Drive, finishing in Central Park"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：New York Road Runners 官方賽事頁及報名說明頁，2026 年 12 月 17 日核實。",
+    "sourcesLineEn": "Source: official NYRR race page and entry information pages, checked 17 December 2026."
+   }
   },
   {
    "sourceKey": "im703-geelong-2027",
@@ -7476,7 +7627,7 @@
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryStatus": "closed",
    "prizeNote": "官方賽事頁未有列明此站獎金金額",
    "certNote": null,
    "guideSteps": [
@@ -7489,7 +7640,7 @@
    "sourceUrl": "https://www.ironman.com/races/im703-geelong",
    "note": "更新：2027年3月21日吉朗站，列入2027 IRONMAN Pro Series；官網主頁文字未顯示售票狀態，故維持tbc",
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -7501,7 +7652,63 @@
     "Choose your category",
     "Fill in your personal details",
     "Pay and confirm"
-   ]
+   ],
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-17",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-17",
+    "sections": [
+     {
+      "title": "領取選手包",
+      "rows": [
+       [
+        "地點及日期",
+        "Athlete Check-In：Steampacket Gardens — 3 月 19 日 14:30–18:30、3 月 20 日 09:30–16:00（須於星期六 16:00 前完成登記）"
+       ],
+       [
+        "強制安排",
+        "單車須於 3 月 20 日 10:00–16:30 在 Eastern Beach Reserve 寄存過夜"
+       ]
+      ]
+     },
+     {
+      "title": "比賽日安排",
+      "rows": [
+       [
+        "比賽日",
+        "轉換區及頭盔檢查 06:00–07:15；職業組 07:30／07:35 起步，分齡組 07:45 滾動起步；行李袋於 Eastern Beach Reserve 寄存，於 Steampacket Gardens 選手恢復區取回"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "Venue & dates",
+        "Athlete Check-In at Steampacket Gardens: 19 Mar 14:30–18:30, 20 Mar 09:30–16:00 (check-in must be completed by 16:00 on Saturday)"
+       ],
+       [
+        "Mandatory",
+        "Bikes must be racked overnight on 20 Mar, 10:00–16:30, at Eastern Beach Reserve"
+       ]
+      ]
+     },
+     {
+      "title": "Race day",
+      "rows": [
+       [
+        "Race day",
+        "Transition and helmet check 06:00–07:15; pro starts 07:30 / 07:35, age-group rolling start 07:45; street gear bags drop at Eastern Beach Reserve and are collected at Athlete Recovery, Steampacket Gardens"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：IRONMAN 官方網站 IRONMAN 70.3 Geelong 賽程頁，2026 年 12 月 17 日核實；最終安排以賽前約一個月公布的選手指南為準。",
+    "sourcesLineEn": "Source: official IRONMAN 70.3 Geelong schedule page on ironman.com, checked 17 December 2026; final arrangements follow the athlete guide published about a month before race day."
+   }
   },
   {
    "sourceKey": "im703-ha-long-bay-2027",
@@ -7513,13 +7720,13 @@
    "startDate": "2027-03-21",
    "endDate": null,
    "dateLabel": null,
-   "venue": "Ha Long Bay, Vietnam",
+   "venue": "越南下龍灣 Hon Gai Beach",
    "organiser": "The IRONMAN Group",
    "eventsNote": "首屆賽事：1.9km游泳（海灣）、90km單車（hilly）、21.1km跑步（flat）；3月20日另有5150、Sprint及IRONKIDS；賽道位於UNESCO世界遺產下龍灣，設70.3世錦賽資格名額",
    "entryMethod": "IRONMAN官網直接報名；官方公布一般報名於2026年11月4日開始，非抽籤，外地參加者可報名",
-   "feeNote": "官方賽事頁未有列明費用，報名時顯示",
+   "feeNote": "個人組 US$374、接力隊長 US$495（已包處理費及稅項；費用按級別遞增，以官方報名頁現行級別為準）",
    "entryDeadline": null,
-   "entryOpenDate": null,
+   "entryOpenDate": "2026-11-04",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
@@ -7538,7 +7745,7 @@
    "sourceUrl": "https://www.ironman.com/races/im703-ha-long-bay",
    "note": "更新：首屆賽事，2026年11月2日公布，2027年3月21日於越南北部下龍灣舉行，報名開放中",
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -7551,7 +7758,64 @@
     "Fill in your personal details",
     "Pay and confirm",
     "Check the Athlete Guide before the race"
-   ]
+   ],
+   "entryType": "fcfs",
+   "qualifyNote": "須於比賽日年滿 18 歲；賽事設 IRONMAN 70.3 世界錦標賽資格名額。",
+   "lastVerified": "2026-12-17",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-17",
+    "sections": [
+     {
+      "title": "領取選手包",
+      "rows": [
+       [
+        "地點及日期",
+        "Athlete Check-In：廣寧規劃展覽文化宮（Quang Ninh Exhibition Palace）— 3 月 19 日 09:00–18:00"
+       ],
+       [
+        "強制安排",
+        "單車寄存：3 月 20 日 13:00–18:30 於 Hon Gai Beach 轉換區；強制簡報 3 月 20 日於展覽宮舞台區舉行（越南語 14:00–15:00、英文 15:30–16:30）"
+       ]
+      ]
+     },
+     {
+      "title": "比賽日安排",
+      "rows": [
+       [
+        "比賽日",
+        "轉換區 04:00 開放，70.3 組別 05:45 起步；頒獎及世界錦標賽名額分配 15:30 於展覽宮舉行"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "Venue & dates",
+        "Athlete Check-In at the Quang Ninh Planning, Fair, Exhibition and Cultural Palace: 19 Mar 09:00–18:00"
+       ],
+       [
+        "Mandatory",
+        "Bike check-in 20 Mar 13:00–18:30 at the Hon Gai Beach transition area; compulsory briefings on 20 Mar at the Exhibition Palace stage (Vietnamese 14:00–15:00, English 15:30–16:30)"
+       ]
+      ]
+     },
+     {
+      "title": "Race day",
+      "rows": [
+       [
+        "Race day",
+        "Transition opens 04:00; the 70.3 starts at 05:45; awards and World Championship slot allocation at 15:30 at the Exhibition Palace"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：IRONMAN 官方網站 IRONMAN 70.3 Ha Long Bay 賽程頁，2026 年 12 月 17 日核實。",
+    "sourcesLineEn": "Source: official IRONMAN 70.3 Ha Long Bay schedule page on ironman.com, checked 17 December 2026."
+   }
   },
   {
    "sourceKey": "metasprint-triathlon-2027",
@@ -7574,7 +7838,7 @@
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -7583,10 +7847,10 @@
     "海外跑手一般可以直接報名，付款後請保存確認電郵。",
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
    ],
-   "sourceUrl": "https://www.metasport.com/metasprint-series/",
+   "sourceUrl": "https://www.metasprintseries.com/triathlon/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -7597,7 +7861,55 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-17",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-17",
+    "sections": [
+     {
+      "title": "領取選手包",
+      "rows": [
+       [
+        "領取安排",
+        "比賽日當天於現場 Race Kit Collection 帳篷領取，大會建議於所屬組別起步時間至少 1 小時前到達；選手包包括行李寄存牌、泳帽、單車旗、頭盔貼紙、號碼布、安全手帶及計時晶片；不設比賽日即場報名"
+       ]
+      ]
+     },
+     {
+      "title": "比賽日安排",
+      "rows": [
+       [
+        "比賽日",
+        "賽事指南（Race Guide）將於賽前 10 天上載官網；2027 年賽道圖及分組起步時間以該指南為準；設行李寄存服務，轉換區只限戴安全手帶人士進入"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "Collection",
+        "Collect on race day at the on-site Race Kit Collection tent; arrive at least 1 hour before your start. The kit includes a bag deposit tag, swim cap, bike flag, helmet sticker, race bib, security bracelet and timing chip. No on-the-day registration"
+       ]
+      ]
+     },
+     {
+      "title": "Race day",
+      "rows": [
+       [
+        "Race day",
+        "The Race Guide will be posted on the official website 10 days before the event; 2027 course maps and wave times follow that guide. A bag deposit service is provided, and the transition area is open only to athletes wearing the security bracelet"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：MetaSprint Series 官方網站（常見問題及三項鐵人賽頁），2026 年 12 月 17 日核實。",
+    "sourcesLineEn": "Source: official MetaSprint Series website (FAQ and triathlon page), checked 17 December 2026."
+   }
   },
   {
    "sourceKey": "hyrox-copenhagen-2027",
@@ -7692,25 +8004,25 @@
   {
    "sourceKey": "jujuy-utmb-2027",
    "nameZh": "Jujuy by UTMB",
-   "nameEn": "Jujuy by UTMB",
+   "nameEn": "Jujuy Fuerza Sagrada by UTMB",
    "region": "argentina",
    "sport": "running",
    "raceType": "trail",
    "startDate": "2027-03-31",
    "endDate": "2027-04-04",
    "dateLabel": null,
-   "venue": null,
+   "venue": "阿根廷胡胡伊省 Tilcara／Purmamarca",
    "organiser": "UTMB World Series",
    "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
-   "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名；海外跑手可報",
-   "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+   "entryMethod": "先到先得，經 UTMB 官方網站報名，先付訂金 US$50／ARS 50,000 留位並鎖定價格，餘額分兩期繳付；全部六個組別名額已滿，官方報名頁設候補表格。",
+   "feeNote": "PUKARA 5K US$100、RUMI 12K US$126、AMARU 21K US$208、HUAYRA 35K US$270、KUNTUR 50K US$334、INTI 88K US$368（先付 US$50 訂金，餘額分兩期；未包強制醫療保險及平台費用）",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryStatus": "closed",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -7719,10 +8031,10 @@
     "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
     "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
    ],
-   "sourceUrl": "https://zugspitz.utmb.world/races",
+   "sourceUrl": "https://jujuy.utmb.world/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -7733,7 +8045,10 @@
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "qualifyNote": "長距離組別須持有效 UTMB Index；參賽前須於 MyUTMB 上載醫療證書及榮譽聲明。",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "hyrox-brisbane-2027",
@@ -7890,12 +8205,12 @@
    "organiser": "Two Oceans Marathon NPC",
    "eventsNote": "4 月 3 日半程馬拉松（21.1K）；4 月 4 日超級馬拉松（56K）；另有 3 月 31 日夜跑 8K、4 月 1 日友誼跑 4.5K、4 月 2 日越野跑 12/18/24K",
    "entryMethod": "半馬及超馬抽籤已於 2026 年 8 月結束；國際跑手而家要經官方國際旅遊夥伴 Marathon Tours & Travel 報名",
-   "feeNote": "半馬：南非持牌跑手 R450；國際跑手 £98；超馬國際收費以官方旅遊夥伴公布為準",
+   "feeNote": "半馬：南非持牌跑手 R450（未持牌另加 R95 臨時牌照費）、TOMi 優先名額 R1,450、國際跑手 £98；超馬：南非持牌跑手 R840、TOMi R1,840、國際跑手 £140",
    "entryDeadline": null,
-   "entryOpenDate": null,
-   "ballotOpenDate": null,
-   "ballotCloseDate": null,
-   "ballotResultDate": null,
+   "entryOpenDate": "2026-08-05",
+   "ballotOpenDate": "2026-08-05",
+   "ballotCloseDate": "2026-08-16",
+   "ballotResultDate": "2026-08-18",
    "entryMethodType": null,
    "entryStatus": "closed",
    "prizeNote": null,
@@ -7909,7 +8224,7 @@
    "sourceUrl": "https://www.twooceansmarathon.org.za/ttom-2027-entries-open-for-night-run-friendship-run-trail-runs-and-ultra-half-marathon-ballot/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -7921,7 +8236,71 @@
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
    ],
-   "entryType": "ballot"
+   "entryType": "mixed",
+   "qualifyNote": "超馬組別須於 2026 年 5 月 1 日至 2027 年 3 月 7 日期間，於官方認可計時賽道完成全馬 5 小時內（較長距離按官方對照表）；半馬不設資格成績，但須於 2027 年 2 月 28 日前提交官方賽事成績作起步分組。",
+   "lastVerified": "2026-12-17",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-17",
+    "sections": [
+     {
+      "title": "領取選手包",
+      "rows": [
+       [
+        "地點",
+        "CTICC 1（Halls 1–4）博覽會 — 唯一領取地點"
+       ],
+       [
+        "日期及時間",
+        "4 月 1 日 08:30–20:00、4 月 2 日 08:30–20:00、4 月 3 日 08:30–16:00"
+       ],
+       [
+        "安排",
+        "憑大會 WhatsApp 訊息內的 QR code 領取；可於該訊息選「Proxy Collection」委託他人代領（原 QR code 會失效並向代領人發出新 code），亦可一次領取多份選手包"
+       ]
+      ]
+     },
+     {
+      "title": "比賽日安排",
+      "rows": [
+       [
+        "起步",
+        "超馬：4 月 4 日於 Newlands Main Road 分批起步，首批 05:15，起步區 03:30 開放；終點為 UCT Rugby Fields"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "Venue",
+        "Expo at CTICC 1 (Halls 1–4) — the only collection point"
+       ],
+       [
+        "Dates & hours",
+        "1 Apr 08:30–20:00, 2 Apr 08:30–20:00, 3 Apr 08:30–16:00"
+       ],
+       [
+        "Arrangements",
+        "Collect with the QR code in the organiser's WhatsApp message; proxy collection is available via the 'Proxy Collection' option in that message (your original QR is deactivated and a new one is issued to your proxy); multiple packs can be collected in one visit"
+       ]
+      ]
+     },
+     {
+      "title": "Race day",
+      "rows": [
+       [
+        "Start",
+        "Ultra: batches from 05:15 on 4 Apr on Newlands Main Road, chutes open 03:30; finish at the UCT Rugby Fields"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：Two Oceans Marathon 官方網站（報名公布及博覽會公布），2026 年 12 月 17 日核實。",
+    "sourcesLineEn": "Source: official Two Oceans Marathon website (entry announcement and expo announcement), checked 17 December 2026."
+   }
   },
   {
    "sourceKey": "im703-oceanside-2027",
@@ -7936,15 +8315,15 @@
    "venue": null,
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
-   "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
-   "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+   "entryMethod": "先到先得，經 IRONMAN 官網報名；一般名額已售罄，尚可經 Team CAF 及 XClusive Challenge 等特別名額參加，詳情以官方賽事頁公布為準。",
+   "feeNote": "一般組 US$620，另加處理費 US$67.11，合共 US$687.11（一般名額已售罄）",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryStatus": "closed",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -7953,10 +8332,10 @@
     "以信用卡付款：費用按報名時段分級，越早報名越便宜；確認電郵會即時寄出。",
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
    ],
-   "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
+   "sourceUrl": "https://www.ironman.com/races/im703-oceanside",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -7967,7 +8346,9 @@
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
     "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "im703-vilamoura-2027",
@@ -7985,12 +8366,12 @@
    "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
    "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
    "entryDeadline": null,
-   "entryOpenDate": null,
+   "entryOpenDate": "2026-07-30",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryStatus": "closed",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -7999,10 +8380,10 @@
     "以信用卡付款：費用按報名時段分級，越早報名越便宜；確認電郵會即時寄出。",
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
    ],
-   "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
+   "sourceUrl": "https://www.ironman.com/races/im703-vilamoura-algarve",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -8013,7 +8394,63 @@
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
     "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-17",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-17",
+    "sections": [
+     {
+      "title": "領取選手包",
+      "rows": [
+       [
+        "地點及日期",
+        "Marina de Vilamoura：4 月 1 日及 4 月 2 日 10:00–18:00 辦理登記及領取選手包"
+       ],
+       [
+        "強制安排",
+        "單車及轉換袋寄存：4 月 2 日 14:00–20:00 於 Vilamoura Beach 停車場（職業組 13:30–15:00）"
+       ]
+      ]
+     },
+     {
+      "title": "比賽日安排",
+      "rows": [
+       [
+        "比賽日",
+        "轉換區 05:30–07:20 開放；職業組 07:30／07:35 起步，分齡組 07:45 滾動起步；單車必須於 14:00–20:00 取回"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "Venue & dates",
+        "Registration and race pack collection at Marina de Vilamoura: 1 and 2 Apr, 10:00–18:00"
+       ],
+       [
+        "Mandatory",
+        "Bike and transition bag check-in on 2 Apr, 14:00–20:00 at the Vilamoura Beach car park (pros 13:30–15:00)"
+       ]
+      ]
+     },
+     {
+      "title": "Race day",
+      "rows": [
+       [
+        "Race day",
+        "Transition open 05:30–07:20; pro starts 07:30 / 07:35, age-group rolling start 07:45; mandatory bike check-out 14:00–20:00"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：IRONMAN 官方網站 IRONMAN 70.3 Vilamoura-Algarve 賽程頁，2026 年 12 月 17 日核實。",
+    "sourcesLineEn": "Source: official IRONMAN 70.3 Vilamoura-Algarve schedule page on ironman.com, checked 17 December 2026."
+   }
   },
   {
    "sourceKey": "paris-marathon-2027",
@@ -8082,7 +8519,7 @@
    "entryMethod": "先到先得；一般名額已售罄，尚有慈善名額",
    "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
    "entryDeadline": null,
-   "entryOpenDate": null,
+   "entryOpenDate": "2026-04-12",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
@@ -8099,7 +8536,7 @@
    "sourceUrl": "https://www.londonmarathonevents.co.uk/brighton-marathon-weekend/brighton-marathon",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -8110,7 +8547,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-17"
   },
   {
    "sourceKey": "milan-marathon-2027",
@@ -8145,7 +8584,7 @@
    "sourceUrl": "https://www.milanomarathon.it",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -8159,7 +8598,64 @@
    ],
    "deadlineTime": "23:59",
    "deadlineTz": "意大利時間",
-   "deadlineTzEn": "Italy time"
+   "deadlineTzEn": "Italy time",
+   "entryType": "fcfs",
+   "qualifyNote": "競賽組別須持 FIDAL 牌照、世界田聯屬會牌照，或持 RUNCARD 連意大利格式的競賽醫療證書；另設非競賽「旅遊運動」組別。參賽者須於 2027 年年滿 20 歲。",
+   "lastVerified": "2026-12-17",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-17",
+    "sections": [
+     {
+      "title": "領取選手包",
+      "rows": [
+       [
+        "地點及日期",
+        "Milano Running Festival：4 月 1 日 16:00–20:00、4 月 2 日 10:00–20:00、4 月 3 日 09:00–19:00 領取號碼布及選手包；比賽日早上不設領取，不設郵寄"
+       ],
+       [
+        "代領",
+        "可委託他人代領，須帶簽署的代領表格及有效證件"
+       ]
+      ]
+     },
+     {
+      "title": "比賽日安排",
+      "rows": [
+       [
+        "起步",
+        "08:15 於 Corso Sempione 起步，終點為 Piazza del Duomo"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "Venue & dates",
+        "Bib and race pack collection at the Milano Running Festival: 1 Apr 16:00–20:00, 2 Apr 10:00–20:00, 3 Apr 09:00–19:00; no race-morning collection and no posting"
+       ],
+       [
+        "Proxy",
+        "Proxy collection is allowed with a signed proxy form and valid ID"
+       ]
+      ]
+     },
+     {
+      "title": "Race day",
+      "rows": [
+       [
+        "Start",
+        "08:15 start on Corso Sempione; finish at Piazza del Duomo"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：米蘭馬拉松官方 2027 年競賽規程，2026 年 12 月 17 日核實。",
+    "sourcesLineEn": "Source: official Milan Marathon 2027 race rules, checked 17 December 2026."
+   }
   },
   {
    "sourceKey": "berlin-half-marathon-2027",
@@ -8177,10 +8673,10 @@
    "entryMethod": "抽籤制：2026 年 4 月 2 日至 5 月 28 日申請，6 月 16 日已公布結果；另有慈善及旅行社保證名額；輪滑／輪椅／手搖車組別可報名至 2027 年 3 月 11 日",
    "feeNote": "跑步 €89；輪椅／手搖車 €73",
    "entryDeadline": null,
-   "entryOpenDate": null,
-   "ballotOpenDate": null,
-   "ballotCloseDate": null,
-   "ballotResultDate": null,
+   "entryOpenDate": "2026-04-02",
+   "ballotOpenDate": "2026-04-02",
+   "ballotCloseDate": "2026-05-28",
+   "ballotResultDate": "2026-06-16",
    "entryMethodType": null,
    "entryStatus": "closed",
    "prizeNote": null,
@@ -8194,7 +8690,7 @@
    "sourceUrl": "https://www.generali-berliner-halbmarathon.de/en/registration/run",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -8206,7 +8702,62 @@
     "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
    ],
-   "entryType": "ballot"
+   "entryType": "ballot",
+   "lastVerified": "2026-12-17",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-17",
+    "sections": [
+     {
+      "title": "領取選手包",
+      "rows": [
+       [
+        "領取安排",
+        "比賽物資只於 HALF MARATHON EXPO 親身領取：不設代領（授權書亦不接受）、不設郵寄、比賽日不設領取"
+       ],
+       [
+        "要帶什麼",
+        "起步卡（賽前約 7–10 天以電郵寄出）及附相片證件；領取時即場佩戴大會手帶"
+       ]
+      ]
+     },
+     {
+      "title": "比賽日安排",
+      "rows": [
+       [
+        "起步",
+        "於 Straße des 17. Juni（勃蘭登堡門與勝利紀念柱之間）分批起步，首批 10:05"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "Collection",
+        "Race material is collected in person only at the HALF MARATHON EXPO: no proxy collection (not even with a power of attorney), nothing is posted, and there is no race-day collection"
+       ],
+       [
+        "Bring",
+        "Your start card (emailed about 7–10 days before the race) and photo ID; the event wristband is fitted at collection"
+       ]
+      ]
+     },
+     {
+      "title": "Race day",
+      "rows": [
+       [
+        "Start",
+        "Waves from 10:05 on Straße des 17. Juni, between the Brandenburg Gate and the Victory Column"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：SCC Events 官方網站（報名資訊及比賽物資頁），2026 年 12 月 17 日核實。",
+    "sourcesLineEn": "Source: official SCC Events website (registration information and race material pages), checked 17 December 2026."
+   }
   },
   {
    "sourceKey": "im703-subic-bay-2027",
@@ -8215,7 +8766,7 @@
    "region": "philippines",
    "sport": "triathlon",
    "raceType": "other",
-   "startDate": "2027-04-04",
+   "startDate": null,
    "endDate": null,
    "dateLabel": null,
    "venue": null,
@@ -8238,10 +8789,10 @@
     "以信用卡付款：費用按報名時段分級，越早報名越便宜；確認電郵會即時寄出。",
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
    ],
-   "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
+   "sourceUrl": "https://www.ironman.com/races/im703-subic-bay-philippines",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -8252,7 +8803,10 @@
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
     "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-17",
+   "tbcKind": "unannounced"
   },
   {
    "sourceKey": "5150-subic-bay-2027",
@@ -8268,14 +8822,14 @@
    "organiser": "IRONMAN",
    "eventsNote": "奧運距離 51.5：游泳 1.5K／單車 40K／跑步 10K",
    "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
-   "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+   "feeNote": "個人組 US$165、接力隊長 US$198（已包處理費及稅項；費用按名額級別調整，以官方報名頁為準）",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -8284,10 +8838,10 @@
     "以信用卡付款：費用按報名時段分級，越早報名越便宜；確認電郵會即時寄出。",
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
    ],
-   "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
+   "sourceUrl": "https://www.ironman.com/races/5150-subic-bay-philippines",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-17",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -8298,7 +8852,64 @@
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
     "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "qualifyNote": "須於比賽日年滿 16 歲；須於星期六登記時間結束前完成現場登記，否則不能參賽。",
+   "lastVerified": "2026-12-17",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-17",
+    "sections": [
+     {
+      "title": "領取選手包",
+      "rows": [
+       [
+        "地點及日期",
+        "Athlete Check-In：Subic Bay Exhibition and Convention Center Hall B — 4 月 2 日 14:00–18:00、4 月 3 日 09:00–15:00"
+       ],
+       [
+        "強制安排",
+        "單車寄存及計時晶片領取：4 月 3 日 12:00–18:00 於 Subic Bay Boardwalk 轉換區；強制簡報 4 月 3 日 13:00 於 Hall B 舉行"
+       ]
+      ]
+     },
+     {
+      "title": "比賽日安排",
+      "rows": [
+       [
+        "比賽日",
+        "轉換區 04:30 開放，06:20 滾動起步；經大會官方酒店訂房的選手可使用接駁車（星期日 04:00–14:00）"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "Venue & dates",
+        "Athlete Check-In at Hall B, Subic Bay Exhibition and Convention Center: 2 Apr 14:00–18:00, 3 Apr 09:00–15:00"
+       ],
+       [
+        "Mandatory",
+        "Bike check-in and timing chip collection on 3 Apr, 12:00–18:00 at the transition area, Subic Bay Boardwalk; mandatory race briefing 3 Apr 13:00 in Hall B"
+       ]
+      ]
+     },
+     {
+      "title": "Race day",
+      "rows": [
+       [
+        "Race day",
+        "Transition opens 04:30; rolling start 06:20; athletes booked through the official hotels can use the event shuttles (Sunday 04:00–14:00)"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：IRONMAN 官方網站 5150 Subic Bay 賽程頁，2026 年 12 月 17 日核實。",
+    "sourcesLineEn": "Source: official 5150 Subic Bay schedule page on ironman.com, checked 17 December 2026."
+   }
   },
   {
    "sourceKey": "im703-texas-2027",
