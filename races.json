@@ -316,7 +316,7 @@
     "contentsEn": "Race entry (marathon / half) + 3 nights' hotel with breakfast"
    },
    "tbcKind": null,
-   "entryType": "ballot",
+   "entryType": "mixed",
    "qualifyNote": "成績達標跑手可免抽籤優先報名，須於2025至2026年AIMS認證或世界田聯標籤賽事達標，例如18至39歲全馬男子3小時10分內、女子4小時00分內，並按年齡組別遞增寬限。",
    "lastVerified": "2026-12-16",
    "keyRace": true,
@@ -9935,7 +9935,7 @@
    "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
    "entryMethod": "抽籤制：先於官方報名平台預報名並繳費（2026 年 11 月 12 日至 12 月 20 日），抽籤結果 2026 年 12 月 30 日 10:00 公布；其後設補錄時段至 2027 年 3 月 15 日。國際跑手經 MyUTMB／UTMB 官方報名頁報名。",
    "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
-   "entryDeadline": "2027-03-15",
+   "entryDeadline": null,
    "entryOpenDate": "2026-11-12",
    "ballotOpenDate": "2026-11-12",
    "ballotCloseDate": "2026-12-20",
@@ -9946,7 +9946,7 @@
    "certNote": null,
    "guideSteps": [
     "先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；部分長距離組別要求有效的 UTMB Index。",
-    "前往賽事官方頁面選擇距離組別，於報名期內網上報名，先到先得，額滿即止。",
+    "前往賽事官方頁面選擇距離組別，於預報名期內在官方平台登記並繳費參加抽籤；抽籤結果公布後按官方安排確認名額，其後設補錄時段。",
     "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
     "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
    ],

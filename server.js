@@ -1891,7 +1891,7 @@ function statusLabelForAi(r) {
 // HKD estimate for the assistant context, mirroring the card's fxLine
 // (same rates, amounts kept in fee-note order) so answers quote the
 // same conversion the visitor sees on the card.
-const FX_SRV = { USD: 7.83, EUR: 8.45, GBP: 10.12, AUD: 5.11, NZD: 4.22, CAD: 5.45, CHF: 9.08, JPY: 0.0485, KRW: 0.00591, TWD: 0.237, SGD: 6.04, THB: 0.231, CNY: 1.17, MYR: 1.88, PHP: 0.122, VND: 0.0003, IDR: 0.000425 };
+const FX_SRV = { USD: 7.83, EUR: 8.45, GBP: 10.12, AUD: 5.11, NZD: 4.22, CAD: 5.45, CHF: 9.08, JPY: 0.0485, KRW: 0.00591, TWD: 0.237, SGD: 6.04, THB: 0.231, CNY: 1.17, MYR: 1.88, PHP: 0.122, VND: 0.0003, IDR: 0.000425, INR: 0.087, QAR: 2.15, AED: 2.13, DKK: 1.13, SEK: 0.75, NOK: 0.77, ISK: 0.063 };
 function fxEstimate(r) {
   if (!r.feeNote || r.region === 'hong_kong') return '';
   const f = String(r.feeNote), found = [];
@@ -1919,6 +1919,13 @@ function fxEstimate(r) {
   grab(/(?:^|[^A-Za-z])CNY[ ]?([0-9,]+)/g, 'CNY'); grab(/(?:^|[^A-Za-z])RMB[ ]?([0-9,]+)/g, 'CNY');
   grab(/(?:^|[^A-Za-z])VND[ ]?([0-9,]+)/g, 'VND'); grab(/(?:^|[^A-Za-z])PHP[ ]?([0-9,]+)/g, 'PHP'); grab(/(?:^|[^A-Za-z])IDR[ ]?([0-9,]+)/g, 'IDR');
   grab(/(?:^|[^A-Za-z])CAD[ ]?([0-9,]+)/g, 'CAD'); grab(/(?:^|[^A-Za-z])CHF[ ]?([0-9,]+)/g, 'CHF');
+  // Wave 8: currency parity with the client fee parser (wave 5) — the
+  // server used to price none of these, so an INR/QAR/AED fee read as
+  // "fee unknown" to the match/chat verdicts while the card showed it.
+  grab(/(?:^|[^A-Za-z])INR[ ]?([0-9,]+)/g, 'INR'); grab(/₹[ ]?([0-9,]+)/g, 'INR');
+  grab(/(?:^|[^A-Za-z])QAR[ ]?([0-9,]+)/g, 'QAR'); grab(/(?:^|[^A-Za-z])AED[ ]?([0-9,]+)/g, 'AED');
+  grab(/(?:^|[^A-Za-z])DKK[ ]?([0-9,]+)/g, 'DKK'); grab(/(?:^|[^A-Za-z])SEK[ ]?([0-9,]+)/g, 'SEK');
+  grab(/(?:^|[^A-Za-z])NOK[ ]?([0-9,]+)/g, 'NOK'); grab(/(?:^|[^A-Za-z])ISK[ ]?([0-9,]+)/g, 'ISK');
   if (r.region === 'taiwan') grab(/([0-9,]+)[ ]?元/g, 'TWD');
   if (r.region === 'china') grab(/([0-9,]+)[ ]?元/g, 'CNY');
   if (!found.length) return '';
@@ -1989,10 +1996,72 @@ function isEn(body) { return !!(body && body.lang === 'en'); }
 const REGION_WORDS = Object.entries(REGION_ZH).map(([code, zh]) => [zh, code]);
 const SPORT_WORDS = [['三鐵', 'triathlon'], ['鐵人', 'triathlon'], ['HYROX', 'hyrox'], ['田徑', 'athletics'], ['場地賽', 'athletics'], ['單車', 'cycling'], ['游泳', 'swimming'], ['游水', 'swimming'], ['足球', 'football'], ['籃球', 'basketball'], ['排球', 'volleyball'], ['馬拉松', 'running'], ['跑', 'running']];
 
+// --- filter-first question parsing (wave 8, item A) ---------------
+// The chat used to SCORE every race and hand the top 12 to the model,
+// so a question naming Japan in March still carried Wuxi (China, full
+// marathon) into the context — the model then had to apologise for its
+// own shortlist. Stated constraints are now HARD filters applied
+// before scoring: a named region is never relaxed (it is the line the
+// visitor drew), then distance, then month — month and distance relax
+// only when they would empty the region's list, so the model can
+// honestly say "not in March, but in January there is …" from real
+// dates instead of inventing a match.
+const REGION_WORDS_EN = [['hong kong', 'hong_kong'], ['japan', 'japan'], ['taiwan', 'taiwan'], ['korea', 'korea'], ['thailand', 'thailand'], ['singapore', 'singapore'], ['vietnam', 'vietnam'], ['malaysia', 'malaysia'], ['china', 'china'], ['macau', 'macau'], ['macao', 'macau']];
+function questionRegions(q) {
+  const out = new Set();
+  for (const [zh, code] of REGION_WORDS) if (q.includes(zh)) out.add(code);
+  const low = q.toLowerCase();
+  for (const [w, code] of REGION_WORDS_EN) if (low.includes(w)) out.add(code);
+  return [...out];
+}
+function questionMonths(q) {
+  const out = new Set();
+  const t = String(q || '');
+  const range = t.match(/(\d{1,2})\s*月?\s*(?:至|到|[-–—~～])\s*(\d{1,2})\s*月/);
+  if (range) {
+    const A = Number(range[1]), B = Number(range[2]);
+    if (A >= 1 && A <= 12 && B >= 1 && B <= 12) { let cur = A; for (let i = 0; i < 12; i++) { out.add(cur); if (cur === B) break; cur = cur % 12 + 1; } }
+  }
+  for (const m of t.matchAll(/(\d{1,2})\s*月/g)) { const n = Number(m[1]); if (n >= 1 && n <= 12) out.add(n); }
+  return [...out];
+}
+function questionDistances(q) {
+  const out = new Set();
+  if (/半馬|半程/.test(q)) out.add('half');
+  if (/全馬|全程馬拉松/.test(q)) out.add('full');
+  if (/超馬/.test(q)) out.add('ultra');
+  if (/10\s*[kK公里]|十公里/.test(q)) out.add('10k');
+  if (/5\s*[kK公里]|五公里/.test(q)) out.add('5k');
+  return [...out];
+}
+function raceDistancesSrv(r) {
+  const t = String(r.eventsNote || '') + ' ' + String(r.nameZh || '') + ' ' + String(r.nameEn || '');
+  const out = new Set();
+  if (/半馬|半程|21\s*[kK]|half/i.test(t)) out.add('half');
+  if (/全馬|全程|42\s*[kK]|full marathon/i.test(t)) out.add('full');
+  if (/10\s*[kK]|10公里/.test(t)) out.add('10k');
+  if (/5\s*[kK]|5公里/.test(t)) out.add('5k');
+  if (/超馬|100\s*[kK]|100公里|50\s*[kK]|50公里|ultra/i.test(t)) out.add('ultra');
+  return out;
+}
 function retrieve(question, limit) {
   const q = String(question || '');
   const qBudget = budgetNumOf(q);
-  const scored = PUBLIC_RACES.map(r => {
+  const regions = questionRegions(q);
+  const months = questionMonths(q);
+  const dists = questionDistances(q);
+  let pool = PUBLIC_RACES;
+  if (regions.length) pool = pool.filter(r => regions.includes(r.region));
+  if (dists.length) {
+    const g = pool.filter(r => { const rd = raceDistancesSrv(r); return !rd.size || dists.some(d => rd.has(d)); });
+    if (g.length) pool = g;
+  }
+  if (months.length) {
+    const g = pool.filter(r => r.startDate && months.includes(Number(r.startDate.slice(5, 7))));
+    if (g.length) pool = g;
+  }
+  if (regions.length && !pool.length) return [];
+  const scored = pool.map(r => {
     let s = 0;
     // A budget named in the question boosts open races inside it, so
     // the grounded candidates reach the context window (wave 4).
@@ -2015,8 +2084,15 @@ function retrieve(question, limit) {
   }).filter(x => x.s > 0).sort((a, b) => b.s - a.s || String(a.r.startDate).localeCompare(String(b.r.startDate)));
   let picked = scored.slice(0, limit).map(x => x.r);
   if (!picked.length) {
-    picked = PUBLIC_RACES.filter(r => (entryPhaseSrv(r) === 'open' || entryPhaseSrv(r) === 'ballot-open') && r.startDate)
-      .sort((a, b) => String(a.startDate).localeCompare(String(b.startDate))).slice(0, limit);
+    // Wave 8: the open-races fallback must stay inside a stated region
+    // — falling back to the global open list is what put a China race
+    // in front of a Japan question in the first place.
+    if (regions.length) {
+      picked = pool.slice().sort((a, b) => String(a.startDate || '9999').localeCompare(String(b.startDate || '9999'))).slice(0, limit);
+    } else {
+      picked = PUBLIC_RACES.filter(r => (entryPhaseSrv(r) === 'open' || entryPhaseSrv(r) === 'ballot-open') && r.startDate)
+        .sort((a, b) => String(a.startDate).localeCompare(String(b.startDate))).slice(0, limit);
+    }
   }
   return picked;
 }
@@ -2047,13 +2123,19 @@ async function handleChat(body) {
   const q = String(body.question || '').slice(0, 500).trim();
   if (!q) return { error: 'missing question' };
   const picked = retrieve(q, 12);
+  // Wave 8: a stated region with no catalogue races at all gets an
+  // honest deterministic answer — never a model answer padded with
+  // races from somewhere else.
+  if (!picked.length) {
+    return { answer: isEn(body) ? 'No races in the region you named are on the site yet. Try another region or month.' : '你提到的地區，站內暫時未有賽事資料。可以試下其他地區或者月份。', races: [] };
+  }
   // Same deterministic discipline as the match tool (wave 4): a budget
   // named in the question is parsed here, every candidate carries its
   // system-check line and verdict, and recommendable races are put
   // first — the model may not deny an open, in-budget race exists when
   // its own context marks that race 可推介.
   const budgetNum = budgetNumOf(q);
-  const verdictOf = r => matchVerdict(r, { budgetNum, age: 0, gender: '', level: '' });
+  const verdictOf = r => matchVerdict(r, { budgetNum, age: 0, gender: '', level: '', profileText: q, requireComplete: true });
   const ordered = picked.slice().sort((a, b) => (verdictOf(b).ok ? 1 : 0) - (verdictOf(a).ok ? 1 : 0));
   const context = ordered.map(r => {
     const v = verdictOf(r);
@@ -2128,6 +2210,49 @@ function feeHkdOf(r) {
   const m = fx.match(/HK\$([0-9,]+)/);
   return m ? Number(m[1].replace(/,/g, '')) : null;
 }
+// --- completeness gate (wave 8, item H) ---------------------------
+// A race earns recommendation surfaces (精選 / home featured /
+// /api/match 推介) only when all five core facts a runner acts on are
+// on file: verified status, a known fee, a known closing date, a
+// venue and an entry method. The score is computed from stored fields
+// only; the client computes the same score for the curated lists.
+// Shell records (e.g. association series entries with no fee, no
+// deadline and no venue) stay in the full catalogue and in search —
+// they just never headline a recommendation.
+function completenessSrv(r) {
+  const parts = {
+    verified: !!((r.lastVerified || r.verifiedAt) && r.tbcKind !== 'unchecked'),
+    fee: feeHkdOf(r) !== null,
+    deadline: !!(r.entryDeadline || r.ballotCloseDate),
+    venue: !!r.venue,
+    method: !!r.entryMethod
+  };
+  return { parts, score: Object.values(parts).filter(Boolean).length };
+}
+function isCompleteSrv(r) { return completenessSrv(r).score === 5; }
+function missingCoreSrv(r) {
+  const p = completenessSrv(r).parts, out = [];
+  if (!p.verified) out.push('狀態未核實');
+  if (!p.fee) out.push('費用未有提供');
+  if (!p.deadline) out.push('截止日期未有提供');
+  if (!p.venue) out.push('地點未有提供');
+  if (!p.method) out.push('報名方法未有提供');
+  return out;
+}
+// Association-gated entry (wave 8, item B3): some races can only be
+// entered by registered association athletes — the entry channel
+// itself demands a registration number (HKAAA races via clubs /
+// schools), or the eligibility note makes registration a condition
+// for participants in general. A note scoped to an elite or category
+// group does NOT gate general entry (Nagoya's elite group, Beppu's
+// categories 1–3) and is ignored here.
+function associationGateSrv(r) {
+  const m = String(r.entryMethod || '');
+  if (/註冊(?:運動員)?編號|registered athlete/i.test(m)) return true;
+  const q = String(r.qualifyNote || '') + ' ' + String((r.deep && r.deep.qualify) || '');
+  if (q && !/精英|組別\s*[0-9]|elite|categor/i.test(q) && /(?:必須|須|需|只接受|只限)[^。；]{0,24}註冊|註冊(?:運動員|選手|會員)(?:方可|才可|始)/.test(q)) return true;
+  return false;
+}
 function phaseRankSrv(r) {
   const p = entryPhaseSrv(r);
   if (p === 'open' || p === 'ballot-open') return 0;
@@ -2156,6 +2281,16 @@ function matchVerdict(r, opts) {
   else if (p !== 'open' && p !== 'ballot-open') reasons.push('報名安排尚未核實');
   const fee = feeHkdOf(r);
   if (opts.budgetNum && fee !== null && fee > opts.budgetNum) reasons.push('費用約 HK$' + fee + '，超出預算 HK$' + opts.budgetNum);
+  // Wave 8 (B1): a stated budget cannot be met by an unknown fee — the
+  // race may be listed as unconfirmed, never as recommendable.
+  if (opts.budgetNum && fee === null) reasons.push('費用未有提供，未能確認在預算 HK$' + opts.budgetNum + ' 內');
+  // Wave 8 (B3): association-registration-gated races are out for a
+  // profile that does not indicate it holds that registration.
+  if (associationGateSrv(r) && !/註冊|會員|HKAAA|田總/.test(String(opts.profileText || ''))) reasons.push('參賽者須為註冊運動員（例如田總註冊）方可報名，訪客未有表明已註冊');
+  // Wave 8 (H): below-threshold records are never recommendations;
+  // the reason names the missing core facts, so a chat answer may
+  // still mention the race as not recommended, with the gap stated.
+  if (opts.requireComplete && !isCompleteSrv(r)) reasons.push('核心資料未齊（' + missingCoreSrv(r).join('、') + '），不列入推介');
   const nameHay = ((r.nameZh || '') + ' ' + (r.nameEn || '')).toLowerCase();
   if (opts.gender === 'male' && /(女子|女性|women|ladies)/.test(nameHay)) reasons.push('賽事只設女子組別');
   if (opts.age) {
@@ -2202,10 +2337,17 @@ async function handleMatch(body) {
   let cand = PUBLIC_RACES.filter(r => r.startDate && r.startDate >= hkToday());
   if (sport && sport !== 'any' && SPORT_ZH[sport]) cand = cand.filter(r => sportMatches(r, sport));
   if (region && region !== 'any' && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
+  // Beginner home rule (wave 8, B2): a first-timer (no level/PB given)
+  // who has not explicitly picked another region is matched against
+  // home-region races only. The old behaviour backfilled the list with
+  // overseas races a beginner was never going to fly to (Buriram, Mesa,
+  // Desert Rats for a Hong Kong beginner) — two good local answers
+  // beat five padded ones. An explicit other region above is respected.
+  if (!level && (!region || region === 'any' || region === 'hong_kong')) cand = cand.filter(r => r.region === 'hong_kong');
   const monthNums = monthNumsOf(months);
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
   const budgetNum = budgetNumOf(budget);
-  const verdicts = new Map(cand.map(r => [r.sourceKey, matchVerdict(r, { budgetNum, age: hasAge ? age : 0, gender, level })]));
+  const verdicts = new Map(cand.map(r => [r.sourceKey, matchVerdict(r, { budgetNum, age: hasAge ? age : 0, gender, level, profileText: level + ' ' + goal + ' ' + target, requireComplete: true })]));
   // Recommendable races first (stable sort keeps the phase/date order
   // inside each group), so a slice can never cut the very races the
   // page's own open list shows as enterable and in budget.

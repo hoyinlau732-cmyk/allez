@@ -799,6 +799,10 @@ function isCurated(r) {
   if (r.region !== 'hong_kong' || !r.startDate) return false;
   var dd = daysToDate(r.startDate);
   if (dd === null || dd < 0 || dd > 120 || !isRecognised(r)) return false;
+  // Wave 8 (H): the completeness gate — thin shell records (the HKAAA
+  // series shells at 2/5: no fee, no deadline, no venue) never take a
+  // featured slot, however close their date is.
+  if (!isComplete(r)) return false;
   // The featured default leads with races a visitor can still act on:
   // an entry-closed race (e.g. SCHKM after its ballot) never headlines
   // the picks — it stays one tap away in 全部賽事 with its real status.
@@ -990,8 +994,33 @@ function keyFieldsVerified(r) {
   if (!verifiedDateOf(r) || r.tbcKind === 'unchecked') return false;
   var hasEntryDate = !!(r.entryDeadline || r.ballotOpenDate || r.ballotCloseDate || r.entryOpenDate);
   var feeKnown = !!(r.feeNote && !/未有公布|未公布|尚未公布/.test(r.feeNote));
+  // Wave 8 (D, checker class ii): a race shown as OPEN with neither a
+  // fee nor a closing date on file gives a runner nothing to act on —
+  // its record does not carry the verified-date claim either, however
+  // recently it was checked. (Mesa was the type case: 接受報名 +
+  // 截止待核實 + 已核實 + 待核實 on one page.)
+  var p = entryPhase(r);
+  if ((p === 'open' || p === 'ballot-open') && !feeKnown && !(r.entryDeadline || r.ballotCloseDate)) return false;
   return hasEntryDate || feeKnown;
 }
+/* Completeness gate (wave 8, item H): five core facts — verified
+   status, known fee, known closing date, venue, entry method — all
+   on file, or the race stays out of 精選 / home featured and out of
+   /api/match recommendations (the server computes the same score).
+   The full catalogue, search and filters are unaffected: a thin
+   record is still listed, it just never headlines. */
+function completenessOf(r) {
+  var parts = {
+    verified: !!((r.lastVerified || r.verifiedAt) && r.tbcKind !== 'unchecked'),
+    fee: feeHkdOf(r) !== null,
+    deadline: !!(r.entryDeadline || r.ballotCloseDate),
+    venue: !!r.venue,
+    method: !!r.entryMethod
+  };
+  var score = 0; for (var k in parts) if (parts[k]) score++;
+  return { parts: parts, score: score };
+}
+function isComplete(r) { return completenessOf(r).score === 5; }
 function verifiedShown(r) { return keyFieldsVerified(r) ? verifiedDateOf(r) : ''; }
 function verifiedLine(r) { var v = verifiedShown(r); if (v) return '<div class="srcline" style="margin-top:6px">資料核實：' + esc(fmtDateYMD(v)) + '</div>'; return verifiedDateOf(r) ? '<div class="srcline" style="margin-top:6px">資料核實：待核實</div>' : ''; }
 /* A race whose general entry has closed can still have an official
@@ -1276,6 +1305,11 @@ function card(r) {
     + '<div class="ep-area" id="ep-' + key + '"></div>';
   if (!isFinished && entryLive(r)) esRows += '<button type="button" class="es-row" data-esremind="' + key + '">' + (EN ? 'Email reminders' : '登記提醒') + '</button>';
   else if (!entryLive(r) || isFinished) esRows += officialRow;
+  /* Wave 8 (G1): 分享 rides with the main rows, immediately after the
+     primary actions — it used to sit sixth, buried in the secondary
+     group, where nobody found it. */
+  esRows += '<button type="button" class="es-row" data-esshare="' + key + '">' + (EN ? 'Share ▾' : '分享 ▾') + '</button>'
+    + '<span class="sharemenu" id="esm-' + key + '" style="display:none"><button class="btn btn-line" data-share="' + key + '">' + (EN ? 'Copy link' : '分享連結') + '</button><button class="btn btn-line" data-sharecard="' + key + '">' + (EN ? 'Share card' : '分享圖卡') + '</button></span>';
   /* Wave 7 dedupe: no 加入我的清單 row in the sheet — the 想報名 toggle
      sits directly beside the 報名 button that opens this sheet, on the
      same card. */
@@ -1286,8 +1320,6 @@ function card(r) {
   /* Wave 7 dedupe: no 賽事詳情 row — the sheet only exists on the race
      detail page itself, so a row scrolling to the details block of the
      page the visitor is already reading is a duplicate action. */
-  esSec += '<button type="button" class="es-row" data-esshare="' + key + '">' + (EN ? 'Share ▾' : '分享 ▾') + '</button>'
-    + '<span class="sharemenu" id="esm-' + key + '" style="display:none"><button class="btn btn-line" data-share="' + key + '">' + (EN ? 'Copy link' : '分享連結') + '</button><button class="btn btn-line" data-sharecard="' + key + '">' + (EN ? 'Share card' : '分享圖卡') + '</button></span>';
   esSec += '<button type="button" class="es-row es-nav" data-asktoggle="' + key + '" data-esgoto="ask-' + key + '">' + (EN ? 'Ask a question' : '提問') + '</button>';
   esSec += '<button type="button" class="es-row es-nav" data-cmttoggle="' + key + '" data-esgoto="cmt-' + key + '">' + (EN ? 'Comments' : '留言') + '</button>';
   /* Wave 7 dedupe: no second 官方網站 row here — for an entry-live race
@@ -1477,9 +1509,15 @@ function syncUrl() {
    only races whose entry is verifiably open right now, and a stored
    "open" that still lacks verification stays in the pending group with
    its 待核實 badge. Finished races carry their own 已完賽 badge and
-   match none of the three status filters. */
+   count in the closed bucket, so the three buckets always sum to the
+   full catalogue total (wave 8, item E). */
 function statusFilterMatch(r, st) {
-  if (raceFinished(r)) return false;
+  // Wave 8 (E): the three buckets must be exhaustive — every public
+  // race in exactly one. Finished races used to match NO bucket (the
+  // blanket return below), so the bucket counts summed to 282 against
+  // a 286 total, with 4 finished races unaccounted for. A finished
+  // race belongs to the closed bucket, whatever its stored phase says.
+  if (raceFinished(r)) return st === 'closed';
   var p = entryPhase(r);
   if (st === 'open') return p === 'open' || p === 'ballot-open';
   if (st === 'closed') return p === 'closed';
@@ -1574,10 +1612,10 @@ function sortRaces(list) {
 function curatedList() {
   return curatedBalance(RACES.filter(isCurated).sort(function (a, b) {
     var f = (raceFinished(a) ? 1 : 0) - (raceFinished(b) ? 1 : 0); if (f) return f;
-    // Editorial order for the picks: road races — what most runners are
-    // looking for — lead; track championships sit behind them.
-    var tr = function (r) { return r.raceType === 'road' ? 0 : (r.raceType === 'track' ? 2 : 1); };
-    var t = tr(a) - tr(b); if (t) return t;
+    // Wave 8 (F): true deadline order — the same dlGroup/dlSortKey
+    // order the /races 最快截止 sort promises. The old road-first tier
+    // let a later-deadline road race headline over an earlier-deadline
+    // trail race, so the featured order contradicted the label.
     var g = dlGroup(a) - dlGroup(b); if (g) return g;
     var ka = dlSortKey(a), kb = dlSortKey(b);
     if (ka !== kb) return ka < kb ? -1 : 1;
@@ -1712,7 +1750,7 @@ function render(reset, appendMore) {
   if (!list.length) {
     var sug = F.q ? suggestRace(F.q) : null;
     geEl.innerHTML = sug
-      ? (EN ? 'No races found for &ldquo;' + esc(F.q) + '&rdquo;. Did you mean: <a href="#" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>?' : '找不到「' + esc(F.q) + '」的賽事。你是否想找：<a href="#" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>？')
+      ? (EN ? 'No races found for &ldquo;' + esc(F.q) + '&rdquo;. Did you mean: <a href="#" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>?' : '找不到「' + esc(F.q) + '」的賽事。你係咪想搵：<a href="#" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>？')
       : (EN ? 'No races match. Try loosening the filters or clearing them.' : '沒有符合的賽事，試試放寬條件或清除篩選。');
     var sgEl = document.getElementById('ge-sug');
     if (sgEl) sgEl.addEventListener('click', function (ev) { ev.preventDefault(); var se = document.getElementById('f-search'); if (se) se.value = sug.q; F.q = sug.q; var sr = null; for (var i = 0; i < RACES.length; i++) { if (RACES[i].nameZh === sug.name || RACES[i].nameEn === sug.name) { sr = RACES[i]; break; } } if (sr && raceFinished(sr) && F.hidePast) { F.hidePast = false; var tg = document.getElementById('tg-hideclosed'); if (tg) tg.classList.remove('on'); } applyFilter(false); });
@@ -1932,8 +1970,8 @@ function remindFineHtml(generic) {
   // One consent line under every email capture: what the address is
   // used for, and how to stop it. (Wave 5: the line previously carried
   // only the unsubscribe half.)
-  if (generic) return '<div class="rmsg" style="color:var(--dim)">' + (EN ? 'Used only for your reminders and status updates. Reply to any reminder email to stop them.' : '電郵只用於你的提醒與狀態更新；如不想再收到，回覆任何一封提醒電郵即可取消。') + '</div>';
-  return '<div class="rmsg" style="color:var(--dim)">' + (EN ? 'Used only for reminders and status updates for this race. Reply to any reminder email to stop them.' : '電郵只用於這場賽事的提醒與狀態更新；如不想再收到，回覆任何一封提醒電郵即可取消。') + '</div>';
+  if (generic) return '<div class="rmsg" style="color:var(--dim)">' + (EN ? 'Used only for your reminders and status updates. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '電郵只用於你的提醒與狀態更新；每封提醒電郵底部都有一鍵取消連結，撳連結即可取消，回覆電郵亦可。') + '</div>';
+  return '<div class="rmsg" style="color:var(--dim)">' + (EN ? 'Used only for reminders and status updates for this race. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '電郵只用於這場賽事的提醒與狀態更新；每封提醒電郵底部都有一鍵取消連結，撳連結即可取消，回覆電郵亦可。') + '</div>';
 }
 function reminderBox(key, source) {
   return '<div class="remindbox" id="remind-' + key + '">'
@@ -2854,12 +2892,17 @@ function cmp2Defaults() {
   // Default to a COMPARABLE pair (wave 4): both enterable, and the
   // second shares a distance bucket (or at least the sport/type) with
   // the first — not two unrelated races side by side.
+  // Wave 8 (G4): the 'short' bucket (fun runs) is not a comparability
+  // signal — nearly every race has one, so a Vietnam trail ultra
+  // "matched" the Dubai Marathon on it and the tool opened on exactly
+  // the unrelated pair wave 4 meant to kill. Substantive buckets
+  // (full / half / 10k / ultra) pair first, then same sport+type.
   var soon = RACES.filter(function (r) { return entryLive(r) && r.startDate && daysToDate(r.startDate) >= 0; })
     .sort(function (x, y) { return String(x.startDate).localeCompare(String(y.startDate)); });
   if (soon.length < 2) return soon;
-  var first = soon[0], fb = first._dist || [];
+  var first = soon[0], fb = (first._dist || []).filter(function (b) { return b !== 'short'; });
   var second = null, i;
-  for (i = 1; i < soon.length && !second; i++) if ((soon[i]._dist || []).some(function (b) { return fb.indexOf(b) >= 0; })) second = soon[i];
+  for (i = 1; i < soon.length && !second; i++) if ((soon[i]._dist || []).some(function (b) { return b !== 'short' && fb.indexOf(b) >= 0; })) second = soon[i];
   if (!second) for (i = 1; i < soon.length && !second; i++) if (soon[i].sport === first.sport && soon[i].raceType === first.raceType) second = soon[i];
   return [first, second || soon[1]];
 }

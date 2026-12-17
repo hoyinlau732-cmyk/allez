@@ -65,6 +65,14 @@ ${SHELL.sitebar('', lang)}
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 莫干山 by UTMB：截止日期統一</div>
+        <div class="meta" style="white-space:normal">莫干山 by UTMB 的賽事頁早前同時列出兩個截止日期：抽籤截止 2026 年 12 月 20 日，以及另一個 2027 年 3 月 15 日。3 月 15 日是抽籤後的補錄時段完結日，並非另一個報名截止；我們已移除該欄位，賽事頁只顯示抽籤截止一個日期，補錄安排保留在報名方法說明內。報名指南中「先到先得」的舊寫法亦已按抽籤制更正。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 臺北馬拉松 2026：報名方式分類更正</div>
+        <div class="meta" style="white-space:normal">臺北馬拉松 2026 早前只分類為抽籤制，賽事卡因而把 2026 年 8 月 20 日（所有報名途徑的最後截止）標示為「抽籤截止」，但抽籤登記其實已於 7 月 15 日截止。此賽事實際設三條途徑：一般跑手抽籤、達標跑手優先報名、金標限定組先到先得。我們已更正分類為混合制，8 月 20 日改以「報名截止」標示，抽籤日期維持不變。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 17 日 — 一批 UTMB 及 IRONMAN 賽事：官方連結及報名狀態更正</div>
         <div class="meta" style="white-space:normal">Tenerife Bluetrail、Desert Rats、Canyons 及 Grand Raid du Ventoux 四場 UTMB 系列賽事，早前均連結至另一場賽事（Zugspitz）的頁面；IRONMAN 德州、70.3 德州、70.3 華倫西亞、70.3 Venice-Jesolo、澎湖及 70.3 利馬六站則只連結至 IRONMAN Pro Series 賽程頁。我們已全部更正為各場的官方賽事頁，並按官方公布更新狀態：Ventoux、德州、華倫西亞及 Venice-Jesolo 名額已售罄；70.3 德州、Tenerife、Desert Rats 及 70.3 利馬現正接受報名（70.3 利馬個人組 US$500.50，已包處理費）。澎湖站早前寫成「一般報名已售罄」，官方並無此公布，我們已更正為接受報名。</div></div>
       </div></div>
@@ -316,6 +324,10 @@ ${SHELL.sitebar('', lang)}
   return html;
 }
 const TRUST_EN_SUBS = [
+  ['2026 年 12 月 18 日 — 莫干山 by UTMB：截止日期統一', '18 December 2026 — Mogan by UTMB: one single closing date'],
+  ['莫干山 by UTMB 的賽事頁早前同時列出兩個截止日期：抽籤截止 2026 年 12 月 20 日，以及另一個 2027 年 3 月 15 日。3 月 15 日是抽籤後的補錄時段完結日，並非另一個報名截止；我們已移除該欄位，賽事頁只顯示抽籤截止一個日期，補錄安排保留在報名方法說明內。報名指南中「先到先得」的舊寫法亦已按抽籤制更正。', 'The Mogan by UTMB race page previously showed two closing dates side by side: the ballot close on 20 December 2026 and another date, 15 March 2027. The March date is the end of the post-ballot supplementary entry window, not a second entry deadline; the field has been removed, so the page shows the single ballot closing date, with the supplementary window still described in the entry method. A leftover “first come, first served” line in the entry guide has also been corrected to the ballot system.'],
+  ['2026 年 12 月 18 日 — 臺北馬拉松 2026：報名方式分類更正', '18 December 2026 — Taipei Marathon 2026: entry method reclassified'],
+  ['臺北馬拉松 2026 早前只分類為抽籤制，賽事卡因而把 2026 年 8 月 20 日（所有報名途徑的最後截止）標示為「抽籤截止」，但抽籤登記其實已於 7 月 15 日截止。此賽事實際設三條途徑：一般跑手抽籤、達標跑手優先報名、金標限定組先到先得。我們已更正分類為混合制，8 月 20 日改以「報名截止」標示，抽籤日期維持不變。', 'Taipei Marathon 2026 was previously classified as ballot-only, so its card labelled 20 August 2026 — the final closing date across all entry routes — as the “ballot deadline”, when ballot registration had in fact closed on 15 July. The race actually offers three routes: a ballot for general runners, priority entry for qualifying runners, and a first-come Gold Label group. It is now classified as mixed entry, 20 August is labelled as the entry deadline, and the ballot dates are unchanged.'],
   ['2026 年 12 月 17 日 — 一批 UTMB 及 IRONMAN 賽事：官方連結及報名狀態更正', '17 December 2026 — A batch of UTMB and IRONMAN races: official links and entry status corrected'],
   ['Tenerife Bluetrail、Desert Rats、Canyons 及 Grand Raid du Ventoux 四場 UTMB 系列賽事，早前均連結至另一場賽事（Zugspitz）的頁面；IRONMAN 德州、70.3 德州、70.3 華倫西亞、70.3 Venice-Jesolo、澎湖及 70.3 利馬六站則只連結至 IRONMAN Pro Series 賽程頁。我們已全部更正為各場的官方賽事頁，並按官方公布更新狀態：Ventoux、德州、華倫西亞及 Venice-Jesolo 名額已售罄；70.3 德州、Tenerife、Desert Rats 及 70.3 利馬現正接受報名（70.3 利馬個人組 US$500.50，已包處理費）。澎湖站早前寫成「一般報名已售罄」，官方並無此公布，我們已更正為接受報名。', 'Four UTMB World Series races — Tenerife Bluetrail, Desert Rats, Canyons and Grand Raid du Ventoux — previously linked to another race\'s pages (Zugspitz), while six IRONMAN races (Texas, 70.3 Texas, 70.3 Valencia, 70.3 Venice-Jesolo, Penghu and 70.3 Peru) linked only to the IRONMAN Pro Series schedule. All now link to their own official race pages, with status updated from official announcements: Ventoux, Texas, Valencia and Venice-Jesolo are sold out; 70.3 Texas, Tenerife, Desert Rats and 70.3 Peru are open (70.3 Peru individual entry US$500.50 including processing fees). Penghu was previously described as sold out; no official announcement says so, and it is now shown as open for entry.'],
   ['2026 年 12 月 17 日 — 莫干山 by UTMB：報名方式更正', '17 December 2026 — Mogan by UTMB: entry method corrected'],
