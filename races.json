@@ -336,7 +336,14 @@
    "entryMethodEn": "General runners register online for the computer ballot and pay within the set period if drawn; runners meeting the qualifying standard may upload proof of results for priority entry after review; a Gold Label marathon limited group of 1,000 places is ballot-free, first come, first served.",
    "eventsNoteEn": "Marathon 42.195 km (9,000 runners) / half marathon (19,000 runners); plus Breakfast Run 3 km / 9 km (19 Dec)",
    "startTime": "06:30（全馬）・07:00（半馬）",
-   "startTimeEn": "06:30 (marathon) · 07:00 (half marathon)"
+   "startTimeEn": "06:30 (marathon) · 07:00 (half marathon)",
+   "nameJa": "台北マラソン 2026",
+   "organiserJa": "台北市政府体育局／中華民国ロードランニング協会（CTRRA）",
+   "venueJa": "台北市政府前広場をスタート → 台北陸上競技場がフィニッシュ（フルマラソン）",
+   "feeNoteJa": "フルマラソン NT$2,200（ゴールドラベル限定部門 NT$9,999）",
+   "entryMethodJa": "一般ランナーはオンラインでコンピューター抽選に登録し、当選した場合は指定期間内に支払いを済ませて確定します。参加標準記録を満たすランナーは記録証明をアップロードし、審査後に優先エントリーができます。定員1,000名のゴールドラベル・フルマラソン限定部門は抽選なしの先着順です。",
+   "eventsNoteJa": "フルマラソン 42.195km（9,000名）／ハーフマラソン（19,000名）。ほかにブレックファストラン 3km／9km（12月19日）",
+   "qualifyNoteJa": "記録達成ランナーは抽選なしで優先エントリーができます。2025〜2026年にAIMS公認または世界陸連ラベル大会で標準を達成していることが必要です。例：18〜39歳はフルマラソン男子3時間10分以内、女子4時間00分以内。年齢部門ごとに緩和されます。"
   },
   {
    "sourceKey": "chiang-mai-marathon-2026",
@@ -1172,7 +1179,13 @@
     "sourcesLineEn": "Source: official Vietnam Highlands by UTMB website, checked 17 December 2026."
    },
    "startTime": "03:00（100K）・05:00（50K）・07:30（20K）・08:30（10K）",
-   "startTimeEn": "03:00 (100K) · 05:00 (50K) · 07:30 (20K) · 08:30 (10K)"
+   "startTimeEn": "03:00 (100K) · 05:00 (50K) · 07:30 (20K) · 08:30 (10K)",
+   "nameJa": "ベトナムハイランズ by UTMB",
+   "organiserJa": "UTMBワールドシリーズ",
+   "venueJa": "ダラット：スタートはラムビエン広場",
+   "feeNoteJa": "後期料金（12月25日まで）：100K US$231、50K US$130.9、20K US$94.6、10K US$71.5",
+   "entryMethodJa": "先着順。vietnamhighlands.utmb.world からエントリー。全ランナー申込可（UTMB Index不要）。UTMB Index保持者は2026年6月9日から優先エントリー、一般エントリーは6月11日開始。100K・50K・20Kは終了。10Kは2026年12月25日23:59（GMT+7）まで、または定員に達するまで",
+   "eventsNoteJa": "100K LANGBIANG（101K）、50K ELEPHANT（54.3K）、20K PINHATT（22.2K）、10K TUYEN LAM（10.9K）。100K・50K・20Kはエントリー終了、10Kは受付中"
   },
   {
    "sourceKey": "hkaaa-preseason-trial-2027",
@@ -1289,7 +1302,13 @@
    "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)",
    "deadlineTime": "14:00",
    "deadlineTz": "香港時間",
-   "deadlineTzEn": "Hong Kong time"
+   "deadlineTzEn": "Hong Kong time",
+   "organiserJa": "香港陸上競技連盟（HKAAA）",
+   "venueJa": "湾仔運動場",
+   "entryMethodJa": "所属クラブ／学校を通じてエントリー（HKAAA登録選手番号が必要）。要項は発表済み。エントリー締切は2026年12月18日14:00",
+   "eventsNoteJa": "個人800mは実施なし。4×800mリレーを実施",
+   "qualifyNoteJa": "参加者は2026年または2027年のHKAAA登録選手であること。エントリー用紙に登録番号を記入してください。最低参加標準タイムはありませんが、定員は2026年1月1日から12月17日までのHKAAA・HKAAA公認・海外公認大会でのシーズンベストを優先して割り当てます。",
+   "nameJa": "シーズン前陸上トライアル兼リレーカーニバル 2027"
   },
   {
    "sourceKey": "kaohsiung-marathon-2027",
@@ -1636,7 +1655,14 @@
     "Direct-entry quota: proof of meeting your age-group direct-entry standard (official result from a certified race)"
    ],
    "entryMethodEn": "Runners first pre-register via the Xiamen Marathon official website or the Wenguang Sports mini-programme; if oversubscribed, places are allocated by ballot plus a waiting list; drawn runners must pay within the set period, and unsuccessful applicants who have paid may enter the waiting-list pool for later ballots.",
-   "eventsNoteEn": "Marathon (35,000 runners)"
+   "eventsNoteEn": "Marathon (35,000 runners)",
+   "nameJa": "厦門マラソン",
+   "organiserJa": "厦門市人民政府",
+   "venueJa": "スタート・フィニッシュ：厦門国際会展センター",
+   "feeNoteJa": "中国本土／香港・マカオ・台湾のランナー CNY 200、外国人ランナー US$80",
+   "entryMethodJa": "ランナーはまず厦門マラソン公式サイトまたは「文広体育」ミニプログラムで事前エントリーを行います。定員を超えた場合は抽選とキャンセル待ちで割り当て、当選者は指定期間内に支払います。落選者も支払いを済ませればキャンセル待ちプールに入り、その後の抽選に参加できます。",
+   "eventsNoteJa": "フルマラソン（35,000名）",
+   "qualifyNoteJa": "大会には10,000名分の記録による直接枠があります。年齢部門ごとに直接枠の記録ラインが定められています。例：20〜29歳は男子2時間50分08秒、女子3時間15分13秒。達成者も事前エントリー期間内に申し込み、順位によって選考されます。"
   },
   {
    "sourceKey": "bangkok-marathon-2027",
@@ -2013,7 +2039,13 @@
     "sourcesLineEn": "Source: official IRONMAN 70.3 Pucón race and schedule pages, checked 17 December 2026."
    },
    "startTime": "08:00（職業男）・08:05（職業女）・08:15（分齡組）",
-   "startTimeEn": "08:00 (pro men) · 08:05 (pro women) · 08:15 (age group)"
+   "startTimeEn": "08:00 (pro men) · 08:05 (pro women) · 08:15 (age group)",
+   "nameJa": "IRONMAN 70.3 プコン",
+   "organiserJa": "IRONMAN",
+   "venueJa": "チリ・プコン（スイム：ビジャリカ湖、スタートはプラヤ・プコン）",
+   "feeNoteJa": "個人 US$539、リレー US$715（手数料込み。料金は定員の空き状況により変動する場合があります）",
+   "entryMethodJa": "先着順。ironman.com からオンラインエントリー。海外選手も申込可",
+   "eventsNoteJa": "ハーフディスタンス 70.3：スイム1.9K／バイク90K／ラン21.1K（個人部門。大会によりリレー部門あり）"
   },
   {
    "sourceKey": "doha-marathon-2027",
@@ -2363,7 +2395,13 @@
    "deadlineTime": "19:00",
    "deadlineTz": "香港時間",
    "deadlineTzEn": "Hong Kong time",
-   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
+   "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)",
+   "nameJa": "スタンダードチャータード香港マラソン 2027",
+   "organiserJa": "香港陸上競技連盟（HKAAA）",
+   "venueJa": "尖沙咀・ネイザンロードをスタートし、ビクトリアパークがフィニッシュ",
+   "feeNoteJa": "フルマラソン HK$600／ハーフマラソン HK$520／10km HK$420（地元参加者）",
+   "entryMethodJa": "一般抽選エントリー（2026年9月11日14:00から9月20日19:00まで。終了）",
+   "eventsNoteJa": "フルマラソン／ハーフマラソン／10km"
   },
   {
    "sourceKey": "hkba-league-2026-playoffs",
@@ -2460,7 +2498,13 @@
    "entryType": "fcfs",
    "lastVerified": "2026-12-17",
    "startTime": "05:45（精英組）・06:30（大眾組）",
-   "startTimeEn": "05:45 (elites) · 06:30 (masses)"
+   "startTimeEn": "05:45 (elites) · 06:30 (masses)",
+   "nameJa": "ドバイマラソン",
+   "organiserJa": "Middle East Results",
+   "venueJa": "スタート：ウム・スケイム周辺",
+   "feeNoteJa": "フルマラソン US$150、10K US$85、4Kファンラン US$50",
+   "entryMethodJa": "先着順。オンラインエントリーのみ（公式サイトからMika Timingへ）。締切日は公式発表なし",
+   "eventsNoteJa": "フルマラソン、10K、4Kファンラン"
   },
   {
    "sourceKey": "houston-marathon-2027",
@@ -2682,7 +2726,13 @@
     "sourcesLineEn": "Source: official Ho Chi Minh City Marathon website, checked 17 December 2026."
    },
    "startTime": "03:00（全馬）・03:30（半馬）・04:15（10K）",
-   "startTimeEn": "03:00 (marathon) · 03:30 (half marathon) · 04:15 (10K)"
+   "startTimeEn": "03:00 (marathon) · 03:30 (half marathon) · 04:15 (10K)",
+   "nameJa": "ホーチミンシティマラソン",
+   "organiserJa": "パルス・アクティブ",
+   "feeNoteJa": "フルマラソン後期料金：居住者 VND 1,925,000、非居住者 VND 2,450,000（他距離の料金表は公式サイト参照）",
+   "entryMethodJa": "先着順。公式サイト（njukoプラットフォーム）からエントリー。2026年6月23日発売開始、定員に達し次第終了",
+   "eventsNoteJa": "フルマラソン、ハーフマラソン、10K",
+   "venueJa": "スタート：4月30日公園（レズアン通り）。午前3:00スタート"
   },
   {
    "sourceKey": "mumbai-marathon-2027",
@@ -3131,7 +3181,13 @@
     "sourcesLineEn": "Source: official Arc of Attrition by UTMB website, checked 17 December 2026."
    },
    "startTime": "13:00（100M）",
-   "startTimeEn": "13:00 (100M)"
+   "startTimeEn": "13:00 (100M)",
+   "nameJa": "アーク・オブ・アトリション by UTMB",
+   "organiserJa": "UTMBワールドシリーズ",
+   "venueJa": "イギリス・コーンウォール",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "先着順。utmb.world からオンラインエントリー（抽選・キャンセル待ちなし）。UTMB Index保持者は2026年7月13日から優先エントリー、一般エントリーは7月15日開始。Arc 100Mは受付中、100K・50K・20Kは定員に達し終了",
+   "eventsNoteJa": "Arc 100M 174.4K（1月22日）、Arc 100K 83.8K（1月23日）、Arc 50K 47.3K（1月24日）、Arc 20K 24.4K（1月24日）。大会本部とフィニッシュはペランポース飛行場（コーンウォール）"
   },
   {
    "sourceKey": "hyrox-amsterdam-2027",
@@ -3276,7 +3332,13 @@
    "entryType": "fcfs",
    "lastVerified": "2026-12-17",
    "startTime": "18:30（全馬）・20:00（半馬）・21:00（10K）",
-   "startTimeEn": "18:30 (marathon) · 20:00 (half marathon) · 21:00 (10K)"
+   "startTimeEn": "18:30 (marathon) · 20:00 (half marathon) · 21:00 (10K)",
+   "nameJa": "ブリーラムマラソン",
+   "organiserJa": "ブリーラムマラソン",
+   "venueJa": "スタート：チャーン・インターナショナル・サーキット。フィニッシュ：チャーン・アリーナ（ナイトレース）",
+   "feeNoteJa": "外国人ランナー：フルマラソン THB 1,500、ハーフマラソン THB 1,300、10K THB 1,100（別途6%の運営費）",
+   "entryMethodJa": "先着順（抽選なし）。公式サイト／RunningConnectからエントリー。2026年7月21日に現地販売、その後7月25日からリピーター向けオンライン、7月26日から一般オンラインエントリー開始。海外ランナーも申込可",
+   "eventsNoteJa": "フルマラソン、ハーフマラソン、10K、4.554Kファンラン"
   },
   {
    "sourceKey": "hkgsa-division3-sc-part2-2027",
@@ -3651,7 +3713,13 @@
    "entryMethodEn": "Online entry via the race website, first come, first served",
    "eventsNoteEn": "10 km / 5 km / 3 km / 1 km (individual and team categories)",
    "startTime": "08:30（10K）・10:00（5K）・11:00（3K）・12:00（1K）",
-   "startTimeEn": "08:30 (10K) · 10:00 (5K) · 11:00 (3K) · 12:00 (1K)"
+   "startTimeEn": "08:30 (10K) · 10:00 (5K) · 11:00 (3K) · 12:00 (1K)",
+   "nameJa": "Run with Love カリタスフレンズ・チャリティーラン 2027",
+   "organiserJa": "カリタスの友（明愛之友）",
+   "venueJa": "香港サイエンスパーク",
+   "entryMethodJa": "大会公式サイトからオンラインエントリー。先着順",
+   "eventsNoteJa": "10km／5km／3km／1km（個人部門・団体部門）",
+   "feeNoteJa": "個人部門 1名 HK$380（早割 HK$350）。団体部門の料金は公式サイト参照"
   },
   {
    "sourceKey": "miami-marathon-2027",
@@ -3814,7 +3882,13 @@
    ],
    "entryType": "fcfs",
    "lastVerified": "2026-12-17",
-   "tbcKind": "unannounced"
+   "tbcKind": "unannounced",
+   "nameJa": "IRONMAN 70.3 ネルソン・マンデラ・ベイ アフリカ選手権",
+   "organiserJa": "IRONMANグループ／ISUZU",
+   "venueJa": "南アフリカ・ポートエリザベス",
+   "feeNoteJa": "参加費は公式大会ページに記載されていません。エントリー時に表示されます。",
+   "entryMethodJa": "IRONMAN公式サイトから直接エントリー。ページには「Registration Now Open」「View Entry Options」と表示。抽選なし",
+   "eventsNoteJa": "70.3：スイム1.9km（湾内）、バイク90km（ローリング）、ラン21.1km（ローリング）。同週末の1月30日には5150ネルソン・マンデラ・ベイも開催"
   },
   {
    "sourceKey": "lcsd-district-swimming-2027",
@@ -4050,7 +4124,13 @@
    "lastVerified": "2026-12-17",
    "tbcKind": "unannounced",
    "startTime": "06:30",
-   "startTimeEn": "06:30"
+   "startTimeEn": "06:30",
+   "nameJa": "IRONMAN 70.3 マスカット 中東選手権",
+   "organiserJa": "IRONMAN",
+   "venueJa": "オマーン・マスカット",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "先着順。ironman.com からオンラインエントリー。海外選手も申込可",
+   "eventsNoteJa": "ハーフディスタンス 70.3：スイム1.9K／バイク90K／ラン21.1K（個人部門。大会によりリレー部門あり）"
   },
   {
    "sourceKey": "beppu-oita-marathon-2027",
@@ -4377,7 +4457,14 @@
     "sourcesLineEn": "Source: official Tarawera Ultra-Trail by UTMB website (entry info and TMiler race pages), checked 17 December 2026."
    },
    "startTime": "04:00（163K）",
-   "startTimeEn": "04:00 (163K)"
+   "startTimeEn": "04:00 (163K)",
+   "nameJa": "タラウェラ・ウルトラトレイル by UTMB",
+   "organiserJa": "UTMBワールドシリーズ",
+   "venueJa": "ロトルア（T14のスタートはテ・プイア）",
+   "feeNoteJa": "T102 NZ$635、T50 NZ$460、T21 NZ$210、T14 NZ$175（GST込み、現行批次）。TMilerの料金は公式エントリープラットフォームの表示に準じます",
+   "entryMethodJa": "先着順。utmb.world（MyUTMBアカウント）からオンラインエントリー。海外ランナーも申込可",
+   "eventsNoteJa": "TMiler 163K、T102 102K、T50 52K、T21 23K、T14 14K",
+   "qualifyNoteJa": "TMiler部門には参加資格要件があります。資格確認の締切は2027年1月3日。詳細は公式TMiler大会ページの発表に準じます。その他の部門に資格要件はありません。UTMB Index保持者は2026年4月14日から優先エントリー、一般エントリーは4月16日開始。"
   },
   {
    "sourceKey": "mesa-marathon-2027",
@@ -4489,7 +4576,12 @@
     "sourcesLineEn": "Source: official Mesa Marathon website info page, checked 17 December 2026."
    },
    "startTime": "06:30",
-   "startTimeEn": "06:30"
+   "startTimeEn": "06:30",
+   "nameJa": "メサマラソン",
+   "organiserJa": "メサマラソン",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "先着順。公式サイトからエントリー",
+   "eventsNoteJa": "フルマラソン、ハーフマラソン、10K、キッズ1K"
   },
   {
    "sourceKey": "tcaa-open-championships-r1-2027",
@@ -4551,7 +4643,13 @@
     "The deadline is 19 December 2026, or until full — check the official site again before entering that entries are still being accepted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "公民陸上競技選手権大会 2027 第1戦",
+   "organiserJa": "公民体育会（TCAA）",
+   "venueJa": "湾仔運動場",
+   "entryMethodJa": "オンラインフォームまたはメールフォームでエントリー（リレー種目を除く）。締切は2026年12月19日、または定員に達するまで",
+   "feeNoteJa": "1種目 HK$200（TCAA登録会員は1種目につき HK$50割引）",
+   "eventsNoteJa": "オープン／U20／U18／U16／U14：60m、100m、200m、400m、800m、1500m（オープンのみ）、ハードル、4×100mリレー、混合4×100mリレー、走高跳、走幅跳、三段跳、やり投、円盤投、砲丸投など。1人あたり個人種目は最大4種目まで、リレーは1種目まで"
   },
   {
    "sourceKey": "im703-amdavad-2027",
@@ -4601,7 +4699,12 @@
    "entryType": "fcfs",
    "lastVerified": "2026-12-17",
    "startTime": "07:00",
-   "startTimeEn": "07:00"
+   "startTimeEn": "07:00",
+   "nameJa": "IRONMAN 70.3 アーメダバード",
+   "organiserJa": "IRONMAN",
+   "feeNoteJa": "個人 INR 46,200／41,580、リレーキャプテン INR 59,950／53,955（18% GST・手数料込み）",
+   "entryMethodJa": "先着順。ironman.com からオンラインエントリー。海外選手も申込可",
+   "eventsNoteJa": "ハーフディスタンス 70.3：スイム1.9K／バイク90K／ラン21.1K（個人部門。大会によりリレー部門あり）"
   },
   {
    "sourceKey": "streetathon-neighbourhood-run-2027",
@@ -4669,7 +4772,13 @@
    "startTimeEn": "09:30 (5K) · 10:45 (10K)",
    "deadlineTime": "23:59",
    "deadlineTz": "香港時間",
-   "deadlineTzEn": "Hong Kong time"
+   "deadlineTzEn": "Hong Kong time",
+   "nameJa": "STREETATHON ネイバーフッドラン",
+   "organiserJa": "STREETATHON",
+   "venueJa": "将軍澳・将藍公路サイクリングロード（スタート・フィニッシュ）",
+   "entryMethodJa": "オンラインエントリーのみ、先着順。海外ランナーもオンラインで申込可。エントリー後にクレジットカードまたはPayMeで支払い。エントリー締切日は公式ページに記載されていません。",
+   "feeNoteJa": "地元ランナー 1名 HK$350／海外ランナー 1名 HK$390（5K・10Kの個人／ペアとも同額）",
+   "eventsNoteJa": "5km個人／ペアは09:30スタート（制限時間1時間）。10km個人／ペアは10:45スタート（制限時間1時間45分）。いずれも計時レース部門。年齢：個人部門12〜75歳。ペア部門10〜75歳（うち1名は10〜17歳で、18歳以上の参加者の同伴が必要）"
   },
   {
    "sourceKey": "austin-marathon-2027",
@@ -4785,7 +4894,13 @@
    "startTimeEn": "07:00",
    "deadlineTime": "15:00",
    "deadlineTz": "當地時間",
-   "deadlineTzEn": "local time"
+   "deadlineTzEn": "local time",
+   "nameJa": "オースティンマラソン",
+   "organiserJa": "ハイファイブ・イベンツ",
+   "feeNoteJa": "発売初週（2026年5月12〜19日）の価格：フルマラソン US$139、ハーフマラソン US$119、5K US$59。その後値上がりします。現行料金区分は公式サイト参照",
+   "entryMethodJa": "先着順。公式サイトからエントリー",
+   "eventsNoteJa": "フルマラソン、ハーフマラソン、5K",
+   "qualifyNoteJa": "エリートフィールドには記録基準があります。2027年2月14日までの3年以内に取得した記録が必要：男子フルマラソン2:29／ハーフ1:09、女子フルマラソン2:55／ハーフ1:18。申請は2026年12月31日まで。一般部門に記録要件はありません。"
   },
   {
    "sourceKey": "hyrox-vienna-2027",
@@ -4940,7 +5055,12 @@
    "entryType": "fcfs",
    "lastVerified": "2026-12-17",
    "startTime": "07:05",
-   "startTimeEn": "07:05"
+   "startTimeEn": "07:05",
+   "nameJa": "チャレンジ・ワナカ",
+   "organiserJa": "チャレンジ・ファミリー",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "先着順。Challenge Family公式サイトからエントリー",
+   "eventsNoteJa": "「100」フォーマット（スイム約2K／バイク90K／ラン約21K）とアクアバイク"
   },
   {
    "sourceKey": "china-coast-marathon-2027",
@@ -5000,7 +5120,12 @@
    "entryType": "fcfs",
    "lastVerified": "2026-12-17",
    "startTime": "06:00（全馬）・07:00（半馬）",
-   "startTimeEn": "06:00 (marathon) · 07:00 (half marathon)"
+   "startTimeEn": "06:00 (marathon) · 07:00 (half marathon)",
+   "nameJa": "チャイナコーストマラソン 2027",
+   "organiserJa": "香港ベテラン陸上競技会（AVOHK）",
+   "venueJa": "サイクン郊野公園",
+   "entryMethodJa": "主催者の香港ベテラン陸上競技会（AVOHK）が発表するチャネルからエントリー（詳細はHKAAAのスケジュールに未掲載）",
+   "eventsNoteJa": "フルマラソン（06:00スタート）、ハーフマラソン（07:00スタート）。2027年はコースを改定"
   },
   {
    "sourceKey": "kyoto-marathon-2027",
@@ -5052,7 +5177,13 @@
     "Note: the overseas page does not accept Pair-Ekiden or wheelchair category entries."
    ],
    "entryMethodEn": "Runners in Japan enter the ballot via RUNNET, with priority ballot chances for Kyoto City residents; runners living overseas enter first come, first served via JTB Sports Station, 3,000 places, no ballot.",
-   "eventsNoteEn": "Marathon 42.195 km (16,000 runners); overseas entry does not include the pair relay or wheelchair categories"
+   "eventsNoteEn": "Marathon 42.195 km (16,000 runners); overseas entry does not include the pair relay or wheelchair categories",
+   "nameJa": "京都マラソン 2027",
+   "organiserJa": "京都市／京都マラソン大会",
+   "venueJa": "西京極運動公園・たけびしスタジアム京都をスタート → 平安神宮前がフィニッシュ",
+   "feeNoteJa": "日本国内 ¥18,500から／海外 ¥35,000",
+   "entryMethodJa": "日本国内のランナーはRUNNETから抽選にエントリーし、京都市民には優先抽選の機会があります。海外在住ランナーはJTBスポーツステーション経由で先着順エントリー（定員3,000名、抽選なし）。",
+   "eventsNoteJa": "フルマラソン 42.195km（16,000名）。海外エントリーにはペアリレーと車いす部門は含まれません"
   },
   {
    "sourceKey": "lcsd-kwun-tong-athletics-2027",
@@ -5578,7 +5709,14 @@
     "Citizen Athlete category: proof of a result run on or after 1 August 2024 on a certified course, subject to the organiser qualification review"
    ],
    "entryMethodEn": "General categories enter via the official website, with a ballot if oversubscribed; runners living overseas must enter in English via JTB Sports Station, in the same entry period as general categories (28 Jul - 28 Aug 2026), and also join the ballot.",
-   "eventsNoteEn": "Marathon 42.195 km (31,970 runners); plus the 720 (Naniwa) 7.2 km fun run (2,000 runners)"
+   "eventsNoteEn": "Marathon 42.195 km (31,970 runners); plus the 720 (Naniwa) 7.2 km fun run (2,000 runners)",
+   "nameJa": "大阪マラソン 2027",
+   "organiserJa": "大阪マラソン組織委員会",
+   "venueJa": "大阪府庁前をスタート → 大阪城公園がフィニッシュ",
+   "feeNoteJa": "日本国内 ¥16,000／海外 US$145",
+   "entryMethodJa": "一般部門は公式サイトからエントリーし、定員を超えた場合は抽選。海外在住ランナーはJTBスポーツステーションから英語でエントリーする必要があり、期間は一般部門と同じ（2026年7月28日から8月28日）で、同じく抽選に参加します。",
+   "eventsNoteJa": "フルマラソン 42.195km（31,970名）。ほかに720〈なにわ〉7.2kmファンラン（2,000名）",
+   "qualifyNoteJa": "「市民アスリート」部門には、主催者が年齢部門ごとに定める記録基準を満たす必要があります。例：18〜39歳は男子3時間以内、女子3時間45分以内。記録は2024年8月1日以降に公認コースで出したもので、資格審査を受けます。"
   },
   {
    "sourceKey": "daegu-marathon-2027",
@@ -5640,7 +5778,13 @@
    "entryWindowLabelZh": "第三輪（最後一輪）",
    "entryWindowLabelEn": "Round 3 (final round)",
    "entryWindowTzZh": "韓國時間",
-   "entryWindowTzEn": "Korea time"
+   "entryWindowTzEn": "Korea time",
+   "nameJa": "大邱マラソン",
+   "organiserJa": "大邱広域市",
+   "venueJa": "スタート：国債報償記念公園周辺",
+   "feeNoteJa": "フルマラソン KRW 90,000、10K KRW 60,000、5K健康ラン KRW 30,000",
+   "eventsNoteJa": "フルマラソン、10K、5K健康ラン",
+   "entryMethodJa": "公式サイトの「Foreigner Registration」から先着順。第1・第2ラウンドは終了。第3ラウンド（最終）は2026年12月22日10:00〜18:00（韓国時間）に申請受付、支払いは12月23〜24日"
   },
   {
    "sourceKey": "metasprint-duathlon-2027",
@@ -5734,7 +5878,13 @@
     ],
     "sourcesLine": "資料來源：MetaSprint Series 官方網站（常見問題及兩項鐵人賽頁），2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official MetaSprint Series website (FAQ and duathlon page), checked 17 December 2026."
-   }
+   },
+   "nameJa": "メタスプリント・デュアスロン",
+   "organiserJa": "MetaSport",
+   "venueJa": "F1ビレッジ",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "eventsNoteJa": "デュアスロン：XL／スプリント／ディスカバリー／ユース／キッズ部門",
+   "entryMethodJa": "先着順。MetaSport公式サイトからエントリー。受付中。3大会セット券あり"
   },
   {
    "sourceKey": "im703-panama-2027",
@@ -5881,7 +6031,13 @@
    "entryType": "fcfs",
    "lastVerified": "2026-12-17",
    "startTime": "00:00（81K）",
-   "startTimeEn": "00:00 (81K)"
+   "startTimeEn": "00:00 (81K)",
+   "nameJa": "プエルト・バジャルタ・メキシコ by UTMB",
+   "organiserJa": "UTMBワールドシリーズ",
+   "venueJa": "プエルト・バジャルタ",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "先着順。utmb.world（MyUTMBアカウント）からオンラインエントリー。海外ランナーも申込可",
+   "eventsNoteJa": "約81K／53K／37K／20K／5K"
   },
   {
    "sourceKey": "xtrail-kenting-2027",
@@ -5932,7 +6088,14 @@
    "qualifyNote": "100K 組別須持有有效 UTMB Index（至少 50K 級別）；50K 組別須持有有效 UTMB Index（至少 20K 級別）；25K 及 10K 不設 Index 要求。所有跑手須先開設 MyUTMB 帳戶。",
    "lastVerified": "2026-12-17",
    "startTime": "04:00（100K）・05:30（50K）・06:00（25K）・07:00（10K）",
-   "startTimeEn": "04:00 (100K) · 05:30 (50K) · 06:00 (25K) · 07:00 (10K)"
+   "startTimeEn": "04:00 (100K) · 05:30 (50K) · 06:00 (25K) · 07:00 (10K)",
+   "nameJa": "エクストレイル墾丁 by UTMB",
+   "organiserJa": "UTMBワールドシリーズ",
+   "venueJa": "墾丁",
+   "feeNoteJa": "100K US$260、50K US$160、25K US$125、10K US$65、キッズ・ファミリーラン NT$800",
+   "entryMethodJa": "先着順。utmb.world（MyUTMBアカウント）からオンラインエントリー。海外ランナーも申込可",
+   "eventsNoteJa": "UTMBワールドシリーズの一戦。距離部門は当大会の公式ページに準じます",
+   "qualifyNoteJa": "100K部門は有効なUTMB Index（50Kクラス以上）が必要。50K部門は有効なUTMB Index（20Kクラス以上）が必要。25Kと10KにIndex要件はありません。全ランナーはMyUTMBアカウントの開設が必要です。"
   },
   {
    "sourceKey": "hkaaa-easy-sports-2027",
@@ -6085,7 +6248,13 @@
     "sourcesLineEn": "Source: official IRONMAN New Zealand schedule page on ironman.com, checked 17 December 2026."
    },
    "startTime": "07:45（職業男）・07:50（職業女）・08:00（分齡組）",
-   "startTimeEn": "07:45 (pro men) · 07:50 (pro women) · 08:00 (age group)"
+   "startTimeEn": "07:45 (pro men) · 07:50 (pro women) · 08:00 (age group)",
+   "nameJa": "IRONMAN ニュージーランド",
+   "organiserJa": "IRONMAN",
+   "venueJa": "タウポ",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "先着順。ironman.com からオンラインエントリー。海外選手も申込可",
+   "eventsNoteJa": "フルディスタンス：スイム3.8K／バイク180K／ラン42.2K"
   },
   {
    "sourceKey": "hyrox-hanoi-2027",
@@ -6262,7 +6431,14 @@
    "deadlineTime": "17:00",
    "deadlineTz": "日本時間",
    "deadlineTzEn": "Japan time",
-   "deadlineTimeHkt": "16:00"
+   "deadlineTimeHkt": "16:00",
+   "nameJa": "東京マラソン 2027",
+   "organiserJa": "東京マラソン財団",
+   "venueJa": "東京都庁前をスタート → 東京駅前・行幸通りがフィニッシュ",
+   "feeNoteJa": "日本国内 ¥19,800／国際ランナー US$230",
+   "eventsNoteJa": "フルマラソン 42.195km（車いすマラソンも併設）。定員40,000名。19歳以上",
+   "qualifyNoteJa": "準エリート部門（RUN as ONE）の海外枠は、2024年7月から2026年6月までの間に世界陸連ラベル大会で、男子2:22:00以内または女子2:50:00以内（号砲からのグロスタイム）を達成していることが必要です。定員は男女各25名で、記録の速い順に選考されます。",
+   "entryMethodJa": "一般部門はまず無料のONE TOKYOアカウントを登録し、2026年8月14日から28日までに公式サイトで抽選に参加、当選後に支払いを済ませて確定します。ほかにチャリティーランナー（寄付額10万円以上、定員5,000名）、ONE TOKYO会員優先、RUN as ONE準エリートなどのルートがありますが、いずれも終了しています。"
   },
   {
    "sourceKey": "los-angeles-marathon-2027",
@@ -6418,7 +6594,14 @@
    "deadlineTz": "台灣時間",
    "deadlineTzEn": "Taiwan time",
    "startTime": "05:30（全馬）・05:40（半馬）",
-   "startTimeEn": "05:30 (marathon) · 05:40 (half marathon)"
+   "startTimeEn": "05:30 (marathon) · 05:40 (half marathon)",
+   "nameJa": "台北エクスプレスウェイマラソン",
+   "organiserJa": "中華民国ロードランニング協会（CTRRA）",
+   "venueJa": "スタート：淡水河・敦煌水門6号（高速道路コース）",
+   "entryMethodJa": "路跑協会公式サイトからエントリー。2027年1月7日17:00まで、または定員に達するまで。フルマラソンは参加標準記録の提出が必要",
+   "feeNoteJa": "フルマラソン NT$1,300、ハーフマラソン NT$1,100（コンビニ支払いの場合、1注文につき NT$18の手数料が別途かかります）",
+   "eventsNoteJa": "フルマラソン、ハーフマラソン、4人リレー",
+   "qualifyNoteJa": "フルマラソン部門（定員500名）は2010年以前の出生で、2025〜2027年にフルマラソンを完走し、男子4:00以内／女子4:10以内の記録が必要です。エントリー時に記録証明をアップロードし、先に支払いを行い、主催者の審査に合格して初めてエントリー成立となります。審査に不合格の場合は資格が取り消され、費用の8割が返金されます（送金手数料 NT$30を差し引き）。ハーフマラソン部門（定員5,500名）は2010年以前の出生のみが条件で、記録要件はありません。"
   },
   {
    "sourceKey": "im703-chennai-2027",
@@ -6468,7 +6651,12 @@
    "entryType": "fcfs",
    "lastVerified": "2026-12-17",
    "startTime": "07:00",
-   "startTimeEn": "07:00"
+   "startTimeEn": "07:00",
+   "nameJa": "IRONMAN 70.3 チェンナイ",
+   "organiserJa": "IRONMAN",
+   "feeNoteJa": "個人 INR 42,900／38,610、リレーキャプテン INR 56,650／50,985（18% GST・手数料込み）",
+   "entryMethodJa": "先着順。ironman.com からオンラインエントリー。海外選手も申込可",
+   "eventsNoteJa": "70.3個人／リレー。同日に5150チェンナイも開催"
   },
   {
    "sourceKey": "lisbon-half-2027",
@@ -6741,7 +6929,14 @@
    "deadlineTime": "23:59",
    "deadlineTz": "日本時間",
    "deadlineTzEn": "Japan time",
-   "deadlineTimeHkt": "22:59"
+   "deadlineTimeHkt": "22:59",
+   "nameJa": "名古屋ウィメンズマラソン 2027",
+   "organiserJa": "名古屋ウィメンズマラソン大会",
+   "venueJa": "バンテリンドーム ナゴヤがスタート・フィニッシュ",
+   "feeNoteJa": "一般（抽選）¥19,000／海外 ¥25,000",
+   "eventsNoteJa": "女子フルマラソン 42.195km。女性限定、大会当日に19歳以上。総定員22,000名",
+   "qualifyNoteJa": "エリート部門は2026年度の日本陸連登録競技者で、2025年3月1日以降に公認大会で指定記録を達成していることが必要です。例：フルマラソン3時間00分00秒以内、またはハーフマラソン1時間20分00秒以内。",
+   "entryMethodJa": "日本国内在住ランナーはGo Sports Webからエントリーし、一般部門が定員を超えた場合は抽選。海外在住ランナーはJTB経由で先着順エントリー（早割・通常の2段階、抽選なし）。2027年大会の海外エントリーは2026年12月25日に締め切ります。"
   },
   {
    "sourceKey": "shizuoka-marathon-2027",
@@ -6961,7 +7156,14 @@
     ],
     "sourcesLine": "資料來源：羅馬馬拉松官方網站常見問題及官方競賽規程，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Run Rome The Marathon FAQ and official race rules, checked 17 December 2026."
-   }
+   },
+   "nameJa": "ローママラソン",
+   "organiserJa": "インフロント・イタリア",
+   "venueJa": "スタート：フォーリ・インペリアーリ通り。フィニッシュ：チルコ・マッシモ",
+   "feeNoteJa": "現行 €129（段階的に値上がり、手数料別途）",
+   "entryMethodJa": "先着順。ENDUプラットフォームからオンラインエントリー、2027年3月7日23:59まで。イタリア非居住者が競技部門に参加するにはRUNCARD＋医療証明書が必要、または非競技部門でエントリー",
+   "eventsNoteJa": "フルマラソン、マラソンリレー。前日には5Kファンラン",
+   "qualifyNoteJa": "2027年に20歳以上であること。競技部門への参加にはFIDAL会員資格、世界陸連加盟団体の会員資格（または自己申告書への署名）、もしくはRUNCARD／RUNCARD-EPSと対象となる陸上競技用医療証明書が必要です。海外在住ランナーは非競技部門（記録計測のみ、順位・賞なし）に参加できます。"
   },
   {
    "sourceKey": "wuxi-marathon-2027",
@@ -7016,7 +7218,13 @@
    "deadlineTzEn": "China time",
    "startTime": "07:00",
    "startTimeEn": "07:00",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "無錫マラソン",
+   "organiserJa": "無錫市人民政府／匯跑賽事",
+   "venueJa": "スタート：太湖大道・隠秀路交差点。フルマラソンのフィニッシュ：無錫太湖国際博覧中心。ハーフマラソンのフィニッシュ：江南大学体育中心",
+   "feeNoteJa": "フルマラソン／ハーフマラソンとも CNY 200",
+   "entryMethodJa": "抽選制の事前エントリー。公式サイトや「参賽助手」ミニプログラムなどの公式チャネルから、2026年12月8日から31日17:00まで。結果は2027年1月12日に発表され、当選者が先に支払います",
+   "eventsNoteJa": "フルマラソン（27,000名）、ハーフマラソン（9,000名）"
   },
   {
    "sourceKey": "im703-hengqin-2027",
@@ -7065,7 +7273,14 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "須於比賽日年滿 18 歲；賽事設 2027 年 IRONMAN 70.3 世界錦標賽資格名額。",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "IRONMAN 70.3 珠海・横琴",
+   "organiserJa": "IRONMAN",
+   "venueJa": "珠海・横琴",
+   "feeNoteJa": "個人 US$490.60（手数料・税込み）。リレー部門は定員に限りがあり、金額は公式エントリーページの表示に準じます",
+   "entryMethodJa": "先着順。ironman.com からオンラインエントリー。海外選手も申込可",
+   "eventsNoteJa": "ハーフディスタンス 70.3：スイム1.9K／バイク90K／ラン21.1K（個人部門。大会によりリレー部門あり）",
+   "qualifyNoteJa": "大会当日に18歳以上であること。本大会には2027年IRONMAN 70.3世界選手権の出場枠があります。"
   },
   {
    "sourceKey": "im703-laoag-2027",
@@ -7114,7 +7329,14 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "須於比賽日年滿 18 歲；賽事設 IRONMAN 70.3 世界錦標賽資格名額，接力隊伍不設資格名額。",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "IRONMAN 70.3 ラオアグ",
+   "organiserJa": "IRONMAN",
+   "venueJa": "フィリピン・北イロコス州ラオアグ市",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "先着順。ironman.com からオンラインエントリー。海外選手も申込可",
+   "eventsNoteJa": "ハーフディスタンス 70.3：スイム1.9K／バイク90K／ラン21.1K（個人部門。大会によりリレー部門あり）",
+   "qualifyNoteJa": "大会当日に18歳以上であること。本大会にはIRONMAN 70.3世界選手権の出場枠があります。リレーチームには出場枠の配分はありません。"
   },
   {
    "sourceKey": "trihk-duathlon-2-2027",
@@ -7415,7 +7637,14 @@
     "Guaranteed-entry quota: proof of a qualifying finish at the 2024, 2025 or 2026 Wan Jin Shi Marathon (2026 standard: men under 4:05, women under 4:35)"
    ],
    "entryMethodEn": "All entry is by individual registration on the official website; local runners join the ballot and pay within the set period if drawn; foreign runners are ballot-exempt - registration is complete once they register and pay by credit card.",
-   "eventsNoteEn": "Marathon 42.195 km (6,500 runners, aged 18+) / Challenge Run 10 km (5,500 runners, aged 15+)"
+   "eventsNoteEn": "Marathon 42.195 km (6,500 runners, aged 18+) / Challenge Run 10 km (5,500 runners, aged 15+)",
+   "nameJa": "新北市万金石マラソン 2027",
+   "organiserJa": "新北市政府",
+   "venueJa": "新北市万里区・太平洋温泉会館（翡翠湾）がスタート・フィニッシュ。コースは万里、金山、石門を通ります",
+   "entryMethodJa": "エントリーはすべて公式サイトでの個人登録です。台湾国籍のランナーは抽選に参加し、当選した場合は指定期間内に支払います。外国籍ランナーは抽選免除で、登録とクレジットカード決済が完了すればエントリー成立となります。",
+   "eventsNoteJa": "フルマラソン 42.195km（6,500名、18歳以上）／チャレンジラン 10km（5,500名、15歳以上）",
+   "qualifyNoteJa": "保証枠は、2024年・2025年・2026年のいずれかの万金石マラソンに参加し標準を達成したランナーのみが対象です。2026年の記録で男子4時間05分以内、女子4時間35分以内であれば、抽選なしで直接選考されます。",
+   "feeNoteJa": "フルマラソン NT$1,500（別途チップ保証金100元）"
   },
   {
    "sourceKey": "seoul-marathon-2027",
@@ -7495,7 +7724,14 @@
     "The submission deadline passed on 30 November 2026"
    ],
    "entryMethodEn": "Entry is first come, first served; local Korean places sold out in June 2026, and overseas runners could originally enter via the official English website and designated platforms. However, the full-marathon result submission deadline has passed - entries without a submitted qualifying result will be cancelled, and no new full-marathon entries are now possible.",
-   "eventsNoteEn": "Marathon and 10 km assemble on 21 Mar 2027 at 06:30 (tentative): the marathon at Gwanghwamun Square, the 10 km around Jamsil Sports Complex; marathon time limit 5 hours, 10 km limit 1 hour 30 minutes"
+   "eventsNoteEn": "Marathon and 10 km assemble on 21 Mar 2027 at 06:30 (tentative): the marathon at Gwanghwamun Square, the 10 km around Jamsil Sports Complex; marathon time limit 5 hours, 10 km limit 1 hour 30 minutes",
+   "nameJa": "ソウルマラソン 2027",
+   "organiserJa": "ソウルマラソン／東亜マラソン",
+   "venueJa": "ソウル・光化門広場",
+   "feeNoteJa": "海外ランナー：フルマラソン US$150、10K US$100",
+   "entryMethodJa": "エントリーは先着順です。韓国の地元枠は2026年6月に完売しました。海外ランナーは当初、公式英語サイトと指定プラットフォームから申し込めました。ただし、フルマラソンの記録提出期限はすでに過ぎており、対象記録を提出していないエントリーは取り消されます。現在、フルマラソンの新規エントリーはできません。",
+   "qualifyNoteJa": "フルマラソン参加者は、2024年1月1日から2026年11月30日までの間に公認大会で4時間59分59秒以内の完走記録を提出する必要がありました。提出期限は2026年11月30日で終了しています。",
+   "eventsNoteJa": "フルマラソンと10kmは2027年3月21日06:30集合（予定）。フルマラソンは光化門広場に集合、10kmは蚕室総合運動場周辺に集合。制限時間はフルマラソン5時間、10km 1時間30分"
   },
   {
    "sourceKey": "nyc-half-2027",
@@ -7817,7 +8053,14 @@
     ],
     "sourcesLine": "資料來源：IRONMAN 官方網站 IRONMAN 70.3 Ha Long Bay 賽程頁，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official IRONMAN 70.3 Ha Long Bay schedule page on ironman.com, checked 17 December 2026."
-   }
+   },
+   "nameJa": "IRONMAN 70.3 ハロン湾",
+   "organiserJa": "IRONMANグループ",
+   "venueJa": "ベトナム・ハロン湾、ホンガイビーチ",
+   "feeNoteJa": "個人 US$374、リレーキャプテン US$495（手数料・税込み。料金は区分により値上がりします。公式エントリーページの現行区分に準じます）",
+   "entryMethodJa": "IRONMAN公式サイトから直接エントリー。公式発表では一般エントリーは2026年11月4日開始、抽選なし。海外からの参加者も申込可",
+   "qualifyNoteJa": "大会当日に18歳以上であること。本大会にはIRONMAN 70.3世界選手権の出場枠があります。",
+   "eventsNoteJa": "第1回大会：スイム1.9km（湾内）、バイク90km（丘陵）、ラン21.1km（平坦）。3月20日には5150、スプリント、IRONKIDSも開催。コースはユネスコ世界遺産のハロン湾にあり、70.3世界選手権の出場枠があります"
   },
   {
    "sourceKey": "metasprint-triathlon-2027",
@@ -7911,7 +8154,13 @@
     ],
     "sourcesLine": "資料來源：MetaSprint Series 官方網站（常見問題及三項鐵人賽頁），2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official MetaSprint Series website (FAQ and triathlon page), checked 17 December 2026."
-   }
+   },
+   "nameJa": "メタスプリント・トライアスロン",
+   "organiserJa": "MetaSport",
+   "venueJa": "イーストコーストパーク",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "eventsNoteJa": "トライアスロン：スプリント（750m／18K／5K）、XL（1.5K／40K／10K）などの部門",
+   "entryMethodJa": "先着順。MetaSport公式サイトからエントリー。受付中。3大会セット券あり"
   },
   {
    "sourceKey": "hyrox-copenhagen-2027",
@@ -8146,7 +8395,13 @@
    ],
    "startTime": "07:00（110K）",
    "startTimeEn": "07:00 (110K)",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "イストリア100 by UTMB",
+   "organiserJa": "UTMBワールドシリーズ",
+   "venueJa": "大会本部はウマグ。各距離のスタートはラビン／ブゼト／モトブン／グロジュニャン",
+   "feeNoteJa": "168K €320.63、110K €270.00（他距離の料金は公式エントリーページ参照）",
+   "entryMethodJa": "先着順。istria.utmb.world からエントリー。定員に達するまで、または2027年1月31日まで",
+   "eventsNoteJa": "168K（4月2日）、110K／69K／42K（4月3日）、21K（4月4日）。69K／42K／21Kは完売"
   },
   {
    "sourceKey": "hyrox-houston-2027",
@@ -8657,7 +8912,14 @@
     ],
     "sourcesLine": "資料來源：米蘭馬拉松官方 2027 年競賽規程，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Milan Marathon 2027 race rules, checked 17 December 2026."
-   }
+   },
+   "nameJa": "ミラノマラソン",
+   "organiserJa": "RCSスポーツ＆イベンツ",
+   "venueJa": "スタート：センピオーネ大通り。フィニッシュ：ドゥオーモ広場",
+   "feeNoteJa": "€109＋サービス料 €5（2026年12月31日まで。その後の価格は主催者未発表）",
+   "entryMethodJa": "先着順。njukoプラットフォームからエントリー、2027年3月31日23:59まで。海外の競技ランナーはRUNCARD／医療証明書が必要、またはツーリスト・スポーツ部門でエントリー",
+   "eventsNoteJa": "フルマラソン、リレーマラソン、チャリティープログラム",
+   "qualifyNoteJa": "競技部門にはFIDALライセンス、世界陸連加盟団体のライセンス、またはRUNCARDとイタリア形式の競技用医療証明書が必要です。非競技の「ツーリスト・スポーツ」部門も設けられています。参加者は2027年に20歳以上であること。"
   },
   {
    "sourceKey": "berlin-half-marathon-2027",
@@ -8911,7 +9173,13 @@
     ],
     "sourcesLine": "資料來源：IRONMAN 官方網站 5150 Subic Bay 賽程頁，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official 5150 Subic Bay schedule page on ironman.com, checked 17 December 2026."
-   }
+   },
+   "nameJa": "5150 スービックベイ",
+   "organiserJa": "IRONMAN",
+   "feeNoteJa": "個人 US$165、リレーキャプテン US$198（手数料・税込み。料金は定員区分により変動します。公式エントリーページに準じます）",
+   "entryMethodJa": "先着順。ironman.com からオンラインエントリー。海外選手も申込可",
+   "eventsNoteJa": "オリンピックディスタンス 51.5：スイム1.5K／バイク40K／ラン10K",
+   "qualifyNoteJa": "大会当日に16歳以上であること。土曜日の受付時間終了までに現地受付を完了しないと参加できません。"
   },
   {
    "sourceKey": "im703-texas-2027",
@@ -9032,7 +9300,14 @@
     ],
     "sourcesLine": "資料來源：IRONMAN 官方網站 IM703 Texas 賽事頁及 2027 年賽程頁，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official IRONMAN IM703 Texas race page and 2027 event schedule, checked 17 December 2026."
-   }
+   },
+   "nameJa": "IRONMAN 70.3 テキサス（ガルベストン）",
+   "organiserJa": "IRONMAN",
+   "venueJa": "ガルベストン",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "先着順。ironman.com からオンラインエントリー。海外選手も申込可",
+   "eventsNoteJa": "ハーフディスタンス 70.3：スイム1.9K／バイク90K／ラン21.1K（個人部門。大会によりリレー部門あり）",
+   "qualifyNoteJa": "2027年IRONMAN 70.3世界選手権の出場枠配分と繰り上げは、4月4日16:00にMoody Gardens Visitor Center – IMAX Theaterで実施されます。自動的に資格を得た選手は本人が出席して出場枠を受け取る必要があります。"
   },
   {
    "sourceKey": "tenerife-bluetrail-2027",
@@ -9147,7 +9422,14 @@
     ],
     "sourcesLine": "資料來源：Tenerife Bluetrail by UTMB 官方網站、官方報名條件及賽事規則，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Tenerife Bluetrail by UTMB website, registration conditions and rules, checked 17 December 2026."
-   }
+   },
+   "nameJa": "テネリフェ・ブルートレイル by UTMB",
+   "organiserJa": "UTMBワールドシリーズ",
+   "venueJa": "テネリフェ島",
+   "entryMethodJa": "先着順。utmb.world（MyUTMBアカウント）からオンラインエントリー。海外ランナーも申込可",
+   "eventsNoteJa": "UTMBワールドシリーズの一戦。距離部門は当大会の公式ページに準じます",
+   "qualifyNoteJa": "110K部門は有効なUTMB Index（100Kまたは100Mクラス）が必要。一部の距離にもUTMB Indexのクラス要件があります。詳細は公式のエントリー条件に準じます。一般エントリーは2026年6月19日10:00（カナリア諸島時間）開始。これに先立ち、2026年参加者向け優先期間（6月8〜12日）とUTMB Index保持者向け期間（6月17日から）があります。",
+   "feeNoteJa": "段階料金（IGIC込み、別途8%の銀行／事務手数料。カナリア諸島居住者は3割引）：110K €195／215／235、82K €150／170／190、68K €110／125／140、47K €70／90／110、47Kリレー €110、24K €55／70／85、バーティカル €30"
   },
   {
    "sourceKey": "desert-rats-2027",
@@ -9196,7 +9478,14 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "100K 於 20 小時內完賽者可取得 Western States Endurance Run 2027 參賽資格競逐機會；100K／50K／21K 完賽可獲 UTMB Index 及 Running Stones（3／2／1）。",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "デザート・ラッツ by UTMB",
+   "organiserJa": "UTMBワールドシリーズ",
+   "venueJa": "アメリカ・コロラド州フルータ",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "先着順。公式サイト（MyUTMBアカウント）からオンラインエントリー。海外ランナーも申込可。大会は4月10日（100K・50K）と4月11日（21K・10K）に開催され、スタートはフルータのホークアイ・トレイルヘッド",
+   "eventsNoteJa": "UTMBワールドシリーズの一戦。距離部門は当大会の公式ページに準じます",
+   "qualifyNoteJa": "100Kを20時間以内に完走すると、ウェスタンステイツ・エンデュランスラン2027の参加資格を競う機会が得られます。100K／50K／21Kの完走でUTMB Indexとランニングストーンズ（3／2／1）が得られます。"
   },
   {
    "sourceKey": "hyrox-paris-2027",
@@ -9352,7 +9641,13 @@
    "entryMethodEn": "Online entry via the E-Better platform; TTRA paid members may enter via the association website (NT$400 discount)",
    "eventsNoteEn": "11 Apr trail races: 30K Challenge (approx. 1,750 m ascent) / 13K Race / 6K Leisure / 3K Family; orienteering and an 8-person relay also on 10 Apr",
    "startTime": "07:00（30K）",
-   "startTimeEn": "07:00 (30K)"
+   "startTimeEn": "07:00 (30K)",
+   "nameJa": "SKY HUNTER 奇岩連峰トレイルチャレンジ 2027",
+   "organiserJa": "中華民国トレイルランニング協会（TTRA）",
+   "venueJa": "台北・北投：陽明交通大学陽明キャンパス、奇岩山／軍艦岩周辺",
+   "feeNoteJa": "30K NT$3,100／13K NT$2,300／6K NT$1,400／3K NT$650",
+   "entryMethodJa": "伊貝特（E-Better）プラットフォームからオンラインエントリー。TTRA有料会員は協会公式サイトからもエントリー可（NT$400割引）",
+   "eventsNoteJa": "4月11日のトレイルレース：30Kチャレンジ部門（累積標高約1,750m）／13Kレース部門／6Kレジャー部門／3Kファミリー部門。4月10日にはオリエンテーリングと8人リレーも開催"
   },
   {
    "sourceKey": "hiroshima-utmb-2027",
@@ -9458,7 +9753,14 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "報名時須確認自 2025 年 1 月 1 日起已完成至少兩場公開水域游泳賽事／活動。100 公里組別同時是通往卡塔爾 T100 世界錦標賽總決賽的途徑之一。2027 年賽道及選手指南官方尚未公布。",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "シンガポール T100 トライアスロン",
+   "organiserJa": "T100トライアスロン・ワールドツアー",
+   "venueJa": "マリーナベイ（F1ピットビルディング）",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "先着順。t100triathlon.com のシンガポール大会ページからエントリー。受付中",
+   "eventsNoteJa": "100K（スイム2K／バイク80K／ラン18K）＋リレー、スプリント（750m／20K／5K）＋リレー、ロングディスタンス・デュアスロン、スタンダード・デュアスロン＋リレー",
+   "qualifyNoteJa": "エントリー時に、2025年1月1日以降にオープンウォーターの水泳大会／イベントを少なくとも2回完走していることを確認する必要があります。100km部門は、カタールT100世界選手権決勝へつながるルートの一つでもあります。2027年のコースと選手ガイドは公式未発表です。"
   },
   {
    "sourceKey": "rotterdam-marathon-2027",
@@ -9559,7 +9861,13 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站為 2027 年 IRONMAN 世界錦標賽（Kona）資格賽。",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "IRONMAN 澎湖",
+   "organiserJa": "IRONMAN",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "先着順。ironman.com からオンラインエントリー。海外選手も申込可",
+   "eventsNoteJa": "フルディスタンス：スイム3.8K／バイク180K／ラン42.2K",
+   "qualifyNoteJa": "本大会は2027年IRONMAN世界選手権（コナ）の予選大会です。"
   },
   {
    "sourceKey": "hyrox-nagoya-2027",
@@ -9661,7 +9969,13 @@
    "ballotResultTime": "10:00",
    "startTime": "20:00（100K，4 月 16 日）・22:00（50K，4 月 16 日）・07:00（65K，4 月 17 日）・09:00（35K，4 月 17 日）・09:00（20K，4 月 18 日）・10:00（10K，4 月 18 日）",
    "startTimeEn": "20:00 (100K, 16 Apr) · 22:00 (50K, 16 Apr) · 07:00 (65K, 17 Apr) · 09:00 (35K, 17 Apr) · 09:00 (20K, 18 Apr) · 10:00 (10K, 18 Apr)",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "莫干山 by UTMB",
+   "organiserJa": "UTMBワールドシリーズ",
+   "venueJa": "浙江省徳清・莫干山",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "抽選制。まず公式エントリープラットフォームで事前エントリーと支払いを行います（2026年11月12日から12月20日）。抽選結果は2026年12月30日10:00に発表。その後、2027年3月15日まで追加募集期間があります。国際ランナーはMyUTMB／UTMB公式エントリーページから申し込みます。",
+   "eventsNoteJa": "UTMBワールドシリーズの一戦。距離部門は当大会の公式ページに準じます"
   },
   {
    "sourceKey": "hkaaa-junior-age-group-3-2027",
@@ -9871,7 +10185,13 @@
    ],
    "startTime": "08:00",
    "startTimeEn": "08:00",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "STREETATHON インクルージョンラン",
+   "organiserJa": "STREETATHON",
+   "venueJa": "中環・龍和道（スタート・フィニッシュ）",
+   "entryMethodJa": "オンラインエントリーのみ、先着順。海外ランナーもオンラインで申込可。エントリー後にクレジットカードまたはPayMeで支払い。エントリー締切日は公式ページに記載されていません。",
+   "feeNoteJa": "7km 1名 HK$390、3km 1名 HK$338",
+   "eventsNoteJa": "7kmエリート／個人／ペア／インクルージョン部門は08:00スタート（制限時間1時間15分。Challenge部門は09:00）。3km個人／ペア／インクルージョン部門は10:30スタート（制限時間45分）。インクルージョン部門は障害のあるランナー1名と障害のないランナー1名の2名で組む必要があります"
   },
   {
    "sourceKey": "im703-valencia-2027",
@@ -10032,7 +10352,14 @@
    "entryMethodEn": "Runners must first run an age-group qualifying time in a certified marathon, then apply via Athletes' Village during the set registration week; the organiser accepts runners by how far inside the standard they are - it is not first come, first served. Runners who miss the standard may apply for an invitational place through the official charity programme and must meet that charity's fundraising requirement.",
    "eventsNoteEn": "Marathon (42.195 km)",
    "openRouteNote": "達標登記已截止；官方慈善計劃的機構仍在招募跑手，名額與籌款要求由個別機構訂定。",
-   "openRouteNoteEn": "Qualifying registration has closed. Organisations in the official charity program are still recruiting runners; places and fundraising requirements are set by each organisation."
+   "openRouteNoteEn": "Qualifying registration has closed. Organisations in the official charity program are still recruiting runners; places and fundraising requirements are set by each organisation.",
+   "nameJa": "ボストンマラソン",
+   "organiserJa": "ボストン陸上競技協会（B.A.A.）",
+   "venueJa": "スタート：ホプキントン。フィニッシュ：ボストンのボイルストン通り（コプリー広場）",
+   "feeNoteJa": "US$270",
+   "entryMethodJa": "ランナーはまず公認フルマラソンで年齢部門の参加標準タイムを達成し、指定の登録週にAthletes' Villageから申請します。主催者は標準タイムをどれだけ上回ったかによって選考し、先着順ではありません。標準に届かないランナーは公式チャリティープログラムの招待枠に申請でき、各チャリティー団体の募金要件を満たす必要があります。",
+   "eventsNoteJa": "フルマラソン（42.195km）",
+   "qualifyNoteJa": "参加者は公認フルマラソンで所属年齢部門の参加標準タイムを達成している必要があります。2027年の実際の選考ラインは標準タイムより5分17秒速いところに引かれ、標準達成だけでは選考は保証されません。"
   },
   {
    "sourceKey": "hyrox-ottawa-2027",
@@ -10130,7 +10457,14 @@
    "startTime": "12:00（100M，4 月 23 日）・16:00（25K，4 月 23 日）・05:00（100K，4 月 24 日）・09:00（50K，4 月 24 日）",
    "startTimeEn": "12:00 (100M, 23 Apr) · 16:00 (25K, 23 Apr) · 05:00 (100K, 24 Apr) · 09:00 (50K, 24 Apr)",
    "qualifyNote": "報名不設 UTMB Index 要求；100M／100K／50K 須年滿 18 歲，25K 須年滿 16 歲。網上報名 2027 年 4 月 18 日 23:59（太平洋時間）截止，不設候補名單及比賽日即場報名。",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "キャニオンズ・エンデュランスラン by UTMB",
+   "organiserJa": "UTMBワールドシリーズ",
+   "venueJa": "アメリカ・カリフォルニア州オーバーン",
+   "feeNoteJa": "100M US$597.92、100K US$459.51、50K US$322.92、25K US$177.67（費用込み）",
+   "entryMethodJa": "先着順。canyons.utmb.world からエントリー",
+   "eventsNoteJa": "100Mと25K（4月23日）、100Kと50K（4月24日）",
+   "qualifyNoteJa": "エントリーにUTMB Indexの要件はありません。100M／100K／50Kは18歳以上、25Kは16歳以上。オンラインエントリーは2027年4月18日23:59（太平洋時間）締切。キャンセル待ちと大会当日の現地エントリーはありません。"
   },
   {
    "sourceKey": "mt-fuji-100-2027",
@@ -10391,7 +10725,14 @@
    "entryMethodEn": "The public ballot registered free from 24 Apr to 1 May 2026 (one form for UK and overseas), results emailed on 9 Jul, drawn runners to confirm and pay by 16:00 on 31 Jul; other routes include Good For Age, championship entries, charity places and official overseas travel partners - the ballot and time-based routes are now closed.",
    "eventsNoteEn": "Marathon; in 2027 exceptionally held over two days (24 and 25 Apr), with ballot entrants assigned a day by the organiser, around 100,000 runners across both days",
    "openRouteNote": "一般抽籤及達標組別已截止；官方慈善名額（星期六場次）仍可經主辦單位的慈善名單申請，另可經官方海外旅行社取得名額。",
-   "openRouteNoteEn": "The public ballot and qualifying entries have closed. Official charity places (for the Saturday race) are still available through the organiser’s charity listings, and official overseas tour operators also offer places."
+   "openRouteNoteEn": "The public ballot and qualifying entries have closed. Official charity places (for the Saturday race) are still available through the organiser’s charity listings, and official overseas tour operators also offer places.",
+   "nameJa": "ロンドンマラソン",
+   "organiserJa": "ロンドンマラソン・イベンツ",
+   "venueJa": "スタート：グリニッジ／ブラックヒース。フィニッシュ：ザ・マル",
+   "feeNoteJa": "英国国内 £79.99、国際ランナー £275（炭素相殺料込み）",
+   "entryMethodJa": "一般抽選は2026年4月24日から5月1日まで無料で登録を受け付け（英国・海外とも同一フォーム）、結果は7月9日にメールで発表され、当選者は7月31日16:00までに確定と支払いを行う必要がありました。ほかにGood For Age、選手権部門、チャリティー枠、公式海外旅行会社経由のルートがありますが、抽選と記録によるルートはいずれも終了しています。",
+   "qualifyNoteJa": "Good For Ageは英国居住者限定です。対象記録は2025年10月1日から2026年9月30日までの間に取得したものである必要があります（18〜39歳は男子2:52以内、女子3:38以内。年齢部門ごとに緩和）。定員6,000名を記録の速い順に選考します。選手権部門の標準はフルマラソン男子2:38以内、女子3:10以内（またはハーフマラソン1:11:30／1:26:00以内）で、定員は1,200名です。",
+   "eventsNoteJa": "フルマラソン。2027年は例外的に2日間（4月24日・25日）開催され、抽選参加者の日程は主催者が割り当てます。2日間合計で約100,000名のランナーが参加します"
   },
   {
    "sourceKey": "im-texas-2027",
@@ -10692,7 +11033,12 @@
     ],
     "sourcesLine": "資料來源：Rock 'n' Roll Nashville 官方網站及主辦方 2027 年官方公布，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Rock 'n' Roll Nashville website and the organiser's official 2027 announcement, checked 17 December 2026."
-   }
+   },
+   "nameJa": "ナッシュビル・ロックンロール・マラソン",
+   "organiserJa": "IRONMAN（ロックンロール・ランニングシリーズ）",
+   "feeNoteJa": "現行価格（手数料込み。この価格の枠には限りがあり、随時変更される場合があります）：フルマラソン US$176／ハーフマラソン US$162.75／10K US$145.96／5K US$94.51／1マイル US$37.79",
+   "entryMethodJa": "先着順。ロックンロール公式サイトからエントリー",
+   "eventsNoteJa": "フルマラソン、ハーフマラソン、10K、5K（4月24日）。翌日には1マイル、KiDS ROCK、Doggie Dash"
   },
   {
    "sourceKey": "hamburg-marathon-2027",
@@ -10931,7 +11277,14 @@
     ],
     "sourcesLine": "資料來源：Zurich Rock 'n' Roll Running Series Madrid 官方網站（常見問題及報名頁），2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Zurich Rock 'n' Roll Running Series Madrid website (FAQ and registration pages), checked 17 December 2026."
-   }
+   },
+   "nameJa": "マドリードマラソン",
+   "organiserJa": "MAPOMA",
+   "venueJa": "スタート：カステジャーナ大通り",
+   "entryMethodJa": "先着順。RockTheSportプラットフォームからエントリー。一般エントリーは2027年4月11日まで、または定員（上限17,000名）に達するまで",
+   "eventsNoteJa": "フルマラソン、ハーフマラソン（2027年は10Kを廃止）",
+   "feeNoteJa": "最終区分 €150、別途スペイン陸連の1日ライセンス料 €4。キャンセル待ち枠は €180",
+   "qualifyNoteJa": "記録基準はありません。参加者は大会当日に18歳以上で、スペイン陸連（RFEA）のライセンスを保有するか、エントリー時に €4の1日ライセンスを購入する必要があります。スタート時間は公式未発表です。"
   },
   {
    "sourceKey": "big-sur-marathon-2027",
@@ -11031,7 +11384,14 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站為 IRONMAN 70.3 世界錦標賽資格賽。",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "IRONMAN 70.3 ペルー",
+   "organiserJa": "IRONMAN",
+   "venueJa": "リマ",
+   "feeNoteJa": "個人 US$500.50（手数料込み。価格は定員の空き状況により値上がりする場合があります）",
+   "entryMethodJa": "先着順。ironman.com からオンラインエントリー。海外選手も申込可",
+   "eventsNoteJa": "ハーフディスタンス 70.3：スイム1.9K／バイク90K／ラン21.1K（個人部門。大会によりリレー部門あり）",
+   "qualifyNoteJa": "本大会はIRONMAN 70.3世界選手権の予選大会です。"
   },
   {
    "sourceKey": "singapore-open-athletics-2027",
@@ -11083,7 +11443,14 @@
    "deadlineTzEn": "Singapore time",
    "entryType": "qualifying",
    "qualifyNote": "設官方參賽標準（Entry Standards），報名必須申報個人最佳成績（SB）及取得該成績的賽事，未有申報 SB 的報名不獲接納。",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "シンガポールオープン陸上競技選手権大会",
+   "organiserJa": "シンガポール陸上競技連盟",
+   "venueJa": "ナショナルスタジアムとHome of Athletics",
+   "feeNoteJa": "参加費の金額は公式に発表されていません。費用は大会後に主催者からクラブ／機関へ請求書で精算され、個人が連盟へ直接支払うことはありません。",
+   "entryMethodJa": "個人エントリーは受け付けていません。シンガポール陸連の所属クラブ／機関の代表者のみが公式フォームから提出できます（Excelエントリーシートのアップロードが必要）。シーズンベスト（SB）とその記録を出した大会の申告が必要です。締切は2027年3月30日23:59（シンガポール時間）。海外選手の扱いは公式Conditions文書に準じます。",
+   "eventsNoteJa": "全陸上種目（第87回シンガポールオープン陸上競技選手権大会）",
+   "qualifyNoteJa": "公式の参加標準（Entry Standards）があります。エントリーにはシーズンベスト（SB）とその記録を出した大会の申告が必須で、SBの申告がないエントリーは受理されません。"
   },
   {
    "sourceKey": "amazean-jungle-2027",
@@ -13054,7 +13421,13 @@
    "lastVerified": "2026-12-17",
    "ballotOpenTime": "12:00",
    "ballotOpenTz": "當地時間",
-   "ballotOpenTzEn": "local time"
+   "ballotOpenTzEn": "local time",
+   "nameJa": "ゼガマ・アイスコリ",
+   "organiserJa": "ゼガマ・アイスコリ",
+   "venueJa": "ゼガマ（バスク地方）",
+   "feeNoteJa": "2027年の参加費は主催者からまだ発表されていません",
+   "entryMethodJa": "抽選制。2027年1月11〜22日にKronoak.comで事前エントリーを行い、2月12日に公開抽選（フルマラソンの抽選枠は225名のみ）。バーティカルキロメーターとジュニアレースは1月25日から2月5日までエントリー",
+   "eventsNoteJa": "フルマラソン（6月6日）、バーティカルキロメーター（6月4日）、ジュニアトレイルレース"
   },
   {
    "sourceKey": "im-hamburg-2027",
@@ -14199,7 +14572,13 @@
    "ballotCloseTime": "23:59",
    "ballotCloseTz": "澳洲東部時間",
    "ballotCloseTzEn": "AEST",
-   "ballotCloseTimeHkt": "21:59"
+   "ballotCloseTimeHkt": "21:59",
+   "nameJa": "ASICSゴールドコーストマラソン 2027",
+   "organiserJa": "ASICSゴールドコーストマラソン",
+   "venueJa": "ブロードウォーター・パークランズ（サウスポート、ゴールドコースト）",
+   "feeNoteJa": "フルマラソン AUD 275（当選後に支払い）",
+   "entryMethodJa": "2027年大会では、フルマラソン、ハーフマラソン、63.3kmダブルの枠が初めて抽選で割り当てられます。ランナーは2026年12月8日から2027年1月8日までの間に公式サイトで無料登録を行ってください。当選者には1月19日から通知が届き、72時間以内に支払いを済ませて確定する必要があります。10km・5kmなどの他種目に抽選はなく、2027年2月2日に一般エントリーが始まります。",
+   "eventsNoteJa": "2027年7月3日：ハーフマラソン、10km、5km、2kmジュニアダッシュ、車いす10km／5km。2027年7月4日：ASICSゴールドコーストマラソンと車いすマラソン。Fixx Nutritionゴールドコースト・ダブル63.3km（ハーフ＋フル）も開催"
   },
   {
    "sourceKey": "granfondo-kazakhstan-2027",
@@ -15985,7 +16364,13 @@
    "ballotOpenTimeHkt": "16:00",
    "ballotResultTime": "17:00",
    "ballotResultTz": "英國時間",
-   "ballotResultTzEn": "UK time"
+   "ballotResultTzEn": "UK time",
+   "nameJa": "グレートノースラン",
+   "organiserJa": "グレートラン・カンパニー",
+   "venueJa": "ニューカッスル市中心部 → サウスシールズ（世界最大のハーフマラソン）",
+   "feeNoteJa": "£70（抽選に当選した場合のみ請求）",
+   "eventsNoteJa": "ハーフマラソン（63,000名）",
+   "entryMethodJa": "抽選制。第1回抽選は2026年9月に実施済み。第2回抽選は2027年1月4日08:00から1月10日12:00（英国時間）まで。結果は1月13日までにメールで通知されます。チャリティー枠もあります"
   },
   {
    "sourceKey": "im-france-2027",
@@ -16738,7 +17123,14 @@
    "entryMethodEn": "Entrants registered for the ballot with an individual SCC EVENTS account from 1 Oct to 12 Nov 2026, choosing individual, team of two to three, or fast-runner categories; the EUR 215 fee is charged only if drawn; unsuccessful entrants may obtain a guaranteed place via official charities or travel agencies.",
    "eventsNoteEn": "Marathon; plus an inline skating race the day before",
    "openRouteNote": "抽籤已截止；經官方慈善夥伴（Realbuzz、The Human Safety Net）可取得保證名額，官方旅行社亦有套票名額。",
-   "openRouteNoteEn": "The ballot has closed. Guaranteed places remain available through the official charity partners (Realbuzz and The Human Safety Net), and official tour operators also offer packages with entry."
+   "openRouteNoteEn": "The ballot has closed. Guaranteed places remain available through the official charity partners (Realbuzz and The Human Safety Net), and official tour operators also offer packages with entry.",
+   "nameJa": "ベルリンマラソン",
+   "organiserJa": "SCCイベンツ",
+   "feeNoteJa": "€215（当選した場合のみ請求）",
+   "eventsNoteJa": "フルマラソン。前日にはインラインスケートレースも開催",
+   "qualifyNoteJa": "ファストランナー部門には、2025年または2026年にAIMS公認、USATF名簿掲載、または世界マラソン大満貫の年齢別ランキング対象大会で出したフルマラソンの記録の提出が必要です（1983〜2009年生まれ：男子2:45、女子3:10。1968〜1982年生まれ：2:55／3:30。1967年以前：3:25／4:20）。ただし、達成しても枠は保証されません。",
+   "venueJa": "スタート：6月17日通り（ブランデンブルク門近く）",
+   "entryMethodJa": "参加者は個人のSCC EVENTSアカウントで2026年10月1日から11月12日までに抽選へ登録し、個人、2〜3名のチーム、ファストランナー部門のいずれかを選べます。参加費 €215は当選した場合にのみ請求されます。落選者は公式チャリティー団体または旅行会社経由で保証枠を得られます。"
   },
   {
    "sourceKey": "warsaw-marathon-2027",
@@ -16787,7 +17179,13 @@
    ],
    "deadlineTime": "19:00",
    "deadlineTz": "波蘭時間",
-   "deadlineTzEn": "Poland time"
+   "deadlineTzEn": "Poland time",
+   "nameJa": "ワルシャワマラソン",
+   "organiserJa": "ワルシャワマラソン財団",
+   "venueJa": "スタート・フィニッシュは未発表（2026年：文化科学宮殿横のシフィエントクシスカ通り）",
+   "feeNoteJa": "非居住者は時期によりユーロ建てで請求：€63／€75／€88／€100／€125（早いほど安くなります）",
+   "entryMethodJa": "先着順。Panel Biegacza（rejestracja.maratonwarszawski.com）からエントリー。オンラインエントリーは2027年9月25日19:00まで、上限14,000名",
+   "eventsNoteJa": "フルマラソン（第49回）"
   },
   {
    "sourceKey": "cologne-marathon-2027",
@@ -17080,7 +17478,14 @@
    "entryMethodEn": "Applicants applied on the official website from 8 to 29 Oct 2026; guaranteed places via time qualification, Legacy and series routes, with the rest entering the non-guaranteed ballot; results emailed on 8 Dec, drawn runners to pay by 15 Dec; only charity and official travel-agency places remain.",
    "eventsNoteEn": "Marathon (49th edition)",
    "openRouteNote": "一般申請已截止；官方慈善計劃名額先到先得，至 2027 年 9 月 10 日或額滿為止，另可經官方旅行社取得名額。",
-   "openRouteNoteEn": "General entry has closed. Official charity places remain available, first come first served, until 10 September 2027 or until each charity reaches capacity; official tour operators also offer places."
+   "openRouteNoteEn": "General entry has closed. Official charity places remain available, first come first served, until 10 September 2027 or until each charity reaches capacity; official tour operators also offer places.",
+   "nameJa": "シカゴマラソン",
+   "organiserJa": "シカゴ・イベント・マネジメント",
+   "venueJa": "スタート・フィニッシュ：グラントパーク",
+   "feeNoteJa": "US$250（アメリカ居住者）／US$260（非アメリカ居住者）",
+   "entryMethodJa": "申請者は2026年10月8日から29日までに公式サイトで申し込みました。対象者は記録達成、Legacy、シリーズなどのルートで保証枠を得て、その他は非保証抽選に入りました。結果は12月8日にメールで通知され、当選者は12月15日までに支払う必要がありました。現在残っているのはチャリティー枠と公式旅行会社の枠のみです。",
+   "eventsNoteJa": "フルマラソン（第49回）",
+   "qualifyNoteJa": "記録達成部門は大会当日の年齢で区分されます（16〜34歳は男子2:50:00、女子3:20:00。年齢部門ごとに緩和され、80歳以上は4:50:00／5:20:00）。記録は2025年1月1日から2026年10月29日までの間に、USATF、世界陸連または同等の機関が公認するコースで出したものである必要があります。ほかに、過去10年間にシカゴマラソンを5回以上完走したLegacy Finisher向けの保証枠があります。"
   },
   {
    "sourceKey": "baie-mont-saint-michel-2027",
@@ -17597,7 +18002,13 @@
    "openTime": "12:00",
    "openTz": "中歐時間",
    "openTzEn": "Central European Time",
-   "openTimeHkt": "19:00"
+   "openTimeHkt": "19:00",
+   "nameJa": "TCSアムステルダムマラソン",
+   "organiserJa": "ル・シャンピオン",
+   "venueJa": "スタート・フィニッシュ：オリンピックスタジアム",
+   "feeNoteJa": "フルマラソン €150（大会シャツ込み）",
+   "entryMethodJa": "一般エントリーは2026年12月19日（土）に段階的に開始（中央ヨーロッパ時間）：ハーフマラソン10:00、フルマラソン12:00、7.5Kとキッズラン14:00。公式サイトからエントリー、先着順、抽選なし、定員に達し次第終了。主催団体Le Championの会員は12月14日から18日まで優先エントリーが可能（枠に限りあり）",
+   "eventsNoteJa": "フルマラソン、ハーフマラソン、7.5K、キッズラン。大会週末は10月30〜31日"
   },
   {
    "sourceKey": "frankfurt-marathon-2027",
@@ -17646,7 +18057,13 @@
    ],
    "startTime": "10:00",
    "startTimeEn": "10:00",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "フランクフルトマラソン",
+   "organiserJa": "motion events",
+   "venueJa": "スタート：フリードリヒ・エーベルト・アンラーゲ（メッセタワー横）。フィニッシュ：フェストハレ",
+   "entryMethodJa": "先着順。njukoプラットフォームからエントリー。2026年10月23日発売、2027年10月24日締切",
+   "eventsNoteJa": "フルマラソン、リレー、ミニマラソン",
+   "feeNoteJa": "ゼッケン番号による区分：€111から、最高 €176。リレーは1チーム €200〜240"
   },
   {
    "sourceKey": "marine-corps-marathon-2027",
@@ -17891,7 +18308,14 @@
     "NYRR-race qualifiers claim their place between 3 and 24 February 2027; qualifiers from other races apply between 3 and 10 February 2027"
    ],
    "entryMethodEn": "General runners apply for the non-guaranteed entry ballot from 3 to 24 Feb 2027, with the drawing on 3 Mar; NYRR member applicants automatically enter a second member drawing. Holders of guaranteed entry - including 9+1 programme and time qualifiers - must claim their place in the same period.",
-   "eventsNoteEn": "Marathon (56th edition)"
+   "eventsNoteEn": "Marathon (56th edition)",
+   "nameJa": "TCSニューヨークシティマラソン",
+   "organiserJa": "ニューヨーク・ロードランナーズ（NYRR）",
+   "venueJa": "スタート：スタテン島フォートワズワース。フィニッシュ：セントラルパーク",
+   "feeNoteJa": "2027年の参加費は主催者からまだ発表されていません（2026年：会員 US$269.66、非会員 US$333.11）",
+   "eventsNoteJa": "フルマラソン（第56回）",
+   "qualifyNoteJa": "NYRRの大会で参加標準タイムを達成したランナーは保証枠を得て、2027年2月3日から24日までに確定できます。他の公認フルマラソンで達成したランナーは2月3日から10日までに申請が必要で、枠には限りがあり取得は保証されません（18〜34歳の標準：男子2時間53分、女子およびノンバイナリー3時間13分）。",
+   "entryMethodJa": "一般ランナーは2027年2月3日から24日までに非保証枠の抽選へ申請し、抽選は3月3日に行われます。NYRR会員の申請者は自動的に会員向け第2抽選にも入ります。9+1プログラムや記録達成者などの保証資格保持者は、同じ期間内に枠を確定する必要があります。"
   },
   {
    "sourceKey": "im703-melbourne-2027",
@@ -17986,7 +18410,12 @@
    ],
    "startTime": "08:00",
    "startTimeEn": "08:00",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "ポルトマラソン",
+   "organiserJa": "RunPorto",
+   "feeNoteJa": "クリスマス優待 €60（2026年12月31日まで）。その後 €80／€90／€100。エキスポ €150、VIP €300",
+   "entryMethodJa": "先着順。maratonadoporto.com（RockTheSport）からエントリー。2026年12月1日から2027年10月29日まで",
+   "eventsNoteJa": "フルマラソン、10K、6K"
   },
   {
    "sourceKey": "torino-marathon-2027",
@@ -18078,7 +18507,13 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "nameJa": "クイーンズタウンマラソン",
+   "organiserJa": "IRONMANグループ（NZ）",
+   "venueJa": "スタート：ミルブルック・リゾート。フィニッシュ：クイーンズタウン・レクリエーション・グラウンド",
+   "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
+   "entryMethodJa": "先着順。公式サイトからエントリー。2026年11月24日発売、2027年11月12日締切",
+   "eventsNoteJa": "フルマラソン、ハーフマラソン、10K、2.2Kキッズラン"
   },
   {
    "sourceKey": "bariloche-2027",
@@ -18311,7 +18746,13 @@
    ],
    "startTime": "08:30",
    "startTimeEn": "08:30",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "nameJa": "フィレンツェマラソン",
+   "organiserJa": "フィレンツェマラソン",
+   "venueJa": "スタート・フィニッシュ：ドゥオーモ広場",
+   "feeNoteJa": "2027年の規程では €69のクリスマス優待価格（600枠）を公表。料金表の全容は公式未発表",
+   "entryMethodJa": "先着順。ENDUプラットフォームからエントリー。2027年11月15日まで、または定員（13,000名）に達するまで。海外ランナーは健康申告フォームの記入が必要",
+   "eventsNoteJa": "フルマラソン、10K、3×7Kチャリティーラン"
   },
   {
    "sourceKey": "cim-2027",
@@ -19076,7 +19517,13 @@
    "deadlineTime": "10:59",
    "deadlineTz": "西班牙時間",
    "deadlineTzEn": "Spanish mainland time",
-   "deadlineTimeHkt": "17:59"
+   "deadlineTimeHkt": "17:59",
+   "nameJa": "バレンシアマラソン",
+   "organiserJa": "バレンシア・シウダー・デル・ランニング",
+   "venueJa": "スペイン・バレンシア",
+   "feeNoteJa": "当選後に支払い €180（キャンセル待ち枠は €200）",
+   "eventsNoteJa": "フルマラソン",
+   "entryMethodJa": "エントリーは2段階。2026年参加者は12月10日から14日まで優先エントリーが可能。その他のランナーは12月15日から21日までに公式プラットフォームで抽選に登録します。登録は無料ですが、クレジットカードで5ユーロの事前承認ホールドが必要です。当選者には2027年1月13日から20日の間にリンクが届き、期限内に支払いを済ませて確定します。未払いの枠はキャンセル待ちリストへ回ります。"
   },
   {
    "sourceKey": "kanazawa-marathon-2027",
@@ -19370,7 +19817,12 @@
    "entryMethodEn": "Enter online on the official website by residency category (Hawaii / US mainland and Canada / international), first come, first served, no ballot or qualifying time; online entry for the 2027 race opened on 14 Dec 2026.",
    "eventsNoteEn": "Marathon, Start to Park 10K",
    "startTime": "05:00",
-   "startTimeEn": "05:00"
+   "startTimeEn": "05:00",
+   "nameJa": "JALホノルルマラソン",
+   "organiserJa": "ホノルルマラソン協会",
+   "venueJa": "スタート：アラモアナ大通り（クイーン通り）。フィニッシュ：カピオラニ公園",
+   "entryMethodJa": "公式サイトで居住地区分（ハワイ／アメリカ本土・カナダ／インターナショナル）ごとにオンラインエントリー。先着順、抽選と参加標準タイムなし。2027年大会のオンラインエントリーは2026年12月14日に開始しました。",
+   "eventsNoteJa": "フルマラソン、Start to Park 10K"
   }
  ]
 }
