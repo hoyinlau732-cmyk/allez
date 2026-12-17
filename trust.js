@@ -11,7 +11,7 @@ const SHELL = require('./shell');
 function buildTrust(lang) {
   const en = lang === 'en';
   let html = `<!DOCTYPE html>
-<html lang="${en ? 'en' : 'zh-Hant'}">
+<html lang="${({ zh: 'zh-Hant', 'zh-cn': 'zh-Hans', en: 'en', ko: 'ko', ja: 'ja' })[lang] || 'zh-Hant'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@ function buildTrust(lang) {
 ${STYLE}
 </head>
 <body>
-${SHELL.sitebar('', en ? 'en' : 'zh')}
+${SHELL.sitebar('', lang)}
 
 <header class="hero">
   <div class="wrap hero-in">
@@ -64,6 +64,38 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
     <div class="sec-head"><span class="sec-no fd">✎</span><h2>更正記錄</h2><span class="line"></span></div>
     <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
     <div class="cd-list">
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 廣州馬拉松：報名截止日期更正</div>
+        <div class="meta" style="white-space:normal">廣州馬拉松 2026 早前將報名截止日期寫成 9 月 28 日。按大會官方公布，9 月 28 日是首輪中籤者的繳費限期，抽籤申請於 9 月 11 日截止，我們已更正為 2026 年 9 月 11 日，並補上申請人的成績要求。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 聯合國兒童基金會慈善跑：認證標示更正</div>
+        <div class="meta" style="white-space:normal">「HERO RUN — 超能跑」早前標示為非田總認可賽事。按聯合國兒童基金香港委員會官方公布，專業賽事獲 AIMS 認證，並獲中國香港田徑總會支持，我們已更正有關標示，並補上各組別最低捐款額及報名截止時間。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 侯斯頓馬拉松：開報日期更正</div>
+        <div class="meta" style="white-space:normal">侯斯頓馬拉松 2027 早前寫成 2026 年 1 月 11 日開賣。按主辦單位官方公布，一般報名於 2026 年 6 月 3 日開始（此前設較早的價格級別），我們已更正報名方法說明。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — Arc of Attrition by UTMB：官方連結及賽事資料更正</div>
+        <div class="meta" style="white-space:normal">Arc of Attrition by UTMB 早前連結至另一場 UTMB 賽事的頁面。我們已更正為本賽事官方網站，並按官方公布補上四個距離組別、報名安排及領取號碼布安排。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 香港一百：抽籤申請日期撤下</div>
+        <div class="meta" style="white-space:normal">香港一百 2027 早前列出抽籤申請的開始及截止日期，但該兩日未能在主辦單位現行官方頁面核實，我們已先行撤下；經官方核實的抽籤結果公布日（2026 年 8 月 17 日）及完成報名限期（8 月 23 日）維持不變。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 宿霧馬拉松：主辦單位更正</div>
+        <div class="meta" style="white-space:normal">宿霧馬拉松 2027 早前將主辦單位寫成 Cebu Executive Runners Club。按賽事官方網站，2027 年賽事由 DJT Events 主辦，並與 Cebu City Sports Commission 合作，我們已更正。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — IRONMAN 70.3 普孔及馬斯喀特：官方連結、費用及狀態更正</div>
+        <div class="meta" style="white-space:normal">這兩場賽事早前只連結至 IRONMAN Pro Series 賽程頁。我們已更正為各自的官方賽事頁：普孔站補上正式報名費（一般組 US$539、接力組 US$715）及場地，報名狀態更正為接受報名；馬斯喀特站補上其正式名稱（中東錦標賽）及場地。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 17 日 — 孟買馬拉松及加爾各答 25K：報名門檻補上</div>
+        <div class="meta" style="white-space:normal">這兩場賽事早前只標示為先到先得，未有提及成績證書要求。按主辦單位官方公布，孟買馬拉松全馬及加爾各答 25K 組別均須以合資格的實體賽事成績證書確認報名，我們已將報名方式更正並補上門檻詳情。</div></div>
+      </div></div>
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 17 日 — Great North Run：第二輪抽籤日期與提醒更正</div>
         <div class="meta" style="white-space:normal">Great North Run 2027 第二輪抽籤的日期與費用早前只寫在報名方法文字內，提醒登記因此未能按本屆抽籤的關鍵日期運作。我們按主辦單位官方資料核實：第二輪抽籤於 2027 年 1 月 4 日 08:00 至 1 月 10 日 12:00（英國時間）舉行，結果於 1 月 13 日或之前以電郵公布，費用 £70（中籤才收費）。相關日期已正式記錄，提醒登記會按本屆抽籤的開報與截止日期發出；同類問題亦已在 Zegama-Aizkorri 一併修正。</div></div>
@@ -196,6 +228,7 @@ ${SHELL.sitebar('', en ? 'en' : 'zh')}
 </body>
 </html>`;
   if (en) { for (const p of TRUST_EN_SUBS) html = html.split(p[0]).join(p[1]); }
+  else if (lang === 'zh-cn' || lang === 'ko' || lang === 'ja') html = SHELL.localize(html, lang);
   return html;
 }
 const TRUST_EN_SUBS = [
@@ -244,6 +277,30 @@ const TRUST_EN_SUBS = [
   ['香港長跑百傑排名改為連結原站', 'Hong Kong Top 100 rankings changed to a link to the original site'],
   ['我們原本將民間整理者馮顯峰的「香港長跑百傑」名單全文刊登在本站。經與原作者溝通之後，我們已將整份名單移除，改為只提供連結去原作者的網站 hktop100.run；名單與成績以原站為準。多謝原作者提醒，亦多謝他多年來義務整理這份名單。',
    'We originally published the full "Hong Kong Long-Distance Top 100" list, compiled by 馮顯峰, on this site. After speaking with the author, we have removed the full list and now link only to the author\'s site, hktop100.run; the list and results there prevail. Thanks to the author for the reminder, and for maintaining the list voluntarily over the years.'],
+  ['2026 年 12 月 17 日 — 廣州馬拉松：報名截止日期更正', '17 December 2026 — Guangzhou Marathon: entry closing date corrected'],
+  ['廣州馬拉松 2026 早前將報名截止日期寫成 9 月 28 日。按大會官方公布，9 月 28 日是首輪中籤者的繳費限期，抽籤申請於 9 月 11 日截止，我們已更正為 2026 年 9 月 11 日，並補上申請人的成績要求。',
+   'The Guangzhou Marathon 2026 entry closing date was previously given as 28 September. Under the organiser\'s official publications, 28 September was the payment deadline for first-draw winners, while ballot applications closed on 11 September. Corrected to 11 September 2026, and the applicant performance requirement has been added.'],
+  ['2026 年 12 月 17 日 — 聯合國兒童基金會慈善跑：認證標示更正', '17 December 2026 — UNICEF Charity Run: certification label corrected'],
+  ['「HERO RUN — 超能跑」早前標示為非田總認可賽事。按聯合國兒童基金香港委員會官方公布，專業賽事獲 AIMS 認證，並獲中國香港田徑總會支持，我們已更正有關標示，並補上各組別最低捐款額及報名截止時間。',
+   'The HERO RUN was previously labelled as not an HKAAA-recognised race. Under UNICEF Hong Kong\'s official publications, the professional races are AIMS-certified and supported by the Hong Kong, China Association of Athletics Affiliates. The label has been corrected, and the minimum donation per category and the entry closing time have been added.'],
+  ['2026 年 12 月 17 日 — 侯斯頓馬拉松：開報日期更正', '17 December 2026 — Houston Marathon: opening date corrected'],
+  ['侯斯頓馬拉松 2027 早前寫成 2026 年 1 月 11 日開賣。按主辦單位官方公布，一般報名於 2026 年 6 月 3 日開始（此前設較早的價格級別），我們已更正報名方法說明。',
+   'The Houston Marathon 2027 was previously described as opening for entries on 11 January 2026. Under the organiser\'s official publications, general registration opened on 3 June 2026, with earlier pricing tiers before that. The entry-method note has been corrected.'],
+  ['2026 年 12 月 17 日 — Arc of Attrition by UTMB：官方連結及賽事資料更正', '17 December 2026 — Arc of Attrition by UTMB: official link and race details corrected'],
+  ['Arc of Attrition by UTMB 早前連結至另一場 UTMB 賽事的頁面。我們已更正為本賽事官方網站，並按官方公布補上四個距離組別、報名安排及領取號碼布安排。',
+   'The Arc of Attrition by UTMB previously linked to another UTMB race\'s page. It now links to this race\'s official website, and the four distance categories, entry arrangements and bib-collection arrangements have been added from the official publications.'],
+  ['2026 年 12 月 17 日 — 香港一百：抽籤申請日期撤下', '17 December 2026 — Hong Kong 100: ballot application dates withdrawn'],
+  ['香港一百 2027 早前列出抽籤申請的開始及截止日期，但該兩日未能在主辦單位現行官方頁面核實，我們已先行撤下；經官方核實的抽籤結果公布日（2026 年 8 月 17 日）及完成報名限期（8 月 23 日）維持不變。',
+   'The Hong Kong 100 2027 previously listed ballot application opening and closing dates that could not be verified on the organiser\'s current official pages, so they have been withdrawn. The officially verified ballot result date (17 August 2026) and registration completion deadline (23 August) are unchanged.'],
+  ['2026 年 12 月 17 日 — 宿霧馬拉松：主辦單位更正', '17 December 2026 — Cebu Marathon: organiser corrected'],
+  ['宿霧馬拉松 2027 早前將主辦單位寫成 Cebu Executive Runners Club。按賽事官方網站，2027 年賽事由 DJT Events 主辦，並與 Cebu City Sports Commission 合作，我們已更正。',
+   'The Cebu Marathon 2027 organiser was previously given as the Cebu Executive Runners Club. Under the race\'s official website, the 2027 edition is organised by DJT Events in collaboration with the Cebu City Sports Commission. Corrected.'],
+  ['2026 年 12 月 17 日 — IRONMAN 70.3 普孔及馬斯喀特：官方連結、費用及狀態更正', '17 December 2026 — IRONMAN 70.3 Pucón and Muscat: official links, fees and status corrected'],
+  ['這兩場賽事早前只連結至 IRONMAN Pro Series 賽程頁。我們已更正為各自的官方賽事頁：普孔站補上正式報名費（一般組 US$539、接力組 US$715）及場地，報名狀態更正為接受報名；馬斯喀特站補上其正式名稱（中東錦標賽）及場地。',
+   'Both races previously linked only to the IRONMAN Pro Series schedule page. They now link to their own official race pages: Pucón has gained its official entry fees (general entry US$539, relay US$715) and venue, with entry status corrected to open; Muscat has gained its full title (Middle East Championship) and venue.'],
+  ['2026 年 12 月 17 日 — 孟買馬拉松及加爾各答 25K：報名門檻補上', '17 December 2026 — Mumbai Marathon and Kolkata 25K: entry requirements added'],
+  ['這兩場賽事早前只標示為先到先得，未有提及成績證書要求。按主辦單位官方公布，孟買馬拉松全馬及加爾各答 25K 組別均須以合資格的實體賽事成績證書確認報名，我們已將報名方式更正並補上門檻詳情。',
+   'Both races were previously labelled first-come-first-served only, with no mention of their timing-certificate requirements. Under the organisers\' official publications, entry to the Mumbai Marathon and the Kolkata 25K category must be confirmed against a qualifying timing certificate from an in-person race. The entry types have been corrected and the thresholds added.'],
   ['2026 年 12 月 17 日 — Great North Run：第二輪抽籤日期與提醒更正', '17 December 2026 — Great North Run: second-ballot dates and reminders corrected'],
   ['Great North Run 2027 第二輪抽籤的日期與費用早前只寫在報名方法文字內，提醒登記因此未能按本屆抽籤的關鍵日期運作。我們按主辦單位官方資料核實：第二輪抽籤於 2027 年 1 月 4 日 08:00 至 1 月 10 日 12:00（英國時間）舉行，結果於 1 月 13 日或之前以電郵公布，費用 £70（中籤才收費）。相關日期已正式記錄，提醒登記會按本屆抽籤的開報與截止日期發出；同類問題亦已在 Zegama-Aizkorri 一併修正。',
    'The dates and fee for the Great North Run 2027 second ballot previously appeared only inside the entry-method text, so reminder signups could not run against this edition\'s ballot dates. Verified against the organiser\'s official publications: the second ballot runs from 08:00 on 4 January 2027 to 12:00 noon on 10 January 2027 (UK time), results are emailed by 13 January, and the entry price is £70 (charged only if selected). The dates are now recorded properly, so reminders follow this edition\'s ballot opening and closing dates; the same issue has been fixed for Zegama-Aizkorri.'],
