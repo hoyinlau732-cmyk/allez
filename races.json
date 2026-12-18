@@ -14296,11 +14296,11 @@
    "startDate": "2027-05-29",
    "endDate": null,
    "dateLabel": null,
-   "venue": "起點：Lidingövägen（奧林匹克體育場外）",
-   "organiser": "Marathongruppen",
+   "venue": "起點：Lidingövägen（Stockholms Stadion 外）",
+   "organiser": "Hässelby SK 及 Spårvägens FK",
    "eventsNote": "全程馬拉松",
-   "entryMethod": "先到先得；已於 2026 年 8 月 24 日售罄",
-   "feeNote": "按時期分級：SEK 1,295／1,495／1,795／1,995",
+   "entryMethod": "經大會官方報名系統（Marathongruppen）直接報名；2027 年名額已售罄。參加年齡須為 18 歲或以上（2009 年或之前出生）",
+   "feeNote": "按時期分級：SEK 1,195／1,295／1,395／1,495；名額轉讓改名費 SEK 300，報名費不設退款",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -14316,21 +14316,43 @@
     "海外跑手一般可以直接報名，付款後請保存確認電郵。",
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
    ],
-   "sourceUrl": "https://www.stockholmmarathon.se",
+   "sourceUrl": "https://stockholmmarathon.se/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Tiered by period: SEK 1,295 / 1,495 / 1,795 / 1,995",
+   "feeNoteEn": "Price steps: SEK 1,195 / 1,295 / 1,395 / 1,495; name transfer fee SEK 300; entry fee non-refundable",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "organiserEn": "Hässelby SK and Spårvägens FK",
+   "entryMethodEn": "Direct entry via the official Marathongruppen registration system; the 2027 race is sold out. Entrants must be aged 18 or over (born in 2009 or earlier)",
+   "startTime": "12:00（暫定）",
+   "startTimeEn": "12:00 (preliminary)",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "號碼布於比賽週四至週六在馬拉松博覽會（Marathon Expo）領取；博覽會地點、開放時間及領取所需文件，官方尚未公布 2027 年詳情。比賽於 Stockholms Stadion 外 Lidingövägen 分組起步，暫定 12:00 開跑，最快組別先行，限時 6 小時 30 分鐘。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "edinburgh-marathon-2027",
@@ -20541,18 +20563,18 @@
    "startDate": "2027-10-24",
    "endDate": null,
    "dateLabel": null,
-   "venue": null,
-   "organiser": "Neapolis Marathon",
+   "venue": "起點／集合：Piazza del Plebiscito（那不勒斯）",
+   "organiser": "SSD Neapolis Marathon",
    "eventsNote": "全程馬拉松",
-   "entryMethod": "經官網報名；意大利競賽跑手要 FIDAL 牌照或 Runcard＋醫療證明",
-   "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
-   "entryDeadline": null,
+   "entryMethod": "先到先得，經官網 www.neapolismarathon.it 網上報名；網上報名 2027 年 10 月 3 日截止。意大利競賽跑手須持 FIDAL 牌照或 Runcard＋醫療證明；外國跑手可用所屬 World Athletics 成員聯會牌照",
+   "feeNote": "分級收費：€70（首 500 名，至 2027 年 2 月 28 日）／€80（501–1000 名，至 4 月 30 日）／€90（1001–1500 名，至 6 月 30 日）／€100（1501–2000 名，至 8 月 31 日）／€110（2001 名起至額滿）；網上報名服務費另計；如有餘額，賽事村現場報名 €120",
+   "entryDeadline": "2027-10-03",
    "entryOpenDate": null,
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
-   "entryStatus": "open",
+   "entryMethodType": "first_come",
+   "entryStatus": "tbc",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -20561,21 +20583,43 @@
     "海外跑手一般可以直接報名，付款後請保存確認電郵。",
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
    ],
-   "sourceUrl": "https://www.fidal.it/content/Maratone-e-mezze-219-eventi-nel-2027/186849",
+   "sourceUrl": "https://www.neapolismarathon.it/regolamento-marathon/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+   "feeNoteEn": "Tiered: €70 (first 500, until 28 Feb 2027) / €80 (501–1000, until 30 Apr 2027) / €90 (1001–1500, until 30 Jun 2027) / €100 (1501–2000, until 31 Aug 2027) / €110 (from 2001 until entries close); online service fee excluded; on-site entry at the Marathon Village €120 if places remain",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "startTime": "08:00",
+   "startTimeEn": "08:00",
+   "organiserEn": "SSD Neapolis Marathon",
+   "entryType": "fcfs",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "號碼布須於比賽週五（10 月 22 日）及週六（10 月 23 日）10:00–19:00，親身前往位於 Piazza del Plebiscito 的 Neapolis Marathon Village 領取，須出示身份證明文件（可下載委託書代領）；比賽日不設領取。比賽日 07:00 於 Piazza del Plebiscito 集合，08:00 起步，起步區 07:50 關閉；起步分區按報名時申報的近兩年最佳馬拉松時間編配，未有申報者編入最後一區。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "t50-hong-kong-cup-2027",
@@ -20607,10 +20651,10 @@
     "海外跑手一般可以直接報名，付款後請保存確認電郵。",
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
    ],
-   "sourceUrl": "https://t100triathlon.com/news/media-release/hong-kong-and-french-riviera-join-t100-triathlon-world-tour-in-2027/",
+   "sourceUrl": "https://t100triathlon.com/media-releases/triathlon-world-tour-announces-31-more-races-for-2027/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -20621,7 +20665,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "lastVerified": "2026-12-18",
+   "tbcKind": "unannounced"
   },
   {
    "sourceKey": "amsterdam-marathon-2027",
@@ -20808,7 +20854,7 @@
    "startDate": "2027-10-31",
    "endDate": null,
    "dateLabel": null,
-   "venue": null,
+   "venue": "Costa Navarino, Peloponnese（起點：W Costa Navarino Beachfront；轉換區：Gialova；IRONMAN Village：Navarino Agora）",
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
    "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
@@ -20818,8 +20864,8 @@
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryMethodType": "first_come",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -20828,10 +20874,10 @@
     "以信用卡付款：費用按報名時段分級，越早報名越便宜；確認電郵會即時寄出。",
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
    ],
-   "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
+   "sourceUrl": "https://www.ironman.com/races/im703-greece",
    "note": "希臘站要買日證，以賽事頁面為準。",
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -20842,7 +20888,28 @@
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
     "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
-   ]
+   ],
+   "startTime": "08:00",
+   "startTimeEn": "08:00",
+   "entryType": "fcfs",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "選手須於 10 月 29 日（週五）10:00–20:00 或 10 月 30 日（週六，登記至 16:00、領取選手包至 17:00）前往 W Costa Navarino / Navarino Agora 辦理登記及領取選手包；單車檢查於週六 11:00–17:00 在 Gialova 進行。比賽日轉換區 05:30–07:00 開放，08:00 於 W Costa Navarino Beachfront 起步。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "auckland-marathon-2027",
@@ -20854,7 +20921,7 @@
    "startDate": "2027-10-31",
    "endDate": null,
    "dateLabel": null,
-   "venue": null,
+   "venue": "起點：King Edward Parade, Devonport；終點：Victoria Park, Fanshawe Street, Auckland",
    "organiser": "IRONMAN Group (NZ)",
    "eventsNote": "全馬、半馬、11K、5K、兒童賽",
    "entryMethod": "先到先得（不設抽籤）；2027 年報名尚未開放",
@@ -20864,7 +20931,7 @@
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
+   "entryMethodType": "first_come",
    "entryStatus": "tbc",
    "prizeNote": null,
    "certNote": null,
@@ -20877,7 +20944,7 @@
    "sourceUrl": "https://aucklandmarathon.co.nz",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -20888,7 +20955,9 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "kullamannen-2027",
@@ -20900,18 +20969,18 @@
    "startDate": "2027-11-05",
    "endDate": "2027-11-06",
    "dateLabel": null,
-   "venue": null,
+   "venue": "起點：Höganäs Church（100 英里／100K）；終點：Båstad 一帶（瑞典 Skåne）",
    "organiser": "UTMB World Series",
-   "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
-   "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名；海外跑手可報",
-   "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+   "eventsNote": "Ultra 100 Miles、Sprint Ultra 100KM、Seventh Seal 50KM、North Shore 20KM",
+   "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名；持有效 UTMB Index 跑手可於公眾報名前 48 小時優先報名；100 英里、100K、50K 已額滿，只餘 20K 組別",
+   "feeNote": "100 英里／100K／50K 已額滿；20K 現階段 SEK 1,327.11（下一階段 SEK 1,437.32），已包手續費及 VAT",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryMethodType": "first_come",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -20920,21 +20989,23 @@
     "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
     "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
    ],
-   "sourceUrl": "https://zugspitz.utmb.world/races",
+   "sourceUrl": "https://kullamannen.utmb.world/registration",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+   "feeNoteEn": "100 Miles / 100K / 50K sold out; 20K currently SEK 1,327.11 (next tier SEK 1,437.32), incl. processing fee and VAT",
    "guideStepsEn": [
     "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "nyc-marathon-2027",
@@ -21032,7 +21103,7 @@
    "startDate": "2027-11-07",
    "endDate": null,
    "dateLabel": null,
-   "venue": "St Kilda Beach",
+   "venue": "St Kilda Beach（賽會村：Catani Gardens, St Kilda）",
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
    "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
@@ -21042,8 +21113,8 @@
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryMethodType": "first_come",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -21052,10 +21123,10 @@
     "以信用卡付款：費用按報名時段分級，越早報名越便宜；確認電郵會即時寄出。",
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
    ],
-   "sourceUrl": "https://www.ironman.com/promotions/apac-season-launch",
+   "sourceUrl": "https://www.ironman.com/races/im703-melbourne",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -21066,7 +21137,26 @@
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
     "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "比賽前一日於 Catani Gardens（St Kilda）辦理 Athlete Check-In，時間為上午 9 時至下午 4 時，官方註明必須於下午 4 時前完成 check-in；同日上午 9 時半至下午 4 時 15 分須完成強制過夜放車。比賽日於 St Kilda Beach 對出 Port Phillip Bay 海面游泳起步，賽會村同設於 Catani Gardens。以上時間為當地時間 AEDT（UTC+11）。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "porto-marathon-2027",
@@ -21130,24 +21220,24 @@
   {
    "sourceKey": "torino-marathon-2027",
    "nameZh": "都靈馬拉松",
-   "nameEn": "Torino Marathon",
+   "nameEn": "FIAT Torino City Marathon",
    "region": "italy",
    "sport": "running",
    "raceType": "road",
    "startDate": "2027-11-07",
    "endDate": null,
    "dateLabel": null,
-   "venue": null,
-   "organiser": "Torino Marathon",
+   "venue": "起點及終點：都靈市中心",
+   "organiser": "Team Marathon S.S.D.",
    "eventsNote": "全馬、半馬",
    "entryMethod": "經官網報名；意大利競賽跑手要 FIDAL 牌照或 Runcard＋醫療證明，外國跑手可用所屬田聯牌照",
-   "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+   "feeNote": "2027 年 super early bird €45（經 ENDU 報名）；其後階段價格官方未有公布",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
+   "entryMethodType": "first_come",
    "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
@@ -21157,21 +21247,24 @@
     "海外跑手一般可以直接報名，付款後請保存確認電郵。",
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
    ],
-   "sourceUrl": "https://www.fidal.it/content/Maratone-e-mezze-219-eventi-nel-2027/186849",
+   "sourceUrl": "http://www.torinocitymarathon.it",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+   "feeNoteEn": "2027 super early bird €45 (entry via ENDU); later tier prices not yet published by the organiser",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "organiserEn": "Team Marathon S.S.D.",
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "queenstown-marathon-2027",
@@ -21189,11 +21282,11 @@
    "entryMethod": "先到先得，經官方網站報名；2026 年 11 月 24 日開賣，2027 年 11 月 12 日截止",
    "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
    "entryDeadline": "2027-11-12",
-   "entryOpenDate": null,
+   "entryOpenDate": "2026-11-24",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
+   "entryMethodType": "first_come",
    "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
@@ -21206,7 +21299,7 @@
    "sourceUrl": "https://www.queenstown-marathon.co.nz/entry-info/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -21229,7 +21322,30 @@
    "venueKo": "출발점: Millbrook Resort; 결승점: Queenstown Recreation Ground",
    "feeNoteKo": "공식 페이지에 참가비 금액이 공개되어 있지 않으며, 접수 시 공식 플랫폼에 표시되는 금액이 기준입니다.",
    "eventsNoteKo": "풀코스 마라톤, 하프 마라톤, 10K, 2.2K 어린이 런",
-   "entryMethodKo": "선착순, 공식 웹사이트에서 접수; 2026년 11월 24일 판매 시작, 2027년 11월 12일 마감"
+   "entryMethodKo": "선착순, 공식 웹사이트에서 접수; 2026년 11월 24일 판매 시작, 2027년 11월 12일 마감",
+   "openTime": "11:00",
+   "openTimeHkt": "06:00",
+   "deadlineTime": "19:00",
+   "deadlineTimeHkt": "14:00",
+   "entryType": "fcfs",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "選手包須親身於 Queenstown Events Centre（Frankton）領取，不設郵寄：2027 年 11 月 11 日（四）下午 1 時至 7 時（本地居民 12 時至 1 時）及 11 月 12 日（五）上午 10 時至晚上 8 時，可由他人憑確認電郵副本代領；比賽日（11 月 13 日）接駁巴士由 Queenstown Recreation Ground 一帶開往各起點，全馬開跑 08:45（Millbrook Resort）、半馬 08:00、10K 07:30，終點同為 Queenstown Recreation Ground，賽道 16:30 關閉（官方註明時間表按 2025 年編排、2027 年或有更改）。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "bariloche-2027",
@@ -21241,18 +21357,18 @@
    "startDate": "2027-11-17",
    "endDate": "2027-11-22",
    "dateLabel": null,
-   "venue": null,
+   "venue": "Bariloche, Argentina",
    "organiser": "UTMB World Series",
-   "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
+   "eventsNote": "12K、22K、35K、57K、90K、130K（UTMB 世界系列賽分站）",
    "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名；海外跑手可報",
-   "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+   "feeNote": "先付訂金每組 US$50，餘額一次付清（1月10日限期）：12K US$110／22K US$199／35K US$298／57K US$366／90K US$384／130K US$438（總額 US$160／249／348／416／434／488）；另加 UTMB 平台費 8%",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryMethodType": "first_come",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -21261,21 +21377,40 @@
     "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
     "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
    ],
-   "sourceUrl": "https://zugspitz.utmb.world/races",
+   "sourceUrl": "https://bariloche.utmb.world/registrations",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+   "feeNoteEn": "Deposit US$50 per distance, balance in one payment (deadline 10 January): 12K US$110 / 22K US$199 / 35K US$298 / 57K US$366 / 90K US$384 / 130K US$438 (totals US$160 / 249 / 348 / 416 / 434 / 488); plus 8% UTMB platform fee",
    "guideStepsEn": [
     "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
-   ]
+   ],
+   "entryType": "fcfs",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "選手須於 2027 年 11 月 17、18 或 19 日於 Bariloche 辦理 runners check-in 領取號碼布及選手包（包內含號碼布、計時晶片及手帶）；報名須先開設 MyUTMB 帳戶並經該平台完成，長距離組別另須留意官方 Runner's Guide 的強制裝備要求。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "im-malaysia-2027",
@@ -21297,8 +21432,8 @@
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryMethodType": "first_come",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -21307,10 +21442,10 @@
     "以信用卡付款：費用按報名時段分級，越早報名越便宜；確認電郵會即時寄出。",
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
    ],
-   "sourceUrl": "https://www.ironman.com/proseries/pro-series-schedule",
+   "sourceUrl": "https://www.ironman.com/races/im-malaysia",
    "note": "賽期由 11 月 13 日改至 11 月 20 日（潮汐／安全理由）；同日 IRONMAN 70.3 Langkawi。",
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -21321,7 +21456,28 @@
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
     "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
-   ]
+   ],
+   "startTime": "07:45（全程組滾動起步）",
+   "startTimeEn": "07:45 (full-distance rolling start)",
+   "entryType": "fcfs",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "選手必須親身 check-in 領取選手包，地點 Mahsuri International Exhibition Centre (MIEC)：2027 年 11 月 19 日（五）上午 10 時至下午 2 時為最後限期（11 月 18 日亦開放，開始時間以官網 Event Schedule 為準），須帶附相片證件及附 QR Code 的確認電郵；11 月 19 日下午 12:30 至 6 時須於 T1（Holiday Villa Resort & Beachclub Langkawi）完成強制放車及單車裝備包 check-in；比賽日 11 月 20 日全程組 07:45 以 rolling start 於 T1 出發（馬來西亞時間 UTC+8，與香港同區）。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "philadelphia-marathon-2027",
@@ -21343,7 +21499,7 @@
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
+   "entryMethodType": "first_come",
    "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
@@ -21356,7 +21512,7 @@
    "sourceUrl": "https://www.philadelphiamarathon.com",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -21367,7 +21523,28 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "startTime": "07:00",
+   "startTimeEn": "07:00",
+   "entryType": "fcfs",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "號碼布及選手包必須於 Pennsylvania Convention Center Hall F 的博覽會領取，不設比賽日領取：2027 年 11 月 19 日（五）上午 8 時至晚上 9 時及 11 月 20 日（六）上午 8 時至下午 5 時（半馬、8K 及挑戰組只限星期五），須帶政府附相片證件及確認電郵，可由他人憑確認電郵及證件副本代領；全馬於 11 月 21 日（日）07:00 於 22nd Street 與 Benjamin Franklin Parkway 起步（輪椅組 06:55，美東時間 EST），須維持每英里 16 分鐘或更快配速。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "laguna-phuket-triathlon-2027",
@@ -21490,13 +21667,13 @@
    "organiser": "Sacramento Running Association",
    "eventsNote": "全程馬拉松",
    "entryMethod": "先到先得，經 Race Roster 報名；2026 年 12 月 10 日已開賣",
-   "feeNote": "US$245",
+   "feeNote": "US$243（另加手續費）；單一組別，包免費兩年延期（2028／2029），不可轉讓、不可退款",
    "entryDeadline": null,
-   "entryOpenDate": null,
+   "entryOpenDate": "2026-12-10",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
+   "entryMethodType": "first_come",
    "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
@@ -21506,10 +21683,10 @@
     "海外跑手一般可以直接報名，付款後請保存確認電郵。",
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
    ],
-   "sourceUrl": "https://raceroster.com/events/2027/114873/california-international-marathon-2027",
+   "sourceUrl": "https://runcim.org/registration/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -21519,7 +21696,11 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "feeNoteEn": "US$243 plus fees; single entry type including a free two-year deferral (2028/2029); non-transferable and non-refundable",
+   "openTime": "12:00 PST",
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "hk-basketball-open-league-2026",
@@ -22039,25 +22220,25 @@
    "startDate": "2027-03-14",
    "endDate": null,
    "dateLabel": null,
-   "venue": null,
+   "venue": "起點：鳥取砂丘綠洲廣場一帶；終點：山田運動公園陸上競技場（Yamata Sports Park）",
    "organiser": "鳥取馬拉松實行委員會",
    "eventsNote": "全程馬拉松",
    "entryMethod": null,
-   "feeNote": null,
-   "entryDeadline": null,
-   "entryOpenDate": null,
+   "feeNote": "國內報名 ¥13,000（包保險，另加手續費）；海外報名 ¥20,000",
+   "entryDeadline": "2026-12-11",
+   "entryOpenDate": "2026-10-14",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryMethodType": "first_come",
+   "entryStatus": "closed",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": null,
    "sourceUrl": "https://tottori-marathon.jp/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -22069,7 +22250,32 @@
     "contentsZh": "全馬參賽名額＋2 晚酒店",
     "contentsEn": "Marathon entry + 2 nights' hotel"
    },
-   "eventsNoteEn": "Marathon"
+   "eventsNoteEn": "Marathon",
+   "openTime": "00:00",
+   "deadlineTime": "23:59",
+   "deadlineTz": "日本時間",
+   "deadlineTimeHkt": "22:59",
+   "startTime": "09:00",
+   "startTimeEn": "09:00",
+   "entryType": "fcfs",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "海外跑手於比賽日早上 06:00–08:45 於起點憑大會電郵寄出之外國跑手 ID 卡報到，領取號碼布、計時晶片及行李袋，08:45 前穿好比賽服裝於起點集合；大會設免費接駁巴士由 JR 鳥取站南口等地前往起點，行李以指定行李袋由起點運往終點。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "gaomei-wetland-marathon-2027",
@@ -22081,25 +22287,25 @@
    "startDate": "2027-03-14",
    "endDate": null,
    "dateLabel": null,
-   "venue": null,
+   "venue": "臺中市清水區北淤沙區海堤（臺中區漁會第二停車場旁）",
    "organiser": "臺中市慢跑協會",
-   "eventsNote": "全程馬拉松、半程馬拉松、10K",
-   "entryMethod": null,
-   "feeNote": null,
-   "entryDeadline": null,
+   "eventsNote": "全程馬拉松、半程馬拉松、10K、5K",
+   "entryMethod": "先到先得，經樂活報名網網上報名，額滿即止；不設現場報名，外國參加者須請台灣朋友協助繳費（不接受國外信用卡及跨國轉帳），並於會場服務台現場報到",
+   "feeNote": "42K NT$1,200／21K NT$1,050／10K NT$900／5K NT$750，另加晶片押金 NT$100（連押金合計 NT$1,300／1,150／1,000／850）；每筆訂單另收行政處理費 NT$30，物資郵寄費按人數另計",
+   "entryDeadline": "2026-12-31",
    "entryOpenDate": null,
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryMethodType": "first_come",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": null,
    "sourceUrl": "https://lohasnet.tw/Taichung_Harbor2027/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -22110,7 +22316,28 @@
     "contentsZh": "參賽名額（全馬／半馬／10K）＋2 晚酒店＋比賽日接駁",
     "contentsEn": "Race entry (marathon / half / 10K) + 2 nights' hotel + race-day shuttle"
    },
-   "eventsNoteEn": "Marathon, half marathon, 10K"
+   "eventsNoteEn": "Marathon, half marathon, 10K, 5K",
+   "startTime": "06:00（42K）・06:10（21K）・06:20（10K）・06:30（5K）",
+   "startTimeEn": "06:00 (42K) · 06:10 (21K) · 06:20 (10K) · 06:30 (5K)",
+   "entryType": "fcfs",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "本賽事一律採郵寄報到：主辦單位會於活動前一至兩週將號碼布等物資包裹寄達（郵資按人數計算），收到包裹即視為完成報到，活動當日不設現場報到領取物資，外國參加者則於比賽日到會場服務台現場報到；比賽日 05:20–05:40 集合及寄物，42K 於 06:00 起跑，21K 06:10、10K 06:20、5K 06:30 分批出發（台灣時間），高美濕地六九停車場設免費停車及接駁車往返會場。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "gifu-seiryu-half-marathon-2027",
@@ -22122,25 +22349,25 @@
    "startDate": "2027-04-25",
    "endDate": null,
    "dateLabel": null,
-   "venue": null,
+   "venue": "岐阜紀念中心（Gifu Memorial Center，岐阜市長良福光大野）— 起點：紀念中心馬拉松門；終點：Himalaya Stadium Gifu",
    "organiser": "高橋尚子杯岐阜清流半程馬拉松實行委員會",
-   "eventsNote": "半程馬拉松",
-   "entryMethod": null,
-   "feeNote": null,
-   "entryDeadline": null,
-   "entryOpenDate": null,
+   "eventsNote": "半程馬拉松、3K",
+   "entryMethod": "先到先得，額滿即止；一般組半馬已於 2026 年 12 月 4 日額滿截止，海外組（居於日本以外人士及居日外國人）經官方指定平台 JTBSports Station 報名至 2027 年 2 月 28 日，3km 組亦仍接受報名",
+   "feeNote": "半程馬拉松 ¥11,000（早鳥及一般組同價，另加平台處理費）；3km 組 ¥3,500（中學生 ¥2,000）；第 1 期報名可選號碼布事前郵寄 ¥1,500",
+   "entryDeadline": "2027-02-28",
+   "entryOpenDate": "2026-11-06",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryMethodType": "first_come",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": null,
    "sourceUrl": "https://www.gifu-marathon.jp/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -22151,7 +22378,30 @@
     "contentsZh": "半馬參賽名額＋2 晚酒店連早餐",
     "contentsEn": "Half marathon entry + 2 nights' hotel with breakfast"
    },
-   "eventsNoteEn": "Half marathon"
+   "eventsNoteEn": "Half marathon, 3K",
+   "openTime": "10:00",
+   "openTimeHkt": "09:00",
+   "startTime": "09:00（半馬第一波）・09:10（第二波）",
+   "startTimeEn": "09:00 (half marathon wave 1) · 09:10 (wave 2)",
+   "entryType": "fcfs",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "選手須於賽前一日 2027 年 4 月 24 日（星期六）10:00–20:00（日本時間）到岐阜紀念中心內的 Fureai Dome（第二體育館）領取號碼布，第 1 期報名時加購事前郵寄者除外；比賽日半馬分兩波起跑（09:00 及 09:10），限時 3 小時 05 分（以第一波鳴槍計），終點於 12:05 關閉。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "huangyaguan-great-wall-marathon-2027",
@@ -22163,25 +22413,25 @@
    "startDate": "2027-05-15",
    "endDate": null,
    "dateLabel": null,
-   "venue": "黃崖關長城",
+   "venue": "黃崖關長城（天津市薊州區）",
    "organiser": "Albatros Adventure Marathons",
    "eventsNote": "全程馬拉松、半程馬拉松、8.5K",
-   "entryMethod": null,
-   "feeNote": null,
-   "entryDeadline": null,
+   "entryMethod": "先到先得，額滿即止（上限 2,500 人）；國際跑手必須經官網預訂官方旅行套票方可參賽，不設單獨號碼布報名",
+   "feeNote": "參賽費：全馬 US$150／半馬 US$150／8.5K US$75（須另購官方旅行套票：7 日套票 US$2,090 起、6 日套票 US$1,790 起、亞洲地區套票 US$790 起，香港居民合資格）；2027 年 3 月 1 日後報名另加 US$150 逾期費",
+   "entryDeadline": "2027-04-15",
    "entryOpenDate": null,
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryMethodType": "first_come",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": null,
    "sourceUrl": "https://great-wall-marathon.com/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -22193,7 +22443,9 @@
     "contentsEn": "Race entry (marathon / half / 8.5K) + 2 nights' Beijing hotel + race-day shuttle",
     "soldOut": true
    },
-   "eventsNoteEn": "Marathon, half marathon, 8.5K"
+   "eventsNoteEn": "Marathon, half marathon, 8.5K",
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "valencia-marathon-2027",

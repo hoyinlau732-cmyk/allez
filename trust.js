@@ -65,6 +65,22 @@ ${SHELL.sitebar('', lang)}
     <p class="sec-sub">資料更正會記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 斯德哥爾摩、拿坡里及都靈馬拉松：費用、主辦單位及連結更正</div>
+        <div class="meta" style="white-space:normal">斯德哥爾摩馬拉松早前列出的分級費用（SEK 1,295／1,495／1,795／1,995）有誤，按大會官方網站的 2027 年價格級別，更正為 SEK 1,195／1,295／1,395／1,495；主辦單位更正為 Hässelby SK 及 Spårvägens FK（Marathongruppen 為報名系統營運方）；早前列出的售罄日期未能在官方頁面核實，已撤下，名額售罄則經官方報名頁確認。拿坡里馬拉松（Neapolis Marathon）的主辦單位更正為 SSD Neapolis Marathon，早前寫官方未公布費用有誤，官方規章已刊出分級收費 €70／€80／€90／€100／€110 及網上報名截止日期 2027 年 10 月 3 日，現已補上；其狀態早前顯示為接受報名，但官方未有公布開報日期，改回待確認。都靈馬拉松的主辦單位更正為 Team Marathon S.S.D.，賽事英文名稱更正為 FIAT Torino City Marathon，費用補上官方公布的 2027 年 super early bird €45。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — Kullamannen 及 Bariloche（UTMB 系列）：官方連結、狀態及費用更正</div>
+        <div class="meta" style="white-space:normal">Kullamannen by UTMB 及 Patagonia Bariloche by UTMB 早前均連結至另一場賽事（Zugspitz）的頁面，現已更正為各場官方網站。Kullamannen 早前寫官方未公布費用有誤，官方報名頁已刊出：100 英里、100K 及 50K 已額滿，只餘 20K（現階段 SEK 1,327.11），狀態更正為接受報名。Bariloche 的官方費用表（各組總額 US$160–488，另加平台費）已按官方公布補上，狀態更正為接受報名。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — IRONMAN 70.3 希臘、IRONMAN 馬來西亞及 70.3 墨爾本：官方連結及報名狀態更正</div>
+        <div class="meta" style="white-space:normal">IRONMAN 70.3 希臘（Costa Navarino）、IRONMAN 馬來西亞及 IRONMAN 70.3 墨爾本早前只連結至 IRONMAN Pro Series 賽程頁或推廣頁，現已更正為各站官方賽事頁；三站早前顯示為待確認，經官方頁面核實均已接受報名，現已更正。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 加州國際馬拉松、T50 香港盃、高美濕地馬拉松、岐阜清流半馬及鳥取馬拉松：資料更正</div>
+        <div class="meta" style="white-space:normal">加州國際馬拉松（CIM）的報名費早前列為 US$245，按主辦單位官方報名頁更正為 US$243（另加手續費）；其原有報名連結已失效，改為主辦單位官方報名頁。T50 香港盃的連結改為正式列出香港站賽期的 T100 官方公布。高美濕地馬拉松的組別早前漏列 5K，岐阜清流半程馬拉松漏列 3K，現已按官方資料補上。鳥取馬拉松的國內報名已額滿截止，狀態更正為已截止（海外報名期亦已於 2026 年 12 月 11 日結束）。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 18 日 — 全站賽事頁：新增「報名途徑」</div>
         <div class="meta" style="white-space:normal">每場賽事頁新增「報名途徑」欄目，列出該賽事的全部官方報名途徑（公開抽籤、達標直入、先到先得、慈善名額、官方套票、候補名單等），每條途徑標明報名時段、官方有公布的費用及即時狀態；抽籤截止後，仍開放的途徑會自動排在前面。欄目內容只取材自各賽事已核實的報名資料，沒有新增未經核實的途徑、時段或費用。</div></div>
       </div></div>
@@ -452,6 +468,18 @@ ${SHELL.sitebar('', lang)}
   return html;
 }
 const TRUST_EN_SUBS = [
+  ['2026 年 12 月 18 日 — 斯德哥爾摩、拿坡里及都靈馬拉松：費用、主辦單位及連結更正', '18 December 2026 — Stockholm, Neapolis and Torino marathons: fees, organisers and links corrected'],
+  ['斯德哥爾摩馬拉松早前列出的分級費用（SEK 1,295／1,495／1,795／1,995）有誤，按大會官方網站的 2027 年價格級別，更正為 SEK 1,195／1,295／1,395／1,495；主辦單位更正為 Hässelby SK 及 Spårvägens FK（Marathongruppen 為報名系統營運方）；早前列出的售罄日期未能在官方頁面核實，已撤下，名額售罄則經官方報名頁確認。拿坡里馬拉松（Neapolis Marathon）的主辦單位更正為 SSD Neapolis Marathon，早前寫官方未公布費用有誤，官方規章已刊出分級收費 €70／€80／€90／€100／€110 及網上報名截止日期 2027 年 10 月 3 日，現已補上；其狀態早前顯示為接受報名，但官方未有公布開報日期，改回待確認。都靈馬拉松的主辦單位更正為 Team Marathon S.S.D.，賽事英文名稱更正為 FIAT Torino City Marathon，費用補上官方公布的 2027 年 super early bird €45。',
+   "The Stockholm Marathon's tiered fees previously listed (SEK 1,295 / 1,495 / 1,795 / 1,995) were wrong; the official site's 2027 price steps are SEK 1,195 / 1,295 / 1,395 / 1,495 and have been corrected. The organiser is corrected to Hässelby SK and Spårvägens FK (Marathongruppen operates the registration system). The sell-out date previously shown could not be verified on official pages and has been removed; the sold-out status itself is confirmed on the official registration page. The Neapolis Marathon's organiser is corrected to SSD Neapolis Marathon; it was previously marked as having no published fee, but the official race rules publish tiered fees of €70 / €80 / €90 / €100 / €110 and an online entry deadline of 3 October 2027, now added; its status was shown as open, but the organiser has published no entry-opening date, so it is returned to to be confirmed. The Torino Marathon's organiser is corrected to Team Marathon S.S.D., its English name to FIAT Torino City Marathon, and its fee now shows the officially published 2027 super early bird of €45."],
+  ['2026 年 12 月 18 日 — Kullamannen 及 Bariloche（UTMB 系列）：官方連結、狀態及費用更正', '18 December 2026 — Kullamannen and Bariloche (UTMB series): official links, status and fees corrected'],
+  ['Kullamannen by UTMB 及 Patagonia Bariloche by UTMB 早前均連結至另一場賽事（Zugspitz）的頁面，現已更正為各場官方網站。Kullamannen 早前寫官方未公布費用有誤，官方報名頁已刊出：100 英里、100K 及 50K 已額滿，只餘 20K（現階段 SEK 1,327.11），狀態更正為接受報名。Bariloche 的官方費用表（各組總額 US$160–488，另加平台費）已按官方公布補上，狀態更正為接受報名。',
+   "Kullamannen by UTMB and Patagonia Bariloche by UTMB previously linked to another race's pages (Zugspitz); each now links to its own official site. Kullamannen was marked as having no published fee, but its official registration page publishes one: the 100 Miles, 100K and 50K are sold out and only the 20K remains (currently SEK 1,327.11), so its status is corrected to open. Bariloche's official fee table (totals of US$160–488 per distance, plus the platform fee) has been added from the official announcement, and its status is corrected to open."],
+  ['2026 年 12 月 18 日 — IRONMAN 70.3 希臘、IRONMAN 馬來西亞及 70.3 墨爾本：官方連結及報名狀態更正', '18 December 2026 — IRONMAN 70.3 Greece, IRONMAN Malaysia and 70.3 Melbourne: official links and entry status corrected'],
+  ['IRONMAN 70.3 希臘（Costa Navarino）、IRONMAN 馬來西亞及 IRONMAN 70.3 墨爾本早前只連結至 IRONMAN Pro Series 賽程頁或推廣頁，現已更正為各站官方賽事頁；三站早前顯示為待確認，經官方頁面核實均已接受報名，現已更正。',
+   'IRONMAN 70.3 Costa Navarino (Greece), IRONMAN Malaysia and IRONMAN 70.3 Melbourne previously linked only to the IRONMAN Pro Series schedule or a promotions page; each now links to its own official race page. All three were shown as to be confirmed; their official pages confirm entries are open, and their status has been corrected.'],
+  ['2026 年 12 月 18 日 — 加州國際馬拉松、T50 香港盃、高美濕地馬拉松、岐阜清流半馬及鳥取馬拉松：資料更正', '18 December 2026 — California International Marathon, T50 Hong Kong Cup, Gaomei Wetland Marathon, Gifu Seiryu Half Marathon and Tottori Marathon: details corrected'],
+  ['加州國際馬拉松（CIM）的報名費早前列為 US$245，按主辦單位官方報名頁更正為 US$243（另加手續費）；其原有報名連結已失效，改為主辦單位官方報名頁。T50 香港盃的連結改為正式列出香港站賽期的 T100 官方公布。高美濕地馬拉松的組別早前漏列 5K，岐阜清流半程馬拉松漏列 3K，現已按官方資料補上。鳥取馬拉松的國內報名已額滿截止，狀態更正為已截止（海外報名期亦已於 2026 年 12 月 11 日結束）。',
+   "The California International Marathon (CIM) entry fee was listed as US$245; the organiser's official registration page states US$243 (plus fees), and it has been corrected. Its previous entry link was dead and now points to the organiser's official registration page. The T50 Hong Kong Cup's link now points to the official T100 announcement that lists the Hong Kong race dates. The Gaomei Wetland Marathon's categories previously omitted the 5K, and the Gifu Seiryu Half Marathon's omitted the 3K; both have been added from official information. The Tottori Marathon's domestic entry filled and closed early, so its status is corrected to closed (the overseas entry window also ended on 11 December 2026)."],
   ["2026 年 12 月 18 日 — 渣打香港馬拉松：補上常用搜尋名稱", "18 December 2026 — Standard Chartered Hong Kong Marathon: common search names added"],
   ['2026 年 12 月 18 日 — 全站賽事頁：新增「報名途徑」', '18 December 2026 — All race pages: new "Entry routes" section'],
   ['每場賽事頁新增「報名途徑」欄目，列出該賽事的全部官方報名途徑（公開抽籤、達標直入、先到先得、慈善名額、官方套票、候補名單等），每條途徑標明報名時段、官方有公布的費用及即時狀態；抽籤截止後，仍開放的途徑會自動排在前面。欄目內容只取材自各賽事已核實的報名資料，沒有新增未經核實的途徑、時段或費用。',
