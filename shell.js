@@ -3139,6 +3139,15 @@ function checklistSectionHtml(entered, want) {
   if (!all.length) return h + '<p style="font-size:14px">' + (EN ? 'Your list is empty.' : '清單尚是空的。') + '</p>';
   return h + all.map(checklistHtml).join('');
 }
+/* /my section 4 (2026-12-18 overhaul): the profile summary block.
+   The full profile form lives on /match and /account; /my only
+   summarises its state and links onward. */
+function profileSectionHtml(hasProf) {
+  var h = '<div class="mine-gt" style="margin-top:16px">' + (EN ? 'Profile' : '個人檔案') + '</div>';
+  if (hasProf) h += '<p style="font-size:14px">' + (EN ? 'Your profile is saved — Race Finder recommends from it. ' : '個人檔案已記錄，幫我選會按你的檔案推介。') + '<a href="/match" style="color:var(--accent);font-weight:700">' + (EN ? 'Review or update it →' : '查看或修改 →') + '</a></p>';
+  else h += '<p style="font-size:14px">' + (EN ? 'No profile yet — add yours and Race Finder can match races to your eligibility and budget. ' : '尚未填寫個人檔案 — 填寫後，幫我選可按你的資格與預算推介賽事。') + '<a href="/match" style="color:var(--accent);font-weight:700">' + (EN ? 'Add your profile →' : '填寫檔案 →') + '</a></p>';
+  return h;
+}
 /* ---------- calendar subscription pane (2026-12-17) ---------- */
 function subPaneHtml() {
   var h = '<div class="mine-gt">' + (EN ? 'Subscribe to your season calendar' : '訂閱賽季曆') + '</div>'
@@ -3236,7 +3245,8 @@ function renderMine() {
       sec.style.display = '';
       var cur = curatedList().slice(0, 6);
       body.innerHTML = '<p style="font-size:14px">尚未記錄賽事 — 在賽事卡或賽事頁點按「想報名／已報名」，就會記錄在這裡，自動倒數截止日期。</p>'
-        + (cur.length ? '<div class="mine-gt" style="margin-top:16px">編輯精選 — 點按「想報名」加入清單</div><div class="grid" style="margin-top:10px">' + cur.map(cardSlim).join('') + '</div>' : '<p style="font-size:14px;margin-top:10px">去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部賽事。</p>');
+        + (cur.length ? '<div class="mine-gt" style="margin-top:16px">編輯精選 — 點按「想報名」加入清單</div><div class="grid" style="margin-top:10px">' + cur.map(cardSlim).join('') + '</div>' : '<p style="font-size:14px;margin-top:10px">去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部賽事。</p>')
+        + profileSectionHtml(false);
       bindCardButtons();
     } else { sec.style.display = 'none'; }
     return;
@@ -3303,20 +3313,39 @@ function renderMine() {
   if (hasProf && !entered.length && !want.length) {
     profHtml = '<p style="font-size:14px">個人檔案已記錄。<a href="/match" style="color:var(--accent);font-weight:700">去幫我選重新選擇 →</a></p>';
   }
-  // /my is tabbed (2026-12-17): 清單 / 賽季曆 / 起跑清單 / 訂閱.
-  // The hub keeps the original single-scroll composition.
+  // /my layout (2026-12-18 overhaul): one scroll, organised around
+  // pre-race prep — (1) next-race countdown + race-day checklists,
+  // (2) saved races (list, season timeline, export, compare),
+  // (3) reminder signups / calendar subscription, (4) profile
+  // (summary here; the PB-gap section follows in the page body),
+  // (5) account (page-body section after the PB gap). Same components
+  // as the old tabbed layout, nothing removed; the season pane's
+  // empty-state line moves into section 2. Other surfaces that reuse
+  // this panel (home) keep the original composition.
   var h;
-  if (document.body.getAttribute('data-page') === 'my' && (entered.length || want.length)) {
-    h = '<div class="mytabs">'
-      + '<button type="button" class="mytab on" data-mytab="list">' + (EN ? 'My list' : '清單') + '</button>'
-      + '<button type="button" class="mytab" data-mytab="season">' + (EN ? 'Season' : '賽季曆') + '</button>'
-      + '<button type="button" class="mytab" data-mytab="check">' + (EN ? 'Race-day checklist' : '起跑清單') + '</button>'
-      + '<button type="button" class="mytab" data-mytab="sub">' + (EN ? 'Subscribe' : '訂閱') + '</button>'
-      + '</div>'
-      + '<div class="mypane" data-pane="list">' + listHtml + exportHtml + cmpSectionHtml(keys) + '</div>'
-      + '<div class="mypane" data-pane="season" style="display:none">' + (seasonHtml || '<p style="font-size:14px;color:var(--dim)">' + (EN ? 'No upcoming key dates yet.' : '暫時未有未來的關鍵日子。') + '</p>') + '</div>'
-      + '<div class="mypane" data-pane="check" style="display:none">' + checklistSectionHtml(entered, want) + '</div>'
-      + '<div class="mypane" data-pane="sub" style="display:none">' + subPaneHtml() + '</div>';
+  var isMyPage = document.body.getAttribute('data-page') === 'my';
+  if (isMyPage && (entered.length || want.length)) {
+    var s1 = '';
+    var nx = null, nxD = null;
+    entered.forEach(function (r) { var d = daysToDate(r.startDate); if (d !== null && d >= 0 && (nxD === null || d < nxD)) { nx = r; nxD = d; } });
+    if (nx) {
+      var nbig = nxD > 0 ? nxD + '<small> ' + (EN ? (nxD === 1 ? 'day to go' : 'days to go') : '日後') + '</small>' : (EN ? 'Today' : '今日');
+      s1 += '<div class="mine-gt">' + (EN ? 'Your next race' : '下一場比賽') + '</div>'
+        + '<div class="mine-item"><div class="mine-info"><div class="nm"><a href="/race/' + esc(nx.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(nx)) + '</a></div>'
+        + '<div class="meta">' + (nx.startDate ? fmtMDW(nx.startDate) : (EN ? 'Date: ' : '日期：') + dateTbc(nx)) + (nx.venue ? ' · ' + esc(dispVenue(nx)) : '') + '</div>'
+        + '<div class="meta">' + statusBadge(nx) + restrictionBadge(nx) + '</div>' + mineDlLine(nx) + '</div>'
+        + '<div class="mine-days fd">' + nbig + '</div></div>'
+        + '<div style="margin-top:16px">' + checklistSectionHtml(entered, want) + '</div>';
+    } else {
+      s1 += checklistSectionHtml(entered, want);
+    }
+    var s2 = '<div class="mine-gt" style="margin-top:16px">' + (EN ? 'Saved races' : '已儲存賽事') + '</div>'
+      + listHtml
+      + (seasonHtml || '<div class="mine-gt" style="margin-top:16px">' + (EN ? 'My season timeline' : '我的賽季時間表') + '</div><p style="font-size:14px;color:var(--dim)">' + (EN ? 'No upcoming key dates yet.' : '暫時未有未來的關鍵日子。') + '</p>')
+      + exportHtml + cmpSectionHtml(keys);
+    h = s1 + s2 + subPaneHtml() + profileSectionHtml(hasProf);
+  } else if (isMyPage && hasProf) {
+    h = profileSectionHtml(hasProf);
   } else {
     h = listHtml + seasonHtml + exportHtml + ((entered.length || want.length) ? cmpSectionHtml(keys) : '') + profHtml;
   }
@@ -4229,8 +4258,12 @@ function predWxPreset(ta, rh, wind) {
 // entry not closed, soonest first. Status is shown with the usual badge so
 // 待公佈 (entry not yet open) is never dressed up as open.
 var BQ = { walk: '', when: '', who: '' };
-// Beginner candidate list, shared by /beginner (renderFirst) and the
-// home beginner band (renderHubBeginner) so both always agree.
+// Beginner candidate list — THE single shared beginner function for
+// the client surfaces: /beginner (renderFirst) and the home beginner
+// band (renderHubBeginner) both call this, so they always agree.
+// Server-side counterpart: beginnerScopeSrv() in server.js applies
+// the same beginner definition (no level/PB given) to /api/match's
+// candidate scope. Keep the two in step when the definition changes.
 function beginnerList() {
   var list = RACES.filter(function (r) {
     if (r.region !== 'hong_kong' || r.sport !== 'running' || !r.startDate) return false;

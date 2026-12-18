@@ -2522,6 +2522,24 @@ function matchCheckLine(r, budgetNum) {
   return s;
 }
 
+// --- beginner scope (2026-12-18 consolidation) ---------------------
+// The one server-side beginner rule for the matching tools, extracted
+// from handleMatch so the definition lives in exactly one place: a
+// first-timer (no level/PB given) who has not explicitly picked
+// another region is matched against home-region races only. The old
+// behaviour backfilled the list with overseas races a beginner was
+// never going to fly to (Buriram, Mesa, Desert Rats for a Hong Kong
+// beginner) — two good local answers beat five padded ones. An
+// explicit other region is respected (the caller filters to it first).
+// Client-side counterpart: beginnerList() in shell.js, the single
+// shared function behind /beginner and the home beginner band, which
+// applies the same beginner definition to its candidate filter.
+// Keep the two in step when the beginner definition changes.
+function beginnerScopeSrv(cand, level, region) {
+  if (!level && (!region || region === 'any' || region === 'hong_kong')) return cand.filter(r => r.region === 'hong_kong');
+  return cand;
+}
+
 // --- 個人篩選：profile form -> eligibility + preference + budget matching ---
 async function handleMatch(body) {
   // Age/gender are optional: the personal-profile flow collects only sport,
@@ -2547,13 +2565,9 @@ async function handleMatch(body) {
   let cand = PUBLIC_RACES.filter(r => r.startDate && r.startDate >= hkToday());
   if (sport && sport !== 'any' && SPORT_ZH[sport]) cand = cand.filter(r => sportMatches(r, sport));
   if (region && region !== 'any' && REGION_ZH[region]) cand = cand.filter(r => r.region === region);
-  // Beginner home rule (wave 8, B2): a first-timer (no level/PB given)
-  // who has not explicitly picked another region is matched against
-  // home-region races only. The old behaviour backfilled the list with
-  // overseas races a beginner was never going to fly to (Buriram, Mesa,
-  // Desert Rats for a Hong Kong beginner) — two good local answers
-  // beat five padded ones. An explicit other region above is respected.
-  if (!level && (!region || region === 'any' || region === 'hong_kong')) cand = cand.filter(r => r.region === 'hong_kong');
+  // Beginner home rule (wave 8, B2) — the shared beginnerScopeSrv
+  // above is the single definition; do not re-inline it here.
+  cand = beginnerScopeSrv(cand, level, region);
   const monthNums = monthNumsOf(months);
   if (monthNums.length) cand = cand.filter(r => monthNums.includes(Number(r.startDate.slice(5, 7))));
   const budgetNum = budgetNumOf(budget);

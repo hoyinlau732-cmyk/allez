@@ -50,6 +50,9 @@ ${SHELL.sitebar('', lang)}
   <section class="sec" id="sec-partners">
     <div class="sec-head"><span class="sec-no fd">✦</span><h1>主辦方合作</h1><span class="line"></span></div>
     <p style="font-size:19px;font-weight:900;line-height:1.45">與 ALLEZ 合作 — 把比賽帶到合適的跑手面前。</p>
+    <div class="panel" style="margin-top:14px">
+      <p style="font-size:15px"><strong>ALLEZ 與兩類伙伴合作，同一個聯絡點：</strong>（一）賽事主辦方 — 把比賽帶到合適的跑手面前，本頁詳列；（二）品牌與服務伙伴 — 套票、訓練與相關合作（見下文的套票與訓練伙伴），查詢經同一聯絡點。</p>
+    </div>
     <div class="howgrid">
       <div class="howcard"><h3>個人化推介</h3><p>跑手可按年齡、資格、PB 與預算建立個人檔案，系統按檔案推介合適賽事。</p></div>
       <div class="howcard"><h3>截止倒數與重點曝光</h3><p>比賽會出現在日曆、截止倒數與幫我選，不用逐個渠道宣傳。</p></div>
@@ -106,6 +109,8 @@ const PARTNERS_EN_SUBS = [
   ['<h1>主辦方合作</h1>', '<h1>Organiser partnerships</h1>'],
   ['全世界比賽日曆。', 'A race calendar for the world.'],
   ['與 ALLEZ 合作 — 把比賽帶到合適的跑手面前。', 'Partner with ALLEZ — put your race in front of the right runners.'],
+  ['ALLEZ 與兩類伙伴合作，同一個聯絡點：', 'ALLEZ works with two kinds of partners, through one contact point:'],
+  ['（一）賽事主辦方 — 把比賽帶到合適的跑手面前，本頁詳列；（二）品牌與服務伙伴 — 套票、訓練與相關合作（見下文的套票與訓練伙伴），查詢經同一聯絡點。', '(1) Race organisers — putting races in front of the right runners, detailed on this page; (2) brands and service partners — packages, training and related cooperation (see the package and training partners below), with enquiries through the same contact point.'],
   ['個人化推介', 'Personalised recommendations'],
   ['跑手可按年齡、資格、PB 與預算建立個人檔案，系統按檔案推介合適賽事。', 'Runners can build a profile by age, eligibility, PB and budget; the site recommends suitable races from that profile.'],
   ['截止倒數與重點曝光', 'Deadline countdowns and featured placement'],

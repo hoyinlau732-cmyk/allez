@@ -155,7 +155,8 @@ const SEC_RACES = `  <section class="sec" id="sec-races">
   </section>`;
 const SEC_COUNTDOWN = `  <section class="sec" id="sec-countdown">
     <div class="sec-head"><h2>截止倒數</h2><span class="line"></span></div>
-    <p class="sec-sub" id="cd-sub">只列已核實的報名關鍵日期，最緊急排前面。</p>
+    <p class="sec-sub" id="cd-sub">本頁只看報名：開報、抽籤與報名截止日期，只列已核實的，最緊急排前面。</p>
+    <p class="p-note" style="margin-top:6px">想查比賽日？請看<a href="/calendar" style="color:var(--accent);font-weight:700">賽事日曆</a>。</p>
     <div class="chips" id="cd-filters" style="margin-bottom:10px"><button type="button" class="chip" data-cdf="hk">只睇香港</button><button type="button" class="chip" data-cdf="road">只睇路跑</button></div>
     <div class="cd-list" id="cd-list"></div>
     <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入行事曆，每場截止前約一星期及前一日提醒；登記時如已不足一星期，會盡快補寄較早的一封。</p><p class="p-note" style="margin-top:8px">未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期，確實時間以官方公布為準。</p></div>
@@ -273,11 +274,11 @@ function secRankings(lang) {
   return `  <section class="sec" id="sec-rankings">
     <div class="sec-head"><h2>達標計數機</h2><span class="line"></span></div>
     <p class="sec-sub">輸入你的成績，計算與各場達標線差多少。</p>
-    <div class="chips rk-index" style="margin-top:0;margin-bottom:14px"><button type="button" class="chip rk-tab on" data-rktab="calc">${lang === 'en' ? '1 · Gap check (Top 100 · SCHKM)' : '1 · 差多少（百傑・渣馬）'}</button><button type="button" class="chip rk-tab" data-rktab="qual">${lang === 'en' ? '2 · Overseas qualifying gap' : '2 · 海外大賽達標差距'}</button><button type="button" class="chip rk-tab" data-rktab="pred">${lang === 'en' ? '3 · Predictor' : '3 · 成績預測'}</button><button type="button" class="chip rk-tab" data-rktab="hyrox">4 · HYROX</button><button type="button" class="chip rk-tab" data-rktab="boards">${lang === 'en' ? '5 · Leaderboards' : '5 · 榜單'}</button></div>
-    ` + '<div class="rkpane" data-rkpane="calc">' + shell.calcPanel(lang) + '</div>'
-    + '<div class="rkpane" data-rkpane="qual" style="display:none">' + shell.qualPanel(lang) + '</div>'
-    + '<div class="rkpane" data-rkpane="pred" style="display:none">' + shell.predPanel(lang) + '</div>'
+    <div class="chips rk-index" style="margin-top:0;margin-bottom:14px"><button type="button" class="chip rk-tab on" data-rktab="pred">${lang === 'en' ? '1 · Predictor' : '1 · 成績預測'}</button><button type="button" class="chip rk-tab" data-rktab="hyrox">2 · HYROX</button><button type="button" class="chip rk-tab" data-rktab="calc">${lang === 'en' ? '3 · Gap check (Top 100 · SCHKM)' : '3 · 差多少（百傑・渣馬）'}</button><button type="button" class="chip rk-tab" data-rktab="qual">${lang === 'en' ? '4 · Overseas qualifying gap' : '4 · 海外大賽達標差距'}</button><button type="button" class="chip rk-tab" data-rktab="boards">${lang === 'en' ? '5 · Leaderboards' : '5 · 榜單'}</button></div>
+    ` + '<div class="rkpane" data-rkpane="pred">' + shell.predPanel(lang) + '</div>'
     + '<div class="rkpane" data-rkpane="hyrox" style="display:none">' + shell.hyroxPanel(lang) + '</div>'
+    + '<div class="rkpane" data-rkpane="calc" style="display:none">' + shell.calcPanel(lang) + '</div>'
+    + '<div class="rkpane" data-rkpane="qual" style="display:none">' + shell.qualPanel(lang) + '</div>'
     + '<div class="rkpane" data-rkpane="boards" style="display:none">' + `
     <div class="chips" id="rk-sports" style="margin-top:0"></div>
     <div id="rk-body" style="margin-top:14px"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div></div>
@@ -375,7 +376,7 @@ const HUB_TOOLS = `  <section class="sec" id="sec-hub-tools">
         <span class="go">計數機 →</span>
       </a>
     </div>
-    <p class="hub-sublinks">焦點專頁：<a href="/schkm">渣打香港馬拉松 2027 專頁</a>・<a href="/hakone">箱根駅伝 2027 形勢</a>・<a href="/taipei">台北馬拉松 2026 形勢</a>・<a href="/running-class">Sportiverse 跑步訓練班</a></p>
+    <p class="hub-sublinks">焦點專頁：<a href="/schkm">渣打香港馬拉松 2027 專頁</a>・<a href="/hakone">箱根駅伝 2027 形勢</a>・<a href="/taipei">台北馬拉松 2026 形勢</a>・<a href="/running-class">Sportiverse 跑步訓練班</a>・<a href="/column">專欄</a></p>
   </section>
 `;
 const HUB_CD = `  <section class="sec" id="sec-hub-cd">
@@ -459,6 +460,8 @@ function hubRegions(lang) {
 const HUB_REGIONS = hubRegions('zh');
 const CAL_SEC = `  <section class="sec" id="sec-calendar">
     <div class="sec-head"><h2>賽事日曆</h2><span class="line"></span></div>
+    <p class="sec-sub">本頁只看比賽日：每場賽事在哪一天舉行，一目了然。</p>
+    <p class="p-note" style="margin-top:6px">想查開報、抽籤與報名截止日期？請看<a href="/deadlines" style="color:var(--accent);font-weight:700">截止倒數</a>。</p>
     <div class="chips" id="cal-sports" style="margin-top:2px"></div>
     <p style="font-size:13.5px;color:var(--dim);margin-top:10px" id="cal-invite"></p>
     <div class="cal-head"><h3 id="cal-title"></h3><div class="cal-nav"><button type="button" class="btn btn-line" id="cal-prev">‹ 上月</button><button type="button" class="btn btn-line" id="cal-next">下月 ›</button></div></div>
@@ -473,6 +476,12 @@ const SEC_PBGAP = `  <section class="sec" id="sec-pbgap">
     <div class="sec-head"><h2>你差多少</h2><span class="line"></span></div>
     <p class="sec-sub">用你記錄的 PB，對照百傑門檻與渣馬挑戰組達標線。</p>
     <div class="mine-panel" id="pbgap-body"></div>
+  </section>`;
+
+const SEC_MY_ACCOUNT = `  <section class="sec" id="sec-my-account">
+    <div class="sec-head"><h2>帳戶</h2><span class="line"></span></div>
+    <p class="sec-sub">登入、個人檔案與跨裝置同步，統一在帳戶頁管理。</p>
+    <div><a class="btn btn-line" href="/account" style="text-decoration:none">前往帳戶頁 →</a></div>
   </section>`;
 
 // ---------- Phase 1 English: display-string substitutions over the
@@ -614,8 +623,10 @@ const PAGES_EN_SUBS = [
   ["<h2>開報週表</h2>", "<h2>Entry openings</h2>"],
   ["即將開報的賽事，按開報日期排列。只列已核實開報日期的賽事；未公布開報日期的賽事不在此列，可到", "Races opening soon, sorted by opening date. Only races with a verified opening date are listed; races without an announced opening date are not shown — see "],
   [">賽事頁</a>查看全部賽事，或看", ">the race list</a> for every race, or the "],
+  ["想查比賽日？請看", "Looking for race days? See the "],
+  ["想查開報、抽籤與報名截止日期？請看", "Looking for opening, ballot and entry-deadline dates? See the "],
   ["</a>。", "</a>."],
-  ["只列已核實的報名關鍵日期，最緊急排前面。", "Verified entry dates only — most urgent first."],
+  ["本頁只看報名：開報、抽籤與報名截止日期，只列已核實的，最緊急排前面。", "Entry only: opening, ballot and entry-deadline dates — verified dates only, most urgent first."],
   ["未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期，確實時間以官方公布為準。", "Unopened races count to their opening day, ballots to the ballot close, open races to their entry deadline. Dates are the organiser's local date; exact times as officially announced."],
   ["訂閱截止日曆（全部賽事）</a>", "Subscribe to the deadline calendar (all races)</a>"],
   ["下載 .ics 加入行事曆，每場截止前約一星期及前一日提醒；登記時如已不足一星期，會盡快補寄較早的一封。", "Add the .ics file to your calendar — every deadline gets a reminder about a week before and 1 day before; sign up inside the last week and the earlier reminder follows as soon as possible."],
@@ -742,6 +753,7 @@ const PAGES_EN_SUBS = [
   ["計數機 →", "Calculator →"],
   ["焦點專頁：<a href=\"/schkm\">", "Featured pages: <a href=\"/schkm\">"],
   ["<a href=\"/running-class\">Sportiverse 跑步訓練班</a>", "<a href=\"/running-class\">Sportiverse running class</a>"],
+  ["・<a href=\"/column\">專欄</a>", "・<a href=\"/column\">Column</a>"],
   [">全部 →</a>", ">All →</a>"],
   ["<h2>即將截止</h2>", "<h2>Closing soon</h2>"],
   ["<h2>按類型</h2>", "<h2>By type</h2>"],
@@ -760,6 +772,7 @@ const PAGES_EN_SUBS = [
   ["<span class=\"tt\">手球</span><span class=\"ts\">聯賽・公開賽</span>", "<span class=\"tt\">Handball</span><span class=\"ts\">Leagues · Opens</span>"],
   // calendar
   ["<h2>賽事日曆</h2>", "<h2>Race calendar</h2>"],
+  ["本頁只看比賽日：每場賽事在哪一天舉行，一目了然。", "Race days only: the day each race is held, at a glance."],
   [">‹ 上月</button>", ">‹ Prev</button>"],
   [">下月 ›</button>", ">Next ›</button>"],
   ["<span class=\"cal-mk\">實心＝已報名</span>", "<span class=\"cal-mk\">Filled = entered</span>"],
@@ -770,6 +783,9 @@ const PAGES_EN_SUBS = [
   ["你的賽事日曆 →", "Your race calendar →"],
   ["<h2>你差多少</h2>", "<h2>Your gap</h2>"],
   ["用你記錄的 PB，對照百傑門檻與渣馬挑戰組達標線。", "Your saved PB against the Top 100 thresholds and the SCHKM Challenge Group standards."],
+  ["<h2>帳戶</h2>", "<h2>Account</h2>"],
+  ["登入、個人檔案與跨裝置同步，統一在帳戶頁管理。", "Sign-in, your profile and cross-device sync are all managed on the account page."],
+  [">前往帳戶頁 →</a>", ">Go to the account page →</a>"],
   // repairs / functional links
   ["不用開戶口、不用留電郵。", "No account, no email needed. "],
   ["href=\"/races?q=接力\"", "href=\"/races?q=relay\""],
@@ -823,7 +839,7 @@ function build(name, lang) {
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });
   else if (name === 'deadlines') out = shell.page({ title: TITLES.deadlines[lang === 'en' ? 1 : 0], page: 'deadlines', active: 'deadlines', lang: lang, body: T(SEC_COUNTDOWN + SEC_OPENINGS, lang) });
   else if (name === 'rankings') out = shell.page({ title: TITLES.rankings[lang === 'en' ? 1 : 0], page: 'rankings', active: 'rankings', lang: lang, body: T(secRankings(lang), lang) });
-  else if (name === 'my') out = shell.page({ title: TITLES.my[lang === 'en' ? 1 : 0], page: 'my', active: 'my', lang: lang, body: T(SEC_MINE + SEC_PBGAP, lang) });
+  else if (name === 'my') out = shell.page({ title: TITLES.my[lang === 'en' ? 1 : 0], page: 'my', active: 'my', lang: lang, body: T(SEC_MINE + SEC_PBGAP + SEC_MY_ACCOUNT, lang) });
   else if (name === 'calendar') out = shell.page({ title: TITLES.calendar[lang === 'en' ? 1 : 0], page: 'calendar', active: 'calendar', lang: lang, body: T(CAL_SEC, lang) });
   else if (name === 'openings') out = shell.page({ title: TITLES.openings[lang === 'en' ? 1 : 0], page: 'openings', active: 'openings', lang: lang, body: T(SEC_OPENINGS, lang) });
   else return '';
