@@ -935,6 +935,21 @@ function isCurated(r) {
   if (entryPhase(r) === 'closed' || raceFinished(r)) return false;
   return true;
 }
+/* Wave 20 (Lau, 18 Dec): a race with a live package may join the
+   精選 set — on the SAME 5/5 completeness gate as every other
+   featured race, plus the featured set's standing actionability bar
+   (dated, not finished, general entry not closed). The gate is NOT
+   relaxed for package races: Sapporo (2/5, edition unannounced)
+   stays out however live its package is, and a package race whose
+   general entry has closed (Sydney) appears in the package column
+   only. Package admits lead the set via pkgFirst, as before. */
+function isPkgFeatured(r) {
+  if (!hasLivePackage(r) || !isComplete(r)) return false;
+  if (!r.startDate || raceFinished(r)) return false;
+  if (entryPhase(r) === 'closed') return false;
+  return true;
+}
+function isFeatured(r) { return isCurated(r) || isPkgFeatured(r); }
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function fmtAnswer(t) {
@@ -1029,6 +1044,15 @@ function entryMethodKind(r) {
   return 'other';
 }
 function raceStatus(r) { return (r.entryStatus === 'open' || r.entryStatus === 'closed' || r.entryStatus === 'partial') ? r.entryStatus : 'tbc'; }
+/* Wave 20 (item 4): a stored partialNote renders not only on partial
+   races. When a race's status is carried as open with the note still
+   on file — Sendai: entryStatus reverted to open while the note
+   海外報名開放（國內額滿） is retained — the note must stay visible
+   on the card and in the entry-routes note. The wave-11 partial
+   races take the first branch exactly as before. */
+function partialNoteShown(r) {
+  return entryPhase(r) === 'partial' || r.entryStatus === 'open' || (!r.entryStatus && !!r.partialNote);
+}
 /* Multi-round entry windows: some races open in rounds with gaps
    between them (earlier rounds closed, the next round a short future
    window). entryWindowOpen/entryWindowClose carry that next window as
@@ -1704,7 +1728,7 @@ function cardSlim(r) {
   return '<div class="card slim" id="card-' + key + '">' + db + '<div class="card-main">'
     + '<h3><a href="/race/' + key + '">' + esc(dispName(r)) + '</a></h3>'
     + '<div class="badges">' + badges + '</div>'
-    + ((entryPhase(r) === 'partial' && (r.partialNote || r.partialNoteEn)) ? '<div class="meta" style="margin-top:2px">' + esc(EN ? (r.partialNoteEn || r.partialNote) : r.partialNote) + '</div>' : '')
+    + ((partialNoteShown(r) && (r.partialNote || r.partialNoteEn)) ? '<div class="meta" style="margin-top:2px">' + esc(EN ? (r.partialNoteEn || r.partialNote) : r.partialNote) + '</div>' : '')
     + routeTagsHtml(r)
     + '<div class="s-facts">'
     + (fact0 ? '<span class="s-fact">' + esc(fact0) + '</span>' : '')
@@ -1945,10 +1969,9 @@ function curatedBalance(list) {
 }
 /* Package priority inside the curated list (18 Dec): races with a
    live package lead, the existing order preserved inside each group.
-   No Hong Kong race carries a package today and isCurated is a
-   Hong Kong set, so this is structural for now — the same rule bites
-   immediately on the home overseas module and the match/chat order,
-   where package races actually live. */
+   Since wave 20 the curated set admits gate-passing package races
+   (isPkgFeatured), so this rule bites here too, not only on the home
+   overseas module and the match/chat order. */
 function pkgFirst(list) {
   var lead = [], rest = [];
   list.forEach(function (r) { (hasLivePackage(r) ? lead : rest).push(r); });
@@ -1965,7 +1988,7 @@ function nameHitQ(r, q) {
 }
 function filtered() {
   var list = RACES.filter(function (r) { return matchRace(r, F); });
-  if (MODE === 'curated' && !filtersActive()) return pkgFirst(curatedBalance(sortRaces(list.filter(isCurated))));
+  if (MODE === 'curated' && !filtersActive()) return pkgFirst(curatedBalance(sortRaces(list.filter(isFeatured))));
   // Wave 14 local priority: on a .hk service, when a search matches
   // races by NAME, a Hong Kong race outranks overseas namesakes —
   // 「渣打馬拉松」 matched both the Hong Kong and Taipei Standard
@@ -2034,7 +2057,7 @@ function sortRaces(list) {
    same actionability order as the deadline sort, so closed races never
    headline the picks. */
 function curatedList() {
-  return pkgFirst(curatedBalance(RACES.filter(isCurated).sort(function (a, b) {
+  return pkgFirst(curatedBalance(RACES.filter(isFeatured).sort(function (a, b) {
     var f = (raceFinished(a) ? 1 : 0) - (raceFinished(b) ? 1 : 0); if (f) return f;
     // Wave 8 (F): true deadline order — the same dlGroup/dlSortKey
     // order the /races 最快截止 sort promises. The old road-first tier
@@ -2808,7 +2831,7 @@ function entryRoutesOf(r) {
     // open time here too — the routes section must not keep quoting
     // only the marathon segment's 12:00.
     else if (openSegmentsOf(r) && mr.openDate) mr.windowText = fmtMDW(mr.openDate) + openSegmentsTxt(r);
-    if (entryPhase(r) === 'partial' && (r.partialNote || r.partialNoteEn)) { mr.noteZh = r.partialNote; mr.noteEn = r.partialNoteEn; }
+    if (partialNoteShown(r) && (r.partialNote || r.partialNoteEn)) { mr.noteZh = r.partialNote; mr.noteEn = r.partialNoteEn; }
     routes.push(mr);
   }
   var pkg = r.travelPackage || null;
@@ -2992,7 +3015,7 @@ function bindCardButtons() {
     var cur = listState(k3);
     if (cur && cur.st === 'want') setListState(k3, null);
     else { setListState(k3, 'want'); track('list_add', k3); }
-    renderMine(); render(false); renderHubPreview(); renderHubBeginner(); renderRaceDetail();
+    renderMine(); render(false); renderHubPreview(); renderHubPkg(); renderHubBeginner(); renderRaceDetail();
   };
   var eb = document.querySelectorAll('[data-entered]');
   for (var e2 = 0; e2 < eb.length; e2++) eb[e2].onclick = function () {
@@ -3000,7 +3023,7 @@ function bindCardButtons() {
     var cur2 = listState(k4);
     if (cur2 && cur2.st === 'entered') setListState(k4, null);
     else { setListState(k4, 'entered'); track('entered_mark', k4); }
-    renderMine(); render(false); renderHubPreview(); renderHubBeginner(); renderRaceDetail();
+    renderMine(); render(false); renderHubPreview(); renderHubPkg(); renderHubBeginner(); renderRaceDetail();
   };
   var shb = document.querySelectorAll('[data-share]');
   for (var h2 = 0; h2 < shb.length; h2++) shb[h2].onclick = function () { shareRace(this.getAttribute('data-share')); };
@@ -4195,6 +4218,41 @@ function renderHubPreview() {
   excl = excl.concat(hubCdKeys(excl));
   var list = curatedList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 6);
   el.innerHTML = list.length ? list.map(cardSlim).join('') : '<p style="color:var(--dim);font-size:13.5px">暫時未有精選賽事，去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部。</p>';
+  bindCardButtons();
+}
+
+/* Package column (wave 20, Lau 18 Dec): every race with a live
+   package, in its own home section between the overseas module and
+   the closing strip. Unlike the discovery modules around it, this
+   column does NOT dedupe against them — its contract is the full
+   live-package shelf, and dedupe would silently drop a race already
+   shown above (Gold Coast sits in the overseas module). Order:
+   actionable phases first by next key date, then upcoming, closed,
+   and unannounced last. Cards render each race's stored status
+   as-is — an unannounced edition (Sapporo) shows 官方未公布 here;
+   the column is a package listing, not a quality claim. */
+function pkgColumnList() {
+  function tier(r) {
+    var p = entryPhase(r);
+    if (p === 'open' || p === 'ballot-open' || p === 'partial') return 0;
+    if (p === 'upcoming') return 1;
+    if (p === 'closed') return 2;
+    return 3;
+  }
+  return RACES.filter(function (r) { return hasLivePackage(r); }).sort(function (a, b) {
+    var t = tier(a) - tier(b);
+    if (t) return t;
+    return String(nextKeyDate(a)).localeCompare(String(nextKeyDate(b)));
+  });
+}
+function renderHubPkg() {
+  var el = document.getElementById('hub-pkg-grid');
+  if (!el) return;
+  var list = pkgColumnList();
+  var sec = document.getElementById('sec-hub-pkg');
+  if (!list.length) { if (sec) sec.style.display = 'none'; return; }
+  if (sec) sec.style.display = '';
+  el.innerHTML = list.map(cardSlim).join('');
   bindCardButtons();
 }
 
@@ -6741,6 +6799,7 @@ function init(data) {
   renderCountdown();
   renderOpenings();
   renderKeyRaces();
+  renderHubPkg();
   var fgo = document.getElementById('finder-go');
   if (fgo) fgo.addEventListener('click', function () {
     var fm = document.getElementById('finder-month'), fg = document.getElementById('finder-region'), fd = document.getElementById('finder-dist');

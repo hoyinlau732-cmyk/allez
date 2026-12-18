@@ -390,6 +390,16 @@ const HUB_KEY = `  <section class="sec" id="sec-hub-key">
     <div class="cd-list" id="hub-key-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>
 `;
+// 有套票的賽事 (wave 20, Lau 18 Dec): the full live-package shelf as
+// its own home section, between the overseas module and the closing
+// strip. Filled client-side by renderHubPkg in shell.js from the same
+// hasPkg signal the badges use — sold-out packages never appear.
+const HUB_PKG = `  <section class="sec" id="sec-hub-pkg">
+    <div class="sec-head"><h2>有套票的賽事</h2><span class="line"></span><a class="btn btn-line" href="/packages" style="text-decoration:none">全部套票 →</a></div>
+    <p class="sec-sub">參賽名額＋酒店套票，由持牌旅行社 Holication 提供；供應與條款以套票頁為準。</p>
+    <div class="grid" id="hub-pkg-grid"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
+  </section>
+`;
 // Finder option lists are built from the data itself: months and
 // destinations that overseas races actually run in.
 let FIND_MONTHS = '', FIND_REGIONS = '', FIND_MONTHS_EN = '', FIND_REGIONS_EN = '';
@@ -736,6 +746,9 @@ const PAGES_EN_SUBS = [
   ["<span class=\"t\">海外賽事套票</span>", "<span class=\"t\">Overseas race packages</span>"],
   ["參賽名額＋酒店 — 由持牌旅行社 Holication 提供，悉尼、黃金海岸、大邱、名古屋等賽事。", "Race entry + hotel — provided by Holication, a licensed travel agency. Sydney, Gold Coast, Daegu, Nagoya and more."],
   ["參賽名額＋酒店 — 悉尼、大邱、名古屋等海外賽事。", "Race entry + hotel — Sydney, Daegu, Nagoya and more."],
+  // wave 20: this full-anchor pair must precede the 套票 → substring
+  // pair below, or the anchor renders as 全部Packages.
+  [">全部套票 →</a>", ">All packages →</a>"],
   ["套票 →", "Packages →"],
   ["<span class=\"t\">Sportiverse 跑步訓練班</span>", "<span class=\"t\">Sportiverse running class</span>"],
   ["style=\"vertical-align:2px\">合作</span>", "style=\"vertical-align:2px\">Partner</span>"],
@@ -744,6 +757,8 @@ const PAGES_EN_SUBS = [
   ["<h2>今季香港精選</h2>", "<h2>Hong Kong picks this season</h2>"],
   // home overhaul blocks (2026-12-18)
   ["<h2>精選賽事</h2>", "<h2>Featured races</h2>"],
+  ["<h2>有套票的賽事</h2>", "<h2>Races with travel packages</h2>"],
+  ["參賽名額＋酒店套票，由持牌旅行社 Holication 提供；供應與條款以套票頁為準。", "Entry + hotel packages from licensed travel agency Holication; availability and terms as shown on the packages page."],
   ["<h2>新手入門</h2>", "<h2>New to racing</h2>"],
   [">新手指南 →</a>", ">Beginner guide →</a>"],
   ["<h2>旅程與工具</h2>", "<h2>Travel & tools</h2>"],
@@ -833,7 +848,7 @@ function build(name, lang) {
   // search + /races filters cover it), the 焦點專頁 card stack (its
   // links survive in the tools block), 按類型 tiles and 按地區 chips
   // (both duplicate the /races filters).
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + HUB_KEY + HUB_CD + HUB_MATCH + HUB_RACES + HUB_FIRST + HUB_TOOLS + HUB_TOP100, lang) });
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + HUB_KEY + HUB_PKG + HUB_CD + HUB_MATCH + HUB_RACES + HUB_FIRST + HUB_TOOLS + HUB_TOP100, lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });
