@@ -65,6 +65,10 @@ ${SHELL.sitebar('', lang)}
     <p class="sec-sub">資料更正會記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 阿姆斯特丹馬拉松：開報時間按組別分段顯示</div>
+        <div class="meta" style="white-space:normal">阿姆斯特丹馬拉松 2027 年一般報名於 12 月 19 日按組別分段開始：半程馬拉松上午 10 時、全程馬拉松中午 12 時、7.5 公里及其他組別下午 2 時（均為中歐時間）。本站早前只列出全程馬拉松的中午 12 時，半程馬拉松參加者或會遲到兩小時，現已按組別逐段列明開報時間，並補上 Le Champion 會員預售（至 12 月 18 日晚上 11 時 59 分，中歐時間）的報名途徑。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 18 日 — 海軍陸戰隊馬拉松、Laguna Phuket 三鐵及札幌馬拉松：覆核更正</div>
         <div class="meta" style="white-space:normal">海軍陸戰隊馬拉松早前寫公眾報名於 2027 年 4 月 3 日開始，按主辦單位官方網站現頁，公眾報名為 2027 年 4 月 5 日上午 10 時（美東時間），現已更正，並補上主辦單位 2027 年報名計劃的費用（早鳥 US$250／標準 US$265／軍人 US$245）；組別早前列有 50K 及 10K，官方 2027 年賽事名單未有此兩項，現已更正；官方連結改為主辦單位現行官方網站的賽事頁。Laguna Phuket 三鐵的官方連結由接力組分頁改為官方首頁，並按官方公布更正為現已接受報名。札幌馬拉松方面，官方網站至今仍只有 2026 年第 51 屆資料，2027 年日期未有官方公布；本站早前列出的 2027 年 10 月 3 日只見於旅行套票平台，未達官方核實標準，現已撤下，改為標明官方未公布。</div></div>
       </div></div>

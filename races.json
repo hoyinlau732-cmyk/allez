@@ -20709,7 +20709,7 @@
    "certUrl": null,
    "tbcKind": "upcoming",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-17",
+   "lastVerified": "2026-12-18",
    "keyRace": true,
    "feeNoteEn": "Marathon €150 (race top included)",
    "guideStepsEn": [
@@ -20735,7 +20735,51 @@
    "venueKo": "출발·결승: 올림픽 스타디움",
    "feeNoteKo": "풀코스 €150 (대회 티셔츠 포함)",
    "eventsNoteKo": "풀코스 마라톤, 하프 마라톤, 7.5K, 어린이 런; 대회 주말은 10월 30~31일",
-   "entryMethodKo": "일반 접수는 2026년 12월 19일 (토요일)에 단계적으로 열립니다 (중앙유럽 시간): 하프 10:00, 풀코스 12:00, 7.5K와 어린이 런 14:00. 공식 웹사이트에서 접수하며 선착순이고 추첨은 없으며 정원 마감 시 종료됩니다. 주최 기관 Le Champion 회원은 12월 14일부터 18일까지 우선 접수할 수 있으며 정원이 제한적입니다."
+   "entryMethodKo": "일반 접수는 2026년 12월 19일 (토요일)에 단계적으로 열립니다 (중앙유럽 시간): 하프 10:00, 풀코스 12:00, 7.5K와 어린이 런 14:00. 공식 웹사이트에서 접수하며 선착순이고 추첨은 없으며 정원 마감 시 종료됩니다. 주최 기관 Le Champion 회원은 12월 14일부터 18일까지 우선 접수할 수 있으며 정원이 제한적입니다.",
+   "openSegments": [
+    {
+     "labelZh": "半程馬拉松",
+     "labelEn": "Half marathon",
+     "time": "10:00",
+     "tz": "中歐時間",
+     "tzEn": "Central European Time",
+     "timeHkt": "17:00"
+    },
+    {
+     "labelZh": "馬拉松",
+     "labelEn": "Marathon",
+     "time": "12:00",
+     "tz": "中歐時間",
+     "tzEn": "Central European Time",
+     "timeHkt": "19:00"
+    },
+    {
+     "labelZh": "7.5 公里及其他組別",
+     "labelEn": "7.5K and other categories",
+     "time": "14:00",
+     "tz": "中歐時間",
+     "tzEn": "Central European Time",
+     "timeHkt": "21:00"
+    }
+   ],
+   "entryRoutes": [
+    {
+     "type": "member",
+     "nameZh": "Le Champion 會員預售",
+     "nameEn": "Le Champion member pre-sale",
+     "noteZh": "Le Champion 會員可於一般報名開始前優先報名。",
+     "noteEn": "Le Champion members can enter ahead of the general opening.",
+     "openDate": "2026-12-14",
+     "closeDate": "2026-12-18",
+     "closeTime": "23:59",
+     "closeTz": "中歐時間",
+     "closeTzEn": "Central European Time",
+     "closeTimeHkt": "06:59",
+     "url": "https://www.tcsamsterdammarathon.eu",
+     "status": null,
+     "soldOut": false
+    }
+   ]
   },
   {
    "sourceKey": "frankfurt-marathon-2027",

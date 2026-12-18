@@ -106,7 +106,7 @@ const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 // post-race URLs…) stay out of the slim payload; the full card on the
 // detail page / SCHKM hub fetches its one race from /api/race/<key>.
 // races.json itself is never modified here — only what is served.
-const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'nameJa', 'organiserJa', 'venueJa', 'feeNoteJa', 'entryMethodJa', 'eventsNoteJa', 'qualifyNoteJa', 'nameKo', 'organiserKo', 'venueKo', 'feeNoteKo', 'entryMethodKo', 'eventsNoteKo', 'qualifyNoteKo', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'deadlineTimeHkt', 'openTime', 'openTz', 'openTzEn', 'openTimeHkt', 'ballotOpenTime', 'ballotOpenTz', 'ballotOpenTzEn', 'ballotOpenTimeHkt', 'ballotCloseTime', 'ballotCloseTz', 'ballotCloseTzEn', 'ballotCloseTimeHkt', 'ballotResultTime', 'ballotResultTz', 'ballotResultTzEn', 'ballotResultTimeHkt', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn', 'aliases', 'partialNote', 'partialNoteEn', 'deadlineLabelZh', 'deadlineLabelEn', 'entryRoutes'];
+const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'nameJa', 'organiserJa', 'venueJa', 'feeNoteJa', 'entryMethodJa', 'eventsNoteJa', 'qualifyNoteJa', 'nameKo', 'organiserKo', 'venueKo', 'feeNoteKo', 'entryMethodKo', 'eventsNoteKo', 'qualifyNoteKo', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'deadlineTimeHkt', 'openTime', 'openTz', 'openTzEn', 'openTimeHkt', 'ballotOpenTime', 'ballotOpenTz', 'ballotOpenTzEn', 'ballotOpenTimeHkt', 'ballotCloseTime', 'ballotCloseTz', 'ballotCloseTzEn', 'ballotCloseTimeHkt', 'ballotResultTime', 'ballotResultTz', 'ballotResultTzEn', 'ballotResultTimeHkt', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn', 'aliases', 'partialNote', 'partialNoteEn', 'deadlineLabelZh', 'deadlineLabelEn', 'entryRoutes', 'openSegments'];
 function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; o.hasPkg = hasLivePackageSrv(r); return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
 const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
@@ -2332,7 +2332,19 @@ function fxEstimate(r) {
       if (/^[0-9]{1,3}([.][0-9]{3})+$/.test(raw)) raw = raw.split('.').join('');
       else if (raw.indexOf(',') >= 0 && raw.indexOf('.') >= 0) raw = raw.split('.').join('').split(',').join('.');
       const amt = parseFloat(raw.split(',').join(''));
-      if (amt > 0 && FX_SRV[code]) found.push({ code, amt, idx: mm.index });
+      if (!(amt > 0) || !FX_SRV[code]) continue;
+      // Wave 18: mirror of the client fxLine/feeHkd genuine-amount
+      // rule — non-entry amounts (deposit, discount, add-on, card
+      // pre-authorisation, admin/service fee, charity minimum) are
+      // skipped, so the first converted figure is the entry fee.
+      const before = f.slice(Math.max(0, mm.index - 12), mm.index);
+      const after = f.slice(mm.index + mm[0].length, mm.index + mm[0].length + 14);
+      if (/減|按金|訂金|另加|另購|加購|預授權|deposit|discount|pre-author/i.test(before)) continue;
+      if (/籌款/.test(f.slice(Math.max(0, mm.index - 24), mm.index))) continue;
+      if (/[+＋][ ]?$/.test(before)) continue;
+      if (/^[ ]?[（(、，；]?[ ]?(按金|訂金|行政費|服務費|手續費|平台費|預授權|service fee|admin fee|pre-author)/i.test(after)) continue;
+      if (/^[ ]off([ ]|,|$)/i.test(after)) continue;
+      found.push({ code, amt, idx: mm.index });
     }
   }
   grab(/US[$][ ]?([0-9,]+(?:[.][0-9]+)?)/g, 'USD'); grab(/(?:^|[^A-Za-z])USD[ ]?([0-9,]+)/g, 'USD');
@@ -2409,7 +2421,8 @@ const GROUND_RULES = '你是 ALLEZ 的助手，協助回答訪客關於比賽與
   + '（3）用繁體中文（廣東話書面語）回答，簡潔清楚；'
   + '（4）如果資料中沒有符合條件的賽事，老實說沒有，不要勉強推介。'
   + '（5）資料如有「費用（港幣估算）」，回答費用時要一併引用，不可說沒有港幣換算；報名狀態只可照資料的說法，不可用英文代碼或者其他字眼。'
-  + '（6）資料中的「系統核對」行只是給你的內部判定依據，回答時絕對不可引用、複述或提及「系統核對」四字，也不可重複同一句說話，不可中途道歉重答 — 一次過寫完最終答案。';
+  + '（6）資料中的「系統核對」行只是給你的內部判定依據，回答時絕對不可引用、複述或提及「系統核對」四字，也不可重複同一句說話，不可中途道歉重答 — 一次過寫完最終答案。'
+  + '（7）資料如標明某場賽事有「報名條件（必填）」（例如須持註冊運動員編號），該條件是硬性規定：回答時必須原樣講明，不可淡化、不可改寫成「建議」或「最好有」，更不可在同一答案內先說毋須、後說必須，或暗示未符合條件也可報名；只能說明先完成註冊、或向主辦單位查詢。';
 
 // English-mode visitors (body.lang === 'en', set by the client from the
 // page language): rule (3) is overridden — answer in English. All other
@@ -2546,6 +2559,7 @@ function openRacesDigest() {
     return '- ' + (r.nameZh || r.nameEn) + '（' + (REGION_ZH[r.region] || r.region) + (r.eventsNote ? '；' + String(r.eventsNote).slice(0, 60) : '') + '）'
       + '；系統核對：報名狀態＝' + statusLabelForAi(r)
       + (fee !== null ? '；費用（港幣）＝約 HK$' + fee : '；費用（港幣）＝未有提供')
+      + (associationGateSrv(r) ? '；報名條件（必填）＝須持相關屬會／機構的註冊運動員編號方可報名，未註冊者不能報名' : '')
       + (peNote ? '；' + peNote : '')
       + ((r.entryDeadline || (entryPhaseSrv(r) !== 'partial' && r.ballotCloseDate)) ? '；截止＝' + (r.entryDeadline || r.ballotCloseDate) : '')
       + (entryPhaseSrv(r) === 'partial' && r.entryMethod ? '；報名方法＝' + String(r.entryMethod).slice(0, 200) : '');
@@ -2568,7 +2582,11 @@ async function handleChat(body) {
   // first — the model may not deny an open, in-budget race exists when
   // its own context marks that race 可推介.
   const budgetNum = budgetNumOf(q);
-  const verdictOf = r => matchVerdict(r, { budgetNum, age: 0, gender: '', level: '', profileText: q, requireComplete: true });
+  // Wave 18: profileText is '' on purpose — a chat question is NOT
+  // evidence of membership. Passing q let any question containing
+  // 註冊 lift the association gate, so the model first said no
+  // registration was needed, then quoted the mandatory number.
+  const verdictOf = r => matchVerdict(r, { budgetNum, age: 0, gender: '', level: '', profileText: '', requireComplete: true });
   // Package priority (18 Dec): inside the recommendable group, a race
   // with a live package leads. The package key only ever compares two
   // recommendable races, so it can never promote a 未推介 race — not
@@ -2656,10 +2674,21 @@ function feeHkdOf(r) {
   for (const x of f.matchAll(/HK\$\s?([0-9,]+(?:\.[0-9]+)?)/g)) {
     const n = Number(x[1].replace(/,/g, ''));
     if (!(n > 0)) continue;
-    (inEb(x.index) ? eb : hk).push(n);
+    // Wave 18: same genuine-amount rule as the client — skip
+    // discount/deposit/add-on/pre-authorisation amounts, then take
+    // the FIRST genuine amount in text order, not the minimum (the
+    // minimum priced a HK$50 member discount as a race's fee).
+    const before = f.slice(Math.max(0, x.index - 12), x.index);
+    const after = f.slice(x.index + x[0].length, x.index + x[0].length + 14);
+    if (/減|按金|訂金|另加|另購|加購|預授權|deposit|discount|pre-author/i.test(before)) continue;
+    if (/籌款/.test(f.slice(Math.max(0, x.index - 24), x.index))) continue;
+    if (/[+＋][ ]?$/.test(before)) continue;
+    if (/^[ ]?[（(、，；]?[ ]?(按金|訂金|行政費|服務費|手續費|平台費|預授權|service fee|admin fee|pre-author)/i.test(after)) continue;
+    if (/^[ ]off([ ]|,|$)/i.test(after)) continue;
+    (inEb(x.index) ? eb : hk).push({ i: x.index, n });
   }
-  if (hk.length) return Math.min(...hk);
-  if (eb.length) return Math.min(...eb);
+  if (hk.length) { hk.sort((a, b) => a.i - b.i); return hk[0].n; }
+  if (eb.length) { eb.sort((a, b) => a.i - b.i); return eb[0].n; }
   const fx = fxEstimate(r);
   const m = fx.match(/HK\$([0-9,]+)/);
   return m ? Number(m[1].replace(/,/g, '')) : null;
@@ -2749,6 +2778,17 @@ function associationGateSrv(r) {
   if (q && !/精英|組別\s*[0-9]|elite|categor/i.test(q) && /(?:必須|須|需|只接受|只限)[^。；]{0,24}註冊|註冊(?:運動員|選手|會員)(?:方可|才可|始)/.test(q)) return true;
   return false;
 }
+// Wave 18: the ONLY way a registration gate lifts is an AFFIRMATIVE
+// statement of membership in the profile text ("我是田總註冊會員"、
+// "已有註冊編號"). Merely mentioning 註冊/會員 — e.g. a chat question
+// like "冇註冊編號報唔報得" — must NOT lift it. Wave 17 passed the
+// visitor's chat question itself as profileText, so any question
+// containing 註冊 satisfied the gate and the assistant then
+// contradicted its own opening sentence.
+function profileConfirmsRegistration(profileText) {
+  const t = String(profileText || '');
+  return /(我係|我是|本人係|本人是|已有|我有|持有|i am|i have|already (a |an )?(registered|member)|registered member)/i.test(t) && /註冊|會員|編號|HKAAA|田總|member|registered/i.test(t);
+}
 function phaseRankSrv(r) {
   const p = entryPhaseSrv(r);
   if (p === 'open' || p === 'ballot-open') return 0;
@@ -2783,7 +2823,7 @@ function matchVerdict(r, opts) {
   if (opts.budgetNum && fee === null) reasons.push('費用未有提供，未能確認在預算 HK$' + opts.budgetNum + ' 內');
   // Wave 8 (B3): association-registration-gated races are out for a
   // profile that does not indicate it holds that registration.
-  if (associationGateSrv(r) && !/註冊|會員|HKAAA|田總/.test(String(opts.profileText || ''))) reasons.push('參賽者須為註冊運動員（例如田總註冊）方可報名，訪客未有表明已註冊');
+  if (associationGateSrv(r) && !profileConfirmsRegistration(opts.profileText)) reasons.push('參賽者須為註冊運動員（例如田總註冊）方可報名，訪客未有表明已註冊');
   // Wave 8 (H): below-threshold records are never recommendations;
   // the reason names the missing core facts, so a chat answer may
   // still mention the race as not recommended, with the gap stated.
@@ -2815,6 +2855,9 @@ function matchCheckLine(r, budgetNum) {
   const peNote = perEventNoteSrv(r);
   if (peNote) s += '；' + peNote + '（預算比較以每項費用計，報多項的總額按項數倍增，回答時必須講明）';
   if (budgetNum) s += '；相對訪客預算＝' + (fee === null ? '未能判斷' : (fee <= budgetNum ? '預算內' : '超出預算'));
+  // Wave 18: the registration requirement travels with the check line
+  // as a BINDING condition, so no surface can quote the race without it.
+  if (associationGateSrv(r)) s += '；報名條件（必填）＝須持相關屬會／機構的註冊運動員編號方可報名，未註冊者不能報名';
   return s;
 }
 
