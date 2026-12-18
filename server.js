@@ -119,11 +119,14 @@ const RANKINGS_ETAG = etagFor(RANKINGS_JSON);
 const RACE_JSON_BY_KEY = new Map(PUBLIC_RACES.map(r => { const s = JSON.stringify(r); return [r.sourceKey, { json: s, etag: etagFor(s) }]; }));
 
 // --- lightweight usage counters (aggregate counts only; no IPs or user
-// agents are read or stored). Persisted to stats.json in the store dir
+// agents are read or stored). The AI-referral counter below matches the
+// Referer hostname against a fixed list of AI assistants in memory
+// only — the referrer itself is never stored, just the per-source
+// aggregate count. Persisted to stats.json in the store dir
 // (DATA_DIR when set — see above — so counters survive redeploys).
 const STATS_FILE = storeFile('stats.json');
 const TRACK_EVENTS = ['view_rankings', 'use_match', 'use_filters', 'view_compact_toggle', 'profile_started', 'profile_completed', 'post_comment', 'view_partners', 'click_package', 'door_first', 'door_regular', 'door_elite', 'door_overseas', 'list_add', 'entered_mark', 'ical_export', 'outbound_entry', 'share_click', 'share_whatsapp', 'share_card', 'reminder_prompt', 'reminder_signup', 'coach_demand', 'share_match', 'ics_subscribe', 'member_register', 'member_login', 'view_running_class', 'submit_running_class', 'calc_to_profile', 'submit_entry', 'calendar_match_click'];
-let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, outbound: {}, days: {} };
+let stats = { startedAt: new Date().toISOString(), pageLoads: 0, endpoints: {}, events: {}, outbound: {}, aiReferrals: {}, days: {} };
 try {
   const loaded = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
   if (loaded && typeof loaded === 'object') stats = Object.assign(stats, loaded);
@@ -140,9 +143,14 @@ function saveStats() {
 function bump(bucket, name) {
   try {
     const day = hkToday();
-    if (!stats.days[day]) stats.days[day] = { pageLoads: 0, endpoints: {}, events: {} };
+    if (!stats.days[day]) stats.days[day] = { pageLoads: 0, endpoints: {}, events: {}, aiReferrals: {} };
     const d = stats.days[day];
     if (bucket === 'page') { stats.pageLoads++; d.pageLoads++; }
+    else if (bucket === 'ai') {
+      if (!stats.aiReferrals) stats.aiReferrals = {};
+      if (!d.aiReferrals) d.aiReferrals = {};
+      stats.aiReferrals[name] = (stats.aiReferrals[name] || 0) + 1; d.aiReferrals[name] = (d.aiReferrals[name] || 0) + 1;
+    }
     else if (bucket === 'api') { stats.endpoints[name] = (stats.endpoints[name] || 0) + 1; d.endpoints[name] = (d.endpoints[name] || 0) + 1; }
     else if (bucket === 'event') { stats.events[name] = (stats.events[name] || 0) + 1; d.events[name] = (d.events[name] || 0) + 1; }
     else if (bucket === 'outbound') {
@@ -155,6 +163,34 @@ function bump(bucket, name) {
     statsDirty = true;
     if (!statsTimer) { statsTimer = setTimeout(() => { statsTimer = null; saveStats(); }, 1000); if (statsTimer.unref) statsTimer.unref(); }
   } catch (e) { /* counters must never break a request */ }
+}
+
+// --- AI-assistant referrals (agent-readability layer, 2026-12-19).
+// When a visitor arrives from an AI assistant, that assistant has just
+// cited ALLEZ as its source — the influence metric the AI-era strategy
+// tracks. Explicit hostname list; the matched source name is the only
+// thing counted (aggregate counts, see the stats note above).
+const AI_REFERRER_HOSTS = [
+  ['chatgpt.com', 'chatgpt'], ['chat.openai.com', 'chatgpt'],
+  ['perplexity.ai', 'perplexity'], ['claude.ai', 'claude'],
+  ['gemini.google.com', 'gemini'], ['copilot.microsoft.com', 'copilot'],
+  ['deepseek.com', 'deepseek']
+];
+function aiReferrerOf(req) {
+  try {
+    const ref = String((req.headers && (req.headers.referer || req.headers.referrer)) || '');
+    if (!ref) return null;
+    const host = new URL(ref).hostname.toLowerCase();
+    for (const [h, name] of AI_REFERRER_HOSTS) if (host === h || host.endsWith('.' + h)) return name;
+    return null;
+  } catch (e) { return null; }
+}
+// Every page-load call site goes through here so the AI-referral check
+// runs exactly where a page load is counted — no more, no less.
+function bumpPage(req) {
+  bump('page');
+  const ai = aiReferrerOf(req);
+  if (ai) bump('ai', ai);
 }
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
@@ -2188,6 +2224,42 @@ function sitemapXml() {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + routeUrls.concat(raceUrls).join('\n') + '\n</urlset>\n';
 }
+// Agent-readability layer (2026-12-19): /llms.txt — the llms.txt
+// convention file telling AI assistants what ALLEZ is, where the key
+// pages are, and which machine-readable endpoints exist. Every claim
+// here is one the site itself makes (Beta; data from organisers'
+// official pages, verified); only routes that actually exist are
+// listed. No race counts, no availability promises.
+const LLMS_TXT = `# ALLEZ
+
+> ALLEZ 是一個賽事日曆網站，整理世界各地跑步、田徑及三項鐵人賽事的比賽日期、報名截止時間、報名方法與費用。資料來自各賽事主辦單位的官方頁面，並經核實後刊出；網站目前為 Beta 版，資料持續核實更新中。
+> ALLEZ is a race calendar for running, athletics and triathlon events worldwide: race dates, entry deadlines, how to enter, and entry fees. Information comes from each organiser's official pages and is verified before publication. The site is in Beta; data is verified and updated continuously.
+
+## 主要頁面 Key pages
+
+- [賽事列表 All races](https://allez.hk/races): 全部公開賽事，可按地區、項目、報名狀態篩選。All public races, filterable by region, sport and entry status.
+- [截止倒數 Entry deadlines](https://allez.hk/deadlines): 即將截止的報名與抽籤，按時間排列。Upcoming entry and ballot deadlines, soonest first.
+- [開報週表 Entry openings](https://allez.hk/openings): 即將開放報名的賽事。Races whose entry opens soon.
+- [賽事日曆 Race calendar](https://allez.hk/calendar): 按月份查看比賽日期。Race dates by month.
+- [海外賽事套票 Overseas race packages](https://allez.hk/packages): 連同酒店的海外賽事套票，由持牌旅行社 Holication 提供。Overseas race packages with hotel, provided by licensed travel agency Holication.
+- [達標計數機 Standards calculator](https://allez.hk/rankings): 賽事達標時間與成績預測工具。Qualifying-standard and finish-time tools.
+- [渣打香港馬拉松 Standard Chartered Hong Kong Marathon](https://allez.hk/schkm): 專頁。Event hub page.
+- [箱根驛傳 Hakone Ekiden](https://allez.hk/hakone): 專頁。Event hub page.
+- [台北馬拉松 Taipei Marathon](https://allez.hk/taipei): 專頁。Event hub page.
+- [我們如何核實資料 How we verify data](https://allez.hk/trust): 資料核實方法與更正處理。How race data is verified and corrected.
+- [關於 ALLEZ About](https://allez.hk/about)
+
+## 機器可讀數據 Machine-readable data
+
+- [全部賽事 JSON](https://allez.hk/api/races): 全部公開賽事的完整記錄（JSON）。Full records for all public races.
+- [精簡賽事 JSON](https://allez.hk/api/races/slim): 精簡欄位版本，適合快速清單與篩選。Lightweight field subset for lists and filtering.
+- 單場賽事 JSON Single race: https://allez.hk/api/race/<key> ，例如 https://allez.hk/api/race/valencia-marathon-2027 。One race's full record by its key.
+- [報名截止日曆 Deadlines feed](https://allez.hk/api/deadlines.ics): 報名截止日期的 iCalendar 訂閱。iCalendar subscription of entry deadlines.
+- [網站地圖 Sitemap](https://allez.hk/sitemap.xml): 全部公開頁面與賽事頁連結。All public page and race-page URLs.
+
+每場賽事的詳情頁（https://allez.hk/race/<key>）附有 schema.org SportsEvent 結構化資料（JSON-LD）。Each race detail page also carries schema.org SportsEvent structured data (JSON-LD).
+`;
+
 // English venue lines for the key races whose stored venue is Chinese.
 // Mirrors VENUE_EN in shell.js (the client card's map) — keep the two in
 // step; these are plain venue names already in the verified record.
@@ -2223,6 +2295,42 @@ function raceTitleSrv(r, lang) {
   if (r.feeNote && !feeUnpublishedRace(r)) parts.push(en ? 'Entry fee' : '費用');
   return name + (parts.length ? (en ? ' | ' : '｜') + parts.join('・') : '') + ' — ALLEZ';
 }
+// Agent-readability layer (2026-12-19): schema.org SportsEvent JSON-LD
+// for the race detail page, generated ONLY from fields the record
+// itself carries — a field the record doesn't have is left out, never
+// filled in. eventStatus: the record stores no cancellation or
+// postponement fact anywhere (entryStatus is an ENTRY status, not the
+// event's), so the only claim made is EventScheduled, and only when a
+// startDate is on file. offers rides solely on the structured fee
+// headline (fee migration, 2026-12-19): unannounced / unmigrated fees
+// emit no offers at all.
+function raceJsonLd(r, lang) {
+  const en = lang === 'en';
+  const o = { '@context': 'https://schema.org', '@type': 'SportsEvent' };
+  const name = en ? (r.nameEn || r.nameZh || '') : (r.nameZh || r.nameEn || '');
+  const alt = en ? (r.nameZh || '') : (r.nameEn || '');
+  if (name) o.name = name;
+  if (alt && alt !== name) o.alternateName = alt;
+  const okDate = d => /^\d{4}-\d{2}-\d{2}$/.test(String(d || ''));
+  if (okDate(r.startDate)) {
+    o.startDate = r.startDate;
+    o.eventStatus = 'https://schema.org/EventScheduled';
+    if (okDate(r.endDate) && r.endDate !== r.startDate) o.endDate = r.endDate;
+  }
+  const venueTxt = en ? (VENUE_EN[r.sourceKey] || r.venue || '') : (r.venue || '');
+  if (venueTxt) o.location = { '@type': 'Place', name: venueTxt };
+  if (r.organiser) o.organizer = { '@type': 'Organization', name: r.organiser };
+  o.url = SITE_BASE + '/race/' + encodeURIComponent(r.sourceKey);
+  const f = r.fee;
+  if (f && f.status === 'published' && f.headline && typeof f.headline.amount === 'number' && f.headline.currency) {
+    const offer = { '@type': 'Offer', price: f.headline.amount, priceCurrency: f.headline.currency, url: o.url };
+    const ph = entryPhaseSrv(r);
+    if (ph === 'open' || ph === 'ballot-open' || ph === 'partial') offer.availability = 'https://schema.org/InStock';
+    else if (r.entryStatus === 'soldout') offer.availability = 'https://schema.org/SoldOut';
+    o.offers = offer;
+  }
+  return JSON.stringify(o).replace(/</g, '\\u003c');
+}
 function raceLanding(r, lang) {
   const shell = require('./shell');
   const en = lang === 'en';
@@ -2257,6 +2365,7 @@ function raceLanding(r, lang) {
   // gate) carry noindex until their core facts are on file.
   return shell.page({
     title: raceTitleSrv(r, lang), page: 'race', active: 'races', lang: lang, body,
+    jsonLd: raceJsonLd(r, lang),
     desc: ogDescTxt, ogDesc: ogDescTxt, ogImage: ogImg,
     canonical: SITE_BASE + '/race/' + encodeURIComponent(r.sourceKey),
     noindex: !isCompleteSrv(r)
@@ -3231,7 +3340,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/health') return send(200, { ok: true, keySet: !!API_KEY, model: MODEL, races: RACES.length, rankingsBoards: (RANKINGS.boards || []).length });
     if (req.method === 'GET' && url.pathname === '/api/stats') {
       const today = hkToday();
-      return send(200, { ok: true, since: stats.startedAt, pageLoads: stats.pageLoads, endpoints: stats.endpoints, events: stats.events, outbound: stats.outbound || {}, byRaceEvent: stats.byRaceEvent || {}, reminderSignups: remindersStore.signups.length, today: Object.assign({ date: today }, stats.days[today] || { pageLoads: 0, endpoints: {}, events: {} }), days: stats.days });
+      return send(200, { ok: true, since: stats.startedAt, pageLoads: stats.pageLoads, endpoints: stats.endpoints, events: stats.events, outbound: stats.outbound || {}, aiReferrals: stats.aiReferrals || {}, byRaceEvent: stats.byRaceEvent || {}, reminderSignups: remindersStore.signups.length, today: Object.assign({ date: today }, stats.days[today] || { pageLoads: 0, endpoints: {}, events: {} }), days: stats.days });
     }
     if (req.method === 'POST' && url.pathname === '/api/track') {
       try {
@@ -3405,7 +3514,7 @@ const server = http.createServer(async (req, res) => {
         if (byKey.has(raceKey)) return send(404, shelvedPage(reqLangVal), 'text/html; charset=utf-8');
         return send(404, errorPage(reqLangVal, 404), 'text/html; charset=utf-8');
       }
-      bump('page');
+      bumpPage(req);
       return send(200, raceLanding(r1, reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/api/deadlines.ics') {
@@ -3470,14 +3579,15 @@ const server = http.createServer(async (req, res) => {
       res.end(ics);
       return;
     }
-    if (req.method === 'GET' && url.pathname === '/robots.txt') return send(200, 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /account\nDisallow: /my\nDisallow: /entry/\nSitemap: ' + SITE_BASE + '/sitemap.xml\n', 'text/plain; charset=utf-8');
+    if (req.method === 'GET' && url.pathname === '/llms.txt') return send(200, LLMS_TXT, 'text/plain; charset=utf-8');
+    if (req.method === 'GET' && url.pathname === '/robots.txt') return send(200, 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /account\nDisallow: /my\nDisallow: /entry/\nSitemap: ' + SITE_BASE + '/sitemap.xml\n\n# AI assistants (agent-readability layer, 2026-12-19): public pages and the\n# public data endpoints are open to AI crawlers; private areas stay closed.\nUser-agent: GPTBot\nUser-agent: ChatGPT-User\nUser-agent: OAI-SearchBot\nUser-agent: ClaudeBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Google-Extended\nUser-agent: CCBot\nUser-agent: Applebot-Extended\nUser-agent: meta-externalagent\nAllow: /\nAllow: /api/races\nAllow: /api/race/\nAllow: /api/deadlines.ics\nAllow: /api/stats\nDisallow: /api/\nDisallow: /admin\nDisallow: /account\nDisallow: /my\nDisallow: /entry/\n', 'text/plain; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/sitemap.xml') return send(200, sitemapXml(), 'application/xml; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/schkm') {
-      bump('page');
+      bumpPage(req);
       return send(200, require('./schkm').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/hakone') {
-      bump('page');
+      bumpPage(req);
       return send(200, require('./hakone').build(reqLangVal), 'text/html; charset=utf-8');
     }
     // Per-team runner-list fragments for /hakone (lazy-loaded on first
@@ -3493,17 +3603,17 @@ const server = http.createServer(async (req, res) => {
       return send(200, ogSvg({ nameZh: '第103回箱根駅伝', dateLabel: '2027 年 1 月 2–3 日', venue: '東京大手町 → 箱根蘆之湖', entryDeadline: null }), 'image/svg+xml; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/taipei') {
-      bump('page');
+      bumpPage(req);
       return send(200, require('./taipei').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/column') {
-      bump('page');
+      bumpPage(req);
       return send(200, require('./column').indexFor(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname.startsWith('/column/')) {
       const art = require('./column').article(decodeURIComponent(url.pathname.slice('/column/'.length)), reqLangVal);
       if (!art) return send(404, { error: 'not found' });
-      bump('page');
+      bumpPage(req);
       return send(200, art, 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/openings') {
@@ -3514,7 +3624,7 @@ const server = http.createServer(async (req, res) => {
     }
     const PAGES = { '/races': 'races', '/beginner': 'beginner', '/match': 'match', '/deadlines': 'deadlines', '/rankings': 'rankings', '/my': 'my', '/calendar': 'calendar' };
     if (req.method === 'GET' && PAGES[url.pathname]) {
-      bump('page');
+      bumpPage(req);
       return send(200, require('./pages').build(PAGES[url.pathname], reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/leagues') {
@@ -3526,19 +3636,19 @@ const server = http.createServer(async (req, res) => {
       return res.end();
     }
     if (req.method === 'GET' && url.pathname === '/packages') {
-      bump('page');
+      bumpPage(req);
       return send(200, require('./packages').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/account') {
-      bump('page');
+      bumpPage(req);
       return send(200, require('./account').build(reqLangVal, url.searchParams.get('next')), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && (url.pathname === '/about' || url.pathname === '/privacy' || url.pathname === '/terms')) {
-      bump('page');
+      bumpPage(req);
       return send(200, require('./static').build(url.pathname.slice(1), reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/running-class') {
-      bump('page');
+      bumpPage(req);
       return send(200, require('./runningclass').build(reqLangVal, sessionUser(req)), 'text/html; charset=utf-8');
     }
     // Standard entry form (entry.js): public form page + confirmation
@@ -3549,7 +3659,7 @@ const server = http.createServer(async (req, res) => {
       if (parts.length === 2) {
         const html = entryMod.formPage(reqLangVal, parts[1], sessionUser(req));
         if (!html) return send(404, 'Not found', 'text/plain; charset=utf-8');
-        bump('page');
+        bumpPage(req);
         return send(200, html, 'text/html; charset=utf-8');
       }
       if (parts.length === 4 && parts[2] === 'confirmation') {
@@ -3614,11 +3724,11 @@ const server = http.createServer(async (req, res) => {
       return send(404, { error: 'not found' });
     }
     if (req.method === 'GET' && url.pathname === '/partners') {
-      bump('page');
+      bumpPage(req);
       return send(200, require('./partners').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/trust') {
-      bump('page');
+      bumpPage(req);
       return send(200, require('./trust').build(reqLangVal), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname.startsWith('/img/')) {
@@ -3636,7 +3746,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'GET') {
       if (url.pathname === '/' || url.pathname === '/index.html') {
-        bump('page');
+        bumpPage(req);
         return send(200, require('./pages').build('hub', reqLangVal), 'text/html; charset=utf-8');
       }
       const rel = url.pathname.replace(/^\/+/, '');

@@ -7394,6 +7394,7 @@ function head(title, page, lang, o) {
     + '<meta property="og:image" content="' + ogImage + '">\n'
     + (o.canonical ? '<meta property="og:url" content="' + o.canonical + '">\n' : '')
     + '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + title + '">\n<meta name="twitter:description" content="' + ogDesc + '">\n<meta name="twitter:image" content="' + ogImage + '">\n'
+    + (o.jsonLd ? '<script type="application/ld+json">' + o.jsonLd + '</script>\n' : '')
     + '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
     + '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">\n'
     + '<style>' + CSS + '</style>\n</head>\n<body data-page="' + page + '">';

@@ -833,6 +833,13 @@ const TITLES = {
   calendar: ['ALLEZ — 賽事日曆', 'ALLEZ — Race calendar']
 };
 const _cache = {};
+// Agent-readability layer (2026-12-19): WebSite + Organization JSON-LD
+// on the home page. Only facts the site itself states (name, canonical
+// base, the served brand image) — no invented fields.
+const HUB_JSONLD = JSON.stringify([
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'ALLEZ', url: 'https://allez.hk/', inLanguage: ['zh-Hant', 'en'] },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'ALLEZ', url: 'https://allez.hk/', logo: 'https://allez.hk/og.svg' }
+]).replace(/</g, '\\u003c');
 function build(name, lang) {
   lang = (lang === 'en' || lang === 'zh-cn' || lang === 'ko' || lang === 'ja') ? lang : 'zh';
   const ck = name + ':' + lang;
@@ -846,7 +853,7 @@ function build(name, lang) {
   // search + /races filters cover it), the 焦點專頁 card stack (its
   // links survive in the tools block), 按類型 tiles and 按地區 chips
   // (both duplicate the /races filters).
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + HUB_KEY + HUB_PKG + HUB_CD + HUB_MATCH + HUB_RACES + HUB_FIRST + HUB_TOOLS + HUB_TOP100, lang) });
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, jsonLd: HUB_JSONLD, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + HUB_KEY + HUB_PKG + HUB_CD + HUB_MATCH + HUB_RACES + HUB_FIRST + HUB_TOOLS + HUB_TOP100, lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI, lang) });
