@@ -855,3 +855,79 @@ SERVER_SUBS.ja.unshift(
   ["2026 年 12 月 18 日 — 渣打香港馬拉松 2027：官方連結更正", "2026年12月18日 — スタンダードチャータード香港マラソン 2027：公式リンク訂正"],
   ["本站賽事頁與電郵詳情包所附的「官方頁面」連結，早前指向大會網站的主席獻辭頁，並非賽事資料頁。我們已對照大會官方網站核實，更正為「賽事詳情」頁（www.hkmarathon.com/zh-hant/race-information）；該頁載有比賽日期、名額、報名費與報名日期等官方資料，本站此賽事的相關欄位亦已按該頁重新核對。", "本サイトのレースページとメール詳細パックに添付された「公式ページ」リンクは、以前は主催者ウェブサイトの会長メッセージのページを指しており、レース情報ページではありませんでした。主催者の公式ウェブサイトと照合して確認し、「レース詳細」ページ（www.hkmarathon.com/zh-hant/race-information）に訂正しました。そのページには開催日、定員、参加費、申込日などの公式情報が掲載されており、本サイトのこのレースに関する項目もそのページに合わせて再確認しました。"]
 );
+
+// Overhaul B (2026-12-18): /calendar + /deadlines roles, /my sections, /partners summary, column link, rankings tab renumber.
+SERVER_SUBS.cn.unshift(
+  ["本頁只看比賽日：每場賽事在哪一天舉行，一目了然。", "本页只看比赛日：每场赛事在哪一天举行，一目了然。"],
+  ["想查開報、抽籤與報名截止日期？請看", "想查开报、抽签与报名截止日期？请看"],
+  ["本頁只看報名：開報、抽籤與報名截止日期，只列已核實的，最緊急排前面。", "本页只看报名：开报、抽签与报名截止日期，只列已核实的，最紧急排前面。"],
+  ["想查比賽日？請看", "想查比赛日？请看"],
+  ["<h2>帳戶</h2>", "<h2>账户</h2>"],
+  ["登入、個人檔案與跨裝置同步，統一在帳戶頁管理。", "登录、个人档案与跨装置同步，统一在账户页管理。"],
+  [">前往帳戶頁 →</a>", ">前往账户页 →</a>"],
+  ["・<a href=\"/column\">專欄</a>", "・<a href=\"/column\">专栏</a>"],
+  ["1 · 成績預測", "1 · 成绩预测"],
+  ["3 · 差多少（百傑・渣馬）", "3 · 差多少（百杰・渣马）"],
+  ["4 · 海外大賽達標差距", "4 · 海外大赛达标差距"],
+  ["ALLEZ 與兩類伙伴合作，同一個聯絡點：", "ALLEZ 与两类伙伴合作，同一个联络点："],
+  ["（一）賽事主辦方 — 把比賽帶到合適的跑手面前，本頁詳列；（二）品牌與服務伙伴 — 套票、訓練與相關合作（見下文的套票與訓練伙伴），查詢經同一聯絡點。", "（一）赛事主办方 — 把比赛带到合适的跑手面前，本页详列；（二）品牌与服务伙伴 — 套票、训练与相关合作（见下文的套票与训练伙伴），查询经同一联络点。"]
+);
+SERVER_SUBS.ko.unshift(
+  ["本頁只看比賽日：每場賽事在哪一天舉行，一目了然。", "이 페이지는 경기일만 봅니다: 각 경기가 어느 날 열리는지 한눈에 볼 수 있습니다."],
+  ["想查開報、抽籤與報名截止日期？請看", "접수 시작, 추첨, 신청 마감 날짜를 찾는다면 "],
+  ["本頁只看報名：開報、抽籤與報名截止日期，只列已核實的，最緊急排前面。", "이 페이지는 신청만 봅니다: 접수 시작, 추첨, 신청 마감 날짜 — 확인된 것만 표시하고, 가장 급한 것이 앞에 옵니다."],
+  ["想查比賽日？請看", "경기 날짜를 찾는다면 "],
+  ["<h2>帳戶</h2>", "<h2>계정</h2>"],
+  ["登入、個人檔案與跨裝置同步，統一在帳戶頁管理。", "로그인, 프로필, 기기 간 동기화는 모두 계정 페이지에서 관리합니다."],
+  [">前往帳戶頁 →</a>", ">계정 페이지로 이동 →</a>"],
+  ["・<a href=\"/column\">專欄</a>", "・<a href=\"/column\">칼럼</a>"],
+  ["1 · 成績預測", "1 · 기록 예측"],
+  ["3 · 差多少（百傑・渣馬）", "3 · 표준과의 차 (Top 100 · 홍콩 마라톤)"],
+  ["4 · 海外大賽達標差距", "4 · 해외 메이저 표준과의 차"],
+  ["ALLEZ 與兩類伙伴合作，同一個聯絡點：", "ALLEZ는 두 종류의 파트너와 협력하며, 연락 창구는 하나입니다:"],
+  ["（一）賽事主辦方 — 把比賽帶到合適的跑手面前，本頁詳列；（二）品牌與服務伙伴 — 套票、訓練與相關合作（見下文的套票與訓練伙伴），查詢經同一聯絡點。", "(1) 대회 주최자 — 대회를 적합한 러너에게 알리며, 이 페이지에 자세히 소개합니다; (2) 브랜드 및 서비스 파트너 — 패키지, 트레이닝 및 관련 협력(아래의 패키지 및 트레이닝 파트너 참조), 문의는 같은 연락 창구를 통해 받습니다."]
+);
+SERVER_SUBS.ja.unshift(
+  ["本頁只看比賽日：每場賽事在哪一天舉行，一目了然。", "このページはレース日だけを表示します：各レースが何日に開催されるか、一目で分かります。"],
+  ["想查開報、抽籤與報名截止日期？請看", "受付開始・抽選・申込締切の日程を探すなら"],
+  ["本頁只看報名：開報、抽籤與報名截止日期，只列已核實的，最緊急排前面。", "このページは申込だけを表示します：受付開始・抽選・申込締切の日程 — 確認済みのものだけを載せ、最も急ぐものが先に来ます。"],
+  ["想查比賽日？請看", "レース日を探すなら"],
+  ["<h2>帳戶</h2>", "<h2>アカウント</h2>"],
+  ["登入、個人檔案與跨裝置同步，統一在帳戶頁管理。", "ログイン、プロフィール、デバイス間の同期は、すべてアカウントページで管理します。"],
+  [">前往帳戶頁 →</a>", ">アカウントページへ →</a>"],
+  ["・<a href=\"/column\">專欄</a>", "・<a href=\"/column\">コラム</a>"],
+  ["1 · 成績預測", "1 · 記録予測"],
+  ["3 · 差多少（百傑・渣馬）", "3 · 標準との差（Top100・香港マラソン）"],
+  ["4 · 海外大賽達標差距", "4 · 海外メジャーの標準との差"],
+  ["ALLEZ 與兩類伙伴合作，同一個聯絡點：", "ALLEZは2種類のパートナーと協力しており、連絡窓口は一つです："],
+  ["（一）賽事主辦方 — 把比賽帶到合適的跑手面前，本頁詳列；（二）品牌與服務伙伴 — 套票、訓練與相關合作（見下文的套票與訓練伙伴），查詢經同一聯絡點。", "（1）大会主催者 — 大会をふさわしいランナーに届け、本ページで詳しく紹介します；（2）ブランド・サービスパートナー — パッケージ、トレーニングなどの協力（下記のパッケージ・トレーニングパートナー参照）、お問い合わせは同じ窓口で受け付けます。"]
+);
+CN_SUBS.unshift(
+  ["EN ? 'Your next race' : '下一場比賽'", "EN ? 'Your next race' : '下一场比赛'"],
+  ["EN ? 'Saved races' : '已儲存賽事'", "EN ? 'Saved races' : '已储存赛事'"],
+  ["EN ? 'Profile' : '個人檔案'", "EN ? 'Profile' : '个人档案'"],
+  ["EN ? 'Your profile is saved — Race Finder recommends from it. ' : '個人檔案已記錄，幫我選會按你的檔案推介。'", "EN ? 'Your profile is saved — Race Finder recommends from it. ' : '个人档案已记录，帮我选会按你的档案推介。'"],
+  ["EN ? 'Review or update it →' : '查看或修改 →'", "EN ? 'Review or update it →' : '查看或修改 →'"],
+  ["EN ? 'No profile yet — add yours and Race Finder can match races to your eligibility and budget. ' : '尚未填寫個人檔案 — 填寫後，幫我選可按你的資格與預算推介賽事。'", "EN ? 'No profile yet — add yours and Race Finder can match races to your eligibility and budget. ' : '尚未填写个人档案 — 填写后，帮我选可按你的资格与预算推介赛事。'"],
+  ["EN ? 'Add your profile →' : '填寫檔案 →'", "EN ? 'Add your profile →' : '填写档案 →'"],
+  ["EN ? (nxD === 1 ? 'day to go' : 'days to go') : '日後'", "EN ? (nxD === 1 ? 'day to go' : 'days to go') : '日后'"]
+);
+KO_SUBS.unshift(
+  ["EN ? 'Your next race' : '下一場比賽'", "EN ? 'Your next race' : '다음 경기'"],
+  ["EN ? 'Saved races' : '已儲存賽事'", "EN ? 'Saved races' : '저장한 경기'"],
+  ["EN ? 'Profile' : '個人檔案'", "EN ? 'Profile' : '프로필'"],
+  ["EN ? 'Your profile is saved — Race Finder recommends from it. ' : '個人檔案已記錄，幫我選會按你的檔案推介。'", "EN ? 'Your profile is saved — Race Finder recommends from it. ' : '프로필이 기록되어 있습니다. 맞춤 추천이 당신의 프로필에 맞춰 추천합니다.'"],
+  ["EN ? 'Review or update it →' : '查看或修改 →'", "EN ? 'Review or update it →' : '확인 또는 수정 →'"],
+  ["EN ? 'No profile yet — add yours and Race Finder can match races to your eligibility and budget. ' : '尚未填寫個人檔案 — 填寫後，幫我選可按你的資格與預算推介賽事。'", "EN ? 'No profile yet — add yours and Race Finder can match races to your eligibility and budget. ' : '아직 프로필을 작성하지 않았습니다 — 작성하면 맞춤 추천이 당신의 자격과 예산에 맞춰 경기를 추천합니다.'"],
+  ["EN ? 'Add your profile →' : '填寫檔案 →'", "EN ? 'Add your profile →' : '프로필 작성 →'"],
+  ["EN ? (nxD === 1 ? 'day to go' : 'days to go') : '日後'", "EN ? (nxD === 1 ? 'day to go' : 'days to go') : '일 후'"]
+);
+JA_SUBS.unshift(
+  ["EN ? 'Your next race' : '下一場比賽'", "EN ? 'Your next race' : '次のレース'"],
+  ["EN ? 'Saved races' : '已儲存賽事'", "EN ? 'Saved races' : '保存済みレース'"],
+  ["EN ? 'Profile' : '個人檔案'", "EN ? 'Profile' : 'プロフィール'"],
+  ["EN ? 'Your profile is saved — Race Finder recommends from it. ' : '個人檔案已記錄，幫我選會按你的檔案推介。'", "EN ? 'Your profile is saved — Race Finder recommends from it. ' : 'プロフィールが記録されています。おすすめがあなたのプロフィールに合わせて提案します。'"],
+  ["EN ? 'Review or update it →' : '查看或修改 →'", "EN ? 'Review or update it →' : '確認・修正 →'"],
+  ["EN ? 'No profile yet — add yours and Race Finder can match races to your eligibility and budget. ' : '尚未填寫個人檔案 — 填寫後，幫我選可按你的資格與預算推介賽事。'", "EN ? 'No profile yet — add yours and Race Finder can match races to your eligibility and budget. ' : 'プロフィールが未入力です — 入力すると、おすすめがあなたの資格と予算に合わせてレースを提案します。'"],
+  ["EN ? 'Add your profile →' : '填寫檔案 →'", "EN ? 'Add your profile →' : 'プロフィールを入力 →'"]
+);
