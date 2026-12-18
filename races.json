@@ -20810,17 +20810,17 @@
    "dateLabel": null,
    "venue": "起點：Route 110（五角大樓旁）；終點：海軍陸戰隊戰爭紀念碑",
    "organiser": "Marine Corps Marathon Organization",
-   "eventsNote": "全程馬拉松、50K、10K",
-   "entryMethod": "不設抽籤，分階段先到先得（軍人優先、Runners Club、公眾）；2027 年 4 月 3 日開始報名",
-   "feeNote": "2027 年費用官方未有公布（2026 年標準收費 US$240）",
+   "eventsNote": "全程馬拉松；賽事週末另設 MCM Kids Run（10 月 30 日）",
+   "entryMethod": "不設抽籤，分階段先到先得：挑戰套票（Semper Fidelis Challenge 及 Distinguished Participant）現正發售，至 2027 年 3 月 13 日或額滿為止；完成 2027 年 3 月 13 日 Marine Corps 17.75K 的跑手可獲保證名額；MCM Runners Club 會員最後報名期為 2027 年 2 月 9 日至 15 日；公眾報名於 2027 年 4 月 5 日上午 10 時（美東時間）開始，額滿即止",
+   "feeNote": "早鳥 US$250／標準 US$265／軍人 US$245（主辦單位 2027 年報名計劃；各級別的適用時段官方未有公布）",
    "entryDeadline": null,
-   "entryOpenDate": null,
+   "entryOpenDate": "2027-04-05",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
-   "entryStatus": "tbc",
-   "prizeNote": null,
+   "entryMethodType": "first_come",
+   "entryStatus": "open",
+   "prizeNote": "不設獎金（主辦單位形容此賽為全球最大型不設獎金的馬拉松）",
    "certNote": null,
    "guideSteps": [
     "此賽事採先到先得制：前往官方網站或指定報名平台開設帳戶，選擇距離組別，填寫個人資料。",
@@ -20828,21 +20828,48 @@
     "海外跑手一般可以直接報名，付款後請保存確認電郵。",
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
    ],
-   "sourceUrl": "https://www.marinecorpsmarathon.com",
+   "sourceUrl": "https://www.marinemarathon.com/events/marine-corps-marathon",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "2027 fees not yet published by the organiser (2026 standard fee US$240)",
+   "feeNoteEn": "Early bird US$250 / standard US$265 / military US$245 (the organiser's 2027 registration plan; the organiser has not published when each rate applies)",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "eventsNoteEn": "Marathon; the race weekend also includes the MCM Kids Run (30 October)",
+   "entryMethodEn": "No ballot; entry is first come, first served in stages: the challenge bundles (Semper Fidelis Challenge and Distinguished Participant) are on sale now until 13 March 2027 or sell-out; finishers of the Marine Corps 17.75K on 13 March 2027 earn guaranteed entry; the final MCM Runners Club window runs 9–15 February 2027; general registration opens on 5 April 2027 at 10:00 Eastern Time, until sold out",
+   "openTime": "10:00",
+   "openTimeHkt": "22:00",
+   "openTz": "美東時間",
+   "openTzEn": "Eastern Time",
+   "entryType": "fcfs",
+   "startTime": "07:20（美東時間 EDT）",
+   "startTimeEn": "07:20 EDT",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "號碼布須於比賽週的 Health & Fitness Expo 博覽會領取（2027 年博覽會日期及地點官方尚未公布）。比賽日於五角大樓北停車場的 Runners Village 集合，經 Pentagon 或 Pentagon City 地鐵站前往，起點及終點一帶實施安檢；全馬於 Route 110 起步，一般跑手 07:20（EDT）開跑。行李須以選手包附送的透明袋，寄存在 Runners Village 的 UPS 貨車，賽後於終點 Rosslyn 的 Finish Festival 領回。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "im703-greece-2027",
@@ -21558,16 +21585,16 @@
    "dateLabel": null,
    "venue": "Laguna Phuket, Cherng Talay",
    "organiser": "Laguna Phuket",
-   "eventsNote": "個人／接力（游泳 1.8K／單車 50K／跑步 12K）；另有短距離及兩項賽（2027 完整組別以官網為準）",
-   "entryMethod": "經 lagunaphukettri.com 網上報名",
+   "eventsNote": "個人三鐵／三人接力（游泳 1.8K／單車 50K／跑步 12K）；另設短距離三鐵（0.5K／20K／6K）及兩項賽（跑步 4K／單車 50K／跑步 12K）；前一日（11 月 20 日）設 Aquaman 公開水域游泳",
+   "entryMethod": "經官方網站 lagunaphukettri.com 網上報名，先到先得；2027 年第 33 屆現已接受報名。2027 年的報名截止日期官方尚未公布",
    "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryMethodType": "first_come",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -21576,10 +21603,10 @@
     "海外跑手一般可以直接報名，付款後請保存確認電郵。",
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
    ],
-   "sourceUrl": "https://www.lagunaphukettri.com/lpt-team-relay/",
+   "sourceUrl": "https://www.lagunaphukettri.com/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -21590,7 +21617,28 @@
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
-   ]
+   ],
+   "eventsNoteEn": "Individual triathlon / three-person relay (1.8K swim / 50K bike / 12K run); also a sprint triathlon (0.5K / 20K / 6K) and a duathlon (4K run / 50K bike / 12K run); the Aquaman open-water swim is held the day before (20 November)",
+   "entryMethodEn": "Online entry via the official site lagunaphukettri.com, first come, first served; entries for the 33rd edition in 2027 are now open. The 2027 entry closing date has not yet been published by the organiser",
+   "entryType": "fcfs",
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-18",
+    "sections": [
+     {
+      "title": "領取選手包及比賽日安排",
+      "rows": [
+       [
+        "詳情",
+        "接力組須於領取選手包當日 10:00–17:30 將單車放入轉換區指定車架，並於比賽日 06:15 前完成身體號碼標記；計時晶片須在轉換區內由游泳選手交予單車選手、再交予跑步選手（官方接力組規則）。2027 年個人組的選手包領取時間及比賽日時間表，官方尚未公布。"
+       ]
+      ]
+     }
+    ],
+    "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
+    "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+   },
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "florence-marathon-2027",
@@ -22176,14 +22224,14 @@
    "region": "japan",
    "sport": "running",
    "raceType": "road",
-   "startDate": "2027-10-03",
+   "startDate": null,
    "endDate": null,
    "dateLabel": null,
    "venue": null,
    "organiser": "札幌馬拉松大會實行委員會",
    "eventsNote": "半程馬拉松、10K",
-   "entryMethod": null,
-   "feeNote": null,
+   "entryMethod": "2027 年（第 52 屆）的比賽日期、報名期及費用，官方尚未公布。按 2026 年第 51 屆安排：一般報名採先到先得，日本國內經大會官方網站網上報名，海外跑手經官方 OVERSEAS 頁面的 Run Japan 報名（2026 年報名期為 5 月 23 日至 7 月 11 日）；2027 年安排以官方公布為準",
+   "feeNote": "2027 年費用官方未有公布（2026 年日本國內報名：半馬 ¥8,000／10K ¥5,000）",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -22197,7 +22245,7 @@
    "sourceUrl": "https://satumara.sapporo-sport.jp/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": null,
+   "verifiedAt": "2026-12-18",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -22208,7 +22256,12 @@
     "contentsZh": "參賽名額（半馬／10K）＋2 晚酒店＋賽事紀念品",
     "contentsEn": "Race entry (half marathon / 10K) + 2 nights' hotel + race souvenir"
    },
-   "eventsNoteEn": "Half marathon, 10K"
+   "eventsNoteEn": "Half marathon, 10K",
+   "entryMethodEn": "The 2027 race date, entry period and fees (52nd edition) have not yet been announced by the organiser. Under the 2026 arrangements for the 51st edition, general entry was first come, first served: runners in Japan entered online via the official site, and overseas runners via Run Japan on the official OVERSEAS page (2026 entry period 23 May to 11 July); the 2027 arrangements are subject to the official announcement",
+   "feeNoteEn": "2027 fees not yet published by the organiser (2026 domestic entry: half marathon ¥8,000 / 10K ¥5,000)",
+   "entryType": "fcfs",
+   "tbcKind": "unannounced",
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "tottori-marathon-2027",
