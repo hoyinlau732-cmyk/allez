@@ -813,12 +813,12 @@ function feeHkd(r) {
   return ebVals.length ? Math.min.apply(null, ebVals) : null;
 }
 function feeHkdOf(r) { if (r._feeHkd === undefined) r._feeHkd = feeHkd(r); return r._feeHkd; }
-function feeText(r) { return (JA && r.feeNoteJa) ? r.feeNoteJa : ((EN && r.feeNoteEn) ? r.feeNoteEn : (r.feeNote || '')); }
+function feeText(r) { return (KO && r.feeNoteKo) ? r.feeNoteKo : ((JA && r.feeNoteJa) ? r.feeNoteJa : ((EN && r.feeNoteEn) ? r.feeNoteEn : (r.feeNote || ''))); }
 /* English venue names for the key races (proper-noun translations of
    the stored venue text). Filled only in the EN build; other races keep
    their stored venue until the data pass adds verified English names. */
 var VENUE_EN = {};
-function dispVenue(r) { return (JA && r.venueJa) || (EN && VENUE_EN[r.sourceKey]) || r.venue || ''; }
+function dispVenue(r) { return (KO && r.venueKo) || (JA && r.venueJa) || (EN && VENUE_EN[r.sourceKey]) || r.venue || ''; }
 
 /* ---------- 「差幾多」calculator data ---------- */
 // 百傑 thresholds (seconds), source-stated on hktop100.run
@@ -1566,12 +1566,12 @@ function card(r) {
     + '<div class="detail" id="d-' + key + '">'
     + '<div class="fields">'
     + (dispVenue(r) ? field('地點', esc(dispVenue(r)) + ' <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(dispVenue(r)) + '" target="_blank" rel="noopener">' + (EN ? 'Map ↗' : '地圖 ↗') + '</a>') : '')
-    + field('主辦', (JA && r.organiserJa) ? r.organiserJa : ((EN && r.organiserEn) ? r.organiserEn : r.organiser))
-    + field('組別', (JA && r.eventsNoteJa) ? r.eventsNoteJa : ((EN && r.eventsNoteEn) ? r.eventsNoteEn : r.eventsNote))
-    + field('報名', (JA && r.entryMethodJa) ? r.entryMethodJa : ((EN && r.entryMethodEn) ? r.entryMethodEn : r.entryMethod))
+    + field('主辦', (KO && r.organiserKo) ? r.organiserKo : ((JA && r.organiserJa) ? r.organiserJa : ((EN && r.organiserEn) ? r.organiserEn : r.organiser)))
+    + field('組別', (KO && r.eventsNoteKo) ? r.eventsNoteKo : ((JA && r.eventsNoteJa) ? r.eventsNoteJa : ((EN && r.eventsNoteEn) ? r.eventsNoteEn : r.eventsNote)))
+    + field('報名', (KO && r.entryMethodKo) ? r.entryMethodKo : ((JA && r.entryMethodJa) ? r.entryMethodJa : ((EN && r.entryMethodEn) ? r.entryMethodEn : r.entryMethod)))
     + (openTxt ? field('開報', openTxt) : '')
     + (ballotTxt && !lifecycleHtml(r) ? field('抽籤', ballotTxt) : '')
-    + (r.qualifyNote ? field('達標', (JA && r.qualifyNoteJa) ? r.qualifyNoteJa : r.qualifyNote) : '')
+    + (r.qualifyNote ? field('達標', (KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : r.qualifyNote)) : '')
     + field('獎金', r.prizeNote)
     + field('備註', r.note)
     + field('上屆情況', r.lastYearNote)
@@ -2468,7 +2468,7 @@ function eligHtml(r) {
   var sex = p.gender || (p.pb && p.pb.sex) || '';
   var pb = (p.pb && p.pb.marathon) || 0;
   var items = [];
-  var em = (JA && r.entryMethodJa) ? r.entryMethodJa : ((EN && r.entryMethodEn) ? r.entryMethodEn : r.entryMethod);
+  var em = (KO && r.entryMethodKo) ? r.entryMethodKo : ((JA && r.entryMethodJa) ? r.entryMethodJa : ((EN && r.entryMethodEn) ? r.entryMethodEn : r.entryMethod));
   if (em) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'How to enter' : '報名方式') + '</span><span>' + esc(em) + '</span></div>');
   // structured standard row
   var stdLabel = '', stdSec = 0, stdMiss = '', subOnly = false;
@@ -2523,7 +2523,7 @@ function eligHtml(r) {
     }
     items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + right + '</span></div>');
   }
-  if (!q && !flat && r.qualifyNote) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + esc((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : r.qualifyNote) + '</span></div>');
+  if (!q && !flat && r.qualifyNote) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + esc((KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : r.qualifyNote)) + '</span></div>');
   if (docs && docs.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Documents' : '所需文件') + '</span><span>' + docs.map(function (d) { return esc(d); }).join('<br>') + '</span></div>');
   var dlParts = [];
   if (r.ballotOpenDate) dlParts.push((EN ? 'Ballot ' : '抽籤 ') + fmtMDW(r.ballotOpenDate) + ballotOpenTimeTxt(r) + (r.ballotCloseDate ? ' – ' + fmtMDW(r.ballotCloseDate) + ballotCloseTimeTxt(r) : ''));
@@ -3248,12 +3248,12 @@ function cmpSectionHtml(listKeys) {
   }
   var rs = sel.map(function (k) { return RACE_BY_KEY[k]; });
   function dlOf(r) { return r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null); }
-  function methodLbl(r) { var m = entryMethodKind(r); return m === 'lottery' ? (EN ? 'Ballot' : '抽籤') : (m === 'fcfs' ? (EN ? 'First come, first served' : '先到先得') : (JA && r.entryMethodJa ? r.entryMethodJa : (EN && r.entryMethodEn ? r.entryMethodEn : (r.entryMethod || (EN ? 'To be confirmed' : '待確認'))))); }
+  function methodLbl(r) { var m = entryMethodKind(r); return m === 'lottery' ? (EN ? 'Ballot' : '抽籤') : (m === 'fcfs' ? (EN ? 'First come, first served' : '先到先得') : (KO && r.entryMethodKo ? r.entryMethodKo : (JA && r.entryMethodJa ? r.entryMethodJa : (EN && r.entryMethodEn ? r.entryMethodEn : (r.entryMethod || (EN ? 'To be confirmed' : '待確認')))))); }
   function feeCell(r) { var t = feeText(r); if (!t) return EN ? 'To be confirmed' : '待確認'; var fh = feeHkdOf(r); var cur = feeHkd(r); if (fh && cur && cur[1] !== 'HKD') t += (EN ? ' (≈ HK$' : '（約 HK$') + Math.round(fh) + (EN ? ')' : '）'); return esc(t); }
   function reqCell(r) {
     if (QUAL_STD[r.sourceKey]) return esc((EN ? QUAL_STD[r.sourceKey].en : QUAL_STD[r.sourceKey].zh) + (EN ? ' qualifying standard applies' : '設達標門檻'));
     if (ELIG_FLAT[r.sourceKey]) return esc(EN ? ELIG_FLAT[r.sourceKey].en : ELIG_FLAT[r.sourceKey].zh);
-    if (r.qualifyNote) return esc((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : r.qualifyNote);
+    if (r.qualifyNote) return esc((KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : r.qualifyNote));
     var docs = EN ? (r.docsListEn || r.docsList) : r.docsList;
     if (docs && docs.length) return EN ? 'Documents required — see the race page' : '需備文件（見賽事頁）';
     return EN ? 'No verified requirement on record' : '未有已核實資格要求記錄';
@@ -3314,7 +3314,7 @@ function cmp2Render() {
   out.innerHTML = '<div class="cmp-wrap"><table class="cmp-table"><tr><th></th>' + rs.map(function (r) { return '<th><a href="/race/' + esc(r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></th>'; }).join('') + '</tr>'
     + rowOf(EN ? 'Date' : '日期', function (r) { return r.startDate ? fmtMDW(r.startDate) : (EN ? 'To be confirmed' : '待確認'); })
     + rowOf(EN ? 'City / venue' : '城市／地點', function (r) { var parts = [REGION_ZH[r.region] || '', dispVenue(r)].filter(Boolean); return parts.length ? esc(parts.join(' · ')) : (EN ? 'To be confirmed' : '待確認'); })
-    + rowOf(EN ? 'Distances' : '距離', function (r) { if (r._dist && r._dist.length) return r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join(EN ? ', ' : '、'); var ev = (JA && r.eventsNoteJa) ? r.eventsNoteJa : ((EN && r.eventsNoteEn) ? r.eventsNoteEn : r.eventsNote); return ev ? esc(ev) : (EN ? 'To be confirmed' : '待確認'); })
+    + rowOf(EN ? 'Distances' : '距離', function (r) { if (r._dist && r._dist.length) return r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join(EN ? ', ' : '、'); var ev = (KO && r.eventsNoteKo) ? r.eventsNoteKo : ((JA && r.eventsNoteJa) ? r.eventsNoteJa : ((EN && r.eventsNoteEn) ? r.eventsNoteEn : r.eventsNote)); return ev ? esc(ev) : (EN ? 'To be confirmed' : '待確認'); })
     + rowOf(EN ? 'Entry status' : '報名狀態', function (r) { return statusBadge(r); })
     + rowOf(EN ? 'Entry method' : '報名方式', function (r) { return esc(entryTypeLabel(r)); })
     + rowOf(EN ? 'Deadline' : '截止', function (r) { if (entryWindow(r)) return esc(entryWindowText(r)); var d = dlOf(r); if (!d) return EN ? 'To be announced' : '待公布'; var t = fmtMDW(d); if (r.deadlineTime) t += dlTimeTxt(r); return t; })
@@ -7195,7 +7195,7 @@ function hyroxPanel(lang) {
 const I18N = require('./i18n-subs.js');
 function scriptPrefix(lang) {
   const nmEn = (lang === 'en' || lang === 'ko');
-  return "var LANG = '" + lang + "'; var EN = " + (lang === 'en' ? 'true' : 'false') + "; var JA = " + (lang === 'ja' ? 'true' : 'false') + ";\n"
+  return "var LANG = '" + lang + "'; var EN = " + (lang === 'en' ? 'true' : 'false') + "; var JA = " + (lang === 'ja' ? 'true' : 'false') + "; var KO = " + (lang === 'ko' ? 'true' : 'false') + ";\n"
     + "try { var _lq = document.querySelectorAll('[data-langset]'); for (var _li = 0; _li < _lq.length; _li++) { (function (a) { try { var _u = new URL(location.href); _u.searchParams.set('lang', a.getAttribute('data-langset')); a.setAttribute('href', _u.pathname + _u.search + _u.hash); } catch (e) {} })(_lq[_li]); } } catch (e) {}\n"
     + "try { if (!/[?&]lang=/.test(location.search)) { var _lm = /(?:^|;\\s*)allez_lang=([a-z-]+)(?:;|$)/.exec(document.cookie); if (_lm && _lm[1] !== '" + lang + "') { var _lu = new URL(location.href); _lu.searchParams.set('lang', _lm[1]); location.replace(_lu.pathname + _lu.search + _lu.hash); } } } catch (e) {}\n"
     // Wave 14 language persistence: an explicit ?lang= always wins,
@@ -7213,7 +7213,7 @@ function scriptPrefix(lang) {
     + "function allezLangPass() { try { var _as = document.querySelectorAll('a'); for (var _ai = 0; _ai < _as.length; _ai++) { var _a = _as[_ai]; if (_a.hasAttribute('data-langset')) continue; var _h = _a.getAttribute('href'); if (!_h) continue; var _n = allezLangHref(_h); if (_n !== _h) _a.setAttribute('href', _n); } } catch (e) {} }\n"
     + "allezLangPass();\n"
     + "document.addEventListener('click', function (e) { try { var _a = e.target && e.target.closest ? e.target.closest('a') : null; if (!_a || _a.hasAttribute('data-langset')) return; var _h = _a.getAttribute('href'); if (!_h) return; var _n = allezLangHref(_h); if (_n !== _h) _a.setAttribute('href', _n); } catch (err) {} }, true);\n"
-    + (lang === 'ja' ? "function NM(r) { return (r.nameJa || r.nameEn || r.nameZh || ''); }\n" : (nmEn ? "function NM(r) { return (r.nameEn || r.nameZh || ''); }\n" : "function NM(r) { return (r.nameZh || r.nameEn || ''); }\n"));
+    + (lang === 'ja' ? "function NM(r) { return (r.nameJa || r.nameEn || r.nameZh || ''); }\n" : (lang === 'ko' ? "function NM(r) { return (r.nameKo || r.nameEn || r.nameZh || ''); }\n" : (nmEn ? "function NM(r) { return (r.nameEn || r.nameZh || ''); }\n" : "function NM(r) { return (r.nameZh || r.nameEn || ''); }\n")));
 }
 const SCRIPT_PREFIX_ZH = scriptPrefix('zh');
 const SCRIPT_PREFIX_EN = scriptPrefix('en');
