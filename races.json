@@ -10044,7 +10044,7 @@
    "dateLabel": null,
    "venue": "起點：Wagramer Straße（Reichsbrücke）；終點：Ringstraße（城堡劇院前）",
    "organiser": "VCM Group",
-   "eventsNote": "全程馬拉松、半程馬拉松、接力、10K、5K",
+   "eventsNote": "全程馬拉松（已售罄；免費候補名單開放至 2027 年 3 月 7 日）、半程馬拉松（已售罄；候補名單開放）、接力（已售罄；候補名單開放）、10K（仍接受報名）、5K（仍接受報名）",
    "entryMethod": "先到先得，經官方 events 平台報名；全馬、半馬及接力已於 2026 年 9 月售罄，免費候補名單開放至 2027 年 3 月 7 日；10K 及 5K 仍接受報名",
    "feeNote": "全馬 €155（已售罄；免費候補名單至 2027 年 3 月 7 日，獲分配名額時才自動扣款）",
    "entryDeadline": null,
@@ -10081,7 +10081,8 @@
    "entryMethodEn": "First come, first served via the official events platform; the marathon, half marathon and relay sold out in September 2026, with a free waiting list open until 7 March 2027; the 10K and 5K are still open for entries",
    "startTime": "09:00",
    "startTimeEn": "09:00",
-   "lastVerified": "2026-12-18"
+   "lastVerified": "2026-12-18",
+   "eventsNoteEn": "Marathon (sold out; free waiting list open until 7 March 2027), Half Marathon (sold out; waiting list open), Relay (sold out; waiting list open), 10K (entries open), 5K (entries open)"
   },
   {
    "sourceKey": "trihk-aquathlon-1-2027",
@@ -12646,7 +12647,9 @@
     ],
     "sourcesLine": "資料來源：仙台國際半程馬拉松官方網站及官方海外報名平台 RUN Japan，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official Sendai International Half Marathon website and RUN Japan, its official overseas entry platform, checked 18 December 2026."
-   }
+   },
+   "deadlineTz": "日本時間",
+   "deadlineTzEn": "Japan time"
   },
   {
    "sourceKey": "ultra-trail-australia-2027",

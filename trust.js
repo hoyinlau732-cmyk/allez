@@ -51,7 +51,7 @@ ${SHELL.sitebar('', lang)}
     <div class="sec-head"><span class="sec-no fd">✦</span><h1>我們如何核實資料</h1><span class="line"></span></div>
     <div class="howgrid">
       <div class="howcard"><h3>只用官方來源</h3><p>本站顯示的日期、地點、費用、截止日期與報名方法，均取材自主辦單位的官方頁面。已經核實的欄位，賽事卡會標明最後核實日期；尚未核實的標明「待核實」，官方未公布的標明「官方未公布」——未核實的資料，不會當作已核實般展示。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p></div>
-      <div class="howcard"><h3>每日檢查、逐場核對</h3><p>賽事資料每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或費用，我們會同步更正。</p></div>
+      <div class="howcard"><h3>每日檢查、逐場標示</h3><p>我們每日檢查賽事目錄，逐場按主辦單位的官方頁面重新核對。每場賽事頁都標明該場自己的最後核實日期；尚未核實的欄位會標明「待核實」，不會當作已核實般展示。主辦方改了日期或費用，我們核實後會同步更正，並記入下面的更正記錄。</p></div>
       <div class="howcard"><h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。外幣費用會一併列出港幣估算，並標明是估算，不是官方數字。</p></div>
       <div class="howcard"><h3>排名只做連結</h3><p>名單與成績屬原作者及官方機構，本站只作整理及連結，點入即回原站。</p></div>
     </div>
@@ -62,7 +62,7 @@ ${SHELL.sitebar('', lang)}
 
   <section class="sec" id="sec-corrections">
     <div class="sec-head"><span class="sec-no fd">✎</span><h2>更正記錄</h2><span class="line"></span></div>
-    <p class="sec-sub">我們改過的資料，全部記在這裡，新的排在前面。</p>
+    <p class="sec-sub">資料更正會記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 18 日 — 維也納、Chianti、Alsace、Lavaredo、Arc of Attrition 及 Saint-Jacques：部分組別仍可報名，狀態更正</div>
@@ -479,8 +479,8 @@ const TRUST_EN_SUBS = [
   ['<h1>我們如何核實資料</h1>', '<h1>How we verify our data</h1>'],
   ['<h3>只用官方來源</h3><p>本站顯示的日期、地點、費用、截止日期與報名方法，均取材自主辦單位的官方頁面。已經核實的欄位，賽事卡會標明最後核實日期；尚未核實的標明「待核實」，官方未公布的標明「官方未公布」——未核實的資料，不會當作已核實般展示。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p>',
    '<h3>Official sources only</h3><p>Every date, venue, fee, entry deadline and entry method shown on this site is taken from the organiser\'s official pages. A field we have verified carries its last-verified date on the race card; a field not yet verified is marked "Verification pending", and one the organiser has not announced is marked "Not yet announced" — unverified information is never presented as if it were verified. Open a race card\'s details and the data source is listed at the bottom; where an official-site link is attached, you can tap through and check it yourself.</p>'],
-  ['<h3>每日檢查、逐場核對</h3><p>賽事資料每日檢查兩次，每次按香港跑手的需求次序，逐場重新核對其中一批賽事，再加人手抽查 — 不是每一場都在同一日核對。已完成核實的賽事，卡上會標明最後核實日期；其餘賽事按進度逐場補上。主辦方改了日期或費用，我們會同步更正。</p>',
-   '<h3>Checked daily, race by race</h3><p>Race listings are checked twice a day; each check works through a batch of races in the order Hong Kong runners need them, re-verifying them one by one, with manual spot checks on top — not every race is re-verified every day. Races that have been verified show their last-verified date on the card, and the rest are added as the checks proceed. If an organiser changes a date or a fee, we update ours to match.</p>'],
+  ['<h3>每日檢查、逐場標示</h3><p>我們每日檢查賽事目錄，逐場按主辦單位的官方頁面重新核對。每場賽事頁都標明該場自己的最後核實日期；尚未核實的欄位會標明「待核實」，不會當作已核實般展示。主辦方改了日期或費用，我們核實後會同步更正，並記入下面的更正記錄。</p>',
+   '<h3>Checked daily, dated race by race</h3><p>We scan the catalogue every day and re-check races one by one against the organisers\' official pages. Every race page carries that race\'s own last-verified date; fields not yet verified are marked "Verification pending" and are never presented as verified. When an organiser changes a date or a fee, we verify the change, update the listing and log it in the correction record below.</p>'],
   ['<h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。外幣費用會一併列出港幣估算，並標明是估算，不是官方數字。</p>',
    '<h3>Not announced means marked as such</h3><p>Fields the organiser has not announced are marked "Not yet announced", and fields still being verified are marked "Verification pending" — never guessed, never invented. For foreign-currency fees we show a Hong Kong dollar estimate; an estimate is labelled as one, never dressed up as an official figure.</p>'],
   ['<h3>排名只做連結</h3><p>名單與成績屬原作者及官方機構，本站只作整理及連結，點入即回原站。</p>',
@@ -488,7 +488,7 @@ const TRUST_EN_SUBS = [
   ['<strong>發現資料有錯？</strong>DM 我們 IG ', '<strong>Found an error?</strong> DM us on IG '],
   ['，說明是哪場賽事、哪個欄位。核實後即改，並記入下面的更正記錄。', ' and tell us which race and which field. Once verified we fix it right away and log it in the correction record below.'],
   ['<h2>更正記錄</h2>', '<h2>Correction log</h2>'],
-  ['我們改過的資料，全部記在這裡，新的排在前面。', 'Everything we have changed is recorded here, newest first.'],
+  ['資料更正會記在這裡，新的排在前面。', 'Data corrections are logged here, newest first.'],
   ['2026 年 12 月 14 日 — ', '14 December 2026 — '],
   ['2026 年 12 月 13 日 — ', '13 December 2026 — '],
   ['高雄馬拉松：比賽日期更正', 'Kaohsiung Marathon: race date corrected'],

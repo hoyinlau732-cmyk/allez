@@ -711,9 +711,13 @@ function fxLine(r) {
   if (r.region === 'china') grab(/([0-9,]+)[ ]?\u5143/g, 'CNY');
   if (!found.length) return '';
   found.sort(function (a, b) { return a.idx - b.idx; });
-  // One conversion per fee amount, in the fee text's own order — the
-  // reader maps conversions to price tiers by position, so duplicates
-  // are kept (two tiers can share a price) and nothing is dropped.
+  // One or two amounts: convert each, in the fee text's own order —
+  // the reader maps conversions to price tiers by position, so
+  // duplicates are kept (two tiers can share a price). Three or more
+  // amounts (tier ladders plus thresholds and surcharges) would render
+  // as a string of figures nobody can map back, so only the first
+  // amount — the entry-tier headline — is converted.
+  if (found.length >= 3) found = found.slice(0, 1);
   var parts = [];
   found.forEach(function (x) {
     var hkd = x.amt * FX[x.code];
@@ -6563,7 +6567,7 @@ function footerFor(lang) {
   return FOOTER;
 }
 const QUAL_PANEL = `    <div class="panel" id="qual-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>2 · 海外大賽達標差距：你與達標線相差多少？</strong></p>
+      <p style="font-size:15px"><strong>4 · 海外大賽達標差距：你與達標線相差多少？</strong></p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>賽事</label><select id="qual-race"><option value="boston-marathon-2027">波士頓馬拉松</option><option value="chicago-marathon-2027">芝加哥馬拉松</option><option value="nyc-marathon-2027">紐約馬拉松</option><option value="berlin-marathon-2027">柏林馬拉松</option><option value="london-marathon-2027">倫敦馬拉松（Good For Age）</option></select></div>
         <div class="fitem"><label>組別</label><select id="qual-sex"><option value="male">男子</option><option value="female">女子</option></select></div>
@@ -6578,7 +6582,7 @@ const QUAL_PANEL = `    <div class="panel" id="qual-panel" style="margin-bottom:
 function qualPanel(lang) {
   if (lang !== 'en') return QUAL_PANEL;
   return `    <div class="panel" id="qual-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>2 · Qualifying gap: how far are you from the standard?</strong></p>
+      <p style="font-size:15px"><strong>4 · Qualifying gap: how far are you from the standard?</strong></p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>Race</label><select id="qual-race"><option value="boston-marathon-2027">Boston Marathon</option><option value="chicago-marathon-2027">Chicago Marathon</option><option value="nyc-marathon-2027">New York City Marathon</option><option value="berlin-marathon-2027">Berlin Marathon</option><option value="london-marathon-2027">London Marathon (Good For Age)</option></select></div>
         <div class="fitem"><label>Group</label><select id="qual-sex"><option value="male">Men</option><option value="female">Women</option></select></div>
@@ -6594,7 +6598,7 @@ function qualPanel(lang) {
 function calcPanel(lang) {
   if (lang !== 'en') return CALC_PANEL;
   return `    <div class="panel" id="calc-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>1 · How far off the standard are you?</strong> Enter your PB and pick a target.</p>
+      <p style="font-size:15px"><strong>3 · How far off the standard are you?</strong> Enter your PB and pick a target.</p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>Distance</label><select id="calc-dist"><option value="marathon">Marathon</option><option value="half">Half marathon</option><option value="10k">10K</option></select></div>
         <div class="fitem"><label>Group</label><select id="calc-sex"><option value="male">Men</option><option value="female">Women</option></select></div>
@@ -6614,7 +6618,7 @@ function calcPanel(lang) {
 // 「差幾多」calculator panel — shared by /rankings and the /schkm hub
 // (single source; calcRun() + wiring live in the client script above).
 const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>1 · 差多少才能達標？</strong> 輸入 PB，選目標。</p>
+      <p style="font-size:15px"><strong>3 · 差多少才能達標？</strong> 輸入 PB，選目標。</p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>距離</label><select id="calc-dist"><option value="marathon">全馬</option><option value="half">半馬</option><option value="10k">10K</option></select></div>
         <div class="fitem"><label>組別</label><select id="calc-sex"><option value="male">男子</option><option value="female">女子</option></select></div>
@@ -6631,7 +6635,7 @@ const CALC_PANEL = `    <div class="panel" id="calc-panel" style="margin-bottom:
       <div style="margin-top:10px"><button type="button" class="btn btn-line" id="calc-src-toggle">標準來源與條款 ▸</button><p class="p-note" id="calc-src" style="display:none;margin-top:8px">百傑門檻是民間整理「香港長跑百傑」的入榜門檻（來源：hktop100.run）。渣馬挑戰組達標時間來自《渣打香港馬拉松 2027 條款及細則》：要在 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，於大會／世界田聯／AIMS 認可賽事以個人完成時間（Net Time）做到；半馬挑戰組另有比賽時限換算安排，一切以官方條款為準。</p></div>
     </div>`;
 const PRED_PANEL = `    <div class="panel" id="pred-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>3 · 成績預測：其他距離跑幾快？</strong> 輸入一項成績或一次訓練，預測各距離的時間。</p>
+      <p style="font-size:15px"><strong>1 · 成績預測：其他距離跑幾快？</strong> 輸入一項成績或一次訓練，預測各距離的時間。</p>
       <div class="chips" style="margin-top:12px">
         <button type="button" class="chip on" id="pred-tab-a">用比賽成績</button>
         <button type="button" class="chip" id="pred-tab-b">用訓練預測</button>
@@ -6700,7 +6704,7 @@ const PRED_PANEL = `    <div class="panel" id="pred-panel" style="margin-bottom:
 function predPanel(lang) {
   if (lang !== 'en') return PRED_PANEL;
   return `    <div class="panel" id="pred-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>3 · Race predictor: how fast at other distances?</strong> Enter one result or one workout and get predicted times for every distance.</p>
+      <p style="font-size:15px"><strong>1 · Race predictor: how fast at other distances?</strong> Enter one result or one workout and get predicted times for every distance.</p>
       <div class="chips" style="margin-top:12px">
         <button type="button" class="chip on" id="pred-tab-a">From a race result</button>
         <button type="button" class="chip" id="pred-tab-b">From a workout</button>
@@ -6819,7 +6823,7 @@ function hxSplitInputs(lang) {
 function hyroxPanel(lang) {
   const en = lang === 'en';
   return `    <div class="panel" id="hyrox-panel" style="margin-bottom:16px">
-      <p style="font-size:15px"><strong>${en ? '4 · HYROX podium standards' : '4 · HYROX 頒獎台標準'}</strong> ${en ? 'The running and station times it takes to reach the podium in each group, and how far you are from them.' : '各組別登上頒獎台所需的跑步與分站時間標準，以及你與標準的差距。'}</p>
+      <p style="font-size:15px"><strong>${en ? '2 · HYROX podium standards' : '2 · HYROX 頒獎台標準'}</strong> ${en ? 'The running and station times it takes to reach the podium in each group, and how far you are from them.' : '各組別登上頒獎台所需的跑步與分站時間標準，以及你與標準的差距。'}</p>
       <div class="fgrid" style="margin-top:12px">
         <div class="fitem"><label>${en ? 'Category' : '組別'}</label><select id="hx-cat"><option value="pro|M">${en ? 'Men Pro' : '男子單人 Pro'}</option><option value="open|M">${en ? 'Men Open' : '男子單人 Open'}</option><option value="pro|W">${en ? 'Women Pro' : '女子單人 Pro'}</option><option value="open|W">${en ? 'Women Open' : '女子單人 Open'}</option><option value="doubles|M">${en ? 'Men Doubles' : '男子雙人'}</option><option value="doubles|W">${en ? 'Women Doubles' : '女子雙人'}</option><option value="doubles|X">${en ? 'Mixed Doubles' : '混合雙人'}</option><option value="prodoubles|M">${en ? 'Men Pro Doubles' : '男子雙人 Pro'}</option><option value="prodoubles|W">${en ? 'Women Pro Doubles' : '女子雙人 Pro'}</option></select></div>
         <div class="fitem"><label>${en ? 'Age group' : '年齡組'}</label><select id="hx-age">${hxAgeOpts(lang)}</select></div>
