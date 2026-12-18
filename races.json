@@ -1,7 +1,7 @@
 {
  "generatedAt": "2026-12-16T04:12:26.306Z",
  "sourceLastCheckedAt": "2026-12-18",
- "count": 341,
+ "count": 346,
  "races": [
   {
    "sourceKey": "honolulu-marathon-2026",
@@ -31711,6 +31711,344 @@
      "startTimeNoteZh": "05:00",
      "startTimeNoteEn": "05:00"
     }
+   ]
+  },
+  {
+   "sourceKey": "shanghai-marathon-2027",
+   "nameZh": "上海馬拉松",
+   "nameEn": "Shanghai Marathon",
+   "region": "china",
+   "sport": "running",
+   "raceType": "road",
+   "startDate": "2027-12-05",
+   "endDate": null,
+   "dateLabel": null,
+   "venue": "起點：外灘金牛廣場；終點：徐家匯體育公園",
+   "organiser": "上海市體育局",
+   "eventsNote": "全程馬拉松及競速輪椅馬拉松；前一日（12 月 4 日）另設上馬健身跑",
+   "entryMethod": "抽籤制，經上馬官網（shang-ma.com）或上馬 App 報名。2027 年賽事已定於 2027 年 12 月 5 日舉行，組委會公布報名工作不晚於 2027 年 4 月底啟動，具體抽籤日程尚未公布。2026 年安排可作參考：4 月 29 日至 5 月 29 日預報名，6 月 30 日公布抽籤結果，中籤者須於 7 月 20 日前繳費；另設成績直通名額，予上海女子半馬、蘇州河半馬及上海半馬的前列跑手。",
+   "feeNote": "2027 年收費官方未有公布（2026 年：中國內地及港澳台跑手 CNY 200；外國跑手 US$160）",
+   "entryDeadline": null,
+   "entryOpenDate": null,
+   "ballotOpenDate": null,
+   "ballotCloseDate": null,
+   "ballotResultDate": null,
+   "entryMethodType": "ballot",
+   "entryStatus": "tbc",
+   "prizeNote": null,
+   "certNote": null,
+   "guideSteps": [
+    "此賽事採抽籤制：前往官方網站或指定平台開設帳戶，於公布的申請期內遞交申請（多數於中籤後才扣款）。",
+    "留意官方公布的抽籤結果日期；中籤後須於限期內確認並完成付款，逾期名額將被取消。",
+    "海外跑手多數設有國際抽籤或國際名額，申請時填寫護照資料並選擇所屬地區。",
+    "未中籤者可留意官方慈善名額或認可國際旅行社套餐，費用與條款以官方公布為準。"
+   ],
+   "sourceUrl": "https://www.shang-ma.com",
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": "2026-12-19",
+   "photoCc": null,
+   "resultsUrl": null,
+   "photosUrl": null,
+   "certUrl": null,
+   "feeNoteEn": "The 2027 fee has not been published (2026: CNY 200 for runners from mainland China, Hong Kong, Macao and Taiwan; US$160 for other foreign nationals)",
+   "guideStepsEn": [
+    "Entries are by ballot: create an account on the official site or designated platform and apply within the announced application period (most charge only if you are drawn).",
+    "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
+    "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
+    "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
+   ],
+   "entryMethodEn": "Ballot entry via the official website (shang-ma.com) or the Shanghai Marathon app. The 2027 race is set for 5 December 2027; the organisers have announced that entry work will start no later than the end of April 2027, with the detailed ballot schedule not yet published. For reference, the 2026 arrangements were: pre-entry from 29 April to 29 May, ballot results on 30 June, and payment by 20 July for drawn runners; direct-entry places were also offered to top finishers at the Shanghai Women's Half Marathon, the Suzhou Creek Half Marathon and the Shanghai Half Marathon.",
+   "eventsNoteEn": "Marathon and racing wheelchair marathon; a standalone fitness run (健康跑) is held the day before, on 4 December",
+   "entryType": "ballot",
+   "qualifyNote": "參賽者須於比賽日年滿 20 歲（2026 年賽事規程）。大眾名額以抽籤分配；2026 年另設成績直通名額，2027 年直通安排尚未公布。",
+   "lastVerified": "2026-12-19",
+   "fee": {
+    "status": "unannounced",
+    "items": [],
+    "surcharges": [],
+    "referenceItems": [
+     {
+      "kind": "entry",
+      "labelZh": "2026 年：中國內地及港澳台跑手",
+      "amount": 200,
+      "currency": "CNY",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true
+     },
+     {
+      "kind": "entry",
+      "labelZh": "2026 年：外國跑手",
+      "amount": 160,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true
+     }
+    ]
+   },
+   "stages": [
+    {
+     "kind": "race",
+     "date": "2027-12-05",
+     "time": null,
+     "tzLabelZh": null,
+     "tzLabelEn": null,
+     "ianaZone": null,
+     "timeHkt": null,
+     "endDate": null,
+     "startTimeNoteZh": null,
+     "startTimeNoteEn": null
+    }
+   ]
+  },
+  {
+   "sourceKey": "shenzhen-marathon-2027",
+   "nameZh": "深圳馬拉松",
+   "nameEn": "Shenzhen Marathon",
+   "region": "china",
+   "sport": "running",
+   "raceType": "road",
+   "startDate": null,
+   "endDate": null,
+   "dateLabel": null,
+   "venue": "起點：深圳市民中心；終點：寶安區海濱廣場",
+   "organiser": "深圳市人民政府",
+   "eventsNote": "全程馬拉松（2026 年賽事規模 30,000 人）",
+   "entryMethod": "抽籤制，經賽事官網或「馬拉馬拉」App 報名。2027 年賽事日期及報名安排尚未公布。2026 年安排可作參考：9 月 20 日至 28 日預報名，10 月 16 日起可查詢抽籤結果並繳費，中籤者須於 10 月 22 日前完成繳費；另設大眾精英成績直通名額（上限 3,000 人，超額時抽籤決定）。",
+   "feeNote": "2027 年收費官方未有公布（2026 年為 CNY 200）",
+   "entryDeadline": null,
+   "entryOpenDate": null,
+   "ballotOpenDate": null,
+   "ballotCloseDate": null,
+   "ballotResultDate": null,
+   "entryMethodType": "ballot",
+   "entryStatus": "tbc",
+   "prizeNote": null,
+   "certNote": null,
+   "guideSteps": [
+    "此賽事採抽籤制：前往官方網站或指定平台開設帳戶，於公布的申請期內遞交申請（多數於中籤後才扣款）。",
+    "留意官方公布的抽籤結果日期；中籤後須於限期內確認並完成付款，逾期名額將被取消。",
+    "海外跑手多數設有國際抽籤或國際名額，申請時填寫護照資料並選擇所屬地區。",
+    "未中籤者可留意官方慈善名額或認可國際旅行社套餐，費用與條款以官方公布為準。"
+   ],
+   "sourceUrl": "http://shenzhenmarathon.org.cn",
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": "2026-12-19",
+   "photoCc": null,
+   "resultsUrl": null,
+   "photosUrl": null,
+   "certUrl": null,
+   "feeNoteEn": "The 2027 fee has not been published (2026: CNY 200)",
+   "guideStepsEn": [
+    "Entries are by ballot: create an account on the official site or designated platform and apply within the announced application period (most charge only if you are drawn).",
+    "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
+    "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
+    "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
+   ],
+   "entryMethodEn": "Ballot entry via the official website or the Maramara app. The 2027 race date and entry arrangements have not been announced yet. For reference, the 2026 arrangements were: pre-entry from 20 to 28 September, ballot results and payment from 16 October, with drawn runners required to pay by 22 October; direct-entry places (capped at 3,000, balloted if oversubscribed) were also offered to runners meeting the published elite amateur standards.",
+   "eventsNoteEn": "Marathon (the 2026 edition had a field of 30,000)",
+   "entryType": "ballot",
+   "qualifyNote": "參賽者須年滿 20 歲，並須於報名截止前 24 個月內完成一次全程馬拉松或兩次半程馬拉松（以中國田協 A 類賽事成績為準）；符合大眾精英成績標準者可爭取直通名額（以上為 2026 年安排，2027 年細則尚未公布）。",
+   "lastVerified": "2026-12-19",
+   "tbcKind": "unannounced",
+   "fee": {
+    "status": "unannounced",
+    "items": [],
+    "surcharges": [],
+    "referenceItems": [
+     {
+      "kind": "entry",
+      "labelZh": "2026 年",
+      "amount": 200,
+      "currency": "CNY",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true
+     }
+    ]
+   }
+  },
+  {
+   "sourceKey": "chiang-mai-utmb-2027",
+   "nameZh": "清邁 by UTMB",
+   "nameEn": "HOKA Chiang Mai Thailand by UTMB",
+   "region": "thailand",
+   "sport": "running",
+   "raceType": "trail",
+   "startDate": null,
+   "endDate": null,
+   "dateLabel": null,
+   "venue": "泰國清邁：茵他儂國家公園（Doi Inthanon）及 PAO Park",
+   "organiser": "UTMB World Series",
+   "eventsNote": "UTMB 世界系列賽亞洲 Major。2026 年賽事組別：CHIANG DAO 160（167K）、ELEPHANT 100（94K）、PAGODA 50（57K）、HMONG 50（60K）、SUTHEP 20（28K）、INTHANON 20（20K）、CHEDI 20（17K）",
+   "entryMethod": "先到先得，經 MyUTMB／UTMB 官方平台報名。2027 年賽事日期及報名安排尚未公布；2026 年賽事於 11 月 27 日至 12 月 6 日舉行，經 UTMB 官方平台報名，額滿即止。",
+   "feeNote": "2027 年收費官方未有公布",
+   "entryDeadline": null,
+   "entryOpenDate": null,
+   "ballotOpenDate": null,
+   "ballotCloseDate": null,
+   "ballotResultDate": null,
+   "entryMethodType": null,
+   "entryStatus": "tbc",
+   "prizeNote": null,
+   "certNote": null,
+   "guideSteps": [
+    "所有跑手均可報名；先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；部分長距離組別或設 UTMB Index 優先報名時段。",
+    "前往賽事官方頁面選擇距離組別，於報名期內網上報名，先到先得，額滿即止。",
+    "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
+    "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
+   ],
+   "sourceUrl": "https://chiangmai.utmb.world",
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": "2026-12-19",
+   "photoCc": null,
+   "resultsUrl": null,
+   "photosUrl": null,
+   "certUrl": null,
+   "feeNoteEn": "The 2027 entry fee has not been published by the organiser.",
+   "guideStepsEn": [
+    "All runners may enter; first create a MyUTMB account at utmb.world and complete your profile; some long-distance categories may have a UTMB Index priority entry window.",
+    "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
+    "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
+    "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
+   ],
+   "entryMethodEn": "First come, first served, entered via MyUTMB / the UTMB official platform. The 2027 dates and entry arrangements have not been announced yet; the 2026 edition was held from 27 November to 6 December and entered via the UTMB platform until full.",
+   "eventsNoteEn": "The Asia Major of the UTMB World Series. The 2026 edition offered: CHIANG DAO 160 (167K), ELEPHANT 100 (94K), PAGODA 50 (57K), HMONG 50 (60K), SUTHEP 20 (28K), INTHANON 20 (20K) and CHEDI 20 (17K)",
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-19",
+   "tbcKind": "unannounced",
+   "fee": {
+    "status": "unannounced",
+    "items": [],
+    "surcharges": [],
+    "referenceItems": []
+   },
+   "aliases": [
+    "清邁越野賽"
+   ]
+  },
+  {
+   "sourceKey": "transjeju-utmb-2027",
+   "nameZh": "TransJeju by UTMB",
+   "nameEn": "TransJeju by UTMB",
+   "region": "korea",
+   "sport": "running",
+   "raceType": "trail",
+   "startDate": null,
+   "endDate": null,
+   "dateLabel": null,
+   "venue": "韓國濟州島：濟州世界盃競技場（Jeju World Cup Stadium）",
+   "organiser": "UTMB World Series",
+   "eventsNote": "2026 年賽事組別：Jeju100M（148K）、Jeju100K（104K）、Jeju60K（60K）、Jeju20K（20K）",
+   "entryMethod": "先到先得，經 MyUTMB／UTMB 官方平台報名。2027 年賽事日期及報名安排尚未公布；2026 年賽事於 10 月 2 日至 4 日舉行，經 UTMB 官方平台報名，額滿即止。",
+   "feeNote": "2027 年收費官方未有公布",
+   "entryDeadline": null,
+   "entryOpenDate": null,
+   "ballotOpenDate": null,
+   "ballotCloseDate": null,
+   "ballotResultDate": null,
+   "entryMethodType": null,
+   "entryStatus": "tbc",
+   "prizeNote": null,
+   "certNote": null,
+   "guideSteps": [
+    "所有跑手均可報名；先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；部分長距離組別或設 UTMB Index 優先報名時段。",
+    "前往賽事官方頁面選擇距離組別，於報名期內網上報名，先到先得，額滿即止。",
+    "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
+    "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
+   ],
+   "sourceUrl": "https://transjeju.utmb.world",
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": "2026-12-19",
+   "photoCc": null,
+   "resultsUrl": null,
+   "photosUrl": null,
+   "certUrl": null,
+   "feeNoteEn": "The 2027 entry fee has not been published by the organiser.",
+   "guideStepsEn": [
+    "All runners may enter; first create a MyUTMB account at utmb.world and complete your profile; some long-distance categories may have a UTMB Index priority entry window.",
+    "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
+    "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
+    "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
+   ],
+   "entryMethodEn": "First come, first served, entered via MyUTMB / the UTMB official platform. The 2027 dates and entry arrangements have not been announced yet; the 2026 edition was held from 2 to 4 October and entered via the UTMB platform until full.",
+   "eventsNoteEn": "The 2026 edition offered: Jeju100M (148K), Jeju100K (104K), Jeju60K (60K) and Jeju20K (20K)",
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-19",
+   "tbcKind": "unannounced",
+   "fee": {
+    "status": "unannounced",
+    "items": [],
+    "surcharges": [],
+    "referenceItems": []
+   },
+   "aliases": [
+    "濟州越野賽"
+   ]
+  },
+  {
+   "sourceKey": "translantau-utmb-2027",
+   "nameZh": "TransLantau by UTMB",
+   "nameEn": "TransLantau by UTMB",
+   "region": "hong_kong",
+   "sport": "running",
+   "raceType": "trail",
+   "startDate": null,
+   "endDate": null,
+   "dateLabel": null,
+   "venue": "大嶼山：梅窩銀河花園（Mui Wo River Silver Garden）",
+   "organiser": "UTMB World Series",
+   "eventsNote": "2026 年賽事組別：TransLantau100（104K）、TransLantau50（45K）、TransLantau25（27K）、TransLantau15（15K）",
+   "entryMethod": "先到先得，經 MyUTMB／UTMB 官方平台報名，不設抽籤。2027 年賽事日期及報名安排尚未公布；2026 年賽事於 4 月 14 日開報，UTMB Index 持有人設 48 小時優先報名時段，其後開放予所有跑手，額滿即止。",
+   "feeNote": "2027 年收費官方未有公布",
+   "entryDeadline": null,
+   "entryOpenDate": null,
+   "ballotOpenDate": null,
+   "ballotCloseDate": null,
+   "ballotResultDate": null,
+   "entryMethodType": null,
+   "entryStatus": "tbc",
+   "prizeNote": null,
+   "certNote": null,
+   "guideSteps": [
+    "所有跑手均可報名；先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；部分長距離組別或設 UTMB Index 優先報名時段。",
+    "前往賽事官方頁面選擇距離組別，於報名期內網上報名，先到先得，額滿即止。",
+    "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
+    "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
+   ],
+   "sourceUrl": "https://translantau.utmb.world",
+   "note": null,
+   "lastYearNote": null,
+   "verifiedAt": "2026-12-19",
+   "photoCc": null,
+   "resultsUrl": null,
+   "photosUrl": null,
+   "certUrl": null,
+   "feeNoteEn": "The 2027 entry fee has not been published by the organiser.",
+   "guideStepsEn": [
+    "All runners may enter; first create a MyUTMB account at utmb.world and complete your profile; some long-distance categories may have a UTMB Index priority entry window.",
+    "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
+    "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
+    "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
+   ],
+   "entryMethodEn": "First come, first served, entered via MyUTMB / the UTMB official platform; there is no ballot. The 2027 dates and entry arrangements have not been announced yet; entries for the 2026 edition opened on 14 April, with a 48-hour priority window for UTMB Index holders before opening to all runners, until full.",
+   "eventsNoteEn": "The 2026 edition offered: TransLantau100 (104K), TransLantau50 (45K), TransLantau25 (27K) and TransLantau15 (15K)",
+   "entryType": "fcfs",
+   "lastVerified": "2026-12-19",
+   "tbcKind": "unannounced",
+   "fee": {
+    "status": "unannounced",
+    "items": [],
+    "surcharges": [],
+    "referenceItems": []
+   },
+   "aliases": [
+    "飛越大嶼山"
    ]
   }
  ]
