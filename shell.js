@@ -1577,14 +1577,12 @@ function card(r) {
   var ballotTxt = '';
   if (r.ballotOpenDate) ballotTxt = fmtDateYMD(r.ballotOpenDate) + ballotOpenTimeTxt(r) + (r.ballotCloseDate ? ' 至 ' + fmtDateYMD(r.ballotCloseDate) + ballotCloseTimeTxt(r) : '') + (r.ballotResultDate ? '；結果公布：' + fmtDateYMD(r.ballotResultDate) + ballotResultTimeTxt(r) : '');
   var openTxt = entryWindow(r) ? '' : (entryOpenDateOf(r) ? fmtDateYMD(entryOpenDateOf(r)) + openTimeTxt(r) : '');
-  var photoCc = (r.photoCc && r.photoCc.src) ? '<figure class="racephoto"><img src="' + esc(r.photoCc.src) + '" alt="" loading="lazy"><figcaption>相片：' + esc(r.photoCc.credit || '') + (r.photoCc.license ? '（' + esc(r.photoCc.license) + '）' : '') + '</figcaption></figure>' : '';
   var anch = '';
   if (lifecycleHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-ballot">' + (r.entryType === 'mixed' ? (EN ? 'Entry timeline' : '報名時間表') : (EN ? 'Ballot' : '抽籤安排')) + '</button>';
   if (routesHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-routes">' + (EN ? 'Entry routes' : '報名途徑') + '</button>';
   if (docsHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-docs">' + (EN ? 'Documents' : '文件清單') + '</button>';
   if (preraceHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-prerace">' + (EN ? 'Pre-race pack' : '賽前包') + '</button>';
   if (eligHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-elig">' + (EN ? 'Requirements' : '資格') + '</button>';
-  if (courseFactsHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-course">' + (EN ? 'Course' : '賽道') + '</button>';
   if (postRaceHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-post">' + (EN ? 'After the race' : '賽後') + '</button>';
   anch += '<button type="button" class="chip anch" data-cmttoggle="' + key + '" data-scrollto="cmt-' + key + '">' + (EN ? 'Reviews' : '後感') + '</button>';
   anch = '<div class="anchorrow">' + anch + '</div>';
@@ -1621,14 +1619,12 @@ function card(r) {
     + '<div class="ep-area" id="ep-' + key + '"></div>';
   if (!isFinished && entryLive(r)) esRows += '<button type="button" class="es-row" data-esremind="' + key + '">' + (EN ? 'Email reminders' : '登記提醒') + '</button>';
   else if (!entryLive(r) || isFinished) esRows += officialRow;
-  /* Wave 8 (G1): 分享 rides with the main rows, immediately after the
-     primary actions — it used to sit sixth, buried in the secondary
-     group, where nobody found it. */
-  esRows += '<button type="button" class="es-row" data-esshare="' + key + '">' + (EN ? 'Share ▾' : '分享 ▾') + '</button>'
-    + '<span class="sharemenu" id="esm-' + key + '" style="display:none"><button class="btn btn-line" data-share="' + key + '">' + (EN ? 'Copy link' : '分享連結') + '</button><button class="btn btn-line" data-sharecard="' + key + '">' + (EN ? 'Share card' : '分享圖卡') + '</button></span>';
   /* Wave 7 dedupe: no 加入我的清單 row in the sheet — the 想報名 toggle
      sits directly beside the 報名 button that opens this sheet, on the
      same card. */
+  /* Cut batch 1 (audit item 51): the sheet share row duplicated the
+     visible share bar on the detail page — removed; sharing lives
+     in the share bar only. */
   var esSec = '';
   esSec += '<button type="button" class="es-row es-nav" data-guide="' + key + '" data-esgoto="g-' + key + '">' + (EN ? 'Entry guide' : '報名指南') + '</button>';
   esSec += '<button type="button" class="es-row" data-entered="' + key + '">' + (entOn ? (EN ? '✓ Entered' : '✓ 已報名') : (EN ? 'Mark as entered' : '標記已報名')) + '</button>';
@@ -1678,11 +1674,9 @@ function card(r) {
     + (r.qualifyNote ? field('達標', (KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : r.qualifyNote)) : '')
     + field('獎金', r.prizeNote)
     + field('備註', r.note)
-    + field('上屆情況', r.lastYearNote)
     + '</div>'
     + (r.certNote ? '<div class="cert">' + esc(r.certNote) + '</div>' : '')
     + deep
-    + photoCc
     + srcLine
     + '</div>'
     + lifecycleHtml(r)
@@ -1690,7 +1684,6 @@ function card(r) {
     + docsHtml(r)
     + preraceHtml(r)
     + eligHtml(r)
-    + courseFactsHtml(r)
     + postRaceHtml(r)
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
     + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問問這場比賽（例如：外國人能報名嗎？）"><button class="btn btn-red" data-ask="' + key + '">提問</button></div><div class="askans" id="askans-' + key + '"></div></div>'
@@ -2350,7 +2343,7 @@ function renderComments(key) {
   var d = CMT_DATA[key];
   if (!list || !d) return;
   var canPost = key === 'hakone-2027' || !!(d.elig && d.elig.canPost);
-  if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">' + (key === 'hakone-2027' ? '尚無人留言 — 支持哪一隊？留第一句。' : '尚無參賽後感。') + '</div>'; applyCmtGate(key); return; }
+  if (!d.comments || !d.comments.length) { list.innerHTML = '<div class="cmt-empty">' + (key === 'hakone-2027' ? '尚無人留言 — 支持哪一隊？留第一句。' : '尚無參賽後感。') + '</div>'; applyCmtGate(key); applyCmtVisibility(key); return; }
   var avgHtml = (d.ratingCount && d.ratingAvg) ? '<div class="cmt-avg">參加者評分 <span class="stars">' + starsStr(Math.round(d.ratingAvg)) + '</span> ' + Number(d.ratingAvg).toFixed(1) + ' / 5（' + d.ratingCount + ' 個評分）</div>' : '';
   var aggHtml = '';
   if (d.subAvg) {
@@ -2394,7 +2387,7 @@ function renderComments(key) {
   bindUseful(list);
   bindReports(list);
   bindCommentActions(list, key);
-  applyCmtGate(key);
+  applyCmtGate(key); applyCmtVisibility(key);
 }
 function bindCommentActions(list, key) {
   var sbs = list.querySelectorAll('[data-cmtsort]');
@@ -2479,6 +2472,47 @@ function applyCmtGate(key) {
     // re-reads eligibility and the form opens in place.
     setTimeout(function () { loadComments(k4); }, 900);
   };
+}
+/* Cut batch 1 (2026-12-18, audit items 49/68): an empty review room
+   is not rendered. When a race has no reviews yet and the server does
+   not confirm this visitor may post, the review interface (gate line,
+   rating form, stars) collapses to a single line and the review
+   entrances for that race are hidden. As soon as a first review
+   exists or the visitor becomes eligible, the next comments load
+   restores the full interface — the posting gate itself is unchanged.
+   The Hakone spectator box keeps its open behaviour. */
+function applyCmtVisibility(key) {
+  if (key === 'hakone-2027') return;
+  var box = document.getElementById('cmt-' + key);
+  if (!box) return;
+  var d = CMT_DATA[key];
+  if (!d) return;
+  var show = !!((d.comments && d.comments.length) || (d.elig && d.elig.canPost));
+  var line = document.getElementById('cmtline-' + key);
+  if (!line && box.parentNode && box.parentNode.children) {
+    var sib = box.parentNode.children;
+    for (var si = 0; si < sib.length; si++) if (sib[si].id === 'cmtline-' + key) { line = sib[si]; break; }
+  }
+  var tg = document.querySelectorAll('[data-cmttoggle="' + key + '"]');
+  var i;
+  if (show) {
+    if (line) line.style.display = 'none';
+    if (box.getAttribute('data-collapsed')) { box.removeAttribute('data-collapsed'); box.style.display = ''; }
+    for (i = 0; i < tg.length; i++) tg[i].style.display = '';
+    return;
+  }
+  if (!line) {
+    line = document.createElement('div');
+    line.id = 'cmtline-' + key;
+    line.className = 'cmt-empty';
+    line.style.marginTop = '12px';
+    line.textContent = EN ? 'After the race, participants will be invited to share their reviews.' : '賽後後感會邀請參賽者分享。';
+    box.parentNode.insertBefore(line, box);
+  }
+  line.style.display = '';
+  box.setAttribute('data-collapsed', '1');
+  box.style.display = 'none';
+  for (i = 0; i < tg.length; i++) tg[i].style.display = 'none';
 }
 function loadComments(key) {
   var list = document.getElementById('cmtlist-' + key);
@@ -7274,7 +7308,7 @@ const FOOTER = `  <footer>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">全世界比賽日曆。</div>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">Beta 版 — 賽事資料持續核實更新中</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">合作方案 →</a></div>
-        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">資料如何核實、出錯如何處理：<a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">我們如何核實資料・更正記錄 →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">資料如何核實、出錯如何處理：<a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">我們如何核實資料 →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">去海外比賽：<a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">海外賽事套票 →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)"><a href="/about" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">關於 ALLEZ</a>・<a href="/privacy" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">私隱政策</a>・<a href="/terms" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">使用條款</a></div>
       </div>
@@ -7288,7 +7322,7 @@ const FOOTER_EN = `  <footer>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">A race calendar for the world.</div>
         <div style="color:var(--dim);font-size:13px;margin-top:6px">Beta — race data is being verified and updated continuously</div>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">Organisers &amp; brands: <a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Partnership options →</a></div>
-        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">How data is verified and corrected: <a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">How we check our data · correction log →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">How data is verified and corrected: <a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">How we check our data →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">Racing overseas: <a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Overseas race packages →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)"><a href="/about" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">About ALLEZ</a> · <a href="/privacy" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Privacy</a> · <a href="/terms" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Terms</a></div>
       </div>

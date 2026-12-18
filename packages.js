@@ -94,7 +94,6 @@ function card(r, en) {
     + (tp.soldOut
       ? '<span class="btn btn-line" aria-disabled="true" style="opacity:.5;pointer-events:none">' + (en ? 'Sold out — Holication' : '已售罄 — Holication') + '</span>'
       : '<a class="btn btn-line" href="' + esc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — Holication ↗' : '報名套票 — Holication ↗') + '</a>')
-    + '<a class="btn btn-line" href="/running-class" style="text-decoration:none">' + (en ? 'Race training — Sportiverse ↗' : '比賽訓練 — Sportiverse ↗') + '</a>'
     + '</div></div>';
 }
 

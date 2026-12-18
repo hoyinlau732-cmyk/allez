@@ -2112,29 +2112,6 @@ function packageSection(r, lang) {
     + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. See Holication for prices.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。價錢以 Holication 為準。') + '</p>'
     + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">' + btn + trainingBtn(en) + '</div>' + partnerNote(en) + '</div></section>';
 }
-// Ballot cross-link strip: on race pages whose entry runs by ballot
-// (entryMethodType in the data), point to the /packages hub as another
-// route in. The strip links to the hub generally — it never implies THIS
-// race has a package; races that do carry one render packageSection
-// above instead, so the strip stays off those pages.
-function ballotStrip(r, lang) {
-  if (!r || r.entryMethodType !== 'ballot') return '';
-  if (r.travelPackage && r.travelPackage.url) return '';
-  // No package upsell where it cannot help: the race is over, its entry
-  // has closed, or it is a Hong Kong race (the strip sells overseas
-  // packages).
-  const raceDay2 = r.endDate || r.startDate;
-  if (raceDay2 && raceDay2 < hkToday()) return '';
-  if (entryPhaseSrv(r) === 'closed') return '';
-  if (r.region === 'hong_kong') return '';
-  const en = lang === 'en';
-  return '<section class="sec"><a class="rk-linkcard" href="/packages">'
-    + '<span class="t">' + (en ? 'Rather not wait for the ballot?' : '不想等抽籤？') + '</span><br>'
-    + '<span style="color:var(--dim);font-size:13.5px">' + (en
-      ? 'See the overseas race packages (race entry + hotel) — provided by Holication, a licensed travel agency.'
-      : '看看海外賽事套票（參賽名額＋酒店）— 由持牌旅行社 Holication 提供。') + '</span><br>'
-    + '<span class="go">' + (en ? 'See packages →' : '看套票 →') + '</span></a></section>';
-}
 // Canonical public base for every generated absolute URL (sitemap, OG
 // tags, robots). The Render hostname stays reachable, but generated
 // URLs always use the custom domain.
@@ -2216,7 +2193,6 @@ function raceLanding(r, lang) {
     + '<p class="sec-sub">' + svgEsc([dateTxt, venueTxt, r.organiser || ''].filter(Boolean).join(' · ')) + '</p>'
     + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><div class="skel" aria-hidden="true"><div class="sk-bar w40"></div><div class="sk-bar w70"></div><div class="sk-bar w55"></div><div class="sk-bar"></div><div class="sk-bar w70"></div></div></div>' + formCard + '</section>'
     + packageSection(r, lang)
-    + ballotStrip(r, lang)
     + postRaceSection(r, lang)
     // Standard entry form: non-empty only when a listed organiser
     // config is bound to this race (the unlisted pilot never shows).

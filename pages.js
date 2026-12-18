@@ -98,8 +98,7 @@ const SEC_FIRST = `  <section class="sec" id="sec-first">
       <div class="first-list" id="first-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
     </div>
   </section>`;
-const TOOLBAR = `  <div style="margin-bottom:10px"><a class="btn btn-line" href="/deadlines#sec-openings" style="text-decoration:none">即將開報的賽事 →</a></div>
-  <div class="toolbar" id="toolbar">
+const TOOLBAR = `  <div class="toolbar" id="toolbar">
     <div class="tb-row1">
       <span class="tb-title"><span class="bar"></span>篩選</span>
       <span class="tb-count" id="tb-count"></span>
@@ -376,7 +375,7 @@ const HUB_TOOLS = `  <section class="sec" id="sec-hub-tools">
         <span class="go">計數機 →</span>
       </a>
     </div>
-    <p class="hub-sublinks">焦點專頁：<a href="/schkm">渣打香港馬拉松 2027 專頁</a>・<a href="/hakone">箱根駅伝 2027 形勢</a>・<a href="/taipei">台北馬拉松 2026 形勢</a>・<a href="/running-class">Sportiverse 跑步訓練班</a>・<a href="/column">專欄</a></p>
+    <p class="hub-sublinks">焦點專頁：<a href="/schkm">渣打香港馬拉松 2027 專頁</a>・<a href="/hakone">箱根駅伝 2027 形勢</a>・<a href="/taipei">台北馬拉松 2026 形勢</a>・<a href="/running-class">Sportiverse 跑步訓練班</a></p>
   </section>
 `;
 const HUB_CD = `  <section class="sec" id="sec-hub-cd">
@@ -480,7 +479,6 @@ const CAL_SEC = `  <section class="sec" id="sec-calendar">
     <div id="cal-day" style="margin-top:16px"></div>
   </section>
 `;
-const MATCH_CTA = '<div style="margin-top:14px"><a class="btn btn-ink" href="/calendar" style="text-decoration:none">你的賽事日曆 →</a></div>';
 
 const SEC_PBGAP = `  <section class="sec" id="sec-pbgap">
     <div class="sec-head"><h2>你差多少</h2><span class="line"></span></div>
@@ -851,7 +849,7 @@ function build(name, lang) {
   if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + HUB_KEY + HUB_PKG + HUB_CD + HUB_MATCH + HUB_RACES + HUB_FIRST + HUB_TOOLS + HUB_TOP100, lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
-  else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI + MATCH_CTA, lang) });
+  else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI, lang) });
   else if (name === 'deadlines') out = shell.page({ title: TITLES.deadlines[lang === 'en' ? 1 : 0], page: 'deadlines', active: 'deadlines', lang: lang, body: T(SEC_COUNTDOWN + SEC_OPENINGS, lang) });
   else if (name === 'rankings') out = shell.page({ title: TITLES.rankings[lang === 'en' ? 1 : 0], page: 'rankings', active: 'rankings', lang: lang, body: T(secRankings(lang), lang) });
   else if (name === 'my') out = shell.page({ title: TITLES.my[lang === 'en' ? 1 : 0], page: 'my', active: 'my', lang: lang, body: T(SEC_MINE + SEC_PBGAP + SEC_MY_ACCOUNT, lang) });
