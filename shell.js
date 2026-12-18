@@ -526,6 +526,17 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .ep-area { padding: 6px 10px 10px; font-size: 13.5px; }
   .ep-area p { margin: 0; }
   .lifecycle .lc-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+  .rt-rows { display: flex; flex-direction: column; }
+  .rt-row { padding: 8px 0; border-top: 1px solid var(--line); }
+  .rt-row:first-child { border-top: none; padding-top: 2px; }
+  .rt-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .rt-name { font-size: 14px; font-weight: 800; }
+  .rt-win { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+  .rt-note { font-size: 13px; color: var(--dim); line-height: 1.6; margin-top: 2px; }
+  .rt-fee { font-size: 13px; margin-top: 2px; }
+  .rt-link { font-size: 13px; margin-top: 2px; }
+  .rt-closed { opacity: .62; }
+  .rt-tags { font-size: 12.5px; color: var(--dim); font-weight: 700; margin-top: 4px; }
   .docs-list { margin: 6px 0 2px; padding-left: 18px; font-size: 13px; color: var(--ink2); line-height: 1.65; }
   .elig-item { display: flex; gap: 8px; font-size: 13.5px; line-height: 1.6; padding: 3px 0; }
   .elig-k { flex: 0 0 auto; min-width: 62px; font-weight: 700; }
@@ -1477,6 +1488,7 @@ function card(r) {
   var photoCc = (r.photoCc && r.photoCc.src) ? '<figure class="racephoto"><img src="' + esc(r.photoCc.src) + '" alt="" loading="lazy"><figcaption>相片：' + esc(r.photoCc.credit || '') + (r.photoCc.license ? '（' + esc(r.photoCc.license) + '）' : '') + '</figcaption></figure>' : '';
   var anch = '';
   if (lifecycleHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-ballot">' + (r.entryType === 'mixed' ? (EN ? 'Entry timeline' : '報名時間表') : (EN ? 'Ballot' : '抽籤安排')) + '</button>';
+  if (routesHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-routes">' + (EN ? 'Entry routes' : '報名途徑') + '</button>';
   if (docsHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-docs">' + (EN ? 'Documents' : '文件清單') + '</button>';
   if (preraceHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-prerace">' + (EN ? 'Pre-race pack' : '賽前包') + '</button>';
   if (eligHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-elig">' + (EN ? 'Requirements' : '資格') + '</button>';
@@ -1582,6 +1594,7 @@ function card(r) {
     + srcLine
     + '</div>'
     + lifecycleHtml(r)
+    + routesHtml(r)
     + docsHtml(r)
     + preraceHtml(r)
     + eligHtml(r)
@@ -1624,6 +1637,7 @@ function cardSlim(r) {
     + '<h3><a href="/race/' + key + '">' + esc(dispName(r)) + '</a></h3>'
     + '<div class="badges">' + badges + '</div>'
     + ((entryPhase(r) === 'partial' && (r.partialNote || r.partialNoteEn)) ? '<div class="meta" style="margin-top:2px">' + esc(EN ? (r.partialNoteEn || r.partialNote) : r.partialNote) + '</div>' : '')
+    + routeTagsHtml(r)
     + '<div class="s-facts">'
     + (fact0 ? '<span class="s-fact">' + esc(fact0) + '</span>' : '')
     + (fact1 ? '<span class="s-fact">' + esc(fact1) + '</span>' : '')
@@ -2565,6 +2579,168 @@ function lifecycleHtml(r) {
   }
   return '<div class="lifecycle" id="rs-ballot"><div class="lc-title">' + (mixed ? (EN ? 'Entry timeline' : '報名時間表') : (EN ? 'Ballot timeline' : '抽籤時間表')) + '</div>'
     + '<div class="lc-steps">' + steps + '</div>' + form + '</div>';
+}
+/* ==== wave 17 — 報名途徑 (entry routes) ====
+   Every legitimate way into the race, as one structured list on the
+   detail page. Routes come from two sources only: (1) derived from
+   the record's own verified fields — the ballot window, the main
+   first-come / qualifying entry, the second deadline of a mixed race,
+   the Holication package — and (2) the record's entryRoutes list,
+   whose items are condensations of the same record's verified entry
+   text (charity / waiting list / member / tour / extra qualifying
+   routes). Nothing is invented: a route with no verified window and
+   no verified status renders with no status chip, and a race whose
+   record supports no structured route falls back to the verified
+   entry-method text. Statuses are computed live: derived main routes
+   take the shared phase machine (entryPhase), windowed routes flip
+   at their stored instants via stageInstantMs, so after a ballot
+   closes the still-open alternatives sort to the top — the Plan B
+   view. */
+var ROUTE_TYPE_ZH = { ballot: '公開抽籤', qualifying: '達標・資格直入', fcfs: '先到先得公開報名', charity: '慈善名額', package: '官方套票・旅行團', tour: '官方旅行社名額', waitlist: '候補名單', elite: '精英・邀請通道', member: '會員優先' };
+var ROUTE_TYPE_EN = { ballot: 'Public ballot', qualifying: 'Qualifying entry', fcfs: 'First come, first served', charity: 'Charity places', package: 'Official package', tour: 'Official tour operator places', waitlist: 'Waiting list', elite: 'Elite / invitation', member: 'Member priority' };
+var ROUTE_TAG_ZH = { ballot: '抽籤', qualifying: '達標', fcfs: '先到先得', charity: '慈善', package: '套票', tour: '旅行社', waitlist: '候補', member: '會員優先', elite: '精英' };
+var ROUTE_TAG_EN = { ballot: 'Ballot', qualifying: 'Qualifying', fcfs: 'First come', charity: 'Charity', package: 'Package', tour: 'Tour', waitlist: 'Waitlist', member: 'Member', elite: 'Elite' };
+function routeStatusOf(rt) {
+  if (rt.soldOut) return 'soldout';
+  if (rt.closeDate) {
+    var cms = stageInstantMs(rt.closeDate, rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt);
+    if (cms !== null ? Date.now() > cms : (daysToDate(rt.closeDate) !== null && daysToDate(rt.closeDate) < 0)) return 'closed';
+  }
+  if (rt.openDate) {
+    var oms = stageInstantMs(rt.openDate, rt.openTime, rt.openTz, rt.openTzEn, rt.openTimeHkt);
+    if (oms !== null ? Date.now() < oms : (daysToDate(rt.openDate) !== null && daysToDate(rt.openDate) > 0)) return 'upcoming';
+  }
+  if (rt.status === 'closed') return 'closed';
+  if (rt.status === 'pending') return 'pending';
+  if (rt.status === 'open') return 'open';
+  if (rt.openDate || rt.closeDate) return 'open';
+  return '';
+}
+function routePhaseStatus(r) {
+  var p = entryPhase(r);
+  if (p === 'open' || p === 'ballot-open') return 'open';
+  if (p === 'partial') return 'partial';
+  if (p === 'upcoming') return 'upcoming';
+  if (p === 'closed') return 'closed';
+  if (p === 'unannounced') return 'unannounced';
+  return 'unchecked';
+}
+function entryRoutesOf(r) {
+  var extras = (r.entryRoutes || []).filter(function (x) { return x && (x.type || x.nameZh || x.nameEn); });
+  function hasType(t) { for (var i = 0; i < extras.length; i++) if (extras[i].type === t) return true; return false; }
+  var routes = [];
+  var hasBallot = !!(r.ballotOpenDate || r.ballotCloseDate);
+  if (hasBallot && !hasType('ballot')) {
+    routes.push({ type: 'ballot', derived: true,
+      openDate: r.ballotOpenDate, openTime: r.ballotOpenTime, openTz: r.ballotOpenTz, openTzEn: r.ballotOpenTzEn, openTimeHkt: r.ballotOpenTimeHkt,
+      closeDate: r.ballotCloseDate, closeTime: r.ballotCloseTime, closeTz: r.ballotCloseTz, closeTzEn: r.ballotCloseTzEn, closeTimeHkt: r.ballotCloseTimeHkt,
+      resultDate: r.ballotResultDate, resultTime: r.ballotResultTime, resultTz: r.ballotResultTz, resultTzEn: r.ballotResultTzEn, resultTimeHkt: r.ballotResultTimeHkt });
+  }
+  var mainKind = '';
+  if (r.entryType === 'fcfs' || r.entryType === 'qualifying') mainKind = r.entryType;
+  else if (r.entryType === 'mixed') {
+    if (hasBallot && r.entryDeadline && r.entryDeadline !== r.ballotCloseDate) {
+      if (!hasType('fcfs')) routes.push({ type: 'fcfs', derived: true, labelZh: r.deadlineLabelZh || '海外報名截止', labelEn: r.deadlineLabelEn || 'Overseas entry deadline',
+        openDate: r.entryOpenDate, openTime: r.openTime, openTz: r.openTz, openTzEn: r.openTzEn, openTimeHkt: r.openTimeHkt,
+        closeDate: r.entryDeadline, closeTime: r.deadlineTime, closeTz: r.deadlineTz, closeTzEn: r.deadlineTzEn, closeTimeHkt: r.deadlineTimeHkt });
+    } else if (!hasBallot) { var ps0 = routePhaseStatus(r); if (ps0 !== 'unannounced' && ps0 !== 'unchecked') mainKind = 'fcfs'; }
+  } else if (!r.entryType && entryMethodKind(r) === 'fcfs') { var ps1 = routePhaseStatus(r); if (ps1 !== 'unannounced' && ps1 !== 'unchecked') mainKind = 'fcfs'; }
+  if (mainKind && !hasType(mainKind)) {
+    var mr = { type: mainKind, derived: true, main: true, phaseStatus: routePhaseStatus(r),
+      openDate: r.entryOpenDate, openTime: r.openTime, openTz: r.openTz, openTzEn: r.openTzEn, openTimeHkt: r.openTimeHkt,
+      closeDate: r.entryDeadline, closeTime: r.deadlineTime, closeTz: r.deadlineTz, closeTzEn: r.deadlineTzEn, closeTimeHkt: r.deadlineTimeHkt };
+    if (entryWindow(r)) mr.windowText = entryWindowText(r);
+    if (entryPhase(r) === 'partial' && (r.partialNote || r.partialNoteEn)) { mr.noteZh = r.partialNote; mr.noteEn = r.partialNoteEn; }
+    routes.push(mr);
+  }
+  var pkg = r.travelPackage || null;
+  if ((pkg || r.hasPkg) && !hasType('package')) {
+    routes.push({ type: 'package', derived: true, pkg: true, soldOut: pkg ? !!pkg.soldOut : false,
+      noteZh: pkg ? pkg.contentsZh : '', noteEn: pkg ? pkg.contentsEn : '', provider: pkg ? pkg.provider : 'Holication' });
+  }
+  routes = routes.concat(extras);
+  routes.forEach(function (rt) { rt._st = rt.main ? rt.phaseStatus : (rt.pkg ? (rt.soldOut ? 'soldout' : 'open') : routeStatusOf(rt)); });
+  var rank = { open: 0, partial: 0, upcoming: 1, pending: 2, unannounced: 2, unchecked: 2, closed: 3, soldout: 3 };
+  routes.sort(function (a, b) {
+    var ra = rank[a._st] !== undefined ? rank[a._st] : 2, rb = rank[b._st] !== undefined ? rank[b._st] : 2;
+    if (ra !== rb) return ra - rb;
+    if (a._st === 'upcoming') return String(a.openDate || '9999').localeCompare(String(b.openDate || '9999'));
+    if (a._st === 'closed' || a._st === 'soldout') return String(b.closeDate || '').localeCompare(String(a.closeDate || ''));
+    return 0;
+  });
+  return routes;
+}
+function routeWindowTxt(rt) {
+  if (rt.windowText) return rt.windowText;
+  var parts = [];
+  if (rt.openDate) parts.push(fmtMDW(rt.openDate) + timeSuffix(rt.openTime, rt.openTz, rt.openTzEn, rt.openTimeHkt));
+  if (rt.closeDate) parts.push(fmtMDW(rt.closeDate) + timeSuffix(rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt));
+  var s = parts.join(EN ? ' – ' : ' 至 ');
+  if (rt.resultDate) s += (EN ? ' · Results: ' : '；結果公布：') + fmtMDW(rt.resultDate) + timeSuffix(rt.resultTime, rt.resultTz, rt.resultTzEn, rt.resultTimeHkt);
+  return s;
+}
+function routeChip(rt) {
+  var st = rt._st;
+  if (!st) return '';
+  var lbl = '';
+  if (st === 'open') lbl = rt.type === 'ballot' ? (EN ? 'Ballot open' : '抽籤中') : (rt.type === 'waitlist' ? (EN ? 'Waiting list open' : '候補名單開放') : (EN ? 'Entries open' : '接受報名'));
+  else if (st === 'partial') lbl = EN ? 'Some categories open' : '部分組別接受報名';
+  else if (st === 'upcoming') lbl = EN ? 'Not yet open' : '尚未開報';
+  else if (st === 'closed') lbl = EN ? 'Closed' : '已截止';
+  else if (st === 'soldout') lbl = EN ? 'Sold out' : '已售罄';
+  else if (st === 'pending') lbl = EN ? 'Details to be announced' : '詳情待公布';
+  else if (st === 'unannounced') lbl = EN ? 'Not yet announced' : '官方未公布';
+  else if (st === 'unchecked') lbl = EN ? 'To be confirmed' : '待核實';
+  var cls = (st === 'open' || st === 'partial') ? 'b-open' : 'b-tbc';
+  if (st === 'closed' || st === 'soldout') cls = 'b-closed';
+  return '<span class="badge ' + cls + '">' + lbl + '</span>';
+}
+function routeNameOf(rt) {
+  if (rt.labelZh || rt.labelEn) {
+    var lb = EN ? (rt.labelEn || rt.labelZh) : (rt.labelZh || rt.labelEn);
+    return String(lb || '').replace(/截止$/, '').replace(/ deadline$/i, '');
+  }
+  var nm = EN ? (rt.nameEn || rt.nameZh) : (rt.nameZh || rt.nameEn);
+  if (!nm) nm = EN ? (ROUTE_TYPE_EN[rt.type] || rt.type || '') : (ROUTE_TYPE_ZH[rt.type] || rt.type || '');
+  return nm;
+}
+function routesHtml(r) {
+  var routes = entryRoutesOf(r);
+  var em = (KO && r.entryMethodKo) ? r.entryMethodKo : ((JA && r.entryMethodJa) ? r.entryMethodJa : ((EN && r.entryMethodEn) ? r.entryMethodEn : r.entryMethod));
+  if (!routes.length && !em) return '';
+  var body;
+  if (routes.length) {
+    body = '<div class="rt-rows">' + routes.map(function (rt) {
+      var win = routeWindowTxt(rt);
+      var note = EN ? (rt.noteEn || rt.noteZh) : (rt.noteZh || rt.noteEn);
+      var fee = EN ? (rt.feeEn || rt.feeZh) : (rt.feeZh || rt.feeEn);
+      var link = '';
+      if (rt.pkg) link = '<div class="rt-link"><a href="/packages#pkg-' + esc(r.sourceKey) + '">' + (EN ? 'Package details' : '套票詳情') + (rt.provider ? '（' + esc(rt.provider) + '）' : '') + '</a></div>';
+      else if (rt.url) link = '<div class="rt-link"><a href="' + esc(rt.url) + '" target="_blank" rel="noopener">' + (EN ? 'Official page ↗' : '官方頁面 ↗') + '</a></div>';
+      var closedCls = (rt._st === 'closed' || rt._st === 'soldout') ? ' rt-closed' : '';
+      return '<div class="rt-row' + closedCls + '"><div class="rt-head"><span class="rt-name">' + esc(routeNameOf(rt)) + '</span>' + routeChip(rt) + '</div>'
+        + (win ? '<div class="rt-win">' + esc(win) + '</div>' : '')
+        + (note ? '<div class="rt-note">' + esc(note) + '</div>' : '')
+        + (fee ? '<div class="rt-fee">' + (EN ? 'Fee: ' : '費用：') + esc(fee) + '</div>' : '')
+        + link + '</div>';
+    }).join('') + '</div>';
+  } else {
+    body = '<div class="rt-note">' + esc(em) + '</div>';
+  }
+  return '<div class="lifecycle" id="rs-routes"><div class="lc-title">' + (EN ? 'Entry routes' : '報名途徑') + '</div>' + body + '</div>';
+}
+/* Card summary tags: ballot races with two or more supported routes
+   get one quiet line (抽籤＋慈善＋套票) — the Plan B at a glance. */
+function routeTagsHtml(r) {
+  if (r.entryType !== 'ballot') return '';
+  var routes = entryRoutesOf(r);
+  var seen = {};
+  routes.forEach(function (rt) { seen[rt.type] = 1; });
+  var order = ['ballot', 'qualifying', 'fcfs', 'charity', 'package', 'tour', 'waitlist', 'member', 'elite'];
+  var tags = [];
+  order.forEach(function (t) { if (seen[t]) tags.push(EN ? (ROUTE_TAG_EN[t] || t) : (ROUTE_TAG_ZH[t] || t)); });
+  if (tags.length < 2) return '';
+  return '<div class="rt-tags">' + (EN ? 'Entry routes: ' : '報名途徑：') + tags.join(EN ? ' + ' : '＋') + '</div>';
 }
 function bindLifecycleButtons() {
   var bs = document.querySelectorAll('[data-lcsend]');

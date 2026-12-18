@@ -65,6 +65,18 @@ ${SHELL.sitebar('', lang)}
     <p class="sec-sub">資料更正會記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 全站賽事頁：新增「報名途徑」</div>
+        <div class="meta" style="white-space:normal">每場賽事頁新增「報名途徑」欄目，列出該賽事的全部官方報名途徑（公開抽籤、達標直入、先到先得、慈善名額、官方套票、候補名單等），每條途徑標明報名時段、官方有公布的費用及即時狀態；抽籤截止後，仍開放的途徑會自動排在前面。欄目內容只取材自各賽事已核實的報名資料，沒有新增未經核實的途徑、時段或費用。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 渣打香港馬拉松：補上達標跑手優先報名</div>
+        <div class="meta" style="white-space:normal">渣打香港馬拉松早前只列出公眾抽籤。按大會官方網站，合資格跑手可經「達標跑手優先報名」報名挑戰組：達標成績須於 2025 年 1 月 1 日至 2026 年 8 月 31 日期間在認可賽事以淨時間做出，名額經大會核實成績證明後才會被確認。我們已在賽事頁補上此途徑及資格說明。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 別府大分每日馬拉松：截止標籤更正</div>
+        <div class="meta" style="white-space:normal">別府大分每日馬拉松 2027 年 12 月 7 日的截止日期早前標示為「海外報名截止」。按大會安排及本站已核實的報名方法，該日期是組別 1–3 的登記截止，我們已更正標籤。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 18 日 — 渣打香港馬拉松：補上常用搜尋名稱</div>
         <div class="meta" style="white-space:normal">渣打香港馬拉松的紀錄已補上跑手常用的搜尋名稱「SCHKM」與「渣打香港馬拉松」（SCHKM 是賽事官方英文名稱 Standard Chartered Hong Kong Marathon 的簡稱），在站內搜尋輸入簡稱也可找到這場賽事。</div></div>
       </div></div>
@@ -441,6 +453,15 @@ ${SHELL.sitebar('', lang)}
 }
 const TRUST_EN_SUBS = [
   ["2026 年 12 月 18 日 — 渣打香港馬拉松：補上常用搜尋名稱", "18 December 2026 — Standard Chartered Hong Kong Marathon: common search names added"],
+  ['2026 年 12 月 18 日 — 全站賽事頁：新增「報名途徑」', '18 December 2026 — All race pages: new "Entry routes" section'],
+  ['每場賽事頁新增「報名途徑」欄目，列出該賽事的全部官方報名途徑（公開抽籤、達標直入、先到先得、慈善名額、官方套票、候補名單等），每條途徑標明報名時段、官方有公布的費用及即時狀態；抽籤截止後，仍開放的途徑會自動排在前面。欄目內容只取材自各賽事已核實的報名資料，沒有新增未經核實的途徑、時段或費用。',
+   'Every race page now has an "Entry routes" section listing all of the race\'s official entry routes (public ballot, qualifying entry, first-come entry, charity places, official packages, waiting lists and more), each with its entry window, the fee where the organiser publishes one, and a live status; once a ballot closes, the routes that remain open move to the top automatically. The section is built only from each race\'s already-verified entry information — no unverified route, window or fee has been added.'],
+  ['2026 年 12 月 18 日 — 渣打香港馬拉松：補上達標跑手優先報名', '18 December 2026 — Standard Chartered Hong Kong Marathon: priority entry for qualifying runners added'],
+  ['渣打香港馬拉松早前只列出公眾抽籤。按大會官方網站，合資格跑手可經「達標跑手優先報名」報名挑戰組：達標成績須於 2025 年 1 月 1 日至 2026 年 8 月 31 日期間在認可賽事以淨時間做出，名額經大會核實成績證明後才會被確認。我們已在賽事頁補上此途徑及資格說明。',
+   'The Standard Chartered Hong Kong Marathon previously listed only the public ballot. Under the organiser\'s official website, qualifying runners can enter the Challenge Group through priority entry for qualifying runners: the qualifying time must be run (net time) at a recognised race between 1 January 2025 and 31 August 2026, and the place is confirmed only after the organiser verifies the result proof. This route and the eligibility note have been added to the race page.'],
+  ['2026 年 12 月 18 日 — 別府大分每日馬拉松：截止標籤更正', '18 December 2026 — Beppu-Oita Mainichi Marathon: deadline label corrected'],
+  ['別府大分每日馬拉松 2027 年 12 月 7 日的截止日期早前標示為「海外報名截止」。按大會安排及本站已核實的報名方法，該日期是組別 1–3 的登記截止，我們已更正標籤。',
+   'The Beppu-Oita Mainichi Marathon deadline of 7 December 2027 was previously labelled "overseas entry deadline". Under the organiser\'s arrangements and this site\'s verified entry method, that date is the registration deadline for Categories 1–3; the label has been corrected.'],
   ["渣打香港馬拉松的紀錄已補上跑手常用的搜尋名稱「SCHKM」與「渣打香港馬拉松」（SCHKM 是賽事官方英文名稱 Standard Chartered Hong Kong Marathon 的簡稱），在站內搜尋輸入簡稱也可找到這場賽事。", "The Standard Chartered Hong Kong Marathon record now carries the search names runners commonly use — “SCHKM” and “渣打香港馬拉松” (SCHKM is the short form of the race's official English name) — so the race can be found by its abbreviation in the site search."],
   ["2026 年 12 月 18 日 — 法蘭克福、里約熱內盧、Chattanooga 及 Kaçkar：紀錄與頁面同步更正", "18 December 2026 — Frankfurt, Rio de Janeiro, Chattanooga and Kaçkar: records brought back in sync"],
   ["IRONMAN 法蘭克福及 70.3 里約熱內盧的一般報名早前已經售罄，賽事頁的狀態欄位卻未有同步，我們已更正為已截止。Chattanooga by UTMB 的英文版費用仍是較早階段的價格（100K US$444.03、50K US$298.62），現已按官方報名頁更正為 100K US$460.68、50K US$309.72、20K US$160.96，並補上網上報名截止時間（2027 年 5 月 30 日 23:59，太平洋時間）。Kaçkar by UTMB 已補上報名截止時間（2027 年 8 月 30 日 23:59，土耳其時間）。", "General entry for IRONMAN Frankfurt and IRONMAN 70.3 Rio de Janeiro had already sold out, but the status field on their race pages had not been updated; both now show as closed. The English fee note for Chattanooga by UTMB still carried earlier-stage prices (100K US$444.03, 50K US$298.62); it now matches the official registration page — 100K US$460.68, 50K US$309.72, 20K US$160.96 — and the online entry closing time (30 May 2027, 23:59 Pacific Time) has been added. Kaçkar by UTMB gains its entry closing time (30 August 2027, 23:59 Turkey time)."],
