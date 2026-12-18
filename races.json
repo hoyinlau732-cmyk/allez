@@ -318,7 +318,7 @@
    "tbcKind": null,
    "entryType": "mixed",
    "qualifyNote": "成績達標跑手可免抽籤優先報名，須於2025至2026年AIMS認證或世界田聯標籤賽事達標，例如18至39歲全馬男子3小時10分內、女子4小時00分內，並按年齡組別遞增寬限。",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-18",
    "keyRace": true,
    "feeNoteEn": "Marathon NT$2,200 (Gold Label limited category NT$9,999)",
    "guideStepsEn": [
@@ -9975,7 +9975,10 @@
    "venueJa": "浙江省徳清・莫干山",
    "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
    "entryMethodJa": "抽選制。まず公式エントリープラットフォームで事前エントリーと支払いを行います（2026年11月12日から12月20日）。抽選結果は2026年12月30日10:00に発表。その後、2027年3月15日まで追加募集期間があります。国際ランナーはMyUTMB／UTMB公式エントリーページから申し込みます。",
-   "eventsNoteJa": "UTMBワールドシリーズの一戦。距離部門は当大会の公式ページに準じます"
+   "eventsNoteJa": "UTMBワールドシリーズの一戦。距離部門は当大会の公式ページに準じます",
+   "aliases": [
+    "moganshan"
+   ]
   },
   {
    "sourceKey": "hkaaa-junior-age-group-3-2027",

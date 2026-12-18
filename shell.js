@@ -1513,6 +1513,7 @@ function fuzzyHit(text, q) {
 }
 function fuzzyRace(r, q) {
   return fuzzyHit((r.nameZh || '') + ' ' + (r.nameEn || ''), q)
+    || fuzzyHit((r.aliases || []).join(' '), q)
     || fuzzyHit(r.venue || '', q)
     || fuzzyHit(r.organiser || '', q)
     || fuzzyHit((REGION_ZH[r.region] || '') + ' ' + (SPORT_ZH[r.sport] || ''), q);
@@ -1522,14 +1523,19 @@ function suggestRace(q) {
   if (!n || n.length < 2) return null;
   var best = null, bestPrefix = 0, bestContain = false;
   RACES.forEach(function (r) {
-    [r.nameZh, r.nameEn].forEach(function (nm) {
-      if (!nm) return;
-      var t = normQ(nm);
+    // Aliases (wave 10) are extra searchable spellings of the same race;
+    // a hit on one suggests the race by its real display name and key.
+    var cands = [];
+    if (r.nameZh) cands.push({ t: r.nameZh, name: r.nameZh, q: r.nameZh });
+    if (r.nameEn) cands.push({ t: r.nameEn, name: r.nameEn, q: r.nameEn });
+    (r.aliases || []).forEach(function (al) { if (al) cands.push({ t: al, name: r.nameZh || r.nameEn, q: r.nameZh || r.nameEn }); });
+    cands.forEach(function (c) {
+      var t = normQ(c.t);
       var pre = 0;
       while (pre < Math.min(n.length, t.length) && n.charAt(pre) === t.charAt(pre)) pre++;
       var contain = t.indexOf(n) >= 0 || (t.length >= 3 && n.indexOf(t) >= 0);
       if ((contain && !bestContain) || (contain === bestContain && pre > bestPrefix)) {
-        best = { name: nm, q: nm }; bestPrefix = pre; bestContain = contain;
+        best = { name: c.name, q: c.q, key: r.sourceKey }; bestPrefix = pre; bestContain = contain;
       }
     });
   });
@@ -1822,7 +1828,7 @@ function render(reset, appendMore) {
   if (!list.length) {
     var sug = F.q ? suggestRace(F.q) : null;
     geEl.innerHTML = sug
-      ? (EN ? 'No races found for &ldquo;' + esc(F.q) + '&rdquo;. Did you mean: <a href="#" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>?' : '找不到「' + esc(F.q) + '」的賽事。你係咪想搵：<a href="#" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>？')
+      ? (EN ? 'No races found for &ldquo;' + esc(F.q) + '&rdquo;. Did you mean: <a href="/race/' + esc(sug.key || '') + '" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>?' : '找不到「' + esc(F.q) + '」的賽事。你係咪想搵：<a href="/race/' + esc(sug.key || '') + '" id="ge-sug" style="color:var(--accent);font-weight:700">' + esc(sug.name) + '</a>？')
       : (EN ? 'No races match. Try loosening the filters or clearing them.' : '沒有符合的賽事，試試放寬條件或清除篩選。');
     var sgEl = document.getElementById('ge-sug');
     if (sgEl) sgEl.addEventListener('click', function (ev) { ev.preventDefault(); var se = document.getElementById('f-search'); if (se) se.value = sug.q; F.q = sug.q; var sr = null; for (var i = 0; i < RACES.length; i++) { if (RACES[i].nameZh === sug.name || RACES[i].nameEn === sug.name) { sr = RACES[i]; break; } } if (sr && raceFinished(sr) && F.hidePast) { F.hidePast = false; var tg = document.getElementById('tg-hideclosed'); if (tg) tg.classList.remove('on'); } applyFilter(false); });
@@ -4324,6 +4330,11 @@ function renderFirst() {
     // one gentle health line — encouragement with a safety note, never
     // a warning wall.
     if (BQ.walk === 'no' && BQ.when === 'soon') noteTxt = (noteTxt ? noteTxt + ' ' : '') + (EN ? 'One gentle note: if 30 minutes of walking is not there yet and race day is close, build up gradually first — and if anything feels unwell, check with a doctor before deciding to race.' : '溫馨提示：暫時未能走 30 分鐘、比賽日子又近，不妨先循序漸進練好體能；身體如有不適，先諮詢醫生意見再決定參賽。');
+    // Wave 10: the doctor line belongs on the other path too — a first
+    // race is a first race whether or not the visitor already walks 30
+    // minutes. Same closing clause, without the capacity preamble that
+    // only fits the "not yet" answer.
+    else if (BQ.walk === 'yes') noteTxt = (noteTxt ? noteTxt + ' ' : '') + (EN ? 'One gentle note: if anything feels unwell, check with a doctor before deciding to race.' : '溫馨提示：身體如有不適，先諮詢醫生意見再決定參賽。');
     note.textContent = noteTxt;
   }
   if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (answered ? '按你的答案，暫時未有完全適合的比賽 — 可更改答案，或到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>瀏覽。' : '暫時未有適合新手的香港比賽，可去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>瀏覽。') + '</p>'; return; }
@@ -4374,13 +4385,23 @@ function cdRow(r) {
   var unit = a.kind === 'open' ? (EN ? 'opens' : '開報') : (EN ? 'deadline' : '截止');
   var unitDays = a.kind === 'open' ? (EN ? 'days to opening' : '日後開報') : (EN ? 'days left' : '日後截止');
   var marker = cdMarker(r, a);
+  // Stored official times ride beside the countdown date too (wave 10):
+  // the same per-stage time text the list and detail renderers use, so
+  // /deadlines and the home strip never show a bare date where the
+  // catalogue carries a verified time. Date-only races stay date-only.
+  var timeTxt = '';
+  if (!entryWindow(r)) {
+    if (a.kind === 'ballot') timeTxt = ballotCloseTimeTxt(r);
+    else if (a.kind === 'deadline') timeTxt = dlTimeTxt(r);
+    else timeTxt = (r.ballotOpenDate && a.date === r.ballotOpenDate) ? ballotOpenTimeTxt(r) : openTimeTxt(r);
+  }
   var done = reminderDone(marker);
   var det = done ? remDetailGet(marker) : '';
   var act = done
     ? '<span class="badge b-ok">' + (EN ? '✓ Signed up' : '✓ 已登記') + '</span>'
     : '<button type="button" class="btn btn-line" data-cdremind="' + key + '" data-cdkind="' + a.kind + '">' + (a.kind === 'open' ? (EN ? 'Remind me' : '登記開報提醒') : (a.kind === 'ballot' ? (EN ? 'Remind me' : '登記抽籤提醒') : (EN ? 'Remind me' : '登記截止提醒'))) + '</button>';
   return '<div class="cd-wrap"><div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
-    + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + (entryWindow(r) ? esc(entryWindowText(r)) : lbl + ' ' + fmtMDW(a.date)) + ' · 比賽日 ' + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div><div style="margin-top:4px">' + statusBadge(r) + '</div>'
+    + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + (entryWindow(r) ? esc(entryWindowText(r)) : lbl + ' ' + fmtMDW(a.date) + timeTxt) + ' · 比賽日 ' + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div><div style="margin-top:4px">' + statusBadge(r) + '</div>'
     + (det ? '<div class="meta" style="margin-top:2px">' + (EN ? 'Signed up: ' : '已登記：') + esc(det) + '</div>' : '')
     + '</div>'
     + (d === 0
@@ -5881,7 +5902,7 @@ function init(data) {
   });
   // checklist select (the compare tab has its own searchable pickers)
   if (document.getElementById('chk-sel')) {
-    document.getElementById('chk-sel').innerHTML = RACES.map(function (r) { return '<option value="' + esc(r.sourceKey) + '">' + esc((r.startDate || '待定') + ' · ' + (r.nameZh || r.nameEn || '')) + '</option>'; }).join('');
+    document.getElementById('chk-sel').innerHTML = RACES.filter(function (r) { var dd = daysToDate(r.startDate); return dd === null || dd >= 0; }).map(function (r) { return '<option value="' + esc(r.sourceKey) + '">' + esc((r.startDate || '待定') + ' · ' + (r.nameZh || r.nameEn || '')) + '</option>'; }).join('');
   }
   if (document.getElementById('cmp-q-a')) cmpInit();
   // assistant tabs
