@@ -106,7 +106,7 @@ const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 // post-race URLs…) stay out of the slim payload; the full card on the
 // detail page / SCHKM hub fetches its one race from /api/race/<key>.
 // races.json itself is never modified here — only what is served.
-const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'nameJa', 'organiserJa', 'venueJa', 'feeNoteJa', 'entryMethodJa', 'eventsNoteJa', 'qualifyNoteJa', 'nameKo', 'organiserKo', 'venueKo', 'feeNoteKo', 'entryMethodKo', 'eventsNoteKo', 'qualifyNoteKo', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'deadlineTimeHkt', 'openTime', 'openTz', 'openTzEn', 'openTimeHkt', 'ballotOpenTime', 'ballotOpenTz', 'ballotOpenTzEn', 'ballotOpenTimeHkt', 'ballotCloseTime', 'ballotCloseTz', 'ballotCloseTzEn', 'ballotCloseTimeHkt', 'ballotResultTime', 'ballotResultTz', 'ballotResultTzEn', 'ballotResultTimeHkt', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn', 'aliases', 'partialNote', 'partialNoteEn', 'deadlineLabelZh', 'deadlineLabelEn', 'entryRoutes', 'openSegments'];
+const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'nameJa', 'organiserJa', 'venueJa', 'feeNoteJa', 'entryMethodJa', 'eventsNoteJa', 'qualifyNoteJa', 'nameKo', 'organiserKo', 'venueKo', 'feeNoteKo', 'entryMethodKo', 'eventsNoteKo', 'qualifyNoteKo', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'deadlineTimeHkt', 'openTime', 'openTz', 'openTzEn', 'openTimeHkt', 'ballotOpenTime', 'ballotOpenTz', 'ballotOpenTzEn', 'ballotOpenTimeHkt', 'ballotCloseTime', 'ballotCloseTz', 'ballotCloseTzEn', 'ballotCloseTimeHkt', 'ballotResultTime', 'ballotResultTz', 'ballotResultTzEn', 'ballotResultTimeHkt', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn', 'aliases', 'partialNote', 'partialNoteEn', 'deadlineLabelZh', 'deadlineLabelEn', 'entryRoutes', 'openSegments', 'fee', 'stages'];
 function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; o.hasPkg = hasLivePackageSrv(r); return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
 const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
@@ -277,7 +277,25 @@ function stageInstantMs(dateStr, timeStr, tzLabel, tzEnLabel, timeHktStr) {
   }
   return null;
 }
+/* STRUCTURED-FIRST (fee/stage migration, 2026-12-19): a record that
+   carries a structured stages[] list answers stage-instant questions
+   from it; the flat fields below remain the fallback for records
+   whose stages are still null. stageOf returns the first stage of
+   the given kind, or null. */
+function stageOf(r, kind) {
+  if (!r || !Array.isArray(r.stages)) return null;
+  for (var i = 0; i < r.stages.length; i++) if (r.stages[i].kind === kind) return r.stages[i];
+  return null;
+}
 function closingInstantMs(r) {
+  var ecS = stageOf(r, 'entry-close'), bcS = stageOf(r, 'ballot-close');
+  if (ecS) {
+    var ts = stageInstantMs(ecS.date, ecS.time, ecS.tzLabelZh, ecS.tzLabelEn, ecS.timeHkt);
+    if (ts !== null) return ts;
+    if (bcS && ecS.date === bcS.date) return stageInstantMs(bcS.date, bcS.time, bcS.tzLabelZh, bcS.tzLabelEn, bcS.timeHkt);
+    return null;
+  }
+  if (!r.entryDeadline && r.entryType === 'ballot' && bcS) return stageInstantMs(bcS.date, bcS.time, bcS.tzLabelZh, bcS.tzLabelEn, bcS.timeHkt);
   if (r.entryDeadline) {
     var t = stageInstantMs(r.entryDeadline, r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt);
     if (t !== null) return t;
@@ -288,6 +306,9 @@ function closingInstantMs(r) {
   return null;
 }
 function openingInstantMs(r) {
+  var boS = stageOf(r, 'ballot-open'), eoS = stageOf(r, 'entry-open');
+  if (boS) return stageInstantMs(boS.date, boS.time, boS.tzLabelZh, boS.tzLabelEn, boS.timeHkt);
+  if (!r.ballotOpenDate && eoS) return stageInstantMs(eoS.date, eoS.time, eoS.tzLabelZh, eoS.tzLabelEn, eoS.timeHkt);
   if (r.ballotOpenDate) return stageInstantMs(r.ballotOpenDate, r.ballotOpenTime, r.ballotOpenTz, r.ballotOpenTzEn, r.ballotOpenTimeHkt);
   if (r.entryOpenDate) return stageInstantMs(r.entryOpenDate, r.openTime, r.openTz, r.openTzEn, r.openTimeHkt);
   return null;
@@ -307,15 +328,41 @@ function feeClaimsUnpublished(f) {
 }
 /* ==== end wave 13 shared block ==== */
 
+/* STRUCTURED-FIRST (fee/stage migration, 2026-12-19): whether the
+   fee is officially unpublished is a stored fact on migrated
+   records (fee.status); the prose guard remains the fallback. */
+function feeUnpublishedRace(r) {
+  if (r && r.fee) return r.fee.status === 'unannounced';
+  return feeClaimsUnpublished(r ? r.feeNote : '');
+}
+
 function entryWindowSrv(r) {
+  // STRUCTURED-FIRST: the entry-window stage carries the same ISO
+  // instants the flat fields carry; flat fields are the fallback.
+  const ws = stageOf(r, 'entry-window');
+  if (ws) {
+    const o = Date.parse(ws.openInstant), c = Date.parse(ws.closeInstant);
+    if (isNaN(o) || isNaN(c) || c < o) return null;
+    return { open: o, close: c };
+  }
   if (!r.entryWindowOpen || !r.entryWindowClose) return null;
   const o = Date.parse(r.entryWindowOpen), c = Date.parse(r.entryWindowClose);
   if (isNaN(o) || isNaN(c) || c < o) return null;
   return { open: o, close: c };
 }
 function entryOpenDateSrv(r) {
-  if (entryWindowSrv(r)) return String(r.entryWindowOpen).slice(0, 10);
-  return r.ballotOpenDate || r.entryOpenDate || null;
+  // STRUCTURED-FIRST: window / ballot-open / entry-open stage dates,
+  // each falling back to its flat field when the stage is absent.
+  if (entryWindowSrv(r)) {
+    const ws = stageOf(r, 'entry-window');
+    return String(ws ? ws.openInstant : r.entryWindowOpen).slice(0, 10);
+  }
+  const boS = stageOf(r, 'ballot-open');
+  if (boS && boS.date) return boS.date;
+  if (r.ballotOpenDate) return r.ballotOpenDate;
+  const eoS = stageOf(r, 'entry-open');
+  if (eoS && eoS.date) return eoS.date;
+  return r.entryOpenDate || null;
 }
 function entryPhaseSrv(r) {
   const w = entryWindowSrv(r);
@@ -375,12 +422,19 @@ function entryWindowTextSrv(r, en) {
   if (en) return (upcoming ? 'Next round: ' : '') + (label ? label + ', ' : '') + md(oDate) + ', ' + oTime + '–' + cTime + (tz ? ' ' + tz : '') + hkTxt;
   return (upcoming ? '下一輪：' : '') + (label ? label + ' ' : '') + md(oDate) + ' ' + oTime + '–' + cTime + (tz ? ' ' + tz : '') + hkTxt;
 }
+// STRUCTURED-FIRST (fee/stage migration, 2026-12-19): reminder stage
+// dates come from stages[] when the record carries them; each flat
+// field remains the fallback for records whose stages are still null.
+function stageDateSrv(r, kind) {
+  const s = stageOf(r, kind);
+  return (s && s.date) ? s.date : null;
+}
 const REMINDER_STAGE_DATES = {
   open: r => entryOpenDateSrv(r),
-  ballotClose: r => r.ballotCloseDate || null,
-  results: r => r.ballotResultDate || null,
-  deadline: r => r.entryDeadline || null,
-  payment: r => r.payDeadline || null
+  ballotClose: r => stageDateSrv(r, 'ballot-close') || r.ballotCloseDate || null,
+  results: r => stageDateSrv(r, 'ballot-result') || r.ballotResultDate || null,
+  deadline: r => stageDateSrv(r, 'entry-close') || r.entryDeadline || null,
+  payment: r => stageDateSrv(r, 'payment-deadline') || r.payDeadline || null
 };
 function reminderStagesFor(body, race) {
   if (!Array.isArray(body.stages)) return null;
@@ -2166,7 +2220,7 @@ function raceTitleSrv(r, lang) {
   const city = raceCitySrv(r, en);
   if (city) parts.push(city);
   if (r.entryDeadline || r.ballotCloseDate) parts.push(en ? 'Entry deadline' : '報名截止');
-  if (r.feeNote && !feeClaimsUnpublished(r.feeNote)) parts.push(en ? 'Entry fee' : '費用');
+  if (r.feeNote && !feeUnpublishedRace(r)) parts.push(en ? 'Entry fee' : '費用');
   return name + (parts.length ? (en ? ' | ' : '｜') + parts.join('・') : '') + ' — ALLEZ';
 }
 function raceLanding(r, lang) {
@@ -2298,6 +2352,26 @@ function statusLabelForAi(r) {
 // same conversion the visitor sees on the card.
 const FX_SRV = { USD: 7.83, EUR: 8.45, GBP: 10.12, AUD: 5.11, NZD: 4.22, CAD: 5.45, CHF: 9.08, JPY: 0.0485, KRW: 0.00591, TWD: 0.237, SGD: 6.04, THB: 0.231, CNY: 1.17, MYR: 1.88, PHP: 0.122, VND: 0.0003, IDR: 0.000425, INR: 0.087, QAR: 2.15, AED: 2.13, DKK: 1.13, SEK: 0.75, NOK: 0.77, ISK: 0.063 };
 function fxEstimate(r) {
+  // STRUCTURED-FIRST (fee/stage migration, 2026-12-19): a record with
+  // a structured fee converts its flagged genuine amounts (fxSrv
+  // items, in stored text order) with the same dedupe/rounding tail
+  // as below. The prose grab remains ONLY as the fallback for
+  // records whose fee is still null.
+  if (r && r.fee) {
+    if (!r.feeNote || r.region === 'hong_kong') return '';
+    if (r.fee.status !== 'published') return '';
+    const seenS = {}, partsS = [];
+    for (const it of (r.fee.items || [])) {
+      if (!it.fxSrv) continue;
+      const hkdS = it.amount * FX_SRV[it.currency];
+      if (!(hkdS > 0)) continue;
+      const vS = hkdS >= 1000 ? Math.round(hkdS / 10) * 10 : Math.round(hkdS);
+      const kS = it.currency + ':' + vS;
+      if (seenS[kS]) continue; seenS[kS] = 1;
+      partsS.push('HK$' + vS.toLocaleString('en-US'));
+    }
+    return partsS.length ? '港幣約 ' + partsS.slice(0, 6).join(' / ') + '（估算）' : '';
+  }
   if (!r.feeNote || r.region === 'hong_kong') return '';
   if (feeClaimsUnpublished(r.feeNote)) return '';
   const f = String(r.feeNote), found = [];
@@ -2635,6 +2709,19 @@ function monthNumsOf(s) {
   return [...out];
 }
 function feeHkdOf(r) {
+  // STRUCTURED-FIRST (fee/stage migration, 2026-12-19): the stored
+  // headline is the first genuine entry fee — HKD amounts are quoted
+  // as stored, foreign amounts convert with FX_SRV and the same
+  // rounding the prose derivation below used. The regex derivation
+  // remains ONLY as the fallback for records whose fee is still null.
+  if (r && r.fee) {
+    if (r.fee.status !== 'published' || !r.fee.headline) return null;
+    const hS = r.fee.headline;
+    if (hS.currency === 'HKD') return hS.amount;
+    const vS = hS.amount * (FX_SRV[hS.currency] || 0);
+    if (!(vS > 0)) return null;
+    return vS >= 1000 ? Math.round(vS / 10) * 10 : Math.round(vS);
+  }
   const f = String(r.feeNote || '');
   if (feeClaimsUnpublished(f)) return null;
   // Same early-bird rule as the client feeHkd (wave 9): an amount
@@ -2680,6 +2767,13 @@ function feeHkdOf(r) {
 // the fee note carries exactly one unambiguous HK$ amount outside
 // discount parentheses; otherwise the stored note is quoted as-is.
 function perEventFeeSrv(r) {
+  // STRUCTURED-FIRST (fee/stage migration, 2026-12-19): per-event
+  // pricing is a stored fact (fee.perEvent / fee.perEventAmount) on
+  // migrated records; the prose detection below is the fallback.
+  if (r && r.fee) {
+    if (!r.fee.perEvent) return null;
+    return { per: (r.fee.perEventAmount != null ? r.fee.perEventAmount : null), note: String(r.feeNote || '') };
+  }
   const f = String(r.feeNote || '') + ' ' + String(r.feeNoteEn || '');
   if (!/(每項|按項|per event)/i.test(f)) return null;
   const note = String(r.feeNote || '');

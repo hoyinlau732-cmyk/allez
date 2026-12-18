@@ -729,6 +729,29 @@ function feeClosedMarkNeeded(r) {
   return !/售罄|額滿|名額已滿|已截止|已完賽|sold out|entries closed|race finished/i.test(t);
 }
 function fxLine(r) {
+  // STRUCTURED-FIRST (fee/stage migration, 2026-12-19): a record with
+  // a structured fee converts its flagged genuine amounts (fxCard
+  // items, in stored text order) with the same display rule as below
+  // (three or more amounts show only the first). The prose grab
+  // remains ONLY as the fallback for records whose fee is still null.
+  if (r && r.fee) {
+    if (!r.feeNote || r.region === 'hong_kong') return '';
+    if (feeClosed(r)) return '';
+    if (r.fee.status !== 'published') return '';
+    var foundS = [];
+    (r.fee.items || []).forEach(function (it) { if (it.fxCard) foundS.push({ code: it.currency, amt: it.fxCardAmt !== undefined ? it.fxCardAmt : it.amount }); });
+    if (!foundS.length) return '';
+    if (foundS.length >= 3) foundS = foundS.slice(0, 1);
+    var partsS = [];
+    foundS.forEach(function (x) {
+      var hkd = x.amt * FX[x.code];
+      if (!(hkd > 0)) return;
+      var v = hkd >= 1000 ? Math.round(hkd / 10) * 10 : Math.round(hkd);
+      partsS.push('HK$' + v.toLocaleString('en-US'));
+    });
+    if (!partsS.length) return '';
+    return '<span class="fx">港幣約 ' + partsS.slice(0, 8).join(' / ') + '（估算） · 匯率以 2026 年 12 月為準</span>';
+  }
   if (!r.feeNote || r.region === 'hong_kong') return '';
   if (feeClosed(r)) return '';
   if (feeClaimsUnpublished(r.feeNote)) return '';
@@ -801,6 +824,18 @@ function fxLine(r) {
    (PHP/INR/QAR/AED/NZ$/VND/IDR/DKK/SEK/NOK/ISK) all parse, so a race
    with a real fee never falls into the no-fee group. */
 function feeHkd(r) {
+  // STRUCTURED-FIRST (fee/stage migration, 2026-12-19): the stored
+  // headline is the first genuine entry fee; conversion and rounding
+  // are exactly the ones the prose parse below used. The parse
+  // remains ONLY as the fallback for records whose fee is still null
+  // (in EN mode it reads feeNoteEn, as before).
+  if (r && r.fee) {
+    if (r.fee.status !== 'published' || !r.fee.headline) return null;
+    var hS = r.fee.headline;
+    var vS = hS.currency === 'HKD' ? hS.amount : hS.amount * (FX[hS.currency] || 0);
+    if (!(vS > 0)) return null;
+    return vS >= 1000 ? Math.round(vS / 10) * 10 : Math.round(vS);
+  }
   var f = String((EN && r.feeNoteEn) ? r.feeNoteEn : (r.feeNote || ''));
   if (!f) return null;
   if (feeClaimsUnpublished(f)) return null;
@@ -1122,7 +1157,25 @@ function stageInstantMs(dateStr, timeStr, tzLabel, tzEnLabel, timeHktStr) {
   }
   return null;
 }
+/* STRUCTURED-FIRST (fee/stage migration, 2026-12-19): a record that
+   carries a structured stages[] list answers stage-instant questions
+   from it; the flat fields below remain the fallback for records
+   whose stages are still null. stageOf returns the first stage of
+   the given kind, or null. */
+function stageOf(r, kind) {
+  if (!r || !Array.isArray(r.stages)) return null;
+  for (var i = 0; i < r.stages.length; i++) if (r.stages[i].kind === kind) return r.stages[i];
+  return null;
+}
 function closingInstantMs(r) {
+  var ecS = stageOf(r, 'entry-close'), bcS = stageOf(r, 'ballot-close');
+  if (ecS) {
+    var ts = stageInstantMs(ecS.date, ecS.time, ecS.tzLabelZh, ecS.tzLabelEn, ecS.timeHkt);
+    if (ts !== null) return ts;
+    if (bcS && ecS.date === bcS.date) return stageInstantMs(bcS.date, bcS.time, bcS.tzLabelZh, bcS.tzLabelEn, bcS.timeHkt);
+    return null;
+  }
+  if (!r.entryDeadline && r.entryType === 'ballot' && bcS) return stageInstantMs(bcS.date, bcS.time, bcS.tzLabelZh, bcS.tzLabelEn, bcS.timeHkt);
   if (r.entryDeadline) {
     var t = stageInstantMs(r.entryDeadline, r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt);
     if (t !== null) return t;
@@ -1133,6 +1186,9 @@ function closingInstantMs(r) {
   return null;
 }
 function openingInstantMs(r) {
+  var boS = stageOf(r, 'ballot-open'), eoS = stageOf(r, 'entry-open');
+  if (boS) return stageInstantMs(boS.date, boS.time, boS.tzLabelZh, boS.tzLabelEn, boS.timeHkt);
+  if (!r.ballotOpenDate && eoS) return stageInstantMs(eoS.date, eoS.time, eoS.tzLabelZh, eoS.tzLabelEn, eoS.timeHkt);
   if (r.ballotOpenDate) return stageInstantMs(r.ballotOpenDate, r.ballotOpenTime, r.ballotOpenTz, r.ballotOpenTzEn, r.ballotOpenTimeHkt);
   if (r.entryOpenDate) return stageInstantMs(r.entryOpenDate, r.openTime, r.openTz, r.openTzEn, r.openTimeHkt);
   return null;
@@ -1153,6 +1209,15 @@ function feeClaimsUnpublished(f) {
 /* ==== end wave 13 shared block ==== */
 
 function entryWindow(r) {
+  // STRUCTURED-FIRST (fee/stage migration, 2026-12-19): the
+  // entry-window stage carries the same ISO instants the flat
+  // fields carry; flat fields are the fallback.
+  var ws = stageOf(r, 'entry-window');
+  if (ws) {
+    var o = Date.parse(ws.openInstant), c = Date.parse(ws.closeInstant);
+    if (isNaN(o) || isNaN(c) || c < o) return null;
+    return { open: o, close: c };
+  }
   if (!r.entryWindowOpen || !r.entryWindowClose) return null;
   var o = Date.parse(r.entryWindowOpen), c = Date.parse(r.entryWindowClose);
   if (isNaN(o) || isNaN(c) || c < o) return null;
@@ -1183,9 +1248,20 @@ function entryWindowText(r) {
   return (p === 'upcoming' ? '下一輪：' : '') + (label ? label + ' ' : '') + fmtMD(oDate) + ' ' + oTime + '–' + cTime + (tz ? ' ' + tz : '') + hkTxt;
 }
 function entryOpenDateOf(r) {
+  // STRUCTURED-FIRST (fee/stage migration, 2026-12-19): window /
+  // ballot-open / entry-open stage dates, each falling back to its
+  // flat field when the stage is absent.
   var w = entryWindow(r);
-  if (w) return String(r.entryWindowOpen).slice(0, 10);
-  return r.ballotOpenDate || r.entryOpenDate || null;
+  if (w) {
+    var ws = stageOf(r, 'entry-window');
+    return String(ws ? ws.openInstant : r.entryWindowOpen).slice(0, 10);
+  }
+  var boS = stageOf(r, 'ballot-open');
+  if (boS && boS.date) return boS.date;
+  if (r.ballotOpenDate) return r.ballotOpenDate;
+  var eoS = stageOf(r, 'entry-open');
+  if (eoS && eoS.date) return eoS.date;
+  return r.entryOpenDate || null;
 }
 function entryPhase(r) {
   var w = entryWindow(r);
@@ -1371,7 +1447,21 @@ function dlTimeTxt(r) { return timeSuffix(r.deadlineTime, r.deadlineTz, r.deadli
    to a first-come opening two hours late. Races without segments are
    untouched. entryWindow is never used for this: its close would
    falsely close the race (wave 13 warning). */
-function openSegmentsOf(r) { return (r && Array.isArray(r.openSegments) && r.openSegments.length) ? r.openSegments : null; }
+function openSegmentsOf(r) {
+  // STRUCTURED-FIRST (fee/stage migration, 2026-12-19): segments may
+  // come from the structured stages[] list (entry-open-segment
+  // stages, in stored order); the one-off openSegments field is the
+  // fallback for records whose stages are still null.
+  if (r && Array.isArray(r.stages)) {
+    var segs = [];
+    for (var i = 0; i < r.stages.length; i++) {
+      var s = r.stages[i];
+      if (s.kind === 'entry-open-segment') segs.push({ labelZh: s.labelZh || null, labelEn: s.labelEn || null, time: s.time || null, tz: s.tzLabelZh || null, tzEn: s.tzLabelEn || null, timeHkt: s.timeHkt || null });
+    }
+    if (segs.length) return segs;
+  }
+  return (r && Array.isArray(r.openSegments) && r.openSegments.length) ? r.openSegments : null;
+}
 function openSegmentsTxt(r) {
   var segs = openSegmentsOf(r);
   if (!segs) return '';
@@ -4185,6 +4275,13 @@ function paintRaceDetail(host, key, r) {
    survives outside parentheses; otherwise the stored note is
    quoted. Budget gating elsewhere stays on the stored figure. */
 function perEventFee(r) {
+  // STRUCTURED-FIRST (fee/stage migration, 2026-12-19): per-event
+  // pricing is a stored fact (fee.perEvent / fee.perEventAmount) on
+  // migrated records; the prose detection below is the fallback.
+  if (r && r.fee) {
+    if (!r.fee.perEvent) return null;
+    return { per: (r.fee.perEventAmount != null ? r.fee.perEventAmount : null), note: String(r.feeNote || '') };
+  }
   var f = String(r.feeNote || '') + ' ' + String(r.feeNoteEn || '');
   if (!/(每項|按項|per event)/i.test(f)) return null;
   var note = String(r.feeNote || '');
