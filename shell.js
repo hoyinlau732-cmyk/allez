@@ -682,6 +682,7 @@ function setListState(key, st, tag) {
 var FX = { USD: 7.83, EUR: 8.45, GBP: 10.12, AUD: 5.11, NZD: 4.22, CAD: 5.45, CHF: 9.08, JPY: 0.0485, KRW: 0.00591, TWD: 0.237, SGD: 6.04, THB: 0.231, CNY: 1.17, MYR: 1.88, PHP: 0.122, VND: 0.0003, IDR: 0.000425, INR: 0.087, QAR: 2.15, AED: 2.13, DKK: 1.13, SEK: 0.75, NOK: 0.77, ISK: 0.063 };
 function fxLine(r) {
   if (!r.feeNote || r.region === 'hong_kong') return '';
+  if (feeClaimsUnpublished(r.feeNote)) return '';
   var f = String(r.feeNote), found = [];
   function grab(re, code) {
     var mm; re.lastIndex = 0;
@@ -739,6 +740,7 @@ function fxLine(r) {
 function feeHkd(r) {
   var f = String((EN && r.feeNoteEn) ? r.feeNoteEn : (r.feeNote || ''));
   if (!f) return null;
+  if (feeClaimsUnpublished(f)) return null;
   var vals = [], ebVals = [];
   // A parenthesised early-bird variant of the headline price —
   // "HK$380（早鳥優惠 HK$350）" — is the same product at a discount,
@@ -959,6 +961,96 @@ function raceStatus(r) { return (r.entryStatus === 'open' || r.entryStatus === '
    before it opens the race is upcoming, inside it open, after it
    closed. A stored "open" must never send a runner to an official
    page that is not taking entries today. */
+/* ==== wave 13 shared block — stage instants + fee-publication guard ====
+   This block is IDENTICAL in server.js, shell.js (client script) and
+   tools/consistency-check.js. Keep all three copies in sync.
+   A stage (entry deadline / ballot close / opening) that carries a
+   verified local time flips at that moment, not at the end of its
+   date: the instant is computed from the stored timezone label, or
+   from the stored Hong Kong-time conversion when no label maps.
+   A stage with no computable time returns null and keeps the
+   long-standing date behaviour (open through the deadline day).
+   feeClaimsUnpublished: a fee note whose own claim is that the
+   current fee is unpublished, with every amount it carries sitting
+   inside a parenthesis (prior-year reference prices), is NOT a
+   price — derivations must return nothing for it, so no surface can
+   render an estimate the organiser never published for this edition. */
+var STAGE_TZ_ZONES = {
+  '香港時間': 'Asia/Hong_Kong', 'Hong Kong time': 'Asia/Hong_Kong',
+  '台灣時間': 'Asia/Taipei', 'Taiwan time': 'Asia/Taipei',
+  '中國時間': 'Asia/Shanghai', 'China time': 'Asia/Shanghai',
+  '新加坡時間': 'Asia/Singapore', 'Singapore time': 'Asia/Singapore',
+  '日本時間': 'Asia/Tokyo', 'Japan time': 'Asia/Tokyo',
+  '韓國時間': 'Asia/Seoul', 'Korea time': 'Asia/Seoul',
+  '越南時間': 'Asia/Ho_Chi_Minh', 'Vietnam time': 'Asia/Ho_Chi_Minh',
+  '泰國時間': 'Asia/Bangkok', 'Thailand time': 'Asia/Bangkok',
+  '意大利時間': 'Europe/Rome', 'Italy time': 'Europe/Rome',
+  '西班牙時間': 'Europe/Madrid', 'Spain time': 'Europe/Madrid',
+  '中歐時間': 'Europe/Amsterdam', 'Central European Time': 'Europe/Amsterdam',
+  '波蘭時間': 'Europe/Warsaw', 'Poland time': 'Europe/Warsaw',
+  '英國時間': 'Europe/London', 'UK time': 'Europe/London', 'British time': 'Europe/London',
+  '澳洲東部時間': 'Australia/Sydney', 'Australian Eastern Time': 'Australia/Sydney',
+  '土耳其時間': 'Europe/Istanbul', 'Turkey time': 'Europe/Istanbul',
+  '太平洋時間': 'America/Los_Angeles', 'Pacific Time': 'America/Los_Angeles', 'PT': 'America/Los_Angeles'
+};
+function zonedInstantMs(dateStr, timeStr, zone) {
+  var dp = String(dateStr || '').slice(0, 10).split('-'), tp = String(timeStr || '').split(':');
+  if (dp.length < 3 || tp.length < 2) return null;
+  var guess = Date.UTC(+dp[0], +dp[1] - 1, +dp[2], +tp[0], +tp[1]);
+  if (isNaN(guess)) return null;
+  function offsetAt(ms) {
+    try {
+      var parts = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).forEach(function (x) { parts[x.type] = x.value; });
+      return Date.UTC(+parts.year, +parts.month - 1, +parts.day, (+parts.hour) % 24, +parts.minute, +parts.second) - ms;
+    } catch (e) { return null; }
+  }
+  var off = offsetAt(guess);
+  if (off === null) return null;
+  var inst = guess - off, off2 = offsetAt(inst);
+  if (off2 !== null && off2 !== off) inst = guess - off2;
+  return inst;
+}
+function stageInstantMs(dateStr, timeStr, tzLabel, tzEnLabel, timeHktStr) {
+  if (!dateStr || !timeStr) return null;
+  var zone = STAGE_TZ_ZONES[String(tzLabel || '')] || STAGE_TZ_ZONES[String(tzEnLabel || '')] || null;
+  if (zone) return zonedInstantMs(dateStr, timeStr, zone);
+  if (timeHktStr) {
+    var t = Date.parse(String(dateStr).slice(0, 10) + 'T' + String(timeHktStr).slice(0, 5) + ':00+08:00');
+    return isNaN(t) ? null : t;
+  }
+  return null;
+}
+function closingInstantMs(r) {
+  if (r.entryDeadline) {
+    var t = stageInstantMs(r.entryDeadline, r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt);
+    if (t !== null) return t;
+    if (r.ballotCloseDate && r.entryDeadline === r.ballotCloseDate) return stageInstantMs(r.ballotCloseDate, r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt);
+    return null;
+  }
+  if (r.entryType === 'ballot' && r.ballotCloseDate) return stageInstantMs(r.ballotCloseDate, r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt);
+  return null;
+}
+function openingInstantMs(r) {
+  if (r.ballotOpenDate) return stageInstantMs(r.ballotOpenDate, r.ballotOpenTime, r.ballotOpenTz, r.ballotOpenTzEn, r.ballotOpenTimeHkt);
+  if (r.entryOpenDate) return stageInstantMs(r.entryOpenDate, r.openTime, r.openTz, r.openTzEn, r.openTimeHkt);
+  return null;
+}
+function feeClaimsUnpublished(f) {
+  var s = String(f || '');
+  if (!s) return false;
+  var claim = /(報名費|費用)(金額)?(官方)?(未有公布|未公布|尚未公布|未有公佈|尚未公佈)/.test(s)
+    || /(未有公布|未公布|尚未公布)(報名費|費用)/.test(s)
+    || /fees? (are |is )?not (yet )?(published|announced)/i.test(s)
+    || /fees? not yet (published|announced)/i.test(s)
+    || /has not published[^。]{0,40}fee/i.test(s)
+    || /not yet (published|announced)[^。]{0,40}fees?/i.test(s);
+  if (!claim) return false;
+  var bare = s.replace(/[（(][^（）()]*[）)]/g, ' ');
+  return !/(US[$]|HK[$]|NT[$]|JP¥|A[$]|NZ[$]|S[$]|€|£|¥|USD|EUR|GBP|AUD|JPY|KRW|TWD|SGD|CNY|RMB|THB|CHF|CAD|INR|PHP|VND|IDR|DKK|SEK|NOK|ISK|QAR|AED|RM)[ ]?[0-9]/.test(bare);
+}
+/* ==== end wave 13 shared block ==== */
+
 function entryWindow(r) {
   if (!r.entryWindowOpen || !r.entryWindowClose) return null;
   var o = Date.parse(r.entryWindowOpen), c = Date.parse(r.entryWindowClose);
@@ -1002,13 +1094,20 @@ function entryPhase(r) {
     if (nowMs <= w.close) return (r.entryType === 'ballot') ? 'ballot-open' : 'open';
     return 'closed';
   }
-  if (r.entryStatus === 'closed') return 'closed';
+  if (r.entryStatus === 'closed' || r.entryStatus === 'soldout') return 'closed';
   // A stored status must never contradict its own dates: once the final
   // closing date (entry deadline, or the ballot close for ballot-only
   // races) has passed, the race shows as closed whatever the stored
   // status says — the badge and the deadline chip always agree.
+  // Wave 13: when the stage carries a verified time, the flip happens
+  // at that moment (closingInstantMs), not at the end of the date —
+  // the HKAAA pre-season trial showed open for three hours past its
+  // 14:00 close under the date-only comparison. Date-only stages
+  // return null and keep the date comparison.
   var effDl = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null);
-  if (effDl && daysToDate(effDl) !== null && daysToDate(effDl) < 0) return 'closed';
+  var closeMs = closingInstantMs(r);
+  if (closeMs !== null) { if (Date.now() > closeMs) return 'closed'; }
+  else if (effDl && daysToDate(effDl) !== null && daysToDate(effDl) < 0) return 'closed';
   // "Open" is a claim a runner acts on: it is only shown when the record
   // carries a verified entry window (a deadline or ballot dates) or a
   // last-verified date backing it. A bare stored "open" with neither
@@ -1018,6 +1117,8 @@ function entryPhase(r) {
   // tomorrow are not open today, whatever the stored status says.
   var od0 = entryOpenDateOf(r);
   if (od0 && daysToDate(od0) !== null && daysToDate(od0) > 0) return 'upcoming';
+  var openMs = openingInstantMs(r);
+  if (openMs !== null && od0 && daysToDate(od0) === 0 && Date.now() < openMs) return 'upcoming';
   if (r.entryStatus === 'open' && openSupported) return (r.entryType === 'ballot') ? 'ballot-open' : 'open';
   // Partial entry (wave 11): the headline distances are full/closed
   // but some distances still take general entries (Vienna 10K/5K).
@@ -1483,6 +1584,7 @@ function cardSlim(r) {
   return '<div class="card slim" id="card-' + key + '">' + db + '<div class="card-main">'
     + '<h3><a href="/race/' + key + '">' + esc(dispName(r)) + '</a></h3>'
     + '<div class="badges">' + badges + '</div>'
+    + ((entryPhase(r) === 'partial' && (r.partialNote || r.partialNoteEn)) ? '<div class="meta" style="margin-top:2px">' + esc(EN ? (r.partialNoteEn || r.partialNote) : r.partialNote) + '</div>' : '')
     + '<div class="s-facts">'
     + (fact0 ? '<span class="s-fact">' + esc(fact0) + '</span>' : '')
     + (fact1 ? '<span class="s-fact">' + esc(fact1) + '</span>' : '')
@@ -1501,7 +1603,15 @@ function cardSlim(r) {
     + '</div></div>';
 }
 
-function normQ(s) { return String(s == null ? '' : s).toLowerCase().replace(/臺/g, '台').replace(/\\s+/g, ''); }
+/* Diacritic folding (wave 13): NFD-decompose and drop combining
+   marks (U+0300–U+036F) so an unaccented query finds accented names
+   and vice versa — "Reykjavik" must find Reykjavík, "Kackar" must
+   find Kaçkar (ç decomposes to c + combining cedilla). Applied
+   inside normQ, the single normalisation point for search,
+   suggestions and fuzzy matching, on BOTH the query and the indexed
+   name text (both sides pass through normQ in fuzzyHit). */
+function foldAcc(s) { try { return s.normalize('NFD').split('').filter(function (c) { var n = c.charCodeAt(0); return n < 768 || n > 879; }).join(''); } catch (e) { return s; } }
+function normQ(s) { return foldAcc(String(s == null ? '' : s).toLowerCase()).replace(/臺/g, '台').replace(/\\s+/g, ''); }
 function fuzzyHit(text, q) {
   var t = normQ(text), n = normQ(q);
   if (!n) return true;
@@ -2165,7 +2275,13 @@ function lifecycleStages(r) {
   // without it the panel reads as a finished ballot while the race is
   // still open overseas.
   if (r.entryType === 'mixed' && r.entryDeadline && r.entryDeadline !== r.ballotCloseDate) {
-    stages.push({ k: 'deadline', label: EN ? 'Overseas entry closes' : '海外報名截止', date: r.entryDeadline, time: (typeof dlTimeTxt === 'function') ? dlTimeTxt(r) : '' });
+    // Wave 13 addendum: the second deadline is NOT always an overseas
+    // close — Taipei's is its Gold Label limited group (the official
+    // regulations have no overseas route at all). A record may carry
+    // deadlineLabelZh/En to name the stage truthfully; the overseas
+    // label remains the default for genuine mixed-route races.
+    var dlLabel2 = r.deadlineLabelZh ? (EN ? (r.deadlineLabelEn || r.deadlineLabelZh) : r.deadlineLabelZh) : (EN ? 'Overseas entry closes' : '海外報名截止');
+    stages.push({ k: 'deadline', label: dlLabel2, date: r.entryDeadline, time: (typeof dlTimeTxt === 'function') ? dlTimeTxt(r) : '' });
     stages.sort(function (a, b) { if (a.date && b.date) return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); if (a.date) return -1; if (b.date) return 1; return 0; });
   }
   return stages;
@@ -3079,9 +3195,9 @@ function cmp2Search(side) {
   var q = document.getElementById('cmp-q-' + side);
   var box = document.getElementById('cmp-picks-' + side);
   if (!q || !box) return;
-  var s = q.value.trim().toLowerCase();
+  var s = normQ(q.value);
   if (!s) { box.innerHTML = ''; return; }
-  var hits = RACES.filter(function (r) { return (r.nameZh && r.nameZh.toLowerCase().indexOf(s) >= 0) || (r.nameEn && r.nameEn.toLowerCase().indexOf(s) >= 0); }).slice(0, 8);
+  var hits = RACES.filter(function (r) { return fuzzyHit((r.nameZh || '') + ' ' + (r.nameEn || ''), q.value); }).slice(0, 8);
   box.innerHTML = hits.length ? hits.map(function (r) { return '<button type="button" class="cmp-pick" data-cmp2="' + side + '" data-key="' + esc(r.sourceKey) + '">' + esc(dispName(r)) + (r.startDate ? ' · ' + fmtMDW(r.startDate) : '') + '</button>'; }).join('') : '<div class="cmp-none">' + (EN ? 'No race matches — try another name.' : '找不到符合的賽事，試試另一個名稱。') + '</div>';
   var bs = box.querySelectorAll('[data-cmp2]');
   for (var i = 0; i < bs.length; i++) bs[i].onclick = function () { cmp2Pick(this.getAttribute('data-cmp2'), this.getAttribute('data-key')); };
