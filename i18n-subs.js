@@ -931,3 +931,36 @@ JA_SUBS.unshift(
   ["EN ? 'No profile yet — add yours and Race Finder can match races to your eligibility and budget. ' : '尚未填寫個人檔案 — 填寫後，幫我選可按你的資格與預算推介賽事。'", "EN ? 'No profile yet — add yours and Race Finder can match races to your eligibility and budget. ' : 'プロフィールが未入力です — 入力すると、おすすめがあなたの資格と予算に合わせてレースを提案します。'"],
   ["EN ? 'Add your profile →' : '填寫檔案 →'", "EN ? 'Add your profile →' : 'プロフィールを入力 →'"]
 );
+
+/* Wave 11 (2026-12-18): partial-entry status label. Full-string pairs
+   unshifted so they run before the generic 接受報名 substring pairs. */
+CN_SUBS.unshift(
+  [">部分組別接受報名</span>", ">部分组别接受报名</span>"],
+  ["EN ? 'Some distances open' : '部分組別接受報名'", "EN ? 'Some distances open' : '部分组别接受报名'"],
+  ["部分組別接受報名 · 截止日期", "部分组别接受报名 · 截止日期"],
+  ["'部分組別仍可報名'", "'部分组别仍可报名'"]
+);
+KO_SUBS.unshift(
+  [">部分組別接受報名</span>", ">일부 종목 접수 중</span>"],
+  ["EN ? 'Some distances open' : '部分組別接受報名'", "EN ? 'Some distances open' : '일부 종목 접수 중'"],
+  ["部分組別接受報名 · 截止日期' + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實')", "일부 종목 접수 중 · 마감일' + (r.tbcKind === 'unannounced' ? ': 공식 발표 전' : ': 확인 중')"],
+  ["'部分組別仍可報名'", "'일부 종목은 아직 접수 중'"]
+);
+JA_SUBS.unshift(
+  [">部分組別接受報名</span>", ">一部種目受付中</span>"],
+  ["EN ? 'Some distances open' : '部分組別接受報名'", "EN ? 'Some distances open' : '一部種目受付中'"],
+  ["部分組別接受報名 · 截止日期' + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實')", "一部種目受付中 · 締切日' + (r.tbcKind === 'unannounced' ? ': 公式発表前' : ': 確認中')"],
+  ["'部分組別仍可報名'", "'一部種目はまだ受付中'"]
+);
+SERVER_SUBS.cn.unshift(
+  ["2026 年 12 月 18 日 — 維也納、Chianti、Alsace、Lavaredo、Arc of Attrition 及 Saint-Jacques：部分組別仍可報名，狀態更正", "2026 年 12 月 18 日 — 维也纳、Chianti、Alsace、Lavaredo、Arc of Attrition 及 Saint-Jacques：部分组别仍可报名，状态更正"],
+  ["維也納馬拉松、Chianti Ultra Trail、Alsace Grand Est 及 Lavaredo Ultra Trail 早前一律顯示為「已截止」，但按主辦單位官方公布，四場均仍有部分組別接受一般報名：維也納全馬、半馬及接力已售罄，10K 及 5K 仍接受報名；Chianti 的 20K、46K、73K 及 123K 名額已滿，10K 葡萄酒跑仍接受報名；Alsace 五個長距離組別已額滿，只餘青少年組 Trail des Ecuyers 10.5K 仍接受報名；Lavaredo 長距離組別抽籤已結束，只餘 10K 仍接受報名，其報名方法亦已按此更正。另有兩場情況相反：Arc of Attrition 及 Saint-Jacques 早前顯示為「接受報名」，但主要組別已額滿——Arc 的 100M、100K 及 50K 已額滿，只餘 20K 仍接受報名，其報名方法早前誤列 100M 仍可報名，現一併更正；Saint-Jacques 的 100M、100K、50K 及 20K 已額滿，只餘 12K 仍接受報名。我們已新增「部分組別接受報名」狀態，六場現以此顯示，並列入「報名中」篩選；主要組別已截止或額滿的事實，賽事頁的報名方法一欄有列明。只餘候補、慈善或登記碼名額的賽事，維持顯示「已截止」。", "维也纳马拉松、Chianti Ultra Trail、Alsace Grand Est 及 Lavaredo Ultra Trail 早前一律显示为「已截止」，但按主办单位官方公布，四场均仍有部分组别接受一般报名：维也纳全马、半马及接力已售罄，10K 及 5K 仍接受报名；Chianti 的 20K、46K、73K 及 123K 名额已满，10K 葡萄酒跑仍接受报名；Alsace 五个长距离组别已额满，只余青少年组 Trail des Ecuyers 10.5K 仍接受报名；Lavaredo 长距离组别抽签已结束，只余 10K 仍接受报名，其报名方法亦已按此更正。另有两场情况相反：Arc of Attrition 及 Saint-Jacques 早前显示为「接受报名」，但主要组别已额满——Arc 的 100M、100K 及 50K 已额满，只余 20K 仍接受报名，其报名方法早前误列 100M 仍可报名，现一并更正；Saint-Jacques 的 100M、100K、50K 及 20K 已额满，只余 12K 仍接受报名。我们已新增「部分组别接受报名」状态，六场现以此显示，并列入「报名中」筛选；主要组别已截止或额满的事实，赛事页的报名方法一栏有列明。只余候补、慈善或登记码名额的赛事，维持显示「已截止」。"]
+);
+SERVER_SUBS.ko.unshift(
+  ["2026 年 12 月 18 日 — 維也納、Chianti、Alsace、Lavaredo、Arc of Attrition 及 Saint-Jacques：部分組別仍可報名，狀態更正", "2026년 12월 18일 — 빈, Chianti, Alsace, Lavaredo, Arc of Attrition, Saint-Jacques: 일부 종목 접수 중, 상태 정정"],
+  ["維也納馬拉松、Chianti Ultra Trail、Alsace Grand Est 及 Lavaredo Ultra Trail 早前一律顯示為「已截止」，但按主辦單位官方公布，四場均仍有部分組別接受一般報名：維也納全馬、半馬及接力已售罄，10K 及 5K 仍接受報名；Chianti 的 20K、46K、73K 及 123K 名額已滿，10K 葡萄酒跑仍接受報名；Alsace 五個長距離組別已額滿，只餘青少年組 Trail des Ecuyers 10.5K 仍接受報名；Lavaredo 長距離組別抽籤已結束，只餘 10K 仍接受報名，其報名方法亦已按此更正。另有兩場情況相反：Arc of Attrition 及 Saint-Jacques 早前顯示為「接受報名」，但主要組別已額滿——Arc 的 100M、100K 及 50K 已額滿，只餘 20K 仍接受報名，其報名方法早前誤列 100M 仍可報名，現一併更正；Saint-Jacques 的 100M、100K、50K 及 20K 已額滿，只餘 12K 仍接受報名。我們已新增「部分組別接受報名」狀態，六場現以此顯示，並列入「報名中」篩選；主要組別已截止或額滿的事實，賽事頁的報名方法一欄有列明。只餘候補、慈善或登記碼名額的賽事，維持顯示「已截止」。", "빈 마라톤, Chianti Ultra Trail, Alsace Grand Est, Lavaredo Ultra Trail은 모두 「마감됨」으로 표시되고 있었으나, 주최 측 공식 발표에 따르면 네 대회 모두 일부 종목의 일반 접수가 아직 열려 있습니다. 빈은 풀코스·하프·릴레이가 매진됐고 10K와 5K는 접수 중입니다. Chianti는 20K·46K·73K·123K가 마감됐고 10K 와인 런은 접수 중입니다. Alsace는 다섯 개 장거리 종목이 마감됐고 청소년 종목 Trail des Ecuyers 10.5K만 접수 중입니다. Lavaredo는 장거리 종목 추첨이 종료됐고 10K만 접수 중이며, 접수 방법 설명도 이에 맞게 정정했습니다. 반대로 Arc of Attrition과 Saint-Jacques는 접수 중으로 표시되고 있었으나 주요 종목이 이미 마감됐습니다. Arc는 100M·100K·50K가 마감되고 20K만 접수 중이며, 100M이 아직 접수 중이라고 잘못 적혀 있던 접수 방법 설명도 정정했습니다. Saint-Jacques는 100M·100K·50K·20K가 마감되고 12K만 접수 중입니다. 「일부 종목 접수 중」 상태를 새로 추가해 여섯 대회를 이 상태로 표시하고 접수 중 필터에 포함했습니다. 주요 종목이 마감된 사실은 각 대회 페이지의 접수 방법란에 명시돼 있습니다. 대기자 명단·자선·등록 코드 자리만 남은 대회는 계속 「마감됨」으로 표시됩니다."]
+);
+SERVER_SUBS.ja.unshift(
+  ["2026 年 12 月 18 日 — 維也納、Chianti、Alsace、Lavaredo、Arc of Attrition 及 Saint-Jacques：部分組別仍可報名，狀態更正", "2026年12月18日 — ウィーン、Chianti、Alsace、Lavaredo、Arc of Attrition、Saint-Jacques：一部種目受付中、ステータス訂正"],
+  ["維也納馬拉松、Chianti Ultra Trail、Alsace Grand Est 及 Lavaredo Ultra Trail 早前一律顯示為「已截止」，但按主辦單位官方公布，四場均仍有部分組別接受一般報名：維也納全馬、半馬及接力已售罄，10K 及 5K 仍接受報名；Chianti 的 20K、46K、73K 及 123K 名額已滿，10K 葡萄酒跑仍接受報名；Alsace 五個長距離組別已額滿，只餘青少年組 Trail des Ecuyers 10.5K 仍接受報名；Lavaredo 長距離組別抽籤已結束，只餘 10K 仍接受報名，其報名方法亦已按此更正。另有兩場情況相反：Arc of Attrition 及 Saint-Jacques 早前顯示為「接受報名」，但主要組別已額滿——Arc 的 100M、100K 及 50K 已額滿，只餘 20K 仍接受報名，其報名方法早前誤列 100M 仍可報名，現一併更正；Saint-Jacques 的 100M、100K、50K 及 20K 已額滿，只餘 12K 仍接受報名。我們已新增「部分組別接受報名」狀態，六場現以此顯示，並列入「報名中」篩選；主要組別已截止或額滿的事實，賽事頁的報名方法一欄有列明。只餘候補、慈善或登記碼名額的賽事，維持顯示「已截止」。", "ウィーンシティマラソン、Chianti Ultra Trail、Alsace Grand Est、Lavaredo Ultra Trail はいずれも「締切済み」と表示されていましたが、主催者の公式発表では4大会とも一部種目の一般エントリーがまだ開いています。ウィーンはフル・ハーフ・リレーが完売し、10Kと5Kは受付中です。Chianti は20K・46K・73K・123Kが満員で、10Kワインランは受付中です。Alsace は長距離5種目が満員で、ユース種目 Trail des Ecuyers 10.5Kのみ受付中です。Lavaredo は長距離種目の抽選が終了し、10Kのみ受付中で、エントリー方法の説明も訂正しました。逆に Arc of Attrition と Saint-Jacques は受付中と表示されていましたが、主要種目はすでに満員です。Arc は100M・100K・50Kが満員で20Kのみ受付中であり、100Mがまだ受付中と誤って記載されていたエントリー方法の説明も訂正しました。Saint-Jacques は100M・100K・50K・20Kが満員で12Kのみ受付中です。「一部種目受付中」のステータスを新設し、6大会をこの表示にして受付中フィルターに含めました。主要種目が締め切られていることは各大会ページのエントリー方法欄に明記しています。キャンセル待ち・チャリティ・登録コード枠のみが残る大会は引き続き「締切済み」と表示します。"]
+);

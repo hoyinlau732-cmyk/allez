@@ -945,7 +945,7 @@ function entryMethodKind(r) {
   if (/先到先得|先着順|先着|額滿即止|first[\\s-]?come/i.test(m)) return 'fcfs';
   return 'other';
 }
-function raceStatus(r) { return (r.entryStatus === 'open' || r.entryStatus === 'closed') ? r.entryStatus : 'tbc'; }
+function raceStatus(r) { return (r.entryStatus === 'open' || r.entryStatus === 'closed' || r.entryStatus === 'partial') ? r.entryStatus : 'tbc'; }
 /* Multi-round entry windows: some races open in rounds with gaps
    between them (earlier rounds closed, the next round a short future
    window). entryWindowOpen/entryWindowClose carry that next window as
@@ -1015,6 +1015,11 @@ function entryPhase(r) {
   var od0 = entryOpenDateOf(r);
   if (od0 && daysToDate(od0) !== null && daysToDate(od0) > 0) return 'upcoming';
   if (r.entryStatus === 'open' && openSupported) return (r.entryType === 'ballot') ? 'ballot-open' : 'open';
+  // Partial entry (wave 11): the headline distances are full/closed
+  // but some distances still take general entries (Vienna 10K/5K).
+  // Enterable, so it belongs with the open races in filters — but
+  // never dressed as fully open: its own phase and badge.
+  if (r.entryStatus === 'partial' && openSupported) return 'partial';
   var od = entryOpenDateOf(r);
   if (od && daysToDate(od) !== null && daysToDate(od) > 0) return 'upcoming';
   if (r.tbcKind === 'upcoming') return 'upcoming';
@@ -1024,7 +1029,7 @@ function entryPhase(r) {
 }
 function dateTbc(r) { return entryPhase(r) === 'unannounced' ? '官方未公布' : '待核實'; }
 function raceFinished(r) { var d = r.endDate || r.startDate; return !!(d && daysToDate(d) !== null && daysToDate(d) < 0); }
-function entryLive(r) { var p = entryPhase(r); return (p === 'open' || p === 'ballot-open') && !raceFinished(r); }
+function entryLive(r) { var p = entryPhase(r); return (p === 'open' || p === 'ballot-open' || p === 'partial') && !raceFinished(r); }
 function verifiedDateOf(r) { var v = r.lastVerified || r.verifiedAt; return v ? String(v).slice(0, 10) : ''; }
 /* The 資料核實 date is a claim a runner acts on, so it is only shown
    when the record's key facts are actually on file: a verified date
@@ -1043,7 +1048,7 @@ function keyFieldsVerified(r) {
   // recently it was checked. (Mesa was the type case: 接受報名 +
   // 截止待核實 + 已核實 + 待核實 on one page.)
   var p = entryPhase(r);
-  if ((p === 'open' || p === 'ballot-open') && !feeKnown && !(r.entryDeadline || r.ballotCloseDate)) return false;
+  if ((p === 'open' || p === 'ballot-open' || p === 'partial') && !feeKnown && !(r.entryDeadline || r.ballotCloseDate)) return false;
   return hasEntryDate || feeKnown;
 }
 /* Completeness gate (wave 8, item H): five core facts — verified
@@ -1082,6 +1087,7 @@ function statusBadge(r) {
   if (p === 'closed') return '<span class="badge b-closed">已截止</span>';
   if (p === 'ballot-open') return '<span class="badge b-open">抽籤中</span>';
   if (p === 'open') return '<span class="badge b-open">接受報名</span>';
+  if (p === 'partial') return '<span class="badge b-tbc">部分組別接受報名</span>';
   if (p === 'upcoming') return '<span class="badge b-tbc">尚未開報</span>';
   if (p === 'unannounced') return '<span class="badge b-tbc">官方未公布</span>';
   return '<span class="badge b-tbc">待核實</span>';
@@ -1156,6 +1162,7 @@ function dlChip(r) {
     if (p === 'closed') return '<span class="dlchip dl-grey">已截止</span>';
     // Open with no closing date on file: one coherent statement —
     // never an 接受報名 badge beside a bare 截止：待核實 chip.
+    if (p === 'partial') return '<span class="dlchip dl-tbc">部分組別接受報名 · 截止日期' + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實') + '</span>';
     if (p === 'open' || p === 'ballot-open') return '<span class="dlchip dl-tbc">' + (p === 'ballot-open' ? '抽籤進行中' : '接受報名中') + ' · 截止日期' + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實') + '</span>';
     return '<span class="dlchip dl-tbc">截止：待核實</span>';
   }
@@ -1586,7 +1593,7 @@ function statusFilterMatch(r, st) {
   // race belongs to the closed bucket, whatever its stored phase says.
   if (raceFinished(r)) return st === 'closed';
   var p = entryPhase(r);
-  if (st === 'open') return p === 'open' || p === 'ballot-open';
+  if (st === 'open') return p === 'open' || p === 'ballot-open' || p === 'partial';
   if (st === 'closed') return p === 'closed';
   if (st === 'tbc') return p === 'upcoming' || p === 'unannounced' || p === 'unchecked';
   return true;
@@ -1657,7 +1664,7 @@ function filtered() {
 function dlKeyOf(r) { return r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null) || '9999-99'; }
 function dlGroup(r) {
   var p = entryPhase(r);
-  if (p === 'open' || p === 'ballot-open') return 0;
+  if (p === 'open' || p === 'ballot-open' || p === 'partial') return 0;
   if (p === 'upcoming') return 1;
   if (p === 'closed') return 3;
   return 2;
@@ -2779,7 +2786,7 @@ function shareParts(key) {
   if (!r) return null;
   var when = r.startDate ? fmtMDW(r.startDate) : dateTbc(r);
   var _p = entryPhase(r);
-  var hook = (_p === 'open' || _p === 'ballot-open') ? '還來得及報名' : (_p === 'upcoming' ? (entryWindow(r) ? entryWindowText(r) : '尚未開報') : (_p === 'closed' ? '報名已經截止，留意下屆' : '報名詳情留意官方公布'));
+  var hook = _p === 'partial' ? '部分組別仍可報名' : (_p === 'open' || _p === 'ballot-open') ? '還來得及報名' : (_p === 'upcoming' ? (entryWindow(r) ? entryWindowText(r) : '尚未開報') : (_p === 'closed' ? '報名已經截止，留意下屆' : '報名詳情留意官方公布'));
   var text = '我看中了這場比賽：' + (r.nameZh || r.nameEn || '') + '（' + when + (r.venue ? ' · ' + r.venue : '') + '）— ' + hook + '。一起去？詳情在 ALLEZ：';
   var url = location.origin + '/race/' + encodeURIComponent(key);
   return { text: text, url: url };
@@ -2917,6 +2924,7 @@ function phaseText(r) {
   if (raceFinished(r)) return EN ? 'Finished' : '已完賽';
   var p = entryPhase(r);
   if (p === 'open') return EN ? 'Open for entries' : '接受報名中';
+  if (p === 'partial') return EN ? 'Some distances open' : '部分組別接受報名';
   if (p === 'ballot-open') return EN ? 'Ballot in progress' : '抽籤進行中';
   if (p === 'upcoming') return EN ? 'Entries not yet open' : '尚未開報';
   if (p === 'closed') return EN ? 'Entries closed' : '報名已截止';
@@ -3214,7 +3222,7 @@ function renderStrip() {
    date arithmetic (daysTo). */
 function myCountTxt(r) {
   var p = entryPhase(r);
-  if (p === 'open' || p === 'ballot-open') {
+  if (p === 'open' || p === 'ballot-open' || p === 'partial') {
     var dl = r.entryDeadline || r.ballotCloseDate;
     var d1 = daysTo(dl);
     if (d1 !== null && d1 >= 0) return EN ? (d1 === 0 ? 'Entries close today' : 'Entries close in ' + d1 + (d1 === 1 ? ' day' : ' days')) : (d1 === 0 ? '今日截止' : '還有 ' + d1 + ' 日截止');
@@ -4371,7 +4379,7 @@ function cdAction(r) {
   var p = entryPhase(r);
   if (p === 'upcoming') { var od = entryOpenDateOf(r); return od ? { date: od, kind: 'open' } : null; }
   if (p === 'ballot-open') { var bd = r.ballotCloseDate || r.entryDeadline; return bd ? { date: bd, kind: 'ballot' } : null; }
-  if (p === 'open') { var dd = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null); return dd ? { date: dd, kind: 'deadline' } : null; }
+  if (p === 'open' || p === 'partial') { var dd = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null); return dd ? { date: dd, kind: 'deadline' } : null; }
   return null;
 }
 function cdMarker(r, a) { return a.kind === 'open' ? r.sourceKey + ':open' : (a.kind === 'ballot' ? r.sourceKey + ':lc' : r.sourceKey); }
@@ -4586,7 +4594,7 @@ function featuredOverseasList() {
   function tier(r) {
     if (hasLivePackage(r)) return 0;
     var p = entryPhase(r);
-    return (p === 'open' || p === 'ballot-open' || p === 'upcoming') ? 1 : 2;
+    return (p === 'open' || p === 'ballot-open' || p === 'partial' || p === 'upcoming') ? 1 : 2;
   }
   list.sort(function (a, b) {
     var t = tier(a) - tier(b);
@@ -6892,6 +6900,11 @@ const SCRIPT_TAIL_JA = "\n"
   + "VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'streetathon-neighbourhood-run-2027': 'Start/finish: Tseung Lam Highway cycle track, Tseung Kwan O', 'streetathon-inclusion-run-2027': 'Start/finish: Lung Wo Road, Central', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'hkaaa-preseason-trial-2027': 'Wan Chai Sports Ground', 'tcaa-open-championships-r1-2027': 'Wan Chai Sports Ground', 'hkaaa-easy-sports-2027': 'Wan Chai Sports Ground', 'lcsd-kwun-tong-athletics-2027': 'Kowloon Bay Sports Ground', 'hkgsa-division3-sc-part2-2027': 'Shing Mun Valley Swimming Pool', 'hkgsa-age-group-sc-champs-2027': 'Victoria Park Swimming Pool', 'trihk-aquathlon-1-2027': 'Hong Kong Sports Institute', 'run-with-love-2027': 'Hong Kong Science Park', 'uci-track-world-cup-hk-2027': 'Hong Kong Velodrome, Tseung Kwan O', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };\n";
 
 const EN_SUBS = [
+  // wave 11 partial-entry badge/chip/share — before generic pairs
+  [">部分組別接受報名</span>", ">Some distances open</span>"],
+  ["return '<span class=\"dlchip dl-tbc\">部分組別接受報名 · 截止日期' + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實') + '</span>';",
+   "return '<span class=\"dlchip dl-tbc\">Some distances open · deadline' + (r.tbcKind === 'unannounced' ? ': not yet announced' : ': verification pending') + '</span>';"],
+  ["'部分組別仍可報名'", "'Some distances are still open'"],
   // name display: English-first in EN mode
   ["r.nameZh || r.nameEn || ''", "NM(r)"],
   ["'<div class=\"en\">' + esc(r.nameEn) + '</div>'", "'<div class=\"en\">' + esc(r.nameZh) + '</div>'"],

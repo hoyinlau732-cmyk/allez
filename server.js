@@ -242,6 +242,9 @@ function entryPhaseSrv(r) {
   if (od && od > hkToday()) return 'upcoming';
   const openSupported = !!(r.entryDeadline || r.ballotCloseDate || r.ballotOpenDate || r.lastVerified || r.verifiedAt);
   if (r.entryStatus === 'open' && openSupported) return r.entryType === 'ballot' ? 'ballot-open' : 'open';
+  // Partial entry (wave 11, mirror of shell.js): headline distances
+  // full/closed, some distances still take general entries.
+  if (r.entryStatus === 'partial' && openSupported) return 'partial';
   if (od) return 'upcoming';
   if (r.tbcKind === 'upcoming') return 'upcoming';
   if (r.tbcKind === 'unannounced') return 'unannounced';
@@ -915,6 +918,7 @@ function statusValueText(field, v, en) {
   if (v === null || v === undefined || v === '') return en ? 'not announced yet' : '未公布';
   if (field === 'entryStatus') {
     if (v === 'open') return en ? 'Open for entries' : '接受報名中';
+    if (v === 'partial') return en ? 'Some distances open' : '部分組別接受報名';
     if (v === 'closed') return en ? 'Entries closed' : '報名已截止';
     return en ? 'To be confirmed' : '待核實';
   }
@@ -1341,7 +1345,7 @@ function entryPackSections(race, en) {
   if (race.sourceUrl) push([L.official + ': ' + race.sourceUrl]);
   const dateLines = [];
   const _phase = entryPhaseSrv(race);
-  if (race.lastVerified && (_phase === 'open' || _phase === 'ballot-open' || _phase === 'closed' || _phase === 'upcoming')) dateLines.push(L.status + ': ' + (_phase === 'ballot-open' ? (en ? 'Ballot open' : '抽籤進行中') : _phase === 'open' ? (en ? 'Open for entries' : '接受報名中') : _phase === 'upcoming' ? (en ? 'Not yet open' : '尚未開報') : (en ? 'Entries closed' : '報名已截止')));
+  if (race.lastVerified && (_phase === 'open' || _phase === 'ballot-open' || _phase === 'partial' || _phase === 'closed' || _phase === 'upcoming')) dateLines.push(L.status + ': ' + (_phase === 'ballot-open' ? (en ? 'Ballot open' : '抽籤進行中') : _phase === 'open' ? (en ? 'Open for entries' : '接受報名中') : _phase === 'partial' ? (en ? 'Some distances open' : '部分組別接受報名') : _phase === 'upcoming' ? (en ? 'Not yet open' : '尚未開報') : (en ? 'Entries closed' : '報名已截止')));
   if (entryWindowSrv(race)) dateLines.push(entryWindowTextSrv(race, en));
   const openDate = entryWindowSrv(race) ? null : (race.ballotOpenDate || race.entryOpenDate);
   if (openDate) dateLines.push((race.ballotOpenDate ? L.ballotOpen : L.open) + ': ' + openDate);
@@ -2064,6 +2068,7 @@ function statusLabelForAi(r) {
   if (p === 'closed') return '報名已截止（比賽尚未舉行）';
   if (p === 'ballot-open') return '抽籤進行中';
   if (p === 'open') return '接受報名中';
+  if (p === 'partial') return '部分組別接受報名（其餘組別已截止，詳見報名方法）';
   if (p === 'upcoming') return entryWindowSrv(r) ? '尚未開報（' + entryWindowTextSrv(r, false) + '）' : '尚未開報';
   return (r.tbcKind === 'unannounced' || r.lastVerified) ? '官方尚未公布報名安排' : '報名安排待核實';
 }
@@ -2287,14 +2292,15 @@ function openRacesDigest() {
   const open = PUBLIC_RACES.filter(r => {
     if (!r.startDate || r.startDate < t) return false;
     const p = entryPhaseSrv(r);
-    return p === 'open' || p === 'ballot-open';
+    return p === 'open' || p === 'ballot-open' || p === 'partial';
   }).sort((a, b) => String(a.entryDeadline || a.ballotCloseDate || a.startDate).localeCompare(String(b.entryDeadline || b.ballotCloseDate || b.startDate)));
   return open.map(r => {
     const fee = feeHkdOf(r);
     return '- ' + (r.nameZh || r.nameEn) + '（' + (REGION_ZH[r.region] || r.region) + (r.eventsNote ? '；' + String(r.eventsNote).slice(0, 60) : '') + '）'
       + '；系統核對：報名狀態＝' + statusLabelForAi(r)
       + (fee !== null ? '；費用（港幣）＝約 HK$' + fee : '；費用（港幣）＝未有提供')
-      + ((r.entryDeadline || r.ballotCloseDate) ? '；截止＝' + (r.entryDeadline || r.ballotCloseDate) : '');
+      + ((r.entryDeadline || (entryPhaseSrv(r) !== 'partial' && r.ballotCloseDate)) ? '；截止＝' + (r.entryDeadline || r.ballotCloseDate) : '')
+      + (entryPhaseSrv(r) === 'partial' && r.entryMethod ? '；報名方法＝' + String(r.entryMethod).slice(0, 200) : '');
   }).join('\n');
 }
 
@@ -2466,7 +2472,7 @@ function associationGateSrv(r) {
 function phaseRankSrv(r) {
   const p = entryPhaseSrv(r);
   if (p === 'open' || p === 'ballot-open') return 0;
-  if (p === 'upcoming') return 1;
+  if (p === 'partial' || p === 'upcoming') return 1;
   if (p === 'closed') return 3;
   return 2;
 }
@@ -2487,6 +2493,7 @@ function matchVerdict(r, opts) {
   const reasons = [];
   const p = entryPhaseSrv(r);
   if (p === 'closed') reasons.push('報名已截止');
+  else if (p === 'partial') reasons.push('主要組別已截止，只餘部分組別接受報名（' + String(r.entryMethod || '').slice(0, 120) + '），不列入推介');
   else if (p === 'upcoming') reasons.push('尚未開報');
   else if (p !== 'open' && p !== 'ballot-open') reasons.push('報名安排尚未核實');
   const fee = feeHkdOf(r);

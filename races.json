@@ -3100,7 +3100,7 @@
    "venue": "英國康沃爾",
    "organiser": "UTMB World Series",
    "eventsNote": "Arc 100M 174.4K（1 月 22 日）、Arc 100K 83.8K（1 月 23 日）、Arc 50K 47.3K（1 月 24 日）、Arc 20K 24.4K（1 月 24 日）；賽事中心及終點 Perranporth Airfield, Cornwall",
-   "entryMethod": "先到先得，經 utmb.world 網上報名（不設抽籤及候補名單）；UTMB Index 持有人於 2026 年 7 月 13 日起優先報名，一般報名 7 月 15 日開始；Arc 100M 仍接受報名，100K、50K、20K 已額滿",
+   "entryMethod": "先到先得，經 utmb.world 網上報名（不設抽籤及候補名單）；UTMB Index 持有人於 2026 年 7 月 13 日起優先報名，一般報名 7 月 15 日開始；Arc 100M、100K 及 50K 已額滿，只餘 Arc 20K 仍接受報名",
    "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
    "entryDeadline": null,
    "entryOpenDate": "2026-07-13",
@@ -3108,7 +3108,7 @@
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "open",
+   "entryStatus": "partial",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -3133,7 +3133,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-17",
+   "lastVerified": "2026-12-18",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -3187,7 +3187,8 @@
    "venueJa": "イギリス・コーンウォール",
    "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
    "entryMethodJa": "先着順。utmb.world からオンラインエントリー（抽選・キャンセル待ちなし）。UTMB Index保持者は2026年7月13日から優先エントリー、一般エントリーは7月15日開始。Arc 100Mは受付中、100K・50K・20Kは定員に達し終了",
-   "eventsNoteJa": "Arc 100M 174.4K（1月22日）、Arc 100K 83.8K（1月23日）、Arc 50K 47.3K（1月24日）、Arc 20K 24.4K（1月24日）。大会本部とフィニッシュはペランポース飛行場（コーンウォール）"
+   "eventsNoteJa": "Arc 100M 174.4K（1月22日）、Arc 100K 83.8K（1月23日）、Arc 50K 47.3K（1月24日）、Arc 20K 24.4K（1月24日）。大会本部とフィニッシュはペランポース飛行場（コーンウォール）",
+   "entryMethodEn": "First come, first served via utmb.world (no ballot and no waiting list); UTMB Index holders had priority entry from 13 July 2026 and general entry opened on 15 July; the Arc 100M, 100K and 50K are full, and only the Arc 20K is still open"
   },
   {
    "sourceKey": "hyrox-amsterdam-2027",
@@ -7453,7 +7454,7 @@
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "closed",
+   "entryStatus": "partial",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -7479,7 +7480,8 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "按意大利法例，參賽須持有效醫療證書，報名未附合資格醫療證書將不獲確認及不發號碼布；另須自備包含搜救保障的個人意外保險。",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-17",
+   "entryMethodEn": "First come, first served via the official UTMB website; the 20K, 46K, 73K and 123K races are full, with any waiting-list arrangement as announced by the organiser; the 10K wine run is still open for entries"
   },
   {
    "sourceKey": "hkaaa-junior-age-group-2-2027",
@@ -10051,7 +10053,7 @@
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": "first_come",
-   "entryStatus": "closed",
+   "entryStatus": "partial",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -12766,7 +12768,7 @@
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "closed",
+   "entryStatus": "partial",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -15037,7 +15039,7 @@
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "open",
+   "entryStatus": "partial",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -15062,7 +15064,8 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-18"
+   "lastVerified": "2026-12-18",
+   "entryMethodEn": "First come, first served via utmb.world (MyUTMB account), no ballot; the 100M, 100K, 50K and 20K are full, and only Le 12 du Dolaizon (12K) is still open; overseas runners may enter"
   },
   {
    "sourceKey": "grandmas-marathon-2027",
@@ -15201,7 +15204,7 @@
    "venue": "Cortina d'Ampezzo（120K 起終點 Corso Italia）",
    "organiser": "UTMB World Series",
    "eventsNote": "120K（120 公里，爬升 5,800 米，限時 30 小時；6 月 25 日 23:00 起步）及較短距離組別",
-   "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名；海外跑手可報",
+   "entryMethod": "混合制，經 utmb.world（MyUTMB 帳戶）網上報名；120K、80K、50K 及 20K 採抽籤（預先登記 2026 年 9 月 7–14 日，9 月 16 日公布結果），抽籤已結束；只餘 10K 先到先得，仍接受報名；海外跑手可報",
    "feeNote": "官方公佈（已包 22% VAT 及 9% 平台費）：120K €320.31（須 UTMB Index 100K 或以上）、80K €224.49（Index 50K 或以上）、50K €173.84（Index 20K 或以上）、20K €83.50、10K €39.70",
    "entryDeadline": null,
    "entryOpenDate": null,
@@ -15209,7 +15212,7 @@
    "ballotCloseDate": "2026-09-14",
    "ballotResultDate": "2026-09-16",
    "entryMethodType": null,
-   "entryStatus": "closed",
+   "entryStatus": "partial",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -15226,7 +15229,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+   "feeNoteEn": "Officially published (incl. 22% VAT and 9% platform fee): 120K €320.31 (UTMB Index 100K or above required), 80K €224.49 (Index 50K or above), 50K €173.84 (Index 20K or above), 20K €83.50, 10K €39.70",
    "guideStepsEn": [
     "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
@@ -15262,7 +15265,8 @@
     ],
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
-   }
+   },
+   "entryMethodEn": "Mixed entry via utmb.world (MyUTMB account); the 120K, 80K, 50K and 20K are by ballot (pre-registration 7–14 September 2026, results 16 September) and the ballot has closed; only the 10K is first come, first served and still open; overseas runners may enter"
   },
   {
    "sourceKey": "marathon-du-mont-blanc-2027",
