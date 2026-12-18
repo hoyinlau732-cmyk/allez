@@ -6801,11 +6801,16 @@ function tabbar(active, lang) {
     + '<script>(function(){var b=document.getElementById("tb-more"),s=document.getElementById("moresheet");if(!b||!s)return;function open(){s.classList.add("open");s.setAttribute("aria-hidden","false");b.setAttribute("aria-expanded","true");}function close(){s.classList.remove("open");s.setAttribute("aria-hidden","true");b.setAttribute("aria-expanded","false");}b.addEventListener("click",function(){if(s.classList.contains("open"))close();else open();});var c=s.querySelectorAll("[data-ms-close]");for(var i=0;i<c.length;i++)c[i].addEventListener("click",close);document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script>';
   return h;
 }
+// Wave 16 (Lau, 18 Dec 2026): the switcher offers zh + en only.
+// The zh-cn / ko / ja anchors were removed from the sb-lang span
+// below ONLY -- every other part of those languages (subs, data
+// fields, converter) is untouched and re-enables by restoring
+// the three anchors here plus server.js LANGS_OK.
 function sitebar(active, lang) {
   const en = lang === 'en';
   return '<header class="sitebar"><div class="wrap sb-in"><a class="sb-logo" href="/">ALLEZ<span>.</span><span class="beta-badge">Beta</span></a><nav class="sb-nav' + (en ? ' en' : '') + '">'
     + NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[3] === active ? ' class="on"' : '') + '>' + navLabel(n, lang) + '</a>'; }).join('')
-    + '</nav><span class="sb-acct" id="sb-acct"><a href="/account">' + uiWord('登入', 'Log in', '로그인', 'ログイン', lang) + '</a></span><span class="sb-lang"><a data-langset="zh" href="?lang=zh"' + (lang === 'zh' ? ' class="on"' : '') + '>繁</a><a data-langset="zh-cn" href="?lang=zh-cn"' + (lang === 'zh-cn' ? ' class="on"' : '') + '>簡</a><a data-langset="en" href="?lang=en"' + (en ? ' class="on"' : '') + '>EN</a><a data-langset="ko" href="?lang=ko"' + (lang === 'ko' ? ' class="on"' : '') + '>한국어</a><a data-langset="ja" href="?lang=ja"' + (lang === 'ja' ? ' class="on"' : '') + '>日本語</a></span></div></header>'
+    + '</nav><span class="sb-acct" id="sb-acct"><a href="/account">' + uiWord('登入', 'Log in', '로그인', 'ログイン', lang) + '</a></span><span class="sb-lang"><a data-langset="zh" href="?lang=zh"' + (lang === 'zh' ? ' class="on"' : '') + '>繁</a><a data-langset="en" href="?lang=en"' + (en ? ' class="on"' : '') + '>EN</a></span></div></header>'
     + tabbar(active, lang);
 }
 function head(title, page, lang, o) {
@@ -7197,7 +7202,7 @@ function scriptPrefix(lang) {
   const nmEn = (lang === 'en' || lang === 'ko');
   return "var LANG = '" + lang + "'; var EN = " + (lang === 'en' ? 'true' : 'false') + "; var JA = " + (lang === 'ja' ? 'true' : 'false') + "; var KO = " + (lang === 'ko' ? 'true' : 'false') + ";\n"
     + "try { var _lq = document.querySelectorAll('[data-langset]'); for (var _li = 0; _li < _lq.length; _li++) { (function (a) { try { var _u = new URL(location.href); _u.searchParams.set('lang', a.getAttribute('data-langset')); a.setAttribute('href', _u.pathname + _u.search + _u.hash); } catch (e) {} })(_lq[_li]); } } catch (e) {}\n"
-    + "try { if (!/[?&]lang=/.test(location.search)) { var _lm = /(?:^|;\\s*)allez_lang=([a-z-]+)(?:;|$)/.exec(document.cookie); if (_lm && _lm[1] !== '" + lang + "') { var _lu = new URL(location.href); _lu.searchParams.set('lang', _lm[1]); location.replace(_lu.pathname + _lu.search + _lu.hash); } } } catch (e) {}\n"
+    + "try { if (!/[?&]lang=/.test(location.search)) { var _lm = /(?:^|;\\s*)allez_lang=([a-z-]+)(?:;|$)/.exec(document.cookie); if (_lm && (_lm[1] === 'en' || _lm[1] === 'zh') && _lm[1] !== '" + lang + "') { var _lu = new URL(location.href); _lu.searchParams.set('lang', _lm[1]); location.replace(_lu.pathname + _lu.search + _lu.hash); } } } catch (e) {}\n"
     // Wave 14 language persistence: an explicit ?lang= always wins,
     // and in-site navigation must CARRY the current language — before
     // this, nav / footer / card links were bare paths, so following

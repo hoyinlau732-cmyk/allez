@@ -3025,16 +3025,25 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
   // Language: ?lang= wins, then the allez_lang cookie, default zh.
+  // Wave 16 (Lau, 18 Dec 2026): public languages are zh + en ONLY.
+  // zh-cn / ko / ja are parked -- their subs, data fields and converter
+  // all stay in the codebase untouched for a later re-enable (see the
+  // wave-16 log for the re-enable checklist). A ?lang= or cookie naming
+  // a parked language falls back to zh; an explicit parked ?lang= also
+  // repairs the stored cookie to zh so the client boot script cannot
+  // bounce the visitor back onto the parked value.
   let reqLangVal = 'zh';
   const langParam = url.searchParams.get('lang');
-  const LANGS_OK = ['en', 'zh', 'zh-cn', 'ko', 'ja'];
+  const LANGS_OK = ['en', 'zh'];
+  const LANGS_PARKED = ['zh-cn', 'ko', 'ja'];
   if (LANGS_OK.includes(langParam)) reqLangVal = langParam;
   else {
-    const ck = String(req.headers.cookie || '').match(/(?:^|;\s*)allez_lang=(zh-cn|en|ko|ja|zh)(?:;|$)/);
+    const ck = String(req.headers.cookie || '').match(/(?:^|;\s*)allez_lang=(en|zh)(?:;|$)/);
     if (ck) reqLangVal = ck[1];
   }
   const langCookie = LANGS_OK.includes(langParam)
-    ? 'allez_lang=' + langParam + '; Path=/; Max-Age=31536000; SameSite=Lax' : null;
+    ? 'allez_lang=' + langParam + '; Path=/; Max-Age=31536000; SameSite=Lax'
+    : (LANGS_PARKED.includes(langParam) ? 'allez_lang=zh; Path=/; Max-Age=31536000; SameSite=Lax' : null);
   // Branded error page for page routes: a bare JSON error (or worse, the
   // host's bare 502) leaves a visitor with no way back. API routes keep
   // JSON errors; pages always get the wordmark and a way home.
