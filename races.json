@@ -2406,7 +2406,12 @@
    "venueJa": "尖沙咀・ネイザンロードをスタートし、ビクトリアパークがフィニッシュ",
    "feeNoteJa": "フルマラソン HK$600／ハーフマラソン HK$520／10km HK$420（地元参加者）",
    "entryMethodJa": "一般抽選エントリー（2026年9月11日14:00から9月20日19:00まで。終了）",
-   "eventsNoteJa": "フルマラソン／ハーフマラソン／10km"
+   "eventsNoteJa": "フルマラソン／ハーフマラソン／10km",
+   "aliases": [
+    "schkm",
+    "SCHKM",
+    "渣打香港馬拉松"
+   ]
   },
   {
    "sourceKey": "hkba-league-2026-playoffs",

@@ -974,3 +974,74 @@ SERVER_SUBS.ja.unshift(["1 · 成績預測：其他距離跑幾快？","1 · 記
 SERVER_SUBS.cn.unshift(["本頁只看報名：開報、抽籤與報名截止。日期均已核實，最緊急排前面；確實時間只在官方有公布時一併列出，官方只公布日期的，只列日期。","本页只看报名：开报、抽签与报名截止。日期均已核实，最紧急排前面；确实时间只在官方有公布时一并列出，官方只公布日期的，只列日期。"], ["未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期；時間只列官方公布了的，官方只公布日期的賽事不會估時間。","未开报数到开报日、抽签中数到抽签截止、接受报名数到报名截止。日期为主办单位当地日期；时间只列官方公布了的，官方只公布日期的赛事不会估时间。"]);
 SERVER_SUBS.ko.unshift(["本頁只看報名：開報、抽籤與報名截止。日期均已核實，最緊急排前面；確實時間只在官方有公布時一併列出，官方只公布日期的，只列日期。","이 페이지에서는 신청 시작, 추첨, 신청 마감만 다룹니다. 날짜는 모두 확인된 정보이며 가장 임박한 순입니다. 정확한 시각은 주최 측이 공개한 경우에만 함께 표시하며, 날짜만 공개된 경우 날짜만 표시합니다."], ["未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期；時間只列官方公布了的，官方只公布日期的賽事不會估時間。","미개시 대회는 개시일까지, 추첨 중인 대회는 추첨 마감까지, 접수 중인 대회는 신청 마감까지 셉니다. 날짜는 주최 측 현지 날짜이며, 시각은 주최 측이 공개한 경우에만 표시합니다. 날짜만 공개된 대회의 시각은 추정하지 않습니다."]);
 SERVER_SUBS.ja.unshift(["本頁只看報名：開報、抽籤與報名截止。日期均已核實，最緊急排前面；確實時間只在官方有公布時一併列出，官方只公布日期的，只列日期。","このページではエントリーのみを扱います：受付開始、抽選、エントリー締切。日付はいずれも確認済みで、差し迫った順に並んでいます。正確な時刻は主催者が公表している場合にのみ併記し、日付のみ公表されている場合は日付だけを表示します。"], ["未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期；時間只列官方公布了的，官方只公布日期的賽事不會估時間。","未開始の大会は開始日まで、抽選中は抽選締切まで、受付中はエントリー締切までを数えます。日付は主催者の現地日付です。時刻は主催者が公表している場合にのみ表示し、日付のみ公表されている大会の時刻は推定しません。"]);
+
+// Wave 14 (2026-12-18): report button, detail share bar + related
+// races, guide last-updated line, email labels + privacy link,
+// chat-chip phase labels, beginner neutral health line, per-event
+// fee fragments, SCHKM trust entry, SEO title words. Full-string /
+// full-expression pairs unshifted so they fire before substrings.
+CN_SUBS.unshift(
+  ["EN ? 'Report' : '舉報'", "EN ? 'Report' : '举报'"],
+  ["EN ? 'Reported' : '已舉報'", "EN ? 'Reported' : '已举报'"],
+  ["EN ? 'Related races' : '相關賽事'", "EN ? 'Related races' : '相关赛事'"],
+  ["EN ? 'Last updated ' : '最後更新 '", "EN ? 'Last updated ' : '最后更新 '"],
+  ["EN ? 'Email address' : '電郵地址'", "EN ? 'Email address' : '电邮地址'"],
+  ["EN ? 'Entry closed' : '報名已截止'", "EN ? 'Entry closed' : '报名已截止'"],
+  ["EN ? 'Ballot open' : '抽籤進行中'", "EN ? 'Ballot open' : '抽签进行中'"],
+  ["EN ? 'Entries open' : '接受報名中'", "EN ? 'Entries open' : '正在接受报名'"],
+  ["EN ? 'Some categories open' : '部分組別接受報名'", "EN ? 'Some categories open' : '部分组别接受报名'"],
+  ["EN ? 'Not yet open' : '尚未開報'", "EN ? 'Not yet open' : '尚未开报'"],
+  ["EN ? 'Not yet announced' : '官方未公布'", "EN ? 'Not yet announced' : '官方未公布'"],
+  ["EN ? 'One gentle note: if 30 minutes of walking is not there yet, build up gradually first — and if anything feels unwell, check with a doctor before deciding to race.' : '溫馨提示：暫時未能走 30 分鐘，不妨先循序漸進練好體能；身體如有不適，先諮詢醫生意見再決定參賽。'", "EN ? 'One gentle note: if 30 minutes of walking is not there yet, build up gradually first — and if anything feels unwell, check with a doctor before deciding to race.' : '温馨提示：暂时未能走 30 分钟，不妨先循序渐进练好体能；身体如有不适，先咨询医生意见再决定参赛。'"],
+  ["詳見<a href=\"/privacy\">私隱政策</a>。", "详见<a href=\"/privacy\">私隐政策</a>。"],
+  ["每項 HK$", "每项 HK$"],
+  ["，報三項共 HK$", "，报三项共 HK$"]
+);
+KO_SUBS.unshift(
+  ["EN ? 'Report' : '舉報'", "EN ? 'Report' : '신고'"],
+  ["EN ? 'Reported' : '已舉報'", "EN ? 'Reported' : '신고됨'"],
+  ["EN ? 'Share' : '分享'", "EN ? 'Share' : '공유'"],
+  ["EN ? 'Related races' : '相關賽事'", "EN ? 'Related races' : '관련 대회'"],
+  ["EN ? 'Last updated ' : '最後更新 '", "EN ? 'Last updated ' : '마지막 업데이트 '"],
+  ["EN ? 'Email address' : '電郵地址'", "EN ? 'Email address' : '이메일 주소'"],
+  ["EN ? 'Entry closed' : '報名已截止'", "EN ? 'Entry closed' : '접수 마감'"],
+  ["EN ? 'Ballot open' : '抽籤進行中'", "EN ? 'Ballot open' : '추첨 진행 중'"],
+  ["EN ? 'Entries open' : '接受報名中'", "EN ? 'Entries open' : '접수 중'"],
+  ["EN ? 'Some categories open' : '部分組別接受報名'", "EN ? 'Some categories open' : '일부 종목 접수 중'"],
+  ["EN ? 'Not yet open' : '尚未開報'", "EN ? 'Not yet open' : '접수 시작 전'"],
+  ["EN ? 'Not yet announced' : '官方未公布'", "EN ? 'Not yet announced' : '공식 발표 전'"],
+  ["EN ? 'One gentle note: if 30 minutes of walking is not there yet, build up gradually first — and if anything feels unwell, check with a doctor before deciding to race.' : '溫馨提示：暫時未能走 30 分鐘，不妨先循序漸進練好體能；身體如有不適，先諮詢醫生意見再決定參賽。'", "EN ? 'One gentle note: if 30 minutes of walking is not there yet, build up gradually first — and if anything feels unwell, check with a doctor before deciding to race.' : '참고: 아직 30분 걷기가 어렵다면 무리하지 말고 단계적으로 체력을 키우세요. 몸이 불편하면 참가를 결정하기 전에 의사와 상담하세요.'"],
+  ["詳見<a href=\"/privacy\">私隱政策</a>。", " <a href=\"/privacy\">개인정보 처리방침</a>을 확인하세요."],
+  ["每項 HK$", "종목당 HK$"],
+  ["，報三項共 HK$", " — 3종목 합계 HK$"]
+);
+JA_SUBS.unshift(
+  ["EN ? 'Report' : '舉報'", "EN ? 'Report' : '通報'"],
+  ["EN ? 'Reported' : '已舉報'", "EN ? 'Reported' : '通報済み'"],
+  ["EN ? 'Share' : '分享'", "EN ? 'Share' : '共有'"],
+  ["EN ? 'Related races' : '相關賽事'", "EN ? 'Related races' : '関連レース'"],
+  ["EN ? 'Last updated ' : '最後更新 '", "EN ? 'Last updated ' : '最終更新 '"],
+  ["EN ? 'Email address' : '電郵地址'", "EN ? 'Email address' : 'メールアドレス'"],
+  ["EN ? 'Entry closed' : '報名已截止'", "EN ? 'Entry closed' : 'エントリー締切'"],
+  ["EN ? 'Ballot open' : '抽籤進行中'", "EN ? 'Ballot open' : '抽選受付中'"],
+  ["EN ? 'Entries open' : '接受報名中'", "EN ? 'Entries open' : '申込受付中'"],
+  ["EN ? 'Some categories open' : '部分組別接受報名'", "EN ? 'Some categories open' : '一部種目受付中'"],
+  ["EN ? 'Not yet open' : '尚未開報'", "EN ? 'Not yet open' : '受付開始前'"],
+  ["EN ? 'Not yet announced' : '官方未公布'", "EN ? 'Not yet announced' : '公式発表前'"],
+  ["EN ? 'One gentle note: if 30 minutes of walking is not there yet, build up gradually first — and if anything feels unwell, check with a doctor before deciding to race.' : '溫馨提示：暫時未能走 30 分鐘，不妨先循序漸進練好體能；身體如有不適，先諮詢醫生意見再決定參賽。'", "EN ? 'One gentle note: if 30 minutes of walking is not there yet, build up gradually first — and if anything feels unwell, check with a doctor before deciding to race.' : 'ご案内：まだ30分歩くことが難しい場合は、無理をせず段階的に体力をつけましょう。体調が優れないときは、参加を決める前に医師に相談してください。'"],
+  ["詳見<a href=\"/privacy\">私隱政策</a>。", "詳しくは<a href=\"/privacy\">プライバシーポリシー</a>をご覧ください。"],
+  ["每項 HK$", "1種目あたり HK$"],
+  ["，報三項共 HK$", "、3種目合計 HK$"]
+);
+SERVER_SUBS.cn.unshift(
+  ["2026 年 12 月 18 日 — 渣打香港馬拉松：補上常用搜尋名稱", "2026 年 12 月 18 日 — 渣打香港马拉松：补上常用搜寻名称"],
+  ["渣打香港馬拉松的紀錄已補上跑手常用的搜尋名稱「SCHKM」與「渣打香港馬拉松」（SCHKM 是賽事官方英文名稱 Standard Chartered Hong Kong Marathon 的簡稱），在站內搜尋輸入簡稱也可找到這場賽事。", "渣打香港马拉松的纪录已补上跑手常用的搜寻名称「SCHKM」与「渣打香港马拉松」（SCHKM 是赛事官方英文名称 Standard Chartered Hong Kong Marathon 的简称），在站内搜寻输入简称也可找到这场赛事。"]
+);
+SERVER_SUBS.ko.unshift(
+  ["2026 年 12 月 18 日 — 渣打香港馬拉松：補上常用搜尋名稱", "2026년 12월 18일 — 스탠다드차타드 홍콩 마라톤: 자주 쓰이는 검색 이름 추가"],
+  ["渣打香港馬拉松的紀錄已補上跑手常用的搜尋名稱「SCHKM」與「渣打香港馬拉松」（SCHKM 是賽事官方英文名稱 Standard Chartered Hong Kong Marathon 的簡稱），在站內搜尋輸入簡稱也可找到這場賽事。", "스탠다드차타드 홍콩 마라톤 기록에 러너들이 자주 쓰는 검색 이름 「SCHKM」과 「渣打香港馬拉松」을 추가했습니다(SCHKM은 대회의 공식 영문 이름 Standard Chartered Hong Kong Marathon의 약칭). 이제 사이트 검색에서 약칭으로도 이 대회를 찾을 수 있습니다."]
+);
+SERVER_SUBS.ja.unshift(
+  ["2026 年 12 月 18 日 — 渣打香港馬拉松：補上常用搜尋名稱", "2026年12月18日 — スタンダードチャータード香港マラソン：よく使われる検索名を追加"],
+  ["渣打香港馬拉松的紀錄已補上跑手常用的搜尋名稱「SCHKM」與「渣打香港馬拉松」（SCHKM 是賽事官方英文名稱 Standard Chartered Hong Kong Marathon 的簡稱），在站內搜尋輸入簡稱也可找到這場賽事。", "スタンダードチャータード香港マラソンの記録に、ランナーがよく使う検索名「SCHKM」と「渣打香港馬拉松」を追加しました（SCHKMは大会の公式英語名 Standard Chartered Hong Kong Marathon の略称です）。サイト内検索で略称からもこの大会が見つかります。"]
+);

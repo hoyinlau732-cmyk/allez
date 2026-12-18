@@ -65,6 +65,10 @@ ${SHELL.sitebar('', lang)}
     <p class="sec-sub">資料更正會記在這裡，新的排在前面。</p>
     <div class="cd-list">
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 渣打香港馬拉松：補上常用搜尋名稱</div>
+        <div class="meta" style="white-space:normal">渣打香港馬拉松的紀錄已補上跑手常用的搜尋名稱「SCHKM」與「渣打香港馬拉松」（SCHKM 是賽事官方英文名稱 Standard Chartered Hong Kong Marathon 的簡稱），在站內搜尋輸入簡稱也可找到這場賽事。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 18 日 — 法蘭克福、里約熱內盧、Chattanooga 及 Kaçkar：紀錄與頁面同步更正</div>
         <div class="meta" style="white-space:normal">IRONMAN 法蘭克福及 70.3 里約熱內盧的一般報名早前已經售罄，賽事頁的狀態欄位卻未有同步，我們已更正為已截止。Chattanooga by UTMB 的英文版費用仍是較早階段的價格（100K US$444.03、50K US$298.62），現已按官方報名頁更正為 100K US$460.68、50K US$309.72、20K US$160.96，並補上網上報名截止時間（2027 年 5 月 30 日 23:59，太平洋時間）。Kaçkar by UTMB 已補上報名截止時間（2027 年 8 月 30 日 23:59，土耳其時間）。</div></div>
       </div></div>
@@ -436,6 +440,8 @@ ${SHELL.sitebar('', lang)}
   return html;
 }
 const TRUST_EN_SUBS = [
+  ["2026 年 12 月 18 日 — 渣打香港馬拉松：補上常用搜尋名稱", "18 December 2026 — Standard Chartered Hong Kong Marathon: common search names added"],
+  ["渣打香港馬拉松的紀錄已補上跑手常用的搜尋名稱「SCHKM」與「渣打香港馬拉松」（SCHKM 是賽事官方英文名稱 Standard Chartered Hong Kong Marathon 的簡稱），在站內搜尋輸入簡稱也可找到這場賽事。", "The Standard Chartered Hong Kong Marathon record now carries the search names runners commonly use — “SCHKM” and “渣打香港馬拉松” (SCHKM is the short form of the race's official English name) — so the race can be found by its abbreviation in the site search."],
   ["2026 年 12 月 18 日 — 法蘭克福、里約熱內盧、Chattanooga 及 Kaçkar：紀錄與頁面同步更正", "18 December 2026 — Frankfurt, Rio de Janeiro, Chattanooga and Kaçkar: records brought back in sync"],
   ["IRONMAN 法蘭克福及 70.3 里約熱內盧的一般報名早前已經售罄，賽事頁的狀態欄位卻未有同步，我們已更正為已截止。Chattanooga by UTMB 的英文版費用仍是較早階段的價格（100K US$444.03、50K US$298.62），現已按官方報名頁更正為 100K US$460.68、50K US$309.72、20K US$160.96，並補上網上報名截止時間（2027 年 5 月 30 日 23:59，太平洋時間）。Kaçkar by UTMB 已補上報名截止時間（2027 年 8 月 30 日 23:59，土耳其時間）。", "General entry for IRONMAN Frankfurt and IRONMAN 70.3 Rio de Janeiro had already sold out, but the status field on their race pages had not been updated; both now show as closed. The English fee note for Chattanooga by UTMB still carried earlier-stage prices (100K US$444.03, 50K US$298.62); it now matches the official registration page — 100K US$460.68, 50K US$309.72, 20K US$160.96 — and the online entry closing time (30 May 2027, 23:59 Pacific Time) has been added. Kaçkar by UTMB gains its entry closing time (30 August 2027, 23:59 Turkey time)."],
   ["2026 年 12 月 18 日 — 一批賽事：英文版費用補齊", "18 December 2026 — A batch of races: English fee notes completed"],

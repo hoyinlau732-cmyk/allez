@@ -395,6 +395,22 @@ function reminderStagesFor(body, race) {
 }
 const reminderLastPost = new Map();
 const lookupHits = new Map(); // ip -> [ts] for /api/entry-lookup throttling
+// Wave 14 anti-abuse for reminder signups. Already in place before
+// this wave: a honeypot field, a 5-second per-IP throttle and
+// duplicate-signup merging. What was missing: any ceiling on VOLUME —
+// one IP could subscribe arbitrary third-party addresses all day.
+// Now: sliding windows per IP (20 new signups / hour) and per email
+// address (30 new signups / day), counted on new signups only, so a
+// burst of signups for someone else's inbox stops early.
+const reminderIpHits = new Map(); // ip -> [ts]
+const reminderEmailHits = new Map(); // email -> [ts]
+function reminderWindow(map, key, now, spanMs, max) {
+  const fresh = (map.get(key) || []).filter(t => now - t < spanMs);
+  if (fresh.length >= max) { map.set(key, fresh); return false; }
+  fresh.push(now); map.set(key, fresh);
+  if (map.size > 5000) map.clear();
+  return true;
+}
 function handleReminderPost(body, req) {
   if (body.website) return { ok: true }; // honeypot: silently drop bots
   const email = String(body.email || '').trim().toLowerCase();
@@ -406,6 +422,11 @@ function handleReminderPost(body, req) {
   const now = Date.now();
   if (now - (reminderLastPost.get(clientKey) || 0) < 5000) return { error: isEn(body) ? 'Too fast — wait a few seconds and try again.' : '太快了，等幾秒再試。' };
   reminderLastPost.set(clientKey, now);
+  const isNewSignup = !remindersStore.signups.some(x => x.email === email && x.raceKey === raceKey);
+  if (isNewSignup) {
+    if (!reminderWindow(reminderIpHits, clientKey, now, 3600000, 20)) return { error: isEn(body) ? 'Too many signups from this connection — please try again later.' : '這個連線的登記次數過多，請稍後再試。' };
+    if (!reminderWindow(reminderEmailHits, email, now, 86400000, 30)) return { error: isEn(body) ? 'That email address has reached its signup limit for today.' : '這個電郵地址今日的登記次數已達上限。' };
+  }
   const stages = reminderStagesFor(body, race);
   const existing = remindersStore.signups.find(x => x.email === email && x.raceKey === raceKey);
   if (existing) {
@@ -524,6 +545,7 @@ function adminMembersPage() {
     + '<button type="submit">載入</button></form>\n'
     + '</div>\n'
     + '<div id="out"></div>\n'
+    + '<div id="reports"></div>\n'
     + '<script>\n'
     + 'var FIELD_LABELS = { name: "顯示名稱", gender: "性別", birthYear: "出生年份", pb: "PB", runYears: "跑齡", distPrefs: "想跑距離", regions: "有興趣地區", emailReminders: "電郵提醒" };\n'
     + 'function cell(text) { var td = document.createElement("td"); td.textContent = text == null ? "" : String(text); return td; }\n'
@@ -547,6 +569,30 @@ function adminMembersPage() {
     + '  });\n'
     + '  out.appendChild(table);\n'
     + '}\n'
+    + 'function renderReports(data) {\n'
+    + '  var host = document.getElementById("reports"); host.textContent = "";\n'
+    + '  var h = document.createElement("h1"); h.style.marginTop = "28px"; h.textContent = "留言舉報（共 " + data.total + " 宗）"; host.appendChild(h);\n'
+    + '  if (!data.reports.length) { var p0 = document.createElement("p"); p0.textContent = "暫時未有舉報。"; host.appendChild(p0); return; }\n'
+    + '  var table = document.createElement("table");\n'
+    + '  var head = document.createElement("tr");\n'
+    + '  ["舉報時間", "賽事", "留言者", "留言內容", "留言時間", "狀態"].forEach(function (x) { var th = document.createElement("th"); th.textContent = x; head.appendChild(th); });\n'
+    + '  table.appendChild(head);\n'
+    + '  data.reports.forEach(function (rp) {\n'
+    + '    var tr = document.createElement("tr");\n'
+    + '    tr.appendChild(cell(new Date(rp.ts).toISOString().slice(0, 16).replace("T", " ")));\n'
+    + '    tr.appendChild(cell(rp.raceId));\n'
+    + '    tr.appendChild(cell(rp.comment ? rp.comment.name : "（留言已刪除）"));\n'
+    + '    tr.appendChild(cell(rp.comment ? rp.comment.text : ""));\n'
+    + '    tr.appendChild(cell(rp.comment ? new Date(rp.comment.ts).toISOString().slice(0, 10) : ""));\n'
+    + '    tr.appendChild(cell(rp.comment ? (rp.comment.hidden ? "已隱藏" : "公開中") : "—"));\n'
+    + '    table.appendChild(tr);\n'
+    + '  });\n'
+    + '  host.appendChild(table);\n'
+    + '}\n'
+    + 'function loadReports(tok) {\n'
+    + '  var u = "/api/admin/reports" + (tok ? "?token=" + encodeURIComponent(tok) : "");\n'
+    + '  fetch(u).then(function (r) { if (!r.ok) throw new Error("forbidden"); return r.json(); }).then(renderReports).catch(function () {});\n'
+    + '}\n'
     + 'function showGate(denied) {\n'
     + '  var msg = document.getElementById("msg");\n'
     + '  document.getElementById("gate").style.display = "";\n'
@@ -556,7 +602,7 @@ function adminMembersPage() {
     + 'fetch("/api/admin/members").then(function (r) {\n'
     + '  if (!r.ok) throw new Error("forbidden");\n'
     + '  return r.json();\n'
-    + '}).then(function (data) { document.getElementById("msg").textContent = ""; render(data); }).catch(function () {\n'
+    + '}).then(function (data) { document.getElementById("msg").textContent = ""; render(data); loadReports(""); }).catch(function () {\n'
     + '  fetch("/api/auth/me").then(function (r) { return r.json(); }).then(function (me) { showGate(!!(me && me.user)); }).catch(function () { showGate(false); });\n'
     + '});\n'
     + 'document.getElementById("f").addEventListener("submit", function (ev) {\n'
@@ -566,7 +612,7 @@ function adminMembersPage() {
     + '  fetch("/api/admin/members?token=" + encodeURIComponent(tok)).then(function (r) {\n'
     + '    if (!r.ok) throw new Error("forbidden");\n'
     + '    return r.json();\n'
-    + '  }).then(function (data) { msg.textContent = ""; document.getElementById("gate").style.display = "none"; render(data); }).catch(function () { msg.textContent = "密鑰不正確或載入失敗。"; });\n'
+    + '  }).then(function (data) { msg.textContent = ""; document.getElementById("gate").style.display = "none"; render(data); loadReports(tok); }).catch(function () { msg.textContent = "密鑰不正確或載入失敗。"; });\n'
     + '});\n'
     + '</script>\n</body>\n</html>';
 }
@@ -1915,6 +1961,58 @@ function handleCommentUseful(body, req) {
   markCommentsDirty();
   return { ok: true, useful: c.useful };
 }
+// --- comment reports (wave 14): a 舉報 button on every comment.
+// Anyone (signed in or not) can report; the report is stored with the
+// comment id and a timestamp, and nothing about the comment's public
+// display changes. Reports surface only to the admin (owner session
+// or ADMIN_TOKEN) via /api/admin/reports and the admin page. One
+// report per client per comment (in-memory dedupe, like the useful
+// vote) plus a 5-second per-IP throttle keep the button from becoming
+// a spam channel itself.
+const REPORTS_FILE = storeFile('reports.json');
+let reportsStore = { reports: [] };
+try {
+  const loadedRp = JSON.parse(fs.readFileSync(REPORTS_FILE, 'utf8'));
+  if (loadedRp && Array.isArray(loadedRp.reports)) reportsStore = loadedRp;
+} catch (e) { /* first run: start empty */ }
+let reportsDirty = false, reportsTimer = null;
+function saveReports() {
+  if (!reportsDirty) return;
+  reportsDirty = false;
+  try { fs.writeFileSync(REPORTS_FILE, JSON.stringify(reportsStore)); } catch (e) { /* ephemeral fs: ignore */ }
+}
+function markReportsDirty() {
+  reportsDirty = true;
+  if (!reportsTimer) { reportsTimer = setTimeout(() => { reportsTimer = null; saveReports(); }, 1000); if (reportsTimer.unref) reportsTimer.unref(); }
+}
+const reportVoted = new Set();
+const reportLastPost = new Map();
+function handleCommentReport(body, req) {
+  const id = String(body.id || '');
+  const c = commentsStore.comments.find(x => x.id === id);
+  if (!c || c.hidden) return { error: isEn(body) ? 'Comment not found.' : '找不到這句留言。' };
+  const clientKey = String((req.socket && req.socket.remoteAddress) || 'unknown');
+  const now = Date.now();
+  if (now - (reportLastPost.get(clientKey) || 0) < 5000) return { error: isEn(body) ? 'Too fast — wait a few seconds and try again.' : '太快了，等幾秒再試。' };
+  reportLastPost.set(clientKey, now);
+  const dedupeKey = clientKey + '|' + id;
+  if (reportVoted.has(dedupeKey)) return { ok: true, already: true };
+  if (reportVoted.size > 5000) reportVoted.clear();
+  reportVoted.add(dedupeKey);
+  reportsStore.reports.push({ id: 'r' + now.toString(36) + Math.random().toString(36).slice(2, 7), commentId: id, raceId: c.raceId, ts: now });
+  if (reportsStore.reports.length > 5000) reportsStore.reports = reportsStore.reports.slice(-5000);
+  markReportsDirty();
+  return { ok: true };
+}
+function handleAdminReports(url, req) {
+  if (!isAdminRequest(url, req)) return null;
+  const byId = new Map(commentsStore.comments.map(c => [c.id, c]));
+  const list = reportsStore.reports.slice().sort((a, b) => b.ts - a.ts).slice(0, 300).map(rp => {
+    const c = byId.get(rp.commentId);
+    return { id: rp.id, commentId: rp.commentId, raceId: rp.raceId, ts: rp.ts, comment: c ? { name: c.name, text: c.text, ts: c.ts, hidden: !!c.hidden } : null };
+  });
+  return { reports: list, total: reportsStore.reports.length };
+}
 // Admin (daily patrol): list every comment incl. hidden, newest first,
 // with comments from the last 48h flagged `fresh` for review; hide/unhide
 // one comment. Guarded by ADMIN_TOKEN like the reminders export.
@@ -2043,15 +2141,57 @@ function ballotStrip(r, lang) {
 const SITE_BASE = 'https://allez.hk';
 function sitemapXml() {
   const base = SITE_BASE;
-  const routes = ['/', '/races', '/calendar', '/packages', '/account', '/running-class', '/beginner', '/match', '/deadlines', '/rankings', '/my', '/partners', '/trust', '/about', '/privacy', '/terms', '/schkm', '/hakone', '/taipei', '/column'];
-  const urls = routes.map(p => base + p).concat(PUBLIC_RACES.map(r => base + '/race/' + encodeURIComponent(r.sourceKey)));
+  // Wave 14: private pages (/account, /my) never go to search engines,
+  // and a race whose detail page carries noindex (below the 5/5
+  // completeness gate) stays out of the sitemap too — the two lists
+  // must agree, or the noindex is a claim the sitemap contradicts.
+  // <lastmod> rides on the race's own verified date where one exists.
+  const routes = ['/', '/races', '/calendar', '/packages', '/running-class', '/beginner', '/match', '/deadlines', '/rankings', '/partners', '/trust', '/about', '/privacy', '/terms', '/schkm', '/hakone', '/taipei', '/column'];
+  const escX = u => u.replace(/&/g, '&amp;');
+  const routeUrls = routes.map(p => '  <url><loc>' + escX(base + p) + '</loc></url>');
+  const raceUrls = PUBLIC_RACES.filter(r => isCompleteSrv(r)).map(r => {
+    const v = String(r.lastVerified || r.verifiedAt || '').slice(0, 10);
+    const lm = /^\d{4}-\d{2}-\d{2}$/.test(v) ? '<lastmod>' + v + '</lastmod>' : '';
+    return '  <url><loc>' + escX(base + '/race/' + encodeURIComponent(r.sourceKey)) + '</loc>' + lm + '</url>';
+  });
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + urls.map(u => '  <url><loc>' + u.replace(/&/g, '&amp;') + '</loc></url>').join('\n') + '\n</urlset>\n';
+    + routeUrls.concat(raceUrls).join('\n') + '\n</urlset>\n';
 }
 // English venue lines for the key races whose stored venue is Chinese.
 // Mirrors VENUE_EN in shell.js (the client card's map) — keep the two in
 // step; these are plain venue names already in the verified record.
 const VENUE_EN = { 'honolulu-marathon-2026': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'honolulu-marathon-2027': 'Start: Ala Moana Blvd (Queen Street); finish: Kapiolani Park', 'nara-marathon-2026': 'Start: Rohto Field Nara (Konoike Athletic Stadium); Nara-Tenri course', 'mt-fuji-international-marathon-2026': 'Lake Kawaguchi, Funatsu shore (Lake Kawaguchi-Lake Saiko loop course)', 'taipei-marathon-2026': 'Starts at Taipei City Hall plaza; finishes at Taipei Stadium (marathon)', 'chiang-mai-marathon-2026': 'Start: Tha Phae Gate', 'xiamen-marathon-2027': 'Start/finish: Xiamen International Conference & Exhibition Center', 'bangkok-marathon-2027': 'Start/finish: Sanam Chai Road (beside the Grand Palace); early-morning start (marathon 00:30)', 'kyoto-marathon-2027': 'Starts at Nishikyogoku Athletic Park stadium; finishes in front of Heian Shrine', 'osaka-marathon-2027': 'Starts in front of the Osaka Prefectural Government building; finishes at Osaka Castle Park', 'tokyo-marathon-2027': 'Starts in front of the Tokyo Metropolitan Government Building; finishes at Gyoko-dori, Tokyo Station', 'nagoya-womens-marathon-2027': 'Start and finish: Vantelin Dome Nagoya', 'wan-jin-shi-marathon-2027': 'Start/finish at Pacific Hot Spring Hotel, Emerald Bay, Wanli, New Taipei City; course through Wanli, Jinshan and Shimen', 'paris-marathon-2027': 'Start: Champs-Elysees; finish: Avenue Foch', 'rotterdam-marathon-2027': 'Start: Schiedamsedijk (by the Erasmus Bridge); finish: Coolsingel', 'boston-marathon-2027': 'Start: Hopkinton; finish: Boylston Street, Boston (Copley Square)', 'london-marathon-2027': 'Start: Greenwich / Blackheath; finish: The Mall', 'berlin-marathon-2027': 'Start: Strasse des 17. Juni (near the Brandenburg Gate)', 'chicago-marathon-2027': 'Start/finish: Grant Park', 'amsterdam-marathon-2027': 'Start/finish: Olympic Stadium', 'nyc-marathon-2027': 'Start: Fort Wadsworth, Staten Island; finish: Central Park', 'valencia-marathon-2027': 'Valencia, Spain', 'kanazawa-marathon-2027': 'Kanazawa, Ishikawa, Japan', 'kobe-marathon-2027': 'Kobe, Hyogo, Japan', 'fukuoka-marathon-2027': 'Fukuoka City to Itoshima, Fukuoka, Japan', 'hokkaido-marathon-2027': 'Sapporo, Hokkaido, Japan', 'singapore-marathon-2027': 'Singapore city centre', 'melbourne-marathon-2027': 'Melbourne, Australia' };
+// Wave 14 SEO title: 「<賽事名> <年份>｜<城市>・報名截止・費用 — ALLEZ」
+// built ONLY from verified stored fields — the year comes from
+// startDate, the city from the venue's first clause (or the region
+// label when the venue clause is unusable), and the 報名截止／費用
+// intent words appear only when the record actually carries a
+// deadline / a published fee. A missing element is omitted, never
+// filled in. Every race with a known startDate carries its year.
+function raceCitySrv(r, en) {
+  if (en) {
+    const v = String(VENUE_EN[r.sourceKey] || '');
+    const first = v.split(/[;,]/)[0].trim();
+    if (first && first.length <= 40 && !/^(start|finish)/i.test(first)) return first;
+    return '';
+  }
+  const v = String(r.venue || '');
+  const first = v.split(/[，、·]/)[0].trim().replace(/(起步|起點)$/, '');
+  if (first && first.length <= 16) return first;
+  return REGION_ZH[r.region] || '';
+}
+function raceTitleSrv(r, lang) {
+  const en = lang === 'en';
+  let name = en ? (r.nameEn || r.nameZh || '') : (r.nameZh || r.nameEn || '');
+  const yr = r.startDate ? String(r.startDate).slice(0, 4) : '';
+  if (yr && name.indexOf(yr) < 0) name += ' ' + yr;
+  const parts = [];
+  const city = raceCitySrv(r, en);
+  if (city) parts.push(city);
+  if (r.entryDeadline || r.ballotCloseDate) parts.push(en ? 'Entry deadline' : '報名截止');
+  if (r.feeNote && !feeClaimsUnpublished(r.feeNote)) parts.push(en ? 'Entry fee' : '費用');
+  return name + (parts.length ? (en ? ' | ' : '｜') + parts.join('・') : '') + ' — ALLEZ';
+}
 function raceLanding(r, lang) {
   const shell = require('./shell');
   const en = lang === 'en';
@@ -2064,10 +2204,7 @@ function raceLanding(r, lang) {
   const ogImg = SITE_BASE + '/og/race/' + encodeURIComponent(r.sourceKey) + '.svg';
   const dateTbcTxt = (r.tbcKind === 'unannounced' || r.lastVerified) ? (en ? 'Date: not yet announced' : '日期：官方未公布') : (en ? 'Date: to be confirmed' : '日期：待核實');
   const dateTxt = en ? (r.startDate || dateTbcTxt) : (r.dateLabel || r.startDate || dateTbcTxt);
-  const meta = '<meta property="og:type" content="website"><meta property="og:site_name" content="ALLEZ">'
-    + '<meta property="og:title" content="ALLEZ — ' + svgEsc(name) + '">'
-    + '<meta property="og:description" content="' + svgEsc([dateTxt, venueTxt, entryWindowSrv(r) ? entryWindowTextSrv(r, en) : (r.entryDeadline ? (en ? 'Entry deadline ' : '報名截止 ') + r.entryDeadline : '')].filter(Boolean).join(' · ')) + '">'
-    + '<meta property="og:image" content="' + ogImg + '"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' + ogImg + '">';
+  const ogDescTxt = [dateTxt, venueTxt, entryWindowSrv(r) ? entryWindowTextSrv(r, en) : (r.entryDeadline ? (en ? 'Entry deadline ' : '報名截止 ') + r.entryDeadline : '')].filter(Boolean).join(' · ');
   // The detail page: the client script renders the race's FULL card into
   // #race-detail (same component as the /schkm hub) — details, 報名教學,
   // reviews and the reminder capture all live here; list cards link here.
@@ -2084,7 +2221,16 @@ function raceLanding(r, lang) {
     // Standard entry form: non-empty only when a listed organiser
     // config is bound to this race (the unlisted pilot never shows).
     + entryMod.entrySection(r, lang);
-  return shell.page({ title: 'ALLEZ — ' + name, page: 'race', active: 'races', lang: lang, body }).replace('</title>', '</title>\n' + meta);
+  // Wave 14: the head composer emits the OG/Twitter set itself (title,
+  // description, image, canonical) — the old post-hoc meta injection
+  // duplicated every OG tag. Thin records (below the 5/5 completeness
+  // gate) carry noindex until their core facts are on file.
+  return shell.page({
+    title: raceTitleSrv(r, lang), page: 'race', active: 'races', lang: lang, body,
+    desc: ogDescTxt, ogDesc: ogDescTxt, ogImage: ogImg,
+    canonical: SITE_BASE + '/race/' + encodeURIComponent(r.sourceKey),
+    noindex: !isCompleteSrv(r)
+  });
 }
 
 // Thinking is DISABLED by default (2026-12-17 latency fix): DeepSeek
@@ -2396,9 +2542,11 @@ function openRacesDigest() {
   }).sort((a, b) => String(a.entryDeadline || a.ballotCloseDate || a.startDate).localeCompare(String(b.entryDeadline || b.ballotCloseDate || b.startDate)));
   return open.map(r => {
     const fee = feeHkdOf(r);
+    const peNote = perEventNoteSrv(r);
     return '- ' + (r.nameZh || r.nameEn) + '（' + (REGION_ZH[r.region] || r.region) + (r.eventsNote ? '；' + String(r.eventsNote).slice(0, 60) : '') + '）'
       + '；系統核對：報名狀態＝' + statusLabelForAi(r)
       + (fee !== null ? '；費用（港幣）＝約 HK$' + fee : '；費用（港幣）＝未有提供')
+      + (peNote ? '；' + peNote : '')
       + ((r.entryDeadline || (entryPhaseSrv(r) !== 'partial' && r.ballotCloseDate)) ? '；截止＝' + (r.entryDeadline || r.ballotCloseDate) : '')
       + (entryPhaseSrv(r) === 'partial' && r.entryMethod ? '；報名方法＝' + String(r.entryMethod).slice(0, 200) : '');
   }).join('\n');
@@ -2429,11 +2577,11 @@ async function handleChat(body) {
     || ((verdictOf(a).ok && verdictOf(b).ok) ? (hasLivePackageSrv(b) ? 1 : 0) - (hasLivePackageSrv(a) ? 1 : 0) : 0));
   const context = ordered.map(r => {
     const v = verdictOf(r);
-    return raceLine(r, false) + '\n' + matchCheckLine(r, budgetNum) + '\n' + (v.ok ? '系統核對・結論：可推介' : '系統核對・結論：未推介 — ' + v.reasons.join('；'));
+    return raceLine(r, false) + '\n' + matchCheckLine(r, budgetNum) + '\n' + (v.ok ? '系統核對・結論：可推介' : '系統核對・結論：未推介 — ' + v.reasons.join('；')) + (v.notes && v.notes.length ? '\n系統核對・條件：' + v.notes.join('；') + '（引用這場費用時必須一併講明）' : '');
   }).join('\n\n');
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: '賽事資料：\n' + context + '\n\n訪客問題：' + q + '\n\n請根據資料回答。如果有符合的賽事，逐場列出名稱、日期、地點、組別、報名方法與費用重點，並提醒報名截止（如有）。重要：每場賽事附有「系統核對」與「系統核對・結論」兩行，由系統按資料判定。結論為「可推介」的賽事即是現正接受報名（或抽籤進行中）而又符合訪客所講條件（包括預算）的賽事 — 不可說成沒有這類賽事，不可說它未開放或者超出預算；結論為「未推介」的，只可引用該行列出的原因。' },
+    { role: 'user', content: '賽事資料：\n' + context + '\n\n訪客問題：' + q + '\n\n請根據資料回答。如果有符合的賽事，逐場列出名稱、日期、地點、組別、報名方法與費用重點，並提醒報名截止（如有）。重要：每場賽事附有「系統核對」與「系統核對・結論」兩行，由系統按資料判定。結論為「可推介」的賽事即是現正接受報名（或抽籤進行中）而又符合訪客所講條件（包括預算）的賽事 — 不可說成沒有這類賽事，不可說它未開放或者超出預算；結論為「未推介」的，只可引用該行列出的原因。提及任何一場賽事時，必須按其「報名狀態」一行講明該場的狀態；報名已截止或賽事已完結的，只可作下屆參考簡短提及，不可寫成現正可報名的建議，亦不可不標明狀態。' },
   ], { temperature: 0.4, maxTokens: 3500 });
   return { answer, races: ordered.map(r => r.sourceKey) };
 }
@@ -2515,6 +2663,37 @@ function feeHkdOf(r) {
   const fx = fxEstimate(r);
   const m = fx.match(/HK\$([0-9,]+)/);
   return m ? Number(m[1].replace(/,/g, '')) : null;
+}
+// --- per-event fees (wave 14) --------------------------------------
+// Some races price PER EVENT （每項/按項/per event): the stored figure
+// is the price of ONE event, and a runner entering three events pays
+// three times that. Quoting the bare figure beside a budget reads as
+// the total, which is wrong — wherever the price is quoted in match /
+// beginner / chat output, the per-event condition rides with it. The
+// budget GATE stays on the stored figure (the task's ruling); only
+// the visible condition changes. The ×3 total is computed only when
+// the fee note carries exactly one unambiguous HK$ amount outside
+// discount parentheses; otherwise the stored note is quoted as-is.
+function perEventFeeSrv(r) {
+  const f = String(r.feeNote || '') + ' ' + String(r.feeNoteEn || '');
+  if (!/(每項|按項|per event)/i.test(f)) return null;
+  const note = String(r.feeNote || '');
+  // Amounts inside parentheses are discounts/conditions, not the
+  // headline per-event price — strip them before counting, or a
+  // "每項 HK$200（會員每項減 HK$50）" note reads as two prices.
+  const bare = note.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '');
+  const amounts = [];
+  for (const x of bare.matchAll(/HK\$\s?([0-9,]+(?:\.[0-9]+)?)/g)) {
+    const n = Number(x[1].replace(/,/g, ''));
+    if (n > 0 && !amounts.includes(n)) amounts.push(n);
+  }
+  return { per: amounts.length === 1 ? amounts[0] : null, note };
+}
+function perEventNoteSrv(r) {
+  const pe = perEventFeeSrv(r);
+  if (!pe) return '';
+  if (pe.per !== null) return '費用按項計：每項 HK$' + pe.per.toLocaleString('en-US') + '，報三項共 HK$' + (pe.per * 3).toLocaleString('en-US');
+  return '費用按項計：' + pe.note;
 }
 // --- live packages (18 Dec, Lau) -----------------------------------
 // A race "has a package" when the catalogue carries a Holication
@@ -2620,12 +2799,21 @@ function matchVerdict(r, opts) {
     const q = String(r.qualifyNote || '') + ' ' + String((r.deep && r.deep.qualify) || '');
     if (q && !/未有成績門檻|無成績門檻|沒有成績門檻/.test(q) && /(達標|資格成績|成績門檻|qualifying)/i.test(q)) reasons.push('須達標或資格成績，訪客未有提供成績');
   }
-  return { ok: reasons.length === 0, reasons };
+  // Wave 14: non-blocking conditions that must still be SAID wherever
+  // the price is quoted — a per-event fee is the standing case: the
+  // gate above compares the per-event figure, the note carries the
+  // condition into the answer so the total is never understated.
+  const notes = [];
+  const peNote = perEventNoteSrv(r);
+  if (peNote) notes.push(peNote);
+  return { ok: reasons.length === 0, reasons, notes };
 }
 function matchCheckLine(r, budgetNum) {
   const fee = feeHkdOf(r);
   let s = '系統核對：報名狀態＝' + statusLabelForAi(r);
   s += fee !== null ? '；費用（港幣）＝約 HK$' + fee : '；費用（港幣）＝未有提供';
+  const peNote = perEventNoteSrv(r);
+  if (peNote) s += '；' + peNote + '（預算比較以每項費用計，報多項的總額按項數倍增，回答時必須講明）';
   if (budgetNum) s += '；相對訪客預算＝' + (fee === null ? '未能判斷' : (fee <= budgetNum ? '預算內' : '超出預算'));
   return s;
 }
@@ -2948,6 +3136,12 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/comments') return send(200, handleCommentsGet(url, req));
     if (req.method === 'POST' && url.pathname === '/api/comments') return send(200, handleCommentsPost(await readBody(req), req));
     if (req.method === 'POST' && url.pathname === '/api/comments/useful') return send(200, handleCommentUseful(await readBody(req), req));
+    if (req.method === 'POST' && url.pathname === '/api/comments/report') return send(200, handleCommentReport(await readBody(req), req));
+    if (req.method === 'GET' && url.pathname === '/api/admin/reports') {
+      const admR = handleAdminReports(url, req);
+      if (admR === null) return send(403, { error: 'forbidden' });
+      return send(200, admR);
+    }
     if (req.method === 'GET' && url.pathname === '/api/admin/comments') {
       const adm = handleAdminCommentsList(url);
       if (adm === null) return send(403, { error: 'forbidden' });
@@ -3154,7 +3348,7 @@ const server = http.createServer(async (req, res) => {
       res.end(ics);
       return;
     }
-    if (req.method === 'GET' && url.pathname === '/robots.txt') return send(200, 'User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ' + SITE_BASE + '/sitemap.xml\n', 'text/plain; charset=utf-8');
+    if (req.method === 'GET' && url.pathname === '/robots.txt') return send(200, 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /account\nDisallow: /my\nDisallow: /entry/\nSitemap: ' + SITE_BASE + '/sitemap.xml\n', 'text/plain; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/sitemap.xml') return send(200, sitemapXml(), 'application/xml; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/schkm') {
       bump('page');

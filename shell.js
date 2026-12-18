@@ -93,7 +93,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .first-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
   .first-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
   .first-row .nm { font-weight: 800; font-size: 15px; }
-  .first-row .meta { color: var(--dim); font-size: 12.5px; }
+  .first-row .meta { color: var(--dim); font-size: 13px; }
   .first-row .lk { margin-left: auto; }
   .sec { scroll-margin-top: 14px; }
   .eyebrow { color: var(--accent-bright); text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
@@ -161,8 +161,8 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   table.rk tr:last-child td { border-bottom: none; }
   table.rk td.rk-rank { font-weight: 900; width: 52px; }
   table.rk td.rk-res { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  table.rk td.rk-meta { color: var(--dim); font-size: 12.5px; }
-  .rk-src { color: var(--dim); font-size: 12.5px; margin-top: 10px; }
+  table.rk td.rk-meta { color: var(--dim); font-size: 13px; }
+  .rk-src { color: var(--dim); font-size: 13px; margin-top: 10px; }
   .rk-src a { color: var(--ink); font-weight: 700; }
   .rk-attr { border: 1px solid var(--accent); background: var(--accent-soft); border-radius: var(--radius); padding: 12px 16px; font-size: 13.5px; margin-bottom: 14px; }
   .rk-linkcard { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 18px 20px; text-decoration: none; color: var(--text); margin-bottom: 12px; }
@@ -252,7 +252,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cmtbox { display: none; margin-top: 12px; }
   .cmt { border-top: 1px solid var(--border); padding: 10px 0; }
   .cmt:first-child { border-top: none; padding-top: 2px; }
-  .cmt .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--dim); }
+  .cmt .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--dim); }
   .cmt .nm { font-weight: 800; color: var(--text); font-size: 13.5px; }
   .cmt .tag { background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 11px; padding: 1px 8px; border-radius: 999px; }
   .cmt .tx { font-size: 13.5px; margin-top: 3px; white-space: pre-wrap; word-break: break-word; }
@@ -289,6 +289,21 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cmtreplybox .rowin { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .cmtreplybox .rowin input { flex: 1 1 140px; width: auto; }
   .usefulbtn { border: 1px solid var(--border-strong); background: var(--surface); color: var(--dim); border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .reportbtn { border: 1px solid var(--border); background: none; color: var(--dim); border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .reportbtn[disabled] { opacity: .65; cursor: default; }
+  /* Selected filter state must read without colour (wave 14): the
+     pressed chip is heavier, underlined and ringed, and carries
+     aria-pressed for screen readers — colour is only the third cue. */
+  .chip.on, .toggle.on { font-weight: 900; text-decoration: underline; text-underline-offset: 3px; box-shadow: inset 0 0 0 1.5px currentColor; }
+  .guide-upd { font-size: 13px; color: var(--dim); margin-top: 8px; }
+  .emlabel { display: block; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .sharebar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 14px 0 4px; }
+  .sharebar .sb-lbl { font-size: 13.5px; font-weight: 800; margin-right: 2px; }
+  .relblock { margin-top: 22px; }
+  .relblock .rel-title { font-size: 16px; font-weight: 900; margin-bottom: 10px; }
+  .relblock .rel-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 9px 0; border-top: 1px solid var(--border); }
+  .relblock .rel-row a { color: var(--ink); font-weight: 700; text-decoration: none; }
+  .relblock .rel-meta { color: var(--dim); font-size: 13px; }
   .usefulbtn.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
   .usefulbtn:disabled { opacity: .65; cursor: default; }
   .starpick { display: flex; gap: 2px; align-items: center; }
@@ -349,7 +364,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cd-bar { flex: 0 0 5px; }
   .cd-row .inner { display: flex; align-items: center; gap: 14px; padding: 12px 16px; flex: 1; flex-wrap: wrap; }
   .cd-row .nm { font-weight: 800; font-size: 15px; }
-  .cd-row .meta { color: var(--dim); font-size: 12.5px; }
+  .cd-row .meta { color: var(--dim); font-size: 13px; }
   .cd-days { margin-left: auto; text-align: right; }
   .cd-days .n { font-size: 26px; font-weight: 900; line-height: 1; }
   .cd-days .u { font-size: 11.5px; color: var(--dim); }
@@ -393,7 +408,7 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .empty { color: var(--dim); text-align: center; padding: 34px 0; font-size: 14px; }
 
   /* ---------- source line / fx / deep fields ---------- */
-  .srcline { margin-top: 10px; font-size: 12.5px; color: var(--dim); border-top: 1px solid var(--border); padding-top: 8px; }
+  .srcline { margin-top: 10px; font-size: 13px; color: var(--dim); border-top: 1px solid var(--border); padding-top: 8px; }
   .srcline a { color: var(--dim); font-weight: 700; }
   /* deadline chips: semantic warning family only — brand red never appears here */
   .dlchip { display: inline-block; font-size: var(--fs-1); font-weight: 700; border-radius: 999px; padding: 2px 9px; line-height: 1.5; border: 1px solid var(--border-strong); color: var(--dim); vertical-align: 1px; }
@@ -1174,6 +1189,15 @@ function completenessOf(r) {
   return { parts: parts, score: score };
 }
 function isComplete(r) { return completenessOf(r).score === 5; }
+/* Wave 14: guide and pre-race sections carry their own 最後更新
+   line, keyed to the same verified date the card's 資料核實 line
+   shows (and shown only under the same keyFieldsVerified rule) —
+   a reader of the guide alone can see how fresh it is. */
+function guideUpdHtml(r) {
+  var v = verifiedShown(r);
+  if (!v) return '';
+  return '<div class="guide-upd">' + (EN ? 'Last updated ' : '最後更新 ') + esc(fmtDateYMD(v)) + '</div>';
+}
 function verifiedShown(r) { return keyFieldsVerified(r) ? verifiedDateOf(r) : ''; }
 function verifiedLine(r) { var v = verifiedShown(r); if (v) return '<div class="srcline" style="margin-top:6px">資料核實：' + esc(fmtDateYMD(v)) + '</div>'; return verifiedDateOf(r) ? '<div class="srcline" style="margin-top:6px">資料核實：待核實</div>' : ''; }
 /* A race whose general entry has closed can still have an official
@@ -1196,6 +1220,21 @@ function statusBadge(r) {
   if (p === 'upcoming') return '<span class="badge b-tbc">尚未開報</span>';
   if (p === 'unannounced') return '<span class="badge b-tbc">官方未公布</span>';
   return '<span class="badge b-tbc">待核實</span>';
+}
+/* Plain-text twin of statusBadge (wave 14): the same effective phase
+   as a bare label, for surfaces that carry text only — the chat
+   answer chips, where a closed race previously appeared as an
+   unlabelled "related suggestion" beside open ones. */
+function phaseLabelTxt(r) {
+  if (raceFinished(r)) return EN ? 'Finished' : '已完賽';
+  var p = entryPhase(r);
+  if (p === 'closed') return EN ? 'Entry closed' : '報名已截止';
+  if (p === 'ballot-open') return EN ? 'Ballot open' : '抽籤進行中';
+  if (p === 'open') return EN ? 'Entries open' : '接受報名中';
+  if (p === 'partial') return EN ? 'Some categories open' : '部分組別接受報名';
+  if (p === 'upcoming') return EN ? 'Not yet open' : '尚未開報';
+  if (p === 'unannounced') return EN ? 'Not yet announced' : '官方未公布';
+  return EN ? 'To be confirmed' : '待核實';
 }
 /* Entry restrictions are shown only where the stored race data states
    them outright (e.g. 只限女性 in the events note) — nothing is inferred
@@ -1409,7 +1448,7 @@ function card(r) {
   // researched for this specific race. Race-specific guides (flag off)
   // carry no label.
   var gGeneric = (typeof EN !== 'undefined' && EN && r.guideStepsEn && r.guideStepsEn.length) ? r.guideGenericEn : r.guideGeneric;
-  if (gSteps && gSteps.length) guide = (gGeneric ? '<p class="guide-gen">' + (EN ? 'General guide' : '通用指南') + '</p>' : '') + '<ol>' + gSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+  if (gSteps && gSteps.length) guide = (gGeneric ? '<p class="guide-gen">' + (EN ? 'General guide' : '通用指南') + '</p>' : '') + '<ol>' + gSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' + guideUpdHtml(r);
   else guide = '<p>請去官方頁面看報名詳情。</p>';
   if (r.sourceUrl) guide += '<p style="margin-top:8px"><a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方頁面 ↗</a></p>';
   var key = esc(r.sourceKey);
@@ -1722,9 +1761,16 @@ function matchRace(r, f) {
   // Default visibility is by RACE DATE, not entry status: a race whose
   // day has passed drops out of the default view, while an
   // entry-closed-but-upcoming race (e.g. SCHKM) stays visible with its
-  // status badge. The date rule applies to search results too; only an
-  // explicit status filter overrides it.
-  else if (f.hidePast) { var endD = r.endDate || r.startDate; if (endD && daysToDate(endD) !== null && daysToDate(endD) < 0) return false; }
+  // status badge.
+  // Wave 14: the hide-finished rule used to be an else-if — it only
+  // applied when NO status filter was set, so with a status filter on,
+  // finished races leaked back in (they match the closed bucket via
+  // statusFilterMatch) and the status buckets summed to the full
+  // catalogue while the hide-finished view showed fewer. The rule now
+  // applies whenever the toggle is on, so every count on the page —
+  // bucket views and the 顯示 X / Y total — derives from the same
+  // effective-phase + finished rule.
+  if (f.hidePast && raceFinished(r)) return false;
   // The ballot filter keys off the verified entry type — the same
   // field that drives the 抽籤中 badge — so a race can never appear
   // under 抽籤 while wearing an 接受報名 badge.
@@ -1761,9 +1807,31 @@ function pkgFirst(list) {
   list.forEach(function (r) { (hasLivePackage(r) ? lead : rest).push(r); });
   return lead.concat(rest);
 }
+function nameHitQ(r, q) {
+  return fuzzyHit((r.nameZh || '') + ' ' + (r.nameEn || ''), q) || fuzzyHit((r.aliases || []).join(' '), q);
+}
 function filtered() {
   var list = RACES.filter(function (r) { return matchRace(r, F); });
   if (MODE === 'curated' && !filtersActive()) return pkgFirst(curatedBalance(sortRaces(list.filter(isCurated))));
+  // Wave 14 local priority: on a .hk service, when a search matches
+  // races by NAME, a Hong Kong race outranks overseas namesakes —
+  // 「渣打馬拉松」 matched both the Hong Kong and Taipei Standard
+  // Chartered races and listed Taipei first. Name/alias hits lead,
+  // Hong Kong first among them; the chosen sort then orders inside
+  // each group (stable partition, groups preserved).
+  if (F.q) {
+    var grp = new Map();
+    list.forEach(function (r) {
+      grp.set(r, !nameHitQ(r, F.q) ? 2 : (r.region === 'hong_kong' ? 0 : 1));
+    });
+    var sorted = sortRaces(list);
+    // Array.prototype.sort is stable (ES2019+): sorting the
+    // sortRaces output by group alone keeps the chosen sort's order
+    // inside each group while the groups themselves lead in
+    // name-hit / Hong Kong order.
+    sorted.sort(function (a, b) { return grp.get(a) - grp.get(b); });
+    return sorted;
+  }
   return sortRaces(list);
 }
 /* The three sort tabs state their trade-off in their labels: earliest
@@ -1787,8 +1855,12 @@ function dlSortKey(r) {
   var g = dlGroup(r);
   if (g === 1) return entryOpenDateOf(r) || dlKeyOf(r);
   if (g === 3) return r.startDate || '9999';
-  var d = dlKeyOf(r);
-  return d !== '9999-99' ? d : (r.startDate || '9999');
+  // Wave 14: a race with NO verified deadline must sort LAST inside
+  // its group, never interleaved among real deadlines by its race
+  // date — the old startDate fallback put deadline-less races in the
+  // middle of the 最早截止 order, where they read as if their race
+  // day were a deadline.
+  return dlKeyOf(r);
 }
 function sortRaces(list) {
   var mode = F.sort || 'deadline';
@@ -1865,6 +1937,7 @@ function setView(mode) {
   document.getElementById('grid').classList.toggle('compact', mode === 'compact');
   document.getElementById('view-card').classList.toggle('on', mode !== 'compact');
   document.getElementById('view-compact').classList.toggle('on', mode === 'compact');
+  paintPressed();
   try { localStorage.setItem('allez-view', mode); } catch (e) {}
 }
 var gridRendered = 0, pendingRaceScroll = null;
@@ -1964,8 +2037,15 @@ function render(reset, appendMore) {
       if (geRelaxBtn) geRelaxBtn.addEventListener('click', function () { applyRelaxation(relax.dim.k); });
     }
   }
+  paintPressed();
+  if (typeof allezLangPass === 'function') allezLangPass();
   syncUrl();
-  document.getElementById('tb-count').textContent = '顯示 ' + list.length + ' / ' + RACES.length + ' 場';
+  // Wave 14: the denominator is the visible universe under the same
+  // hide-finished rule the list itself obeys — with finished races
+  // hidden, "顯示 X / 286" beside status buckets summing to 282 was
+  // the contradiction the audit flagged. Same rule, same number.
+  var universeN = F.hidePast ? RACES.filter(function (r) { return !raceFinished(r); }).length : RACES.length;
+  document.getElementById('tb-count').textContent = '顯示 ' + list.length + ' / ' + universeN + ' 場';
   document.getElementById('tb-clear').style.display = filtersActive() ? 'block' : 'none';
   updateBadge();
   document.getElementById('more-btn').style.display = shown < list.length ? '' : 'none';
@@ -2004,6 +2084,7 @@ function cmtMetaHtml(c, withReply, key) {
     + (c.rating ? '<span class="stars">' + starsStr(c.rating) + '</span>' : '')
     + '<span>' + fmtCmtDate(c.ts) + '</span>'
     + '<button type="button" class="usefulbtn" data-useful="' + esc(c.id) + '">推' + (c.useful ? ' · ' + c.useful : '') + '</button>'
+    + '<button type="button" class="reportbtn" data-report="' + esc(c.id) + '">' + (EN ? 'Report' : '舉報') + '</button>'
     + (withReply ? '<button type="button" class="replybtn" data-reply="' + esc(c.id) + '" data-replykey="' + esc(key) + '">回覆</button>' : '')
     + '</div>';
 }
@@ -2036,6 +2117,44 @@ function bindUseful(list) {
           if (d && typeof d.useful === 'number') btn.textContent = '推' + (d.useful ? ' · ' + d.useful : '');
           try { var v = usefulVotedSet(); if (v.indexOf(id) < 0) v.push(id); localStorage.setItem('allez-useful', JSON.stringify(v.slice(-500))); } catch (e) {}
         }).catch(function () {});
+      };
+    })(bs[i]);
+  }
+}
+/* Wave 14 accessibility: every toggle-style control (filter chips,
+   view toggles, countdown filters, beginner questionnaire chips)
+   exposes its state to assistive tech as aria-pressed, synced from
+   the visual "on" class after each render — one helper, no per-site
+   bookkeeping to drift. The visual cue itself is weight + underline
+   + ring (CSS), not colour alone. */
+function paintPressed() {
+  try {
+    document.querySelectorAll('.chip, .toggle, .vbtn, [data-bqv]').forEach(function (b) {
+      if (b.tagName === 'A') return;
+      b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
+    });
+  } catch (e) {}
+}
+/* Wave 14: comment reporting. The 舉報 button works signed in or
+   not; the report is stored server-side (comment id + timestamp)
+   and nothing about the comment's public display changes. One
+   report per browser per comment (localStorage), mirroring the
+   useful vote; the server dedupes per client as well. */
+function reportedSet() { try { return JSON.parse(localStorage.getItem('allez-reported') || '[]'); } catch (e) { return []; } }
+function bindReports(list) {
+  var done = reportedSet();
+  var bs = list.querySelectorAll('[data-report]');
+  for (var i = 0; i < bs.length; i++) {
+    (function (btn) {
+      var id = btn.getAttribute('data-report');
+      if (done.indexOf(id) >= 0) { btn.disabled = true; btn.textContent = EN ? 'Reported' : '已舉報'; }
+      btn.onclick = function () {
+        btn.disabled = true;
+        post('/api/comments/report', { id: id }).then(function (d) {
+          btn.textContent = (d && d.error) ? (EN ? 'Report' : '舉報') : (EN ? 'Reported' : '已舉報');
+          if (d && d.error) { btn.disabled = false; return; }
+          try { var v = reportedSet(); if (v.indexOf(id) < 0) v.push(id); localStorage.setItem('allez-reported', JSON.stringify(v.slice(-500))); } catch (e) {}
+        }).catch(function () { btn.disabled = false; });
       };
     })(bs[i]);
   }
@@ -2089,6 +2208,7 @@ function renderComments(key) {
   else items.sort(function (a, b) { return b.ts - a.ts; });
   list.innerHTML = sumHtml + avgHtml + aggHtml + segHtml + sortHtml + items.map(function (c) { return cmtHtml(c, key, canPost); }).join('');
   bindUseful(list);
+  bindReports(list);
   bindCommentActions(list, key);
   applyCmtGate(key);
 }
@@ -2216,16 +2336,25 @@ function remindConfirmHtml(r, itemsTxt) {
 /* How to stop, stated on every reminder form — and it is the real
    mechanism: every reminder email the server sends carries the line
    "Reply to this email … to stop reminders for this race." */
+/* Wave 14: every email capture gets a VISIBLE <label> tied to its
+   input (a placeholder is not a label — it vanishes on typing and
+   screen readers treat it as a hint at best). */
+function emailLabel(id) { return '<label class="emlabel" for="' + id + '">' + (EN ? 'Email address' : '電郵地址') + '</label>'; }
 function remindFineHtml(generic) {
   // One consent line under every email capture: what the address is
   // used for, and how to stop it. (Wave 5: the line previously carried
-  // only the unsubscribe half.)
-  if (generic) return '<div class="rmsg" style="color:var(--dim)">' + (EN ? 'Used only for your reminders and status updates. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '電郵只用於你的提醒與狀態更新；每封提醒電郵底部都有一鍵取消連結，撳連結即可取消，回覆電郵亦可。') + '</div>';
-  return '<div class="rmsg" style="color:var(--dim)">' + (EN ? 'Used only for reminders and status updates for this race. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '電郵只用於這場賽事的提醒與狀態更新；每封提醒電郵底部都有一鍵取消連結，撳連結即可取消，回覆電郵亦可。') + '</div>';
+  // only the unsubscribe half.) Wave 14: the line now also carries a
+  // real link to the privacy policy — the audit found the consent
+  // text existed but the policy was one undiscoverable footer link
+  // away from every form that asked for an address.
+  var priv = EN ? ' See our <a href="/privacy">privacy policy</a>.' : '詳見<a href="/privacy">私隱政策</a>。';
+  if (generic) return '<div class="rmsg" style="color:var(--dim)">' + (EN ? 'Used only for your reminders and status updates. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '電郵只用於你的提醒與狀態更新；每封提醒電郵底部都有一鍵取消連結，撳連結即可取消，回覆電郵亦可。') + priv + '</div>';
+  return '<div class="rmsg" style="color:var(--dim)">' + (EN ? 'Used only for reminders and status updates for this race. Every reminder email has a one-click unsubscribe link at the bottom — or just reply to stop them.' : '電郵只用於這場賽事的提醒與狀態更新；每封提醒電郵底部都有一鍵取消連結，撳連結即可取消，回覆電郵亦可。') + priv + '</div>';
 }
 function reminderBox(key, source) {
   return '<div class="remindbox" id="remind-' + key + '">'
     + '<div class="rt">不想錯過截止日期？留下電郵登記提醒 — 我們將於截止前約一星期及前一日以電郵通知，共兩封；如登記時已不足一星期，會盡快補寄較早的一封。</div>'
+    + emailLabel('remindemail-' + key)
     + '<div class="rowin"><input type="email" id="remindemail-' + key + '" placeholder="你的 email" autocomplete="email">'
     + '<input type="text" id="remindhp-' + key + '" tabindex="-1" autocomplete="off" style="display:none">'
     + '<button class="btn btn-red" data-remind="' + key + '" data-remindsrc="' + source + '">登記</button></div>'
@@ -2301,7 +2430,7 @@ function preraceHtml(r) {
     return '<div class="pp-sec"><div class="pp-title">' + esc(s.title) + '</div>' + rows + '</div>';
   }).join('');
   var src = EN ? (p.sourcesLineEn || p.sourcesLine || '') : (p.sourcesLine || '');
-  return '<div class="lifecycle" id="rs-prerace"><div class="lc-title">' + (EN ? 'Pre-race pack' : '賽前資訊') + (p.edition ? ' · ' + esc(p.edition) : '') + '</div>' + body + (src ? '<div class="lc-note">' + esc(src) + '</div>' : '') + '</div>';
+  return '<div class="lifecycle" id="rs-prerace"><div class="lc-title">' + (EN ? 'Pre-race pack' : '賽前資訊') + (p.edition ? ' · ' + esc(p.edition) : '') + '</div>' + body + (src ? '<div class="lc-note">' + esc(src) + '</div>' : '') + guideUpdHtml(r) + '</div>';
 }
 /* ---------- entry-requirements checklist （報名資格清單） ----------
    Rendered on the detail page before the entry actions, only for
@@ -2428,6 +2557,7 @@ function lifecycleHtml(r) {
       }).join('');
       form = '<div class="remindbox" id="lc-' + key + '"><div class="rt">' + (mixed ? (EN ? 'Sign up once for the whole entry cycle — we will email you about a week before and 1 day before each stage you pick.' : '一次登記整個報名週期 — 我們將於你所選的每個階段前約一星期及前一日以電郵通知。') : (EN ? 'Sign up once for the whole ballot cycle — we will email you about a week before and 1 day before each stage you pick.' : '一次登記整個抽籤週期 — 我們將於你所選的每個階段前約一星期及前一日以電郵通知。')) + '</div>'
         + '<div class="lc-checks">' + checks + '</div>'
+        + emailLabel('lcemail-' + key)
         + '<div class="rowin"><input type="email" id="lcemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
         + '<button type="button" class="btn btn-red" data-lcsend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
         + '<div class="rmsg" id="lcmsg-' + key + '"></div>' + remindFineHtml() + '</div>';
@@ -2554,6 +2684,8 @@ function bindCardButtons() {
   for (var s9 = 0; s9 < scb.length; s9++) scb[s9].onclick = function () { raceShareCard(this.getAttribute('data-sharecard'), this); };
   var wab = document.querySelectorAll('[data-washare]');
   for (var w2 = 0; w2 < wab.length; w2++) wab[w2].onclick = function () { shareWhatsApp(this.getAttribute('data-washare')); };
+  var tgb = document.querySelectorAll('[data-tgshare]');
+  for (var tg2 = 0; tg2 < tgb.length; tg2++) tgb[tg2].onclick = function () { shareTelegram(this.getAttribute('data-tgshare')); };
   var sb = document.querySelectorAll('[data-star]');
   for (var s2 = 0; s2 < sb.length; s2++) sb[s2].onclick = function () {
     var k2 = this.getAttribute('data-starkey');
@@ -2787,6 +2919,7 @@ function esRemindOpen(key) {
     return;
   }
   area.innerHTML = '<div class="rt" style="margin-bottom:8px">' + (EN ? 'We will email you about a week before and 1 day before each key date of this race.' : '我們將於這場賽事每個關鍵日期前約一星期及前一日以電郵通知。') + '</div>'
+    + emailLabel('mremindemail-' + key)
     + '<div class="rowin"><input type="email" id="mremindemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
     + '<button type="button" class="btn btn-red" data-mremindsend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
     + '<div class="rmsg" id="mremindmsg-' + key + '"></div>' + remindFineHtml();
@@ -2923,6 +3056,12 @@ function shareWhatsApp(key) {
   if (!p) return;
   track('share_whatsapp', key);
   window.open('https://wa.me/?text=' + encodeURIComponent(p.text + ' ' + p.url), '_blank');
+}
+function shareTelegram(key) {
+  var p = shareParts(key);
+  if (!p) return;
+  track('share_telegram', key);
+  window.open('https://t.me/share/url?url=' + encodeURIComponent(p.url) + '&text=' + encodeURIComponent(p.text), '_blank');
 }
 
 /* ---------- share card: a branded image card made on the device ----------
@@ -3289,7 +3428,7 @@ function subPaneHtml() {
   if (MEMBER) {
     h += '<div style="margin-top:10px"><button type="button" class="btn btn-red" id="sub-create">' + (EN ? 'Create my subscription link' : '建立我的訂閱連結') + '</button></div>';
   } else {
-    h += '<div class="rowin" style="margin-top:10px"><input type="email" id="sub-email" placeholder="' + (EN ? 'Email used for your reminders' : '登記提醒用的電郵') + '"><button type="button" class="btn btn-red" id="sub-create">' + (EN ? 'Create link' : '建立連結') + '</button></div>'
+    h += emailLabel('sub-email') + '<div class="rowin" style="margin-top:10px"><input type="email" id="sub-email" placeholder="' + (EN ? 'Email used for your reminders' : '登記提醒用的電郵') + '"><button type="button" class="btn btn-red" id="sub-create">' + (EN ? 'Create link' : '建立連結') + '</button></div>'
       + '<p style="font-size:13px;color:var(--dim);margin-top:6px">' + (EN ? 'The link covers the races on this list plus any race you registered reminders for with this email.' : '連結涵蓋這份清單的賽事，以及你用這個電郵登記過提醒的賽事。') + '</p>' + remindFineHtml(1);
   }
   h += '<div id="sub-out" style="margin-top:10px"></div>'
@@ -3584,6 +3723,17 @@ function renderRaceDetail() {
   if (r._full) { paintRaceDetail(host, key, r); return; }
   fetchFullRace(key).then(function (full) { paintRaceDetail(host, key, full || r); });
 }
+/* Wave 14: related races at the foot of a detail page — same region
+   first, then same sport/type, excluding the race itself and any
+   finished race, at most four. A detail page used to be an island:
+   no onward path except the nav. */
+function relatedRaces(r) {
+  var pool = RACES.filter(function (o) { return o.sourceKey !== r.sourceKey && !raceFinished(o); });
+  var sameRegion = pool.filter(function (o) { return o.region === r.region; });
+  var sameKind = pool.filter(function (o) { return o.region !== r.region && (o.sport === r.sport || o.raceType === r.raceType); });
+  var byDate = function (a, b) { return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')); };
+  return sameRegion.sort(byDate).concat(sameKind.sort(byDate)).slice(0, 4);
+}
 function paintRaceDetail(host, key, r) {
   // The page already heads itself with the race name (H1 + meta line);
   // the full card repeats both as its own title block, so strip the
@@ -3594,6 +3744,22 @@ function paintRaceDetail(host, key, r) {
   if (i1 >= 0) { var i2 = html.indexOf('</h3>', i1); if (i2 > i1) html = html.slice(0, i1) + html.slice(i2 + 5); }
   var j1 = html.indexOf('<div class="en">');
   if (j1 >= 0) { var j2 = html.indexOf('</div>', j1); if (j2 > j1) html = html.slice(0, j1) + html.slice(j2 + 6); }
+  // Wave 14: sharing lives ON the detail page, not only inside the
+  // entry action sheet — WhatsApp, Telegram and copy-link (the same
+  // data-share / data-washare handlers the sheet uses, plus the new
+  // Telegram one), each counted by the existing share trackers.
+  html += '<div class="sharebar"><span class="sb-lbl">' + (EN ? 'Share' : '分享') + '</span>'
+    + '<button type="button" class="btn btn-line" data-washare="' + esc(key) + '">WhatsApp</button>'
+    + '<button type="button" class="btn btn-line" data-tgshare="' + esc(key) + '">Telegram</button>'
+    + '<button type="button" class="btn btn-line" data-share="' + esc(key) + '">' + (EN ? 'Share link' : '分享連結') + '</button></div>';
+  var rel = relatedRaces(r);
+  if (rel.length) {
+    html += '<div class="relblock"><div class="rel-title">' + (EN ? 'Related races' : '相關賽事') + '</div>'
+      + rel.map(function (o) {
+        return '<div class="rel-row"><a href="/race/' + esc(o.sourceKey) + '">' + esc(dispName(o)) + '</a><span class="rel-meta">'
+          + (o.startDate ? fmtMDW(o.startDate) + ' · ' : '') + esc(REGION_ZH[o.region] || o.region || '') + ' · ' + esc(phaseLabelTxt(o)) + '</span></div>';
+      }).join('') + '</div>';
+  }
   host.innerHTML = html;
   bindCardButtons();
   try {
@@ -3621,7 +3787,30 @@ function paintRaceDetail(host, key, r) {
 }
 
 /* ---------- zero-input default preview for 個人篩選 ---------- */
+/* Wave 14 per-event fees (client mirror of the server rule): when
+   the fee note prices PER EVENT, the short fee line states the
+   condition instead of a bare "from" figure — 每項 HK$200，報三項共
+   HK$600 — computed only when exactly one unambiguous HK$ amount
+   survives outside parentheses; otherwise the stored note is
+   quoted. Budget gating elsewhere stays on the stored figure. */
+function perEventFee(r) {
+  var f = String(r.feeNote || '') + ' ' + String(r.feeNoteEn || '');
+  if (!/(每項|按項|per event)/i.test(f)) return null;
+  var note = String(r.feeNote || '');
+  var bare = note.replace(/（[^）]*）/g, '').replace(/\\([^)]*\\)/g, '');
+  var amounts = [], m, re = /HK\\$\\s?([0-9,]+(?:\\.[0-9]+)?)/g;
+  while ((m = re.exec(bare))) { var n = Number(m[1].replace(/,/g, '')); if (n > 0 && amounts.indexOf(n) < 0) amounts.push(n); }
+  return { per: amounts.length === 1 ? amounts[0] : null, note: note };
+}
+function perEventShort(r) {
+  var pe = perEventFee(r);
+  if (!pe) return '';
+  if (pe.per !== null) return EN ? ('HK$' + pe.per.toLocaleString('en-US') + ' per event — three events HK$' + (pe.per * 3).toLocaleString('en-US')) : ('每項 HK$' + pe.per.toLocaleString('en-US') + '，報三項共 HK$' + (pe.per * 3).toLocaleString('en-US'));
+  return pe.note;
+}
 function feeShort(r) {
+  var peS = perEventShort(r);
+  if (peS) return peS;
   var fx = fxLine(r).replace(/<[^>]+>/g, '');
   if (fx) return fx;
   // Same guarded figure the 費用最低 sort uses, so the card's "from"
@@ -4454,17 +4643,26 @@ function renderFirst() {
   var note = document.getElementById('bq-note');
   if (note) {
     var noteTxt = (answered && list.length) ? '按你的答案，這幾場適合你現在試：' : '';
-    // Wave 7 (H34): low current capacity + a near-term first race gets
-    // one gentle health line — encouragement with a safety note, never
-    // a warning wall.
-    if (BQ.walk === 'no' && BQ.when === 'soon') noteTxt = (noteTxt ? noteTxt + ' ' : '') + (EN ? 'One gentle note: if 30 minutes of walking is not there yet and race day is close, build up gradually first — and if anything feels unwell, check with a doctor before deciding to race.' : '溫馨提示：暫時未能走 30 分鐘、比賽日子又近，不妨先循序漸進練好體能；身體如有不適，先諮詢醫生意見再決定參賽。');
-    // Wave 10: the doctor line belongs on the other path too — a first
-    // race is a first race whether or not the visitor already walks 30
-    // minutes. Same closing clause, without the capacity preamble that
-    // only fits the "not yet" answer.
-    else if (BQ.walk === 'yes') noteTxt = (noteTxt ? noteTxt + ' ' : '') + (EN ? 'One gentle note: if anything feels unwell, check with a doctor before deciding to race.' : '溫馨提示：身體如有不適，先諮詢醫生意見再決定參賽。');
+    // Wave 7 (H34) + wave 10 + wave 14: the health line keys off the
+    // walk answer ALONE. Wave 14 re-audit found the inversion the
+    // seven-line audit reported: walk=no only produced the line when
+    // the race was also "soon" — a visitor who cannot yet walk 30
+    // minutes and picked a later race (or had not answered when) got
+    // recommendations with NO health line, while the line is most
+    // needed exactly there. Now: walk=no always carries the line
+    // (the "soon" wording keeps its race-day-is-close clause; other
+    // timings get the neutral wording), walk=yes keeps its line from
+    // wave 10, and the note is set before the list renders, so the
+    // line appears whether or not recommendations exist.
+    var healthTxt = '';
+    if (BQ.walk === 'no') healthTxt = BQ.when === 'soon'
+      ? (EN ? 'One gentle note: if 30 minutes of walking is not there yet and race day is close, build up gradually first — and if anything feels unwell, check with a doctor before deciding to race.' : '溫馨提示：暫時未能走 30 分鐘、比賽日子又近，不妨先循序漸進練好體能；身體如有不適，先諮詢醫生意見再決定參賽。')
+      : (EN ? 'One gentle note: if 30 minutes of walking is not there yet, build up gradually first — and if anything feels unwell, check with a doctor before deciding to race.' : '溫馨提示：暫時未能走 30 分鐘，不妨先循序漸進練好體能；身體如有不適，先諮詢醫生意見再決定參賽。');
+    else if (BQ.walk === 'yes') healthTxt = (EN ? 'One gentle note: if anything feels unwell, check with a doctor before deciding to race.' : '溫馨提示：身體如有不適，先諮詢醫生意見再決定參賽。');
+    if (healthTxt) noteTxt = (noteTxt ? noteTxt + ' ' : '') + healthTxt;
     note.textContent = noteTxt;
   }
+  paintPressed();
   if (!list.length) { el.innerHTML = '<p style="color:var(--dim);font-size:13.5px">' + (answered ? '按你的答案，暫時未有完全適合的比賽 — 可更改答案，或到<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>瀏覽。' : '暫時未有適合新手的香港比賽，可去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>瀏覽。') + '</p>'; return; }
   el.innerHTML = list.map(firstRowHtml).join('');
 }
@@ -4554,6 +4752,7 @@ function bindCountdown() {
       ? (EN ? 'Sign up with your email — we will email you about a week before and 1 day before the ballot closes; if you sign up with less than a week to go, the earlier reminder follows as soon as possible.' : '留下電郵登記提醒 — 我們將於抽籤截止前約一星期及前一日以電郵通知；如登記時已不足一星期，會盡快補寄較早的一封。')
       : (EN ? 'Sign up with your email — we will email you about a week before and 1 day before the entry deadline; if you sign up with less than a week to go, the earlier reminder follows as soon as possible.' : '留下電郵登記提醒 — 我們將於報名截止前約一星期及前一日以電郵通知；如登記時已不足一星期，會盡快補寄較早的一封。');
     box.innerHTML = '<div class="remindbox"><div class="rt">' + rt + '</div>'
+      + emailLabel('cdemail-' + key)
       + '<div class="rowin"><input type="email" id="cdemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
       + '<button type="button" class="btn btn-red" id="cdsend-' + key + '" data-cdkind="' + kind + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
       + '<div class="rmsg" id="cdmsg-' + key + '"></div>' + remindFineHtml() + '</div>';
@@ -4606,7 +4805,17 @@ function cdClosings() {
   return ups.filter(function (r) { return cdAction(r).kind !== 'open'; });
 }
 function hubCdKeys(excl) {
-  return cdClosings().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 6).map(function (r) { return r.sourceKey; });
+  // Wave 14: the home 即將截止 strip shows the six soonest real
+  // deadlines in pure deadline order — no cross-module dedupe. The
+  // old behaviour subtracted whatever the personal and overseas
+  // modules above had shown, which removed Valencia (the third most
+  // urgent deadline) from the strip entirely. Duplication with the
+  // overseas module is acceptable for the strip's purpose; this
+  // helper now reports what the strip actually shows, so the
+  // modules BELOW it still dedupe against the strip, not against
+  // modules above it.
+  void excl;
+  return cdClosings().slice(0, 6).map(function (r) { return r.sourceKey; });
 }
 function renderCountdown() {
   var closings = cdClosings();
@@ -4641,11 +4850,14 @@ function renderCountdown() {
   if (sub && closings.length && !sub.getAttribute('data-counted')) { sub.setAttribute('data-counted', '1'); sub.textContent += (EN ? ' (' + closings.length + ' races)' : '（共 ' + closings.length + ' 場）'); }
   // Home strip is headed 即將截止 (closing soon): openings never
   // appear in it (wave 4) — closings only, up to six, urgency order.
-  // The overseas module now sits above this strip (18 Dec), so the
-  // strip also skips the races that module already showed.
+  // Wave 14: pure deadline order with NO cross-module dedupe — the
+  // six soonest real deadlines, even when the overseas module above
+  // shows the same race (see hubCdKeys).
   var hubEl = document.getElementById('hub-cd-list');
-  if (hubEl) { var pk = hubPersonalKeys().concat(hubKeyKeys(hubPersonalKeys())); hubEl.innerHTML = closings.filter(function (r) { return pk.indexOf(r.sourceKey) < 0; }).slice(0, 6).map(cdRow).join(''); }
+  if (hubEl) { hubEl.innerHTML = closings.slice(0, 6).map(cdRow).join(''); }
   bindCountdown();
+  paintPressed();
+  if (typeof allezLangPass === 'function') allezLangPass();
 }
 /* The next date on this race a runner can still act on, WITH its
    stage label (wave 9): the old keyRow picked its countdown by phase
@@ -4794,6 +5006,7 @@ function bindOpenings() {
     if (box.style.display !== 'none') { box.style.display = 'none'; return; }
     box.style.display = 'block';
     box.innerHTML = '<div class="remindbox"><div class="rt">' + (EN ? 'Sign up with your email — we will email you about a week before and 1 day before entries open; if you sign up with less than a week to go, the earlier reminder follows as soon as possible.' : '留下電郵登記提醒 — 我們將於開報前約一星期及前一日以電郵通知；如登記時已不足一星期，會盡快補寄較早的一封。') + '</div>'
+      + emailLabel('opemail-' + key)
       + '<div class="rowin"><input type="email" id="opemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
       + '<button type="button" class="btn btn-red" data-opensend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
       + '<div class="rmsg" id="opmsg-' + key + '"></div>' + remindFineHtml() + '</div>';
@@ -4849,7 +5062,7 @@ function bindNotifyButtons() {
     if (!box) return;
     if (box.style.display !== 'none') { box.style.display = 'none'; return; }
     box.style.display = 'block';
-    box.innerHTML = '<div class="rowin" style="margin-top:8px"><input type="email" id="notifyemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
+    box.innerHTML = emailLabel('notifyemail-' + key) + '<div class="rowin" style="margin-top:8px"><input type="email" id="notifyemail-' + key + '" placeholder="' + (EN ? 'Your email' : '你的電郵') + '" autocomplete="email">'
       + '<button type="button" class="btn btn-red" data-notifysend="' + key + '">' + (EN ? 'Sign up' : '登記') + '</button></div>'
       + '<div class="rmsg" id="notifymsg-' + key + '"></div>' + remindFineHtml();
     remEmailPrefill('notifyemail-' + key);
@@ -5636,7 +5849,10 @@ function showAnswer(el, data) {
     if (data.races && data.races.length) {
       var chips = data.races.filter(function (k) { return RACE_BY_KEY[k]; }).slice(0, 6).map(function (k) {
         var r = RACE_BY_KEY[k];
-        return '<a class="chip" href="/race/' + esc(k) + '" style="text-decoration:none">' + esc(dispName(r)) + (r.startDate ? ' · ' + fmtMDW(r.startDate) : '') + '</a>'
+        // Wave 14: every chip carries its phase label — a closed or
+        // finished race cited as a related suggestion must read as
+        // one, never as an open recommendation.
+        return '<a class="chip" href="/race/' + esc(k) + '" style="text-decoration:none">' + esc(dispName(r)) + (r.startDate ? ' · ' + fmtMDW(r.startDate) : '') + ' · ' + esc(phaseLabelTxt(r)) + '</a>'
           + (hasLivePackage(r) ? ' ' + pkgBadge(r) : '');
       }).join('');
       if (chips) h += '<div class="chips" style="margin-top:10px">' + chips + '</div>';
@@ -6168,6 +6384,7 @@ function init(data) {
     if (fm && fm.value) qs.push('month=' + encodeURIComponent(fm.value));
     if (fg && fg.value) qs.push('region=' + encodeURIComponent(fg.value));
     if (fd && fd.value) qs.push('dist=' + encodeURIComponent(fd.value));
+    if (typeof LANG !== 'undefined' && LANG !== 'zh') qs.push('lang=' + encodeURIComponent(LANG));
     location.href = '/races' + (qs.length ? '?' + qs.join('&') : '');
   });
   renderHubPreview();
@@ -6611,10 +6828,13 @@ function head(title, page, lang, o) {
   const ogImage = o.ogImage || 'https://allez.hk/og.svg';
   return '<!DOCTYPE html>\n<html lang="' + ({ zh: 'zh-Hant', 'zh-cn': 'zh-Hans', en: 'en', ko: 'ko', ja: 'ja' }[lang] || 'zh-Hant') + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + title + '</title>\n'
     + '<meta name="description" content="' + desc + '">\n'
+    + (o.canonical ? '<link rel="canonical" href="' + o.canonical + '">\n' : '')
+    + (o.noindex ? '<meta name="robots" content="noindex">\n' : '')
     + '<meta property="og:type" content="website">\n<meta property="og:site_name" content="ALLEZ">\n'
     + '<meta property="og:title" content="' + title + '">\n<meta property="og:description" content="' + ogDesc + '">\n'
     + '<meta property="og:image" content="' + ogImage + '">\n'
-    + '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + title + '">\n<meta name="twitter:image" content="' + ogImage + '">\n'
+    + (o.canonical ? '<meta property="og:url" content="' + o.canonical + '">\n' : '')
+    + '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + title + '">\n<meta name="twitter:description" content="' + ogDesc + '">\n<meta name="twitter:image" content="' + ogImage + '">\n'
     + '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
     + '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">\n'
     + '<style>' + CSS + '</style>\n</head>\n<body data-page="' + page + '">';
@@ -6978,6 +7198,21 @@ function scriptPrefix(lang) {
   return "var LANG = '" + lang + "'; var EN = " + (lang === 'en' ? 'true' : 'false') + "; var JA = " + (lang === 'ja' ? 'true' : 'false') + ";\n"
     + "try { var _lq = document.querySelectorAll('[data-langset]'); for (var _li = 0; _li < _lq.length; _li++) { (function (a) { try { var _u = new URL(location.href); _u.searchParams.set('lang', a.getAttribute('data-langset')); a.setAttribute('href', _u.pathname + _u.search + _u.hash); } catch (e) {} })(_lq[_li]); } } catch (e) {}\n"
     + "try { if (!/[?&]lang=/.test(location.search)) { var _lm = /(?:^|;\\s*)allez_lang=([a-z-]+)(?:;|$)/.exec(document.cookie); if (_lm && _lm[1] !== '" + lang + "') { var _lu = new URL(location.href); _lu.searchParams.set('lang', _lm[1]); location.replace(_lu.pathname + _lu.search + _lu.hash); } } } catch (e) {}\n"
+    // Wave 14 language persistence: an explicit ?lang= always wins,
+    // and in-site navigation must CARRY the current language — before
+    // this, nav / footer / card links were bare paths, so following
+    // one from an English or Korean page fell back to the cookie (or
+    // the Chinese default) and the page "changed language"
+    // mid-journey. Internal anchors without a lang parameter get the
+    // rendered page's language: once at load (static nav/footer),
+    // again after renders (dynamic cards, via allezLangPass calls in
+    // render paths), and once more at click time for anything
+    // rendered in between. Language-switcher links (data-langset)
+    // are exempt — they exist to change the language.
+    + "function allezLangHref(h) { try { if (!h || h.charAt(0) !== '/' || h.charAt(1) === '/') return h; if (h.indexOf('/api/') === 0) return h; var _u = new URL(h, location.href); if (_u.searchParams.has('lang')) return h; _u.searchParams.set('lang', LANG); return _u.pathname + _u.search + _u.hash; } catch (e) { return h; } }\n"
+    + "function allezLangPass() { try { var _as = document.querySelectorAll('a'); for (var _ai = 0; _ai < _as.length; _ai++) { var _a = _as[_ai]; if (_a.hasAttribute('data-langset')) continue; var _h = _a.getAttribute('href'); if (!_h) continue; var _n = allezLangHref(_h); if (_n !== _h) _a.setAttribute('href', _n); } } catch (e) {} }\n"
+    + "allezLangPass();\n"
+    + "document.addEventListener('click', function (e) { try { var _a = e.target && e.target.closest ? e.target.closest('a') : null; if (!_a || _a.hasAttribute('data-langset')) return; var _h = _a.getAttribute('href'); if (!_h) return; var _n = allezLangHref(_h); if (_n !== _h) _a.setAttribute('href', _n); } catch (err) {} }, true);\n"
     + (lang === 'ja' ? "function NM(r) { return (r.nameJa || r.nameEn || r.nameZh || ''); }\n" : (nmEn ? "function NM(r) { return (r.nameEn || r.nameZh || ''); }\n" : "function NM(r) { return (r.nameZh || r.nameEn || ''); }\n"));
 }
 const SCRIPT_PREFIX_ZH = scriptPrefix('zh');
