@@ -284,7 +284,7 @@
    "organiser": "臺北市政府體育局／中華民國路跑協會",
    "eventsNote": "全程馬拉松 42.195 公里（9,000 人）／半程馬拉松（19,000 人）；另設歡樂早餐跑 3 公里／9 公里（12 月 19 日）",
    "entryMethod": "一般跑手須於網上登記參加電腦抽籤，中籤後於指定期內繳費確認；成績達標跑手可上載成績證明經審核後優先報名，另設限額1,000名的金標全馬限定組，免抽籤、先到先得。",
-   "feeNote": "全馬 NT$2,200（金標限定組 NT$9,999）",
+   "feeNote": "全馬 NT$2,200（金標限定組 NT$9,999）／半馬 NT$1,600",
    "entryDeadline": "2026-08-20",
    "entryOpenDate": "2026-06-22",
    "ballotOpenDate": "2026-07-03",
@@ -320,7 +320,7 @@
    "qualifyNote": "成績達標跑手可免抽籤優先報名，須於2025至2026年AIMS認證或世界田聯標籤賽事達標，例如18至39歲全馬男子3小時10分內、女子4小時00分內，並按年齡組別遞增寬限。",
    "lastVerified": "2026-12-18",
    "keyRace": true,
-   "feeNoteEn": "Marathon NT$2,200 (Gold Label limited category NT$9,999)",
+   "feeNoteEn": "Marathon NT$2,200 (Gold Label limited category NT$9,999) / half marathon NT$1,600",
    "guideStepsEn": [
     "The Taipei Marathon is held every December: check the official site, taipeicitymarathon.com, for that year's entry announcement (usually from mid-year).",
     "Runners with a qualifying time can use the priority entry for qualifiers first; general runners apply during the ballot entry period.",
@@ -340,7 +340,7 @@
    "nameJa": "台北マラソン 2026",
    "organiserJa": "台北市政府体育局／中華民国ロードランニング協会（CTRRA）",
    "venueJa": "台北市政府前広場をスタート → 台北陸上競技場がフィニッシュ（フルマラソン）",
-   "feeNoteJa": "フルマラソン NT$2,200（ゴールドラベル限定部門 NT$9,999）",
+   "feeNoteJa": "フルマラソン NT$2,200（ゴールドラベル限定部門 NT$9,999）／ハーフマラソン NT$1,600",
    "entryMethodJa": "一般ランナーはオンラインでコンピューター抽選に登録し、当選した場合は指定期間内に支払いを済ませて確定します。参加標準記録を満たすランナーは記録証明をアップロードし、審査後に優先エントリーができます。定員1,000名のゴールドラベル・フルマラソン限定部門は抽選なしの先着順です。",
    "eventsNoteJa": "フルマラソン 42.195km（9,000名）／ハーフマラソン（19,000名）。ほかにブレックファストラン 3km／9km（12月19日）",
    "qualifyNoteJa": "記録達成ランナーは抽選なしで優先エントリーができます。2025〜2026年にAIMS公認または世界陸連ラベル大会で標準を達成していることが必要です。例：18〜39歳はフルマラソン男子3時間10分以内、女子4時間00分以内。年齢部門ごとに緩和されます。",
@@ -352,11 +352,33 @@
    "nameKo": "타이베이 마라톤 2026",
    "organiserKo": "타이베이시 정부 체육국 / 중화민국 로드러닝 협회",
    "venueKo": "타이베이시 정부 광장 출발 → 타이베이 육상경기장 결승점 (풀코스)",
-   "feeNoteKo": "풀코스 NT$2,200 (골드 라벨 한정 부문 NT$9,999)",
+   "feeNoteKo": "풀코스 NT$2,200 (골드 라벨 한정 부문 NT$9,999) / 하프 마라톤 NT$1,600",
    "eventsNoteKo": "풀코스 마라톤 42.195km (9,000명) / 하프 마라톤 (19,000명); 그 밖에 펀 브렉퍼스트 런 3km / 9km (12월 19일)",
    "qualifyNoteKo": "기록 기준을 충족한 러너는 추첨 없이 우선 접수할 수 있으며, 2025년부터 2026년까지 AIMS 인증 또는 세계육상연맹 라벨 대회에서 기준 기록을 달성해야 합니다. 예: 18~39세 풀코스 남자 3시간 10분 이내, 여자 4시간 00분 이내이며, 연령 부문별로 완화됩니다.",
    "entryMethodKo": "일반 러너는 온라인으로 컴퓨터 추첨에 등록해야 하며, 당첨 후 지정 기간 내에 결제하여 확정합니다. 기록 기준을 충족한 러너는 기록 증명을 업로드하고 심사를 거쳐 우선 접수할 수 있으며, 추첨 없이 선착순으로 접수하는 정원 1,000명의 골드 라벨 풀코스 한정 부문도 있습니다.",
    "entryRoutes": [
+    {
+     "type": "ballot",
+     "nameZh": "全程馬拉松抽籤",
+     "nameEn": "Marathon ballot",
+     "status": "closed",
+     "openDate": "2026-07-03",
+     "closeDate": "2026-07-15",
+     "resultDate": "2026-07-17",
+     "noteZh": "登記 7 月 3 日 16:00 至 7 月 15 日 17:00；7 月 16 日抽籤，7 月 17 日 10:00 公布結果，正取繳費至 7 月 21 日 17:00；候補 7 月 22 日公布，繳費至 7 月 24 日 17:00。",
+     "noteEn": "Registration 3 Jul 16:00 to 15 Jul 17:00; draw on 16 Jul, results announced 17 Jul 10:00; selected runners paid by 21 Jul 17:00; the waitlist was announced on 22 Jul with payment by 24 Jul 17:00."
+    },
+    {
+     "type": "ballot",
+     "nameZh": "半程馬拉松抽籤",
+     "nameEn": "Half marathon ballot",
+     "status": "closed",
+     "openDate": "2026-07-27",
+     "closeDate": "2026-08-10",
+     "resultDate": "2026-08-12",
+     "noteZh": "半馬另設抽籤時段，與全馬不同：登記 7 月 27 日 16:00 至 8 月 10 日 17:00；8 月 11 日抽籤，8 月 12 日 10:00 公布結果，正取繳費至 8 月 17 日 17:00；候補 8 月 18 日公布，繳費至 8 月 20 日 17:00。",
+     "noteEn": "The half marathon has its own ballot window, separate from the marathon: registration 27 Jul 16:00 to 10 Aug 17:00; draw on 11 Aug, results announced 12 Aug 10:00; selected runners paid by 17 Aug 17:00; the waitlist was announced on 18 Aug with payment by 20 Aug 17:00."
+    },
     {
      "type": "qualifying",
      "nameZh": "成績達標優先報名",
@@ -1680,7 +1702,7 @@
    "tbcKind": null,
    "entryType": "ballot",
    "qualifyNote": "賽事設10,000個成績直通名額，按年齡組別設直通成績線，例如20至29歲男子2小時50分08秒、女子3小時15分13秒，達標者仍須於預報名期內報名並按排名錄取。",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "keyRace": true,
    "feeNoteEn": "Mainland China / Hong Kong, Macao and Taiwan runners CNY 200; foreign runners US$80",
    "guideStepsEn": [
@@ -3509,7 +3531,11 @@
     "Clubs must submit entries before 17:00 on 4 January 2027",
     "Check the HKGSA timetable before the meet",
     "Report to Shing Mun Valley Swimming Pool on race day"
-   ]
+   ],
+   "deadlineTime": "17:00",
+   "deadlineTz": "香港時間",
+   "deadlineTzEn": "Hong Kong time",
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "metasprint-aquathlon-2027",
@@ -3662,7 +3688,11 @@
     "Clubs must submit entries before 17:00 on 7 January 2027",
     "Check the timetable and lists published by the HKGSA before the meet",
     "Report to Victoria Park Swimming Pool on race day"
-   ]
+   ],
+   "deadlineTime": "17:00",
+   "deadlineTz": "香港時間",
+   "deadlineTzEn": "Hong Kong time",
+   "lastVerified": "2026-12-18"
   },
   {
    "sourceKey": "hyrox-verona-2027",
@@ -6385,7 +6415,10 @@
    "feeNoteKo": "100K US$260, 50K US$160, 25K US$125, 10K US$65, 어린이 가족 런 NT$800",
    "eventsNoteKo": "UTMB 월드 시리즈 대회; 거리 부문은 해당 대회 공식 페이지를 기준으로 합니다",
    "qualifyNoteKo": "100K 부문은 유효한 UTMB Index (최소 50K 등급)가 필요하고, 50K 부문은 유효한 UTMB Index (최소 20K 등급)가 필요합니다. 25K와 10K에는 Index 요건이 없습니다. 모든 러너는 먼저 MyUTMB 계정을 개설해야 합니다.",
-   "entryMethodKo": "선착순, utmb.world (MyUTMB 계정) 온라인 접수; 해외 러너 참가 가능"
+   "entryMethodKo": "선착순, utmb.world (MyUTMB 계정) 온라인 접수; 해외 러너 참가 가능",
+   "openTime": "18:00",
+   "openTz": "台北時間",
+   "openTzEn": "Taipei time"
   },
   {
    "sourceKey": "hkaaa-easy-sports-2027",
@@ -6706,7 +6739,7 @@
    "tbcKind": null,
    "entryType": "ballot",
    "qualifyNote": "半菁英組（RUN as ONE）海外組須於2024年7月至2026年6月期間，在世界田聯標籤賽事以槍聲時間跑出男子2:22:00以內或女子2:50:00以內，名額男女各25個，按成績最快者優先取錄。",
-   "lastVerified": "2026-12-16",
+   "lastVerified": "2026-12-17",
    "keyRace": true,
    "feeNoteEn": "Japan domestic ¥19,800 / International runners US$230",
    "guideStepsEn": [
@@ -10164,7 +10197,7 @@
    "photosUrl": null,
    "certUrl": null,
    "feeNoteEn": "30K NT$3,100 / 13K NT$2,300 / 6K NT$1,400 / 3K NT$650 (early-bird prices are lower, until 15 December 2026)",
-   "lastVerified": "2026-12-17",
+   "lastVerified": "2026-12-18",
    "guideStepsEn": [
     "Non-members go to the E-Better entry platform (bao-ming.com) and search for \"SKY HUNTER\".",
     "Choose your category — 30K Challenge / 13K Race / 6K Leisure / 3K Family — by your ability, and complete your details.",
@@ -10186,7 +10219,10 @@
    "venueKo": "타이베이 베이터우: 국립양명교통대학교 양밍 캠퍼스, 치옌산 / 쥔젠옌 일대",
    "feeNoteKo": "30K NT$3,100 / 13K NT$2,300 / 6K NT$1,400 / 3K NT$650",
    "eventsNoteKo": "4월 11일 트레일 레이스: 30K 챌린지 부문 (누적 상승 약 1,750m) / 13K 스피드 부문 / 6K 레저 부문 / 3K 가족 부문; 4월 10일에는 오리엔티어링과 8인 릴레이도 개최",
-   "entryMethodKo": "이베터 (E-Better) 플랫폼 온라인 접수; TTRA 유료 회원은 협회 공식 웹사이트에서 접수할 수 있습니다 (NT$400 할인)"
+   "entryMethodKo": "이베터 (E-Better) 플랫폼 온라인 접수; TTRA 유료 회원은 협회 공식 웹사이트에서 접수할 수 있습니다 (NT$400 할인)",
+   "deadlineTime": "23:59",
+   "deadlineTz": "台北時間",
+   "deadlineTzEn": "Taipei time"
   },
   {
    "sourceKey": "hiroshima-utmb-2027",
@@ -13247,14 +13283,14 @@
    "organiser": "Sendai International Half Marathon Committee",
    "eventsNote": "半程馬拉松（一般組 I／II、輪椅組）",
    "entryMethod": "先到先得。日本國內一般組 I／II、慈善及住宿計劃名額、故鄉納稅名額已額滿；海外居住跑手經官方海外報名平台 RUN Japan 報名（2026 年 11 月 17 日 09:00 至 12 月 23 日 23:59，日本時間），日本居民經 RUNNET 報名。一般組 I 設達標要求（見資格說明）",
-   "feeNote": "半馬報名費 8,000 日圓（官方海外報名平台 RUN Japan 列明）；海外平台另加交易費：RUN Japan 14%、JTB Sports Station 11%",
+   "feeNote": "半馬報名費 8,000 日圓（官方海外報名平台 RUN Japan 列明）；海外平台交易費 RUN Japan 14%。JTB Sports Station 海外名額已於 2026 年 12 月 8 日額滿關閉，海外報名只經 RUN Japan。",
    "entryDeadline": "2026-12-23",
    "entryOpenDate": "2026-11-17",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "open",
+   "entryStatus": "partial",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -13278,7 +13314,7 @@
     "contentsZh": "半馬參賽名額＋2 晚酒店",
     "contentsEn": "Half marathon entry + 2 nights' hotel"
    },
-   "feeNoteEn": "Half marathon entry fee JPY 8,000 (as listed on RUN Japan, the official overseas entry platform); overseas platforms add a transaction fee: 14% on RUN Japan, 11% on JTB Sports Station",
+   "feeNoteEn": "Half marathon entry fee JPY 8,000 (as listed on RUN Japan, the official overseas entry platform); the overseas platform transaction fee is 14% on RUN Japan. The JTB Sports Station overseas quota filled and closed on 8 December 2026; overseas entry is via RUN Japan only.",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -13343,7 +13379,37 @@
     "sourcesLineEn": "Source: official Sendai International Half Marathon website and RUN Japan, its official overseas entry platform, checked 18 December 2026."
    },
    "deadlineTz": "日本時間",
-   "deadlineTzEn": "Japan time"
+   "deadlineTzEn": "Japan time",
+   "partialNote": "海外報名開放（國內額滿）",
+   "partialNoteEn": "Overseas entry open (domestic entry full)",
+   "entryRoutes": [
+    {
+     "type": "fcfs",
+     "nameZh": "海外報名（RUN Japan）",
+     "nameEn": "Overseas entry (RUN Japan)",
+     "status": "open",
+     "openDate": "2026-11-17",
+     "openTime": "09:00",
+     "openTz": "日本時間",
+     "openTzEn": "Japan time",
+     "openTimeHkt": "08:00",
+     "closeDate": "2026-12-23",
+     "closeTime": "23:59",
+     "closeTz": "日本時間",
+     "closeTzEn": "Japan time",
+     "closeTimeHkt": "22:59",
+     "noteZh": "海外居住跑手專用，300 個名額，先到先得；費用另加 RUN Japan 交易費 14%。JTB Sports Station 海外名額已於 12 月 8 日額滿關閉。",
+     "noteEn": "For overseas residents: 300 places, first come first served, plus the 14% RUN Japan transaction fee. The JTB Sports Station overseas quota filled and closed on 8 December."
+    },
+    {
+     "type": "fcfs",
+     "nameZh": "日本國內報名（RUNNET）",
+     "nameEn": "Domestic entry (RUNNET)",
+     "status": "closed",
+     "noteZh": "一般組 I／II、慈善組、住宿計劃及故鄉納稅名額均已額滿。",
+     "noteEn": "General I/II, charity, accommodation-plan and hometown-tax places are all full."
+    }
+   ]
   },
   {
    "sourceKey": "ultra-trail-australia-2027",
@@ -17941,7 +18007,11 @@
      "noteZh": "2026 年 12 月 17 日起先到先得；同樣須持有合資格的 UTMB Index 及 Running Stone。",
      "noteEn": "First come, first served from 17 December 2026; the UTMB Index and Running Stone requirements still apply."
     }
-   ]
+   ],
+   "ballotOpenTime": "11:00",
+   "ballotOpenTz": "中歐時間",
+   "ballotOpenTzEn": "Central European Time",
+   "ballotOpenTimeHkt": "18:00"
   },
   {
    "sourceKey": "im-copenhagen-2027",

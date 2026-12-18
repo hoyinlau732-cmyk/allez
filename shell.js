@@ -1320,7 +1320,7 @@ function restrictionBadge(r) {
   return '';
 }
 function fmtDateYMD(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); if (p.length < 3) return ''; return Number(p[0]) + '年' + Number(p[1]) + '月' + Number(p[2]) + '日'; }
-function dlLabel(r) { return r.entryType === 'ballot' ? '抽籤截止' : '報名截止'; }
+function dlLabel(r) { if (r.deadlineLabelZh) return r.deadlineLabelZh; return r.entryType === 'ballot' ? '抽籤截止' : '報名截止'; }
 /* Stored official times ride beside their dates (wave 4): the local
    time + timezone the organiser publishes, plus the Hong Kong time
    conversion where the data carries one (deadlineTimeHkt /
@@ -1637,7 +1637,7 @@ function card(r) {
     + field('地點', dispVenue(r))
     + (r.startTime ? field('起跑', (EN && r.startTimeEn) ? r.startTimeEn : r.startTime) : '')
     + (r.feeNote ? field('費用', esc(feeText(r)) + feeMark + fx, true) : '')
-    + (dlHtml ? field(entryWindow(r) ? '下一輪' : '截止', dlHtml, true) : '')
+    + (dlHtml ? field(entryWindow(r) ? '下一輪' : (r.deadlineLabelZh ? (EN ? (r.deadlineLabelEn || r.deadlineLabelZh) : r.deadlineLabelZh) : '截止'), dlHtml, true) : '')
     + '</div>'
     + verifiedLine(r).replace('srcline', 'srcline vshow')
     + openRouteHtml(r).replace('srcline', 'srcline vshow')
@@ -7655,8 +7655,8 @@ const EN_SUBS = [
   ["'<span class=\"badge b-tbc\">尚未開報</span>'", "'<span class=\"badge b-tbc\">Not yet open</span>'"],
   ["'<span class=\"badge b-tbc\">官方未公布</span>'", "'<span class=\"badge b-tbc\">Not yet announced</span>'"],
   ["'<span class=\"badge b-tbc\">待核實</span>'", "'<span class=\"badge b-tbc\">Verification pending</span>'"],
-  ["function dlLabel(r) { return r.entryType === 'ballot' ? '抽籤截止' : '報名截止'; }",
-   "function dlLabel(r) { return r.entryType === 'ballot' ? 'Ballot closes' : 'Entry closes'; }"],
+  ["function dlLabel(r) { if (r.deadlineLabelZh) return r.deadlineLabelZh; return r.entryType === 'ballot' ? '抽籤截止' : '報名截止'; }",
+   "function dlLabel(r) { if (r.deadlineLabelEn || r.deadlineLabelZh) return r.deadlineLabelEn || r.deadlineLabelZh; return r.entryType === 'ballot' ? 'Ballot closes' : 'Entry closes'; }"],
   ["return '<span class=\"dlchip dl-amber\">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' 今日開始' : ' 開始 · 還有 ' + d0 + ' 日') + '</span>';",
    "return '<span class=\"dlchip dl-amber\">' + (r.entryType === 'ballot' ? 'Ballot' : 'Entry') + ' opens ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' today' : ' · ' + d0 + (d0 === 1 ? ' day' : ' days') + ' to go') + '</span>';"],
   ["return '<span class=\"dlchip\">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + ' 開始</span>';",

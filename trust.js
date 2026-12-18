@@ -8,62 +8,22 @@ const m = pageHtml.match(/<style>[\s\S]*?<\/style>/);
 const STYLE = m ? m[0] : '';
 const SHELL = require('./shell');
 
-function buildTrust(lang) {
-  const en = lang === 'en';
-  let html = `<!DOCTYPE html>
-<html lang="${({ zh: 'zh-Hant', 'zh-cn': 'zh-Hans', en: 'en', ko: 'ko', ja: 'ja' })[lang] || 'zh-Hant'}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALLEZ — 我們如何核實資料</title>
-<meta name="description" content="ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法與參賽後感，一站盡覽。">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ALLEZ">
-<meta property="og:image" content="https://allez.hk/og.svg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://allez.hk/og.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-${STYLE}
-</head>
-<body>
-${SHELL.sitebar('', lang)}
-
-<header class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-top">
-      <div>
-        <div class="wordmark fd">ALLEZ<span class="dot">.</span></div>
-        <div class="subtitle">這一頁說明我們的資料從哪裡來、如何覆核，以及出錯時會如何處理。</div>
-      </div>
-    </div>
-    <nav class="hero-nav">
-      <a href="/">← 返回首頁</a>
-      <a href="/races">賽事日曆</a>
-      <a href="/rankings">達標計數機</a>
-    </nav>
-  </div>
-</header>
-
-<div class="wrap">
-  <section class="sec" id="sec-trust">
-    <div class="sec-head"><span class="sec-no fd">✦</span><h1>我們如何核實資料</h1><span class="line"></span></div>
-    <div class="howgrid">
-      <div class="howcard"><h3>只用官方來源</h3><p>本站顯示的日期、地點、費用、截止日期與報名方法，均取材自主辦單位的官方頁面。已經核實的欄位，賽事卡會標明最後核實日期；尚未核實的標明「待核實」，官方未公布的標明「官方未公布」——未核實的資料，不會當作已核實般展示。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p></div>
-      <div class="howcard"><h3>每日檢查、逐場標示</h3><p>我們每日檢查賽事目錄，逐場按主辦單位的官方頁面重新核對。每場賽事頁都標明該場自己的最後核實日期；尚未核實的欄位會標明「待核實」，不會當作已核實般展示。主辦方改了日期或費用，我們核實後會同步更正，並記入下面的更正記錄。</p></div>
-      <div class="howcard"><h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。外幣費用會一併列出港幣估算，並標明是估算，不是官方數字。</p></div>
-      <div class="howcard"><h3>排名只做連結</h3><p>名單與成績屬原作者及官方機構，本站只作整理及連結，點入即回原站。</p></div>
-    </div>
-    <div class="panel" style="margin-top:14px">
-      <p style="font-size:15px"><strong>發現資料有錯？</strong>DM 我們 IG <a href="https://instagram.com/allez.sport" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">@allez.sport</a>，說明是哪場賽事、哪個欄位。核實後即改，並記入下面的更正記錄。</p>
-    </div>
-  </section>
-
-  <section class="sec" id="sec-corrections">
+// INTERNAL correction record — not rendered publicly (Lau, 2026-12-18: the public
+// /trust page no longer lists corrections; Beta stage). Kept in this file for the
+// consistency checker and the correction-speed rule; new corrections are appended
+// here as rows in the same push as the data fix.
+const CORRECTIONS_ARCHIVE = `  <section class="sec" id="sec-corrections">
     <div class="sec-head"><span class="sec-no fd">✎</span><h2>更正記錄</h2><span class="line"></span></div>
     <p class="sec-sub">資料更正會記在這裡，新的排在前面。</p>
     <div class="cd-list">
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 仙台國際半程馬拉松：海外報名渠道及狀態更正</div>
+        <div class="meta" style="white-space:normal">仙台國際半程馬拉松的費用說明早前列出 JTB Sports Station 海外平台交易費 11%，仿如仍可經該渠道報名。按大會官方網站 2026 年 12 月 8 日的公布，JTB Sports Station 的海外名額已額滿並關閉，海外報名現只經官方海外平台 RUN Japan（交易費 14%），費用說明已更正。日本國內各組別已全部額滿，賽事狀態改為「部分組別接受報名」並註明「海外報名開放（國內額滿）」，賽事頁的「報名途徑」亦已按此分開列明。</div></div>
+      </div></div>
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
+        <div><div class="nm">2026 年 12 月 18 日 — 臺北馬拉松：補上半程馬拉松抽籤時段及費用，截止標籤更正</div>
+        <div class="meta" style="white-space:normal">臺北馬拉松早前只列出全程馬拉松的抽籤時段。按大會官方規程，半程馬拉松另設抽籤：登記 2026 年 7 月 27 日 16:00 至 8 月 10 日 17:00，8 月 12 日 10:00 公布結果，現已在賽事頁的「報名途徑」補上，並標明全馬抽籤時段（7 月 3 日至 7 月 15 日）。費用早前漏列半馬報名費，現按規程補上 NT$1,600。另外，賽事頁頁首及列表顯示的截止日期早前只標示為一般截止，該日期實為金標限定組的報名截止，現已改為顯示「金標限定組報名截止」，與規程及頁內時間軸一致。</div></div>
+      </div></div>
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 18 日 — 阿姆斯特丹馬拉松：開報時間按組別分段顯示</div>
         <div class="meta" style="white-space:normal">阿姆斯特丹馬拉松 2027 年一般報名於 12 月 19 日按組別分段開始：半程馬拉松上午 10 時、全程馬拉松中午 12 時、7.5 公里及其他組別下午 2 時（均為中歐時間）。本站早前只列出全程馬拉松的中午 12 時，半程馬拉松參加者或會遲到兩小時，現已按組別逐段列明開報時間，並補上 Le Champion 會員預售（至 12 月 18 日晚上 11 時 59 分，中歐時間）的報名途徑。</div></div>
@@ -453,6 +413,63 @@ ${SHELL.sitebar('', lang)}
         <div class="meta" style="white-space:normal">我們原本將民間整理者馮顯峰的「香港長跑百傑」名單全文刊登在本站。經與原作者溝通之後，我們已將整份名單移除，改為只提供連結去原作者的網站 hktop100.run；名單與成績以原站為準。多謝原作者提醒，亦多謝他多年來義務整理這份名單。</div></div>
       </div></div>
     </div>
+  </section>`;
+
+function buildTrust(lang) {
+  const en = lang === 'en';
+  let html = `<!DOCTYPE html>
+<html lang="${({ zh: 'zh-Hant', 'zh-cn': 'zh-Hans', en: 'en', ko: 'ko', ja: 'ja' })[lang] || 'zh-Hant'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALLEZ — 我們如何核實資料</title>
+<meta name="description" content="ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法與參賽後感，一站盡覽。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ALLEZ">
+<meta property="og:image" content="https://allez.hk/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allez.hk/og.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+${STYLE}
+</head>
+<body>
+${SHELL.sitebar('', lang)}
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-top">
+      <div>
+        <div class="wordmark fd">ALLEZ<span class="dot">.</span></div>
+        <div class="subtitle">這一頁說明我們的資料從哪裡來、如何覆核，以及出錯時會如何處理。</div>
+      </div>
+    </div>
+    <nav class="hero-nav">
+      <a href="/">← 返回首頁</a>
+      <a href="/races">賽事日曆</a>
+      <a href="/rankings">達標計數機</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="sec" id="sec-trust">
+    <div class="sec-head"><span class="sec-no fd">✦</span><h1>我們如何核實資料</h1><span class="line"></span></div>
+    <div class="howgrid">
+      <div class="howcard"><h3>只用官方來源</h3><p>本站顯示的日期、地點、費用、截止日期與報名方法，均取材自主辦單位的官方頁面。已經核實的欄位，賽事卡會標明最後核實日期；尚未核實的標明「待核實」，官方未公布的標明「官方未公布」——未核實的資料，不會當作已核實般展示。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p></div>
+      <div class="howcard"><h3>每日檢查、逐場標示</h3><p>我們每日檢查賽事目錄，逐場按主辦單位的官方頁面重新核對。每場賽事頁都標明該場自己的最後核實日期；尚未核實的欄位會標明「待核實」，不會當作已核實般展示。主辦方改了日期或費用，我們核實後會同步更正。</p></div>
+      <div class="howcard"><h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。外幣費用會一併列出港幣估算，並標明是估算，不是官方數字。</p></div>
+      <div class="howcard"><h3>排名只做連結</h3><p>名單與成績屬原作者及官方機構，本站只作整理及連結，點入即回原站。</p></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <p style="font-size:15px"><strong>發現資料有錯？</strong>DM 我們 IG <a href="https://instagram.com/allez.sport" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">@allez.sport</a>，說明是哪場賽事、哪個欄位。核實後即改。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-corrections">
+    <div class="sec-head"><span class="sec-no fd">✎</span><h2>資料更正</h2><span class="line"></span></div>
+    <p class="sec-sub">本站仍在 Beta 階段，資料持續覆核中。發現錯誤並經核實後，我們會即時更正，並記錄在案。</p>
   </section>
 
   <footer>
@@ -476,6 +493,12 @@ ${SHELL.sitebar('', lang)}
   return html;
 }
 const TRUST_EN_SUBS = [
+  ['2026 年 12 月 18 日 — 仙台國際半程馬拉松：海外報名渠道及狀態更正', '18 December 2026 — Sendai International Half Marathon: overseas entry channel and status corrected'],
+  ['仙台國際半程馬拉松的費用說明早前列出 JTB Sports Station 海外平台交易費 11%，仿如仍可經該渠道報名。按大會官方網站 2026 年 12 月 8 日的公布，JTB Sports Station 的海外名額已額滿並關閉，海外報名現只經官方海外平台 RUN Japan（交易費 14%），費用說明已更正。日本國內各組別已全部額滿，賽事狀態改為「部分組別接受報名」並註明「海外報名開放（國內額滿）」，賽事頁的「報名途徑」亦已按此分開列明。',
+   'The Sendai International Half Marathon fee note previously listed the JTB Sports Station overseas platform transaction fee of 11% as if entry were still possible through that channel. As the organiser announced on its official site on 8 December 2026, the JTB Sports Station overseas quota has filled and closed; overseas entry is now only via RUN Japan, the official overseas platform (14% transaction fee), and the fee note has been corrected. All domestic categories are full, so the status now reads as some categories open, marked "Overseas entry open (domestic entry full)", and the entry routes on the race page are listed separately on the same basis.'],
+  ['2026 年 12 月 18 日 — 臺北馬拉松：補上半程馬拉松抽籤時段及費用，截止標籤更正', '18 December 2026 — Taipei Marathon: half marathon ballot window and fee added, deadline label corrected'],
+  ['臺北馬拉松早前只列出全程馬拉松的抽籤時段。按大會官方規程，半程馬拉松另設抽籤：登記 2026 年 7 月 27 日 16:00 至 8 月 10 日 17:00，8 月 12 日 10:00 公布結果，現已在賽事頁的「報名途徑」補上，並標明全馬抽籤時段（7 月 3 日至 7 月 15 日）。費用早前漏列半馬報名費，現按規程補上 NT$1,600。另外，賽事頁頁首及列表顯示的截止日期早前只標示為一般截止，該日期實為金標限定組的報名截止，現已改為顯示「金標限定組報名截止」，與規程及頁內時間軸一致。',
+   'The Taipei Marathon previously showed only the marathon ballot window. Under the official regulations, the half marathon has its own ballot — registration from 27 July 2026, 16:00 to 10 August, 17:00, with results announced on 12 August at 10:00 — which has now been added to the entry routes on the race page, with the marathon ballot window (3 to 15 July) labelled as such. The half marathon entry fee of NT$1,600, previously omitted, has been added from the regulations. The deadline shown at the top of the race page and in lists was previously labelled as a general deadline; that date is in fact the Gold Label limited group entry close, and it is now labelled "Gold Label limited group entry closes", matching the regulations and the timeline on the page.'],
   ['2026 年 12 月 18 日 — 海軍陸戰隊馬拉松、Laguna Phuket 三鐵及札幌馬拉松：覆核更正', '18 December 2026 — Marine Corps Marathon, Laguna Phuket Triathlon and Sapporo Marathon: verification corrections'],
   ['海軍陸戰隊馬拉松早前寫公眾報名於 2027 年 4 月 3 日開始，按主辦單位官方網站現頁，公眾報名為 2027 年 4 月 5 日上午 10 時（美東時間），現已更正，並補上主辦單位 2027 年報名計劃的費用（早鳥 US$250／標準 US$265／軍人 US$245）；組別早前列有 50K 及 10K，官方 2027 年賽事名單未有此兩項，現已更正；官方連結改為主辦單位現行官方網站的賽事頁。Laguna Phuket 三鐵的官方連結由接力組分頁改為官方首頁，並按官方公布更正為現已接受報名。札幌馬拉松方面，官方網站至今仍只有 2026 年第 51 屆資料，2027 年日期未有官方公布；本站早前列出的 2027 年 10 月 3 日只見於旅行套票平台，未達官方核實標準，現已撤下，改為標明官方未公布。',
    "The Marine Corps Marathon previously showed general registration opening on 3 April 2027; the organiser's official site now states general registration opens on 5 April 2027 at 10:00 Eastern Time, and this has been corrected, with the fees from the organiser's 2027 registration plan added (early bird US$250 / standard US$265 / military US$245). The distances previously listed included the 50K and 10K, which do not appear in the official 2027 event list, and have been corrected; the official link now points to the race page on the organiser's current official site. The Laguna Phuket Triathlon's official link has been changed from the relay sub-page to the official homepage, and its status corrected to entries open, per the official announcement. For the Sapporo Marathon, the official site still carries only the 51st edition (2026) and no 2027 date has been officially announced; the 3 October 2027 date previously shown appeared only on a travel package platform and did not meet the official verification standard, so it has been withdrawn and the race is now marked as not yet announced by the organiser."],
@@ -599,16 +622,16 @@ const TRUST_EN_SUBS = [
   ['<h1>我們如何核實資料</h1>', '<h1>How we verify our data</h1>'],
   ['<h3>只用官方來源</h3><p>本站顯示的日期、地點、費用、截止日期與報名方法，均取材自主辦單位的官方頁面。已經核實的欄位，賽事卡會標明最後核實日期；尚未核實的標明「待核實」，官方未公布的標明「官方未公布」——未核實的資料，不會當作已核實般展示。賽事卡展開詳情後，底部會列出資料來源；已附官方網站連結的賽事，可自行點入核對。</p>',
    '<h3>Official sources only</h3><p>Every date, venue, fee, entry deadline and entry method shown on this site is taken from the organiser\'s official pages. A field we have verified carries its last-verified date on the race card; a field not yet verified is marked "Verification pending", and one the organiser has not announced is marked "Not yet announced" — unverified information is never presented as if it were verified. Open a race card\'s details and the data source is listed at the bottom; where an official-site link is attached, you can tap through and check it yourself.</p>'],
-  ['<h3>每日檢查、逐場標示</h3><p>我們每日檢查賽事目錄，逐場按主辦單位的官方頁面重新核對。每場賽事頁都標明該場自己的最後核實日期；尚未核實的欄位會標明「待核實」，不會當作已核實般展示。主辦方改了日期或費用，我們核實後會同步更正，並記入下面的更正記錄。</p>',
-   '<h3>Checked daily, dated race by race</h3><p>We scan the catalogue every day and re-check races one by one against the organisers\' official pages. Every race page carries that race\'s own last-verified date; fields not yet verified are marked "Verification pending" and are never presented as verified. When an organiser changes a date or a fee, we verify the change, update the listing and log it in the correction record below.</p>'],
+  ['<h3>每日檢查、逐場標示</h3><p>我們每日檢查賽事目錄，逐場按主辦單位的官方頁面重新核對。每場賽事頁都標明該場自己的最後核實日期；尚未核實的欄位會標明「待核實」，不會當作已核實般展示。主辦方改了日期或費用，我們核實後會同步更正。</p>',
+   '<h3>Checked daily, dated race by race</h3><p>We scan the catalogue every day and re-check races one by one against the organisers\' official pages. Every race page carries that race\'s own last-verified date; fields not yet verified are marked "Verification pending" and are never presented as verified. When an organiser changes a date or a fee, we verify the change and update the listing.</p>'],
   ['<h3>未公布就寫未公布</h3><p>大會尚未公布的欄位，我們標明「官方未公布」；資料尚未核實的，標明「待核實」 — 不會估、不會作。外幣費用會一併列出港幣估算，並標明是估算，不是官方數字。</p>',
    '<h3>Not announced means marked as such</h3><p>Fields the organiser has not announced are marked "Not yet announced", and fields still being verified are marked "Verification pending" — never guessed, never invented. For foreign-currency fees we show a Hong Kong dollar estimate; an estimate is labelled as one, never dressed up as an official figure.</p>'],
   ['<h3>排名只做連結</h3><p>名單與成績屬原作者及官方機構，本站只作整理及連結，點入即回原站。</p>',
    '<h3>Rankings are links, not copies</h3><p>Lists and results belong to their original authors and official bodies; we only organise and link — tap through to read the original.</p>'],
   ['<strong>發現資料有錯？</strong>DM 我們 IG ', '<strong>Found an error?</strong> DM us on IG '],
-  ['，說明是哪場賽事、哪個欄位。核實後即改，並記入下面的更正記錄。', ' and tell us which race and which field. Once verified we fix it right away and log it in the correction record below.'],
-  ['<h2>更正記錄</h2>', '<h2>Correction log</h2>'],
-  ['資料更正會記在這裡，新的排在前面。', 'Data corrections are logged here, newest first.'],
+  ['，說明是哪場賽事、哪個欄位。核實後即改。', ' and tell us which race and which field. Once verified we fix it right away.'],
+  ['<h2>資料更正</h2>', '<h2>Corrections</h2>'],
+  ['本站仍在 Beta 階段，資料持續覆核中。發現錯誤並經核實後，我們會即時更正，並記錄在案。', 'This site is still in beta and its data is under continuous review. When an error is found and verified, we correct it right away and keep a record of the change.'],
   ['2026 年 12 月 14 日 — ', '14 December 2026 — '],
   ['2026 年 12 月 13 日 — ', '13 December 2026 — '],
   ['高雄馬拉松：比賽日期更正', 'Kaohsiung Marathon: race date corrected'],
