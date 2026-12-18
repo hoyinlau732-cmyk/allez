@@ -16,6 +16,7 @@ const CORRECTIONS_ARCHIVE = `  <section class="sec" id="sec-corrections">
     <div class="sec-head"><span class="sec-no fd">✎</span><h2>更正記錄</h2><span class="line"></span></div>
     <p class="sec-sub">資料更正會記在這裡，新的排在前面。</p>
     <div class="cd-list">
+      <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner"><div><div class="nm">2026 年 12 月 18 日 — 仙台國際半程馬拉松：狀態定為接受報名（海外報名開放）</div><div class="meta" style="white-space:normal">仙台國際半程馬拉松的日本國內組別已全部額滿，海外報名（RUN Japan）仍然開放。本站同日較早時曾將狀態列為「部分組別接受報名」；經覆核，海外報名正是本站讀者的報名途徑，狀態定為「接受報名」，並註明「海外報名開放（國內額滿）」，賽事頁的報名途徑分開列明國內（已額滿）與海外（開放）兩條途徑。</div></div></div></div>
       <div class="cd-row"><div class="cd-bar" style="background:var(--accent)"></div><div class="inner">
         <div><div class="nm">2026 年 12 月 18 日 — 仙台國際半程馬拉松：海外報名渠道及狀態更正</div>
         <div class="meta" style="white-space:normal">仙台國際半程馬拉松的費用說明早前列出 JTB Sports Station 海外平台交易費 11%，仿如仍可經該渠道報名。按大會官方網站 2026 年 12 月 8 日的公布，JTB Sports Station 的海外名額已額滿並關閉，海外報名現只經官方海外平台 RUN Japan（交易費 14%），費用說明已更正。日本國內各組別已全部額滿，賽事狀態改為「部分組別接受報名」並註明「海外報名開放（國內額滿）」，賽事頁的「報名途徑」亦已按此分開列明。</div></div>
