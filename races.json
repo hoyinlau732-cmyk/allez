@@ -16401,7 +16401,27 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站為北美錦標賽，設 IRONMAN 世界錦標賽（Kona）資格名額；參賽者須於比賽日年滿 18 歲，並須持有有效至比賽日的 USAT 會籍（如未持有）。",
-   "lastVerified": "2026-12-17"
+   "lastVerified": "2026-12-19",
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "個人組",
+      "amount": 1163.66,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 1163.66,
+     "currency": "USD",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "challenge-taiwan-2027",
