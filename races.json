@@ -673,6 +673,124 @@
           "currency": "TWD",
           "kind": "entry"
         }
+      },
+      "preracePack": {
+        "edition": "2026",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "馬拉松運動博覽會－花博爭豔館（臺北市中山區玉門街 1 號）"
+              ],
+              [
+                "日期",
+                "2026 年 12 月 17–18 日 13:00–20:00；12 月 19 日 11:00–18:00"
+              ],
+              [
+                "要帶什麼",
+                "報名回執單號（回執單於賽前一星期以電郵寄出）及身分證明文件；未收到回執單可於路跑協會網站「報名查詢專區」或現場報名查詢台以身分證字號查詢"
+              ],
+              [
+                "代領",
+                "可委託親友代領：代領人須出示代領人及參賽者雙方之身分證明文件（身分證、健保卡、駕照或護照；正本、影本或手機圖檔均可），並以正楷簽名及留下聯絡電話"
+              ],
+              [
+                "宅配",
+                "報名時可選物資宅配，2026 年 12 月 10–15 日寄出（本島 NT$140、外島 NT$190；不寄送海外地址）"
+              ],
+              [
+                "注意",
+                "比賽日不設現場報到及領取物資；錯過領取可於 12 月 21–24 日到中華民國路跑協會補領（不包括完賽禮），逾期視同放棄"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "集合／起點",
+                "臺北市市民廣場（全馬 06:00 集合、半馬 06:30 集合）"
+              ],
+              [
+                "起跑",
+                "全馬 06:30；半馬 07:00（半馬輪椅組 06:55）；逾起跑時間 15 分鐘不得出發"
+              ],
+              [
+                "終點",
+                "全馬為臺北田徑場；半馬為南京東路四段"
+              ],
+              [
+                "寄物",
+                "須使用大會專屬衣物保管袋（可於領物時或比賽日購買，NT$299）；全馬於松高路一帶寄物（04:30–06:00），賽後於臺北田徑場取回（08:30–12:30）；半馬於松智路、松壽路一帶寄物（05:00–06:30），賽後於南京東路近小巨蛋站一帶取回（08:30–10:30）；寄物及取回均須出示號碼布"
+              ],
+              [
+                "交通",
+                "臺北捷運於 12 月 20 日清晨 5 時起陸續發車（新北投、小碧潭支線維持上午 6 時營運）；起點與終點不同，請預留回程交通時間"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "Marathon Expo – Expo Dome, Taipei Expo Park (1 Yumen Street, Zhongshan District, Taipei)"
+              ],
+              [
+                "Dates",
+                "17–18 December 2026, 13:00–20:00; 19 December 2026, 11:00–18:00"
+              ],
+              [
+                "Bring",
+                "Your registration receipt number (the receipt is emailed one week before the race) and an identity document. If you have not received it, use the entry-enquiry section on the Road Running Association website or the on-site enquiry desk with your ID number"
+              ],
+              [
+                "Proxy",
+                "A friend or family member may collect for you: the proxy must show identity documents for both the proxy and the runner (national ID card, health insurance card, driving licence or passport; original, photocopy or phone image all accepted), sign in block letters and leave a contact number"
+              ],
+              [
+                "Delivery",
+                "Home delivery could be selected at entry; packs were sent 10–15 December 2026 (NT$140 within Taiwan's main island, NT$190 for outlying islands; no overseas delivery)"
+              ],
+              [
+                "Note",
+                "No check-in or pack collection on race day. Missed packs can be collected from the Chinese Taipei Road Running Association on 21–24 December (finisher gifts excluded); unclaimed packs are forfeited after that"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Assembly / start",
+                "Taipei City Hall Square (marathon assembles 06:00, half marathon 06:30)"
+              ],
+              [
+                "Start times",
+                "Marathon 06:30; half marathon 07:00 (wheelchair half 06:55). Starting more than 15 minutes late is not permitted"
+              ],
+              [
+                "Finish",
+                "Marathon – Taipei Stadium; half marathon – Section 4, Nanjing East Road"
+              ],
+              [
+                "Bag drop",
+                "The official bag is compulsory (available at pack collection or on race day, NT$299). Marathon: drop along Songgao Road, 04:30–06:00, collect inside Taipei Stadium, 08:30–12:30. Half marathon: drop along Songzhi / Songshou Roads, 05:00–06:30, collect on Nanjing East Road near Taipei Arena station, 08:30–10:30. Show your bib when dropping and collecting"
+              ],
+              [
+                "Transport",
+                "Taipei Metro services start from 05:00 on 20 December (Xinbeitou and Xiaobitan branch lines keep their 06:00 start). Start and finish are in different places — allow time for the return trip"
+              ]
+            ]
+          }
+        ],
+        "sourcesLine": "資料來源：臺北馬拉松官方網站 2026 年競賽規程、中華民國路跑協會活動頁及臺北捷運公司新聞稿，2026 年 12 月 19 日核實。",
+        "sourcesLineEn": "Source: official Taipei Marathon website, 2026 race regulations; Chinese Taipei Road Running Association event page; Taipei Metro press release — checked 19 December 2026."
       }
     },
     {
@@ -2590,7 +2708,69 @@
           "startTimeNoteZh": "07:00",
           "startTimeNoteEn": "07:00"
         }
-      ]
+      ],
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "安排",
+                "領物地點、日期及時間官方尚未公布；參賽名額只限本人、不可轉讓，未能參賽者不發放參賽包"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起點",
+                "廈門國際會展中心"
+              ],
+              [
+                "起跑",
+                "2027 年 1 月 10 日 07:00 第一槍起跑；全場分 16 個起跑區、共 8 槍出發（第 1–6 槍每槍 4,500 人、第 7–8 槍每槍 4,000 人），各槍發令及檢錄時間待官方《競賽規程補充通知》公布"
+              ],
+              [
+                "寄物",
+                "官方尚未公布"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Arrangements",
+                "Collection venue, dates and hours have not yet been announced by the organiser. Entries are personal and non-transferable, and no race pack is issued to runners who cannot take part"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start",
+                "Xiamen International Conference & Exhibition Center"
+              ],
+              [
+                "Start time",
+                "First wave at 07:00 on 10 January 2027. The field starts in 16 zones over 8 waves (waves 1–6: 4,500 runners each; waves 7–8: 4,000 each); exact wave and check-in times will be announced in the organiser's supplementary regulations notice"
+              ],
+              [
+                "Bag drop",
+                "Not yet announced by the organiser"
+              ]
+            ]
+          }
+        ],
+        "sourcesLine": "資料來源：廈門馬拉松組委會官方發布（2027 年報名須知、2026 年 12 月 15 日新聞發布會公布內容及起跑分區公布），2026 年 12 月 19 日核實。",
+        "sourcesLineEn": "Source: Xiamen Marathon organising committee official releases — 2027 entry notice, the 15 December 2026 press-conference announcement and the start-zone announcement, checked 19 December 2026."
+      }
     },
     {
       "sourceKey": "bangkok-marathon-2027",
@@ -7714,7 +7894,93 @@
         }
       ],
       "startTime": "09:00（輪椅組 08:55）",
-      "startTimeEn": "09:00 (wheelchair race 08:55)"
+      "startTimeEn": "09:00 (wheelchair race 08:55)",
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "Miyako Messe（京都市勧業館；京都市左京區岡崎成勝寺町 9-1，地下鐵東西線東山站步行約 11 分鐘）"
+              ],
+              [
+                "日期",
+                "2027 年 2 月 19 日 13:30–20:00（最後入場）；2 月 20 日 10:30–19:00（最後入場）"
+              ],
+              [
+                "要帶什麼",
+                "本人確認書類正本（官方未公布可接受的證件種類清單）"
+              ],
+              [
+                "規則",
+                "必須本人親身辦理，憑委任狀等文件亦不可代理受付；比賽日不設受付（故鄉納稅全馬名額除外：比賽日 06:50–08:00 於西京極起點受付）"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起點",
+                "Takebishi Stadium Kyoto（西京極綜合運動公園）；終點為平安神宮前"
+              ],
+              [
+                "起跑",
+                "全馬及雙人驛傳 09:00 起跑（輪椅組 08:55），15:00 關門；起跑區按申報成績分配，未申報成績者由最後起跑區出發"
+              ],
+              [
+                "寄物",
+                "起點設行李寄存、終點一帶設取回；寄存時間及袋規格等跑手細節官方尚未公布"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "Miyako Messe (Kyoto International Exhibition Hall), 9-1 Okazaki Seishoji-cho, Sakyo-ku, Kyoto — about 11 minutes' walk from Higashiyama Station (Subway Tozai Line)"
+              ],
+              [
+                "Dates",
+                "19 February 2027, 13:30–20:00 (last entry); 20 February 2027, 10:30–19:00 (last entry)"
+              ],
+              [
+                "Bring",
+                "An original identity-verification document (the organiser has not published a list of accepted document types)"
+              ],
+              [
+                "Rules",
+                "Check-in is in person only — proxy check-in is not accepted even with a letter of authorisation. There is no race-day check-in, except Furusato Nozei marathon entrants (06:50–08:00 at the Nishikyogoku start)"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start",
+                "Takebishi Stadium Kyoto (Nishikyogoku Athletic Park); finish in front of Heian-jingu Shrine"
+              ],
+              [
+                "Start time",
+                "Marathon and pair ekiden 09:00 (wheelchair race 08:55); course closes 15:00. Start blocks are assigned by declared time; runners who declared no time start from the last block"
+              ],
+              [
+                "Bag drop",
+                "Bag drop is provided at the start and bag return near the finish; runner details such as drop-off times and bag size have not yet been published by the organiser"
+              ]
+            ]
+          }
+        ],
+        "sourcesLine": "資料來源：京都馬拉松官方網站 2027 年參賽指南及活動資訊、京都市 2027 年大會概要，2026 年 12 月 19 日核實。",
+        "sourcesLineEn": "Source: official Kyoto Marathon website — 2027 application guidelines and event information; City of Kyoto 2027 event outline, checked 19 December 2026."
+      }
     },
     {
       "sourceKey": "lcsd-kwun-tong-athletics-2027",
@@ -8690,7 +8956,7 @@
       ],
       "preracePack": {
         "edition": "2027",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "sections": [
           {
             "title": "領取選手包",
@@ -8706,6 +8972,23 @@
               [
                 "規則",
                 "必須本人帶相片證件親身登記，不設代領；比賽日不設登記"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起點",
+                "大阪府廳前；終點為大阪城公園內"
+              ],
+              [
+                "起跑",
+                "09:15 第一浪起跑，其後第二、三浪依次出發；起跑區由大會按報名時申報的個人最佳及預計完賽時間分配"
+              ],
+              [
+                "關門",
+                "16:15（限時 7 小時）"
               ]
             ]
           }
@@ -8727,8 +9010,27 @@
                 "Runners must register in person with photo ID; no proxy collection; no race-day registration"
               ]
             ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start",
+                "In front of the Osaka Prefectural Government Building; finish inside Osaka Castle Park"
+              ],
+              [
+                "Start time",
+                "Wave 1 starts at 09:15, followed sequentially by Waves 2 and 3. Starting blocks are assigned by the organiser from the personal best and estimated finish time declared at entry"
+              ],
+              [
+                "Course closes",
+                "16:15 (7-hour limit)"
+              ]
+            ]
           }
-        ]
+        ],
+        "sourcesLine": "資料來源：大阪馬拉松官方網站 2027 年大會概要及參賽資訊，2026 年 12 月 19 日核實。",
+        "sourcesLineEn": "Source: official Osaka Marathon website — 2027 race outline and entry information, checked 19 December 2026."
       },
       "fee": {
         "status": "published",
@@ -9889,7 +10191,101 @@
         }
       },
       "startTime": "09:10（輪椅組 09:05）",
-      "startTimeEn": "09:10 (wheelchair 09:05)"
+      "startTimeEn": "09:10 (wheelchair 09:05)",
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "東京國際展示場（Tokyo Big Sight）南展示棟（東京都江東區有明 3-11-1）；同場舉行 Tokyo Marathon EXPO 2027"
+              ],
+              [
+                "日期",
+                "2027 年 3 月 4–5 日 10:00–20:30；3 月 6 日 10:00–17:30（博覽會開放至 4–5 日 21:00、6 日 18:00）"
+              ],
+              [
+                "要帶什麼",
+                "附相片證件（護照）；號碼布兌換券不會以電郵寄出，須自行登入官方「My Entry」頁面下載"
+              ],
+              [
+                "規則",
+                "必須本人親身領取並接受相片證件核對，不設代領；比賽日不設領取，逾期未領取即喪失參賽資格；領取時須即場戴上大會手帶並戴至完賽"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起點",
+                "東京都廳前（新宿）；終點為東京站前行幸通"
+              ],
+              [
+                "起跑",
+                "全馬 09:10 起跑（輪椅組 09:05），16:10 關門；須由大會指定的起跑區出發，起跑區一經分配不得更改"
+              ],
+              [
+                "寄物",
+                "須於報名時另付 USD 12 選購，報名後不可加購、取消或更改；賽後領取地點按號碼布顏色分區，詳情見大會 2027 年 2 月中旬公布的跑手指南"
+              ],
+              [
+                "交通",
+                "起點最近車站為新宿站及西新宿站"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "Tokyo Big Sight, South Exhibition Halls (3-11-1 Ariake, Koto, Tokyo), alongside the Tokyo Marathon EXPO 2027"
+              ],
+              [
+                "Dates",
+                "4–5 March 2027, 10:00–20:30; 6 March 2027, 10:00–17:30 (the EXPO itself stays open until 21:00 on 4–5 March and 18:00 on 6 March)"
+              ],
+              [
+                "Bring",
+                "Photo ID (passport). The athlete bib exchange voucher is not emailed — download it from the official My Entry page"
+              ],
+              [
+                "Rules",
+                "Collection is in person only, with a photo-ID check; no proxy collection. There is no race-day collection, and runners who do not register in the period cannot take part. A wristband is fitted at collection and must be worn until the finish"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start",
+                "In front of the Tokyo Metropolitan Government Building (Shinjuku); finish at Gyoko-dori Avenue, Tokyo Station"
+              ],
+              [
+                "Start time",
+                "Marathon 09:10 (wheelchair marathon 09:05); course closes 16:10. Start from your designated corral — corrals cannot be changed"
+              ],
+              [
+                "Bag drop",
+                "Available only as a paid option chosen at entry (USD 12); it cannot be added, cancelled or changed afterwards. Finish collection points are split by bib colour — see the Runner Guidebook due in mid-February 2027"
+              ],
+              [
+                "Transport",
+                "Nearest stations to the start are Shinjuku and Nishi-Shinjuku"
+              ]
+            ]
+          }
+        ],
+        "sourcesLine": "資料來源：東京馬拉松官方網站（marathon.tokyo）2027 年賽事資訊、參賽指南、常見問題及博覽會新聞稿，2026 年 12 月 19 日核實。",
+        "sourcesLineEn": "Source: official Tokyo Marathon website (marathon.tokyo) — 2027 race information, participant guideline, FAQ and EXPO press release, checked 19 December 2026."
+      }
     },
     {
       "sourceKey": "los-angeles-marathon-2027",
@@ -10682,7 +11078,101 @@
       "ballotCloseTime": "23:59",
       "ballotCloseTz": "日本時間",
       "ballotCloseTzEn": "Japan time",
-      "ballotCloseTimeHkt": "22:59"
+      "ballotCloseTimeHkt": "22:59",
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "Vantelin Dome Nagoya（バンテリンドーム ナゴヤ）"
+              ],
+              [
+                "日期",
+                "2027 年 3 月 12 日 12:00–20:30；3 月 13 日 10:00–19:30"
+              ],
+              [
+                "要帶什麼",
+                "護照、住民票、My Number Card 或資格確認書其中一項（影本可）；大會同時核對身分與性別，駕駛執照因不能確認性別不獲接受"
+              ],
+              [
+                "規則",
+                "必須本人親身辦理，不設代理受付；比賽日不設受付，亦不設郵寄"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起點／終點",
+                "Vantelin Dome Nagoya（起點及終點同一場地）"
+              ],
+              [
+                "起跑",
+                "09:10 起跑，16:10 關門（限時 7 小時）"
+              ],
+              [
+                "交通",
+                "地下鐵名城線／ゆとりーとライン「ナゴヤドーム前矢田站」1 號出口步行約 5 分鐘；JR 中央線／名鐵瀨戶線大曽根站步行約 15 分鐘"
+              ],
+              [
+                "寄物",
+                "起跑區、集合及行李寄存等比賽日流程，官方將於 2027 年 2 月下旬公布《參加のご案内》，目前尚未公布"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "Vantelin Dome Nagoya"
+              ],
+              [
+                "Dates",
+                "12 March 2027, 12:00–20:30; 13 March 2027, 10:00–19:30"
+              ],
+              [
+                "Bring",
+                "One of a passport, residence certificate (juminhyo), My Number Card or eligibility confirmation document — photocopies are accepted. Identity and sex are both verified; a driving licence is not accepted because it does not show sex"
+              ],
+              [
+                "Rules",
+                "Collection is in person only; third-party pickup is not permitted. No race-day collection and no mailing"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start / finish",
+                "Vantelin Dome Nagoya (start and finish at the same venue)"
+              ],
+              [
+                "Start time",
+                "09:10; course closes 16:10 (7-hour limit)"
+              ],
+              [
+                "Transport",
+                "Nagoya Dome-mae Yada Station (Subway Meijo Line / Yutorito Line), Exit 1, about 5 minutes' walk; Ozone Station (JR Chuo / Meitetsu Seto Lines), about 15 minutes' walk"
+              ],
+              [
+                "Bag drop",
+                "Start blocks, assembly and bag drop arrangements will be published in the participant guide in late February 2027 and have not been announced yet"
+              ]
+            ]
+          }
+        ],
+        "sourcesLine": "資料來源：名古屋女子馬拉松官方網站 2027 年大會概要及常見問題，2026 年 12 月 19 日核實。",
+        "sourcesLineEn": "Source: official Nagoya Women's Marathon website — 2027 event outline and FAQ, checked 19 December 2026."
+      }
     },
     {
       "sourceKey": "shizuoka-marathon-2027",
@@ -12084,7 +12574,93 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "海外跑手",
+                "號碼布及紀念品須於比賽前一日或之前，到東大門設計廣場（DDP）內的 Seoul Running Expo 親身領取；大會不設海外郵寄，比賽日於會場領取會受限制"
+              ],
+              [
+                "韓國國內跑手",
+                "號碼布及紀念品於賽前以快遞寄至登記地址"
+              ],
+              [
+                "時間",
+                "確實領取地點及時間官方將於稍後公布"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "集合",
+                "2027 年 3 月 21 日 06:30 於光化門廣場集合（大會暫定安排）"
+              ],
+              [
+                "起跑",
+                "按組別順序出發：S 組（名人堂）先行，其後為 A 至 H 組；組別按提交成績編配，越級向前出發會被取消資格；起跑時間官方未公布"
+              ],
+              [
+                "寄物",
+                "比賽日設更衣室及行李寄存區，須將行李存入按組別劃分的指定寄存區，憑寄存貼紙取回；不接受貴重物品寄存"
+              ],
+              [
+                "交通",
+                "起點光化門廣場不設泊車，請使用公共交通"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Overseas runners",
+                "Collect your bib and commemorative items in person at the Seoul Running Expo at Dongdaemun Design Plaza (DDP) no later than the day before the race. International shipping is not available, and race-day pick-up at the venue is restricted"
+              ],
+              [
+                "Domestic runners",
+                "Bibs and commemorative items are sent by delivery to the address given at registration"
+              ],
+              [
+                "Hours",
+                "The exact pick-up location and schedule will be announced by the organiser at a later date"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Assembly",
+                "06:30 on 21 March 2027 at Gwanghwamun Square (organiser's tentative arrangement)"
+              ],
+              [
+                "Start",
+                "Groups start in order: Group S (Hall of Fame) first, then Groups A to H, assigned from submitted records. Starting in a forward group leads to disqualification. The start time has not been published by the organiser"
+              ],
+              [
+                "Bag drop",
+                "Changing rooms and baggage storage operate on race day; deposit belongings at the designated storage area for your division and reclaim them with the sticker issued at check-in. Valuables are not accepted"
+              ],
+              [
+                "Transport",
+                "No parking is available at the Gwanghwamun Square start — use public transportation"
+              ]
+            ]
+          }
+        ],
+        "sourcesLine": "資料來源：首爾馬拉松官方網站 2027 年參賽者須知（en.seoul-marathon.com），2026 年 12 月 19 日核實。",
+        "sourcesLineEn": "Source: official Seoul Marathon website — 2027 Participant Instructions (en.seoul-marathon.com), checked 19 December 2026."
+      }
     },
     {
       "sourceKey": "nyc-half-2027",
@@ -15907,7 +16483,93 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "Bank of America Boston Marathon Expo（Hynes Convention Center, 900 Boylston Street, Boston）"
+              ],
+              [
+                "日期",
+                "2027 年博覽會日期及開放時間官方尚未公布；號碼布只可於博覽會開放時間內領取"
+              ],
+              [
+                "要帶什麼",
+                "政府簽發的附相片證件正本（不接受影印或電子版本）及 Digital Number Pick-Up Pass（號碼布編號及領取證於 4 月初以電郵寄出）"
+              ],
+              [
+                "規則",
+                "必須本人親身領取，不設代領"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起點",
+                "Hopkinton（Main Street）；終點為波士頓 Boylston Street（Copley Square）"
+              ],
+              [
+                "起跑",
+                "2027 年起跑及分浪時間官方尚未公布"
+              ],
+              [
+                "寄物",
+                "2027 年安排官方尚未公布"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "Bank of America Boston Marathon Expo, Hynes Convention Center (900 Boylston Street, Boston)"
+              ],
+              [
+                "Dates",
+                "Expo dates and hours for 2027 have not yet been published; bib pick-up is only available during Expo hours"
+              ],
+              [
+                "Bring",
+                "An original government-issued photo ID (photocopies or digital versions are not allowed) and your Digital Number Pick-Up Pass — your bib number and pass are emailed in early April"
+              ],
+              [
+                "Rules",
+                "Each participant must pick up their own bib; proxy pick-up is not permitted"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start",
+                "Hopkinton (Main Street); finish on Boylston Street, Boston (Copley Square)"
+              ],
+              [
+                "Start time",
+                "The 2027 start and wave schedule has not yet been published by the organiser"
+              ],
+              [
+                "Bag drop",
+                "Arrangements for 2027 have not yet been published by the organiser"
+              ]
+            ]
+          }
+        ],
+        "sourcesLine": "資料來源：波士頓體育協會（BAA）官方網站參賽者資訊頁，2026 年 12 月 19 日核實；2027 年博覽會日期及起跑時間表尚未公布。",
+        "sourcesLineEn": "Source: official Boston Athletic Association website — Info for Athletes page, checked 19 December 2026; 2027 Expo dates and the start schedule have not yet been published."
+      }
     },
     {
       "sourceKey": "hyrox-ottawa-2027",
@@ -16612,7 +17274,85 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "TCS London Marathon Running Show（ExCeL London）"
+              ],
+              [
+                "日期",
+                "所有參賽者須於賽事前到 Running Show 領取號碼布；大會正研究將 2027 年展期定為 4 月 20–24 日，確實日期及開放時間官方尚未確認"
+              ],
+              [
+                "代領",
+                "可由提名人代領，須帶同參賽者證件的副本或截圖、參賽者的書面同意，以及代領人本人的證件"
+              ],
+              [
+                "注意",
+                "不設郵寄，亦不可於比賽日領取；未領取號碼布者不可參賽"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起跑",
+                "2027 年為一次性兩日賽（4 月 24 日星期六及 25 日星期日），每名跑手獲分配其中一日，兩日路線相同（Greenwich 起步至 Westminster）；星期六場次暫定 09:00 起跑、終點 17:30 關閉，星期日場次暫定 09:30 起跑（官方註明詳情尚待確認）"
+              ],
+              [
+                "寄物",
+                "2027 年安排官方尚未公布"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "TCS London Marathon Running Show, ExCeL London"
+              ],
+              [
+                "Dates",
+                "All participants must collect their bib number at the Running Show before race day. The organiser is exploring show dates of 20–24 April 2027; confirmed dates and opening times have not yet been published"
+              ],
+              [
+                "Proxy",
+                "A nominated person may collect for you, bringing a copy or screenshot of your ID, your written consent and their own ID"
+              ],
+              [
+                "Note",
+                "Event packs are not sent by post and cannot be collected on Marathon Day; you cannot take part without collecting your pack"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start",
+                "The 2027 event is a one-off two-day Double on Saturday 24 and Sunday 25 April 2027; each runner is allocated one day, with the same route on both days (Greenwich to Westminster). The Saturday event is likely to start at 09:00 with the finish closing at 17:30; the Sunday event is likely to start at 09:30 — the organiser states all details will be confirmed to participants in due course"
+              ],
+              [
+                "Bag drop",
+                "Arrangements for 2027 have not yet been published by the organiser"
+              ]
+            ]
+          }
+        ],
+        "sourcesLine": "資料來源：倫敦馬拉松官方網站 2027 年參賽條款、2027 年雙日賽常見問題及 Running Show 頁，2026 年 12 月 19 日核實。",
+        "sourcesLineEn": "Source: official TCS London Marathon website — General Conditions of Entry, 2027 Double FAQs and Running Show page, checked 19 December 2026."
+      }
     },
     {
       "sourceKey": "im-texas-2027",
@@ -22952,6 +23692,108 @@
           "currency": "AUD",
           "kind": "entry"
         }
+      },
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "ASICS Sport & Leisure Expo 內的 Check in Centre（Gold Coast Convention and Exhibition Centre, Broadbeach）"
+              ],
+              [
+                "日期",
+                "2027 年 7 月 1 日 12:00–19:00；7 月 2 日 09:00–20:00；7 月 3 日 09:00–16:00"
+              ],
+              [
+                "要帶什麼",
+                "報名證書（附於確認電郵）"
+              ],
+              [
+                "代領",
+                "可由他人代領，代領人須帶同參賽者報名證書的副本"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起點／終點",
+                "Broadwater Parklands, Marine Parade, Southport（賽事區內）"
+              ],
+              [
+                "起跑",
+                "全馬 06:15 起跑，建議 05:15 前到達；起跑線 07:05 關閉"
+              ],
+              [
+                "起跑區",
+                "按預計完賽時間分 Seeded、Priority 及 A 至 E 區，區號印於號碼布上；可改到較慢的起跑區出發，不可向前"
+              ],
+              [
+                "寄物",
+                "賽事區設行李寄存；開放時間等細節官方尚未公布"
+              ],
+              [
+                "交通",
+                "參賽者憑號碼布可於活動時段免費乘搭 G:link 輕鐵往返賽事區"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "Check in Centre at the ASICS Sport & Leisure Expo, Gold Coast Convention and Exhibition Centre, Broadbeach"
+              ],
+              [
+                "Dates",
+                "1 July 2027, 12:00–19:00; 2 July 2027, 09:00–20:00; 3 July 2027, 09:00–16:00"
+              ],
+              [
+                "Bring",
+                "Your entry certificate (attached to your confirmation email)"
+              ],
+              [
+                "Proxy",
+                "Someone may collect on your behalf if they bring a copy of your entry certificate"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start / finish",
+                "Broadwater Parklands, Marine Parade, Southport (within the race precinct)"
+              ],
+              [
+                "Start time",
+                "Marathon starts 06:15; recommended arrival 05:15. The start line closes at 07:05"
+              ],
+              [
+                "Start zones",
+                "Zones Seeded, Priority and A to E by expected finish time, shown by the letter on your race number. You may start in a slower zone, but not a faster one"
+              ],
+              [
+                "Bag drop",
+                "Bag drop is provided in the race precinct; opening hours and other details have not yet been published by the organiser"
+              ],
+              [
+                "Transport",
+                "Registered participants travel free on the G:link light rail to and from the race precinct during published event hours by showing their race number"
+              ]
+            ]
+          }
+        ],
+        "sourcesLine": "資料來源：黃金海岸馬拉松官方網站 2027 年號碼布領取、賽事區、起跑區及全馬賽事頁，2026 年 12 月 19 日核實。",
+        "sourcesLineEn": "Source: official ASICS Gold Coast Marathon website — 2027 race number collection, race precinct, start zones and marathon pages, checked 19 December 2026."
       }
     },
     {
@@ -25397,6 +26239,92 @@
           "currency": "AUD",
           "kind": "entry"
         }
+      },
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "TCS Sydney Marathon Running Show（Sydney Showground, Sydney Olympic Park）"
+              ],
+              [
+                "日期",
+                "2027 年 8 月 26 日 09:00–20:00；8 月 27 日 08:00–20:00；8 月 28 日 08:00–16:00（官方註明時間或有更改）"
+              ],
+              [
+                "要帶什麼",
+                "確認電郵內的 QR code，以及與登記資料相符的政府簽發附相片證件（駕駛執照或護照）"
+              ],
+              [
+                "規則",
+                "必須本人親身領取，不設代領（主辦單位事先特別批准的例外情況除外）；不設郵寄，比賽日早上不設領取"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起點",
+                "Miller Street, North Sydney；終點為悉尼歌劇院"
+              ],
+              [
+                "起跑",
+                "精英輪椅組 06:15；大眾組 06:30 起出發；各組起跑時間官方將於接近比賽日公布"
+              ],
+              [
+                "寄物",
+                "2027 年安排官方尚未公布"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "TCS Sydney Marathon Running Show, Sydney Showground, Sydney Olympic Park"
+              ],
+              [
+                "Dates",
+                "26 August 2027, 09:00–20:00; 27 August 2027, 08:00–20:00; 28 August 2027, 08:00–16:00 (hours subject to change, per the organiser)"
+              ],
+              [
+                "Bring",
+                "The QR code in your confirmation email and a government-issued photo ID matching your registration details (driver's licence or passport)"
+              ],
+              [
+                "Rules",
+                "Collection is in person only; third-party collection is not allowed unless expressly approved in advance by the organiser in exceptional circumstances. Bibs are not posted and cannot be collected on race-day morning"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start",
+                "Miller Street, North Sydney; finish at the Sydney Opera House"
+              ],
+              [
+                "Start time",
+                "Elite wheelchair athletes 06:15; mass participation from 06:30. Start-group timings will be shared closer to event day"
+              ],
+              [
+                "Bag drop",
+                "Arrangements for 2027 have not yet been published by the organiser"
+              ]
+            ]
+          }
+        ],
+        "sourcesLine": "資料來源：悉尼馬拉松官方網站 2027 年 Running Show 頁、參賽者協議及賽事規則，2026 年 12 月 19 日核實。",
+        "sourcesLineEn": "Source: official TCS Sydney Marathon website — 2027 Running Show page, Participant Agreement and Event Rules, checked 19 December 2026."
       }
     },
     {
@@ -31560,7 +32488,14 @@
       "entryStatus": "open",
       "prizeNote": null,
       "certNote": null,
-      "guideSteps": null,
+      "guideSteps": [
+        "先分清兩個階段：2026 年屆有有效報名紀錄（未退賽、未改名、未使用退款服務）者，可參加忠誠階段（2026 年 12 月 10 日 11:00 至 14 日 10:59，西班牙半島時間），以去年登記的電郵及出生日期登入報名；其餘跑手參加公開抽籤。",
+        "公開抽籤登記：2026 年 12 月 15 日 11:00 至 21 日 10:59，於官方售票平台（tickets.valenciaciudaddelrunning.com，唯一官方網上渠道）填寫身分證或護照號碼、出生日期、電郵及全名，提交後不可更改；可個人或最多 3 人小組登記，每人只可登記一次，重複登記者會被取消資格。",
+        "抽籤登記免費，但須提供一張有效銀行卡，大會會預授權凍結 €5（不作實際扣款，其後自動解除）。",
+        "抽籤於 2027 年 1 月 12 日在公證人監督下進行，結果於 1 月 13 日以電郵通知；中籤者須於 1 月 13 日 11:00 至 20 日 10:59 按電郵連結購買名額，逾期視同放棄，空缺按登記次序撥入官方候補名單（2 月開放）。",
+        "費用：抽籤名額 €180；忠誠階段首 10,000 個名額 €80、其後 €180；候補名額 €200。未持有西班牙全國（RFEA）、華倫西亞自治區（FACV）田徑牌照或 Carnet del Corredor Plus 者，另須付 €4 一日牌照費。",
+        "購買時可加購退賽保障服務（費用的 10%）：可於 11 月 28 日前無須理由取消並取回 80% 可退金額；名額不可延期至下一屆。獎牌刻名、雨披及行李寄存等附加服務只可於 11 月 6 日前加購。"
+      ],
       "sourceUrl": "https://www.valenciaciudaddelrunning.com/en/marathon/registration-info/",
       "note": null,
       "lastYearNote": null,
@@ -31718,6 +32653,95 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
+      ],
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "Expo 42K Feria Valencia（Feria Valencia）"
+              ],
+              [
+                "日期",
+                "2027 年 12 月 2–4 日（星期四至六）；開放時間官方尚未公布"
+              ],
+              [
+                "代領",
+                "可授權第三者代領：2027 年 11 月 7 日起於官方 Runner Area 以參賽者資料預先登記授權；如大會有理由懷疑名額被轉售，會取消授權並只向本人以證件正本發放"
+              ],
+              [
+                "注意",
+                "比賽日不發放號碼布及參賽包；領取時須即場到晶片攤位檢查計時晶片是否運作正常"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起點",
+                "Plaça de la Marató（藝術科學城一帶）；2027 年官方規程未有另行列明起點名稱，此為大會現行官方指南所示安排"
+              ],
+              [
+                "起跑",
+                "2027 年 12 月 5 日 08:15 首浪起跑，共分 10 浪按目標成績出發（08:25、08:35、08:45、08:55、09:05、09:15、09:25、09:35、09:45），所屬起跑浪印於號碼布上；賽事 15:35 結束"
+              ],
+              [
+                "寄物",
+                "行李寄存為收費附加服務，只可於 11 月 6 日前加購；寄存地點及時間官方尚未公布"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "Expo 42K Feria Valencia, at Feria Valencia"
+              ],
+              [
+                "Dates",
+                "Thursday 2 to Saturday 4 December 2027; opening hours have not yet been published by the organiser"
+              ],
+              [
+                "Proxy",
+                "You may authorise a third party to collect for you: register the authorisation in the official Runner Area with the registered runner's details from 7 November 2027. If there are signs the place is being sold or transferred, the authorisation can be annulled and the bib will only be handed to the runner in person with their original ID"
+              ],
+              [
+                "Note",
+                "No bibs or race bags are handed out on race day. Whoever collects must check the timing chip works at the chip stand in the Expo at the time of collection"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start",
+                "Plaça de la Marató (by the City of Arts and Sciences). The 2027 Regulations do not name the start separately; this is the arrangement shown in the organiser's current official race guide"
+              ],
+              [
+                "Start time",
+                "First wave at 08:15 on 5 December 2027, in ten waves by target time (08:25, 08:35, 08:45, 08:55, 09:05, 09:15, 09:25, 09:35, 09:45); your wave is printed on your bib. The race ends at 15:35"
+              ],
+              [
+                "Bag drop",
+                "Bag drop (guardarropa) is a paid add-on that can only be booked until 6 November; its location and hours have not yet been published by the organiser"
+              ]
+            ]
+          }
+        ],
+        "sourcesLine": "資料來源：華倫西亞馬拉松官方網站 2027 年報名資訊及 2027 年競賽規程，2026 年 12 月 19 日核實。",
+        "sourcesLineEn": "Source: official Valencia Marathon website — 2027 registration information and the 2027 race regulations, checked 19 December 2026."
+      },
+      "docsList": [
+        "目標成績 3:32:00 以內者：2025 年 1 月 1 日或之後，於認證賽事跑出的 10 公里、15 公里、半馬或全馬成績證明（用作編配起跑區）"
       ]
     },
     {
