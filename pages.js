@@ -394,7 +394,7 @@ const HUB_KEY = `  <section class="sec" id="sec-hub-key">
 // strip. Filled client-side by renderHubPkg in shell.js from the same
 // hasPkg signal the badges use — sold-out packages never appear.
 const HUB_PKG = `  <section class="sec" id="sec-hub-pkg">
-    <div class="sec-head"><h2>有套票的賽事</h2><span class="line"></span><a class="btn btn-line" href="/packages" style="text-decoration:none">全部套票 →</a></div>
+    <div class="sec-head"><h2>套票賽事</h2><span class="line"></span><a class="btn btn-line" href="/packages" style="text-decoration:none">全部套票 →</a></div>
     <p class="sec-sub">參賽名額＋酒店套票，由持牌旅行社 Holication 提供；供應與條款以套票頁為準。</p>
     <div class="grid" id="hub-pkg-grid"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>
@@ -755,7 +755,7 @@ const PAGES_EN_SUBS = [
   ["<h2>今季香港精選</h2>", "<h2>Hong Kong picks this season</h2>"],
   // home overhaul blocks (2026-12-18)
   ["<h2>精選賽事</h2>", "<h2>Featured races</h2>"],
-  ["<h2>有套票的賽事</h2>", "<h2>Races with travel packages</h2>"],
+  ["<h2>套票賽事</h2>", "<h2>Races with travel packages</h2>"],
   ["參賽名額＋酒店套票，由持牌旅行社 Holication 提供；供應與條款以套票頁為準。", "Entry + hotel packages from licensed travel agency Holication; availability and terms as shown on the packages page."],
   ["<h2>新手入門</h2>", "<h2>New to racing</h2>"],
   [">新手指南 →</a>", ">Beginner guide →</a>"],
