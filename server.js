@@ -283,7 +283,23 @@ var STAGE_TZ_ZONES = {
   '英國時間': 'Europe/London', 'UK time': 'Europe/London', 'British time': 'Europe/London',
   '澳洲東部時間': 'Australia/Sydney', 'Australian Eastern Time': 'Australia/Sydney',
   '土耳其時間': 'Europe/Istanbul', 'Turkey time': 'Europe/Istanbul',
-  '太平洋時間': 'America/Los_Angeles', 'Pacific Time': 'America/Los_Angeles', 'PT': 'America/Los_Angeles'
+  '太平洋時間': 'America/Los_Angeles', 'Pacific Time': 'America/Los_Angeles', 'PT': 'America/Los_Angeles',
+  // Wave C (critique fix, 2026-12-19): labels the catalogue already
+  // carries but the map missed — without a zone, stageInstantMs fell
+  // back to reading the stored Hong Kong clock on the LOCAL date, so
+  // a conversion that crosses midnight (e.g. Boston's 17:00 Eastern
+  // close = 05:00 Hong Kong NEXT day) produced an instant a day
+  // early, and the display could not show the shifted Hong Kong date.
+  // Each mapping below reproduces the record's own stored Hong Kong
+  // clock exactly. 中部時間 is Mexico Central on the only record that
+  // carries it (Puerto Vallarta); the US reading lives under
+  // 美國中部時間 / US Central Time, and the Chinese label is looked
+  // up first, so Puerto Vallarta resolves to Mexico City.
+  '美東時間': 'America/New_York', 'Eastern Time': 'America/New_York',
+  '美國中部時間': 'America/Chicago', 'US Central Time': 'America/Chicago',
+  '中部時間': 'America/Mexico_City', 'Central Time': 'America/Chicago',
+  '中歐夏令時間': 'Europe/Amsterdam', 'CEST': 'Europe/Amsterdam',
+  '南非時間': 'Africa/Johannesburg', 'South Africa time': 'Africa/Johannesburg'
 };
 function zonedInstantMs(dateStr, timeStr, zone) {
   var dp = String(dateStr || '').slice(0, 10).split('-'), tp = String(timeStr || '').split(':');

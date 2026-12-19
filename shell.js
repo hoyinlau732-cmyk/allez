@@ -1132,7 +1132,16 @@ var STAGE_TZ_ZONES = {
   '英國時間': 'Europe/London', 'UK time': 'Europe/London', 'British time': 'Europe/London',
   '澳洲東部時間': 'Australia/Sydney', 'Australian Eastern Time': 'Australia/Sydney',
   '土耳其時間': 'Europe/Istanbul', 'Turkey time': 'Europe/Istanbul',
-  '太平洋時間': 'America/Los_Angeles', 'Pacific Time': 'America/Los_Angeles', 'PT': 'America/Los_Angeles'
+  '太平洋時間': 'America/Los_Angeles', 'Pacific Time': 'America/Los_Angeles', 'PT': 'America/Los_Angeles',
+  // Wave C (critique fix, 2026-12-19): mirror of server.js — labels
+  // the catalogue already carries but the map missed; without a zone
+  // the instant fell back to the Hong Kong clock read on the LOCAL
+  // date, a day early whenever the conversion crosses midnight.
+  '美東時間': 'America/New_York', 'Eastern Time': 'America/New_York',
+  '美國中部時間': 'America/Chicago', 'US Central Time': 'America/Chicago',
+  '中部時間': 'America/Mexico_City', 'Central Time': 'America/Chicago',
+  '中歐夏令時間': 'Europe/Amsterdam', 'CEST': 'Europe/Amsterdam',
+  '南非時間': 'Africa/Johannesburg', 'South Africa time': 'Africa/Johannesburg'
 };
 function zonedInstantMs(dateStr, timeStr, zone) {
   var dp = String(dateStr || '').slice(0, 10).split('-'), tp = String(timeStr || '').split(':');
@@ -1456,14 +1465,38 @@ function dlLabel(r) { if (r.deadlineLabelZh) return r.deadlineLabelZh; return r.
    everywhere pass): local time, the timezone the organiser publishes,
    and the Hong Kong conversion where the data carries one. A field
    the data does not carry is simply omitted — never reconstructed. */
-function timeSuffix(time, tz, tzEn, hkt) {
+function hkDateOfMs(ms) {
+  try {
+    var p = {};
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + '-' + p.month + '-' + p.day;
+  } catch (e) { return null; }
+}
+function timeSuffix(time, tz, tzEn, hkt, dateStr) {
   if (!time) return '';
   var s = ' ' + esc(time);
   var z = EN && tzEn ? tzEn : tz;
-  if (z || hkt) s += '（' + esc(z || '') + (hkt ? (z ? (EN ? '; ' : '；') : '') + (EN ? 'Hong Kong ' : '香港時間 ') + esc(hkt) : '') + '）';
+  var hkTxt = hkt ? esc(hkt) : '';
+  // Wave C (critique fix, 2026-12-19): the date printed beside a time
+  // is the LOCAL date, but the Hong Kong conversion can land on a
+  // different date (Vancouver's ballot closes 2027-01-10 23:59 Pacific
+  // = 15:59 Hong Kong on 1月11日). A bare Hong Kong clock invites the
+  // reader to assume the local date, a day out — so when the zone is
+  // known and the converted date differs, the Hong Kong date is named.
+  // The stored Hong Kong clock itself is never altered. When the zone
+  // is unknown the shift cannot be computed and nothing is added —
+  // every such record in the catalogue today converts within the day.
+  if (hkt && dateStr) {
+    var inst = stageInstantMs(dateStr, time, tz, tzEn, null);
+    if (inst !== null) {
+      var hd = hkDateOfMs(inst);
+      if (hd && hd !== String(dateStr).slice(0, 10)) hkTxt = fmtMD(hd) + ' ' + hkTxt;
+    }
+  }
+  if (z || hkt) s += '（' + esc(z || '') + (hkt ? (z ? (EN ? '; ' : '；') : '') + (EN ? 'Hong Kong ' : '香港時間 ') + hkTxt : '') + '）';
   return s;
 }
-function dlTimeTxt(r) { return timeSuffix(r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt); }
+function dlTimeTxt(r) { return timeSuffix(r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt, r.entryDeadline); }
 /* Wave 18: segmented openings. Some organisers open categories at
    DIFFERENT times on the same day (Amsterdam 2027: half marathon
    10:00, marathon 12:00, 7.5K/other 14:00 CET — verified on the
@@ -1492,9 +1525,9 @@ function openSegmentsOf(r) {
 function openSegmentsTxt(r) {
   var segs = openSegmentsOf(r);
   if (!segs) return '';
-  return ' ' + segs.map(function (s) { return esc(EN ? (s.labelEn || s.labelZh || '') : (s.labelZh || '')) + timeSuffix(s.time, s.tz, s.tzEn, s.timeHkt); }).join(EN ? '; ' : '；');
+  return ' ' + segs.map(function (s) { return esc(EN ? (s.labelEn || s.labelZh || '') : (s.labelZh || '')) + timeSuffix(s.time, s.tz, s.tzEn, s.timeHkt, entryOpenDateOf(r)); }).join(EN ? '; ' : '；');
 }
-function openTimeTxt(r) { var sg = openSegmentsTxt(r); if (sg) return sg; return timeSuffix(r.openTime, r.openTz, r.openTzEn, r.openTimeHkt); }
+function openTimeTxt(r) { var sg = openSegmentsTxt(r); if (sg) return sg; return timeSuffix(r.openTime, r.openTz, r.openTzEn, r.openTimeHkt, r.entryOpenDate); }
 function segStatusLine(r) {
   // Wave A (critique fix, 2026-12-19): per-segment opening status for
   // the card / detail page, computed from the same segment instants
@@ -1517,15 +1550,15 @@ function segStatusLine(r) {
   });
   return parts.join('・');
 }
-function ballotOpenTimeTxt(r) { return timeSuffix(r.ballotOpenTime, r.ballotOpenTz, r.ballotOpenTzEn, r.ballotOpenTimeHkt); }
+function ballotOpenTimeTxt(r) { return timeSuffix(r.ballotOpenTime, r.ballotOpenTz, r.ballotOpenTzEn, r.ballotOpenTimeHkt, r.ballotOpenDate); }
 function ballotCloseTimeTxt(r) {
-  var s = timeSuffix(r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt);
+  var s = timeSuffix(r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt, r.ballotCloseDate);
   if (s) return s;
   // The ballot close often IS the entry deadline; its stored time rides along.
   if (r.deadlineTime && r.entryDeadline && r.entryDeadline === r.ballotCloseDate) return dlTimeTxt(r);
   return '';
 }
-function ballotResultTimeTxt(r) { return timeSuffix(r.ballotResultTime, r.ballotResultTz, r.ballotResultTzEn, r.ballotResultTimeHkt); }
+function ballotResultTimeTxt(r) { return timeSuffix(r.ballotResultTime, r.ballotResultTz, r.ballotResultTzEn, r.ballotResultTimeHkt, r.ballotResultDate); }
 function dlChip(r) {
   var p = entryPhase(r);
   if (entryWindow(r) && p === 'upcoming') return '<span class="dlchip dl-amber">' + esc(entryWindowText(r)) + '</span>';
@@ -2882,7 +2915,7 @@ function lifecycleStages(r) {
     // Wave 18: one timeline row per opening segment, each with its
     // own verified time — a single merged row hides exactly the
     // difference the segments exist to state.
-    segs18.forEach(function (s) { stages.push({ k: 'open', label: (EN ? 'Entries open' : '開報') + '・' + (EN ? (s.labelEn || s.labelZh || '') : (s.labelZh || '')), date: od, time: timeSuffix(s.time, s.tz, s.tzEn, s.timeHkt) }); });
+    segs18.forEach(function (s) { stages.push({ k: 'open', label: (EN ? 'Entries open' : '開報') + '・' + (EN ? (s.labelEn || s.labelZh || '') : (s.labelZh || '')), date: od, time: timeSuffix(s.time, s.tz, s.tzEn, s.timeHkt, od) }); });
   }
   else if (od) stages.push({ k: 'open', label: entryWindow(r) ? (EN ? 'Next round opens' : '下一輪開報') : (EN ? 'Entries open' : '開報'), date: od, time: entryWindow(r) ? '' : (r.ballotOpenDate && od === r.ballotOpenDate ? ballotOpenTimeTxt(r) : openTimeTxt(r)) });
   if (r.ballotCloseDate) stages.push({ k: 'ballotClose', label: EN ? 'Ballot closes' : '抽籤截止', date: r.ballotCloseDate, time: ballotCloseTimeTxt(r) });
@@ -3154,10 +3187,10 @@ function entryRoutesOf(r) {
 function routeWindowTxt(rt) {
   if (rt.windowText) return rt.windowText;
   var parts = [];
-  if (rt.openDate) parts.push(fmtMDW(rt.openDate) + timeSuffix(rt.openTime, rt.openTz, rt.openTzEn, rt.openTimeHkt));
-  if (rt.closeDate) parts.push(fmtMDW(rt.closeDate) + timeSuffix(rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt));
+  if (rt.openDate) parts.push(fmtMDW(rt.openDate) + timeSuffix(rt.openTime, rt.openTz, rt.openTzEn, rt.openTimeHkt, rt.openDate));
+  if (rt.closeDate) parts.push(fmtMDW(rt.closeDate) + timeSuffix(rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt, rt.closeDate));
   var s = parts.join(EN ? ' – ' : ' 至 ');
-  if (rt.resultDate) s += (EN ? ' · Results: ' : '；結果公布：') + fmtMDW(rt.resultDate) + timeSuffix(rt.resultTime, rt.resultTz, rt.resultTzEn, rt.resultTimeHkt);
+  if (rt.resultDate) s += (EN ? ' · Results: ' : '；結果公布：') + fmtMDW(rt.resultDate) + timeSuffix(rt.resultTime, rt.resultTz, rt.resultTzEn, rt.resultTimeHkt, rt.resultDate);
   return s;
 }
 function routeChip(rt) {
@@ -4566,10 +4599,20 @@ function renderHubPkg() {
 /* Next step after a calculator result (wave 4): the nearest races
    whose entries are still open at the distance just calculated, from
    stored data — a verdict must not be a dead end. Races come from the
-   same effective-phase test the cards use; nothing is invented. */
+   same effective-phase test the cards use; nothing is invented.
+   Wave C (critique fix, 2026-12-19): 'partial' races are NOT listed
+   here. The heading claims entry at THIS distance, but a partial
+   verdict is race-level — some distances are full (Ho Chi Minh City:
+   the marathon is closed with a waitlist while the half and 10K are
+   first-come; Vienna: marathon and half sold out, 10K/5K open). The
+   cards can carry that nuance in the partial note; this list cannot,
+   so it admits only phases the shared engine calls fully enterable
+   (open / ballot-open) and lets the partial races speak for
+   themselves on their own pages. */
 function nextRacesHtml(bucket, sport) {
   var list = RACES.filter(function (r) {
-    if (!entryLive(r) || !r.startDate) return false;
+    var ph = entryPhase(r);
+    if ((ph !== 'open' && ph !== 'ballot-open') || raceFinished(r) || !r.startDate) return false;
     var dd = daysToDate(r.startDate);
     if (dd === null || dd < 0) return false;
     if (sport) return r.sport === sport;
@@ -5337,14 +5380,38 @@ function beginnerList() {
     if (BQ.when === 'later' && dd > 100) return false;
     return true;
   });
-  if (BQ.who === 'friends' || BQ.who === 'family') {
-    list = list.slice().sort(function (a, b) {
+  // Answer-aware ordering (wave C, critique fix 2026-12-19): the
+  // eligibility filter above fixes the candidate SET — deliberately
+  // strict, and on today's catalogue only a handful of Hong Kong
+  // races pass it — but the quiz answers used to leave the ORDER
+  // untouched too: 'who' only re-sorted by leisure (no current
+  // candidate is leisure, so the sort never bit) and 'walk' changed
+  // nothing a visitor could see. Now each answer moves the list:
+  // - walk=no: short-only races first — the gentlest possible start —
+  //   ahead of races whose short option sits beside a 10K.
+  // - walk=yes: races offering a 10K first (a step up for someone who
+  //   can already walk 30 minutes), short-only races last.
+  // - who=friends/family: races with more distance options first (a
+  //   mixed group can split across distances), leisure next.
+  // - otherwise (solo / unanswered): soonest first, as before — the
+  //   home beginner band, which has no answers, is unchanged.
+  list = list.slice().sort(function (a, b) {
+    var ka = 0, kb = 0;
+    if (BQ.walk === 'no') { ka = bqShortOnly(a) ? 0 : 1; kb = bqShortOnly(b) ? 0 : 1; }
+    else if (BQ.walk === 'yes') { ka = a._dist.indexOf('10k') >= 0 ? 0 : 1; kb = b._dist.indexOf('10k') >= 0 ? 0 : 1; }
+    if (ka !== kb) return ka - kb;
+    if (BQ.who === 'friends' || BQ.who === 'family') {
+      var na = (b._dist || []).length, nb = (a._dist || []).length;
+      if (na !== nb) return na - nb;
       var la = isLeisure(a) ? 0 : 1, lb = isLeisure(b) ? 0 : 1;
       if (la !== lb) return la - lb;
-      return String(a.startDate).localeCompare(String(b.startDate));
-    });
-  }
+    }
+    return String(a.startDate).localeCompare(String(b.startDate));
+  });
   return list;
+}
+function bqShortOnly(r) {
+  return r._dist.indexOf('short') >= 0 && r._dist.indexOf('10k') < 0 && r._dist.indexOf('half') < 0 && r._dist.indexOf('full') < 0;
 }
 function firstRowHtml(r) {
   var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(dispVenue(r)) : '');

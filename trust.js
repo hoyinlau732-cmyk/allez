@@ -528,7 +528,7 @@ ${SHELL.sitebar('', lang)}
       <div class="howcard"><h3>排名只做連結</h3><p>名單與成績屬原作者及官方機構，本站只作整理及連結，點入即回原站。</p></div>
     </div>
     <div class="panel" style="margin-top:14px">
-      <p style="font-size:15px"><strong>發現資料有錯？</strong>DM 我們 IG <a href="https://instagram.com/allez.sport" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">@allez.sport</a>，說明是哪場賽事、哪個欄位。核實後即改。</p>
+      <p style="font-size:15px"><strong>發現資料有錯？</strong>電郵至 <a href="mailto:contact@allez.hk" style="color:var(--ink);font-weight:700">contact@allez.hk</a>，或 DM 我們 IG <a href="https://instagram.com/allez.sport" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">@allez.sport</a>，說明是哪場賽事、哪個欄位。核實後即改。</p>
     </div>
   </section>
 
@@ -693,7 +693,8 @@ const TRUST_EN_SUBS = [
    '<h3>Not announced means marked as such</h3><p>Fields the organiser has not announced are marked "Not yet announced", and fields still being verified are marked "Verification pending" — never guessed, never invented. For foreign-currency fees we show a Hong Kong dollar estimate; an estimate is labelled as one, never dressed up as an official figure.</p>'],
   ['<h3>排名只做連結</h3><p>名單與成績屬原作者及官方機構，本站只作整理及連結，點入即回原站。</p>',
    '<h3>Rankings are links, not copies</h3><p>Lists and results belong to their original authors and official bodies; we only organise and link — tap through to read the original.</p>'],
-  ['<strong>發現資料有錯？</strong>DM 我們 IG ', '<strong>Found an error?</strong> DM us on IG '],
+  ['<strong>發現資料有錯？</strong>電郵至 ', '<strong>Found an error?</strong> Email us at '],
+  ['，或 DM 我們 IG ', ', or DM us on IG '],
   ['，說明是哪場賽事、哪個欄位。核實後即改。', ' and tell us which race and which field. Once verified we fix it right away.'],
   ['<h2>資料更正</h2>', '<h2>Corrections</h2>'],
   ['本站仍在 Beta 階段，資料持續覆核中。發現錯誤並經核實後，我們會即時更正，並記錄在案。', 'This site is still in beta and its data is under continuous review. When an error is found and verified, we correct it right away and keep a record of the change.'],

@@ -33,7 +33,8 @@ function about(lang) {
 function privacy(lang) {
   const en = lang === 'en';
   const inner = en
-    ? '<p style="' + P + '"><strong>Effective date: 16 December 2026.</strong></p>'
+    ? '<p style="' + P + '"><strong>Effective date: 16 December 2026. Last updated: 19 December 2026.</strong></p>'
+      + '<p style="' + PM + '"><strong>Data controller.</strong> ALLEZ is the controller of the personal data collected on this site. For any question about how your data is collected or used, email us at ' + MAIL + '.</p>'
       + '<p style="' + PM + '"><strong>What we collect.</strong> (1) Your account email address. (2) The profile fields you choose to fill in — display name, results and preferences; every field is optional. (3) The email address and race you give when you register for a reminder. (4) Where an entry form on this site is used, the entry details you submit for the organiser.</p>'
       + '<p style="' + PM + '"><strong>Why.</strong> To log you in and sync your list and profile across your devices, to send the reminders you registered for, and to pass entry-form submissions to the relevant organiser. We do not use your data for anything else.</p>'
       + '<p style="' + PM + '"><strong>We never sell your personal data.</strong></p>'
@@ -41,7 +42,8 @@ function privacy(lang) {
       + '<p style="' + PM + '"><strong>AI services.</strong> Features such as Race Finder send the details you enter to an AI service to generate recommendations. They are used for that purpose only.</p>'
       + '<p style="' + PM + '"><strong>Cookies and local storage.</strong> This site uses cookies to keep you logged in (session) and to remember your language choice; your list and preferences are also kept in your browser&rsquo;s local storage, so they are here when you come back.</p>'
       + '<p style="' + PM + '"><strong>Access and deletion.</strong> To see or delete your data, email us at ' + MAIL + ' or contact us on Instagram: ' + IG + ' — we will handle your request.</p>'
-    : '<p style="' + P + '"><strong>生效日期：2026 年 12 月 16 日。</strong></p>'
+    : '<p style="' + P + '"><strong>生效日期：2026 年 12 月 16 日。最後更新：2026 年 12 月 19 日。</strong></p>'
+      + '<p style="' + PM + '"><strong>資料控制者。</strong>ALLEZ 是本站所收集個人資料的控制者。如對資料的收集或使用有任何查詢，請電郵 ' + MAIL + '。</p>'
       + '<p style="' + PM + '"><strong>我們收集甚麼。</strong>（一）你的帳戶電郵地址；（二）你自願填寫的個人檔案欄位 — 顯示名、成績與偏好，全部欄位均可留空；（三）你登記提醒時所留的電郵地址與所選賽事；（四）如你經本站的報名表格報名，你提交給主辦單位的報名資料。</p>'
       + '<p style="' + PM + '"><strong>用途。</strong>讓你登入，並在你的裝置之間同步你的清單與個人檔案；寄送你登記的提醒；將報名資料交予相關主辦單位。除此之外，不會作其他用途。</p>'
       + '<p style="' + PM + '"><strong>我們不會出售你的個人資料。</strong></p>'
@@ -55,13 +57,13 @@ function privacy(lang) {
 function terms(lang) {
   const en = lang === 'en';
   const inner = en
-    ? '<p style="' + P + '"><strong>Effective date: 18 December 2026.</strong></p>'
+    ? '<p style="' + P + '"><strong>Effective date: 18 December 2026. Last updated: 19 December 2026.</strong></p>'
       + '<p style="' + PM + '">Race information on this site is for reference only. Dates, fees, quotas and entry arrangements are subject to each organiser&rsquo;s official announcements, which prevail in case of any difference.</p>'
       + '<p style="' + PM + '">Entry is completed on the organiser&rsquo;s official channels. ALLEZ is not the organiser of the races listed here (except where a page states otherwise), and entry fees are never collected by ALLEZ.</p>'
       + '<p style="' + PM + '">Travel packages are provided and sold by the licensed travel agency Holication — see <a href="/packages" style="color:var(--accent);font-weight:700">overseas race packages</a>. Training classes are provided by Sportiverse — see the <a href="/running-class" style="color:var(--accent);font-weight:700">running class</a> page.</p>'
       + '<p style="' + PM + '"><strong>Runner reviews.</strong> Reviews on race pages are shared by participants: you need to sign in with a member account, and posting opens after race day. Reviews are published immediately once posted. Do not post personal attacks, profanity, advertising, links or anyone else&rsquo;s personal data; posts that break these rules will be removed.</p>'
       + '<p style="' + PM + '">Contact: ' + MAIL + ' or Instagram ' + IG + '.</p>'
-    : '<p style="' + P + '"><strong>生效日期：2026 年 12 月 18 日。</strong></p>'
+    : '<p style="' + P + '"><strong>生效日期：2026 年 12 月 18 日。最後更新：2026 年 12 月 19 日。</strong></p>'
       + '<p style="' + PM + '">本站的賽事資料只供參考。比賽日期、費用、名額與報名安排，一律以主辦單位的官方公布為準。</p>'
       + '<p style="' + PM + '">報名須於主辦單位的官方渠道完成。ALLEZ 不是本站所列賽事的主辦單位（個別頁面另有註明者除外），亦不會經手任何報名費。</p>'
       + '<p style="' + PM + '">賽事套票由持牌旅行社 Holication 提供及售賣 — 詳見<a href="/packages" style="color:var(--accent);font-weight:700">海外賽事套票</a>；訓練課程由 Sportiverse 提供 — 詳見<a href="/running-class" style="color:var(--accent);font-weight:700">跑步訓練班</a>。</p>'
