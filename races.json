@@ -22312,7 +22312,7 @@
         "sourcesLine": "資料來源：Ultra Trail Chattanooga by UTMB 官方網站、報名頁及賽程頁，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official Ultra Trail Chattanooga by UTMB website, registration and schedule pages, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "deadlineTime": "23:59",
       "deadlineTz": "太平洋時間",
       "deadlineTzEn": "Pacific Time"
@@ -22331,7 +22331,7 @@
       "organiser": "UTMB World Series",
       "eventsNote": "119K（爬升 6,000 米）、84K、44K、28K、12K、84K 接力",
       "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名，UTMB Index 持有人有 48 小時優先時段；44K 及 28K 已額滿，119K、84K、12K 及 84K 接力仍接受報名；海外跑手可報",
-      "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+      "feeNote": "官方現行價格（已包增值稅及手續費）：mozart 100 €414.62（下一級別 €428.06）；價格按名額分級上調，報名時以官方平台顯示為準。馬拉松及半馬組別已額滿，其餘組別仍接受報名。",
       "entryDeadline": null,
       "entryOpenDate": null,
       "ballotOpenDate": null,
@@ -22355,7 +22355,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+      "feeNoteEn": "Current official price (VAT and fees included): mozart 100 €414.62 (next tier €428.06); prices rise by inventory tier and the official entry platform price applies at checkout. The marathon and half marathon are full; other distances remain open.",
       "guideStepsEn": [
         "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
         "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
@@ -22363,12 +22363,35 @@
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
-        "status": "unannounced",
-        "items": [],
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "mozart 100（現行級別）",
+            "amount": 414.62,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "mozart 100（下一級別）",
+            "amount": 428.06,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          }
+        ],
         "surcharges": [],
-        "referenceItems": []
+        "headline": {
+          "amount": 414.62,
+          "currency": "EUR",
+          "kind": "entry"
+        }
       }
     },
     {
@@ -22417,7 +22440,7 @@
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18"
+      "lastVerified": "2026-12-19"
     },
     {
       "sourceKey": "zegama-aizkorri-2027",
@@ -22534,7 +22557,7 @@
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -22588,7 +22611,7 @@
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -22666,14 +22689,14 @@
       "organiser": "UTMB World Series",
       "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
       "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名，UTMB Index 持有人有 48 小時優先時段（非抽籤）；整體名額已售出約 85%，50K 一般名額已售罄；海外跑手可報",
-      "feeNote": "現階段收費（已包手續費及增值稅）：10K €61.17（下一階段 €71.56）、21K €143.12、80K €281.63；50K 一般名額已售罄（慈善名額 €376.27）；105K 只剩特別名額（價格未列）",
+      "feeNote": "現階段收費（已包手續費及增值稅）：10K €61.17（下一階段 €71.56）、21K €126.97（下一階段 €143.12）、80K €265.47（下一階段 €281.63）、105K €315.10；50K 一般名額已售罄。價格按名額分級上調。",
       "entryDeadline": null,
       "entryOpenDate": null,
       "ballotOpenDate": null,
       "ballotCloseDate": null,
       "ballotResultDate": null,
       "entryMethodType": null,
-      "entryStatus": "open",
+      "entryStatus": "partial",
       "prizeNote": null,
       "certNote": null,
       "guideSteps": [
@@ -22690,7 +22713,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "Current-stage fees (handling fee and VAT included): 10K €61.17 (next stage €71.56), 21K €143.12, 80K €281.63; 50K general entries sold out (charity entry €376.27); 105K special entries only (price not listed)",
+      "feeNoteEn": "Current-stage fees (handling fee and VAT included): 10K €61.17 (next stage €71.56), 21K €126.97 (next stage €143.12), 80K €265.47 (next stage €281.63), 105K €315.10; 50K general entries are sold out. Prices rise by inventory tier.",
       "guideStepsEn": [
         "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
         "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
@@ -22700,13 +22723,13 @@
       "entryType": "fcfs",
       "startTime": "08:00（80K，6 月 11 日，Ordino 起步）",
       "startTimeEn": "08:00 (80K, 11 Jun, starting in Ordino)",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "published",
         "items": [
           {
             "kind": "entry",
-            "labelZh": "已包手續費及增值稅）：10K",
+            "labelZh": "10K（現行級別）",
             "amount": 61.17,
             "currency": "EUR",
             "unit": null,
@@ -22715,7 +22738,7 @@
           },
           {
             "kind": "entry",
-            "labelZh": "下一階段",
+            "labelZh": "10K（下一階段）",
             "amount": 71.56,
             "currency": "EUR",
             "unit": null,
@@ -22724,7 +22747,16 @@
           },
           {
             "kind": "entry",
-            "labelZh": "21K",
+            "labelZh": "21K（現行級別）",
+            "amount": 126.97,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "21K（下一階段）",
             "amount": 143.12,
             "currency": "EUR",
             "unit": null,
@@ -22733,7 +22765,16 @@
           },
           {
             "kind": "entry",
-            "labelZh": "80K",
+            "labelZh": "80K（現行級別）",
+            "amount": 265.47,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "80K（下一階段）",
             "amount": 281.63,
             "currency": "EUR",
             "unit": null,
@@ -22742,8 +22783,8 @@
           },
           {
             "kind": "entry",
-            "labelZh": "慈善名額",
-            "amount": 376.27,
+            "labelZh": "105K",
+            "amount": 315.1,
             "currency": "EUR",
             "unit": null,
             "fxSrv": true,
@@ -22868,7 +22909,7 @@
         "sourcesLine": "資料來源：Trail of the Kings – Lake Toba by UTMB 官方網站報名資訊及賽程頁，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official Trail of the Kings – Lake Toba by UTMB entry information and event schedule pages, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -23008,7 +23049,7 @@
       "qualifyNote": "須於 2026 年 6 月 15 日至 2027 年 5 月 3 日期間完成一場官方計時 42.2K 賽事並跑進 5 小時內；達標資料須於 2027 年 5 月 3 日 16:30（SAST）前提交",
       "startTime": "05:00（南非時間 SAST）",
       "startTimeEn": "05:00 (SAST)",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "entryRoutes": [
         {
           "type": "waitlist",
@@ -23078,7 +23119,59 @@
           "startTimeNoteZh": "05:00（南非時間 SAST）",
           "startTimeNoteEn": "05:00 (SAST)"
         }
-      ]
+      ],
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "報名時所選地點：德班 Durban Exhibition Centre（11 Walnut Road）或彼得馬里茨堡 Comrades House（18 Comrades Marathon Road）"
+              ],
+              [
+                "日期及時間",
+                "2027 年 6 月 10 日（四）10:00–19:00、6 月 11 日（五）09:00–19:00、6 月 12 日（六）09:00–16:00"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起步",
+                "6 月 13 日 05:00 於彼得馬里茨堡市政廳外起步，終點為德班 Kings Park Rugby Stadium 一帶，限時 12 小時。寄物及接駁巴士安排以大會最終賽事指引為準。"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "Your chosen collection point at entry: Durban Exhibition Centre (11 Walnut Road), Durban, or Comrades House (18 Comrades Marathon Road), Pietermaritzburg"
+              ],
+              [
+                "Dates & hours",
+                "Thu 10 Jun 2027 10:00–19:00, Fri 11 Jun 09:00–19:00, Sat 12 Jun 09:00–16:00"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start",
+                "13 Jun, 05:00 outside Pietermaritzburg City Hall; finish at the Kings Park Rugby Stadium precinct, Durban; 12-hour limit. Bag drop and shuttle arrangements follow the organiser's final race instructions."
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "sourceKey": "im-cairns-2027",
@@ -23182,7 +23275,7 @@
         "sourcesLine": "資料來源：IRONMAN 官方網站 Cairns 賽事頁及 2027 年賽程頁，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official IRONMAN Cairns race page and 2027 event schedule, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -23200,7 +23293,7 @@
       "startDate": "2027-06-13",
       "endDate": null,
       "dateLabel": null,
-      "venue": null,
+      "venue": "Bago Aplaya Esplanade, Davao City Coastal Road, Davao City",
       "organiser": "IRONMAN",
       "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
       "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
@@ -23238,7 +23331,7 @@
       "entryType": "fcfs",
       "startTime": "05:30（分齡組及接力滾動起步，菲律賓時間 GMT+8）",
       "startTimeEn": "05:30 (age-group and relay rolling start, Philippines time GMT+8)",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -23267,7 +23360,75 @@
           "startTimeNoteZh": "05:30（分齡組及接力滾動起步，菲律賓時間 GMT+8）",
           "startTimeNoteEn": "05:30 (age-group and relay rolling start, Philippines time GMT+8)"
         }
-      ]
+      ],
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "IRONMAN Expo 帳篷，Bago Aplaya Esplanade 停車場（Davao City Coastal Road）"
+              ],
+              [
+                "日期及時間",
+                "2027 年 6 月 10 日（四）14:00–18:00、6 月 11 日（五）09:00–18:00、6 月 12 日（六）09:00–15:00（70.3 選手報到；接力隊全員須一同到場並帶相片身份證明）"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "轉換區及寄物",
+                "比賽日 04:00–05:00 轉換區開放及頭盔檢查；Street Gear 寄物 04:00–05:00"
+              ],
+              [
+                "起步",
+                "70.3 分齡組及接力組 05:30 滾動式起步（Davao City Coastal Road）"
+              ],
+              [
+                "賽後",
+                "單車及裝備領回 12:00–17:00"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "IRONMAN Expo Tent, Bago Aplaya Esplanade car park, Davao City Coastal Road"
+              ],
+              [
+                "Dates & hours",
+                "Thu 10 Jun 2027 14:00–18:00, Fri 11 Jun 09:00–18:00, Sat 12 Jun 09:00–15:00 (70.3 athlete check-in; relay teams must check in together with photo ID)"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Transition & gear",
+                "Transition open and helmet check 04:00–05:00; street gear bag drop 04:00–05:00"
+              ],
+              [
+                "Start",
+                "70.3 age-group and relay rolling start 05:30, Davao City Coastal Road"
+              ],
+              [
+                "After the race",
+                "Bike and gear check-out 12:00–17:00"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "sourceKey": "im703-goseong-2027",
@@ -23371,7 +23532,7 @@
         "sourcesLine": "資料來源：IRONMAN 官方網站 Goseong 賽事頁、報名頁及賽程頁，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official IRONMAN Goseong race, registration and schedule pages, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "published",
         "items": [
@@ -23407,7 +23568,7 @@
       "organiser": "IRONMAN",
       "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
       "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
-      "feeNote": "個人組 US$508.76（一般報名 US$460＋處理費 US$48.76）；官方按名額分級加價，頁面另見 US$597.24 一檔",
+      "feeNote": "個人組現行全包價 US$597.24（已包處理費）；首階段為 US$508.76（一般報名 US$460＋處理費 US$48.76），官方按名額分級加價。",
       "entryDeadline": null,
       "entryOpenDate": "2026-07-23",
       "ballotOpenDate": null,
@@ -23431,7 +23592,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "Individual entry US$508.76 (general entry US$460 + handling fee US$48.76); official tiered pricing applies as places fill, with a further tier of US$597.24 also shown",
+      "feeNoteEn": "Current individual all-in price US$597.24 (processing fees included); the first tier was US$508.76 (general entry US$460 + US$48.76 processing fee). Pricing is inventory-based and rises as capacity fills.",
       "guideStepsEn": [
         "Go to this race's page on ironman.com, click Register, and create an IRONMAN account or sign in to an existing one.",
         "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
@@ -23439,41 +23600,23 @@
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "published",
         "items": [
           {
             "kind": "entry",
-            "labelZh": "個人組",
-            "amount": 508.76,
-            "currency": "USD",
-            "unit": null,
-            "fxSrv": true,
-            "fxCard": true
-          },
-          {
-            "kind": "entry",
-            "labelZh": "一般報名",
-            "amount": 460,
-            "currency": "USD",
-            "unit": null,
-            "fxSrv": true,
-            "fxCard": true
-          },
-          {
-            "kind": "entry",
-            "labelZh": "一般報名 US$460＋處理費",
-            "amount": 48.76,
-            "currency": "USD",
-            "unit": null,
-            "fxSrv": true,
-            "fxCard": true
-          },
-          {
-            "kind": "entry",
-            "labelZh": "頁面另見",
+            "labelZh": "個人組（現行級別）",
             "amount": 597.24,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "個人組（首階段）",
+            "amount": 508.76,
             "currency": "USD",
             "unit": null,
             "fxSrv": true,
@@ -23482,7 +23625,7 @@
         ],
         "surcharges": [],
         "headline": {
-          "amount": 508.76,
+          "amount": 597.24,
           "currency": "USD",
           "kind": "entry"
         }
@@ -23525,9 +23668,9 @@
       "organiser": "UTMB World Series",
       "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
       "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名；100K 及 20K 於 2027 年 6 月 19 日舉行、50K 於 6 月 20 日舉行，三組均顯示接受報名；海外跑手可報",
-      "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
-      "entryDeadline": null,
-      "entryOpenDate": null,
+      "feeNote": "官方報名費（已包稅項及手續費）：100K ¥47,000、50K ¥34,000、20K ¥19,000。UTMB Index 跑手優先報名於 2026 年 10 月 20 日 12:00（日本時間）開始，一般報名 10 月 22 日 12:00 開始，2027 年 3 月 31 日 23:59 截止或額滿即止。",
+      "entryDeadline": "2027-03-31",
+      "entryOpenDate": "2026-10-22",
       "ballotOpenDate": null,
       "ballotCloseDate": null,
       "ballotResultDate": null,
@@ -23549,7 +23692,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+      "feeNoteEn": "Official entry fees (tax and processing fees included): 100K ¥47,000, 50K ¥34,000, 20K ¥19,000. UTMB Index priority entry opened 20 Oct 2026 12:00 JST, general entry 22 Oct 12:00 JST, closing 31 Mar 2027 23:59 JST or when full.",
       "guideStepsEn": [
         "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
         "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
@@ -23557,12 +23700,104 @@
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
-        "status": "unannounced",
-        "items": [],
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "100K",
+            "amount": 47000,
+            "currency": "JPY",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "50K",
+            "amount": 34000,
+            "currency": "JPY",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "20K",
+            "amount": 19000,
+            "currency": "JPY",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          }
+        ],
         "surcharges": [],
-        "referenceItems": []
+        "headline": {
+          "amount": 47000,
+          "currency": "JPY",
+          "kind": "entry"
+        }
+      },
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "加賀溫泉站前廣場，須帶相片身份證明"
+              ],
+              [
+                "日期及時間",
+                "全部組別：2027 年 6 月 17 日（四）13:00–17:30、6 月 18 日（五）10:00–17:30；6 月 19 日（六）額外時段：100K 10:00–14:00、50K 10:00–17:30"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起步",
+                "100K：6 月 19 日 18:30 於山中溫泉ゆけむり健康村起步（限時 27 小時）；50K：6 月 20 日 05:00 同地起步；20K：6 月 19 日 08:00 於縣民之森起步（大會設接駁巴士，車程約 30 分鐘）"
+              ],
+              [
+                "寄物",
+                "100K 中途寄物袋於 AS7 縣民之森（約 63 公里）領取；終點寄物袋可存放於山中座停車場"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "Kaga Onsen Station Square; photo ID required"
+              ],
+              [
+                "Dates & hours",
+                "All races: Thu 17 Jun 2027 13:00–17:30, Fri 18 Jun 10:00–17:30; extra Sat 19 Jun hours: 100K 10:00–14:00, 50K 10:00–17:30"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Starts",
+                "100K: Sat 19 Jun 18:30 at Yamanaka Onsen Yukemuri Kenkou Village (27-hour limit); 50K: Sun 20 Jun 05:00, same venue; 20K: Sat 19 Jun 08:00 at Kenmin no Mori (organiser shuttle bus, about 30 minutes)"
+              ],
+              [
+                "Drop bags",
+                "100K mid-race drop bag at AS7 Kenmin no Mori (about 63K); finish drop bags at the Yamanakaza car park"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -23573,7 +23808,7 @@
       "sport": "running",
       "raceType": "trail",
       "startDate": "2027-06-17",
-      "endDate": "2027-06-20",
+      "endDate": "2027-06-19",
       "dateLabel": null,
       "venue": "Garmisch-Partenkirchen 一帶",
       "organiser": "UTMB World Series",
@@ -23586,7 +23821,7 @@
       "ballotCloseDate": "2026-10-12",
       "ballotResultDate": "2026-10-14",
       "entryMethodType": null,
-      "entryStatus": "open",
+      "entryStatus": "partial",
       "prizeNote": null,
       "certNote": null,
       "guideSteps": [
@@ -23611,7 +23846,7 @@
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
       "entryType": "mixed",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "published",
         "items": [
@@ -23684,11 +23919,11 @@
       "startDate": "2027-06-18",
       "endDate": "2027-06-20",
       "dateLabel": null,
-      "venue": null,
+      "venue": "Le Puy-en-Velay, Haute-Loire, France",
       "organiser": "UTMB World Series",
       "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
       "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名，不設抽籤；100M、100K、50K 及 20K 已額滿，只餘 Le 12 du Dolaizon（12K）仍接受報名；海外跑手可報",
-      "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+      "feeNote": "官方分級收費（按已售號碼布數量調整，另加 8% 行政費）：100M €220–260、100K €150–185、50K €105–135、20K €40–55、12K €25。100K、50K 及 20K 一般名額已額滿，12K 仍接受報名。",
       "entryDeadline": null,
       "entryOpenDate": null,
       "ballotOpenDate": null,
@@ -23712,7 +23947,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+      "feeNoteEn": "Official tiered fees (by bibs sold, plus an 8% admin fee): 100M €220–260, 100K €150–185, 50K €105–135, 20K €40–55, 12K €25. General entries for the 100K, 50K and 20K are full; the 12K remains open.",
       "guideStepsEn": [
         "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
         "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
@@ -23720,13 +23955,63 @@
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "entryMethodEn": "First come, first served via utmb.world (MyUTMB account), no ballot; the 100M, 100K, 50K and 20K are full, and only Le 12 du Dolaizon (12K) is still open; overseas runners may enter",
       "fee": {
-        "status": "unannounced",
-        "items": [],
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "100M（€220–260）",
+            "amount": 220,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "100K（€150–185）",
+            "amount": 150,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "50K（€105–135）",
+            "amount": 105,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "20K（€40–55）",
+            "amount": 40,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "12K",
+            "amount": 25,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          }
+        ],
         "surcharges": [],
-        "referenceItems": []
+        "headline": {
+          "amount": 25,
+          "currency": "EUR",
+          "kind": "entry"
+        }
       }
     },
     {
@@ -23775,7 +24060,7 @@
         "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -23847,7 +24132,7 @@
       "startDate": "2027-06-20",
       "endDate": null,
       "dateLabel": null,
-      "venue": null,
+      "venue": "Mont-Tremblant, QC, Canada",
       "organiser": "IRONMAN",
       "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
       "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
@@ -23883,12 +24168,80 @@
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
         "surcharges": [],
         "referenceItems": []
+      },
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-19",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "Chalet des Congrès Tremblant（161 Curé-Deslauriers, Mont-Tremblant），計時晶片一併領取"
+              ],
+              [
+                "日期及時間",
+                "2027 年 6 月 18 日（五）11:00–20:00、6 月 19 日（六）12:00–17:00；須出示報名確認二維碼及身份證明並簽署豁免文件，比賽日不設領取"
+              ],
+              [
+                "單車寄存",
+                "6 月 19 日 12:00–17:30 於轉換區強制寄存單車；強制賽事簡報 14:30（另設 16:30 場次）"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "轉換區",
+                "05:15–06:30 開放及存放裝備；晨衣袋於 06:00–07:00 存放在 Lac Tremblant 游泳起點"
+              ],
+              [
+                "起步",
+                "職業組 06:50 起步"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "Chalet des Congrès Tremblant (161 Curé-Deslauriers, Mont-Tremblant); timing chip collected at the same time"
+              ],
+              [
+                "Dates & hours",
+                "Fri 18 Jun 2027 11:00–20:00, Sat 19 Jun 12:00–17:00; show your entry confirmation QR code and photo ID and sign the waiver — no race-day collection"
+              ],
+              [
+                "Bike check-in",
+                "Mandatory bike check-in Sat 19 Jun 12:00–17:30 in transition; mandatory race briefing 14:30 (second session 16:30)"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Transition",
+                "Open 05:15–06:30 for gear drop; morning clothes bags 06:00–07:00 at the Lac Tremblant swim start"
+              ],
+              [
+                "Start",
+                "Professional field starts 06:50"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -23937,7 +24290,7 @@
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
       "entryType": "mixed",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -24090,14 +24443,14 @@
       "organiser": "Chamonix Sports Club",
       "eventsNote": "90K、42K、23K、10K、垂直千米、Duo Étoilé 等",
       "entryMethod": "抽籤制（2027 年抽籤已結束，結果已於 2026 年 12 月 7 日公布）；霞慕尼谷居民及「Train/Bus」名額已售罄",
-      "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+      "feeNote": "官方報名費：90K €145、42K €85、23K €52、10K €34（2027 年 3 月 31 日後 €40）、垂直千米 €38（其後 €45）、Duo Étoilé 每隊 €90、Young Race €30、Mini-Cross 免費；另須繳付強制碳補償費用。90K／42K／23K 抽籤已截止，10K 等組別於 12 月 8 日起先到先得開放。",
       "entryDeadline": null,
       "entryOpenDate": "2026-11-18",
       "ballotOpenDate": "2026-11-23",
       "ballotCloseDate": "2026-11-30",
       "ballotResultDate": "2026-12-07",
       "entryMethodType": null,
-      "entryStatus": "closed",
+      "entryStatus": "partial",
       "prizeNote": null,
       "certNote": null,
       "guideSteps": [
@@ -24114,7 +24467,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+      "feeNoteEn": "Official entry fees: 90K €145, 42K €85, 23K €52, 10K €34 (€40 after 31 Mar 2027), Vertical KM €38 (then €45), Duo Étoilé €90 per team, Young Race €30, Mini-Cross free; a mandatory carbon-offset payment applies on top. The 90K/42K/23K ballot has closed; the 10K and other races opened first-come-first-served on 8 December.",
       "guideStepsEn": [
         "Entries are by ballot: create an account on the official site or designated platform and apply within the announced application period (most charge only if you are drawn).",
         "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
@@ -24123,7 +24476,7 @@
       ],
       "entryType": "mixed",
       "qualifyNote": "90K／42K／23K 名額分配：霞慕尼谷居民（Servoz、Les Houches、Chamonix-Mont-Blanc、Vallorcine）10% 先到先得（2026-11-18 10:00 開，須以火車／巴士／步行／單車前往）；承諾乘火車或巴士者 40% 先到先得（2026-11-20 10:00 開）；其餘 50% 免費抽籤。10K、垂直千米、Young Race、Mini-Cross 不設抽籤，2026-12-08 10:00 起先到先得。報名只限網上、信用卡付款，報名費不設退款（除非報名時購買取消保險）。",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -24153,10 +24506,78 @@
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
       },
       "fee": {
-        "status": "unannounced",
-        "items": [],
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "90K",
+            "amount": 145,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "42K",
+            "amount": 85,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "23K",
+            "amount": 52,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "10K",
+            "amount": 34,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "垂直千米",
+            "amount": 38,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "Duo Étoilé（每隊）",
+            "amount": 90,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "Young Race",
+            "amount": 30,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          }
+        ],
         "surcharges": [],
-        "referenceItems": []
+        "headline": {
+          "amount": 145,
+          "currency": "EUR",
+          "kind": "entry"
+        }
       },
       "stages": [
         {
@@ -24255,7 +24676,7 @@
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -24310,7 +24731,7 @@
       ],
       "entryType": "fcfs",
       "qualifyNote": "年齡下限：100K／50K 須滿 18 歲、25K 滿 16 歲、10K 滿 12 歲。報名費不退款、不設轉讓；可申請一次性延期至下屆，限期 2027-05-26 前電郵 whistler@service.byutmb.world。",
-      "lastVerified": "2026-12-18"
+      "lastVerified": "2026-12-19"
     },
     {
       "sourceKey": "western-states-100-2027",
@@ -24359,7 +24780,7 @@
       ],
       "entryType": "mixed",
       "qualifyNote": "資格賽要求：須於 2025-11-03 至 2026-11-08 資格期內，在官方資格賽名單上一場 100K 或以上賽事中於該賽時限內完賽，成績須可於網上查核；比賽日須滿 18 歲。抽籤票數按累積落選年數倍增：2^(n-1)（第 1 年 1 張、第 2 年 2 張、第 3 年 4 張……2027 上限 10 年／512 張）。2027 共 369 個正選名額（約 110 個為自動名額，259 個經抽籤），另抽 75 人候補名單。",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "published",
         "items": [
@@ -24427,7 +24848,7 @@
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -24482,7 +24903,7 @@
       ],
       "entryType": "fcfs",
       "tbcKind": "verified",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -24851,7 +25272,7 @@
       ],
       "entryType": "mixed",
       "tbcKind": "verified",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "published",
         "items": [
