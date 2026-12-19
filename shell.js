@@ -881,7 +881,12 @@ function feeHkd(r) {
   grab(/NZ[$][ ]?([0-9,]+)/g, 'NZD'); grab(/(?:^|[^A-Za-z])NZD[ ]?([0-9,]+)/g, 'NZD');
   grab(/(?:^|[^A-Za-z])RM[ ]?([0-9,]+)/g, 'MYR'); grab(/(?:^|[^A-Za-z])THB[ ]?([0-9,]+)/g, 'THB'); grab(/฿[ ]?([0-9,]+)/g, 'THB');
   grab(/(?:^|[^A-Za-z])CNY[ ]?([0-9,]+)/g, 'CNY'); grab(/(?:^|[^A-Za-z])RMB[ ]?([0-9,]+)/g, 'CNY');
-  grab(/(?:^|[^A-Za-z])SGD[ ]?([0-9,]+)/g, 'SGD'); grab(/(?:^|[^A-Za-z])CAD[ ]?([0-9,]+)/g, 'CAD'); grab(/(?:^|[^A-Za-z])CHF[ ]?([0-9,]+)/g, 'CHF');
+  // Wave B (19 Dec critique): the S$ symbol grab fxLine always had —
+  // without it an S$-only fee note (Singapore races) derived "fee
+  // unknown" here while the server priced it, so the sort dropped
+  // those races into the no-fee group and match quoted a fee the
+  // card never showed.
+  grab(/(?:^|[^A-Za-z])S[$][ ]?([0-9,]+(?:[.][0-9]+)?)/g, 'SGD'); grab(/(?:^|[^A-Za-z])SGD[ ]?([0-9,]+)/g, 'SGD'); grab(/(?:^|[^A-Za-z])CAD[ ]?([0-9,]+)/g, 'CAD'); grab(/(?:^|[^A-Za-z])CHF[ ]?([0-9,]+)/g, 'CHF');
   grab(/(?:^|[^A-Za-z])PHP[ ]?([0-9,]+)/g, 'PHP'); grab(/(?:^|[^A-Za-z])INR[ ]?([0-9,]+)/g, 'INR'); grab(/₹[ ]?([0-9,]+)/g, 'INR');
   grab(/(?:^|[^A-Za-z])QAR[ ]?([0-9,]+)/g, 'QAR'); grab(/(?:^|[^A-Za-z])AED[ ]?([0-9,]+)/g, 'AED');
   grab(/(?:^|[^A-Za-z])VND[ ]?([0-9,]+)/g, 'VND'); grab(/(?:^|[^A-Za-z])IDR[ ]?([0-9,]+)/g, 'IDR');
@@ -1193,6 +1198,21 @@ function openingInstantMs(r) {
   if (r.entryOpenDate) return stageInstantMs(r.entryOpenDate, r.openTime, r.openTz, r.openTzEn, r.openTimeHkt);
   return null;
 }
+function firstSegmentInstantMs(r) {
+  // Wave A (critique fix, 2026-12-19): mirror of server.js — a
+  // segmented opening makes the race enterable from the FIRST
+  // segment's instant, not the headline entry-open stage.
+  var segs = openSegmentsOf(r);
+  if (!segs) return null;
+  var od = entryOpenDateOf(r);
+  if (!od) return null;
+  var best = null;
+  for (var i = 0; i < segs.length; i++) {
+    var t = stageInstantMs(od, segs[i].time, segs[i].tz, segs[i].tzEn, segs[i].timeHkt);
+    if (t !== null && (best === null || t < best)) best = t;
+  }
+  return best;
+}
 function feeClaimsUnpublished(f) {
   var s = String(f || '');
   if (!s) return false;
@@ -1294,6 +1314,13 @@ function entryPhase(r) {
   // tomorrow are not open today, whatever the stored status says.
   var od0 = entryOpenDateOf(r);
   if (od0 && daysToDate(od0) !== null && daysToDate(od0) > 0) return 'upcoming';
+  // Wave A: segmented openings flip at the first segment's instant
+  // (mirror of entryPhaseSrv in server.js).
+  var segMs = firstSegmentInstantMs(r);
+  if (segMs !== null) {
+    if (Date.now() < segMs) return 'upcoming';
+    return (r.entryType === 'ballot') ? 'ballot-open' : 'open';
+  }
   var openMs = openingInstantMs(r);
   if (openMs !== null && od0 && daysToDate(od0) === 0 && Date.now() < openMs) return 'upcoming';
   if (r.entryStatus === 'open' && openSupported) return (r.entryType === 'ballot') ? 'ballot-open' : 'open';
@@ -1468,6 +1495,28 @@ function openSegmentsTxt(r) {
   return ' ' + segs.map(function (s) { return esc(EN ? (s.labelEn || s.labelZh || '') : (s.labelZh || '')) + timeSuffix(s.time, s.tz, s.tzEn, s.timeHkt); }).join(EN ? '; ' : '；');
 }
 function openTimeTxt(r) { var sg = openSegmentsTxt(r); if (sg) return sg; return timeSuffix(r.openTime, r.openTz, r.openTzEn, r.openTimeHkt); }
+function segStatusLine(r) {
+  // Wave A (critique fix, 2026-12-19): per-segment opening status for
+  // the card / detail page, computed from the same segment instants
+  // the phase engine uses — a segmented race must never carry a
+  // single "not yet open" while one of its segments is already
+  // enterable, nor hide which segments are still to come.
+  if (!r || entryWindow(r)) return '';
+  var segs = openSegmentsOf(r);
+  if (!segs) return '';
+  var od = entryOpenDateOf(r);
+  if (!od) return '';
+  var now = Date.now();
+  var parts = segs.map(function (s) {
+    var lbl = EN ? (s.labelEn || s.labelZh || '') : (s.labelZh || '');
+    var t = stageInstantMs(od, s.time, s.tz, s.tzEn, s.timeHkt);
+    if (t === null) return lbl;
+    if (now >= t) return lbl + (EN ? ' — now open' : ' — 已開報');
+    if (daysToDate(od) === 0 && s.timeHkt) return lbl + (EN ? ' — opens today ' + s.timeHkt + ' (Hong Kong time)' : ' — 今日 ' + s.timeHkt + '（香港時間）開報');
+    return lbl + (EN ? ' — opens ' + fmtMD(od) : ' — ' + fmtMD(od) + ' 開報');
+  });
+  return parts.join('・');
+}
 function ballotOpenTimeTxt(r) { return timeSuffix(r.ballotOpenTime, r.ballotOpenTz, r.ballotOpenTzEn, r.ballotOpenTimeHkt); }
 function ballotCloseTimeTxt(r) {
   var s = timeSuffix(r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt);
@@ -1812,6 +1861,7 @@ function cardSlim(r) {
     + '<h3><a href="/race/' + key + '">' + esc(dispName(r)) + '</a></h3>'
     + '<div class="badges">' + badges + '</div>'
     + ((partialNoteShown(r) && (r.partialNote || r.partialNoteEn)) ? '<div class="meta" style="margin-top:2px">' + esc(EN ? (r.partialNoteEn || r.partialNote) : r.partialNote) + '</div>' : '')
+    + (segStatusLine(r) ? '<div class="meta" style="margin-top:2px">' + esc(segStatusLine(r)) + '</div>' : '')
     + routeTagsHtml(r)
     + '<div class="s-facts">'
     + (fact0 ? '<span class="s-fact">' + esc(fact0) + '</span>' : '')
@@ -1959,10 +2009,90 @@ function suggestRace(q) {
   // prefix on a 16-letter query ("Standrd Chartered" -> a Taipei race
   // sharing only "stand") is a guess, not a suggestion. CJK queries
   // keep the lower bar: a 2+ character prefix on a 3+ character query.
-  if (!best) return null;
+  if (!best) return typoSuggest(q, n);
   if (bestContain) return best;
-  if (/[a-z]/.test(n)) return (bestPrefix >= 4 && bestPrefix >= n.length * 0.6) ? best : null;
-  return (n.length >= 3 && bestPrefix >= 2) ? best : null;
+  if (/[a-z]/.test(n)) return (bestPrefix >= 4 && bestPrefix >= n.length * 0.6) ? best : typoSuggest(q, n);
+  return (n.length >= 3 && bestPrefix >= 2) ? best : typoSuggest(q, n);
+}
+/* Wave B (19 Dec critique): one-edit typo suggestions. The prefix /
+   containment rules above miss the commonest misspellings — a single
+   dropped or swapped letter ("Tokio", "Kyto", "Londn", "台此馬拉松")
+   shares too short a prefix to clear the bar, so a typo'd search
+   dead-ended with no suggestion at all. This fallback scores the
+   query against REAL catalogue names only, by edit distance: every
+   significant Latin query word must sit within one edit (two for
+   long words) of a word in the race's English name or aliases, with
+   at least one genuine edit somewhere; a CJK query must sit within
+   one edit (two for long queries) of a race's Chinese name with
+   digits stripped. Anything looser stays unsuggested — a wrong
+   guess is worse than none. */
+function levDist(a, b, cap) {
+  if (Math.abs(a.length - b.length) > cap) return cap + 1;
+  var prev = [], cur = [], i, j, tmp;
+  for (j = 0; j <= b.length; j++) prev[j] = j;
+  for (i = 1; i <= a.length; i++) {
+    cur[0] = i;
+    var rowMin = cur[0];
+    for (j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      if (cur[j] < rowMin) rowMin = cur[j];
+    }
+    if (rowMin > cap) return cap + 1;
+    tmp = prev; prev = cur; cur = tmp;
+  }
+  return prev[b.length];
+}
+function typoSuggest(q, n) {
+  var conceptLat = { marathon: 1, half: 1, ultra: 1, trail: 1, triathlon: 1 };
+  var sigWords = foldAcc(String(q || '').toLowerCase()).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3 && !conceptLat[w]; });
+  if (sigWords.length) {
+    var bestLat = null, bestLatScore = null;
+    RACES.forEach(function (r) {
+      var candWords = [];
+      [r.nameEn].concat(r.aliases || []).forEach(function (t) {
+        foldAcc(String(t || '').toLowerCase()).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length >= 3) candWords.push(w); });
+      });
+      if (!candWords.length) return;
+      var total = 0, edited = false;
+      for (var i = 0; i < sigWords.length; i++) {
+        var w = sigWords[i], cap = w.length >= 7 ? 2 : 1, dmin = Infinity;
+        for (var j = 0; j < candWords.length; j++) { var d = levDist(w, candWords[j], cap); if (d < dmin) dmin = d; }
+        if (dmin > cap) { total = Infinity; break; }
+        total += dmin; if (dmin > 0) edited = true;
+      }
+      if (!edited || total > sigWords.length) return;
+      // Tie-break: a typo of the race's LEAD name word beats the same
+      // word buried later in another name ("Amsterdm" is Amsterdam
+      // Marathon, not Challenge Almere-Amsterdam); then the shorter
+      // name wins.
+      var firstWord = foldAcc(String(r.nameEn || '').toLowerCase()).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; })[0] || '';
+      var leadHit = firstWord && sigWords.some(function (w) { return levDist(w, firstWord, w.length >= 7 ? 2 : 1) <= (w.length >= 7 ? 2 : 1); }) ? 0 : 1;
+      var score = [total, leadHit, String(r.nameEn || '').length];
+      if (!bestLatScore || score[0] < bestLatScore[0] || (score[0] === bestLatScore[0] && (score[1] < bestLatScore[1] || (score[1] === bestLatScore[1] && score[2] < bestLatScore[2])))) {
+        bestLatScore = score; bestLat = { name: r.nameEn || r.nameZh, q: r.nameEn || r.nameZh, key: r.sourceKey };
+      }
+    });
+    if (bestLat) return bestLat;
+  }
+  if (/[^\x00-\x7F]/.test(n)) {
+    var nq = n.replace(/[0-9]/g, '');
+    if (nq.length >= 4) {
+      var capC = nq.length >= 7 ? 2 : 1, bestC = null, bestCScore = Infinity;
+      RACES.forEach(function (r) {
+        var cands = [];
+        if (r.nameZh) cands.push(r.nameZh);
+        (r.aliases || []).forEach(function (al) { if (al && /[^\x00-\x7F]/.test(al)) cands.push(al); });
+        cands.forEach(function (t) {
+          var tn = normQ(t).replace(/[0-9]/g, '');
+          if (tn.length < 4) return;
+          var d = levDist(nq, tn, capC);
+          if (d >= 1 && d <= capC && d < bestCScore) { bestCScore = d; bestC = { name: r.nameZh || r.nameEn, q: r.nameZh || r.nameEn, key: r.sourceKey }; }
+        });
+      });
+      if (bestC) return bestC;
+    }
+  }
+  return null;
 }
 function syncUrl() {
   if (!document.getElementById('grid')) return;
@@ -2004,6 +2134,51 @@ function statusFilterMatch(r, st) {
   if (st === 'closed') return p === 'closed';
   if (st === 'tbc') return p === 'upcoming' || p === 'unannounced' || p === 'unchecked';
   return true;
+}
+/* Wave B (19 Dec critique): result counts on the main filter chips.
+   One counting rule, faceted: a chip's count is the number of races
+   matching every OTHER active filter (search text and the
+   hide-finished toggle included, via matchRace) plus that chip's own
+   value — i.e. exactly the list its tap produces when it is the only
+   change. The three status counts therefore always sum to the same
+   total the 顯示 X / Y line reports, and no two numbers on the page
+   can disagree. */
+function filterFacetCounts() {
+  var out = { status: {}, dist: {}, sport: {} };
+  function countWith(mutate, extra) {
+    var f2 = cloneF(F); mutate(f2);
+    var n = 0;
+    for (var i = 0; i < RACES.length; i++) if (matchRace(RACES[i], f2) && (!extra || extra(RACES[i]))) n++;
+    return n;
+  }
+  ['', 'open', 'tbc', 'closed'].forEach(function (st) { out.status[st] = countWith(function (f) { f.status = st; }); });
+  ['full', 'half', '10k', 'short', 'ultra'].forEach(function (dk) {
+    out.dist[dk] = countWith(function (f) { f.dist = {}; }, function (r) { return (r._dist || []).indexOf(dk) >= 0; });
+  });
+  var sports = { '': 1 };
+  RACES.forEach(function (r) { if (r.sport) sports[r.sport] = 1; });
+  Object.keys(sports).forEach(function (sp) { out.sport[sp] = countWith(function (f) { f.sport = sp; }); });
+  return out;
+}
+function paintChipCount(chip, n) {
+  if (!chip || n === undefined) return;
+  var sp = null;
+  var kids = chip.childNodes || [];
+  for (var i = 0; i < kids.length; i++) if (kids[i].className === 'fcn') { sp = kids[i]; break; }
+  if (!sp) { sp = document.createElement('span'); sp.className = 'fcn'; chip.appendChild(sp); }
+  sp.textContent = ' (' + n + ')';
+}
+function updateFilterCounts() {
+  try {
+    if (!document.getElementById('toolbar')) return;
+    var fc = filterFacetCounts();
+    var scs = document.querySelectorAll('#chips-status .chip');
+    for (var i = 0; i < scs.length; i++) paintChipCount(scs[i], fc.status[scs[i].getAttribute('data-status') || '']);
+    var dcs = document.querySelectorAll('#chips-dist .chip');
+    for (var j = 0; j < dcs.length; j++) paintChipCount(dcs[j], fc.dist[dcs[j].getAttribute('data-dist')]);
+    var pcs = document.querySelectorAll('#chips .chip');
+    for (var k = 0; k < pcs.length; k++) paintChipCount(pcs[k], fc.sport[pcs[k].getAttribute('data-sport') || '']);
+  } catch (e) {}
 }
 function matchRace(r, f) {
   if (f.sport && r.sport !== f.sport) return false;
@@ -2314,6 +2489,7 @@ function render(reset, appendMore) {
   document.getElementById('tb-count').textContent = '顯示 ' + list.length + ' / ' + universeN + ' 場'
     + ((F.hidePast && finN) ? (EN ? ' (full catalogue ' + RACES.length + ' · ' + finN + ' finished hidden)' : '（全目錄 ' + RACES.length + ' 場・已完賽 ' + finN + ' 場已隱藏）') : '');
   document.getElementById('tb-clear').style.display = filtersActive() ? 'block' : 'none';
+  updateFilterCounts();
   updateBadge();
   document.getElementById('more-btn').style.display = shown < list.length ? '' : 'none';
   bindCardButtons();

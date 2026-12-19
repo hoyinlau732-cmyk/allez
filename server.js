@@ -349,6 +349,28 @@ function openingInstantMs(r) {
   if (r.entryOpenDate) return stageInstantMs(r.entryOpenDate, r.openTime, r.openTz, r.openTzEn, r.openTimeHkt);
   return null;
 }
+function firstSegmentInstantMs(r) {
+  // Wave A (critique fix, 2026-12-19): a segmented opening (Amsterdam:
+  // half 10:00 / marathon 12:00 / 7.5K 14:00 CET) makes the race
+  // enterable from the FIRST segment's instant. The phase engine used
+  // to gate on the headline entry-open stage alone, so the API, the
+  // cards and the detail page disagreed for hours on opening day.
+  // Structured segment stages first; the flat openSegments list (on
+  // the entry-open date) is the fallback. Null when the race has no
+  // segments or none of them carries a resolvable instant.
+  let best = null;
+  const consider = t => { if (t !== null && (best === null || t < best)) best = t; };
+  if (r && Array.isArray(r.stages)) {
+    for (const s of r.stages) {
+      if (s && s.kind === 'entry-open-segment') consider(stageInstantMs(s.date, s.time, s.tzLabelZh, s.tzLabelEn, s.timeHkt));
+    }
+  }
+  if (best === null && r && Array.isArray(r.openSegments) && r.openSegments.length) {
+    const od = entryOpenDateSrv(r);
+    if (od) for (const s of r.openSegments) consider(stageInstantMs(od, s.time, s.tz, s.tzEn, s.timeHkt));
+  }
+  return best;
+}
 function feeClaimsUnpublished(f) {
   var s = String(f || '');
   if (!s) return false;
@@ -420,6 +442,14 @@ function entryPhaseSrv(r) {
   else if (effDl && effDl < hkToday()) return 'closed';
   const od = entryOpenDateSrv(r);
   if (od && od > hkToday()) return 'upcoming';
+  // Wave A: segmented openings flip at the first segment's instant,
+  // not the headline entry-open stage — one story across API, cards
+  // and detail page (see firstSegmentInstantMs).
+  const segMs = firstSegmentInstantMs(r);
+  if (segMs !== null) {
+    if (Date.now() < segMs) return 'upcoming';
+    return r.entryType === 'ballot' ? 'ballot-open' : 'open';
+  }
   const openMs = openingInstantMs(r);
   if (openMs !== null && od && od === hkToday() && Date.now() < openMs) return 'upcoming';
   const openSupported = !!(r.entryDeadline || r.ballotCloseDate || r.ballotOpenDate || r.lastVerified || r.verifiedAt);
@@ -2208,15 +2238,19 @@ function packageSection(r, lang) {
 const SITE_BASE = 'https://allez.hk';
 function sitemapXml() {
   const base = SITE_BASE;
-  // Wave 14: private pages (/account, /my) never go to search engines,
-  // and a race whose detail page carries noindex (below the 5/5
-  // completeness gate) stays out of the sitemap too — the two lists
-  // must agree, or the noindex is a claim the sitemap contradicts.
-  // <lastmod> rides on the race's own verified date where one exists.
+  // Wave 14: private pages (/account, /my) never go to search engines.
+  // Wave A (critique fix, 2026-12-19): EVERY public race page is
+  // listed — the wave-14 completeness filter left most of the public
+  // catalogue out of the sitemap (106 URLs against 291 public race
+  // pages), so search engines never saw pages the site itself links
+  // everywhere. The 5/5 completeness gate still governs 精選, home
+  // featuring and match recommendations; listing a page here makes no
+  // claim about its completeness. <lastmod> rides on the race's own
+  // verified date where one exists.
   const routes = ['/', '/races', '/calendar', '/packages', '/running-class', '/beginner', '/match', '/deadlines', '/rankings', '/partners', '/trust', '/about', '/privacy', '/terms', '/schkm', '/hakone', '/taipei', '/column'];
   const escX = u => u.replace(/&/g, '&amp;');
   const routeUrls = routes.map(p => '  <url><loc>' + escX(base + p) + '</loc></url>');
-  const raceUrls = PUBLIC_RACES.filter(r => isCompleteSrv(r)).map(r => {
+  const raceUrls = PUBLIC_RACES.map(r => {
     const v = String(r.lastVerified || r.verifiedAt || '').slice(0, 10);
     const lm = /^\d{4}-\d{2}-\d{2}$/.test(v) ? '<lastmod>' + v + '</lastmod>' : '';
     return '  <url><loc>' + escX(base + '/race/' + encodeURIComponent(r.sourceKey)) + '</loc>' + lm + '</url>';
@@ -2729,9 +2763,13 @@ function fxEstimate(r) {
   grab(/JP¥[ ]?([0-9,]+)/g, 'JPY'); grab(/(?:^|[^A-Za-z])JPY[ ]?([0-9,]+)/g, 'JPY');
   if (r.region === 'japan') grab(/(?:^|[^A-Za-z0-9])¥[ ]?([0-9,]+)/g, 'JPY');
   grab(/(?:^|[^A-Za-z])KRW[ ]?([0-9,]+)/g, 'KRW');
-  grab(/£[ ]?([0-9,]+)/g, 'GBP'); grab(/(?:^|[^A-Za-z])GBP[ ]?([0-9,]+)/g, 'GBP');
-  grab(/A[$][ ]?([0-9,]+)/g, 'AUD'); grab(/(?:^|[^A-Za-z])AUD[ ]?([0-9,]+)/g, 'AUD');
-  grab(/NZ[$][ ]?([0-9,]+)/g, 'NZD');
+  // Wave B (19 Dec critique): £ / A$ / NZ$ grabs carry the decimal
+  // group, exactly as the client feeHkd — without it £79.99 truncated
+  // to £79 here (HK$799) while the card derived HK$809, so the match
+  // layer and the card quoted different fees for the same race.
+  grab(/£[ ]?([0-9,]+(?:[.,][0-9]+)?)/g, 'GBP'); grab(/(?:^|[^A-Za-z])GBP[ ]?([0-9,]+)/g, 'GBP');
+  grab(/A[$][ ]?([0-9,]+(?:[.][0-9]+)?)/g, 'AUD'); grab(/(?:^|[^A-Za-z])AUD[ ]?([0-9,]+)/g, 'AUD');
+  grab(/NZ[$][ ]?([0-9,]+(?:[.][0-9]+)?)/g, 'NZD');
   grab(/(?:^|[^A-Za-z])S[$][ ]?([0-9,]+)/g, 'SGD'); grab(/(?:^|[^A-Za-z])SGD[ ]?([0-9,]+)/g, 'SGD');
   grab(/(?:^|[^A-Za-z])RM[ ]?([0-9,]+)/g, 'MYR'); grab(/(?:^|[^A-Za-z])THB[ ]?([0-9,]+)/g, 'THB'); grab(/฿[ ]?([0-9,]+)/g, 'THB');
   grab(/(?:^|[^A-Za-z])CNY[ ]?([0-9,]+)/g, 'CNY'); grab(/(?:^|[^A-Za-z])RMB[ ]?([0-9,]+)/g, 'CNY');
