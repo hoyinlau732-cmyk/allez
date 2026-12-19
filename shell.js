@@ -982,7 +982,9 @@ function isCurated(r) {
   // The featured default leads with races a visitor can still act on:
   // an entry-closed race (e.g. SCHKM after its ballot) never headlines
   // the picks — it stays one tap away in 全部賽事 with its real status.
-  if (entryPhase(r) === 'closed' || raceFinished(r)) return false;
+  // Review bridge R9 (2026-12-20): the same applies to not-yet-open
+  // races — the published criteria promise 仍可報名.
+  if (entryPhase(r) === 'closed' || entryPhase(r) === 'upcoming' || raceFinished(r)) return false;
   return true;
 }
 /* Wave 20 (Lau, 18 Dec): a race with a live package may join the
@@ -997,6 +999,10 @@ function isPkgFeatured(r) {
   if (!hasLivePackage(r) || !isComplete(r)) return false;
   if (!r.startDate || raceFinished(r)) return false;
   if (entryPhase(r) === 'closed') return false;
+  // Review bridge R9 (2026-12-20): the published 精選 criteria say
+  // 「仍可報名」 — a race whose entry has not opened yet (Daegu round
+  // 3) is not enterable today and must not sit in the picks.
+  if (entryPhase(r) === 'upcoming') return false;
   return true;
 }
 function isFeatured(r) { return isCurated(r) || isPkgFeatured(r); }
@@ -3430,9 +3436,15 @@ function bindCardButtons() {
   for (var w2 = 0; w2 < wb.length; w2++) wb[w2].onclick = function () {
     var k3 = this.getAttribute('data-want');
     var cur = listState(k3);
-    if (cur && cur.st === 'want') setListState(k3, null);
+    // Review bridge R10 (2026-12-20): 已報名 is the stronger state —
+    // tapping 想報名 on an entered race used to silently replace
+    // 'entered' with 'want', wiping the saved status in one click.
+    if (cur && cur.st === 'entered') { /* keep entered */ }
+    else if (cur && cur.st === 'want') setListState(k3, null);
     else { setListState(k3, 'want'); track('list_add', k3); }
+    var okW = esheetOpenKey();
     renderMine(); render(false); renderHubPreview(); renderHubPkg(); renderHubBeginner(); renderRaceDetail();
+    if (okW) esheetOpen(okW);
   };
   var eb = document.querySelectorAll('[data-entered]');
   for (var e2 = 0; e2 < eb.length; e2++) eb[e2].onclick = function () {
@@ -3440,7 +3452,12 @@ function bindCardButtons() {
     var cur2 = listState(k4);
     if (cur2 && cur2.st === 'entered') setListState(k4, null);
     else { setListState(k4, 'entered'); track('entered_mark', k4); }
+    // Review bridge R10 (2026-12-20): the full re-render used to wipe
+    // the open entry sheet, so the ✓ 已報名 feedback vanished the
+    // instant it was tapped. Re-open the sheet so the state shows.
+    var okE = esheetOpenKey();
     renderMine(); render(false); renderHubPreview(); renderHubPkg(); renderHubBeginner(); renderRaceDetail();
+    if (okE) esheetOpen(okE);
   };
   var shb = document.querySelectorAll('[data-share]');
   for (var h2 = 0; h2 < shb.length; h2++) shb[h2].onclick = function () { shareRace(this.getAttribute('data-share')); };

@@ -76,6 +76,44 @@ function dateTxt(r, en) {
   return t;
 }
 
+function pad2(n) { return String(n).padStart(2, '0'); }
+// Review bridge R9 (2026-12-20): a package can be listed while the
+// race's own entry has not opened yet (Daegu: the next entry window
+// is in the future). The card must say so, with the window, instead
+// of presenting the race exactly like an open one.
+function notOpenHtml(r, en) {
+  const stages = Array.isArray(r.stages) ? r.stages : [];
+  for (let i = 0; i < stages.length; i++) {
+    const s = stages[i];
+    if (s && s.kind === 'entry-window' && s.openInstant && s.closeInstant) {
+      const o = new Date(s.openInstant), c = new Date(s.closeInstant);
+      if (!isNaN(o) && !isNaN(c) && Date.now() < o.getTime()) {
+        const off = (s.openInstant.match(/([+-]\d{2}):(\d{2})$/) || []);
+        const offMin = off.length ? (Number(off[1]) * 60 + Math.sign(Number(off[1])) * Number(off[2])) : 0;
+        const loc = new Date(o.getTime() + offMin * 60000);
+        const locC = new Date(c.getTime() + offMin * 60000);
+        const hk = new Date(o.getTime() + 8 * 3600000);
+        const hkC = new Date(c.getTime() + 8 * 3600000);
+        const lbl = en ? (s.labelEn || s.labelZh || '') : (s.labelZh || '');
+        const tz = en ? (s.tzLabelEn || '') : (s.tzLabelZh || '');
+        const win = (en ? 'Next window: ' : '下一輪：') + (lbl ? lbl + ' ' : '')
+          + (en ? (loc.getUTCMonth() + 1) + '/' + loc.getUTCDate() : (loc.getUTCMonth() + 1) + '月' + loc.getUTCDate() + '日')
+          + ' ' + pad2(loc.getUTCHours()) + ':' + pad2(loc.getUTCMinutes()) + '–' + pad2(locC.getUTCHours()) + ':' + pad2(locC.getUTCMinutes())
+          + (tz ? ' ' + tz : '')
+          + (en ? ' (Hong Kong ' : '（香港 ') + pad2(hk.getUTCHours()) + ':' + pad2(hk.getUTCMinutes()) + '–' + pad2(hkC.getUTCHours()) + ':' + pad2(hkC.getUTCMinutes()) + (en ? ')' : '）');
+        return '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="badge b-tbc">' + (en ? 'Entry not yet open' : '尚未開報') + '</span><span style="font-size:13px;color:var(--dim)">' + esc(win) + '</span></div>';
+      }
+    }
+  }
+  if (r.entryOpenDate && r.entryStatus !== 'open') {
+    const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+    if (r.entryOpenDate > today) {
+      return '<div style="margin-top:8px"><span class="badge b-tbc">' + (en ? 'Entry not yet open' : '尚未開報') + '</span></div>';
+    }
+  }
+  return '';
+}
+
 function card(r, en) {
   const tp = r.travelPackage;
   const name = en ? (r.nameEn || r.nameZh || '') : (r.nameZh || r.nameEn || '');
@@ -86,6 +124,7 @@ function card(r, en) {
   return '<div class="panel" id="pkg-' + esc(r.sourceKey) + '" style="margin:0;scroll-margin-top:90px">'
     + '<div style="font-weight:900;font-size:16.5px">' + esc(name) + '</div>'
     + (meta ? '<div style="color:var(--dim);font-size:13px;margin-top:3px">' + meta + '</div>' : '')
+    + notOpenHtml(r, en)
     + (dist ? '<div style="font-size:13.5px;margin-top:8px">' + (en ? 'Distances: ' : '距離：') + esc(dist) + '</div>' : '')
     + (contents ? '<div style="font-size:13.5px;margin-top:2px">' + (en ? 'Package: ' : '套票：') + esc(contents) + '</div>' : '')
     + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">'

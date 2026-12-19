@@ -2366,9 +2366,17 @@ function packageSection(r, lang) {
       + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="badge b-closed">' + (en ? 'Package sold out' : '套票已售罄') + '</span>' + sbtn + trainingBtn(en) + '</div>' + partnerNote(en) + '</div></section>';
   }
   const btn = '<a class="btn btn-red" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — ' + provider + ' ↗' : '報名套票 — ' + provider + ' ↗') + '</a>';
+  // Review bridge R9 (2026-12-20): when the race's own entry has not
+  // opened yet (e.g. Daegu's next window is still to come), the
+  // package banner must say so — the package being listed is not the
+  // race being enterable today.
+  const notOpen = entryPhaseSrv(r) === 'upcoming'
+    ? '<span class="badge b-tbc">' + (en ? 'Race entry not yet open' : '賽事尚未開報') + '</span>'
+      + (entryWindowSrv(r) ? '<span style="font-size:13px">' + svgEsc(entryWindowTextSrv(r, en)) + '</span>' : '')
+    : '';
   return '<section class="sec" id="sec-package"><div class="sec-head"><h2>' + (en ? 'Race travel package' : '海外賽事套票') + '</h2><span class="line"></span></div>'
     + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. See Holication for prices.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。價錢以 Holication 為準。') + '</p>'
-    + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap">' + btn + trainingBtn(en) + '</div>' + partnerNote(en) + '</div></section>';
+    + '<div class="panel">' + (notOpen ? '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">' + notOpen + '</div>' : '') + '<div style="display:flex;gap:10px;flex-wrap:wrap">' + btn + trainingBtn(en) + '</div>' + partnerNote(en) + '</div></section>';
 }
 // Canonical public base for every generated absolute URL (sitemap, OG
 // tags, robots). The Render hostname stays reachable, but generated
@@ -3452,6 +3460,12 @@ function budgetNumOf(s) {
     /\$\s*(\d+(?:\.\d+)?)/,
   ];
   for (const re of markerRes) { const m = t.match(re); if (m) return Number(m[1]); }
+  // Review bridge R7 (2026-12-20): a budget typed as a bare number
+  // ("10") carries no marker, and the >=30 floor below silently
+  // dropped it, so the budget gate never ran and over-budget races
+  // were recommended. A field that is ONLY a number is a budget.
+  const bare = t.trim().replace(/,/g, '');
+  if (/^\d+(?:\.\d+)?$/.test(bare)) return Number(bare);
   const rest = (t.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => n >= 30 && n <= 100000);
   return rest.length ? Math.max(...rest) : null;
 }
@@ -3668,8 +3682,20 @@ function matchVerdict(r, opts) {
   if (opts.gender === 'male' && /(女子|女性|women|ladies)/.test(nameHay)) reasons.push('賽事只設女子組別');
   if (opts.age) {
     const txt = ((r.eventsNote || '') + ' ' + (r.qualifyNote || '') + ' ' + ((r.deep && r.deep.qualify) || ''));
-    const mm = txt.match(/年滿\s*(\d{1,2})\s*歲/) || txt.match(/(\d{1,2})\s*歲或以上/);
-    if (mm && opts.age < Number(mm[1])) reasons.push('年齡下限為 ' + mm[1] + ' 歲，訪客年齡未達');
+    // Review bridge R7 (2026-12-20): the gate used to recognise only
+    // 年滿X歲 / X歲或以上, so races stating their minimum as X歲以上,
+    // 滿X歲 or an age range (12-75歲) were never age-gated at all.
+    // Collect every explicit minimum-age phrasing; the race's
+    // effective minimum is the LOWEST (its most open category).
+    // Age-group bands (18至39歲…) are qualifying standards, not
+    // minimum ages, and 未滿 (an upper bound) never counts.
+    let minAge = null;
+    const take = (n) => { if (n >= 3 && n <= 99 && (minAge === null || n < minAge)) minAge = n; };
+    for (const m of txt.matchAll(/年滿\s*(\d{1,2})\s*歲|(?<!未)滿\s*(\d{1,2})\s*歲|(\d{1,2})\s*歲或以上|(\d{1,2})\s*歲以上/g)) {
+      take(Number(m[1] || m[2] || m[3] || m[4]));
+    }
+    for (const m of txt.matchAll(/(\d{1,2})\s*[-–]\s*(\d{1,2})\s*歲/g)) take(Number(m[1]));
+    if (minAge !== null && opts.age < minAge) reasons.push('年齡下限為 ' + minAge + ' 歲，訪客年齡未達');
   }
   if (!opts.level) {
     const q = String(r.qualifyNote || '') + ' ' + String((r.deep && r.deep.qualify) || '');

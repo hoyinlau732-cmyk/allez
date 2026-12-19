@@ -7646,7 +7646,7 @@
       ],
       "entryType": "mixed",
       "qualifyNote": "精英組（Elite Field）設成績門檻，須於 2027 年 2 月 14 日前三年內取得：男子全馬 2:29／半馬 1:09、女子全馬 2:55／半馬 1:18；申請至 2026 年 12 月 31 日。一般組別不設成績要求。",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-20",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
@@ -7712,8 +7712,8 @@
       "startTime": "07:00",
       "startTimeEn": "07:00",
       "deadlineTime": "15:00",
-      "deadlineTz": "當地時間",
-      "deadlineTzEn": "local time",
+      "deadlineTz": "美國中部時間",
+      "deadlineTzEn": "Central Time",
       "nameJa": "オースティンマラソン",
       "organiserJa": "ハイファイブ・イベンツ",
       "feeNoteJa": "発売初週（2026年5月12〜19日）の価格：フルマラソン US$139、ハーフマラソン US$119、5K US$59。その後値上がりします。現行料金区分は公式サイト参照",
@@ -7735,7 +7735,8 @@
           "noteZh": "須於 2027 年 2 月 14 日前三年內取得達標成績（男子：全馬 2:29／半馬 1:09；女子：全馬 2:55／半馬 1:18），申請至 2026 年 12 月 31 日。",
           "noteEn": "Requires a qualifying result within three years before 14 February 2027 (men: marathon 2:29 / half 1:09; women: marathon 2:55 / half 1:18); applications close 31 December 2026."
         }
-      ]
+      ],
+      "deadlineTimeHkt": "05:00"
     },
     {
       "sourceKey": "hyrox-vienna-2027",
@@ -11271,7 +11272,7 @@
       "organiser": "名古屋女子馬拉松大會",
       "eventsNote": "女子全程馬拉松 42.195 公里；只限女性，比賽日年滿 19 歲；總名額 22,000",
       "entryMethod": "日本國內居住跑手經Go Sports Web報名，一般組別超額時抽籤；海外居住跑手經JTB以先到先得方式報名，分早鳥及常規兩階段，毋須抽籤，2027年賽事的海外報名於2026年12月25日截止。",
-      "feeNote": "海外 ¥25,000／一般（抽籤）¥19,000（抽籤已於 9 月 24 日截止）",
+      "feeNote": "海外早鳥 ¥24,000（8 月 11 日至 24 日）／海外常規 ¥25,000／精英 ¥19,000（12 月 1 日至 2027 年 2 月 1 日）／一般（抽籤）¥19,000（抽籤已於 9 月 24 日截止）",
       "entryDeadline": "2026-12-25",
       "entryOpenDate": "2026-08-11",
       "ballotOpenDate": "2026-09-17",
@@ -11305,9 +11306,9 @@
       "tbcKind": null,
       "entryType": "mixed",
       "qualifyNote": "精英組別須為2026年度日本陸連註冊選手，並於2025年3月1日或之後在認證賽事跑出指定成績，例如全馬3小時00分00秒以內或半馬1小時20分00秒以內。",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-20",
       "keyRace": true,
-      "feeNoteEn": "Overseas ¥25,000 / General (ballot) ¥19,000 (ballot closed on 24 Sep)",
+      "feeNoteEn": "Overseas early ¥24,000 (11–24 Aug) / Overseas regular ¥25,000 / Elite ¥19,000 (1 Dec 2026 – 1 Feb 2027) / General (ballot) ¥19,000 (ballot closed on 24 Sep)",
       "guideStepsEn": [
         "Go to the Nagoya Women's Marathon official site and choose Overseas Entry under \"Entry\" (for overseas residents / English entry).",
         "The overseas category is first come, first served: complete your details, choose your category and pay online, JPY 25,000 (plus an administration fee).",
@@ -11349,9 +11350,27 @@
         "status": "published",
         "items": [
           {
+            "kind": "early-bird",
+            "labelZh": "海外早鳥",
+            "amount": 24000,
+            "currency": "JPY",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
             "kind": "entry",
-            "labelZh": "海外",
+            "labelZh": "海外常規",
             "amount": 25000,
+            "currency": "JPY",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "精英",
+            "amount": 19000,
             "currency": "JPY",
             "unit": null,
             "fxSrv": true,
@@ -11403,6 +11422,18 @@
           "timeHkt": "22:59"
         },
         {
+          "kind": "route-open",
+          "routeType": "qualifying",
+          "date": "2026-12-01",
+          "time": "12:00",
+          "tzLabelZh": "日本時間",
+          "tzLabelEn": "Japan time",
+          "ianaZone": "Asia/Tokyo",
+          "timeHkt": "11:00",
+          "labelZh": "精英組別",
+          "labelEn": "Elite entry"
+        },
+        {
           "kind": "entry-close",
           "date": "2026-12-25",
           "time": "23:59",
@@ -11410,6 +11441,18 @@
           "tzLabelEn": "Japan time",
           "ianaZone": "Asia/Tokyo",
           "timeHkt": "22:59"
+        },
+        {
+          "kind": "route-close",
+          "routeType": "qualifying",
+          "date": "2027-02-01",
+          "time": "23:59",
+          "tzLabelZh": "日本時間",
+          "tzLabelEn": "Japan time",
+          "ianaZone": "Asia/Tokyo",
+          "timeHkt": "22:59",
+          "labelZh": "精英組別",
+          "labelEn": "Elite entry"
         },
         {
           "kind": "race",
@@ -17274,7 +17317,7 @@
       "startTime": "12:00（100M，4 月 23 日）・16:00（25K，4 月 23 日）・05:00（100K，4 月 24 日）・09:00（50K，4 月 24 日）",
       "startTimeEn": "12:00 (100M, 23 Apr) · 16:00 (25K, 23 Apr) · 05:00 (100K, 24 Apr) · 09:00 (50K, 24 Apr)",
       "qualifyNote": "報名不設 UTMB Index 要求；100M／100K／50K 須年滿 18 歲，25K 須年滿 16 歲。網上報名 2027 年 4 月 18 日 23:59（太平洋時間）截止，不設候補名單及比賽日即場報名。",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-20",
       "nameJa": "キャニオンズ・エンデュランスラン by UTMB",
       "organiserJa": "UTMBワールドシリーズ",
       "venueJa": "アメリカ・カリフォルニア州オーバーン",
@@ -17335,7 +17378,10 @@
           "currency": "USD",
           "kind": "entry"
         }
-      }
+      },
+      "deadlineTz": "太平洋時間",
+      "deadlineTzEn": "Pacific Time",
+      "deadlineTimeHkt": "14:59"
     },
     {
       "sourceKey": "mt-fuji-100-2027",
@@ -33437,7 +33483,7 @@
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-20",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -33449,18 +33495,18 @@
           "kind": "entry-open",
           "date": "2026-11-24",
           "time": "11:00",
-          "tzLabelZh": null,
-          "tzLabelEn": null,
-          "ianaZone": null,
+          "tzLabelZh": "紐西蘭時間",
+          "tzLabelEn": "New Zealand time",
+          "ianaZone": "Pacific/Auckland",
           "timeHkt": "06:00"
         },
         {
           "kind": "entry-close",
           "date": "2027-11-12",
           "time": "19:00",
-          "tzLabelZh": null,
-          "tzLabelEn": null,
-          "ianaZone": null,
+          "tzLabelZh": "紐西蘭時間",
+          "tzLabelEn": "New Zealand time",
+          "ianaZone": "Pacific/Auckland",
           "timeHkt": "14:00"
         },
         {
