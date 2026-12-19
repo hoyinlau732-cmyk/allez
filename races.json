@@ -11712,6 +11712,132 @@
           "kind": "entry"
         }
       },
+      "preracePack": {
+       "edition": "2027",
+       "checkedAt": "2026-12-19",
+       "sections": [
+        {
+         "title": "領取選手包",
+         "rows": [
+          [
+           "地點",
+           "無錫太湖國際博覽中心"
+          ],
+          [
+           "日期",
+           "2027 年 3 月 11 日（四）10:00–19:00；3 月 12 日（五）10:00–20:00；3 月 13 日（六）09:00–21:00"
+          ],
+          [
+           "預約",
+           "報到採預約制，每小時一個時段、每時段 2,000 人；2027 年 3 月 5 日起經官方小程序／APP 預約"
+          ],
+          [
+           "要帶什麼",
+           "本人有效證件正本，並須通過人臉識別核驗；香港跑手須帶港澳居民來往內地通行證（回鄉證）或居住證正本"
+          ],
+          [
+           "代領",
+           "不設代領，參賽者必須親身報到"
+          ],
+          [
+           "注意",
+           "比賽日不設報到及領取物資，請按預約時段提早到場"
+          ]
+         ]
+        },
+        {
+         "title": "比賽日安排",
+         "rows": [
+          [
+           "集合／起點",
+           "太湖大道隱秀路路口（全馬及半馬同一起點）；按已核實成績分區檢錄"
+          ],
+          [
+           "起跑",
+           "分三槍出發：07:00、07:20、07:40；精英選手以槍聲時間計算成績"
+          ],
+          [
+           "終點",
+           "全馬：無錫太湖國際博覽中心；半馬：江南大學體育中心（起點與終點不同）"
+          ],
+          [
+           "寄物",
+           "於起點按號碼分區寄存，只接受大會官方寄存袋；每槍出發前 15 分鐘截止寄存；取回時限：半馬 11:25 前、全馬 14:25 前"
+          ],
+          [
+           "關門時間",
+           "起點於每槍出發後 15 分鐘關閉（07:15／07:35／07:55）；全馬終點關門時間按槍次為 13:00／13:20／13:40"
+          ],
+          [
+           "交通",
+           "比賽日交通指引官方尚未公布（官方參賽手冊未上載），待公布後補上"
+          ]
+         ]
+        }
+       ],
+       "sectionsEn": [
+        {
+         "title": "Race pack collection",
+         "rows": [
+          [
+           "Venue",
+           "Wuxi Taihu International Expo Center"
+          ],
+          [
+           "Dates",
+           "11 March 2027 (Thu) 10:00–19:00; 12 March (Fri) 10:00–20:00; 13 March (Sat) 09:00–21:00"
+          ],
+          [
+           "Booking",
+           "Check-in is by appointment only — one slot per hour, 2,000 runners per slot; booking opens on 5 March 2027 via the official mini-programme / app"
+          ],
+          [
+           "Bring",
+           "Your original identity document, and a face-recognition check is carried out at check-in. Hong Kong runners must bring the original Mainland Travel Permit for Hong Kong and Macao Residents (Home Return Permit) or residence permit"
+          ],
+          [
+           "Proxy",
+           "No proxy collection — runners must check in in person"
+          ],
+          [
+           "Note",
+           "No check-in or pack collection on race day; arrive at your booked time slot"
+          ]
+         ]
+        },
+        {
+         "title": "Race day",
+         "rows": [
+          [
+           "Assembly / start",
+           "Taihu Avenue at Yinxiu Road (same start for the marathon and half marathon); corrals are assigned by verified personal best"
+          ],
+          [
+           "Start times",
+           "Three waves: 07:00, 07:20 and 07:40; elite results are based on gun time"
+          ],
+          [
+           "Finish",
+           "Marathon — Wuxi Taihu International Expo Center; half marathon — Jiangnan University Sports Center (start and finish are in different places)"
+          ],
+          [
+           "Bag drop",
+           "Drop at the start by number block, official race bag only; drop closes 15 minutes before each wave. Collection deadlines: half marathon 11:25, marathon 14:25"
+          ],
+          [
+           "Cut-offs",
+           "The start closes 15 minutes after each wave (07:15 / 07:35 / 07:55); marathon finish cut-off by wave: 13:00 / 13:20 / 13:40"
+          ],
+          [
+           "Transport",
+           "Official race-day transport guidance has not been published yet (the official handbook is not yet posted); this row will be updated once it is"
+          ]
+         ]
+        }
+       ],
+       "sourcesLine": "資料來源：無錫馬拉松官方網站 2027 年競賽規程、報到須知、報名須知及比賽路線頁，2026 年 12 月 19 日核實。",
+       "sourcesLineEn": "Source: official Wuxi Marathon website — 2027 race regulations, check-in notice, entry notice and course page — checked 19 December 2026."
+      },
       "stages": [
         {
           "kind": "ballot-open",
