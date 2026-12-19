@@ -2074,14 +2074,14 @@ function typoSuggest(q, n) {
     });
     if (bestLat) return bestLat;
   }
-  if (/[^\x00-\x7F]/.test(n)) {
+  if (/[^\\x00-\\x7F]/.test(n)) {
     var nq = n.replace(/[0-9]/g, '');
     if (nq.length >= 4) {
       var capC = nq.length >= 7 ? 2 : 1, bestC = null, bestCScore = Infinity;
       RACES.forEach(function (r) {
         var cands = [];
         if (r.nameZh) cands.push(r.nameZh);
-        (r.aliases || []).forEach(function (al) { if (al && /[^\x00-\x7F]/.test(al)) cands.push(al); });
+        (r.aliases || []).forEach(function (al) { if (al && /[^\\x00-\\x7F]/.test(al)) cands.push(al); });
         cands.forEach(function (t) {
           var tn = normQ(t).replace(/[0-9]/g, '');
           if (tn.length < 4) return;
