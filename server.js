@@ -2251,14 +2251,231 @@ const LLMS_TXT = `# ALLEZ
 
 ## 機器可讀數據 Machine-readable data
 
-- [全部賽事 JSON](https://allez.hk/api/races): 全部公開賽事的完整記錄（JSON）。Full records for all public races.
-- [精簡賽事 JSON](https://allez.hk/api/races/slim): 精簡欄位版本，適合快速清單與篩選。Lightweight field subset for lists and filtering.
+建議 AI 助理先用查詢參數縮窄範圍，只取需要的賽事，不要一次下載全部記錄。AI assistants: query with parameters first and fetch only the races you need, rather than downloading the full catalogue.
+
+- 賽事查詢 Race query: https://allez.hk/api/races?<參數> ，回傳精簡記錄清單（JSON），參數見下。Filtered race list as compact JSON records; parameters below.
+- [全部賽事 JSON](https://allez.hk/api/races): 不帶已知查詢參數時，回傳全部公開賽事的完整記錄。With no recognised query parameters, full records for all public races.
+- [精簡賽事 JSON](https://allez.hk/api/races/slim): 精簡欄位版本。Lightweight field subset.
 - 單場賽事 JSON Single race: https://allez.hk/api/race/<key> ，例如 https://allez.hk/api/race/valencia-marathon-2027 。One race's full record by its key.
 - [報名截止日曆 Deadlines feed](https://allez.hk/api/deadlines.ics): 報名截止日期的 iCalendar 訂閱。iCalendar subscription of entry deadlines.
 - [網站地圖 Sitemap](https://allez.hk/sitemap.xml): 全部公開頁面與賽事頁連結。All public page and race-page URLs.
 
+### 賽事查詢參數 Query parameters
+
+參數可自由組合。Parameters combine freely.
+
+- region：地區代碼，如 japan、hong_kong、taiwan、korea、spain、usa。Region code as stored.
+- sport：running（跑步）/ athletics（田徑）/ triathlon（三項鐵人）。
+- raceType：road（路跑）/ trail（越野）/ track（場地）/ other（其他）。
+- phase：報名狀態。open＝目前可報名（包括抽籤開放中及部分項目仍可報名）；亦可指定 ballot-open（抽籤申請開放中）、partial（部分項目仍可報名）、upcoming（尚未開放）、closed（已截止）、unannounced（報名詳情待公佈）、unchecked（資料待確認）。Entry phase; open means entry is currently possible.
+- entryType：ballot（抽籤）/ fcfs（先到先得）/ qualifying（達標）/ mixed（混合）。
+- keyRace=1：重點海外賽事。Key overseas races.
+- hasPkg=1：設有連酒店套票的賽事。Races with a hotel package.
+- deadlineWithinDays=N：報名或抽籤將於 N 日內截止（以香港日期計，不包括已截止）。Entry or ballot closing within N days (Hong Kong date, excluding closed races).
+- startAfter=YYYY-MM-DD / startBefore=YYYY-MM-DD：比賽日期範圍（包括該日）。Race-date range, inclusive.
+- q=關鍵字：在中英文賽事名稱及別名中搜尋。Substring search over Chinese and English race names and aliases.
+- limit=N：回傳上限（預設 50；超出上限會自動收窄至全部公開賽事數目）。Maximum records returned (default 50, clamped to the catalogue size).
+
+例子 Examples:
+
+- 日本目前可報名的賽事 Japan races open for entry: https://allez.hk/api/races?region=japan&phase=open
+- 30 日內截止 Closing within 30 days: https://allez.hk/api/races?deadlineWithinDays=30
+- 重點賽事連套票 Key races with packages: https://allez.hk/api/races?keyRace=1&hasPkg=1
+
+回傳格式 Response: { generatedAt, count, totalMatching, filters, sort, races }。count 為今次回傳數目，totalMatching 為符合條件的總數；如 count 小於 totalMatching，請加大 limit。count is how many records this response carries; totalMatching is the full match count — raise limit if count is smaller. 一般按比賽日期排序（未定日期排最後）；deadlineWithinDays 查詢按最近的截止日期排序。Sorted by race date (undated last), or by nearest closing date for deadlineWithinDays queries. 參數值不正確會回傳 400 錯誤並列出可用值；未知參數會被忽略。Invalid values return a 400 error listing accepted values; unknown parameters are ignored.
+
+### 欄位說明 Field notes
+
+- url：該賽事在 ALLEZ 的頁面，引用時請連結此頁。The race's ALLEZ page — link here when citing.
+- phase（記錄內）：open 一般報名開放中；ballot-open 抽籤申請開放中；partial 部分項目已滿、其餘仍可報名；upcoming 尚未開放；closed 已截止；unannounced 報名詳情待公佈；unchecked 資料待確認。Entry phase of the record.
+- entryDeadline / ballotCloseDate：報名截止／抽籤申請截止日期；deadlineTime 為截止時間（當地時間，時區見 deadlineTzEn），deadlineTimeHkt 為香港時間；ballotCloseTimeHkt 為抽籤截止的香港時間。未有公佈的欄位不會出現，不會估算。Entry / ballot closing dates; deadlineTime is local time (zone in deadlineTzEn), deadlineTimeHkt and ballotCloseTimeHkt are Hong Kong time. Unpublished fields are omitted, never guessed.
+- fee.headline：官方公佈的一般報名費代表金額（amount 連 currency）。fee.status 為 unannounced 表示費用待公佈；沒有 fee 欄位表示未有費用資料。其他組別及優惠價見賽事頁。The published headline entry fee; unannounced means fees are not yet published, and no fee field means no fee data yet. Category and concession prices are on the race page.
+- hasPkg / keyRace：true 分別表示設有連酒店套票／屬重點海外賽事。true marks a hotel package / a key overseas race.
+- lastVerified：該賽事資料最後核實日期。引用截止時間或費用前，請留意此日期；網站為 Beta 版，資料持續更新，報名或付款前請再到主辦單位官方頁面（sourceUrl）確認。Date the record was last verified. Check it before quoting a deadline or fee; the site is in Beta and data keeps updating, so confirm on the organiser's official page (sourceUrl) before entering or paying.
+
 每場賽事的詳情頁（https://allez.hk/race/<key>）附有 schema.org SportsEvent 結構化資料（JSON-LD）。Each race detail page also carries schema.org SportsEvent structured data (JSON-LD).
 `;
+
+// Agent-readability layer v2 (2026-12-19): queryable filtered JSON on
+// GET /api/races?<params>, documented in LLMS_TXT above. With NO
+// recognised query parameter the route returns the pre-existing
+// full-catalogue payload byte-for-byte (same string, same ETag), so
+// existing clients — including any appending unknown parameters such
+// as cache-busters — are untouched. Once one recognised parameter is
+// present the response is a compact agent projection in an envelope,
+// so an assistant answering "which Japan races are still open"
+// downloads kilobytes instead of the whole catalogue. Phase is derived
+// per request by entryPhaseSrv, the same machine the pages use, never
+// the stored entryStatus. Invalid values of recognised parameters get
+// a 400 JSON error naming the parameter and the accepted values;
+// numeric limits are clamped; unknown parameters are ignored and
+// echoed back as ignoredParams so a mistyped name is visible.
+const RACE_QUERY_PARAMS = ['region', 'sport', 'raceType', 'phase', 'entryType', 'keyRace', 'hasPkg', 'deadlineWithinDays', 'startAfter', 'startBefore', 'q', 'limit'];
+const RACE_QUERY_ENUMS = {
+  sport: ['running', 'athletics', 'triathlon'],
+  raceType: ['road', 'trail', 'track', 'other'],
+  entryType: ['ballot', 'fcfs', 'qualifying', 'mixed'],
+  // 'open' is the agent-facing group (entry currently possible:
+  // open + ballot-open + partial); the rest are exact phase values.
+  phase: ['open', 'ballot-open', 'partial', 'upcoming', 'closed', 'unannounced', 'unchecked']
+};
+const RACE_QUERY_REGIONS = Array.from(new Set(PUBLIC_RACES.map(r => r.region).filter(Boolean))).sort();
+// Compact per-race projection: stored fields copied as-is, absent
+// fields omitted (never null-filled, never estimated). fee carries
+// only {status, headline} — the headline entry fee, not a price list.
+function agentRace(r, phase) {
+  const o = {
+    key: r.sourceKey,
+    url: 'https://allez.hk/race/' + encodeURIComponent(r.sourceKey),
+    nameZh: r.nameZh, nameEn: r.nameEn,
+    region: r.region, sport: r.sport, raceType: r.raceType
+  };
+  if (r.startDate) o.startDate = r.startDate;
+  if (r.venue) o.venue = r.venue;
+  if (r.entryType) o.entryType = r.entryType;
+  o.phase = phase;
+  if (r.entryDeadline) o.entryDeadline = r.entryDeadline;
+  if (r.deadlineTime) o.deadlineTime = r.deadlineTime;
+  if (r.deadlineTzEn) o.deadlineTzEn = r.deadlineTzEn;
+  if (r.deadlineTimeHkt) o.deadlineTimeHkt = r.deadlineTimeHkt;
+  if (r.ballotOpenDate) o.ballotOpenDate = r.ballotOpenDate;
+  if (r.ballotCloseDate) o.ballotCloseDate = r.ballotCloseDate;
+  if (r.ballotCloseTimeHkt) o.ballotCloseTimeHkt = r.ballotCloseTimeHkt;
+  if (r.fee && r.fee.status) {
+    o.fee = { status: r.fee.status };
+    if (r.fee.headline) {
+      const h = {};
+      for (const k of ['amount', 'currency', 'kind']) if (r.fee.headline[k] !== undefined) h[k] = r.fee.headline[k];
+      if (Object.keys(h).length) o.fee.headline = h;
+    }
+  }
+  o.hasPkg = hasLivePackageSrv(r);
+  o.keyRace = !!r.keyRace;
+  if (r.lastVerified) o.lastVerified = r.lastVerified;
+  if (r.sourceUrl) o.sourceUrl = r.sourceUrl;
+  return o;
+}
+function raceQueryResponse(sp) {
+  const bad = (parameter, value, accepted) => ({ error: { error: 'invalid_parameter', parameter, value, accepted } });
+  const filters = {};
+  // Enum-like parameters: case-insensitive, validated against the
+  // stored vocabulary so a typo is a 400 with the accepted values,
+  // not a silently empty list.
+  for (const p of ['region', 'sport', 'raceType', 'phase', 'entryType']) {
+    if (!sp.has(p)) continue;
+    const raw = sp.get(p);
+    const v = String(raw).trim().toLowerCase();
+    const accepted = p === 'region' ? RACE_QUERY_REGIONS : RACE_QUERY_ENUMS[p];
+    if (!accepted.includes(v)) return bad(p, raw, accepted);
+    filters[p] = v;
+  }
+  for (const p of ['keyRace', 'hasPkg']) {
+    if (!sp.has(p)) continue;
+    const raw = sp.get(p);
+    const v = String(raw).trim().toLowerCase();
+    if (v === '1' || v === 'true') filters[p] = true;
+    else if (v === '0' || v === 'false') filters[p] = false;
+    else return bad(p, raw, ['1', '0']);
+  }
+  if (sp.has('deadlineWithinDays')) {
+    const raw = sp.get('deadlineWithinDays');
+    if (!/^\d+$/.test(String(raw).trim())) return bad('deadlineWithinDays', raw, 'integer >= 0');
+    filters.deadlineWithinDays = Math.min(Number(raw), 3650);
+  }
+  for (const p of ['startAfter', 'startBefore']) {
+    if (!sp.has(p)) continue;
+    const raw = sp.get(p);
+    const v = String(raw).trim();
+    // Round-trip through Date so 2027-02-30 is rejected, not rolled.
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + 'T00:00:00Z') : null;
+    if (!d || isNaN(d) || d.toISOString().slice(0, 10) !== v) return bad(p, raw, 'YYYY-MM-DD');
+    filters[p] = v;
+  }
+  if (filters.startAfter && filters.startBefore && filters.startAfter > filters.startBefore) {
+    return bad('startAfter', filters.startAfter, 'on or before startBefore (' + filters.startBefore + ')');
+  }
+  if (sp.has('q')) {
+    const v = String(sp.get('q')).trim().slice(0, 100);
+    if (!v) return bad('q', sp.get('q'), 'non-empty search text');
+    filters.q = v;
+  }
+  let limit = 50;
+  if (sp.has('limit')) {
+    const raw = sp.get('limit');
+    if (!/^-?\d+$/.test(String(raw).trim())) return bad('limit', raw, 'integer (clamped to 1..' + PUBLIC_RACES.length + ')');
+    limit = Math.max(1, Math.min(Number(raw), PUBLIC_RACES.length));
+  }
+  filters.limit = limit;
+  const ignoredParams = Array.from(new Set(Array.from(sp.keys()).filter(k => !RACE_QUERY_PARAMS.includes(k))));
+
+  const today = hkToday();
+  const horizon = filters.deadlineWithinDays !== undefined
+    ? new Date(Date.parse(today + 'T00:00:00Z') + filters.deadlineWithinDays * 86400000).toISOString().slice(0, 10)
+    : null;
+  const qLower = filters.q ? filters.q.toLowerCase() : null;
+  const rows = [];
+  for (const r of PUBLIC_RACES) {
+    if (filters.region && r.region !== filters.region) continue;
+    if (filters.sport && r.sport !== filters.sport) continue;
+    if (filters.raceType && r.raceType !== filters.raceType) continue;
+    if (filters.entryType && r.entryType !== filters.entryType) continue;
+    if (filters.keyRace !== undefined && !!r.keyRace !== filters.keyRace) continue;
+    if (filters.hasPkg !== undefined && hasLivePackageSrv(r) !== filters.hasPkg) continue;
+    if (filters.startAfter && (!r.startDate || r.startDate < filters.startAfter)) continue;
+    if (filters.startBefore && (!r.startDate || r.startDate > filters.startBefore)) continue;
+    if (qLower) {
+      const hay = [r.nameZh, r.nameEn].concat(Array.isArray(r.aliases) ? r.aliases : [])
+        .filter(Boolean).join('\n').toLowerCase();
+      if (!hay.includes(qLower)) continue;
+    }
+    const phase = entryPhaseSrv(r);
+    if (filters.phase) {
+      const ok = filters.phase === 'open'
+        ? (phase === 'open' || phase === 'ballot-open' || phase === 'partial')
+        : phase === filters.phase;
+      if (!ok) continue;
+    }
+    // Next closing date: the earliest entry/ballot close still ahead.
+    // A mixed race whose ballot already closed but whose general entry
+    // deadline is near still counts — that deadline is the actionable
+    // one — and a ballot closing soon counts even when the entry
+    // deadline is later.
+    let nextClose = null;
+    if (horizon) {
+      if (phase === 'closed') continue;
+      const closes = [r.entryDeadline, r.ballotCloseDate].filter(d => d && d >= today && d <= horizon).sort();
+      if (!closes.length) continue;
+      nextClose = closes[0];
+    }
+    rows.push({ r, phase, nextClose });
+  }
+  const byStart = (a, b) => {
+    const sa = a.r.startDate || '9999-12-31', sb = b.r.startDate || '9999-12-31';
+    return sa < sb ? -1 : sa > sb ? 1 : (a.r.sourceKey < b.r.sourceKey ? -1 : 1);
+  };
+  let sort;
+  if (horizon) {
+    rows.sort((a, b) => (a.nextClose < b.nextClose ? -1 : a.nextClose > b.nextClose ? 1 : byStart(a, b)));
+    sort = 'nextCloseDate asc, then startDate asc (nulls last)';
+  } else {
+    rows.sort(byStart);
+    sort = 'startDate asc (nulls last)';
+  }
+  const payload = {
+    count: Math.min(rows.length, limit),
+    totalMatching: rows.length,
+    filters, sort,
+    races: rows.slice(0, limit).map(x => agentRace(x.r, x.phase))
+  };
+  if (ignoredParams.length) payload.ignoredParams = ignoredParams;
+  // The ETag hashes the data payload, not generatedAt, so revalidation
+  // can 304 while the catalogue and phases are unchanged; a phase flip
+  // at a deadline instant changes the payload and therefore the ETag.
+  return {
+    body: JSON.stringify(Object.assign({ generatedAt: new Date().toISOString() }, payload)),
+    etag: etagFor(JSON.stringify(payload))
+  };
+}
 
 // English venue lines for the key races whose stored venue is Chinese.
 // Mirrors VENUE_EN in shell.js (the client card's map) — keep the two in
@@ -3356,7 +3573,14 @@ const server = http.createServer(async (req, res) => {
       } catch (e) { /* fire-and-forget beacon: ignore bad bodies */ }
       return send(200, { ok: true });
     }
-    if (req.method === 'GET' && url.pathname === '/api/races') return sendCachedJson(RACES_JSON, RACES_ETAG);
+    if (req.method === 'GET' && url.pathname === '/api/races') {
+      // No recognised query parameter: the original full-catalogue
+      // payload, byte-for-byte (agent layer v2, see raceQueryResponse).
+      if (!RACE_QUERY_PARAMS.some(p => url.searchParams.has(p))) return sendCachedJson(RACES_JSON, RACES_ETAG);
+      const qr = raceQueryResponse(url.searchParams);
+      if (qr.error) return send(400, qr.error);
+      return sendCachedJson(qr.body, qr.etag);
+    }
     if (req.method === 'GET' && url.pathname === '/api/races/slim') return sendCachedJson(RACES_SLIM_JSON, RACES_SLIM_ETAG);
     if (req.method === 'GET' && url.pathname.startsWith('/api/race/')) {
       const rp = RACE_JSON_BY_KEY.get(decodeURIComponent(url.pathname.slice('/api/race/'.length)));
