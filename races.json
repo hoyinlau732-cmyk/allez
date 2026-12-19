@@ -25400,7 +25400,7 @@
       ],
       "entryType": "fcfs",
       "tbcKind": "verified",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -25449,7 +25449,7 @@
       "venue": "Vielha",
       "organiser": "UTMB World Series",
       "eventsNote": "VDA 163K（爬升 10,000 米）、CDH 110K、TDL 75K、PDA 55K、EXP 32K、SKY 18K、Vielha 10K",
-      "entryMethod": "混合制：TDL／PDA／EXP 經抽籤（預報名已結束）；其他組別 UTMB Index 優先報名 2026 年 10 月 7 日、公眾 10 月 9 日起；VDA 要持有效 UTMB Index（100K／100M）",
+      "entryMethod": "混合制：TDL／PDA／EXP 經抽籤（預報名 2026 年 9 月 23 日 11:00 至 9 月 29 日 11:00，中歐時間；10 月 1 日公布結果，中籤者須於 10 月 5 日 11:00 前完成報名付款）；其他組別直接報名（UTMB Index 跑手優先 10 月 7 日 11:00、公眾 10 月 9 日 11:00，中歐時間）。按大會官方報名頁現況：VDA、CDH、SKY Promesas 及 VHL 10K 仍接受報名；TDL、PDA、EXP 及 SKY 已額滿",
       "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
       "entryDeadline": null,
       "entryOpenDate": "2026-10-09",
@@ -25457,7 +25457,7 @@
       "ballotCloseDate": "2026-09-29",
       "ballotResultDate": "2026-10-01",
       "entryMethodType": null,
-      "entryStatus": "open",
+      "entryStatus": "partial",
       "prizeNote": null,
       "certNote": null,
       "guideSteps": [
@@ -25483,7 +25483,7 @@
       ],
       "entryType": "mixed",
       "tbcKind": "verified",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -25517,7 +25517,67 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "qualifyNote": "VDA 須持有效 UTMB Index（100K 或 100M 組別）；CDH 須持 50K／100K／100M 組別 Index；TDL 須持 50K／100K／100M 組別 Index；PDA 及 EXP 須持任何組別 Index",
+      "ballotOpenTime": "11:00",
+      "ballotOpenTz": "中歐時間",
+      "ballotOpenTzEn": "Central European Time",
+      "ballotCloseTime": "11:00",
+      "ballotCloseTz": "中歐時間",
+      "ballotCloseTzEn": "Central European Time",
+      "openTime": "11:00",
+      "openTz": "中歐時間",
+      "openTzEn": "Central European Time",
+      "stages": [
+        {
+          "kind": "ballot-open",
+          "date": "2026-09-23",
+          "time": "11:00",
+          "tzLabelZh": "中歐時間",
+          "tzLabelEn": "Central European Time",
+          "ianaZone": "Europe/Madrid",
+          "timeHkt": null
+        },
+        {
+          "kind": "ballot-close",
+          "date": "2026-09-29",
+          "time": "11:00",
+          "tzLabelZh": "中歐時間",
+          "tzLabelEn": "Central European Time",
+          "ianaZone": "Europe/Madrid",
+          "timeHkt": null
+        },
+        {
+          "kind": "ballot-result",
+          "date": "2026-10-01",
+          "time": null,
+          "tzLabelZh": null,
+          "tzLabelEn": null,
+          "ianaZone": null,
+          "timeHkt": null
+        },
+        {
+          "kind": "entry-open",
+          "date": "2026-10-09",
+          "time": "11:00",
+          "tzLabelZh": "中歐時間",
+          "tzLabelEn": "Central European Time",
+          "ianaZone": "Europe/Madrid",
+          "timeHkt": null
+        },
+        {
+          "kind": "race",
+          "date": "2027-07-07",
+          "time": null,
+          "tzLabelZh": null,
+          "tzLabelEn": null,
+          "ianaZone": null,
+          "timeHkt": null,
+          "endDate": "2027-07-11",
+          "startTimeNoteZh": null,
+          "startTimeNoteEn": null
+        }
+      ]
     },
     {
       "sourceKey": "trail-verbier-2027",
@@ -25532,7 +25592,7 @@
       "venue": "Verbier",
       "organiser": "UTMB World Series",
       "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
-      "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名；海外跑手可報",
+      "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名，不設抽籤及候補名單：UTMB Index 跑手於 2026 年 10 月 6 日 10:00（中歐夏令時間）優先報名，一般報名 10 月 8 日 10:00 起。按大會官方頁面現況：Verbier Marathon 及 Verbier Marathon X-Treme 已額滿，其餘組別仍接受報名；另設 60 個慈善號碼布（捐款按組別 €80 至 €240，另付報名費）",
       "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
       "entryDeadline": null,
       "entryOpenDate": "2026-10-08",
@@ -25540,7 +25600,7 @@
       "ballotCloseDate": null,
       "ballotResultDate": null,
       "entryMethodType": null,
-      "entryStatus": "open",
+      "entryStatus": "partial",
       "prizeNote": null,
       "certNote": null,
       "guideSteps": [
@@ -25566,7 +25626,7 @@
       ],
       "entryType": "fcfs",
       "tbcKind": "verified",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -25576,12 +25636,21 @@
       "stages": [
         {
           "kind": "entry-open",
+          "date": "2026-10-06",
+          "time": "10:00",
+          "tzLabelZh": "中歐夏令時間",
+          "tzLabelEn": "Central European Summer Time",
+          "ianaZone": "Europe/Zurich",
+          "timeHkt": "16:00"
+        },
+        {
+          "kind": "entry-open",
           "date": "2026-10-08",
-          "time": null,
-          "tzLabelZh": null,
-          "tzLabelEn": null,
-          "ianaZone": null,
-          "timeHkt": null
+          "time": "10:00",
+          "tzLabelZh": "中歐夏令時間",
+          "tzLabelEn": "Central European Summer Time",
+          "ianaZone": "Europe/Zurich",
+          "timeHkt": "16:00"
         },
         {
           "kind": "race",
@@ -25645,13 +25714,13 @@
       "entryMethodEn": "First come, first served via piut.utmb.world with a MyUTMB account, payment by credit card; runners with a valid UTMB Index had priority entry from 1 Dec 2026, 14:00 CET, general entry opened 3 Dec 2026, 14:00 CET and is now open",
       "entryType": "fcfs",
       "eventsNoteEn": "Six distances: PIUT 100 (100 km, 6,300 m D+), PIUT 85 (85 km, 5,200 m D+), PIUT 50 (50 km, 3,100 m D+), PIUT 30 (30 km), PIUT 20 (20 km, 1,300 m D+), PIUT TEN (10 km); plus a Kids Run",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "published",
         "items": [
           {
             "kind": "entry",
-            "labelZh": "已包手續費及增值稅）：PIUT 100",
+            "labelZh": "PIUT 100",
             "amount": 266.2,
             "currency": "EUR",
             "unit": null,
@@ -25705,7 +25774,7 @@
           },
           {
             "kind": "entry",
-            "labelZh": "下一價格級別分別為",
+            "labelZh": "PIUT 100（下一價格級別）",
             "amount": 298.1,
             "currency": "EUR",
             "unit": null,
@@ -25714,7 +25783,7 @@
           },
           {
             "kind": "entry",
-            "labelZh": null,
+            "labelZh": "PIUT 85（下一價格級別）",
             "amount": 173.8,
             "currency": "EUR",
             "unit": null,
@@ -25723,28 +25792,28 @@
           },
           {
             "kind": "entry",
-            "labelZh": null,
+            "labelZh": "PIUT 50（下一價格級別）",
             "amount": 141.9,
             "currency": "EUR",
             "unit": null
           },
           {
             "kind": "entry",
-            "labelZh": null,
+            "labelZh": "PIUT 30（下一價格級別）",
             "amount": 104.5,
             "currency": "EUR",
             "unit": null
           },
           {
             "kind": "entry",
-            "labelZh": null,
+            "labelZh": "PIUT 20（下一價格級別）",
             "amount": 86.9,
             "currency": "EUR",
             "unit": null
           },
           {
             "kind": "entry",
-            "labelZh": null,
+            "labelZh": "PIUT TEN（下一價格級別）",
             "amount": 50.6,
             "currency": "EUR",
             "unit": null
@@ -25771,7 +25840,7 @@
       "venue": "Jönköping, Sweden（游泳：Lake Munksjön）",
       "organiser": "IRONMAN",
       "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
-      "entryMethod": "先到先得，經 ironman.com 網上報名，以扣賬卡／信用卡付款，額滿即止；不設抽籤及等候名單",
+      "entryMethod": "先到先得，經 ironman.com 網上報名，以扣賬卡／信用卡付款，額滿即止；不設抽籤及等候名單；2027 年一般報名已售罄",
       "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
       "entryDeadline": null,
       "entryOpenDate": null,
@@ -25779,7 +25848,7 @@
       "ballotCloseDate": null,
       "ballotResultDate": null,
       "entryMethodType": null,
-      "entryStatus": "tbc",
+      "entryStatus": "closed",
       "prizeNote": null,
       "certNote": null,
       "guideSteps": [
@@ -25803,9 +25872,9 @@
         "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
-      "entryMethodEn": "First come, first served via ironman.com, online entry with debit/credit card payment, capacity limited; no ballot and no waiting list",
+      "entryMethodEn": "First come, first served via ironman.com, online entry with debit/credit card payment, capacity limited; no ballot and no waiting list. General registration for 2027 is sold out",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -25826,7 +25895,7 @@
       "venue": "Swansea Bay, United Kingdom（游泳：Prince of Wales Dock）",
       "organiser": "IRONMAN",
       "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
-      "entryMethod": "先到先得，經 ironman.com 網上報名；2027 年一般名額已售罄（接力組別經官方接力頁報名，隊長先報名付款）",
+      "entryMethod": "先到先得，經 ironman.com 網上報名；2027 年一般名額已售罄",
       "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
       "entryDeadline": null,
       "entryOpenDate": null,
@@ -25858,9 +25927,9 @@
         "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
-      "entryMethodEn": "First come, first served via ironman.com; 2027 general entry is sold out (relay entry via the official relay page, team captain registers and pays first)",
+      "entryMethodEn": "First come, first served via ironman.com; 2027 general entry is sold out",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -25881,7 +25950,7 @@
       "venue": "Grindelwald, Switzerland",
       "organiser": "UTMB World Series",
       "eventsNote": "E250 UNESCO Trail 261 公里（爬升 18,000 米，7 月 14 日起步）、E101 101 公里（6,700 米）、E51 51 公里（3,100 米）、E35 35 公里（2,500 米）、E16 16 公里（950 米）、Trail Surprise 15 公里（800 米），另設兒童組；主賽日為 7 月 17 日",
-      "entryMethod": "混合制：E101、E51、E35 採抽籤（預先登記 2026 年 9 月 21–28 日，9 月 30 日公布結果，10 月 6 日第二輪抽籤）；E250、E16、Trail Surprise 採先到先得（2026 年 10 月 13 日 UTMB Index 跑手優先，10 月 15 日起全面開放）。官方頁面現況：E250 已滿、E101／E51 已截止、E35／E16 仍接受報名、Trail Surprise 即將開放",
+      "entryMethod": "混合制：E101、E51、E35 採抽籤（預先登記 2026 年 9 月 21–28 日，9 月 30 日公布結果，10 月 6 日第二輪抽籤）；E250、E16、Trail Surprise 採先到先得（2026 年 10 月 13 日 14:00（中歐夏令時間）UTMB Index 跑手優先，10 月 15 日 14:00 起全面開放）。官方頁面現況：E250 已滿、E101／E51 已截止、E35／E16 仍接受報名、Trail Surprise 即將開放",
       "feeNote": "E101 CHF 379.00；E51 CHF 277.20；E35 CHF 237.60；E16 CHF 101.85；Trail Surprise CHF 71.30；E250 二人隊 CHF 1,312.30–1,414.10、三人隊 CHF 1,968.40–2,121.15（已包報名費、手續費及增值稅）",
       "entryDeadline": null,
       "entryOpenDate": "2026-10-13",
@@ -25889,7 +25958,7 @@
       "ballotCloseDate": "2026-09-28",
       "ballotResultDate": "2026-09-30",
       "entryMethodType": null,
-      "entryStatus": "open",
+      "entryStatus": "partial",
       "prizeNote": null,
       "certNote": null,
       "guideSteps": [
@@ -25913,21 +25982,21 @@
         "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
-      "entryMethodEn": "Mixed: E101, E51 and E35 by lottery (pre-registration 21–28 Sep 2026, results 30 Sep 2026, second draw 6 Oct 2026); E250, E16 and Trail Surprise first come, first served (UTMB Index holders from 13 Oct 2026, all runners from 15 Oct 2026). Official page status at check: E250 full, E101/E51 closed, E35/E16 still open, Trail Surprise opening soon",
+      "entryMethodEn": "Mixed: E101, E51 and E35 by lottery (pre-registration 21–28 Sep 2026, results 30 Sep 2026, second draw 6 Oct 2026); E250, E16 and Trail Surprise first come, first served (UTMB Index holders from 13 Oct 2026, 14:00 CEST, all runners from 15 Oct 2026, 14:00 CEST). Official page status at check: E250 full, E101/E51 closed, E35/E16 still open, Trail Surprise opening soon",
       "entryType": "mixed",
       "eventsNoteEn": "E250 UNESCO Trail 261 km (18,000 m D+, starts 14 July), E101 101 km (6,700 m D+), E51 51 km (3,100 m D+), E35 35 km (2,500 m D+), E16 16 km (950 m D+), Trail Surprise 15 km (800 m D+), plus a Kids Race; main race day 17 July",
       "qualifyNote": "E101 抽籤須持有效 UTMB Index（任何組別）；E250 須持 UTMB Index 100K 組別，或於 2024 年 1 月 1 日起完成過 100 公里賽事",
       "qualifyNoteEn": "E101 lottery requires a valid UTMB Index (any category); E250 requires a UTMB Index in the 100K category or a finished 100 km run since 1 January 2024",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "stages": [
         {
           "kind": "entry-open",
           "date": "2026-10-13",
-          "time": null,
-          "tzLabelZh": null,
-          "tzLabelEn": null,
-          "ianaZone": null,
-          "timeHkt": null
+          "time": "14:00",
+          "tzLabelZh": "中歐夏令時間",
+          "tzLabelEn": "Central European Summer Time",
+          "ianaZone": "Europe/Zurich",
+          "timeHkt": "20:00"
         },
         {
           "kind": "ballot-open",
@@ -25968,7 +26037,99 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "fee": {
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "E101",
+            "amount": 379.0,
+            "currency": "CHF",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "E51",
+            "amount": 277.2,
+            "currency": "CHF",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "E35",
+            "amount": 237.6,
+            "currency": "CHF",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "E16",
+            "amount": 101.85,
+            "currency": "CHF",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "Trail Surprise",
+            "amount": 71.3,
+            "currency": "CHF",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "E250 二人隊（第一級別）",
+            "amount": 1312.3,
+            "currency": "CHF",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "E250 二人隊（第二級別）",
+            "amount": 1414.1,
+            "currency": "CHF",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "E250 三人隊（第一級別）",
+            "amount": 1968.4,
+            "currency": "CHF",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "E250 三人隊（第二級別）",
+            "amount": 2121.15,
+            "currency": "CHF",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          }
+        ],
+        "surcharges": [],
+        "headline": {
+          "amount": 379.0,
+          "currency": "CHF",
+          "kind": "entry"
+        }
+      }
     },
     {
       "sourceKey": "monte-rosa-2027",
@@ -26018,7 +26179,7 @@
       "entryMethodEn": "First come, first served via mrww.utmb.world with a MyUTMB account: runners with a valid UTMB Index entered first, 18 Aug 2026 11:00 CEST to 20 Aug 2026 11:00 CEST, then entry opened to all runners until places fill; no waiting list",
       "entryType": "fcfs",
       "eventsNoteEn": "Les Sentiers des Valdôtains 120 km (8,200 m D+), Monte Rosa Trail 82 km (6,300 m D+), Walserwaeg Trail 43 km (3,100 m D+), Gressoney Lys Trail 35 km (1,800 m D+), Regina Margherita Trail 15 km (650 m D+), Junior Walser Trail 9 km (600 m D+), plus Becca Pink 4 km",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -26029,11 +26190,11 @@
         {
           "kind": "entry-open",
           "date": "2026-08-18",
-          "time": null,
-          "tzLabelZh": null,
-          "tzLabelEn": null,
-          "ianaZone": null,
-          "timeHkt": null
+          "time": "11:00",
+          "tzLabelZh": "中歐夏令時間",
+          "tzLabelEn": "Central European Summer Time",
+          "ianaZone": "Europe/Rome",
+          "timeHkt": "17:00"
         },
         {
           "kind": "race",
@@ -26075,7 +26236,7 @@
       "certNote": null,
       "guideSteps": [
         "前往 ironman.com 尋找此賽事頁面，按 Register，開設 IRONMAN 帳戶或登入現有帳戶。",
-        "選擇個人組或接力組，填寫個人資料及緊急聯絡人；部分歐洲站須持三鐵聯會牌照或購買日證，以賽事頁面為準。",
+        "選擇個人組或接力組，填寫個人資料及緊急聯絡人；未持有有效至比賽日的 USA Triathlon 會籍者，須另行購買會籍。",
         "以信用卡付款：費用按報名時段分級，越早報名越便宜；確認電郵會即時寄出。",
         "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
       ],
@@ -26090,12 +26251,12 @@
       "feeNoteEn": "General registration is sold out and the official registration page no longer displays a general entry price; places remain only via the IRONMAN Xclusive Challenge, an IRONMAN Foundation entry or a TEAM IMF Fundraising Experience Entry (limited), at the prices shown on the official registration page.",
       "guideStepsEn": [
         "Go to this race's page on ironman.com, click Register, and create an IRONMAN account or sign in to an existing one.",
-        "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
+        "Choose the individual or relay category and fill in your details and emergency contact; athletes who do not hold a USA Triathlon membership valid through race day must purchase one.",
         "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18"
+      "lastVerified": "2026-12-19"
     },
     {
       "sourceKey": "speedgoat-2027",
@@ -26143,7 +26304,7 @@
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "published",
         "items": [
@@ -26274,7 +26435,7 @@
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -26296,7 +26457,7 @@
       "organiser": "JUMP",
       "eventsNote": "比賽週末 7 月 24–25 日：全馬、第一半馬（大橋）、第二半馬（城市）、10K、5K、超馬",
       "entryMethod": "先到先得，經官方 register 平台報名；分級收費，賣完一級升一級",
-      "feeNote": "全馬現行級別 US$420（連處理費 US$463.25）；其他組別現行級別：第一半馬 US$296、第二半馬 US$208、10K US$90.25、週六 5K US$68、週日 5K US$62、超馬 US$611（未包處理費，超馬連處理費 US$673.35）。分級收費，每級售罄即升至下一級。",
+      "feeNote": "全馬現行級別 US$422（連處理費 US$465.45）；其他組別現行級別：第一半馬 US$297（連處理費 US$327.95）、第二半馬 US$208.50（連處理費 US$230.60）、10K US$90.25（連處理費 US$100.53）、週六 5K US$68（連處理費 US$76.05）、週日 5K US$63（連處理費 US$70.55）、超馬 US$611（連處理費 US$673.35）。分級收費，每級售罄即升至下一級。",
       "entryDeadline": null,
       "entryOpenDate": null,
       "ballotOpenDate": null,
@@ -26320,7 +26481,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "Marathon current tier US$420 (US$463.25 including processing fee); other current tiers: 1st Half US$296, 2nd Half US$208, 10K US$90.25, Saturday 5K US$68, Sunday 5K US$62, Ultramarathon US$611 (US$673.35 including processing fee). Tiered pricing — each tier rises once it sells out.",
+      "feeNoteEn": "Marathon current tier US$422 (US$465.45 including processing fee); other current tiers: 1st Half US$297 (US$327.95 incl. fee), 2nd Half US$208.50 (US$230.60 incl. fee), 10K US$90.25 (US$100.53 incl. fee), Saturday 5K US$68 (US$76.05 incl. fee), Sunday 5K US$63 (US$70.55 incl. fee), Ultramarathon US$611 (US$673.35 incl. fee). Tiered pricing — each tier rises once it sells out.",
       "guideStepsEn": [
         "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
         "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -26328,14 +26489,14 @@
         "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "published",
         "items": [
           {
             "kind": "entry",
             "labelZh": "全馬現行級別",
-            "amount": 420,
+            "amount": 422,
             "currency": "USD",
             "unit": null,
             "fxSrv": true,
@@ -26343,8 +26504,8 @@
           },
           {
             "kind": "entry",
-            "labelZh": "連處理費",
-            "amount": 463.25,
+            "labelZh": "全馬連處理費",
+            "amount": 465.45,
             "currency": "USD",
             "unit": null,
             "fxSrv": true,
@@ -26352,8 +26513,17 @@
           },
           {
             "kind": "entry",
-            "labelZh": "其他組別現行級別：第一半馬",
-            "amount": 296,
+            "labelZh": "第一半馬",
+            "amount": 297,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "第一半馬連處理費",
+            "amount": 327.95,
             "currency": "USD",
             "unit": null,
             "fxSrv": true,
@@ -26362,7 +26532,16 @@
           {
             "kind": "entry",
             "labelZh": "第二半馬",
-            "amount": 208,
+            "amount": 208.5,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "第二半馬連處理費",
+            "amount": 230.6,
             "currency": "USD",
             "unit": null,
             "fxSrv": true,
@@ -26379,6 +26558,15 @@
           },
           {
             "kind": "entry",
+            "labelZh": "10K連處理費",
+            "amount": 100.53,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
             "labelZh": "週六 5K",
             "amount": 68,
             "currency": "USD",
@@ -26388,8 +26576,26 @@
           },
           {
             "kind": "entry",
+            "labelZh": "週六 5K連處理費",
+            "amount": 76.05,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
             "labelZh": "週日 5K",
-            "amount": 62,
+            "amount": 63,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "週日 5K連處理費",
+            "amount": 70.55,
             "currency": "USD",
             "unit": null,
             "fxSrv": true,
@@ -26409,12 +26615,14 @@
             "labelZh": "超馬連處理費",
             "amount": 673.35,
             "currency": "USD",
-            "unit": null
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
           }
         ],
         "surcharges": [],
         "headline": {
-          "amount": 420,
+          "amount": 422,
           "currency": "USD",
           "kind": "entry"
         }
@@ -26468,7 +26676,7 @@
       "entryMethodEn": "First come, first served via ironman.com; general registration for 2027 is sold out, with special entries (e.g. IRONMAN Foundation) still available",
       "entryType": "fcfs",
       "openTime": "12:00 EST",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "published",
         "items": [
@@ -26564,7 +26772,7 @@
       "entryType": "fcfs",
       "startTime": "07:05",
       "startTimeEn": "07:05",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -26592,6 +26800,35 @@
         ],
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+      },
+      "fee": {
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "個人組",
+            "amount": 2171.68,
+            "currency": "MYR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "接力組（隊長）",
+            "amount": 3213.2,
+            "currency": "MYR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          }
+        ],
+        "surcharges": [],
+        "headline": {
+          "amount": 2171.68,
+          "currency": "MYR",
+          "kind": "entry"
+        }
       }
     },
     {
@@ -26641,7 +26878,7 @@
       ],
       "entryMethodEn": "First come, first served via ironman.com; general registration for 2027 is sold out, with special entries still available",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -26696,7 +26933,7 @@
       ],
       "entryMethodEn": "First come, first served via a MyUTMB account on the official site; the organiser states registration opens in January 2027 (no exact date published); all races are currently marked 'Opening soon' on the official site",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -26724,6 +26961,71 @@
         ],
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+      },
+      "fee": {
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "80K Oso（INDEX 級別，國際跑手）",
+            "amount": 200,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "50K Nutria（INDEX 級別，國際跑手）",
+            "amount": 150,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "30K Tucán（INDEX 級別，國際跑手）",
+            "amount": 100,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "20K Quinde（INDEX 級別，國際跑手）",
+            "amount": 70,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "12K Humboldt（INDEX 級別，國際跑手）",
+            "amount": 60,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "6K Rana（INDEX 級別，國際跑手）",
+            "amount": 45,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          }
+        ],
+        "surcharges": [],
+        "headline": {
+          "amount": 200,
+          "currency": "USD",
+          "kind": "entry"
+        }
       }
     },
     {
@@ -26740,7 +27042,7 @@
       "organiser": "UTMB World Series",
       "eventsNote": "100 Miles（169K）、Endurance Trail（75K）、Marathon Trail（52K）、Speed Trail（24K）、Easy Trail（8K）、Kids Trail",
       "entryMethod": "先到先得，經 MyUTMB 報名；UTMB Index 持有人優先報名 2026 年 9 月 22 日 14:00（CEST）起，一般報名 9 月 24 日 14:00 起；2027 年 7 月 21 日 00:00（CEST）截止或額滿即止，不設候補名單；100 Miles 須持 100K／100M 級別 UTMB Index、Endurance Trail 須持 50K／100K／100M 級別 Index 方可報名",
-      "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+      "feeNote": "現行價格（已包報名費、處理費及增值稅）：100 Miles €431.42；Endurance Trail €279.55；Marathon Trail €196.22；Speed Trail €145.15；Easy Trail €77.95。Kids Trail 尚未開放，費用未公布。",
       "entryDeadline": "2027-07-21",
       "entryOpenDate": "2026-09-24",
       "ballotOpenDate": null,
@@ -26764,7 +27066,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+      "feeNoteEn": "Current prices (incl. entry fee, processing fee and VAT): 100 Miles €431.42; Endurance Trail €279.55; Marathon Trail €196.22; Speed Trail €145.15; Easy Trail €77.95. Kids Trail is not yet open and its fee is unpublished.",
       "guideStepsEn": [
         "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
         "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
@@ -26773,13 +27075,65 @@
       ],
       "entryMethodEn": "First come, first served via MyUTMB; UTMB Index holders had priority entry from 22 September 2026 14:00 CEST, general entry from 24 September 2026 14:00; closes 21 July 2027 00:00 CEST or when full, no waiting list; the 100 Miles requires a UTMB Index in the 100K/100M category and the Endurance Trail one in the 50K/100K/100M category",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
-        "status": "unannounced",
-        "items": [],
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "100 Miles",
+            "amount": 431.42,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "Endurance Trail",
+            "amount": 279.55,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "Marathon Trail",
+            "amount": 196.22,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "Speed Trail",
+            "amount": 145.15,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "Easy Trail",
+            "amount": 77.95,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          }
+        ],
         "surcharges": [],
-        "referenceItems": []
-      }
+        "headline": {
+          "amount": 431.42,
+          "currency": "EUR",
+          "kind": "entry"
+        }
+      },
+      "qualifyNote": "100 Miles 須持 UTMB Index（100K 或 100M 組別）；Endurance Trail 須持 50K／100K／100M 組別 Index",
+      "qualifyNoteEn": "The 100 Miles requires a UTMB Index in the 100K or 100M category; the Endurance Trail requires a 50K, 100K or 100M category Index"
     },
     {
       "sourceKey": "gauja-2027",
@@ -26828,7 +27182,7 @@
       ],
       "entryMethodEn": "First come, first served via MyUTMB, no draw; UTMB Index holders had priority entry from 6 October 2026 11:00 EEST, general entry from 8 October 2026 11:00, until sold out; no waiting list",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -26882,7 +27236,7 @@
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -26965,7 +27319,7 @@
       ],
       "entryMethodEn": "First come, first served via ironman.com; general registration is sold out",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -27063,7 +27417,7 @@
       "entryMethodEn": "First come, first served, online via the official site (MyUTMB account): UTMB Index holders have a priority window from 24 November 2026, 09:00 ET; general entry opens 26 November 2026, 09:00 ET. No lottery and no waiting list; entry stays open until sold out, payment by credit card",
       "entryType": "fcfs",
       "qualifyNote": "UTMB Index 持有人優先報名：2026 年 11 月 24 日 09:00（Eastern Time）起 48 小時；其後 11 月 26 日 09:00（ET）起公開報名，不設抽籤、不設候補名單，額滿即止。",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -27196,7 +27550,7 @@
       "organiser": "Reykjavík Sports Association",
       "eventsNote": "全程馬拉松、半程馬拉松、10K、歡樂跑；比賽日同為雷克雅未克文化夜",
       "entryMethod": "先到先得，經官方 Corsa 平台（rmi.is 連結）網上報名；網上報名開放至比賽日，亦可於博覽會現場報名（額滿除外）；費用越接近比賽日越高",
-      "feeNote": "早鳥 ISK 17,000（約至 2027 年 4 月 23 日）；一般 ISK 21,240；博覽會現場 ISK 25,490",
+      "feeNote": "全馬分級收費：超級優惠 ISK 15,930；早鳥 ISK 17,000（至 2027 年 4 月 23 日）；一般 ISK 21,240（4 月 24 日至 8 月 19 日）；博覽會現場 ISK 25,490",
       "entryDeadline": null,
       "entryOpenDate": null,
       "ballotOpenDate": null,
@@ -27220,7 +27574,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "Early bird ISK 17,000 (until around 23 April 2027); general ISK 21,240; on site at the expo ISK 25,490",
+      "feeNoteEn": "Marathon tiered pricing: super offer ISK 15,930; early bird ISK 17,000 (until 23 April 2027); general ISK 21,240 (24 April to 19 August 2027); on site at the expo ISK 25,490",
       "guideStepsEn": [
         "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
         "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -27229,7 +27583,7 @@
       ],
       "entryMethodEn": "First come, first served, online via the official Corsa platform (linked from rmi.is); online registration stays open until race day and entry is also possible at the expo, unless a distance sells out; fees rise as race day approaches",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -27257,6 +27611,53 @@
         ],
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+      },
+      "fee": {
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "全馬超級優惠",
+            "amount": 15930,
+            "currency": "ISK",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬早鳥",
+            "amount": 17000,
+            "currency": "ISK",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬一般",
+            "amount": 21240,
+            "currency": "ISK",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬博覽會現場",
+            "amount": 25490,
+            "currency": "ISK",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          }
+        ],
+        "surcharges": [],
+        "headline": {
+          "amount": 15930,
+          "currency": "ISK",
+          "kind": "entry"
+        }
       }
     },
     {
@@ -27272,7 +27673,7 @@
       "venue": "Chamonix",
       "organiser": "UTMB World Series",
       "eventsNote": "UTMB 世界系列賽總決賽週，共 8 場賽事：PTL（8 月 22–28 日）、TDS 及 MCC（8 月 22 日）、ETC（8 月 23 日）、YCC（8 月 24 日）、UTMB 及 CCC（8 月 25 日）、OCC（8 月 28 日）；2027 年賽程因 UCI 世錦賽調整，只適用於 2027 年一屆",
-      "entryMethod": "混合制：UTMB、CCC、OCC、MCC、ETC 採抽籤預報名（2027 年 1 月 19 日 11:00 CET 至 1 月 28 日 23:59 CET，2 月 2 日公布結果）；TDS 及 YCC 於 1 月 21 日 11:00（CET）先到先得直接報名；PTL 採申請制；慈善號碼布 2026 年 12 月 17 日起先到先得。全部經 montblanc.utmb.world／MyUTMB 辦理",
+      "entryMethod": "混合制：UTMB、CCC、OCC、MCC、ETC 採抽籤預報名（2027 年 1 月 19 日 11:00 CET 至 1 月 28 日 23:59 CET，2 月 2 日 11:00 CET 公布結果）；TDS 及 YCC 於 1 月 21 日 11:00（CET）先到先得直接報名（本地居民可於 1 月 18 日起優先報名）；PTL 採申請制（2026 年 12 月 17 至 22 日接受申請，12 月 22 日 23:59 CET 截止，入選隊伍 2027 年 1 月 20 日公布）；慈善號碼布 2026 年 12 月 17 日 11:00 CET 起先到先得（共 300 個：UTMB 200／CCC 65／OCC 35）。全部經 montblanc.utmb.world／MyUTMB 辦理",
       "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
       "entryDeadline": null,
       "entryOpenDate": null,
@@ -27280,7 +27681,7 @@
       "ballotCloseDate": "2027-01-28",
       "ballotResultDate": "2027-02-02",
       "entryMethodType": null,
-      "entryStatus": "tbc",
+      "entryStatus": "partial",
       "prizeNote": null,
       "certNote": null,
       "guideSteps": [
@@ -27305,9 +27706,9 @@
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
       "entryType": "mixed",
-      "entryMethodEn": "Mixed system: UTMB, CCC, OCC, MCC and ETC use a ballot — pre-registration 19 January 2027, 11:00 CET to 28 January 2027, 23:59 CET, results announced 2 February 2027. TDS and YCC open for direct first-come, first-served registration on 21 January 2027 at 11:00 CET. The PTL is by application, and charity bibs are first come, first served from 17 December 2026. All via montblanc.utmb.world / MyUTMB",
+      "entryMethodEn": "Mixed system: UTMB, CCC, OCC, MCC and ETC use a ballot — pre-registration 19 January 2027, 11:00 CET to 28 January 2027, 23:59 CET, results announced 2 February 2027 at 11:00 CET. TDS and YCC open for direct first-come, first-served registration on 21 January 2027 at 11:00 CET (local residents may enter from 18 January). The PTL is by application (applications 17–22 December 2026, closing 22 December 23:59 CET; selected teams announced 20 January 2027). Charity bibs are first come, first served from 17 December 2026, 11:00 CET (300 bibs: UTMB 200 / CCC 65 / OCC 35). All via montblanc.utmb.world / MyUTMB",
       "qualifyNote": "UTMB／CCC／OCC 抽籤資格：須持有最近 24 個月內賺取的最少 1 粒 Running Stone，並持有合資格組別的有效 UTMB Index（UTMB：100K 或 100M；CCC：50K／100K／100M；OCC：20K／50K／100K／100M），以 2027 年 1 月 28 日 23:59（CET）預報名截止時為準。中籤者須於 2027 年 2 月 16 日 23:59（CET）前完成報名付款；候補名單 2 月 17 日起通知，獲選者須於 2 月 24 日 23:59（CET）前完成報名。MCC 抽籤只限本地跑手兼義工；ETC 抽籤不設前置要求。TDS 不設抽籤：2027 年 1 月 21 日 11:00（CET）先到先得直接報名，須持有 100K 或 100M 有效 UTMB Index。慈善號碼布 2026 年 12 月 17 日起先到先得（捐款 €2,600，另付報名費，同樣須 Index＋Running Stone）。",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "entryRoutes": [
         {
           "type": "charity",
@@ -27317,8 +27718,8 @@
           "openDate": "2026-12-17",
           "feeZh": "捐款 €2,600（另付報名費）",
           "feeEn": "Donation of €2,600 (plus the entry fee)",
-          "noteZh": "2026 年 12 月 17 日起先到先得；同樣須持有合資格的 UTMB Index 及 Running Stone。",
-          "noteEn": "First come, first served from 17 December 2026; the UTMB Index and Running Stone requirements still apply."
+          "noteZh": "2026 年 12 月 17 日 11:00（中歐時間）起先到先得，共 300 個（UTMB 200／CCC 65／OCC 35）；同樣須持有合資格的 UTMB Index 及 Running Stone。",
+          "noteEn": "First come, first served from 17 December 2026, 11:00 CET — 300 bibs in total (UTMB 200 / CCC 65 / OCC 35); the UTMB Index and Running Stone requirements still apply."
         }
       ],
       "ballotOpenTime": "11:00",
@@ -27330,7 +27731,11 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "ballotResultTime": "11:00",
+      "ballotResultTz": "中歐時間",
+      "ballotResultTzEn": "Central European Time",
+      "ballotResultTimeHkt": "18:00"
     },
     {
       "sourceKey": "im-copenhagen-2027",
@@ -27379,7 +27784,7 @@
       ],
       "entryMethodEn": "General registration is sold out (the official IRONMAN races listing shows 'Registration Sold Out'); athletes can sign up on the official race page to be notified of any change",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -27434,7 +27839,7 @@
       ],
       "entryMethodEn": "First come, first served, online via ironman.com; overseas athletes may enter. French races require an FFTri licence or a Licence Expérience day licence — see the official announcement",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "fee": {
         "status": "unannounced",
         "items": [],
