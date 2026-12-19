@@ -4163,8 +4163,9 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/compare') return send(200, await handleCompare(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/checklist') return send(200, await handleChecklist(await readBody(req)));
     // PNG share cards (ogimages.js): social platforms do not render SVG
-    // og:images. Per-race cards exist for the core 80; other races fall
-    // back to the generic card. The SVG routes below stay for old links.
+    // og:images. Per-race cards exist for the core 80 plus every race
+    // still enterable at generation time; other races fall back to the
+    // generic card. The SVG routes below stay for old links.
     if (req.method === 'GET' && (url.pathname === '/og.png' || url.pathname === '/og-en.png' || url.pathname === '/og/hakone.png')) {
       const b64 = url.pathname === '/og.png' ? OGIMAGES.generic : (url.pathname === '/og-en.png' ? OGIMAGES.genericEn : OGIMAGES.hakone);
       res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800' });
