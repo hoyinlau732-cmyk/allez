@@ -106,7 +106,7 @@ const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 // post-race URLs…) stay out of the slim payload; the full card on the
 // detail page / SCHKM hub fetches its one race from /api/race/<key>.
 // races.json itself is never modified here — only what is served.
-const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'nameJa', 'organiserJa', 'venueJa', 'feeNoteJa', 'entryMethodJa', 'eventsNoteJa', 'qualifyNoteJa', 'nameKo', 'organiserKo', 'venueKo', 'feeNoteKo', 'entryMethodKo', 'eventsNoteKo', 'qualifyNoteKo', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'deadlineTimeHkt', 'openTime', 'openTz', 'openTzEn', 'openTimeHkt', 'ballotOpenTime', 'ballotOpenTz', 'ballotOpenTzEn', 'ballotOpenTimeHkt', 'ballotCloseTime', 'ballotCloseTz', 'ballotCloseTzEn', 'ballotCloseTimeHkt', 'ballotResultTime', 'ballotResultTz', 'ballotResultTzEn', 'ballotResultTimeHkt', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn', 'aliases', 'partialNote', 'partialNoteEn', 'deadlineLabelZh', 'deadlineLabelEn', 'entryRoutes', 'openSegments', 'fee', 'stages'];
+const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'nameJa', 'organiserJa', 'venueJa', 'feeNoteJa', 'entryMethodJa', 'eventsNoteJa', 'qualifyNoteJa', 'nameKo', 'organiserKo', 'venueKo', 'feeNoteKo', 'entryMethodKo', 'eventsNoteKo', 'qualifyNoteKo', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'deadlineTimeHkt', 'openTime', 'openTz', 'openTzEn', 'openTimeHkt', 'ballotOpenTime', 'ballotOpenTz', 'ballotOpenTzEn', 'ballotOpenTimeHkt', 'ballotCloseTime', 'ballotCloseTz', 'ballotCloseTzEn', 'ballotCloseTimeHkt', 'ballotResultTime', 'ballotResultTz', 'ballotResultTzEn', 'ballotResultTimeHkt', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn', 'aliases', 'partialNote', 'partialNoteEn', 'deadlineLabelZh', 'deadlineLabelEn', 'entryRoutes', 'openSegments', 'fee', 'stages', 'coreTier'];
 function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; o.hasPkg = hasLivePackageSrv(r); return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
 const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
@@ -2321,6 +2321,7 @@ const LLMS_TXT = `# ALLEZ
 - entryType：ballot（抽籤）/ fcfs（先到先得）/ qualifying（達標）/ mixed（混合）。
 - keyRace=1：重點海外賽事。Key overseas races.
 - hasPkg=1：設有連酒店套票的賽事。Races with a hotel package.
+- coreTier=1：核心賽事——本站資源集中的 80 場核心層（深層指南與覆核優先處理）；記錄內的 coreTier 欄位標示同一層別。Core-tier races: the 80-race core layer where this site concentrates its deep guides and re-verification; the coreTier field in each record marks the same tier.
 - deadlineWithinDays=N：報名或抽籤將於 N 日內截止（以香港日期計，不包括已截止）。Entry or ballot closing within N days (Hong Kong date, excluding closed races).
 - startAfter=YYYY-MM-DD / startBefore=YYYY-MM-DD：比賽日期範圍（包括該日）。Race-date range, inclusive.
 - q=關鍵字：在中英文賽事名稱及別名中搜尋。Substring search over Chinese and English race names and aliases.
@@ -2331,6 +2332,7 @@ const LLMS_TXT = `# ALLEZ
 - 日本目前可報名的賽事 Japan races open for entry: https://allez.hk/api/races?region=japan&phase=open
 - 30 日內截止 Closing within 30 days: https://allez.hk/api/races?deadlineWithinDays=30
 - 重點賽事連套票 Key races with packages: https://allez.hk/api/races?keyRace=1&hasPkg=1
+- 核心賽事 Core-tier races: https://allez.hk/api/races?coreTier=1&limit=100
 
 回傳格式 Response: { generatedAt, count, totalMatching, filters, sort, races }。count 為今次回傳數目，totalMatching 為符合條件的總數；如 count 小於 totalMatching，請加大 limit。count is how many records this response carries; totalMatching is the full match count — raise limit if count is smaller. 一般按比賽日期排序（未定日期排最後）；deadlineWithinDays 查詢按最近的截止日期排序。Sorted by race date (undated last), or by nearest closing date for deadlineWithinDays queries. 參數值不正確會回傳 400 錯誤並列出可用值；未知參數會被忽略。Invalid values return a 400 error listing accepted values; unknown parameters are ignored.
 
@@ -2339,8 +2341,14 @@ const LLMS_TXT = `# ALLEZ
 - url：該賽事在 ALLEZ 的頁面，引用時請連結此頁。The race's ALLEZ page — link here when citing.
 - phase（記錄內）：open 一般報名開放中；ballot-open 抽籤申請開放中；partial 部分項目已滿、其餘仍可報名；upcoming 尚未開放；closed 已截止；unannounced 報名詳情待公佈；unchecked 資料待確認。Entry phase of the record.
 - entryDeadline / ballotCloseDate：報名截止／抽籤申請截止日期；deadlineTime 為截止時間（當地時間，時區見 deadlineTzEn），deadlineTimeHkt 為香港時間；ballotCloseTimeHkt 為抽籤截止的香港時間。未有公佈的欄位不會出現，不會估算。Entry / ballot closing dates; deadlineTime is local time (zone in deadlineTzEn), deadlineTimeHkt and ballotCloseTimeHkt are Hong Kong time. Unpublished fields are omitted, never guessed.
-- fee.headline：官方公佈的一般報名費代表金額（amount 連 currency）。fee.status 為 unannounced 表示費用待公佈；沒有 fee 欄位表示未有費用資料。其他組別及優惠價見賽事頁。The published headline entry fee; unannounced means fees are not yet published, and no fee field means no fee data yet. Category and concession prices are on the race page.
+- fee.headline：官方公佈的一般報名費代表金額（amount 連 currency）。fee.status 為 unannounced 表示費用待公佈；沒有 fee 欄位表示未有費用資料。The published headline entry fee; unannounced means fees are not yet published, and no fee field means no fee data yet.
+- fee.items / fee.surcharges：主辦單位公佈的各組別費用組成（每項含 kind、labelZh、amount、currency）及附加費；引用個別組別價格時請用此欄，勿只引 headline。The full published fee composition: every category price (kind, labelZh, amount, currency) plus surcharges. Quote category prices from here, not from the headline alone.
+- docsList：報名所需文件（主辦單位公布的要求，如證件、成績證明、醫療證明）；docsListEn 為英文版。Documents required for entry as published by the organiser; docsListEn is the English version.
+- stages：賽事階段時間表（開報、截止、抽籤、比賽日等節點，各含日期、時間與時區）。Stage timeline — entry opening, closing, ballot and race-day nodes, each with date, time and time zone.
+- guideSteps / preracePack：報名步驟指南／賽前資料（選手包領取地點、時段與規則、比賽日安排）；英文版為 guideStepsEn 及 preracePack 內的 sectionsEn。Step-by-step entry guide / pre-race pack (collection venue, hours and rules, race-day arrangements); English in guideStepsEn and preracePack.sectionsEn.
+- qualifyNote：參賽資格說明（達標時間、年齡下限等主辦單位公布的要求）；qualifyNoteEn 為英文版。Eligibility requirements as published by the organiser (qualifying times, age limits); qualifyNoteEn is the English version.
 - hasPkg / keyRace：true 分別表示設有連酒店套票／屬重點海外賽事。true marks a hotel package / a key overseas race.
+- coreTier：1 表示屬核心賽事層（見上文 coreTier=1 參數）。1 marks a core-tier race (see the coreTier=1 parameter above).
 - lastVerified：該賽事資料最後核實日期。引用截止時間或費用前，請留意此日期；網站為 Beta 版，資料持續更新，報名或付款前請再到主辦單位官方頁面（sourceUrl）確認。Date the record was last verified. Check it before quoting a deadline or fee; the site is in Beta and data keeps updating, so confirm on the organiser's official page (sourceUrl) before entering or paying.
 
 每場賽事的詳情頁（https://allez.hk/race/<key>）附有 schema.org SportsEvent 結構化資料（JSON-LD）。Each race detail page also carries schema.org SportsEvent structured data (JSON-LD).
@@ -2360,7 +2368,7 @@ const LLMS_TXT = `# ALLEZ
 // a 400 JSON error naming the parameter and the accepted values;
 // numeric limits are clamped; unknown parameters are ignored and
 // echoed back as ignoredParams so a mistyped name is visible.
-const RACE_QUERY_PARAMS = ['region', 'sport', 'raceType', 'phase', 'entryType', 'keyRace', 'hasPkg', 'deadlineWithinDays', 'startAfter', 'startBefore', 'q', 'limit'];
+const RACE_QUERY_PARAMS = ['region', 'sport', 'raceType', 'phase', 'entryType', 'keyRace', 'hasPkg', 'coreTier', 'deadlineWithinDays', 'startAfter', 'startBefore', 'q', 'limit'];
 const RACE_QUERY_ENUMS = {
   sport: ['running', 'athletics', 'triathlon'],
   raceType: ['road', 'trail', 'track', 'other'],
@@ -2370,9 +2378,13 @@ const RACE_QUERY_ENUMS = {
   phase: ['open', 'ballot-open', 'partial', 'upcoming', 'closed', 'unannounced', 'unchecked']
 };
 const RACE_QUERY_REGIONS = Array.from(new Set(PUBLIC_RACES.map(r => r.region).filter(Boolean))).sort();
-// Compact per-race projection: stored fields copied as-is, absent
+// Per-race agent projection: stored fields copied as-is, absent
 // fields omitted (never null-filled, never estimated). fee carries
-// only {status, headline} — the headline entry fee, not a price list.
+// the full published composition ({status, items, surcharges,
+// headline}); the entry-pack fields (docsList, guideSteps,
+// preracePack), stages and qualifyNote ride along so an assistant
+// answering from a filtered query sees the same facts as the race
+// page (agent-readability extension, 2026-12-19).
 function agentRace(r, phase) {
   const o = {
     key: r.sourceKey,
@@ -2393,14 +2405,31 @@ function agentRace(r, phase) {
   if (r.ballotCloseTimeHkt) o.ballotCloseTimeHkt = r.ballotCloseTimeHkt;
   if (r.fee && r.fee.status) {
     o.fee = { status: r.fee.status };
+    if (Array.isArray(r.fee.items) && r.fee.items.length) {
+      o.fee.items = r.fee.items.map(it => {
+        const x = {};
+        for (const k of ['kind', 'labelZh', 'labelEn', 'amount', 'currency', 'unit']) if (it[k] !== undefined) x[k] = it[k];
+        return x;
+      });
+    }
+    if (Array.isArray(r.fee.surcharges) && r.fee.surcharges.length) o.fee.surcharges = r.fee.surcharges;
     if (r.fee.headline) {
       const h = {};
       for (const k of ['amount', 'currency', 'kind']) if (r.fee.headline[k] !== undefined) h[k] = r.fee.headline[k];
       if (Object.keys(h).length) o.fee.headline = h;
     }
   }
+  if (Array.isArray(r.stages) && r.stages.length) o.stages = r.stages;
+  if (r.qualifyNote) o.qualifyNote = r.qualifyNote;
+  if (r.qualifyNoteEn) o.qualifyNoteEn = r.qualifyNoteEn;
+  if (Array.isArray(r.docsList) && r.docsList.length) o.docsList = r.docsList;
+  if (Array.isArray(r.docsListEn) && r.docsListEn.length) o.docsListEn = r.docsListEn;
+  if (Array.isArray(r.guideSteps) && r.guideSteps.length) o.guideSteps = r.guideSteps;
+  if (Array.isArray(r.guideStepsEn) && r.guideStepsEn.length) o.guideStepsEn = r.guideStepsEn;
+  if (r.preracePack) o.preracePack = r.preracePack;
   o.hasPkg = hasLivePackageSrv(r);
   o.keyRace = !!r.keyRace;
+  if (r.coreTier) o.coreTier = r.coreTier;
   if (r.lastVerified) o.lastVerified = r.lastVerified;
   if (r.sourceUrl) o.sourceUrl = r.sourceUrl;
   return o;
@@ -2419,7 +2448,7 @@ function raceQueryResponse(sp) {
     if (!accepted.includes(v)) return bad(p, raw, accepted);
     filters[p] = v;
   }
-  for (const p of ['keyRace', 'hasPkg']) {
+  for (const p of ['keyRace', 'hasPkg', 'coreTier']) {
     if (!sp.has(p)) continue;
     const raw = sp.get(p);
     const v = String(raw).trim().toLowerCase();
@@ -2470,6 +2499,7 @@ function raceQueryResponse(sp) {
     if (filters.raceType && r.raceType !== filters.raceType) continue;
     if (filters.entryType && r.entryType !== filters.entryType) continue;
     if (filters.keyRace !== undefined && !!r.keyRace !== filters.keyRace) continue;
+    if (filters.coreTier !== undefined && !!r.coreTier !== filters.coreTier) continue;
     if (filters.hasPkg !== undefined && hasLivePackageSrv(r) !== filters.hasPkg) continue;
     if (filters.startAfter && (!r.startDate || r.startDate < filters.startAfter)) continue;
     if (filters.startBefore && (!r.startDate || r.startDate > filters.startBefore)) continue;
@@ -2569,7 +2599,8 @@ function raceTitleSrv(r, lang) {
 // postponement fact anywhere (entryStatus is an ENTRY status, not the
 // event's), so the only claim made is EventScheduled, and only when a
 // startDate is on file. offers rides solely on the structured fee
-// headline (fee migration, 2026-12-19): unannounced / unmigrated fees
+// (fee migration, 2026-12-19): one Offer per published fee item, or
+// the headline where no item is usable; unannounced / unmigrated fees
 // emit no offers at all.
 function raceJsonLd(r, lang) {
   const en = lang === 'en';
@@ -2589,12 +2620,28 @@ function raceJsonLd(r, lang) {
   if (r.organiser) o.organizer = { '@type': 'Organization', name: r.organiser };
   o.url = SITE_BASE + '/race/' + encodeURIComponent(r.sourceKey);
   const f = r.fee;
-  if (f && f.status === 'published' && f.headline && typeof f.headline.amount === 'number' && f.headline.currency) {
-    const offer = { '@type': 'Offer', price: f.headline.amount, priceCurrency: f.headline.currency, url: o.url };
+  if (f && f.status === 'published') {
     const ph = entryPhaseSrv(r);
-    if (ph === 'open' || ph === 'ballot-open' || ph === 'partial') offer.availability = 'https://schema.org/InStock';
-    else if (r.entryStatus === 'soldout') offer.availability = 'https://schema.org/SoldOut';
-    o.offers = offer;
+    const avail = (ph === 'open' || ph === 'ballot-open' || ph === 'partial') ? 'https://schema.org/InStock'
+      : (r.entryStatus === 'soldout' ? 'https://schema.org/SoldOut' : null);
+    // Item-level offers (agent-readability extension, 2026-12-19):
+    // every published fee item is itself a price for a category, so
+    // each becomes an Offer; the category label rides as the offer
+    // name on the Chinese page (items carry labelZh only). With no
+    // usable items, fall back to the single headline offer.
+    const items = (Array.isArray(f.items) ? f.items : []).filter(it => typeof it.amount === 'number' && it.currency);
+    if (items.length) {
+      o.offers = items.map(it => {
+        const off = { '@type': 'Offer', price: it.amount, priceCurrency: it.currency, url: o.url };
+        if (!en && it.labelZh) off.name = it.labelZh;
+        if (avail) off.availability = avail;
+        return off;
+      });
+    } else if (f.headline && typeof f.headline.amount === 'number' && f.headline.currency) {
+      const offer = { '@type': 'Offer', price: f.headline.amount, priceCurrency: f.headline.currency, url: o.url };
+      if (avail) offer.availability = avail;
+      o.offers = offer;
+    }
   }
   return JSON.stringify(o).replace(/</g, '\\u003c');
 }
