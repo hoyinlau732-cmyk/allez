@@ -162,7 +162,7 @@ const SEC_RACES = `  <section class="sec" id="sec-races">
   </section>`;
 const SEC_COUNTDOWN = `  <section class="sec" id="sec-countdown">
     <div class="sec-head"><h2>截止倒數</h2><span class="line"></span></div>
-    <p class="sec-sub" id="cd-sub">本頁只看報名：開報、抽籤與報名截止。日期均已核實，最緊急排前面；確實時間只在官方有公布時一併列出，官方只公布日期的，只列日期。</p>
+    <p class="sec-sub" id="cd-sub">本頁只看報名：開報、抽籤與報名截止，最緊急排前面；確實時間只在官方有公布時一併列出，官方只公布日期的，只列日期。時間以主辦單位公布的時區列出，括號內為香港時間；只公布日期的賽事不列時間。日期為主辦單位當地日期。</p>
     <p class="p-note" style="margin-top:6px">想查比賽日？請看<a href="/calendar" style="color:var(--accent);font-weight:700">賽事日曆</a>。</p>
     <div class="chips" id="cd-filters" style="margin-bottom:10px"><button type="button" class="chip" data-cdf="hk">只睇香港</button><button type="button" class="chip" data-cdf="road">只睇路跑</button></div>
     <div class="cd-list" id="cd-list"></div>
@@ -477,7 +477,7 @@ function hubRegions(lang) {
 const HUB_REGIONS = hubRegions('zh');
 const CAL_SEC = `  <section class="sec" id="sec-calendar">
     <div class="sec-head"><h2>賽事日曆</h2><span class="line"></span></div>
-    <p class="sec-sub">比賽日與關鍵日期同在一曆：邊日比賽、邊日截止、開報、公布結果與繳費，一目了然。</p>
+    <p class="sec-sub">比賽日與關鍵日期同在一曆：邊日比賽、邊日截止、開報、公布結果與繳費，一目了然。日期為主辦單位當地日期；有確實時間的，賽事頁列出主辦時區時間及香港時間。</p>
     <p class="p-note" style="margin-top:6px">想查開報、抽籤與報名截止日期？請看<a href="/deadlines" style="color:var(--accent);font-weight:700">截止倒數</a>。</p>
     <div class="chips" id="cal-sports" style="margin-top:2px"></div>
     <p style="font-size:13.5px;color:var(--dim);margin-top:10px" id="cal-invite"></p>
@@ -649,7 +649,7 @@ const PAGES_EN_SUBS = [
   ["想查比賽日？請看", "Looking for race days? See the "],
   ["想查開報、抽籤與報名截止日期？請看", "Looking for opening, ballot and entry-deadline dates? See the "],
   ["</a>。", "</a>."],
-  ["本頁只看報名：開報、抽籤與報名截止。日期均已核實，最緊急排前面；確實時間只在官方有公布時一併列出，官方只公布日期的，只列日期。", "Entry only: opening, ballot and entry-deadline dates — all verified, most urgent first. An exact time is shown only where the organiser publishes one; where only a date is published, only the date is shown."],
+  ["本頁只看報名：開報、抽籤與報名截止，最緊急排前面；確實時間只在官方有公布時一併列出，官方只公布日期的，只列日期。時間以主辦單位公布的時區列出，括號內為香港時間；只公布日期的賽事不列時間。日期為主辦單位當地日期。", "Entry only: opening, ballot and entry-deadline dates, most urgent first. An exact time is shown only where the organiser publishes one; where only a date is published, only the date is shown. Times are shown in the organiser's published time zone, with Hong Kong time in brackets; races with a published date only show no time. Dates are the organiser's local dates."],
   ["未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期；時間只列官方公布了的，官方只公布日期的賽事不會估時間。", "Unopened races count to their opening day, ballots to the ballot close, open races to their entry deadline. Dates are the organiser's local date; a time is shown only where the organiser has published one — no time is estimated where only a date is published."],
   ["訂閱截止日曆（全部賽事）</a>", "Subscribe to the deadline calendar (all races)</a>"],
   ["下載 .ics 加入行事曆，每場截止前約一星期及前一日提醒；登記時如已不足一星期，會盡快補寄較早的一封。", "Add the .ics file to your calendar — every deadline gets a reminder about a week before and 1 day before; sign up inside the last week and the earlier reminder follows as soon as possible."],
@@ -800,7 +800,7 @@ const PAGES_EN_SUBS = [
   ["<span class=\"tt\">手球</span><span class=\"ts\">聯賽・公開賽</span>", "<span class=\"tt\">Handball</span><span class=\"ts\">Leagues · Opens</span>"],
   // calendar
   ["<h2>賽事日曆</h2>", "<h2>Race calendar</h2>"],
-  ["比賽日與關鍵日期同在一曆：邊日比賽、邊日截止、開報、公布結果與繳費，一目了然。", "Race days and key dates on one calendar: race day, deadlines, openings, results and payment dates at a glance."],
+  ["比賽日與關鍵日期同在一曆：邊日比賽、邊日截止、開報、公布結果與繳費，一目了然。日期為主辦單位當地日期；有確實時間的，賽事頁列出主辦時區時間及香港時間。", "Race days and key dates on one calendar: race day, deadlines, openings, results and payment dates at a glance. Dates are the organiser's local dates; where an exact time is published, the race page shows it in the organiser's time zone and in Hong Kong time."],
   [">‹ 上月</button>", ">‹ Prev</button>"],
   [">下月 ›</button>", ">Next ›</button>"],
   ["<span class=\"cal-mk\">實心＝已報名</span>", "<span class=\"cal-mk\">Filled = entered</span>"],
