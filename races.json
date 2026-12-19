@@ -33464,6 +33464,8 @@
       "openTime": "11:00",
       "openTimeHkt": "06:00",
       "deadlineTime": "19:00",
+      "deadlineTz": "紐西蘭時間",
+      "deadlineTzEn": "New Zealand time",
       "deadlineTimeHkt": "14:00",
       "entryType": "fcfs",
       "preracePack": {
