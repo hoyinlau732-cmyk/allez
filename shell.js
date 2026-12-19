@@ -635,6 +635,8 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cal-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; min-height: 64px; padding: 4px; text-align: left; font-family: inherit; cursor: pointer; display: block; width: 100%; color: var(--text); }
   .cal-cell.empty { background: transparent; border: none; cursor: default; min-height: 0; }
   .cal-cell.today { border-color: var(--accent); border-width: 2px; }
+  .cal-cell.today .cal-dnum { color: var(--accent); }
+  .cal-cell.today .cal-dnum::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
   .cal-dnum { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 4px; }
   .cal-dl { background: var(--warn-strong); color: #fff; border-radius: 50%; width: 14px; height: 14px; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; }
   .cal-marks { display: flex; gap: 6px; margin-top: 3px; flex-wrap: wrap; }
@@ -739,18 +741,26 @@ function fxLine(r) {
     if (feeClosed(r)) return '';
     if (r.fee.status !== 'published') return '';
     var foundS = [];
-    (r.fee.items || []).forEach(function (it) { if (it.fxCard) foundS.push({ code: it.currency, amt: it.fxCardAmt !== undefined ? it.fxCardAmt : it.amount }); });
+    (r.fee.items || []).forEach(function (it) { if (it.fxCard) foundS.push({ code: it.currency, amt: it.fxCardAmt !== undefined ? it.fxCardAmt : it.amount, lbl: EN ? (it.labelEn || it.labelZh || '') : (it.labelZh || '') }); });
     if (!foundS.length) return '';
-    if (foundS.length >= 3) foundS = foundS.slice(0, 1);
+    // Wave E (critique fix, 2026-12-19): with three or more priced
+    // items the old rule converted only the first and left the figure
+    // unlabelled — on Daegu the lone HK$ figure silently covered just
+    // the marathon. Structured items carry their own labels, so every
+    // converted figure now names its distance (up to four); the prose
+    // fallback below keeps the first-only rule, having no labels to
+    // map figures back with.
+    var multiS = foundS.length > 1;
+    if (multiS) foundS = foundS.slice(0, 4);
     var partsS = [];
     foundS.forEach(function (x) {
       var hkd = x.amt * FX[x.code];
       if (!(hkd > 0)) return;
       var v = hkd >= 1000 ? Math.round(hkd / 10) * 10 : Math.round(hkd);
-      partsS.push('HK$' + v.toLocaleString('en-US'));
+      partsS.push((multiS && x.lbl ? esc(x.lbl) + ' ' : '') + 'HK$' + v.toLocaleString('en-US'));
     });
     if (!partsS.length) return '';
-    return '<span class="fx">港幣約 ' + partsS.slice(0, 8).join(' / ') + '（估算） · 匯率以 2026 年 12 月為準</span>';
+    return '<span class="fx">港幣約 ' + partsS.join(multiS ? ' · ' : ' / ') + '（估算） · 匯率以 2026 年 12 月為準</span>';
   }
   if (!r.feeNote || r.region === 'hong_kong') return '';
   if (feeClosed(r)) return '';
@@ -944,7 +954,7 @@ function fmtPace(secPerKm) {
   if (s === 60) { m += 1; s = 0; }
   return m + ':' + ('0' + s).slice(-2) + ' /公里';
 }
-var F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '', relay: false, sort: 'deadline' };
+var F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '', relay: false, sort: 'deadline', budget: 0 };
 var DATA_CHECKED = '';
 // Default list mode: 'curated' shows the editorial 精選 (see isCurated).
 // Any active filter, or the 全部賽事 toggle, switches to the full
@@ -1496,7 +1506,21 @@ function timeSuffix(time, tz, tzEn, hkt, dateStr) {
   if (z || hkt) s += '（' + esc(z || '') + (hkt ? (z ? (EN ? '; ' : '；') : '') + (EN ? 'Hong Kong ' : '香港時間 ') + hkTxt : '') + '）';
   return s;
 }
-function dlTimeTxt(r) { return timeSuffix(r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt, r.entryDeadline); }
+/* Wave E (critique fix, 2026-12-19): the structured-first migration
+   left a display gap — a record whose verified stage time lives ONLY
+   in stages[] (Wan Jin Shi, Boston, Chicago closings; eight entry-open
+   stages) rendered its date with no time at all, because the text
+   helpers below read only the flat fields. When the flat field carries
+   no time, the matching stage's time rides along instead. The flat
+   field always wins when present, and a stage whose date disagrees
+   with the date being labelled is never borrowed. */
+function stageTimeTxt(r, kind, dateStr) {
+  var s = stageOf(r, kind);
+  if (!s || !s.time) return '';
+  if (dateStr && s.date && String(s.date).slice(0, 10) !== String(dateStr).slice(0, 10)) return '';
+  return timeSuffix(s.time, s.tzLabelZh, s.tzLabelEn, s.timeHkt, s.date);
+}
+function dlTimeTxt(r) { var t = timeSuffix(r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt, r.entryDeadline); return t || stageTimeTxt(r, 'entry-close', r.entryDeadline); }
 /* Wave 18: segmented openings. Some organisers open categories at
    DIFFERENT times on the same day (Amsterdam 2027: half marathon
    10:00, marathon 12:00, 7.5K/other 14:00 CET — verified on the
@@ -1527,7 +1551,7 @@ function openSegmentsTxt(r) {
   if (!segs) return '';
   return ' ' + segs.map(function (s) { return esc(EN ? (s.labelEn || s.labelZh || '') : (s.labelZh || '')) + timeSuffix(s.time, s.tz, s.tzEn, s.timeHkt, entryOpenDateOf(r)); }).join(EN ? '; ' : '；');
 }
-function openTimeTxt(r) { var sg = openSegmentsTxt(r); if (sg) return sg; return timeSuffix(r.openTime, r.openTz, r.openTzEn, r.openTimeHkt, r.entryOpenDate); }
+function openTimeTxt(r) { var sg = openSegmentsTxt(r); if (sg) return sg; var t = timeSuffix(r.openTime, r.openTz, r.openTzEn, r.openTimeHkt, r.entryOpenDate); if (t) return t; var od = entryOpenDateOf(r); return stageTimeTxt(r, 'entry-open', od) || stageTimeTxt(r, 'ballot-open', od); }
 function segStatusLine(r) {
   // Wave A (critique fix, 2026-12-19): per-segment opening status for
   // the card / detail page, computed from the same segment instants
@@ -1550,15 +1574,15 @@ function segStatusLine(r) {
   });
   return parts.join('・');
 }
-function ballotOpenTimeTxt(r) { return timeSuffix(r.ballotOpenTime, r.ballotOpenTz, r.ballotOpenTzEn, r.ballotOpenTimeHkt, r.ballotOpenDate); }
+function ballotOpenTimeTxt(r) { var t = timeSuffix(r.ballotOpenTime, r.ballotOpenTz, r.ballotOpenTzEn, r.ballotOpenTimeHkt, r.ballotOpenDate); return t || stageTimeTxt(r, 'ballot-open', r.ballotOpenDate); }
 function ballotCloseTimeTxt(r) {
   var s = timeSuffix(r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt, r.ballotCloseDate);
   if (s) return s;
   // The ballot close often IS the entry deadline; its stored time rides along.
   if (r.deadlineTime && r.entryDeadline && r.entryDeadline === r.ballotCloseDate) return dlTimeTxt(r);
-  return '';
+  return stageTimeTxt(r, 'ballot-close', r.ballotCloseDate) || stageTimeTxt(r, 'entry-close', r.ballotCloseDate);
 }
-function ballotResultTimeTxt(r) { return timeSuffix(r.ballotResultTime, r.ballotResultTz, r.ballotResultTzEn, r.ballotResultTimeHkt, r.ballotResultDate); }
+function ballotResultTimeTxt(r) { var t = timeSuffix(r.ballotResultTime, r.ballotResultTz, r.ballotResultTzEn, r.ballotResultTimeHkt, r.ballotResultDate); return t || stageTimeTxt(r, 'ballot-result', r.ballotResultDate); }
 function dlChip(r) {
   var p = entryPhase(r);
   if (entryWindow(r) && p === 'upcoming') return '<span class="dlchip dl-amber">' + esc(entryWindowText(r)) + '</span>';
@@ -1759,7 +1783,15 @@ function card(r) {
   anch += '<button type="button" class="chip anch" data-cmttoggle="' + key + '" data-scrollto="cmt-' + key + '">' + (EN ? 'Reviews' : '後感') + '</button>';
   anch = '<div class="anchorrow">' + anch + '</div>';
   var prompt = '';
+  // Wave E (critique fix, 2026-12-19): a race with a ballot/entry
+  // lifecycle section carries that section's own whole-cycle reminder
+  // form; the card tail then offered a SECOND email form for the same
+  // race (Nagoya showed both). When the lifecycle form is on the
+  // page, the tail reminder stands down — one form per race.
+  var lcForm = (r.ballotOpenDate || r.ballotResultDate) && lifecycleStages(r).length >= 2 && !raceFinished(r)
+    && lifecycleStages(r).some(function (s) { return s.date && daysToDate(s.date) !== null && daysToDate(s.date) >= 0; });
   if (entOn && dd !== null && dd < 0) prompt = '<div class="promptline"><span>這場已經結束 — 感覺如何？</span><button class="btn btn-ink" data-cmttoggle="' + key + '">留一句</button></div>';
+  else if (lcForm) prompt = '';
   else if (wantOn && MEMBER && !reminderDone(r.sourceKey) && oneTapStages(r).length) prompt = oneTapHtml(key, r, 'p');
   else if (wantOn && r.entryDeadline && daysTo(r.entryDeadline) !== null && daysTo(r.entryDeadline) >= 0 && !reminderDone(r.sourceKey)) prompt = reminderBox(key, 'want');
   else if (notifyPhase(r)) prompt = notifyBlockHtml(key);
@@ -1920,9 +1952,14 @@ function cardSlim(r) {
    find Kaçkar (ç decomposes to c + combining cedilla). Applied
    inside normQ, the single normalisation point for search,
    suggestions and fuzzy matching, on BOTH the query and the indexed
-   name text (both sides pass through normQ in fuzzyHit). */
+   name text (both sides pass through normQ in fuzzyHit).
+   Wave D (19 Dec critique): apostrophes are stripped too — a query
+   typed without one ("Nagoya womens") must still match the stored
+   name ("Nagoya Women's Marathon"); with the apostrophe kept, the
+   token "womens" could never substring-match "women's" and the
+   search returned zero for a race the catalogue plainly holds. */
 function foldAcc(s) { try { return s.normalize('NFD').split('').filter(function (c) { var n = c.charCodeAt(0); return n < 768 || n > 879; }).join(''); } catch (e) { return s; } }
-function normQ(s) { return foldAcc(String(s == null ? '' : s).toLowerCase()).replace(/臺/g, '台').replace(/\\s+/g, ''); }
+function normQ(s) { return foldAcc(String(s == null ? '' : s).toLowerCase()).replace(/臺/g, '台').replace(/['’‘ʼ]/g, '').replace(/\\s+/g, ''); }
 function fuzzyHit(text, q) {
   var t = normQ(text), n = normQ(q);
   if (!n) return true;
@@ -2140,6 +2177,7 @@ function syncUrl() {
     if (F.month) p.set('month', F.month);
     if (F.status) p.set('status', F.status);
     if (F.method) p.set('method', F.method);
+    if (F.budget) p.set('budget', F.budget);
     if (F.sort && F.sort !== 'deadline') p.set('sort', F.sort);
     if (F.q) p.set('q', F.q);
     var dk = Object.keys(F.dist).filter(function (k) { return F.dist[k]; });
@@ -2238,6 +2276,12 @@ function matchRace(r, f) {
   // under 抽籤 while wearing an 接受報名 badge.
   if (f.method === 'lottery') { if (r.entryType !== 'ballot') return false; }
   else if (f.method && r._method !== f.method) return false;
+  // Budget (wave D, 19 Dec critique): the cap compares against the
+  // same derived HK$ fee the completeness gate and the fee sort use
+  // (feeHkdOf — structured fee headline, else the published fee
+  // note). A race whose fee is not published cannot be claimed to
+  // sit inside a budget, so it drops out while a cap is set.
+  if (f.budget) { var fh = feeHkdOf(r); if (fh === null || fh > f.budget) return false; }
   if (f.relay && !/接力|relay/i.test((r.eventsNote || '') + ' ' + (r.eventsNoteEn || '') + ' ' + (r.nameZh || '') + ' ' + (r.nameEn || ''))) return false;
   if (f.q && !fuzzyRace(r, f.q)) return false;
   var dsel = Object.keys(f.dist).filter(function (k) { return f.dist[k]; });
@@ -2268,6 +2312,31 @@ function pkgFirst(list) {
   list.forEach(function (r) { (hasLivePackage(r) ? lead : rest).push(r); });
   return lead.concat(rest);
 }
+/* Wave D (19 Dec critique): urgency outranks the package lead inside
+   the 精選 order. pkgFirst is Lau's standing rule for the featured
+   set, but it buried a race closing TODAY (TCAA, 19 Dec) behind five
+   package races closing months later — under a sort control labelled
+   最快截止， the visible order contradicted the label, the exact
+   failure wave 8 (F) fixed for the old road-first tier. A race in
+   the actionable group whose real closing date falls within 7 days
+   now leads the set in deadline order; the package lead applies to
+   everything behind that urgent block, unchanged. */
+function urgentLead(list) {
+  var urg = [], rest = [];
+  list.forEach(function (r) {
+    var k = dlKeyOf(r);
+    var d = (dlGroup(r) === 0 && k && k !== '9999-99') ? daysToDate(k) : null;
+    if (d !== null && d >= 0 && d <= 7) urg.push(r); else rest.push(r);
+  });
+  if (!urg.length) return list;
+  urg.sort(function (a, b) {
+    var ka = dlSortKey(a), kb = dlSortKey(b);
+    if (ka !== kb) return ka < kb ? -1 : 1;
+    return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999'));
+  });
+  return urg.concat(rest);
+}
+function featuredOrder(list) { return urgentLead(pkgFirst(curatedBalance(list))); }
 function nameHitQ(r, q) {
   // Wave 18: order-free like fuzzyRace — every name token must hit
   // the name/alias fields; concept tokens are not name hits.
@@ -2279,7 +2348,7 @@ function nameHitQ(r, q) {
 }
 function filtered() {
   var list = RACES.filter(function (r) { return matchRace(r, F); });
-  if (MODE === 'curated' && !filtersActive()) return pkgFirst(curatedBalance(sortRaces(list.filter(isFeatured))));
+  if (MODE === 'curated' && !filtersActive()) return featuredOrder(sortRaces(list.filter(isFeatured)));
   // Wave 14 local priority: on a .hk service, when a search matches
   // races by NAME, a Hong Kong race outranks overseas namesakes —
   // 「渣打馬拉松」 matched both the Hong Kong and Taipei Standard
@@ -2334,7 +2403,13 @@ function sortRaces(list) {
   var arr = list.slice();
   function fin(r) { return raceFinished(r) ? 1 : 0; }
   if (mode === 'date') arr.sort(function (a, b) { var f = fin(a) - fin(b); if (f) return f; return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')); });
-  else if (mode === 'fee') arr.sort(function (a, b) { var f = fin(a) - fin(b); if (f) return f; var fa = feeHkdOf(a), fb = feeHkdOf(b); if (fa === null && fb === null) return 0; if (fa === null) return 1; if (fb === null) return -1; return fa - fb; });
+  // Wave D (19 Dec critique): the fee order also keeps entry-closed
+  // races last (after finished, before the fee comparison) — a
+  // closed HK$20 race headlined 費用最低 although no one can enter
+  // it at any price, the same defect class the deadline order's
+  // actionability groups already guard against. Unknown fees stay
+  // last inside each band, as before.
+  else if (mode === 'fee') arr.sort(function (a, b) { var f = fin(a) - fin(b); if (f) return f; var ca = entryPhase(a) === 'closed' ? 1 : 0, cb = entryPhase(b) === 'closed' ? 1 : 0; if (ca !== cb) return ca - cb; var fa = feeHkdOf(a), fb = feeHkdOf(b); if (fa === null && fb === null) return 0; if (fa === null) return 1; if (fb === null) return -1; return fa - fb; });
   else arr.sort(function (a, b) {
     var f = fin(a) - fin(b); if (f) return f;
     var g = dlGroup(a) - dlGroup(b); if (g) return g;
@@ -2348,7 +2423,7 @@ function sortRaces(list) {
    same actionability order as the deadline sort, so closed races never
    headline the picks. */
 function curatedList() {
-  return pkgFirst(curatedBalance(RACES.filter(isFeatured).sort(function (a, b) {
+  return featuredOrder(RACES.filter(isFeatured).sort(function (a, b) {
     var f = (raceFinished(a) ? 1 : 0) - (raceFinished(b) ? 1 : 0); if (f) return f;
     // Wave 8 (F): true deadline order — the same dlGroup/dlSortKey
     // order the /races 最快截止 sort promises. The old road-first tier
@@ -2358,11 +2433,11 @@ function curatedList() {
     var ka = dlSortKey(a), kb = dlSortKey(b);
     if (ka !== kb) return ka < kb ? -1 : 1;
     return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999'));
-  })));
+  }));
 }
 function filtersActive() {
   var dsel = Object.keys(F.dist).some(function (k) { return F.dist[k]; });
-  return !!(F.sport || F.leisure || F.region || F.type || F.month || F.status || F.method || F.q || F.relay || dsel || !F.hidePast);
+  return !!(F.sport || F.leisure || F.region || F.type || F.month || F.status || F.method || F.q || F.relay || F.budget || dsel || !F.hidePast);
 }
 function activeGroupCount() {
   var n = 0;
@@ -2373,6 +2448,7 @@ function activeGroupCount() {
   if (F.type) n++;
   if (F.month) n++;
   if (F.method) n++;
+  if (F.budget) n++;
   if (F.leisure) n++;
   if (F.q) n++;
   if (F.relay) n++;
@@ -2424,6 +2500,7 @@ var RELAX_DIMS = [
   { k: 'type', zh: '類型', en: 'type', on: function (f) { return !!f.type; }, off: function (f) { f.type = ''; } },
   { k: 'month', zh: '月份', en: 'month', on: function (f) { return !!f.month; }, off: function (f) { f.month = ''; } },
   { k: 'method', zh: '報名方式', en: 'entry method', on: function (f) { return !!f.method; }, off: function (f) { f.method = ''; } },
+  { k: 'budget', zh: '預算', en: 'budget', on: function (f) { return !!f.budget; }, off: function (f) { f.budget = 0; } },
   { k: 'sport', zh: '運動', en: 'sport', on: function (f) { return !!f.sport; }, off: function (f) { f.sport = ''; } },
   { k: 'q', zh: '搜尋字眼', en: 'search text', on: function (f) { return !!f.q; }, off: function (f) { f.q = ''; } },
   { k: 'leisure', zh: '只看休閒跑', en: 'leisure-only filter', on: function (f) { return !!f.leisure; }, off: function (f) { f.leisure = false; } },
@@ -2453,6 +2530,7 @@ function applyRelaxation(dimKey) {
   if (dimKey === 'type') { var e2 = document.getElementById('f-type'); if (e2) e2.value = ''; }
   if (dimKey === 'month') { var e3 = document.getElementById('f-month'); if (e3) e3.value = ''; }
   if (dimKey === 'method') { var e4 = document.getElementById('f-method'); if (e4) e4.value = ''; }
+  if (dimKey === 'budget') { var bcs = document.querySelectorAll('#chips-budget .chip'); for (var bi = 0; bi < bcs.length; bi++) bcs[bi].classList.toggle('on', bcs[bi].getAttribute('data-budget') === ''); }
   if (dimKey === 'sport') { var cs = document.querySelectorAll('#chips .chip'); for (var m = 0; m < cs.length; m++) cs[m].classList.toggle('on', cs[m].getAttribute('data-sport') === ''); }
   if (dimKey === 'q') { var se = document.getElementById('f-search'); if (se) se.value = ''; }
   if (dimKey === 'leisure') { var tg = document.getElementById('tg-leisure'); if (tg) tg.classList.remove('on'); }
@@ -2534,9 +2612,15 @@ function setModeUI(m) {
   MODE = m;
   document.getElementById('mode-curated').classList.toggle('on', m === 'curated');
   document.getElementById('mode-all').classList.toggle('on', m === 'all');
-  document.getElementById('races-title').textContent = m === 'curated' ? '今季香港精選' : '賽事';
+  // Wave D (19 Dec critique): the curated set has admitted complete
+  // overseas package races since wave 20, so the old 香港精選 title
+  // claimed a Hong Kong-only list the set no longer is (its first
+  // five entries were overseas). The title now names the set as it
+  // is, and the sub line states the actual gate — the criteria were
+  // previously invisible to readers.
+  document.getElementById('races-title').textContent = m === 'curated' ? '今季精選' : '賽事';
   document.getElementById('races-sub').textContent = m === 'curated'
-    ? ''
+    ? '精選準則：資料齊全（費用、截止日期、地點、報名方法）而且仍可報名；香港賽事須獲認可，有套票的海外賽事亦入選。'
     : '全部賽事 — 最新消息以官方公布為準。';
 }
 function applyFilter(scroll) { track('use_filters'); if (MODE === 'curated' && filtersActive()) setModeUI('all'); render(true); }
@@ -4418,7 +4502,11 @@ function renderRaceDetail() {
    finished race, at most four. A detail page used to be an island:
    no onward path except the nav. */
 function relatedRaces(r) {
-  var pool = RACES.filter(function (o) { return o.sourceKey !== r.sourceKey && !raceFinished(o); });
+  // Wave E (critique fix, 2026-12-19): closed races were eligible
+  // here, so a detail page's onward path led to races nobody can
+  // enter. Closed-phase races are excluded outright; with 290+
+  // catalogue races the pool never runs dry.
+  var pool = RACES.filter(function (o) { return o.sourceKey !== r.sourceKey && !raceFinished(o) && entryPhase(o) !== 'closed'; });
   var sameRegion = pool.filter(function (o) { return o.region === r.region; });
   var sameKind = pool.filter(function (o) { return o.region !== r.region && (o.sport === r.sport || o.raceType === r.raceType); });
   var byDate = function (a, b) { return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')); };
@@ -4555,6 +4643,13 @@ function renderHubPreview() {
   if (!el) return;
   var pk0 = hubPersonalKeys();
   var excl = pk0.concat(hubKeyKeys(pk0));
+  // Wave D (19 Dec critique): the package shelf above this grid is
+  // the one module that deliberately does NOT dedupe (its contract
+  // is the full live-package shelf, wave 20) — so the discovery
+  // modules below it must dedupe against the shelf instead, the
+  // same wave-7 rule the key and countdown modules already follow.
+  // Gaomei / Gifu / Daegu appeared in both the shelf and this grid.
+  excl = excl.concat(pkgColumnList().map(function (r) { return r.sourceKey; }));
   excl = excl.concat(hubCdKeys(excl));
   var list = curatedList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 6);
   el.innerHTML = list.length ? list.map(cardSlim).join('') : '<p style="color:var(--dim);font-size:13.5px">暫時未有精選賽事，去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部。</p>';
@@ -4909,6 +5004,13 @@ function qualRun() {
 // hyrox-standards-research-2026-12-16.
 var HYROX_STD = {"pro|M|U24":[3730,1701,256,236,203,221,183,243,99,187,236,3],"pro|M|25":[3378,1722,236,231,155,195,156,242,95,186,258,3],"pro|M|30":[3416,1727,253,232,182,192,157,241,82,174,221,3],"pro|M|35":[3687,1736,228,236,198,208,145,249,96,167,268,3],"pro|M|40":[3579,1676,232,234,192,231,151,245,107,199,306,3],"pro|M|45":[4075,1707,282,251,192,258,199,264,108,260,358,3],"pro|M|50":[4670,2097,343,262,249,267,261,260,110,280,403,3],"pro|M|55":[4367,1965,324,254,243,325,247,263,127,285,392,3],"pro|M|60":[7074,2489,1001,314,474,472,443,319,252,491,823,1],"pro|W|U24":[4061,1847,246,270,202,217,218,266,120,209,247,3],"pro|W|25":[3855,1735,247,255,158,231,263,268,109,218,250,3],"pro|W|30":[3827,1790,282,265,177,225,212,282,113,221,274,3],"pro|W|35":[3958,1813,248,274,177,214,226,274,117,197,242,3],"pro|W|40":[4248,1974,277,266,198,266,217,283,107,204,265,3],"pro|W|45":[4868,2040,302,288,199,244,291,308,140,290,319,3],"pro|W|50":[5044,2090,393,290,257,264,349,308,156,300,356,3],"pro|W|55":[5040,2007,580,294,280,335,330,306,166,340,404,2],"open|M|U24":[3538,1772,266,246,136,169,174,250,92,167,226,4],"open|M|25":[3586,1753,247,238,131,180,186,251,96,184,224,4],"open|M|30":[3528,1734,247,238,126,178,181,246,94,198,230,4],"open|M|35":[3520,1695,262,243,120,186,172,253,98,184,242,4],"open|M|40":[3678,1734,280,242,134,199,182,252,90,193,250,4],"open|M|45":[3866,1862,350,248,140,205,224,252,98,209,284,4],"open|M|50":[4116,1997,299,250,142,202,234,264,104,272,334,4],"open|M|55":[4414,2052,305,252,168,247,266,262,107,276,338,4],"open|M|60":[4969,2231,339,268,172,218,309,275,110,313,431,5],"open|M|65":[5656,2507,395,278,196,286,356,300,138,366,584,4],"open|M|70+":[5727,2883,375,276,219,299,344,313,117,361,545,1],"open|W|U24":[3978,1944,284,282,130,230,218,290,108,182,254,4],"open|W|25":[3986,1948,274,286,128,220,205,296,111,181,241,4],"open|W|30":[4048,1926,284,280,124,218,264,288,98,198,248,4],"open|W|35":[4069,1918,336,280,146,226,230,280,107,188,224,4],"open|W|40":[4022,1900,302,280,120,214,224,284,103,216,270,4],"open|W|45":[4340,2002,374,278,149,270,266,296,115,199,272,4],"open|W|50":[4626,2230,324,297,150,264,302,302,115,245,298,4],"open|W|55":[4848,2368,452,301,146,276,287,315,118,258,251,4],"open|W|60":[5042,2358,343,311,152,315,305,324,135,266,323,5],"open|W|65":[6783,2745,520,342,217,415,530,372,133,411,505,3],"open|W|70+":[5939,2666,567,348,247,471,428,373,143,288,412,1],"doubles|M|U24":[3565,1928,318,215,86,151,152,235,85,169,224,3],"doubles|M|25":[3348,1661,272,233,97,141,137,249,80,158,228,3],"doubles|M|30":[3385,1736,279,229,100,144,127,248,82,167,225,3],"doubles|M|35":[3453,1789,281,217,90,135,151,242,85,175,216,3],"doubles|M|40":[3683,2033,342,214,104,129,157,243,92,173,223,3],"doubles|M|45":[4018,2141,369,235,98,174,203,266,100,223,249,3],"doubles|M|50":[4092,2240,368,236,109,185,141,264,106,181,250,3],"doubles|M|55":[4552,2333,560,240,108,216,231,262,105,222,280,2],"doubles|M|60":[5568,2968,684,250,134,210,250,292,142,325,318,2],"doubles|W|U24":[4052,2115,344,271,95,174,198,289,89,168,210,3],"doubles|W|25":[3864,2221,335,252,88,151,167,274,90,170,209,3],"doubles|W|30":[3857,2135,345,249,84,158,199,275,100,174,235,3],"doubles|W|35":[3976,2063,366,268,97,218,194,281,94,184,238,3],"doubles|W|40":[4078,2379,355,259,80,183,193,276,90,181,217,3],"doubles|W|45":[4504,2385,378,271,109,247,256,299,111,220,249,3],"doubles|W|50":[4651,2401,408,274,103,217,261,309,106,229,269,3],"doubles|W|55":[5223,2839,547,304,132,283,278,320,130,240,293,3],"doubles|W|60":[6272,3034,864,308,166,291,326,344,172,346,428,2],"doubles|X|U24":[3726,2061,362,235,115,191,138,251,92,172,230,3],"doubles|X|25":[3559,1945,306,225,98,189,130,252,87,164,222,3],"doubles|X|30":[3461,1862,298,224,104,160,139,243,93,160,210,3],"doubles|X|35":[3698,1951,433,230,104,159,166,250,94,164,227,3],"doubles|X|40":[3825,2065,325,227,112,185,151,240,79,156,230,3],"doubles|X|45":[4072,2179,473,248,121,193,168,257,90,197,246,3],"doubles|X|50":[4353,2496,463,248,134,199,173,270,119,206,244,3],"doubles|X|55":[4509,2185,518,250,137,233,228,286,122,252,301,2],"doubles|X|60":[7522,4146,854,277,185,282,370,340,166,429,476,2],"prodoubles|M|U24":[3198,1663,222,215,98,162,138,233,83,143,214,3],"prodoubles|M|25":[3095,1605,220,212,108,151,104,225,82,147,207,3],"prodoubles|M|30":[3186,1651,221,208,112,159,111,227,84,140,223,3],"prodoubles|M|35":[3239,1697,241,209,107,174,108,232,85,147,218,3],"prodoubles|M|40":[3474,1637,220,210,116,174,115,230,89,167,232,3],"prodoubles|M|45":[3637,1799,273,223,117,179,161,250,90,191,245,3],"prodoubles|M|50":[3825,1961,286,224,130,229,143,252,104,192,260,3],"prodoubles|M|55":[4096,1904,483,232,155,234,188,256,98,237,312,2],"prodoubles|W|U24":[3624,1888,308,254,115,199,151,269,98,167,203,3],"prodoubles|W|25":[3528,1815,245,241,109,194,166,261,96,167,216,3],"prodoubles|W|30":[3653,1871,282,235,125,194,136,264,95,159,208,3],"prodoubles|W|35":[3771,1856,254,240,124,201,146,262,96,185,214,3],"prodoubles|W|40":[3962,1948,262,264,136,219,163,281,101,189,223,3],"prodoubles|W|45":[4206,1980,271,265,151,253,216,287,115,269,232,3],"prodoubles|W|50":[4515,2182,418,267,164,275,183,287,114,225,266,3],"prodoubles|W|55":[6038,2890,876,299,188,312,334,328,132,356,327,2]};
 var HYROX_CAL = {"open|M":{"rs":0.4986,"xs":0.0685,"sh":[0.063,0.0362,0.0498,0.0545,0.066,0.026,0.0562,0.0734],"lap":[0.114,0.1157,0.1199,0.1202,0.1229,0.1225,0.1237,0.1627]},"open|W":{"rs":0.4914,"xs":0.0736,"sh":[0.0676,0.0311,0.0564,0.0598,0.0693,0.0264,0.0494,0.0639],"lap":[0.113,0.117,0.1203,0.12,0.1246,0.1221,0.1231,0.1587]},"pro|M":{"rs":0.485,"xs":0.073,"sh":[0.048,0.0456,0.0816,0.054,0.0525,0.0268,0.0624,0.0842],"lap":[0.1037,0.1162,0.1211,0.1217,0.1227,0.1228,0.1238,0.1546]},"pro|W":{"rs":0.479,"xs":0.072,"sh":[0.0641,0.0463,0.0588,0.0584,0.0672,0.0293,0.0565,0.0662],"lap":[0.1057,0.1159,0.121,0.1216,0.1251,0.1233,0.1262,0.1524]}};
+/* Wave E (critique fix, 2026-12-19): the standards note used to give
+   only the sample COUNT — the races behind the numbers were unnamed.
+   The pool is the one the standards were built from (research notes
+   hyrox-standards-research-2026-12-16, official results throughout);
+   it is named here so the standard can be checked against its source. */
+var HX_POOL_ZH = '樣本賽事池：2026 世界錦標賽（斯德哥爾摩，6 月）、柏林（2026 年 5 月）、紐約（2026 年 5 至 6 月）、EMEA 錦標賽（倫敦，2026）、APAC 錦標賽（布里斯班，2026）。';
+var HX_POOL_EN = 'Sample pool: 2026 World Championships (Stockholm, June), Berlin (May 2026), New York (May–June 2026), EMEA Championships (London, 2026), APAC Championships (Brisbane, 2026).';
 var HX_ST_ZH = ['滑雪機 1000 米', '推雪橇 50 米', '拉雪橇 50 米', '波比跳遠 80 米', '划船機 1000 米', '農夫走路 200 米', '沙袋弓步 100 米', '藥球 100 次'];
 var HX_ST_EN = ['SkiErg 1000m', 'Sled Push 50m', 'Sled Pull 50m', 'Burpee Broad Jump 80m', 'Rowing 1000m', 'Farmers Carry 200m', 'Sandbag Lunges 100m', 'Wall Balls 100'];
 function hxStLbl(i) { return EN ? HX_ST_EN[i] : HX_ST_ZH[i]; }
@@ -4935,8 +5037,8 @@ function hxRenderStd() {
     for (var i = 0; i < 8; i++) rows += '<tr><td>' + hxStLbl(i) + '</td><td class="fd">' + fmtTime(d[3 + i]) + '</td></tr>';
   }
   var note = n === 1
-    ? (EN ? 'Sample: 1 race only — station standards are not shown for a single-race sample. Source: official HYROX results.' : '樣本只有 1 場賽事 — 單場樣本不列分站標準。來源：HYROX 官方賽果。')
-    : (EN ? 'Standard: median of the 3rd-place finishers across ' + n + ' sample races. Source: official HYROX results.' : '標準為 ' + n + ' 場樣本賽事季軍成績的中位數。來源：HYROX 官方賽果。');
+    ? (EN ? 'Sample: 1 race only — station standards are not shown for a single-race sample. Source: official HYROX results. ' + HX_POOL_EN : '樣本只有 1 場賽事 — 單場樣本不列分站標準。來源：HYROX 官方賽果。' + HX_POOL_ZH)
+    : (EN ? 'Standard: median of the 3rd-place finishers across ' + n + ' sample races. Source: official HYROX results. ' + HX_POOL_EN : '標準為 ' + n + ' 場樣本賽事季軍成績的中位數。來源：HYROX 官方賽果。' + HX_POOL_ZH);
   body.innerHTML = '<div class="rk-tablewrap"><table class="rk"><tbody>' + rows + '</tbody></table></div>'
     + '<p style="margin-top:6px;font-size:12.5px;color:var(--dim)">' + note + '</p>';
 }
@@ -4951,6 +5053,10 @@ function hxReadMS(p) {
 function hxGapRun() {
   var out = document.getElementById('hx-out');
   out.style.display = 'block';
+  // Wave E: same 60-second field rule as the predictor (see msFieldsBad).
+  var hxBad = msFieldsBad('hx-my') || msFieldsBad('hx-my-run');
+  for (var bi = 0; bi < 8 && !hxBad; bi++) hxBad = msFieldsBad('hx-my-st' + bi);
+  if (hxBad) { out.textContent = EN ? 'Minutes and seconds must be under 60 — please check the time fields.' : '時間的分／秒欄位要小於 60，請再確認。'; return; }
   var d = HYROX_STD[hxStdKey()];
   if (!d) { out.textContent = EN ? 'No verified official standard is available for this group yet.' : '此組別暫時未有已核實的官方標準。'; return; }
   var mine = hxReadHMS('hx-my');
@@ -5199,6 +5305,15 @@ function predReadTime(p) {
   function rd(x) { var v = parseFloat(document.getElementById(p + x).value || '0'); return isNaN(v) ? 0 : v; }
   return rd('-h') * 3600 + rd('-m') * 60 + rd('-s');
 }
+/* Wave E (critique fix, 2026-12-19): the minute/second fields carry
+   max=59 attributes, but typed values are not clamped — 20:99 was
+   silently read as 21:39 and predicted on. Any minutes/seconds field
+   at 60 or above is a typo, and every calculator that reads h/m/s
+   fields now refuses it instead of absorbing it. */
+function msFieldsBad(p) {
+  function raw(x) { var el = document.getElementById(p + x); if (!el) return 0; var v = parseFloat(el.value || '0'); return isNaN(v) ? 0 : v; }
+  return raw('-m') >= 60 || raw('-m') < 0 || raw('-s') >= 60 || raw('-s') < 0;
+}
 function predRender(sex, inputs, vdotOpt, csOpt, bandMult, workout) {
   var out = document.getElementById('pred-out');
   var res = predCompute(sex, inputs, vdotOpt, csOpt, bandMult);
@@ -5248,6 +5363,7 @@ function predFail(msg) { var out = document.getElementById('pred-out'); out.styl
 function predRunA() {
   var sex = document.getElementById('pred-sex').value;
   var k1 = document.getElementById('pred-ev1').value;
+  if (msFieldsBad('pred-t1') || (document.getElementById('pred-second').style.display !== 'none' && msFieldsBad('pred-t2'))) { predFail(EN ? 'Minutes and seconds must be under 60 — please check the time fields.' : '時間的分／秒欄位要小於 60，請再確認。'); return; }
   var t1 = predReadTime('pred-t1');
   if (!t1 || t1 <= 0) { predFail('先輸入你的成績時間。'); return; }
   var inputs = [{ k: k1, t: t1 }];
@@ -5291,6 +5407,7 @@ function predRunB() {
     return;
   }
   if (tpl === 'interval') {
+    if (msFieldsBad('pred-w-rept')) { predFail(EN ? 'Minutes and seconds must be under 60 — please check the time fields.' : '時間的分／秒欄位要小於 60，請再確認。'); return; }
     var reps = num('pred-w-reps'), rd2 = num('pred-w-repd'), rest = num('pred-w-rest');
     var repT = predReadTime('pred-w-rept');
     if (reps < 3 || rd2 <= 0 || repT <= 0) { predFail('請填組數（至少 3 組）、每組距離與平均時間。'); return; }
@@ -5304,6 +5421,7 @@ function predRunB() {
     return;
   }
   if (tpl === 'tempo') {
+    if (msFieldsBad('pred-w-tt')) { predFail(EN ? 'Minutes and seconds must be under 60 — please check the time fields.' : '時間的分／秒欄位要小於 60，請再確認。'); return; }
     var km = num('pred-w-tkm');
     var tt = predReadTime('pred-w-tt');
     if (km <= 0 || tt < 900) { predFail('請輸入至少 15 分鐘的節奏跑距離與時間。'); return; }
@@ -5519,9 +5637,16 @@ function cdRow(r) {
   }
   var done = reminderDone(marker);
   var det = done ? remDetailGet(marker) : '';
+  // Wave E (critique fix, 2026-12-19): a closing that falls TODAY can
+  // never be reminded — the scheduler only sends at 7/1 days out and
+  // skips day 0 — so offering the signup here promised emails that
+  // could never arrive. The row links straight to the race page
+  // instead; the deadline itself is the call to action.
   var act = done
     ? '<span class="badge b-ok">' + (EN ? '✓ Signed up' : '✓ 已登記') + '</span>'
-    : '<button type="button" class="btn btn-line" data-cdremind="' + key + '" data-cdkind="' + a.kind + '">' + (a.kind === 'open' ? (EN ? 'Remind me' : '登記開報提醒') : (a.kind === 'ballot' ? (EN ? 'Remind me' : '登記抽籤提醒') : (EN ? 'Remind me' : '登記截止提醒'))) + '</button>';
+    : (d === 0 && a.kind !== 'open'
+      ? '<a class="btn btn-line" href="/race/' + key + '" style="text-decoration:none">' + (EN ? 'Closes today · View' : '今日截止 · 查看') + '</a>'
+      : '<button type="button" class="btn btn-line" data-cdremind="' + key + '" data-cdkind="' + a.kind + '">' + (a.kind === 'open' ? (EN ? 'Remind me' : '登記開報提醒') : (a.kind === 'ballot' ? (EN ? 'Remind me' : '登記抽籤提醒') : (EN ? 'Remind me' : '登記截止提醒'))) + '</button>');
   return '<div class="cd-wrap"><div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + (entryWindow(r) ? esc(entryWindowText(r)) : lbl + ' ' + fmtMDW(a.date) + timeTxt) + ' · 比賽日 ' + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div><div style="margin-top:4px">' + statusBadge(r) + '</div>'
     + (det ? '<div class="meta" style="margin-top:2px">' + (EN ? 'Signed up: ' : '已登記：') + esc(det) + '</div>' : '')
@@ -5620,13 +5745,20 @@ function renderCountdown() {
     var list = closings;
     if (CD_F.hk) list = list.filter(function (r) { return r.region === 'hong_kong'; });
     if (CD_F.road) list = list.filter(function (r) { return r.raceType === 'road'; });
+    // Wave E (critique fix, 2026-12-19): the third tier used to run to
+    // Infinity, so a page headed 截止倒數 listed closings eleven
+    // months out and the urgent ones drowned. The board now covers
+    // 90 days; further-out closings stay in the race catalogue (and
+    // in the full .ics subscription), and a closing line says how
+    // many were left beyond the horizon.
+    var beyond = list.filter(function (r) { var d = daysTo(cdAction(r).date); return d !== null && d > 90; }).length;
     if (!list.length) {
       el.innerHTML = '<div class="empty">' + (EN ? 'No verified closing dates match — loosen a filter to see more.' : '暫時沒有符合的已核實截止日期 — 放寬篩選可看更多。') + '</div>';
     } else {
       var tiers = [
         { max: 7, zh: '7 日內', en: 'Within 7 days' },
         { max: 30, zh: '8 至 30 日', en: '8–30 days' },
-        { max: Infinity, zh: '30 日後', en: 'More than 30 days away' }
+        { max: 90, zh: '31 至 90 日', en: '31–90 days' }
       ];
       var html = '', used = {};
       tiers.forEach(function (t) {
@@ -5634,6 +5766,7 @@ function renderCountdown() {
         rows.forEach(function (r) { used[r.sourceKey] = 1; });
         if (rows.length) html += '<div class="mine-gt" style="margin:16px 0 8px">' + (EN ? t.en : t.zh) + '</div>' + rows.map(cdRow).join('');
       });
+      if (beyond) html += '<p class="p-note" style="margin-top:12px">' + (EN ? beyond + ' more races close more than 90 days out — see the <a href="/races" style="color:var(--accent);font-weight:700">race catalogue</a>, or subscribe to the full deadline calendar below.' : '另有 ' + beyond + ' 場於 90 日後截止 — 可到<a href="/races" style="color:var(--accent);font-weight:700">賽事目錄</a>查看，或訂閱下方完整截止日曆。') + '</p>';
       el.innerHTML = html;
     }
     var cf = document.querySelectorAll('[data-cdf]');
@@ -5643,7 +5776,7 @@ function renderCountdown() {
     }
   }
   var sub = document.getElementById('cd-sub');
-  if (sub && closings.length && !sub.getAttribute('data-counted')) { sub.setAttribute('data-counted', '1'); sub.textContent += (EN ? ' (' + closings.length + ' races closing soon)' : '（' + closings.length + ' 場即將截止）'); }
+  if (sub && closings.length && !sub.getAttribute('data-counted')) { sub.setAttribute('data-counted', '1'); var soonN = closings.filter(function (r) { var d = daysTo(cdAction(r).date); return d !== null && d <= 90; }).length; sub.textContent += (EN ? ' (' + soonN + ' races closing within 90 days)' : '（' + soonN + ' 場於 90 日內截止）'); }
   // Home strip is headed 即將截止 (closing soon): openings never
   // appear in it (wave 4) — closings only, up to six, urgency order.
   // Wave 14: pure deadline order with NO cross-module dedupe — the
@@ -5667,8 +5800,16 @@ function keyStage(r) {
   var cands = [];
   var od = entryOpenDateOf(r);
   if (od) cands.push({ d: od, zh: '日後開報', zh0: '開報', en: 'days to opening', en0: 'Opening' });
-  if (r.ballotCloseDate) cands.push({ d: r.ballotCloseDate, zh: '日後抽籤截止', zh0: '抽籤截止', en: 'days to ballot close', en0: 'Ballot close' });
+  // Wave D (19 Dec critique): the entry-deadline candidate is pushed
+  // BEFORE the ballot-close candidate so a same-day tie resolves to
+  // the entry deadline's label. A mixed race (Gold Coast) whose
+  // ballot close and entry deadline share one date showed 抽籤截止
+  // here while its own deadline chip on the same row said 報名截止 —
+  // two names for one date. Ballot-only races are unaffected: their
+  // entry-deadline label is 抽籤截止 too. An EARLIER ballot close
+  // still wins outright — it is the next stage a runner can act on.
   if (r.entryDeadline) cands.push({ d: r.entryDeadline, zh: (r.entryType === 'ballot' ? '日後抽籤截止' : '日後截止'), zh0: (r.entryType === 'ballot' ? '抽籤截止' : '截止'), en: (r.entryType === 'ballot' ? 'days to ballot close' : 'days left'), en0: (r.entryType === 'ballot' ? 'Ballot close' : 'Deadline') });
+  if (r.ballotCloseDate) cands.push({ d: r.ballotCloseDate, zh: '日後抽籤截止', zh0: '抽籤截止', en: 'days to ballot close', en0: 'Ballot close' });
   var w = entryWindow(r);
   if (w) cands.push({ d: String(r.entryWindowClose).slice(0, 10), zh: '日後截止', zh0: '截止', en: 'days left', en0: 'Deadline' });
   if (r.payDeadline) cands.push({ d: r.payDeadline, zh: '日後繳費截止', zh0: '繳費截止', en: 'days to payment deadline', en0: 'Payment deadline' });
@@ -5873,7 +6014,14 @@ function renderOpenings() {
     var od = entryOpenDateOf(r);
     if (!od) return false;
     var d = daysToDate(od);
-    return d !== null && d >= 0 && !raceFinished(r);
+    if (d === null || d < 0 || raceFinished(r)) return false;
+    // Wave E (critique fix, 2026-12-19): the board filtered on the
+    // opening DATE alone, so a race that opened this morning (Amsterdam,
+    // 19 Dec) still sat under 即將開報 in the evening. A race the phase
+    // machine already counts as enterable has opened — it leaves the
+    // board, whatever its opening date says.
+    var p = entryPhase(r);
+    return p !== 'open' && p !== 'ballot-open' && p !== 'partial' && p !== 'closed';
   });
   rows.sort(function (a, b) { return String(entryOpenDateOf(a)).localeCompare(String(entryOpenDateOf(b))); });
   if (!rows.length) {
@@ -5882,10 +6030,13 @@ function renderOpenings() {
   }
   function group(title, list) { return list.length ? '<div class="mine-gt" style="margin:14px 0 8px">' + title + '</div>' + list.map(openingRow).join('') : ''; }
   var wk = rows.filter(function (r) { return daysToDate(entryOpenDateOf(r)) <= 7; });
+  // Wave E: this group is a rolling 30-day window, not the calendar
+  // month — from 19 Dec it held 1 Jan and 11 Jan openings under a
+  // 「本月開報」 heading. The heading now says what the window is.
   var mo = rows.filter(function (r) { var d = daysToDate(entryOpenDateOf(r)); return d > 7 && d <= 30; });
   var later = rows.filter(function (r) { return daysToDate(entryOpenDateOf(r)) > 30; });
   host.innerHTML = group(EN ? 'Opening this week' : '本週開報', wk)
-    + group(EN ? 'Opening this month' : '本月開報', mo)
+    + group(EN ? 'Opening within 30 days' : '30 日內開報', mo)
     + group(EN ? 'Opening later' : '稍後開報', later);
   bindOpenings();
 }
@@ -6792,6 +6943,15 @@ function init(data) {
     this.classList.toggle('on', !!F.dist[k]);
     applyFilter(true);
   };
+  // budget chips (single-select; wave D) — the cap is a HK$ ceiling
+  // on the derived entry fee (see matchRace).
+  var bchips = document.querySelectorAll('#chips-budget .chip');
+  for (var bi2 = 0; bi2 < bchips.length; bi2++) bchips[bi2].onclick = function () {
+    for (var bj = 0; bj < bchips.length; bj++) bchips[bj].classList.remove('on');
+    this.classList.add('on');
+    F.budget = parseInt(this.getAttribute('data-budget') || '0', 10) || 0;
+    applyFilter(true);
+  };
   // entry-status chips (single-select)
   var schips = document.querySelectorAll('#chips-status .chip');
   for (var si = 0; si < schips.length; si++) schips[si].onclick = function () {
@@ -6876,7 +7036,7 @@ function init(data) {
   document.getElementById('view-card').addEventListener('click', function () { track('view_compact_toggle'); setView('card'); });
   document.getElementById('view-compact').addEventListener('click', function () { track('view_compact_toggle'); setView('compact'); });
   document.getElementById('tb-clear').addEventListener('click', function () {
-    F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '', relay: false, sort: 'deadline' };
+    F = { sport: '', leisure: false, region: '', type: '', month: '', dist: {}, status: '', hidePast: true, method: '', q: '', relay: false, sort: 'deadline', budget: 0 };
     var ssel = document.getElementById('tb-sortsel'); if (ssel) ssel.value = 'deadline';
     var rq = document.querySelector('[data-quick="relay"]'); if (rq) rq.classList.remove('on');
     var se = document.getElementById('f-search'); if (se) se.value = '';
@@ -6889,6 +7049,8 @@ function init(data) {
     document.getElementById('tg-hideclosed').classList.add('on');
     var dcs = document.querySelectorAll('#chips-dist .chip');
     for (var dci = 0; dci < dcs.length; dci++) dcs[dci].classList.remove('on');
+    var bcs2 = document.querySelectorAll('#chips-budget .chip');
+    for (var bci = 0; bci < bcs2.length; bci++) bcs2[bci].classList.toggle('on', bcs2[bci].getAttribute('data-budget') === '');
     var scs = document.querySelectorAll('#chips-status .chip');
     for (var sci = 0; sci < scs.length; sci++) scs[sci].classList.toggle('on', scs[sci].getAttribute('data-status') === '');
     var cs = document.querySelectorAll('#chips .chip');
@@ -7210,6 +7372,8 @@ function init(data) {
       if (qst) { F.status = qst; applied = true; var sst = document.querySelectorAll('#chips-status .chip'); for (var ssi = 0; ssi < sst.length; ssi++) sst[ssi].classList.toggle('on', sst[ssi].getAttribute('data-status') === qst); }
       var qmt = qp.get('method');
       if (qmt) { F.method = qmt; var fme = document.getElementById('f-method'); if (fme) fme.value = qmt; applied = true; }
+      var qbg = qp.get('budget');
+      if (qbg) { var bgv = parseInt(qbg, 10); if (bgv > 0) { F.budget = bgv; applied = true; var bce = document.querySelectorAll('#chips-budget .chip'); for (var bqi = 0; bqi < bce.length; bqi++) bce[bqi].classList.toggle('on', bce[bqi].getAttribute('data-budget') === String(bgv)); } }
       var qso = qp.get('sort');
       if (qso && ['deadline', 'date', 'fee'].indexOf(qso) >= 0) { F.sort = qso; var ssel2 = document.getElementById('tb-sortsel'); if (ssel2) ssel2.value = qso; }
       if (qp.get('mode') === 'all') applied = true;
@@ -7838,7 +8002,7 @@ const PRED_PANEL = `    <div class="panel" id="pred-panel" style="margin-bottom:
       </div>
       <div style="margin-top:12px"><button type="button" class="btn btn-red" id="pred-btn">預測成績</button></div>
       <div class="answer" id="pred-out" style="display:none"></div>
-      <p class="p-note">預測按世界田徑評分表與已發表的運動科學模型計算，只屬估算。天氣調整按馬拉松天氣研究推算，只適用於 5000 米或以上。</p>
+      <p class="p-note">預測按世界田徑評分表與已發表的運動科學模型計算，只屬估算。以短距離成績推算長距離（或相反）的不確定性較大，上面「合理範圍」已按距離差距擴闊；輸入兩項成績會較準。天氣調整按馬拉松天氣研究推算，只適用於 5000 米或以上。</p>
     </div>`;
 function predPanel(lang) {
   if (lang !== 'en') return PRED_PANEL;
@@ -7907,7 +8071,7 @@ function predPanel(lang) {
       </div>
       <div style="margin-top:12px"><button type="button" class="btn btn-red" id="pred-btn">Predict my times</button></div>
       <div class="answer" id="pred-out" style="display:none"></div>
-      <p class="p-note">Predictions are calculated from the World Athletics scoring tables and published sports-science models — estimates only. Weather adjustment follows published marathon weather research and applies to 5000 m and above.</p>
+      <p class="p-note">Predictions are calculated from the World Athletics scoring tables and published sports-science models — estimates only. Predicting a long distance from a short-distance result (or the reverse) is less certain; the range above widens with the distance gap, and entering two results improves it. Weather adjustment follows published marathon weather research and applies to 5000 m and above.</p>
     </div>`;
 }
 // Cloudflare Web Analytics beacon (allez.hk site token) — loaded once
@@ -8273,8 +8437,9 @@ const EN_SUBS = [
   // toolbar / list
   ["+ ' / ' + RACES.length + ' 場'", "+ ' / ' + RACES.length + ' races'"],
   ["'顯示 '", "'Showing '"],
-  ["document.getElementById('races-title').textContent = m === 'curated' ? '今季香港精選' : '賽事';",
-   "document.getElementById('races-title').textContent = m === 'curated' ? 'Hong Kong picks this season' : 'Races';"],
+  ["document.getElementById('races-title').textContent = m === 'curated' ? '今季精選' : '賽事';",
+   "document.getElementById('races-title').textContent = m === 'curated' ? 'This season\\'s picks' : 'Races';"],
+  ["'精選準則：資料齊全（費用、截止日期、地點、報名方法）而且仍可報名；香港賽事須獲認可，有套票的海外賽事亦入選。'", "'How picks are chosen: complete details (fee, deadline, venue, entry method) with entries still open; Hong Kong races must also carry recognised backing, and overseas races with a travel package are included.'"],
   ["'全部賽事 — 最新消息以官方公布為準。'", "'All races — check official announcements for the latest.'"],
   ["document.getElementById('tb-toggle-label').textContent = open ? '收起' : '展開';",
    "document.getElementById('tb-toggle-label').textContent = open ? 'Collapse' : 'Expand';"],

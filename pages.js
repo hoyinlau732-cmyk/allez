@@ -123,6 +123,14 @@ const TOOLBAR = `  <div class="toolbar" id="toolbar">
       <button class="chip" data-dist="short">短途・歡樂跑</button>
       <button class="chip" data-dist="ultra">超馬・越野</button>
     </div>
+    <div class="chips" id="chips-budget">
+      <span class="tb-label">預算</span>
+      <button class="chip on" data-budget="">不限</button>
+      <button class="chip" data-budget="500">HK$500 內</button>
+      <button class="chip" data-budget="1000">HK$1,000 內</button>
+      <button class="chip" data-budget="2000">HK$2,000 內</button>
+      <button class="chip" data-budget="5000">HK$5,000 內</button>
+    </div>
     <div class="chips" id="chips-status">
       <span class="tb-label">報名</span>
       <button class="chip on" data-status="">全部</button>
@@ -146,8 +154,8 @@ const TOOLBAR = `  <div class="toolbar" id="toolbar">
     </div>
   </div>`;
 const SEC_RACES = `  <section class="sec" id="sec-races">
-    <div class="sec-head"><h2 id="races-title">今季香港精選</h2><span class="line"></span></div>
-    <p class="sec-sub" id="races-sub"></p>
+    <div class="sec-head"><h2 id="races-title">今季精選</h2><span class="line"></span></div>
+    <p class="sec-sub" id="races-sub">精選準則：資料齊全（費用、截止日期、地點、報名方法）而且仍可報名；香港賽事須獲認可，有套票的海外賽事亦入選。</p>
     <div class="grid" id="grid"></div>
     <div class="empty" id="grid-empty" style="display:none">沒有符合的賽事，試試放寬條件或清除篩選。</div>
     <div class="more"><button class="btn btn-line" id="more-btn" style="display:none;padding:11px 22px">顯示更多</button></div>
@@ -469,7 +477,7 @@ function hubRegions(lang) {
 const HUB_REGIONS = hubRegions('zh');
 const CAL_SEC = `  <section class="sec" id="sec-calendar">
     <div class="sec-head"><h2>賽事日曆</h2><span class="line"></span></div>
-    <p class="sec-sub">本頁只看比賽日：每場賽事在哪一天舉行，一目了然。</p>
+    <p class="sec-sub">比賽日與關鍵日期同在一曆：邊日比賽、邊日截止、開報、公布結果與繳費，一目了然。</p>
     <p class="p-note" style="margin-top:6px">想查開報、抽籤與報名截止日期？請看<a href="/deadlines" style="color:var(--accent);font-weight:700">截止倒數</a>。</p>
     <div class="chips" id="cal-sports" style="margin-top:2px"></div>
     <p style="font-size:13.5px;color:var(--dim);margin-top:10px" id="cal-invite"></p>
@@ -602,6 +610,12 @@ const PAGES_EN_SUBS = [
   ["<span class=\"tb-label\">距離</span>", "<span class=\"tb-label\">Distance</span>"],
   [">短途・歡樂跑</button>", ">Short · Fun run</button>"],
   [">超馬・越野</button>", ">Ultra · Trail</button>"],
+  ["<span class=\"tb-label\">預算</span>", "<span class=\"tb-label\">Budget</span>"],
+  [">不限</button>", ">Any</button>"],
+  [">HK$500 內</button>", ">Within HK$500</button>"],
+  [">HK$1,000 內</button>", ">Within HK$1,000</button>"],
+  [">HK$2,000 內</button>", ">Within HK$2,000</button>"],
+  [">HK$5,000 內</button>", ">Within HK$5,000</button>"],
   ["<span class=\"tb-label\">報名</span>", "<span class=\"tb-label\">Entry status</span>"],
   [">全部</button>", ">All</button>"],
   [">報名中</button>", ">Entries open</button>"],
@@ -619,7 +633,8 @@ const PAGES_EN_SUBS = [
   ["<option value=\"lottery\">抽籤</option>", "<option value=\"lottery\">Ballot</option>"],
   ["<option value=\"fcfs\">先到先得</option>", "<option value=\"fcfs\">First come, first served</option>"],
   // races section
-  ["<h2 id=\"races-title\">今季香港精選</h2>", "<h2 id=\"races-title\">Hong Kong picks this season</h2>"],
+  ["<h2 id=\"races-title\">今季精選</h2>", "<h2 id=\"races-title\">This season's picks</h2>"],
+  ["精選準則：資料齊全（費用、截止日期、地點、報名方法）而且仍可報名；香港賽事須獲認可，有套票的海外賽事亦入選。", "How picks are chosen: complete details (fee, deadline, venue, entry method) with entries still open; Hong Kong races must also carry recognised backing, and overseas races with a travel package are included."],
   [">精選</button>", ">Featured</button>"],
   [">全部賽事</button>", ">All races</button>"],
   [">卡片</button>", ">Cards</button>"],
@@ -752,7 +767,7 @@ const PAGES_EN_SUBS = [
   ["style=\"vertical-align:2px\">合作</span>", "style=\"vertical-align:2px\">Partner</span>"],
   ["2027 新一期 — 為海外馬拉松做好準備，全期 12 堂，由 Sportiverse 提供。", "New 2027 term — get ready for an overseas marathon over 12 sessions, provided by Sportiverse."],
   ["課程與報名 →", "Class & sign up →"],
-  ["<h2>今季香港精選</h2>", "<h2>Hong Kong picks this season</h2>"],
+  ["<h2>今季精選</h2>", "<h2>This season's picks</h2>"],
   // home overhaul blocks (2026-12-18)
   ["<h2>精選賽事</h2>", "<h2>Featured races</h2>"],
   ["<h2>套票賽事</h2>", "<h2>Races with travel packages</h2>"],
@@ -785,7 +800,7 @@ const PAGES_EN_SUBS = [
   ["<span class=\"tt\">手球</span><span class=\"ts\">聯賽・公開賽</span>", "<span class=\"tt\">Handball</span><span class=\"ts\">Leagues · Opens</span>"],
   // calendar
   ["<h2>賽事日曆</h2>", "<h2>Race calendar</h2>"],
-  ["本頁只看比賽日：每場賽事在哪一天舉行，一目了然。", "Race days only: the day each race is held, at a glance."],
+  ["比賽日與關鍵日期同在一曆：邊日比賽、邊日截止、開報、公布結果與繳費，一目了然。", "Race days and key dates on one calendar: race day, deadlines, openings, results and payment dates at a glance."],
   [">‹ 上月</button>", ">‹ Prev</button>"],
   [">下月 ›</button>", ">Next ›</button>"],
   ["<span class=\"cal-mk\">實心＝已報名</span>", "<span class=\"cal-mk\">Filled = entered</span>"],
