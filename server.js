@@ -2727,6 +2727,15 @@ function statusLabelForAi(r) {
 // (same rates, amounts kept in fee-note order) so answers quote the
 // same conversion the visitor sees on the card.
 const FX_SRV = { USD: 7.83, EUR: 8.45, GBP: 10.12, AUD: 5.11, NZD: 4.22, CAD: 5.45, CHF: 9.08, JPY: 0.0485, KRW: 0.00591, TWD: 0.237, SGD: 6.04, THB: 0.231, CNY: 1.17, MYR: 1.88, PHP: 0.122, VND: 0.0003, IDR: 0.000425, INR: 0.087, QAR: 2.15, AED: 2.13, DKK: 1.13, SEK: 0.75, NOK: 0.77, ISK: 0.063 };
+// Display symbol per currency for PAIRED conversions (fix 2026-12-19,
+// live AI-answer test Q10): fxEstimate used to list bare HK$ figures
+// in fee-note order, and the model spliced one race's Aquabike
+// conversion (NZ$299 ≈ HK$1,260) onto its NZ$29 membership add-on.
+// Every conversion is now printed glued to the source amount it was
+// computed from, so a quoted HK$ figure can only travel with its own
+// amount; amounts with no pair in the line carry no conversion at all.
+const FX_SYM = { USD: 'US$', EUR: '€', GBP: '£', AUD: 'A$', NZD: 'NZ$', CAD: 'C$', CHF: 'CHF ', JPY: '¥', KRW: '₩', TWD: 'NT$', SGD: 'S$', THB: '฿', CNY: 'CNY ', MYR: 'RM ', PHP: '₱', VND: '₫', IDR: 'Rp ', INR: '₹', QAR: 'QAR ', AED: 'AED ', DKK: 'DKK ', SEK: 'SEK ', NOK: 'NOK ', ISK: 'ISK ' };
+function fxPair(code, amt, hkd) { return (FX_SYM[code] || (code + ' ')) + Number(amt).toLocaleString('en-US') + ' ≈ HK$' + Number(hkd).toLocaleString('en-US'); }
 function fxEstimate(r) {
   // STRUCTURED-FIRST (fee/stage migration, 2026-12-19): a record with
   // a structured fee converts its flagged genuine amounts (fxSrv
@@ -2742,18 +2751,18 @@ function fxEstimate(r) {
       const hkdS = it.amount * FX_SRV[it.currency];
       if (!(hkdS > 0)) continue;
       const vS = hkdS >= 1000 ? Math.round(hkdS / 10) * 10 : Math.round(hkdS);
-      const kS = it.currency + ':' + vS;
+      const kS = it.currency + ':' + it.amount;
       if (seenS[kS]) continue; seenS[kS] = 1;
-      partsS.push('HK$' + vS.toLocaleString('en-US'));
+      partsS.push(fxPair(it.currency, it.amount, vS));
     }
-    return partsS.length ? '港幣約 ' + partsS.slice(0, 6).join(' / ') + '（估算）' : '';
+    return partsS.length ? partsS.slice(0, 8).join(' / ') + '（港幣估算）' : '';
   }
   if (!r.feeNote || r.region === 'hong_kong') return '';
   if (feeClaimsUnpublished(r.feeNote)) return '';
   const f = String(r.feeNote), found = [];
   function grab(re, code) {
     let mm; re.lastIndex = 0;
-    while ((mm = re.exec(f)) && found.length < 8) {
+    while ((mm = re.exec(f)) && found.length < 12) {
       let raw = mm[1];
       if (/^[0-9]{1,3}([.][0-9]{3})+$/.test(raw)) raw = raw.split('.').join('');
       else if (raw.indexOf(',') >= 0 && raw.indexOf('.') >= 0) raw = raw.split('.').join('').split(',').join('.');
@@ -2806,11 +2815,11 @@ function fxEstimate(r) {
   for (const x of found) {
     const hkd = x.amt * FX_SRV[x.code];
     const v = hkd >= 1000 ? Math.round(hkd / 10) * 10 : Math.round(hkd);
-    const k2 = x.code + ':' + v;
+    const k2 = x.code + ':' + x.amt;
     if (seen[k2]) continue; seen[k2] = 1;
-    parts.push('HK$' + v.toLocaleString('en-US'));
+    parts.push(fxPair(x.code, x.amt, v));
   }
-  return parts.length ? '港幣約 ' + parts.slice(0, 6).join(' / ') + '（估算）' : '';
+  return parts.length ? parts.slice(0, 8).join(' / ') + '（港幣估算）' : '';
 }
 
 function raceLine(r, withGuide) {
@@ -2830,6 +2839,15 @@ function raceLine(r, withGuide) {
   ];
   const fxSrv = fxEstimate(r);
   if (fxSrv) parts.push('費用（港幣估算）：' + fxSrv);
+  // Fix 2026-12-19 (live AI-answer test Q6): the flat qualifyNote
+  // field was never fed to the model — only deep.qualify was — so a
+  // race whose age/licence requirements live ONLY in qualifyNote
+  // (Madrid: 18+ on race day + RFEA licence) was described as having
+  // "no requirements listed", the opposite of the stored data. 72 of
+  // 346 records carry the field (avg ~114 chars, max 432), so the
+  // per-race token cost is small and bounded; fed in full, never
+  // truncated, because a cut requirement reads as a wrong one.
+  if (r.qualifyNote) parts.push('參賽資格：' + r.qualifyNote);
   if (r.certNote) parts.push('認證：' + r.certNote);
   if (r.deep) {
     if (r.deep.cert) parts.push('深度資料・認證：' + r.deep.cert);
@@ -2852,14 +2870,23 @@ const GROUND_RULES = '你是 ALLEZ 的助手，協助回答訪客關於比賽與
   + '（4）如果資料中沒有符合條件的賽事，老實說沒有，不要勉強推介。'
   + '（5）資料如有「費用（港幣估算）」，回答費用時要一併引用，不可說沒有港幣換算；報名狀態只可照資料的說法，不可用英文代碼或者其他字眼。'
   + '（6）資料中的「系統核對」行只是給你的內部判定依據，回答時絕對不可引用、複述或提及「系統核對」四字，也不可重複同一句說話，不可中途道歉重答 — 一次過寫完最終答案。'
-  + '（7）資料如標明某場賽事有「報名條件（必填）」（例如須持註冊運動員編號），該條件是硬性規定：回答時必須原樣講明，不可淡化、不可改寫成「建議」或「最好有」，更不可在同一答案內先說毋須、後說必須，或暗示未符合條件也可報名；只能說明先完成註冊、或向主辦單位查詢。';
+  + '（7）資料如標明某場賽事有「報名條件（必填）」（例如須持註冊運動員編號），該條件是硬性規定：回答時必須原樣講明，不可淡化、不可改寫成「建議」或「最好有」，更不可在同一答案內先說毋須、後說必須，或暗示未符合條件也可報名；只能說明先完成註冊、或向主辦單位查詢。'
+  + '（8）「系統核對・結論」為「未推介」的賽事，只可引用該行列出的原因說明，一個字都不可另加理由；費用是否超出訪客預算，只可以按「系統核對」行的港幣費用與「相對訪客預算」判定來說，不可自行按費用原文的個別金額推斷（原文可能列出多個組別，較平的組別可能仍在預算之內）。'
+  + '（9）港幣換算只可以引用「費用（港幣估算）」行內與該原幣金額配對的估算值；該行沒有為某個金額提供配對估算的，只可照列原幣金額，絕對不可自行換算或估計港幣金額，更不可將另一金額的估算配到這個金額上。';
 
 // English-mode visitors (body.lang === 'en', set by the client from the
 // page language): rule (3) is overridden — answer in English. All other
 // grounding rules still apply in full.
 function sysRules(body) {
   if (body && body.lang === 'en') {
-    return GROUND_RULES + ' IMPORTANT OVERRIDE: rule (3) does not apply here — the visitor is using the English version of the site, so answer in clear, natural English. Use the official English race names where the data provides them. Every other rule above still applies exactly.';
+    // Fix 2026-12-19 (live AI-answer test Q8): a single override
+    // appended AFTER the long Chinese rules was ignored once in ten
+    // (an English-mode visitor got a full Traditional-Chinese
+    // answer). The override now BOOKENDS the rules — first thing and
+    // last thing the model reads — and handleMatch/handleChat add a
+    // final reminder at the end of the user prompt as well.
+    const override = 'LANGUAGE OVERRIDE — HIGHEST PRIORITY: the visitor is using the English version of the site, so rule (3) below does NOT apply. You MUST write your ENTIRE answer in clear, natural English — every sentence, heading and list item — even though the rules and the race data are written in Chinese. Never answer in Chinese. Use the official English race names where the data provides them. Every other rule still applies exactly.';
+    return override + '\n' + GROUND_RULES + '\n' + override;
   }
   return GROUND_RULES;
 }
@@ -3029,7 +3056,7 @@ async function handleChat(body) {
   }).join('\n\n');
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: '賽事資料：\n' + context + '\n\n訪客問題：' + q + '\n\n請根據資料回答。如果有符合的賽事，逐場列出名稱、日期、地點、組別、報名方法與費用重點，並提醒報名截止（如有）。重要：每場賽事附有「系統核對」與「系統核對・結論」兩行，由系統按資料判定。結論為「可推介」的賽事即是現正接受報名（或抽籤進行中）而又符合訪客所講條件（包括預算）的賽事 — 不可說成沒有這類賽事，不可說它未開放或者超出預算；結論為「未推介」的，只可引用該行列出的原因。提及任何一場賽事時，必須按其「報名狀態」一行講明該場的狀態；報名已截止或賽事已完結的，只可作下屆參考簡短提及，不可寫成現正可報名的建議，亦不可不標明狀態。' },
+    { role: 'user', content: '賽事資料：\n' + context + '\n\n訪客問題：' + q + '\n\n請根據資料回答。如果有符合的賽事，逐場列出名稱、日期、地點、組別、報名方法與費用重點，並提醒報名截止（如有）。重要：每場賽事附有「系統核對」與「系統核對・結論」兩行，由系統按資料判定。結論為「可推介」的賽事即是現正接受報名（或抽籤進行中）而又符合訪客所講條件（包括預算）的賽事 — 不可說成沒有這類賽事，不可說它未開放或者超出預算；結論為「未推介」的，只可引用該行列出的原因。提及任何一場賽事時，必須按其「報名狀態」一行講明該場的狀態；報名已截止或賽事已完結的，只可作下屆參考簡短提及，不可寫成現正可報名的建議，亦不可不標明狀態。' + (isEn(body) ? '\n\nFINAL REMINDER: Write the ENTIRE answer in English.' : '') },
   ], { temperature: 0.4, maxTokens: 3500 });
   return { answer, races: ordered.map(r => r.sourceKey) };
 }
@@ -3398,7 +3425,7 @@ async function handleMatch(body) {
     + (shoeSize ? '；鞋碼：' + shoeSize : '') + (diet ? '；飲食／恢復習慣：' + diet : '') + (target ? '；目標賽事：' + target : '') + '。';
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
-    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「幫我選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。候選中如有報名已截止的賽事（例如渣打香港馬拉松），絕對不可以說成可以報名；如它配合訪客的目標，可以簡短提及它已截止、建議留意下屆，主要推介仍以未截止的賽事為準。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。重要：每場候選都附有「系統核對」一行。凡系統核對標示為「接受報名中」或「抽籤進行中」、費用屬「預算內」、而賽事資料未有列明資格限制的賽事，必須列入推介，不可以「未能確認資格」為由拒絕 — 資格一項照上文說明資料未有列明、報名前去官方頁面確認即可。只有在候選中完全沒有這類賽事時，才可以說沒有可以推介的賽事，而且要逐場說明最接近的賽事各自因為哪個已核實原因（已截止／超出預算／組別不合）未被推介。每場候選另附「系統核對・結論」一行，由系統按資料判定：結論為「可推介」的賽事必須列入推介，不可以任何理由略過或者改稱未能確認；結論為「未推介」的，只可引用該行列出的原因說明，不可另加理由。' },
+    { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「幫我選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。候選中如有報名已截止的賽事（例如渣打香港馬拉松），絕對不可以說成可以報名；如它配合訪客的目標，可以簡短提及它已截止、建議留意下屆，主要推介仍以未截止的賽事為準。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。重要：每場候選都附有「系統核對」一行。凡系統核對標示為「接受報名中」或「抽籤進行中」、費用屬「預算內」、而賽事資料未有列明資格限制的賽事，必須列入推介，不可以「未能確認資格」為由拒絕 — 資格一項照上文說明資料未有列明、報名前去官方頁面確認即可。只有在候選中完全沒有這類賽事時，才可以說沒有可以推介的賽事，而且要逐場說明最接近的賽事各自因為哪個已核實原因（已截止／超出預算／組別不合）未被推介。每場候選另附「系統核對・結論」一行，由系統按資料判定：結論為「可推介」的賽事必須列入推介，不可以任何理由略過或者改稱未能確認；結論為「未推介」的，只可引用該行列出的原因說明，不可另加理由。最後重申：未推介賽事的原因只限其結論行所列，一個字都不可另加（包括費用理由）；費用是否超出預算，一律以「系統核對」行的港幣費用及預算判定為準，不可自行按費用原文的個別金額判斷。' + (isEn(body) ? '\n\nFINAL REMINDER: Write the ENTIRE answer in English.' : '') },
   // maxTokens is now a pure writing cap (thinking disabled): measured
   // match answers run ~1,600 chars (~1,100 tokens); 3,000 leaves ample
   // headroom for a full 5-race answer without letting a rambling tail
