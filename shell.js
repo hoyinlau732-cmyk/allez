@@ -4512,6 +4512,104 @@ function relatedRaces(r) {
   var byDate = function (a, b) { return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')); };
   return sameRegion.sort(byDate).concat(sameKind.sort(byDate)).slice(0, 4);
 }
+/* Plan B for ballot races (insurance build, 2026-12-20): a ballot is
+   the one entry route that can leave a runner with nothing — no
+   place and no plan. Every ballot race therefore names its honest
+   fallbacks up front, on its detail page and under a match answer
+   that recommends it. Selection is deterministic, from stored
+   fields only — an alternative must be
+     (a) in the same region, or a neighbouring region per
+         PLANB_NEIGHBOURS below,
+     (b) raced in the same or an adjacent month as the ballot race,
+     (c) NOT decided by ballot — entryType fcfs or qualifying, the
+         routes whose published terms, not a draw, decide the place,
+     (d) enterable today (phase open / partial), or holding a
+         published future entry window (a stored opening date,
+         entry window or open-stage date still to come),
+     (e) not finished, with a race date today or later.
+   Order: same region before neighbouring, core-tier first, then
+   closest month, then same sport/type, then earliest date, then
+   key — the same ballot race always yields the same three names.
+   Fees shown are each race's stored fee line (feeShort, the same
+   guarded figure the cards use); nothing is estimated and no trip
+   total is ever computed. No qualifying alternative → no block. */
+var PLANB_NEIGHBOURS = {
+  hong_kong: ['china', 'taiwan'], china: ['hong_kong', 'taiwan', 'japan', 'korea'], taiwan: ['china', 'hong_kong', 'japan', 'philippines'],
+  japan: ['korea', 'china', 'taiwan'], korea: ['japan', 'china'], philippines: ['taiwan', 'vietnam', 'hong_kong'],
+  singapore: ['malaysia', 'indonesia', 'thailand', 'vietnam'], malaysia: ['singapore', 'thailand', 'indonesia'],
+  thailand: ['malaysia', 'vietnam', 'singapore'], vietnam: ['thailand', 'china', 'singapore', 'philippines'],
+  indonesia: ['singapore', 'malaysia'], india: [], kazakhstan: ['china'],
+  usa: ['canada', 'mexico'], canada: ['usa'], mexico: ['usa'], panama: [], brazil: ['peru', 'argentina'],
+  chile: ['argentina', 'peru'], argentina: ['chile'], peru: ['chile', 'ecuador', 'brazil'], ecuador: ['peru'],
+  uk: ['ireland', 'france', 'netherlands', 'germany'], ireland: ['uk'], france: ['uk', 'spain', 'italy', 'switzerland', 'germany', 'netherlands'],
+  germany: ['netherlands', 'austria', 'czechia', 'poland', 'denmark', 'france', 'switzerland'], netherlands: ['germany', 'uk', 'denmark'],
+  spain: ['france', 'portugal', 'andorra'], portugal: ['spain'], andorra: ['spain', 'france'],
+  italy: ['austria', 'switzerland', 'france', 'croatia', 'slovenia'], austria: ['germany', 'italy', 'switzerland', 'czechia', 'slovenia'],
+  switzerland: ['france', 'germany', 'italy', 'austria'], czechia: ['germany', 'austria', 'poland'], poland: ['germany', 'czechia'],
+  denmark: ['germany', 'sweden', 'netherlands', 'norway'], sweden: ['denmark', 'norway', 'finland'], norway: ['sweden', 'denmark', 'finland'],
+  finland: ['sweden', 'norway'], iceland: ['uk'], greece: ['turkey', 'italy'], turkey: ['greece'],
+  croatia: ['slovenia', 'italy', 'austria'], slovenia: ['croatia', 'austria', 'italy'], romania: [], latvia: [],
+  australia: ['new_zealand'], new_zealand: ['australia'], south_africa: [],
+  oman: ['uae', 'qatar'], qatar: ['uae', 'oman'], uae: ['qatar', 'oman']
+};
+function planBMonthIdx(d) { return d ? (Number(String(d).slice(0, 4)) * 12 + Number(String(d).slice(5, 7))) : null; }
+function planBHasFutureWindow(o) {
+  var od = entryOpenDateOf(o);
+  if (od && daysToDate(od) !== null && daysToDate(od) > 0) return true;
+  if (o.entryWindowOpen && Date.parse(o.entryWindowOpen) > Date.now()) return true;
+  if (Array.isArray(o.stages)) {
+    for (var i = 0; i < o.stages.length; i++) {
+      var s = o.stages[i];
+      if ((s.kind === 'entry-open' || s.kind === 'ballot-open' || s.kind === 'route-open') && s.date && daysToDate(s.date) !== null && daysToDate(s.date) > 0) return true;
+    }
+  }
+  return false;
+}
+function planBFor(r) {
+  if (!r || r.entryType !== 'ballot' || !r.startDate) return [];
+  var myMonth = planBMonthIdx(r.startDate);
+  if (myMonth === null) return [];
+  var near = PLANB_NEIGHBOURS[r.region] || [];
+  var scored = [];
+  for (var i = 0; i < RACES.length; i++) {
+    var o = RACES[i];
+    if (o.sourceKey === r.sourceKey || !o.startDate || raceFinished(o)) continue;
+    if (o.entryType !== 'fcfs' && o.entryType !== 'qualifying') continue;
+    var sameRegion = o.region === r.region;
+    if (!sameRegion && near.indexOf(o.region) < 0) continue;
+    var om = planBMonthIdx(o.startDate);
+    if (om === null || Math.abs(om - myMonth) > 1) continue;
+    var dd = daysToDate(o.startDate);
+    if (dd === null || dd < 0) continue;
+    var ph = entryPhase(o);
+    var live = (ph === 'open' || ph === 'partial');
+    if (!live && !(ph === 'upcoming' && planBHasFutureWindow(o))) continue;
+    scored.push({ o: o, sameRegion: sameRegion ? 0 : 1, core: o.coreTier === 1 ? 0 : 1, mdiff: Math.abs(om - myMonth), sameKind: (o.sport === r.sport && o.raceType === r.raceType) ? 0 : 1 });
+  }
+  scored.sort(function (a, b) {
+    if (a.sameRegion !== b.sameRegion) return a.sameRegion - b.sameRegion;
+    if (a.core !== b.core) return a.core - b.core;
+    if (a.mdiff !== b.mdiff) return a.mdiff - b.mdiff;
+    if (a.sameKind !== b.sameKind) return a.sameKind - b.sameKind;
+    var c = String(a.o.startDate).localeCompare(String(b.o.startDate));
+    if (c) return c;
+    return String(a.o.sourceKey).localeCompare(String(b.o.sourceKey));
+  });
+  return scored.slice(0, 3).map(function (s) { return s.o; });
+}
+function planBHtml(r) {
+  var alts = planBFor(r);
+  if (!alts.length) return '';
+  var rows = alts.map(function (o) {
+    var meta = (o.startDate ? fmtMDW(o.startDate) + ' · ' : '') + esc(REGION_ZH[o.region] || o.region || '') + ' · ' + esc(phaseLabelTxt(o));
+    var fs = feeShort(o);
+    if (fs) meta += ' · ' + esc(fs);
+    return '<div class="rel-row"><a href="/race/' + esc(o.sourceKey) + '">' + esc(dispName(o)) + '</a><span class="rel-meta">' + meta + '</span></div>';
+  }).join('');
+  return '<div class="relblock"><div class="rel-title">' + (EN ? 'Plan B — if the ballot does not come off' : '抽籤落選的後備選擇') + '</div>'
+    + '<div style="font-size:13px;color:var(--dim);margin:2px 0 6px">' + (EN ? 'These races do not allocate places by ballot, and their entry routes are published — a workable fallback in the same season.' : '以下賽事不以抽籤分配名額，報名途徑已公布，同季可作後備計劃。') + '</div>'
+    + rows + '</div>';
+}
 function paintRaceDetail(host, key, r) {
   // The page already heads itself with the race name (H1 + meta line);
   // the full card repeats both as its own title block, so strip the
@@ -4530,6 +4628,9 @@ function paintRaceDetail(host, key, r) {
     + '<button type="button" class="btn btn-line" data-washare="' + esc(key) + '">WhatsApp</button>'
     + '<button type="button" class="btn btn-line" data-tgshare="' + esc(key) + '">Telegram</button>'
     + '<button type="button" class="btn btn-line" data-share="' + esc(key) + '">' + (EN ? 'Share link' : '分享連結') + '</button></div>';
+  // Insurance build (2026-12-20): a ballot race carries its Plan B
+  // block on its own page — see planBFor for the selection rule.
+  html += planBHtml(r);
   var rel = relatedRaces(r);
   if (rel.length) {
     html += '<div class="relblock"><div class="rel-title">' + (EN ? 'Related races' : '相關賽事') + '</div>'
@@ -6803,6 +6904,15 @@ function showAnswer(el, data) {
           + (hasLivePackage(r) ? ' ' + pkgBadge(r) : '');
       }).join('');
       if (chips) h += '<div class="chips" style="margin-top:10px">' + chips + '</div>';
+      // Insurance build (2026-12-20): when the answer recommends a
+      // ballot race, its Plan B block rides under the answer — the
+      // first ballot race in the returned order only, so the answer
+      // stays readable. Same deterministic selection as the detail
+      // page (planBFor); no qualifying alternative → nothing added.
+      for (var bi = 0; bi < data.races.length; bi++) {
+        var br = RACE_BY_KEY[data.races[bi]];
+        if (br && br.entryType === 'ballot') { h += planBHtml(br); break; }
+      }
     }
     h += aiDisclaimerHtml();
     el.innerHTML = h;
@@ -7791,15 +7901,21 @@ function head(title, page, lang, o) {
   };
   const desc = o.desc || (lang === 'zh-cn' ? I18N.convertT2S(DESC_I18N.zh) : (DESC_I18N[lang] || DESC_I18N.zh));
   const ogDesc = o.ogDesc || (lang === 'zh-cn' ? I18N.convertT2S(OGDESC_I18N.zh) : (OGDESC_I18N[lang] || OGDESC_I18N.zh));
-  const ogImage = o.ogImage || 'https://allez.hk/og.svg';
+  const canonical = o.canonical || (o.path ? 'https://allez.hk' + o.path : '');
+  // Share cards are PNG (ogimages.js): WhatsApp/Facebook/X do not render
+  // SVG og:images, so shared links previously showed no image at all.
+  const ogImage = o.ogImage || (en ? 'https://allez.hk/og-en.png' : 'https://allez.hk/og.png');
+  const ogImgType = /\.png($|\?)/.test(ogImage) ? 'image/png' : (/\.svg($|\?)/.test(ogImage) ? 'image/svg+xml' : '');
   return '<!DOCTYPE html>\n<html lang="' + ({ zh: 'zh-Hant', 'zh-cn': 'zh-Hans', en: 'en', ko: 'ko', ja: 'ja' }[lang] || 'zh-Hant') + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + title + '</title>\n'
     + '<meta name="description" content="' + desc + '">\n'
-    + (o.canonical ? '<link rel="canonical" href="' + o.canonical + '">\n' : '')
+    + (canonical ? '<link rel="canonical" href="' + canonical + '">\n' : '')
     + (o.noindex ? '<meta name="robots" content="noindex">\n' : '')
     + '<meta property="og:type" content="website">\n<meta property="og:site_name" content="ALLEZ">\n'
     + '<meta property="og:title" content="' + title + '">\n<meta property="og:description" content="' + ogDesc + '">\n'
     + '<meta property="og:image" content="' + ogImage + '">\n'
-    + (o.canonical ? '<meta property="og:url" content="' + o.canonical + '">\n' : '')
+    + '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+    + (ogImgType ? '<meta property="og:image:type" content="' + ogImgType + '">\n' : '')
+    + (canonical ? '<meta property="og:url" content="' + canonical + '">\n' : '')
     + '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + title + '">\n<meta name="twitter:description" content="' + ogDesc + '">\n<meta name="twitter:image" content="' + ogImage + '">\n'
     + (o.jsonLd ? '<script type="application/ld+json">' + o.jsonLd + '</script>\n' : '')
     + '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'

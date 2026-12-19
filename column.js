@@ -72,7 +72,7 @@ function buildIndex(entries, lang) {
     ${en ? '<p class="p-note" style="margin-bottom:12px">Guest commentary is written in Chinese.</p>' : ''}
     ${cards}
   </section>`;
-  return shell.page({ title: en ? 'ALLEZ — Column' : 'ALLEZ — 專欄', page: 'column', active: 'column', lang: lang, body });
+  return shell.page({ title: en ? 'ALLEZ — Column' : 'ALLEZ — 專欄', page: 'column', active: 'column', lang: lang, body, path: '/column', desc: en ? 'ALLEZ Column: guest form commentary and race analysis.' : 'ALLEZ 專欄：嘉賓撰寫的賽事形勢點評與分析。', ogDesc: en ? 'ALLEZ Column: guest form commentary and race analysis.' : 'ALLEZ 專欄：嘉賓撰寫的賽事形勢點評與分析。' });
 }
 
 function buildArticle(e, lang) {
@@ -102,7 +102,7 @@ function buildArticle(e, lang) {
     </div>
     ${dataBox}
   </section>`;
-  return shell.page({ title: 'ALLEZ — ' + (raceNameOf(e, en ? 'en' : 'zh') || '') + (en ? ' — form commentary' : ' 形勢點評'), page: 'column', active: 'column', lang: lang, body });
+  return shell.page({ title: 'ALLEZ — ' + (raceNameOf(e, en ? 'en' : 'zh') || '') + (en ? ' — form commentary' : ' 形勢點評'), page: 'column', active: 'column', lang: lang, body, path: '/column/' + e.slug });
 }
 
 function article(slug, lang) {

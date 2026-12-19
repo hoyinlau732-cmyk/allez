@@ -134,7 +134,10 @@ function build(lang) {
     + '</section>';
   return shell.page({
     title: en ? 'ALLEZ — Overseas race packages' : 'ALLEZ — 海外賽事套票',
-    page: 'packages', active: 'packages', lang: lang, body: body
+    page: 'packages', active: 'packages', lang: lang, body: body,
+    path: '/packages',
+    desc: en ? 'Overseas race packages: entry packages and travel arrangements for popular overseas marathons, alongside the entry routes.' : '海外賽事套票：熱門海外馬拉松的參賽套票與行程安排，連同報名途徑一併查看。',
+    ogDesc: en ? 'Overseas race packages: entry packages and travel arrangements for popular overseas marathons, alongside the entry routes.' : '海外賽事套票：熱門海外馬拉松的參賽套票與行程安排，連同報名途徑一併查看。'
   });
 }
 

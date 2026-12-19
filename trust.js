@@ -501,12 +501,21 @@ function buildTrust(lang) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALLEZ — 我們如何核實資料</title>
-<meta name="description" content="ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法與參賽後感，一站盡覽。">
+<meta name="description" content="ALLEZ 的資料從哪裡來、如何覆核：每項賽事資料對照主辦單位官方公布核實，並標明最後核實日期；出錯時如何更正，這一頁說清楚。">
+<link rel="canonical" href="https://allez.hk/trust">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ALLEZ">
-<meta property="og:image" content="https://allez.hk/og.svg">
+<meta property="og:title" content="ALLEZ — 我們如何核實資料">
+<meta property="og:description" content="ALLEZ 的資料從哪裡來、如何覆核：每項賽事資料對照主辦單位官方公布核實，並標明最後核實日期；出錯時如何更正，這一頁說清楚。">
+<meta property="og:image" content="https://allez.hk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:url" content="https://allez.hk/trust">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://allez.hk/og.svg">
+<meta name="twitter:title" content="ALLEZ — 我們如何核實資料">
+<meta name="twitter:description" content="ALLEZ 的資料從哪裡來、如何覆核：每項賽事資料對照主辦單位官方公布核實，並標明最後核實日期；出錯時如何更正，這一頁說清楚。">
+<meta name="twitter:image" content="https://allez.hk/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">

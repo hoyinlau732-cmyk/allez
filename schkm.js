@@ -230,10 +230,14 @@ function buildSchkm(lang) {
     page: 'schkm',
     active: 'races',
     lang: lang,
-    body: body
+    body: body,
+    path: '/schkm',
+    desc: lang === 'en' ? 'Standard Chartered Hong Kong Marathon 2027, 17 January 2027: ballot, fees, course and race-day information in one page.' : '渣打香港馬拉松 2027：2027 年 1 月 17 日舉行，抽籤、費用、賽道與參賽須知，一頁睇齊。',
+    ogDesc: lang === 'en' ? 'Standard Chartered Hong Kong Marathon 2027, 17 January 2027: ballot, fees, course and race-day information in one page.' : '渣打香港馬拉松 2027：2027 年 1 月 17 日舉行，抽籤、費用、賽道與參賽須知，一頁睇齊。'
   });
   // per-race share preview (generated text card, no official imagery)
-  html = html.split('https://allez.hk/og.svg').join('https://allez.hk/og/race/schkm-2027.svg');
+  html = html.split('https://allez.hk/og.png').join('https://allez.hk/og/race/schkm-2027.png');
+  html = html.split('https://allez.hk/og-en.png').join('https://allez.hk/og/race/schkm-2027.png');
   _schkmCache[lang] = html;
   return html;
 }

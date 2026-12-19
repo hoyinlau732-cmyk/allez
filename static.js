@@ -8,13 +8,13 @@ const PM = 'font-size:14.5px;line-height:1.8;margin-top:12px';
 const IG = '<a href="https://instagram.com/allez.sport" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">@allez.sport</a>';
 const MAIL = '<a href="mailto:contact@allez.hk" style="color:var(--accent);font-weight:700">contact@allez.hk</a>';
 
-function wrap(lang, title, heading, inner) {
+function wrap(lang, title, heading, inner, path, desc) {
   const en = lang === 'en';
   const body = '<section class="sec"><div class="sec-head"><h2>' + heading + '</h2><span class="line"></span></div>'
     + '<div class="panel prose">' + inner + '</div></section>';
   return shell.page({
     title: 'ALLEZ — ' + title,
-    page: 'static', active: '', lang: lang, body: body
+    page: 'static', active: '', lang: lang, body: body, path: path, desc: desc, ogDesc: desc
   });
 }
 
@@ -27,7 +27,7 @@ function about(lang) {
     : '<p style="' + P + '">ALLEZ 是比賽日曆與報名資訊平台，集中各場賽事的日期、報名方法、抽籤與截止日期，供在香港與海外參賽的市民跑手查閱。</p>'
       + '<p style="' + PM + '">收錄範圍以跑步、田徑、越野跑與三項鐵人為主，涵蓋香港、亞洲與世界各地的賽事。資料來自主辦單位的官方公布；已核實的賽事會標明最後核實日期，其餘會標示為待核實 — 詳見<a href="/trust" style="color:var(--accent);font-weight:700">我們如何核實資料</a>。</p>'
       + '<p style="' + PM + '">ALLEZ 由 ALLEZ 團隊營運。聯絡我們：電郵 ' + MAIL + '，或 Instagram ' + IG + '。</p>';
-  return wrap(lang, en ? 'About ALLEZ' : '關於 ALLEZ', en ? 'About ALLEZ' : '關於 ALLEZ', inner);
+  return wrap(lang, en ? 'About ALLEZ' : '關於 ALLEZ', en ? 'About ALLEZ' : '關於 ALLEZ', inner, '/about', en ? 'About ALLEZ: a race calendar and entry-information platform for runners, built from official organiser announcements.' : '關於 ALLEZ：一個為跑手而設的比賽日曆與報名資訊平台，資料來自各賽事主辦單位的官方公布。');
 }
 
 function privacy(lang) {
@@ -51,7 +51,7 @@ function privacy(lang) {
       + '<p style="' + PM + '"><strong>人工智能服務。</strong>「幫我選」等功能會將你填寫的資料傳送至人工智能服務，以生成推介內容；只作此用途，不作其他用途。</p>'
       + '<p style="' + PM + '"><strong>Cookie 與本地儲存。</strong>本站使用 Cookie 記住你的登入狀態與語言選擇；你的清單與偏好亦會存在你瀏覽器的本地儲存空間，方便你下次回來繼續使用。</p>'
       + '<p style="' + PM + '"><strong>查詢與刪除。</strong>如欲查詢或刪除你的資料，請電郵 ' + MAIL + '，或透過 Instagram ' + IG + ' 聯絡我們，我們會處理。</p>';
-  return wrap(lang, en ? 'Privacy' : '私隱政策', en ? 'Privacy' : '私隱政策', inner);
+  return wrap(lang, en ? 'Privacy' : '私隱政策', en ? 'Privacy' : '私隱政策', inner, '/privacy', en ? 'ALLEZ privacy policy: what data we collect, how we use it, and your choices.' : 'ALLEZ 私隱政策：我們收集哪些資料、如何使用，以及你的選擇。');
 }
 
 function terms(lang) {
@@ -69,7 +69,7 @@ function terms(lang) {
       + '<p style="' + PM + '">賽事套票由持牌旅行社 Holication 提供及售賣 — 詳見<a href="/packages" style="color:var(--accent);font-weight:700">海外賽事套票</a>；訓練課程由 Sportiverse 提供 — 詳見<a href="/running-class" style="color:var(--accent);font-weight:700">跑步訓練班</a>。</p>'
       + '<p style="' + PM + '"><strong>參賽後感。</strong>賽事頁的參賽後感只供參賽者分享：須登入會員帳戶，並於比賽後方可張貼，提交後即時公開。請勿張貼人身攻擊、粗口、廣告、連結或他人的個人資料；違規留言會被移除。</p>'
       + '<p style="' + PM + '">聯絡：電郵 ' + MAIL + '，或 Instagram ' + IG + '。</p>';
-  return wrap(lang, en ? 'Terms' : '使用條款', en ? 'Terms' : '使用條款', inner);
+  return wrap(lang, en ? 'Terms' : '使用條款', en ? 'Terms' : '使用條款', inner, '/terms', en ? 'ALLEZ terms of use: the conditions and responsibilities for using this site.' : 'ALLEZ 使用條款：使用本站服務的條件與責任。');
 }
 
 function build(which, lang) {

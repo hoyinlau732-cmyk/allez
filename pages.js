@@ -847,13 +847,26 @@ const TITLES = {
   my: ['ALLEZ — 我的清單', 'ALLEZ — My List'],
   calendar: ['ALLEZ — 賽事日曆', 'ALLEZ — Race calendar']
 };
+
+// Per-page canonical path + unique meta descriptions (exposure build,
+// 2026-12-20): list pages previously shared the generic site description
+// and carried no canonical at all. Reader-facing copy only; [zh, en].
+const PAGE_META = {
+  hub: { path: '/', desc: ['全世界比賽，一站盡覽：賽事日期、報名截止、抽籤與報名方法，連參賽後感。', 'Races worldwide in one place: race dates, entry deadlines, ballots, how to enter and runner reviews.'] },
+  races: { path: '/races', desc: ['瀏覽全球路跑、越野跑與鐵人三項賽事：比賽日期、報名狀態、費用與截止時間，可按地區、距離與報名方式篩選。', 'Browse road, trail and triathlon races worldwide: dates, entry status, fees and deadlines, filterable by region, distance and entry method.'] },
+  beginner: { path: '/beginner', desc: ['第一次比賽如何選擇：按距離與經驗推介適合新手的賽事，附報名方法與參賽準備。', 'Your first race: beginner-friendly races by distance and experience, with entry methods and preparation basics.'] },
+  match: { path: '/match', desc: ['按地區、距離、月份與預算，即時配對仍然接受報名的賽事。', 'Instant race matches by region, distance, month and budget, from races still open for entry.'] },
+  deadlines: { path: '/deadlines', desc: ['賽事截止倒數：報名、抽籤與付款期限按日倒數，並列當地時間與香港時間。', 'Race deadline countdown: entry, ballot and payment deadlines counted down by day, with local and Hong Kong times side by side.'] },
+  rankings: { path: '/rankings', desc: ['達標計算：以你的成績對照各項賽事的達標標準，並預測不同距離的完賽時間。', 'Standards calculator: compare your times with qualifying standards and predicted finish times across distances.'] },
+  calendar: { path: '/calendar', desc: ['賽事日曆：以月曆查看全球比賽日與報名截止日期，一眼掌握全年賽期。', 'Race calendar: race days and entry deadlines across the year in one monthly view.'] }
+};
 const _cache = {};
 // Agent-readability layer (2026-12-19): WebSite + Organization JSON-LD
 // on the home page. Only facts the site itself states (name, canonical
 // base, the served brand image) — no invented fields.
 const HUB_JSONLD = JSON.stringify([
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'ALLEZ', url: 'https://allez.hk/', inLanguage: ['zh-Hant', 'en'] },
-  { '@context': 'https://schema.org', '@type': 'Organization', name: 'ALLEZ', url: 'https://allez.hk/', logo: 'https://allez.hk/og.svg' }
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'ALLEZ', url: 'https://allez.hk/', logo: 'https://allez.hk/og.png' }
 ]).replace(/</g, '\\u003c');
 function build(name, lang) {
   lang = (lang === 'en' || lang === 'zh-cn' || lang === 'ko' || lang === 'ja') ? lang : 'zh';
@@ -868,14 +881,14 @@ function build(name, lang) {
   // search + /races filters cover it), the 焦點專頁 card stack (its
   // links survive in the tools block), 按類型 tiles and 按地區 chips
   // (both duplicate the /races filters).
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', active: 'home', lang: lang, jsonLd: HUB_JSONLD, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + HUB_KEY + HUB_PKG + HUB_CD + HUB_MATCH + HUB_RACES + HUB_FIRST + HUB_TOOLS + HUB_TOP100, lang) });
-  else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
-  else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
-  else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', active: 'match', lang: lang, body: T(SEC_AI, lang) });
-  else if (name === 'deadlines') out = shell.page({ title: TITLES.deadlines[lang === 'en' ? 1 : 0], page: 'deadlines', active: 'deadlines', lang: lang, body: T(SEC_COUNTDOWN + SEC_OPENINGS, lang) });
-  else if (name === 'rankings') out = shell.page({ title: TITLES.rankings[lang === 'en' ? 1 : 0], page: 'rankings', active: 'rankings', lang: lang, body: T(secRankings(lang), lang) });
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', path: PAGE_META.hub.path, desc: PAGE_META.hub.desc[lang === 'en' ? 1 : 0], ogDesc: PAGE_META.hub.desc[lang === 'en' ? 1 : 0], active: 'home', lang: lang, jsonLd: HUB_JSONLD, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + HUB_KEY + HUB_PKG + HUB_CD + HUB_MATCH + HUB_RACES + HUB_FIRST + HUB_TOOLS + HUB_TOP100, lang) });
+  else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', path: PAGE_META.races.path, desc: PAGE_META.races.desc[lang === 'en' ? 1 : 0], ogDesc: PAGE_META.races.desc[lang === 'en' ? 1 : 0], active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
+  else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', path: PAGE_META.beginner.path, desc: PAGE_META.beginner.desc[lang === 'en' ? 1 : 0], ogDesc: PAGE_META.beginner.desc[lang === 'en' ? 1 : 0], active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
+  else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', path: PAGE_META.match.path, desc: PAGE_META.match.desc[lang === 'en' ? 1 : 0], ogDesc: PAGE_META.match.desc[lang === 'en' ? 1 : 0], active: 'match', lang: lang, body: T(SEC_AI, lang) });
+  else if (name === 'deadlines') out = shell.page({ title: TITLES.deadlines[lang === 'en' ? 1 : 0], page: 'deadlines', path: PAGE_META.deadlines.path, desc: PAGE_META.deadlines.desc[lang === 'en' ? 1 : 0], ogDesc: PAGE_META.deadlines.desc[lang === 'en' ? 1 : 0], active: 'deadlines', lang: lang, body: T(SEC_COUNTDOWN + SEC_OPENINGS, lang) });
+  else if (name === 'rankings') out = shell.page({ title: TITLES.rankings[lang === 'en' ? 1 : 0], page: 'rankings', path: PAGE_META.rankings.path, desc: PAGE_META.rankings.desc[lang === 'en' ? 1 : 0], ogDesc: PAGE_META.rankings.desc[lang === 'en' ? 1 : 0], active: 'rankings', lang: lang, body: T(secRankings(lang), lang) });
   else if (name === 'my') out = shell.page({ title: TITLES.my[lang === 'en' ? 1 : 0], page: 'my', active: 'my', lang: lang, body: T(SEC_MINE + SEC_PBGAP + SEC_MY_ACCOUNT, lang) });
-  else if (name === 'calendar') out = shell.page({ title: TITLES.calendar[lang === 'en' ? 1 : 0], page: 'calendar', active: 'calendar', lang: lang, body: T(CAL_SEC, lang) });
+  else if (name === 'calendar') out = shell.page({ title: TITLES.calendar[lang === 'en' ? 1 : 0], page: 'calendar', path: PAGE_META.calendar.path, desc: PAGE_META.calendar.desc[lang === 'en' ? 1 : 0], ogDesc: PAGE_META.calendar.desc[lang === 'en' ? 1 : 0], active: 'calendar', lang: lang, body: T(CAL_SEC, lang) });
   else if (name === 'openings') out = shell.page({ title: TITLES.openings[lang === 'en' ? 1 : 0], page: 'openings', active: 'openings', lang: lang, body: T(SEC_OPENINGS, lang) });
   else return '';
   _cache[ck] = out;

@@ -515,7 +515,10 @@ function buildTaipei(lang) {
     page: 'taipei',
     active: 'races',
     lang: lang,
-    body: body
+    body: body,
+    path: '/taipei',
+    desc: lang === 'en' ? 'Taipei Marathon 2026 elite form preview: elite field, course records and course highlights.' : '台北馬拉松 2026 精英形勢前瞻：精英陣容、賽會紀錄與賽道看點。',
+    ogDesc: lang === 'en' ? 'Taipei Marathon 2026 elite form preview: elite field, course records and course highlights.' : '台北馬拉松 2026 精英形勢前瞻：精英陣容、賽會紀錄與賽道看點。'
   });
   _taipeiCache[cacheKey] = html;
   return html;

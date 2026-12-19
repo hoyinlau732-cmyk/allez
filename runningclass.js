@@ -130,7 +130,7 @@ function build(lang, user) {
     + '</div></div></section>';
   return shell.page({
     title: en ? 'ALLEZ — Sportiverse Running Class 2027' : 'ALLEZ — Sportiverse 跑步訓練班 2027 新一期',
-    page: 'running-class', active: 'running-class', lang: lang, body: body,
+    page: 'running-class', active: 'running-class', lang: lang, body: body, path: '/running-class',
     desc: en ? 'Sportiverse Running Class 2027 in Sham Shui Po: 12 Saturday sessions coached by Hei Sir Wan — sign up on ALLEZ.' : 'Sportiverse 跑步訓練班 2027 新一期：深水埗運動場，逢星期六上課，全期 12 堂，尹焯熙主教練 — 在 ALLEZ 報名。'
   });
 }

@@ -16,12 +16,21 @@ function buildPartners(lang) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALLEZ — 主辦方合作</title>
-<meta name="description" content="ALLEZ — 全世界比賽日曆：賽事、報名截止、報名方法與參賽後感，一站盡覽。">
+<meta name="description" content="與 ALLEZ 合作：賽事主辦單位與品牌如何透過 ALLEZ 接觸香港與海外跑手，包括賽事上架、報名表格與套票合作。">
+<link rel="canonical" href="https://allez.hk/partners">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ALLEZ">
-<meta property="og:image" content="https://allez.hk/og.svg">
+<meta property="og:title" content="ALLEZ — 主辦方合作">
+<meta property="og:description" content="與 ALLEZ 合作：賽事主辦單位與品牌如何透過 ALLEZ 接觸香港與海外跑手，包括賽事上架、報名表格與套票合作。">
+<meta property="og:image" content="https://allez.hk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:url" content="https://allez.hk/partners">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://allez.hk/og.svg">
+<meta name="twitter:title" content="ALLEZ — 主辦方合作">
+<meta name="twitter:description" content="與 ALLEZ 合作：賽事主辦單位與品牌如何透過 ALLEZ 接觸香港與海外跑手，包括賽事上架、報名表格與套票合作。">
+<meta name="twitter:image" content="https://allez.hk/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">

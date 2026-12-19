@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const mail = require('./mail');
+const OGIMAGES = require('./ogimages');
 
 const PORT = process.env.PORT || 3000;
 const API_KEY = process.env.DEEPSEEK_API_KEY || '';
@@ -1179,6 +1180,10 @@ function startMailScheduler() {
 // log with a 'chg|' prefix, so restarts never re-send a change.
 // A patrol data update + deploy therefore triggers notices on the
 // next scheduler pass (boot pass included) with no extra wiring.
+// Insurance build (2026-12-20): recipients now include members who
+// SAVED the race (profile email-reminder opt-outs respected), the
+// fingerprint carries a per-stage time signature so deadline TIME
+// moves alert too, and every alert decision is console-logged.
 // ============================================================
 const STATUS_FIELDS = ['entryStatus', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'payDeadline', 'entryDeadline', 'entryWindowOpen', 'entryWindowClose', 'startDate', 'endDate'];
 const STATUS_FIELD_LABELS = {
@@ -1195,7 +1200,26 @@ const STATUS_FIELD_LABELS = {
   startDate: { zh: '比賽日期', en: 'Race date' },
   endDate: { zh: '比賽日期（完）', en: 'Race end date' }
 };
+const STAGE_CHANGE_LABELS = {
+  'stage:route-open': { zh: '開報時間', en: 'Entries open' },
+  'stage:entry-open': { zh: '開報時間', en: 'Entries open' },
+  'stage:ballot-open': { zh: '抽籤開始時間', en: 'Ballot opens' },
+  'stage:ballot-close': { zh: '抽籤截止時間', en: 'Ballot closes' },
+  'stage:ballot-result': { zh: '抽籤結果公布時間', en: 'Ballot results' },
+  'stage:payment-deadline': { zh: '繳費期限時間', en: 'Payment deadline' },
+  'stage:entry-close': { zh: '報名截止時間', en: 'Entry deadline' }
+};
 function statusValueText(field, v, en) {
+  // Stage-signature values are "date time timeHkt" segments: render
+  // the date plus the Hong Kong time when one is stored (that is
+  // the clock the reader acts on), else the stored local time.
+  if (field.indexOf('stage:') === 0) {
+    if (v === null || v === undefined || v === '') return en ? 'not announced yet' : '未公布';
+    const p = String(v).split(' ').filter(Boolean);
+    if (p.length < 2) return p[0] || String(v);
+    if (p.length >= 3 && p[2] !== p[1]) return en ? (p[0] + ' ' + p[2] + ' Hong Kong time') : (p[0] + ' ' + p[2] + '（香港時間）');
+    return p[0] + ' ' + p[1];
+  }
   if (v === null || v === undefined || v === '') return en ? 'not announced yet' : '未公布';
   if (field === 'entryStatus') {
     if (v === 'open') return en ? 'Open for entries' : '接受報名中';
@@ -1213,9 +1237,27 @@ function statusValueText(field, v, en) {
   }
   return String(v);
 }
+// Stage signature (insurance build, 2026-12-20): the flat fields
+// above carry DATES only, so a deadline that moved from 19:00 to
+// 12:00 on the same date was invisible to the change pass — yet the
+// time is exactly what a runner acts on. The fingerprint therefore
+// also carries, per entry-stage kind, the stage's date + local time
+// + Hong Kong time as one comparable string. Only the first stage
+// of each kind counts (stageOf semantics, same as the reminder
+// scheduler). Kinds with no stored stage contribute nothing.
+const STAGE_SIG_KINDS = ['route-open', 'entry-open', 'ballot-open', 'ballot-close', 'ballot-result', 'payment-deadline', 'entry-close'];
+function stageSigOf(r) {
+  const parts = [];
+  for (const kind of STAGE_SIG_KINDS) {
+    const s = stageOf(r, kind);
+    if (s && s.date) parts.push(kind + '=' + [s.date, s.time || '', s.timeHkt || ''].join(' '));
+  }
+  return parts.join(';');
+}
 function raceFingerprint(r) {
   const o = {};
   for (const f of STATUS_FIELDS) o[f] = r[f] === undefined ? null : r[f];
+  o.__stageSig = stageSigOf(r);
   return JSON.stringify(o);
 }
 const STATUS_SNAPSHOT_FILE = storeFile('status-snapshot.json');
@@ -1235,13 +1277,19 @@ function markStatusSnapDirty() {
   statusSnapDirty = true;
   if (!statusSnapTimer) { statusSnapTimer = setTimeout(() => { statusSnapTimer = null; saveStatusSnapshot(); }, 500); if (statusSnapTimer.unref) statusSnapTimer.unref(); }
 }
-function statusChangeEmail(signup, race, changes) {
+function statusChangeEmail(signup, race, changes, kind) {
+  // kind 'saved': the recipient never registered a reminder — they
+  // saved the race in their member list. The intro must say so, and
+  // the footer points at the profile email-reminder switch instead
+  // of a reminder unsubscribe token they do not hold.
+  const saved = kind === 'saved';
   const nameZh = signup.raceName || (race && (race.nameZh || race.nameEn)) || signup.raceKey;
   const nameEn = (race && race.nameEn) || signup.raceName || signup.raceKey;
   const url = 'https://allez.hk/race/' + encodeURIComponent(signup.raceKey);
   const en = signup.lang === 'en';
-  const linesZh = changes.map(c => '・' + STATUS_FIELD_LABELS[c.field].zh + '：' + statusValueText(c.field, c.from, false) + ' → ' + statusValueText(c.field, c.to, false));
-  const linesEn = changes.map(c => '- ' + STATUS_FIELD_LABELS[c.field].en + ': ' + statusValueText(c.field, c.from, true) + ' -> ' + statusValueText(c.field, c.to, true));
+  const lblOf = f => STATUS_FIELD_LABELS[f] || STAGE_CHANGE_LABELS[f] || { zh: f, en: f };
+  const linesZh = changes.map(c => '・' + lblOf(c.field).zh + '：' + statusValueText(c.field, c.from, false) + ' → ' + statusValueText(c.field, c.to, false));
+  const linesEn = changes.map(c => '- ' + lblOf(c.field).en + ': ' + statusValueText(c.field, c.from, true) + ' -> ' + statusValueText(c.field, c.to, true));
   const zhSubject = 'ALLEZ 賽事更新：' + nameZh;
   const enSubject = 'ALLEZ race update: ' + nameEn;
   const packZh = reminderPackLines(signup, race, false);
@@ -1249,44 +1297,62 @@ function statusChangeEmail(signup, race, changes) {
   const zhBody = [
     '你好：',
     '',
-    '你曾在 ALLEZ 登記「' + nameZh + '」的提醒。這場賽事的資料有以下更新：',
+    saved
+      ? '你曾在 ALLEZ 儲存「' + nameZh + '」。這場賽事的資料有以下更新：'
+      : '你曾在 ALLEZ 登記「' + nameZh + '」的提醒。這場賽事的資料有以下更新：',
     ''
   ].concat(linesZh).concat(packZh ? [''].concat(packZh) : []).concat([
     '',
     '賽事詳情：' + url,
     '',
-    '最新消息以主辦單位官方公布為準。',
+    '最新消息以主辦單位官方公布為準。'
+  ]).concat(saved ? [
+    '如不想再收到已儲存賽事的更新電郵，可登入 ALLEZ 於個人檔案關閉「電郵提醒」，或回覆本電郵告訴我們。'
+  ] : [
     '一鍵取消這場賽事的提醒：' + unsubUrlFor(signup),
-    '回覆本電郵亦可聯絡 ALLEZ 團隊，或告訴我們取消提醒。',
+    '回覆本電郵亦可聯絡 ALLEZ 團隊，或告訴我們取消提醒。'
+  ]).concat([
     '',
     '— ALLEZ 團隊'
   ]).join('\n');
   const enBody = [
     'Hello,',
     '',
-    'You asked ALLEZ to remind you about ' + nameEn + '. The race details have been updated:',
+    saved
+      ? 'You saved ' + nameEn + ' on ALLEZ. Its details have been updated:'
+      : 'You asked ALLEZ to remind you about ' + nameEn + '. The race details have been updated:',
     ''
   ].concat(linesEn).concat(packEn ? [''].concat(packEn) : []).concat([
     '',
     'Race details: ' + url,
     '',
-    'Always check the organiser\'s latest announcement for the final word.',
+    'Always check the organiser\'s latest announcement for the final word.'
+  ]).concat(saved ? [
+    'To stop update emails for races you saved, sign in to ALLEZ and turn off email reminders in your profile, or reply to this email.'
+  ] : [
     'Stop reminders for this race in one click: ' + unsubUrlFor(signup),
-    'You can also reply to this email to reach the ALLEZ team, or to stop reminders.',
+    'You can also reply to this email to reach the ALLEZ team, or to stop reminders.'
+  ]).concat([
     '',
     '— The ALLEZ team'
   ]).join('\n');
   const main = en ? enBody : zhBody;
   const short = en
-    ? '中文摘要：你曾在 ALLEZ 登記「' + nameZh + '」的提醒；這場賽事的資料有更新。詳情：' + url
-    : 'In English: You asked ALLEZ to remind you about ' + nameEn + '; its details have been updated. Details: ' + url;
+    ? (saved
+      ? '中文摘要：你曾在 ALLEZ 儲存「' + nameZh + '」；這場賽事的資料有更新。詳情：' + url
+      : '中文摘要：你曾在 ALLEZ 登記「' + nameZh + '」的提醒；這場賽事的資料有更新。詳情：' + url)
+    : (saved
+      ? 'In English: You saved ' + nameEn + ' on ALLEZ; its details have been updated. Details: ' + url
+      : 'In English: You asked ALLEZ to remind you about ' + nameEn + '; its details have been updated. Details: ' + url);
   const text = main + '\n\n— — —\n' + short + '\n';
   const srcUrl2 = race && race.sourceUrl ? race.sourceUrl : '';
-  const unsubUrl2 = unsubUrlFor(signup);
+  // A 'saved' recipient holds no reminder signup, so no unsubscribe
+  // token exists for them — never mint one against a stub record.
+  const unsubUrl2 = saved ? '' : unsubUrlFor(signup);
   const linkify2 = l => {
     let h = escHtml(l).replace(escHtml(url), '<a href="' + url + '">' + url + '</a>');
     if (srcUrl2 && srcUrl2 !== url) h = h.replace(escHtml(srcUrl2), '<a href="' + escHtml(srcUrl2) + '">' + escHtml(srcUrl2) + '</a>');
-    h = h.replace(escHtml(unsubUrl2), '<a href="' + unsubUrl2 + '">' + unsubUrl2 + '</a>');
+    if (unsubUrl2) h = h.replace(escHtml(unsubUrl2), '<a href="' + unsubUrl2 + '">' + unsubUrl2 + '</a>');
     return h;
   };
   const htmlMain = (en ? enBody : zhBody).split('\n').map(l => l ? '<p style="margin:0 0 10px">' + linkify2(l) + '</p>' : '').join('');
@@ -1302,13 +1368,36 @@ async function runStatusChangePass() {
     markStatusSnapDirty(); saveStatusSnapshot();
     return;
   }
-  // Group reminder recipients per race (one email per person per change).
+  // Group recipients per race (one email per person per change):
+  // everyone who registered a reminder for the race, plus — since
+  // the insurance build (2026-12-20) — every member who SAVED the
+  // race in their list: a saved race is a plan too, and a moved
+  // deadline strands it exactly the same way. Members who turned
+  // email reminders off in their profile are skipped; an address
+  // holding both a reminder and a save gets the reminder version,
+  // once (the map is keyed by lower-cased email).
   const byRace = new Map();
+  const addRecipient = (raceKey, emailKey, rec) => {
+    if (!byRace.has(raceKey)) byRace.set(raceKey, new Map());
+    const m = byRace.get(raceKey);
+    if (!m.has(emailKey)) m.set(emailKey, rec);
+  };
   for (const s of remindersStore.signups) {
     if (!s || !s.email || !s.raceKey) continue;
-    if (!byRace.has(s.raceKey)) byRace.set(s.raceKey, new Map());
-    const m = byRace.get(s.raceKey);
-    if (!m.has(s.email)) m.set(s.email, s);
+    addRecipient(s.raceKey, String(s.email).trim().toLowerCase(), s);
+  }
+  const chgOptedOut = new Set();
+  for (const u of usersStore.users) {
+    if (u && u.profile && u.profile.emailReminders === false) chgOptedOut.add(String(u.email || '').trim().toLowerCase());
+  }
+  for (const u of usersStore.users) {
+    if (!u || !u.email || !u.list || typeof u.list !== 'object') continue;
+    const em = String(u.email).trim().toLowerCase();
+    if (!em || chgOptedOut.has(em)) continue;
+    for (const raceKey of Object.keys(u.list)) {
+      if (!u.list[raceKey]) continue;
+      addRecipient(raceKey, em, { email: u.email, raceKey: raceKey, raceName: '', lang: 'zh', kind: 'saved' });
+    }
   }
   for (const r of PUBLIC_RACES) {
     const fp = raceFingerprint(r);
@@ -1326,17 +1415,50 @@ async function runStatusChangePass() {
       const b = nowObj[f] === undefined ? null : nowObj[f];
       if (a !== b) changes.push({ field: f, from: a, to: b });
     }
+    // Stage-time diff (insurance build, 2026-12-20): per-kind
+    // comparison of the fingerprint's stage signature, so a moved
+    // deadline TIME is reported with its Hong Kong time, not just
+    // the date. Baseline guard: a snapshot written before the
+    // signature existed carries no __stageSig — such races simply
+    // re-baseline this pass, so the upgrade itself never reads as
+    // a catalogue-wide simultaneous "change".
+    if (prevObj.__stageSig !== undefined && nowObj.__stageSig !== undefined && prevObj.__stageSig !== nowObj.__stageSig) {
+      const parseSig = s => {
+        const m = {};
+        for (const part of String(s || '').split(';')) {
+          if (!part) continue;
+          const eq = part.indexOf('=');
+          if (eq > 0) m[part.slice(0, eq)] = part.slice(eq + 1);
+        }
+        return m;
+      };
+      const sigA = parseSig(prevObj.__stageSig), sigB = parseSig(nowObj.__stageSig);
+      for (const kind of STAGE_SIG_KINDS) {
+        const a = sigA[kind] === undefined ? null : sigA[kind];
+        const b = sigB[kind] === undefined ? null : sigB[kind];
+        if (a !== b) changes.push({ field: 'stage:' + kind, from: a, to: b });
+      }
+    }
     if (!changes.length) continue;
+    // Every alert decision is logged (insurance build, 2026-12-20):
+    // what changed, how many people were eligible, and how the
+    // sends resolved — the pass must never move data silently.
+    const fieldList = changes.map(c => c.field).join(',');
     const recipients = byRace.get(r.sourceKey);
-    if (!recipients || !recipients.size) continue;
+    if (!recipients || !recipients.size) {
+      console.log('ALLEZ mail: change ' + r.sourceKey + ' fields=' + fieldList + ' recipients=0 sent=0');
+      continue;
+    }
     const fpTag = crypto.createHash('sha1').update(fp).digest('hex').slice(0, 12);
+    let sentN = 0, dupN = 0, failN = 0;
     for (const signup of recipients.values()) {
       const key = 'chg|' + signup.email + '|' + r.sourceKey + '|' + fpTag;
-      if (mailSentStore.keys[key]) continue;
-      const em = statusChangeEmail(signup, r, changes);
+      if (mailSentStore.keys[key]) { dupN++; continue; }
+      const em = statusChangeEmail(signup, r, changes, signup.kind === 'saved' ? 'saved' : 'reminder');
       const res = await mail.sendMail({ to: signup.email, subject: em.subject, text: em.text, html: em.html });
-      if (res && res.ok) { mailSentStore.keys[key] = Date.now(); markMailSentDirty(); }
+      if (res && res.ok) { mailSentStore.keys[key] = Date.now(); markMailSentDirty(); sentN++; } else { failN++; }
     }
+    console.log('ALLEZ mail: change ' + r.sourceKey + ' fields=' + fieldList + ' recipients=' + recipients.size + ' sent=' + sentN + ' already-sent=' + dupN + ' failed=' + failN);
   }
   saveStatusSnapshot(); saveMailSent();
 }
@@ -2274,6 +2396,7 @@ function sitemapXml() {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + routeUrls.concat(raceUrls).join('\n') + '\n</urlset>\n';
 }
+const OPENAPI_SPEC = require('./openapi');
 // Agent-readability layer (2026-12-19): /llms.txt — the llms.txt
 // convention file telling AI assistants what ALLEZ is, where the key
 // pages are, and which machine-readable endpoints exist. Every claim
@@ -2307,7 +2430,10 @@ const LLMS_TXT = `# ALLEZ
 - [全部賽事 JSON](https://allez.hk/api/races): 不帶已知查詢參數時，回傳全部公開賽事的完整記錄。With no recognised query parameters, full records for all public races.
 - [精簡賽事 JSON](https://allez.hk/api/races/slim): 精簡欄位版本。Lightweight field subset.
 - 單場賽事 JSON Single race: https://allez.hk/api/race/<key> ，例如 https://allez.hk/api/race/valencia-marathon-2027 。One race's full record by its key.
-- [報名截止日曆 Deadlines feed](https://allez.hk/api/deadlines.ics): 報名截止日期的 iCalendar 訂閱。iCalendar subscription of entry deadlines.
+- [API 規格 OpenAPI spec](https://allez.hk/openapi.json): 公開讀取 API 的 OpenAPI 3 規格：路徑、查詢參數與回傳欄位。OpenAPI 3 description of the public read API: paths, query parameters and response fields.
+- [截止消息 JSON Deadlines feed (JSON)](https://allez.hk/feeds/deadlines.json): 未來報名及抽籤截止的機器可讀清單：賽事、截止日期與時間（當地時間及香港時間）、ALLEZ 賽事頁連結。參數：coreTier=1 只列核心賽事；withinDays=N 只列 N 日內；limit=N 回傳上限。Machine-readable list of upcoming entry and ballot deadlines: race, closing date and time (local and Hong Kong time), and the ALLEZ race-page link. Parameters: coreTier=1 for core-tier races only, withinDays=N, limit=N.
+- [截止消息日曆 Deadlines feed (iCalendar)](https://allez.hk/feeds/deadlines.ics): 同一截止清單的 iCalendar 版本，可直接訂閱；支援 coreTier=1 及 withinDays=N 參數。The same deadline list as a subscribable iCalendar feed; accepts the coreTier=1 and withinDays=N parameters.
+- [報名截止日曆 Deadlines calendar (personal subscription)](https://allez.hk/api/deadlines.ics): 個人訂閱版截止日曆（可用 sub 訂閱代碼或 keys 指定賽事）。Personal-subscription deadlines calendar (per-user sub token, or keys to pick races).
 - [網站地圖 Sitemap](https://allez.hk/sitemap.xml): 全部公開頁面與賽事頁連結。All public page and race-page URLs.
 
 ### 賽事查詢參數 Query parameters
@@ -2557,6 +2683,192 @@ function raceQueryResponse(sp) {
   };
 }
 
+// Agent-readability layer (2026-12-20): public deadlines feed —
+// /feeds/deadlines.json and /feeds/deadlines.ics, one computation
+// feeding both formats. Every upcoming entry-close / ballot-close
+// in the public catalogue, built structured-first from stages[]
+// with the flat fields as fallback; instants come from the same
+// stageInstantMs the phase engine uses, so the feed, the pages and
+// the API tell one story. A deadline with a verified time on file
+// is a timed event; a date-only deadline stays an all-day entry —
+// a time is never invented. Races the phase engine already counts
+// as closed are excluded. (The older /api/deadlines.ics route is
+// the personal subscription calendar — per-user tokens, saved-race
+// keys — and keeps its own semantics; this feed is the public one.)
+const DEADLINE_FEED_LABELS = {
+  'entry-close': { zh: '報名截止', en: 'Entry deadline' },
+  'ballot-close': { zh: '抽籤截止', en: 'Ballot closes' }
+};
+function deadlineCandidate(r, kind) {
+  const s = stageOf(r, kind);
+  if (s && s.date) {
+    return { kind: kind, date: s.date, time: s.time || null, tzLabelZh: s.tzLabelZh || null, tzLabelEn: s.tzLabelEn || null, ianaZone: s.ianaZone || null, timeHkt: s.timeHkt || null };
+  }
+  if (kind === 'entry-close') {
+    if (!r.entryDeadline) return null;
+    return { kind: kind, date: r.entryDeadline, time: r.deadlineTime || null, tzLabelZh: r.deadlineTz || null, tzLabelEn: r.deadlineTzEn || null, ianaZone: null, timeHkt: r.deadlineTimeHkt || null };
+  }
+  if (!r.ballotCloseDate) return null;
+  return { kind: kind, date: r.ballotCloseDate, time: r.ballotCloseTime || null, tzLabelZh: r.ballotCloseTz || null, tzLabelEn: r.ballotCloseTzEn || null, ianaZone: null, timeHkt: r.ballotCloseTimeHkt || null };
+}
+function zoneParts(ms, zone) {
+  try {
+    const parts = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).forEach(function (x) { parts[x.type] = x.value; });
+    return { date: parts.year + '-' + parts.month + '-' + parts.day, time: (parts.hour === '24' ? '00' : parts.hour) + ':' + parts.minute };
+  } catch (e) { return null; }
+}
+function deadlineFeedEvents() {
+  const today = hkTodayStr();
+  const now = Date.now();
+  const events = [];
+  for (const r of PUBLIC_RACES) {
+    const phase = entryPhaseSrv(r);
+    if (phase === 'closed') continue;
+    const cands = [];
+    for (const kind of ['ballot-close', 'entry-close']) {
+      const c = deadlineCandidate(r, kind);
+      if (!c) continue;
+      if (!c.ianaZone) c.ianaZone = STAGE_TZ_ZONES[String(c.tzLabelZh || '')] || STAGE_TZ_ZONES[String(c.tzLabelEn || '')] || null;
+      c.instant = stageInstantMs(c.date, c.time, c.tzLabelZh, c.tzLabelEn, c.timeHkt);
+      if (c.instant !== null) { if (c.instant <= now) continue; }
+      else if (c.date < today) continue;
+      cands.push(c);
+    }
+    if (!cands.length) continue;
+    // An entry close and a ballot close on the SAME date are one
+    // deadline moment (Valencia: the ballot stage is date-only, the
+    // entry-close stage carries the verified time) — merge them,
+    // keeping whichever candidate resolved an instant.
+    let merged;
+    if (cands.length === 2 && cands[0].date === cands[1].date) {
+      const timed = cands.filter(c => c.instant !== null);
+      const base = timed.length ? timed[0] : cands[0];
+      merged = [{
+        kind: r.entryType === 'ballot' ? 'ballot-close' : 'entry-close',
+        kinds: cands.map(c => c.kind),
+        date: base.date, time: base.time, tzLabelZh: base.tzLabelZh, tzLabelEn: base.tzLabelEn,
+        ianaZone: base.ianaZone,
+        instant: timed.length ? Math.min.apply(null, timed.map(c => c.instant)) : null
+      }];
+    } else {
+      merged = cands.map(c => ({ kind: c.kind, kinds: [c.kind], date: c.date, time: c.time, tzLabelZh: c.tzLabelZh, tzLabelEn: c.tzLabelEn, ianaZone: c.ianaZone, instant: c.instant }));
+    }
+    for (const m of merged) {
+      const lab = DEADLINE_FEED_LABELS[m.kind];
+      const ev = {
+        key: r.sourceKey,
+        nameZh: r.nameZh || null, nameEn: r.nameEn || null,
+        url: SITE_BASE + '/race/' + encodeURIComponent(r.sourceKey),
+        kind: m.kind, kinds: m.kinds,
+        labelZh: lab.zh, labelEn: lab.en,
+        date: m.date,
+        time: m.time || null,
+        timeZone: m.ianaZone || null,
+        timeZoneLabelZh: m.tzLabelZh || null,
+        timeZoneLabelEn: m.tzLabelEn || null,
+        instant: m.instant !== null ? new Date(m.instant).toISOString() : null,
+        hongKong: m.instant !== null ? zoneParts(m.instant, 'Asia/Hong_Kong') : null,
+        allDay: m.instant === null,
+        raceDate: r.startDate || null,
+        phase: phase
+      };
+      if (r.coreTier) ev.coreTier = r.coreTier;
+      if (r.lastVerified) ev.lastVerified = r.lastVerified;
+      if (r.sourceUrl) ev.sourceUrl = r.sourceUrl;
+      ev._ms = m.instant;
+      ev._sort = m.instant !== null ? m.instant : Date.parse(m.date + 'T12:00:00Z');
+      events.push(ev);
+    }
+  }
+  events.sort((a, b) => (a._sort - b._sort) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  return events;
+}
+function deadlinesFeedQuery(sp) {
+  const bad = (parameter, value, accepted) => ({ error: { error: 'invalid_parameter', parameter: parameter, value: value, accepted: accepted } });
+  const filters = {};
+  if (sp.has('coreTier')) {
+    const raw = sp.get('coreTier');
+    const v = String(raw).trim().toLowerCase();
+    if (v === '1' || v === 'true') filters.coreTier = true;
+    else if (v === '0' || v === 'false') filters.coreTier = false;
+    else return bad('coreTier', raw, ['1', '0']);
+  }
+  if (sp.has('withinDays')) {
+    const raw = sp.get('withinDays');
+    if (!/^\d+$/.test(String(raw).trim())) return bad('withinDays', raw, 'integer >= 0');
+    filters.withinDays = Math.min(Number(raw), 3650);
+  }
+  let limit = null;
+  if (sp.has('limit')) {
+    const raw = sp.get('limit');
+    if (!/^-?\d+$/.test(String(raw).trim())) return bad('limit', raw, 'integer (clamped to 1..1000)');
+    limit = Math.max(1, Math.min(Number(raw), 1000));
+    filters.limit = limit;
+  }
+  let events = deadlineFeedEvents();
+  if (filters.coreTier !== undefined) events = events.filter(e => !!e.coreTier === filters.coreTier);
+  if (filters.withinDays !== undefined) {
+    const horizon = new Date(Date.parse(hkTodayStr() + 'T00:00:00Z') + filters.withinDays * 86400000).toISOString().slice(0, 10);
+    events = events.filter(e => e.date <= horizon);
+  }
+  const totalMatching = events.length;
+  if (limit !== null) events = events.slice(0, limit);
+  return { filters: filters, totalMatching: totalMatching, events: events };
+}
+function deadlineFeedPublic(ev) {
+  const o = {};
+  for (const k of Object.keys(ev)) if (k.charAt(0) !== '_') o[k] = ev[k];
+  return o;
+}
+function icsStampUtc(ms) {
+  const d = new Date(ms);
+  const p = n => String(n).padStart(2, '0');
+  return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + 'T' + p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) + 'Z';
+}
+function icsStampInZone(ms, zone) {
+  const parts = zoneParts(ms, zone);
+  if (!parts) return null;
+  return parts.date.replace(/-/g, '') + 'T' + parts.time.replace(':', '') + '00';
+}
+function deadlinesFeedIcs(q) {
+  const stamp = icsStampUtc(Date.now());
+  const dstr = d => d.replace(/-/g, '');
+  const nextDay = d => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); };
+  const evs = q.events.map(ev => {
+    const lines = ['BEGIN:VEVENT', 'UID:' + ev.key + '-' + ev.kind + '-feed@allez', 'DTSTAMP:' + stamp];
+    // Timed only when a verified instant resolved: with an IANA
+    // zone the event sits in the race's local time; without one it
+    // is stamped in UTC. A time that cannot be resolved to an
+    // instant stays an all-day entry, with the stored local time
+    // carried in the description — never silently re-zoned.
+    if (ev._ms !== null && ev.timeZone && icsStampInZone(ev._ms, ev.timeZone)) {
+      lines.push('DTSTART;TZID=' + ev.timeZone + ':' + icsStampInZone(ev._ms, ev.timeZone));
+      lines.push('DTEND;TZID=' + ev.timeZone + ':' + icsStampInZone(ev._ms + 3600000, ev.timeZone));
+    } else if (ev._ms !== null) {
+      lines.push('DTSTART:' + icsStampUtc(ev._ms));
+      lines.push('DTEND:' + icsStampUtc(ev._ms + 3600000));
+    } else {
+      lines.push('DTSTART;VALUE=DATE:' + dstr(ev.date));
+      lines.push('DTEND;VALUE=DATE:' + dstr(nextDay(ev.date)));
+    }
+    lines.push('SUMMARY:' + icsEsc((ev.nameZh || ev.nameEn || '') + '（' + ev.labelZh + '）'));
+    const desc = [];
+    if (ev.hongKong) desc.push('香港時間 Hong Kong time: ' + ev.hongKong.date + ' ' + ev.hongKong.time);
+    if (ev.time) desc.push('當地時間 Local time: ' + ev.date + ' ' + ev.time + (ev.timeZoneLabelEn ? ' (' + ev.timeZoneLabelEn + ')' : ''));
+    else desc.push('日期 Date: ' + ev.date);
+    if (ev.nameEn) desc.push(ev.nameEn);
+    desc.push('ALLEZ: ' + ev.url);
+    lines.push('DESCRIPTION:' + icsEsc(desc.join(' · ')));
+    lines.push('URL:' + ev.url);
+    lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc((ev.nameZh || ev.nameEn || '') + ' 7 日後' + ev.labelZh), 'TRIGGER:-P7D', 'END:VALARM');
+    lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc((ev.nameZh || ev.nameEn || '') + ' 明日' + ev.labelZh), 'TRIGGER:-P1D', 'END:VALARM');
+    lines.push('END:VEVENT');
+    return lines.join('\r\n');
+  });
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ALLEZ//deadlines feed//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:ALLEZ 報名截止 Entry deadlines'].concat(evs, ['END:VCALENDAR']).join('\r\n') + '\r\n';
+}
+
 // English venue lines for the key races whose stored venue is Chinese.
 // Mirrors VENUE_EN in shell.js (the client card's map) — keep the two in
 // step; these are plain venue names already in the verified record.
@@ -2654,7 +2966,7 @@ function raceLanding(r, lang) {
   // the title so the two can never be mistaken for one another.
   const yr = r.startDate ? String(r.startDate).slice(0, 4) : '';
   if (yr && name.indexOf(yr) < 0 && PUBLIC_RACES.some(o => o.sourceKey !== r.sourceKey && (o.nameZh === r.nameZh || (o.nameEn && r.nameEn && o.nameEn === r.nameEn)))) name += ' ' + yr;
-  const ogImg = SITE_BASE + '/og/race/' + encodeURIComponent(r.sourceKey) + '.svg';
+  const ogImg = SITE_BASE + '/og/race/' + encodeURIComponent(r.sourceKey) + '.png';
   const dateTbcTxt = (r.tbcKind === 'unannounced' || r.lastVerified) ? (en ? 'Date: not yet announced' : '日期：官方未公布') : (en ? 'Date: to be confirmed' : '日期：待核實');
   const dateTxt = en ? (r.startDate || dateTbcTxt) : (r.dateLabel || r.startDate || dateTbcTxt);
   const ogDescTxt = [dateTxt, venueTxt, entryWindowSrv(r) ? entryWindowTextSrv(r, en) : (r.entryDeadline ? (en ? 'Entry deadline ' : '報名截止 ') + r.entryDeadline : '')].filter(Boolean).join(' · ');
@@ -3850,6 +4162,19 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/assistant') return send(200, await handleAssistant(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/compare') return send(200, await handleCompare(await readBody(req)));
     if (req.method === 'POST' && url.pathname === '/api/checklist') return send(200, await handleChecklist(await readBody(req)));
+    // PNG share cards (ogimages.js): social platforms do not render SVG
+    // og:images. Per-race cards exist for the core 80; other races fall
+    // back to the generic card. The SVG routes below stay for old links.
+    if (req.method === 'GET' && (url.pathname === '/og.png' || url.pathname === '/og-en.png' || url.pathname === '/og/hakone.png')) {
+      const b64 = url.pathname === '/og.png' ? OGIMAGES.generic : (url.pathname === '/og-en.png' ? OGIMAGES.genericEn : OGIMAGES.hakone);
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800' });
+      return res.end(Buffer.from(b64, 'base64'));
+    }
+    if (req.method === 'GET' && url.pathname.startsWith('/og/race/') && url.pathname.endsWith('.png')) {
+      const ogKey = decodeURIComponent(url.pathname.slice('/og/race/'.length).replace(/\.png$/, ''));
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800' });
+      return res.end(Buffer.from(OGIMAGES.races[ogKey] || OGIMAGES.generic, 'base64'));
+    }
     if (req.method === 'GET' && url.pathname === '/og.svg') return send(200, ogSvg(null), 'image/svg+xml; charset=utf-8');
     if (req.method === 'GET' && url.pathname.startsWith('/og/race/')) {
       const r0 = publicByKey.get(decodeURIComponent(url.pathname.slice('/og/race/'.length).replace(/\.svg$/, '')));
@@ -3931,8 +4256,21 @@ const server = http.createServer(async (req, res) => {
       res.end(ics);
       return;
     }
+    if (req.method === 'GET' && url.pathname === '/openapi.json') return send(200, OPENAPI_SPEC);
+    if (req.method === 'GET' && url.pathname === '/feeds/deadlines.json') {
+      const fq = deadlinesFeedQuery(url.searchParams);
+      if (fq.error) return send(400, fq.error);
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
+      return res.end(JSON.stringify({ generatedAt: new Date().toISOString(), feed: 'allez-deadlines', count: fq.events.length, totalMatching: fq.totalMatching, filters: fq.filters, deadlines: fq.events.map(deadlineFeedPublic) }));
+    }
+    if (req.method === 'GET' && url.pathname === '/feeds/deadlines.ics') {
+      const fq = deadlinesFeedQuery(url.searchParams);
+      if (fq.error) return send(400, fq.error);
+      res.writeHead(200, { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+      return res.end(deadlinesFeedIcs(fq));
+    }
     if (req.method === 'GET' && url.pathname === '/llms.txt') return send(200, LLMS_TXT, 'text/plain; charset=utf-8');
-    if (req.method === 'GET' && url.pathname === '/robots.txt') return send(200, 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /account\nDisallow: /my\nDisallow: /entry/\nSitemap: ' + SITE_BASE + '/sitemap.xml\n\n# AI assistants (agent-readability layer, 2026-12-19): public pages and the\n# public data endpoints are open to AI crawlers; private areas stay closed.\nUser-agent: GPTBot\nUser-agent: ChatGPT-User\nUser-agent: OAI-SearchBot\nUser-agent: ClaudeBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Google-Extended\nUser-agent: CCBot\nUser-agent: Applebot-Extended\nUser-agent: meta-externalagent\nAllow: /\nAllow: /api/races\nAllow: /api/race/\nAllow: /api/deadlines.ics\nAllow: /api/stats\nDisallow: /api/\nDisallow: /admin\nDisallow: /account\nDisallow: /my\nDisallow: /entry/\n', 'text/plain; charset=utf-8');
+    if (req.method === 'GET' && url.pathname === '/robots.txt') return send(200, 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /account\nDisallow: /my\nDisallow: /entry/\nSitemap: ' + SITE_BASE + '/sitemap.xml\n\n# AI assistants (agent-readability layer, 2026-12-19): public pages and the\n# public data endpoints are open to AI crawlers; private areas stay closed.\nUser-agent: GPTBot\nUser-agent: ChatGPT-User\nUser-agent: OAI-SearchBot\nUser-agent: ClaudeBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Google-Extended\nUser-agent: CCBot\nUser-agent: Applebot-Extended\nUser-agent: meta-externalagent\nAllow: /\nAllow: /api/races\nAllow: /api/race/\nAllow: /api/deadlines.ics\nAllow: /api/stats\nAllow: /openapi.json\nAllow: /feeds/deadlines.json\nAllow: /feeds/deadlines.ics\nDisallow: /api/\nDisallow: /admin\nDisallow: /account\nDisallow: /my\nDisallow: /entry/\n', 'text/plain; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/sitemap.xml') return send(200, sitemapXml(), 'application/xml; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/schkm') {
       bumpPage(req);
