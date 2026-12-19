@@ -281,7 +281,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "nara-marathon-2026",
@@ -516,7 +517,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "taipei-marathon-2026",
@@ -791,7 +793,8 @@
         ],
         "sourcesLine": "資料來源：臺北馬拉松官方網站 2026 年競賽規程、中華民國路跑協會活動頁及臺北捷運公司新聞稿，2026 年 12 月 19 日核實。",
         "sourcesLineEn": "Source: official Taipei Marathon website, 2026 race regulations; Chinese Taipei Road Running Association event page; Taipei Metro press release — checked 19 December 2026."
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "chiang-mai-marathon-2026",
@@ -1193,7 +1196,16 @@
           "startTimeNoteZh": "07:00（精英及 A／B 區）・07:10（C／D 區）・07:20（E／F 區）・07:30（G／H 區）",
           "startTimeNoteEn": "07:00 (elite and zones A/B) · 07:10 (zones C/D) · 07:20 (zones E/F) · 07:30 (zones G/H)"
         }
-      ]
+      ],
+      "docsList": [
+        "完賽證明：報名截止日前24個月內1次全程馬拉松或2次半程馬拉松完賽成績（虛擬／線上馬拉松成績不獲接受）",
+        "參賽承諾書：65歲或以上參賽者須提交由本人及家屬（配偶、父母、成年子女或其他同住成年親屬）共同簽署的參賽承諾書"
+      ],
+      "docsListEn": [
+        "Finisher proof: one full marathon or two half marathon finishes within the 24 months before the entry deadline (virtual/online marathon results are not accepted)",
+        "Participation commitment letter: entrants aged 65 or over must submit a commitment letter co-signed by themselves and a family member (spouse, parent, adult child or other adult relative living with them)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "garmin-run-hk-2026",
@@ -1974,7 +1986,18 @@
       "venueKo": "달랏 (Dalat): 출발점 Lam Vien Square",
       "feeNoteKo": "후기 요금 (12월 25일까지): 100K US$231; 50K US$130.9; 20K US$94.6; 10K US$71.5",
       "eventsNoteKo": "100K LANGBIANG (101K), 50K ELEPHANT (54.3K), 20K PINHATT (22.2K), 10K TUYEN LAM (10.9K); 100K, 50K, 20K 접수는 마감되었고 10K는 접수 중",
-      "entryMethodKo": "선착순, vietnamhighlands.utmb.world에서 접수; 모든 러너 접수 가능 (UTMB Index 불필요); UTMB Index 보유자는 2026년 6월 9일부터 우선 접수, 일반 접수는 6월 11일 시작; 100K, 50K, 20K는 마감되었고, 10K 접수는 2026년 12월 25일 23:59 (GMT+7) 또는 정원 마감 시까지"
+      "entryMethodKo": "선착순, vietnamhighlands.utmb.world에서 접수; 모든 러너 접수 가능 (UTMB Index 불필요); UTMB Index 보유자는 2026년 6월 9일부터 우선 접수, 일반 접수는 6월 11일 시작; 100K, 50K, 20K는 마감되었고, 10K 접수는 2026년 12월 25일 23:59 (GMT+7) 또는 정원 마감 시까지",
+      "docsList": [
+        "附相片身份證明文件（駕駛執照或護照為佳）：領取選手包時須出示",
+        "報名確認（電子版）：官方賽前資訊頁列明領取選手包時須帶備",
+        "強制裝備／預檢證書：官方報名資訊頁列明領取選手包時須連同身份證明一併出示"
+      ],
+      "docsListEn": [
+        "Photo ID (driver's licence or passport preferred): to be shown at race pack collection",
+        "Registration confirmation (electronic copy): the official pre-race information page states this must be brought to race pack collection",
+        "Mandatory gear / pre-check certificate: the official entry information page states this must be shown together with ID at race pack collection"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "hkaaa-preseason-trial-2027",
@@ -2380,7 +2403,18 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "docsList": [
+        "現場報到：出示有效身分證明文件（團體報名由團體代表出示；代領須另附參賽者身分證明文件影本）",
+        "報名個資以有效身分證為準；外籍參賽者須提供有效護照（報名須填身分證／護照號碼）",
+        "菁英選手報名：上傳2024–2026年達標賽事成績證明電子檔（全馬3小時30分內／半馬1小時30分內）"
+      ],
+      "docsListEn": [
+        "On-site check-in: present a valid ID document (for group entries, the group representative presents it; proxy collection requires an additional photocopy of the entrant's ID)",
+        "Entry personal data is based on a valid ID card; foreign entrants must provide a valid passport (ID/passport number required at entry)",
+        "Elite entrants: upload an electronic copy of a qualifying result certificate from 2024–2026 (marathon within 3:30 / half marathon within 1:30)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "disney-world-marathon-2027",
@@ -2770,7 +2804,8 @@
         ],
         "sourcesLine": "資料來源：廈門馬拉松組委會官方發布（2027 年報名須知、2026 年 12 月 15 日新聞發布會公布內容及起跑分區公布），2026 年 12 月 19 日核實。",
         "sourcesLineEn": "Source: Xiamen Marathon organising committee official releases — 2027 entry notice, the 15 December 2026 press-conference announcement and the start-zone announcement, checked 19 December 2026."
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "bangkok-marathon-2027",
@@ -3015,7 +3050,16 @@
           "startTimeNoteZh": "00:30（全馬）",
           "startTimeNoteEn": "00:30 (marathon)"
         }
-      ]
+      ],
+      "docsList": [
+        "領取賽事包須出示國民身份證／護照（2027年1月8–9日於華南蓬火車站 Hua Lamphong 領取）",
+        "報名確認電郵（領取賽事包時出示）"
+      ],
+      "docsListEn": [
+        "Race pack collection requires your national ID card / passport (8–9 January 2027 at Hua Lamphong Railway Station)",
+        "Registration confirmation email (to be shown at race pack collection)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "cebu-marathon-2027",
@@ -3142,7 +3186,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "sc-taipei-charity-marathon-2027",
@@ -3327,7 +3372,18 @@
       "deadlineTime": "16:00",
       "deadlineTz": "台灣時間",
       "deadlineTzEn": "Taiwan time",
-      "deadlineTimeHkt": "16:00"
+      "deadlineTimeHkt": "16:00",
+      "docsList": [
+        "親自領取參賽物資：電郵寄發的領取通知（附回執編號）及政府發出附相片身分證明文件，並須簽署回執表格副本",
+        "代領參賽物資：代領人須出示參賽者有效身分證明文件的正本、影本或電子影像（限身分證、健保卡、駕照或護照）供核對",
+        "視障跑者報名：視障證明影本（連同報名表、陪跑員資料向中華民國路跑協會辦理）"
+      ],
+      "docsListEn": [
+        "Collecting your race pack in person: the collection notice emailed to you (with receipt number) and a government-issued photo ID; you must also sign a copy of the receipt form",
+        "Proxy collection: the proxy must present the entrant's valid ID (original, photocopy or electronic image; ID card, health insurance card, driver's licence or passport) for verification",
+        "Visually impaired runners: a copy of the visual impairment certificate (submitted to the Chinese Taipei Road Running Association together with the entry form and escort runner details)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-pucon-2027",
@@ -3665,7 +3721,16 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "docsList": [
+        "報名須填寫卡塔爾身份證（QATARI ID）或護照號碼",
+        "報名須上載護照第一頁影像，或卡塔爾身份證（QID）正反面影像"
+      ],
+      "docsListEn": [
+        "At registration you must enter your Qatar ID (QATARI ID) or passport number",
+        "At registration you must upload an image of the first page of your passport, or the front and back of your Qatar ID (QID)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "hyrox-noida-2027",
@@ -3925,7 +3990,8 @@
           "noteEn": "Qualifying times must be run (net time) at recognised races between 1 January 2025 and 31 August 2026; places are confirmed only after the organiser verifies the result proof."
         }
       ],
-      "qualifyNote": "達標跑手優先報名：於 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，在認可賽事以淨時間跑出年齡組別達標時間者，可優先報名挑戰組；名額經大會核實成績證明後才會被確認。"
+      "qualifyNote": "達標跑手優先報名：於 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，在認可賽事以淨時間跑出年齡組別達標時間者，可優先報名挑戰組；名額經大會核實成績證明後才會被確認。",
+      "coreTier": 1
     },
     {
       "sourceKey": "hkba-league-2026-playoffs",
@@ -4150,7 +4216,16 @@
           "currency": "USD",
           "kind": "entry"
         }
-      }
+      },
+      "docsList": [
+        "領取選手包須帶最終確認電郵（final confirmation email）",
+        "領取選手包須帶有效附相片身份證明文件（例如有效護照或附相片駕駛執照）"
+      ],
+      "docsListEn": [
+        "Race pack collection requires your final confirmation email",
+        "Race pack collection requires a valid photo ID (e.g. a valid passport or photo driver's licence)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "houston-marathon-2027",
@@ -4408,7 +4483,18 @@
           "startTimeNoteZh": "02:30（全馬）・03:30（半馬）・04:15（10K）",
           "startTimeNoteEn": "02:30 (marathon) · 03:30 (half marathon) · 04:15 (10K)"
         }
-      ]
+      ],
+      "docsList": [
+        "參賽者本人護照或公民身份證正本（領取賽事包時出示）",
+        "顯示所分配號碼布編號的確認電郵（賽前7天寄出，領取賽事包時出示）",
+        "以居民（Resident）組別報名的外籍參賽者：有效的臨時居留卡正本，報名時及領取賽事包時均須有效"
+      ],
+      "docsListEn": [
+        "Your original passport or Citizen ID (to be shown at race pack collection)",
+        "Confirmation email showing your assigned bib number (sent 7 days before the race; to be shown at race pack collection)",
+        "Foreigners entered in the Resident category: original valid Temporary Residence Card, which must be valid both at entry and at race pack collection"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "mumbai-marathon-2027",
@@ -4584,7 +4670,18 @@
           "currency": "INR",
           "kind": "entry"
         }
-      }
+      },
+      "docsList": [
+        "報名須上載清晰近照及政府認可身份證明文件（須顯示全名、出生日期及性別；可接受 Aadhaar、PAN、護照或駕駛執照）；印度國民可經 Aadhaar 應用程式作身份核實",
+        "海外參賽者須上載護照副本作身份核實",
+        "全馬組別確認資格須提交最新計時證書：賽事須於 2025 年 7 月 17 日或之後舉行，成績須達標（全馬 7 小時內／25 公里：男子 3 小時 18 分內、女子 3 小時 35 分內／半馬：男子 2 小時 45 分內、女子 3 小時內）"
+      ],
+      "docsListEn": [
+        "At registration, upload a clear recent photograph and a government-recognised ID document (showing full name, date of birth and gender; Aadhaar, PAN, passport or driver's licence accepted); Indian nationals may verify identity via the Aadhaar app",
+        "Overseas entrants must upload a copy of their passport for identity verification",
+        "Marathon category confirmation requires a recent timing certificate: the race must have been held on or after 17 July 2025 and meet the standards (marathon within 7 hours / 25 km: men within 3:18, women within 3:35 / half marathon: men within 2:45, women within 3:00)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "tainan-international-marathon-2027",
@@ -4883,7 +4980,8 @@
           "currency": "HKD",
           "kind": "entry"
         }
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "arc-of-attrition-2027",
@@ -5254,7 +5352,8 @@
           "startTimeNoteZh": "18:30（全馬）・20:00（半馬）・21:00（10K）・21:45（歡樂跑）",
           "startTimeNoteEn": "18:30 (marathon) · 20:00 (half marathon) · 21:00 (10K) · 21:45 (fun run)"
         }
-      ]
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "hkgsa-division3-sc-part2-2027",
@@ -6471,7 +6570,8 @@
       "deadlineTime": "17:00",
       "deadlineTz": "日本時間",
       "deadlineTzEn": "Japan time",
-      "deadlineTimeHkt": "16:00"
+      "deadlineTimeHkt": "16:00",
+      "coreTier": 1
     },
     {
       "sourceKey": "hyrox-bangkok-2027",
@@ -6775,7 +6875,16 @@
           "startTimeNoteZh": "04:00（163K）",
           "startTimeNoteEn": "04:00 (163K)"
         }
-      ]
+      ],
+      "docsList": [
+        "TMiler資格證明：須於2027年1月3日或之前上載於2025年1月3日至2027年1月3日期間、在關門時間內完成50公里或以上官方越野賽的完賽成績（Backyard Ultra完成8 yards或以上亦獲接納）；未達標者將轉至T102組別，其他組別不設資格要求",
+        "附相片身份證明文件（駕駛執照或護照為佳）：領取選手包時須出示"
+      ],
+      "docsListEn": [
+        "TMiler qualification proof: by 3 January 2027, upload an official trail race finish of 50 km or longer, completed within the cut-off time between 3 January 2025 and 3 January 2027 (a Backyard Ultra finish of 8 yards or more is also accepted); those who do not qualify are transferred to the T102 category; other categories have no qualification requirement",
+        "Photo ID (driver's licence or passport preferred): to be shown at race pack collection"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "mesa-marathon-2027",
@@ -7980,7 +8089,18 @@
         ],
         "sourcesLine": "資料來源：京都馬拉松官方網站 2027 年參賽指南及活動資訊、京都市 2027 年大會概要，2026 年 12 月 19 日核實。",
         "sourcesLineEn": "Source: official Kyoto Marathon website — 2027 application guidelines and event information; City of Kyoto 2027 event outline, checked 19 December 2026."
-      }
+      },
+      "docsList": [
+        "領取號碼布須本人親身到場，並出示身份證明文件正本作本人確認；不接受代理受付（委任狀亦不接受），比賽當日不設受付",
+        "殘疾參賽者如與伴跑者一同參賽，須攜帶身體障害者手帳等證明殘疾的官方文件，並與伴跑者一同辦理受付",
+        "輪椅競技參賽資格須持依《身體障害者福祉法》第 15 條發出的身體障害者手帳，並獲京都障害者體育振興會推薦及主辦單位接納"
+      ],
+      "docsListEn": [
+        "Bib pick-up is in person only; you must present the original of your ID document for identity verification. Proxy pick-up (including with a letter of authorisation) is not accepted, and there is no race-day pick-up",
+        "Runners with a disability racing with an escort runner must bring an official document certifying the disability (e.g. physical disability certificate) and check in together with the escort runner",
+        "Wheelchair racing eligibility requires a physical disability certificate issued under Article 15 of the Act on Welfare of Physically Disabled Persons, plus recommendation by the Kyoto Disability Sports Promotion Association and acceptance by the organiser"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "lcsd-kwun-tong-athletics-2027",
@@ -8283,7 +8403,22 @@
         }
       ],
       "startTime": "08:30（輪椅組 08:29）",
-      "startTimeEn": "08:30 (wheelchair start 08:29)"
+      "startTimeEn": "08:30 (wheelchair start 08:29)",
+      "docsList": [
+        "西班牙皇家田徑總會（RFEA）一日牌照：報名費另加 €5；持安達盧西亞或國家級聯會牌照、或 Runner Plus 卡者可獲豁免",
+        "塞維利亞省居民優惠價：報名時須經報名表附上居住證明（certificado de empadronamiento），為唯一有效文件，且簽發日期須為報名日期前 1 年內",
+        "殘疾人士（33%）優惠價：報名時須附上殘疾證明，或以電郵提交殘疾證明卡副本",
+        "領取號碼布：須出示報名收據／副本及身份證、護照或其他證明跑手身份的文件",
+        "申請較快起跑分區：報名時須向大會申報經認證的個人最佳成績，成績須等於或快於該分區時間，且只接受最近 2 年內於官方認證馬拉松或半馬拉松賽事做出的成績"
+      ],
+      "docsListEn": [
+        "RFEA one-day licence: €5 added to the entry fee; holders of an Andalusian or national federation licence, or a Runner Plus card, are exempt",
+        "Seville-province resident discount: attach a residency certificate (certificado de empadronamiento) to the entry form — the only accepted document, issued within 1 year before the entry date",
+        "Disability (33%) discount: attach a disability certificate at entry, or email a copy of the disability certificate card",
+        "Bib collection: present your registration receipt/copy and an ID card, passport or other document proving the runner's identity",
+        "Applying for a faster start corral: declare a certified personal best at entry; it must equal or better the corral time and be from an officially certified marathon or half marathon within the last 2 years"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "kumamoto-castle-marathon-2027",
@@ -8436,7 +8571,8 @@
         }
       },
       "startTime": "09:00",
-      "startTimeEn": "09:00"
+      "startTimeEn": "09:00",
+      "coreTier": 1
     },
     {
       "sourceKey": "kitakyushu-marathon-2027",
@@ -8593,7 +8729,14 @@
       "deadlineTime": "20:00",
       "deadlineTz": "日本時間",
       "deadlineTzEn": "Japan time",
-      "deadlineTimeHkt": "19:00"
+      "deadlineTimeHkt": "19:00",
+      "docsList": [
+        "高速跑者組別（Speed Runner，馬拉松 1,000 人抽籤）須於限期（9 月 4 日）前經大會網站 MyPage 上載成績證明／完賽證明影像：紀錄須為 2024 年 1 月 1 日或之後於日本陸連（JAAF）或 AIMS 認證賽道跑出，全馬 3 小時 30 分以內、半馬 1 小時 30 分以內或 10 公里 35 分以內（淨時間有效）；未於限期前上載或資料虛假者將被取消資格；以北九州馬拉松 2026 成績報名者毋須提交影像"
+      ],
+      "docsListEn": [
+        "Speed Runner category (marathon, 1,000 places by ballot): upload an image of your result/finisher certificate via the event website MyPage by the deadline (4 September) — the record must be from on or after 1 January 2024 on a JAAF- or AIMS-certified course: marathon 3:30 or faster, half marathon 1:30 or faster, or 10 km in 35:00 or faster (net time valid). Late upload or false information leads to disqualification; entrants using a Kitakyushu Marathon 2026 result need not submit an image"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "trihk-duathlon-1-2027",
@@ -9068,7 +9211,8 @@
           "currency": "JPY",
           "kind": "entry"
         }
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "daegu-marathon-2027",
@@ -9276,7 +9420,8 @@
           "startTimeNoteZh": "08:00",
           "startTimeNoteEn": "08:00"
         }
-      ]
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "metasprint-duathlon-2027",
@@ -9760,7 +9905,16 @@
           "currency": "USD",
           "kind": "entry"
         }
-      }
+      },
+      "docsList": [
+        "50K組別：報名時須持有有效UTMB Index，組別至少達20K",
+        "100K組別：報名時須持有有效UTMB Index，組別至少達50K（Index只須於報名期間有效，賽事日已過期亦可參賽；10K及25K組別不設Index要求）"
+      ],
+      "docsListEn": [
+        "50K category: hold a valid UTMB Index of at least the 20K category at entry",
+        "100K category: hold a valid UTMB Index of at least the 50K category at entry (the Index only needs to be valid during the entry period; it may expire by race day; the 10K and 25K categories have no Index requirement)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "hkaaa-easy-sports-2027",
@@ -10301,7 +10455,18 @@
         ],
         "sourcesLine": "資料來源：東京馬拉松官方網站（marathon.tokyo）2027 年賽事資訊、參賽指南、常見問題及博覽會新聞稿，2026 年 12 月 19 日核實。",
         "sourcesLineEn": "Source: official Tokyo Marathon website (marathon.tokyo) — 2027 race information, participant guideline, FAQ and EXPO press release, checked 19 December 2026."
-      }
+      },
+      "docsList": [
+        "申報預計完賽時間為 3 小時 00 分 00 秒或以內的參賽者，須上載完賽證明或官方成績紀錄（淨時間可接受），證明於 2024 年 7 月 1 日至 2026 年 6 月 30 日期間跑出全馬 3 小時 00 分 00 秒以內或半馬 1 小時 25 分 00 秒以內；證明須清楚顯示賽事名稱、賽事日期、完賽時間及跑者姓名，接受 JPEG／PDF（上限 10MB）或官方成績頁截圖，GPS 手錶或跑步應用程式紀錄不獲接受；未提交或文件有缺失者可能被安排至後方起跑區",
+        "領取選手包須本人親身辦理，並接受附相片身份證明文件檢查；不接受代理領取，比賽當日不設領取（2027 年 3 月 4 至 6 日，東京國際展示場）",
+        "半精英組（RUN as ONE）海外參賽者須於報名時提交符合資格要求的成績證明資料；日本國內半精英參賽者須另於日本陸連（JAAF）報名系統登記資料，以確認官方成績資格"
+      ],
+      "docsListEn": [
+        "Entrants declaring a predicted finish time of 3:00:00 or faster must upload a finisher certificate or official race record (net time accepted) showing a marathon in 3:00:00 or faster, or a half marathon in 1:25:00 or faster, run between 1 July 2024 and 30 June 2026; the proof must clearly show the race name, race date, finish time and runner's name — JPEG/PDF (max 10MB) or a screenshot of the official results page; GPS watch or running-app records are not accepted; missing or incomplete proof may result in assignment to a later start block",
+        "Packet pick-up is in person only and requires presentation of photo ID; proxy pick-up is not accepted and there is no race-day pick-up (4–6 March 2027, Tokyo Big Sight)",
+        "Semi-elite (RUN as ONE) overseas entrants must submit qualifying result proof at entry; domestic Japanese semi-elite entrants must additionally register their details in the JAAF entry system to confirm official result eligibility"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "los-angeles-marathon-2027",
@@ -10541,7 +10706,20 @@
           "startTimeNoteZh": "05:30（全馬）・05:40（半馬）",
           "startTimeNoteEn": "05:30 (marathon) · 05:40 (half marathon)"
         }
-      ]
+      ],
+      "docsList": [
+        "競速菁英馬拉松組：報名時上傳成績證明供審核（2025–2027年間任一全馬，男子4小時內／女子4小時10分內完賽）",
+        "親自領取參賽物品：報名回執單號及身分證明文件",
+        "代領參賽物品：代領人及參賽者（或團體負責人）之身分證明文件（限身分證、健保卡、駕照、護照，正本、影本或手機電子圖檔均可）",
+        "視障選手報名：視障證明影本及陪跑員名單（須於報名截止日前提供）"
+      ],
+      "docsListEn": [
+        "Competitive Elite Marathon category: upload a result certificate at entry for review (any marathon finished in 2025–2027, men within 4:00 / women within 4:10)",
+        "Collecting your race pack in person: entry receipt number and ID document",
+        "Proxy collection: ID documents of both the proxy and the entrant (or group leader) — ID card, health insurance card, driver's licence or passport; original, photocopy or phone image all accepted",
+        "Visually impaired entrants: a copy of the visual impairment certificate and the escort runner list (to be provided before the entry deadline)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-chennai-2027",
@@ -10930,7 +11108,7 @@
       "organiser": "名古屋女子馬拉松大會",
       "eventsNote": "女子全程馬拉松 42.195 公里；只限女性，比賽日年滿 19 歲；總名額 22,000",
       "entryMethod": "日本國內居住跑手經Go Sports Web報名，一般組別超額時抽籤；海外居住跑手經JTB以先到先得方式報名，分早鳥及常規兩階段，毋須抽籤，2027年賽事的海外報名於2026年12月25日截止。",
-      "feeNote": "一般（抽籤）¥19,000／海外 ¥25,000",
+      "feeNote": "海外 ¥25,000／一般（抽籤）¥19,000（抽籤已於 9 月 24 日截止）",
       "entryDeadline": "2026-12-25",
       "entryOpenDate": "2026-08-11",
       "ballotOpenDate": "2026-09-17",
@@ -10966,7 +11144,7 @@
       "qualifyNote": "精英組別須為2026年度日本陸連註冊選手，並於2025年3月1日或之後在認證賽事跑出指定成績，例如全馬3小時00分00秒以內或半馬1小時20分00秒以內。",
       "lastVerified": "2026-12-19",
       "keyRace": true,
-      "feeNoteEn": "General (ballot) ¥19,000 / Overseas ¥25,000",
+      "feeNoteEn": "Overseas ¥25,000 / General (ballot) ¥19,000 (ballot closed on 24 Sep)",
       "guideStepsEn": [
         "Go to the Nagoya Women's Marathon official site and choose Overseas Entry under \"Entry\" (for overseas residents / English entry).",
         "The overseas category is first come, first served: complete your details, choose your category and pay online, JPY 25,000 (plus an administration fee).",
@@ -11009,8 +11187,8 @@
         "items": [
           {
             "kind": "entry",
-            "labelZh": "抽籤",
-            "amount": 19000,
+            "labelZh": "海外",
+            "amount": 25000,
             "currency": "JPY",
             "unit": null,
             "fxSrv": true,
@@ -11018,8 +11196,8 @@
           },
           {
             "kind": "entry",
-            "labelZh": "海外",
-            "amount": 25000,
+            "labelZh": "抽籤",
+            "amount": 19000,
             "currency": "JPY",
             "unit": null,
             "fxSrv": true,
@@ -11028,7 +11206,7 @@
         ],
         "surcharges": [],
         "headline": {
-          "amount": 19000,
+          "amount": 25000,
           "currency": "JPY",
           "kind": "entry"
         }
@@ -11188,7 +11366,8 @@
         ],
         "sourcesLine": "資料來源：名古屋女子馬拉松官方網站 2027 年大會概要及常見問題，2026 年 12 月 19 日核實。",
         "sourcesLineEn": "Source: official Nagoya Women's Marathon website — 2027 event outline and FAQ, checked 19 December 2026."
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "shizuoka-marathon-2027",
@@ -11308,7 +11487,8 @@
         }
       ],
       "startTime": "08:20（日本時間）",
-      "startTimeEn": "08:20 (Japan time)"
+      "startTimeEn": "08:20 (Japan time)",
+      "coreTier": 1
     },
     {
       "sourceKey": "barcelona-marathon-2027",
@@ -11471,7 +11651,16 @@
         }
       ],
       "startTime": "08:30（輪椅組 08:25，當地時間）",
-      "startTimeEn": "08:30 (wheelchair 08:25, local time)"
+      "startTimeEn": "08:30 (wheelchair 08:25, local time)",
+      "docsList": [
+        "領取號碼布：須出示顯示號碼布編號的報名證明／電郵及官方身份證明文件（身份證、NIE 或護照）；由第三者代領可出示該等文件的數碼副本／照片",
+        "更改起跑分區：須於報名管理頁面上載官方賽事的成績證明（proof of time）"
+      ],
+      "docsListEn": [
+        "Bib collection: present proof of registration / the email showing your bib number and an official ID document (ID card, NIE or passport); a third party collecting for you may show digital copies/photos of these documents",
+        "Changing your start corral: upload an official race result proof (proof of time) on the entry management page"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "rome-marathon-2027",
@@ -11644,7 +11833,24 @@
         }
       ],
       "startTime": "08:30",
-      "startTimeEn": "08:30"
+      "startTimeEn": "08:30",
+      "docsList": [
+        "FIDAL 屬會選手：2027 年度 FIDAL 屬會註冊資格",
+        "World Athletics 屬下海外聯會選手：須提交會員證副本，或填妥並簽署大會的會員資格自我聲明表格；非歐盟選手另須提交居留許可或簽證；如所屬聯會要求出國作賽授權，須提交該授權文件",
+        "RUNCARD／RUNCARD-EPS 持有人：須持有 FIDAL 直接發出、未過期的 RUNCARD（或 RUNCARD-EPS），並提交有效的競技「田徑（Athletics）」醫療證明（不得使用其他字眼），須於賽事前第 10 天或之前上載至 ENDU.net 報名文件區，並須於比賽日仍然有效",
+        "居於海外、持 RUNCARD 的外國公民：醫療證明可由本國醫生發出，但須涵蓋意大利法例規定的檢查——體格檢查、完整尿液分析、靜止及運動後心電圖、肺活量測定",
+        "非競技組別（只限居於海外的外國公民）：報名時接受免責聲明即可參賽，不設名次或組別",
+        "領取號碼布：須出示確認信及身份證明文件；由他人代領須交代領者：身份證明文件副本、確認信及由委託人簽署的書面授權書"
+      ],
+      "docsListEn": [
+        "FIDAL club members: 2027 FIDAL club registration",
+        "Members of a foreign World Athletics federation: submit a copy of your membership card, or complete and sign the organiser's membership self-declaration form; non-EU entrants must additionally submit a residence permit or visa; if your federation requires authorisation to race abroad, submit that authorisation",
+        "RUNCARD / RUNCARD-EPS holders: hold an unexpired RUNCARD (or RUNCARD-EPS) issued directly by FIDAL, and submit a valid competitive 'Athletics' medical certificate (no other wording accepted), uploaded to the entry documents area on ENDU.net by the 10th day before the race and still valid on race day",
+        "Foreign citizens living abroad holding a RUNCARD: the medical certificate may be issued by a doctor in your own country but must cover the examinations required under Italian law — physical examination, complete urinalysis, resting and exercise ECG, spirometry",
+        "Non-competitive category (foreign citizens living abroad only): accept the disclaimer at entry to take part; no rankings or categories",
+        "Bib collection: present your confirmation letter and ID; proxy collection requires the proxy to hand over a copy of their ID, the confirmation letter and a written authorisation signed by the entrant"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "wuxi-marathon-2027",
@@ -11911,7 +12117,14 @@
       "ballotOpenTime": "10:00",
       "ballotOpenTz": "中國時間",
       "ballotOpenTzEn": "China time",
-      "ballotOpenTimeHkt": "10:00"
+      "ballotOpenTimeHkt": "10:00",
+      "docsList": [
+        "完賽證明：報名馬拉松須提交報名截止日前24個月內1次全馬或2次半馬完賽證明；報名半馬須提交1次半馬或2次10公里以上賽事完賽證明，證明須包含賽事舉辦時間、真實姓名、距離（或可體現距離的項目名稱）及完賽時間"
+      ],
+      "docsListEn": [
+        "Finisher certificates: marathon entrants must submit proof of one marathon or two half marathon finishes within the 24 months before the entry deadline; half marathon entrants must submit one half marathon or two finishes of 10 km or longer. The certificate must show the race date, real name, distance (or an event name showing the distance) and finish time"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-hengqin-2027",
@@ -12585,7 +12798,8 @@
         }
       ],
       "startTime": "06:00（全馬）・06:20（10K 挑戰跑），台灣時間",
-      "startTimeEn": "06:00 (marathon) · 06:20 (10K Challenge), Taiwan time"
+      "startTimeEn": "06:00 (marathon) · 06:20 (10K Challenge), Taiwan time",
+      "coreTier": 1
     },
     {
       "sourceKey": "seoul-marathon-2027",
@@ -12817,7 +13031,8 @@
         ],
         "sourcesLine": "資料來源：首爾馬拉松官方網站 2027 年參賽者須知（en.seoul-marathon.com），2026 年 12 月 19 日核實。",
         "sourcesLineEn": "Source: official Seoul Marathon website — 2027 Participant Instructions (en.seoul-marathon.com), checked 19 December 2026."
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "nyc-half-2027",
@@ -13036,7 +13251,14 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "docsList": [
+        "領取號碼布（bib）須親身到博覽會出示附相片身份證明文件（photo ID）及 QR Code（列印或電子版）"
+      ],
+      "docsListEn": [
+        "Bib collection is in person at the expo; present photo ID and your QR code (printed or electronic)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-geelong-2027",
@@ -13988,7 +14210,16 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "docsList": [
+        "超馬（56 公里）參賽者須提交資格賽成績證明：於 2026 年 5 月 1 日至 2027 年 3 月 7 日（南非時間午夜）期間完成 World Athletics 屬會馬拉松或更長賽事，賽道須經正式量度及正式計時；全馬須 5 小時內（48 公里 6 小時內／50 公里 6 小時 30 分內／56.6 公里 7 小時內／90 公里 12 小時內／100 公里或以上 13 小時 30 分內），並於報名系統提交",
+        "南非持牌跑手身分：官方報名費以「Licensed SA Athletes」列示（超馬 R840）；半馬未持牌南非跑手須另付臨時牌照費 R95"
+      ],
+      "docsListEn": [
+        "Ultra (56 km) entrants must submit qualifying race proof: completion, between 1 May 2026 and 7 March 2027 (midnight South Africa time), of a World Athletics-affiliated marathon or longer race on an officially measured and officially timed course; marathon within 5 hours (48 km within 6 hours / 50 km within 6:30 / 56.6 km within 7 hours / 90 km within 12 hours / 100 km or longer within 13:30), submitted via the entry system",
+        "Licensed South African athlete status: official entry fees are listed for 'Licensed SA Athletes' (Ultra R840); unlicensed South African half marathon runners must additionally pay a temporary licence fee of R95"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-oceanside-2027",
@@ -14340,7 +14571,18 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "docsList": [
+        "法國田徑總會（FFA）牌照：Athlé Compétition、Athlé Entreprise 或 Athlé Running 牌照，須為 2026/2027 賽季並於比賽日有效（Santé 及 Encadrement 牌照不獲接受）；或",
+        "Pass Prévention Santé（PPS）：由 FFA 經 pps.athle.fr 平台發出的參賽文件，須於比賽日有效且發出日期距比賽日少於 1 年；牌照或 PPS 編號須於 2027 年 3 月 28 日 23:59 或之前經 Dashboard 輸入",
+        "外國聯會發出的牌照（包括 World Athletics 屬下聯會的競賽牌照）不獲接受"
+      ],
+      "docsListEn": [
+        "French Athletics Federation (FFA) licence: Athlé Compétition, Athlé Entreprise or Athlé Running licence, for the 2026/2027 season and valid on race day (Santé and Encadrement licences are not accepted); or",
+        "Pass Prévention Santé (PPS): the participation document issued by the FFA via the pps.athle.fr platform, valid on race day and issued less than 1 year before race day; the licence or PPS number must be entered via the Dashboard by 28 March 2027, 23:59",
+        "Licences issued by foreign federations (including competition licences from World Athletics member federations) are not accepted"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "brighton-marathon-2027",
@@ -14587,7 +14829,24 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "docsList": [
+        "FIDAL 屬會選手：FIDAL 屬會註冊資格（Promesse／Senior／Senior Masters 組別）",
+        "World Athletics 屬下海外聯會選手：如非由所屬聯會、屬會或助理報名，須提交會員資格自我聲明表格；非歐盟選手須出示居留許可或入境簽證；如所屬聯會要求出國作賽許可，須提交該許可文件",
+        "RUNCARD-EPS 持有人：須持有 FIDAL 直接發出、未過期的 RUNCARD-EPS，並提交有效的田徑專項競技體格醫療證明（不得使用其他字眼）",
+        "居於意大利的 RUNCARD 持有人（意大利及外國公民）：須持有 FIDAL 直接發出、未過期的 RUNCARD，並提交有效的田徑專項競技醫療證明",
+        "居於海外的外國 RUNCARD 持有人：醫療證明可由本國發出，但須涵蓋意大利法例規定的全部檢查——體格檢查、完整尿液分析、靜止及運動後心電圖、肺活量測定，或使用大會的指定健康表格；證明文件須為正本或真實副本",
+        "體育旅遊（非競技）組別（只限居於海外的外國公民）：須於報名表接受責任豁免及健康聲明"
+      ],
+      "docsListEn": [
+        "FIDAL club members: FIDAL club registration (Promesse / Senior / Senior Masters categories)",
+        "Members of a foreign World Athletics federation: if not entered by your federation, club or assistant, submit the membership self-declaration form; non-EU entrants must show a residence permit or entry visa; if your federation requires permission to race abroad, submit that permission",
+        "RUNCARD-EPS holders: hold an unexpired RUNCARD-EPS issued directly by FIDAL, and submit a valid athletics-specific competitive medical certificate (no other wording accepted)",
+        "RUNCARD holders living in Italy (Italian and foreign citizens): hold an unexpired RUNCARD issued directly by FIDAL, and submit a valid athletics-specific competitive medical certificate",
+        "Foreign RUNCARD holders living abroad: the medical certificate may be issued in your own country but must cover all examinations required under Italian law — physical examination, complete urinalysis, resting and exercise ECG, spirometry — or use the organiser's designated health form; the certificate must be an original or a true copy",
+        "Sport-tourism (non-competitive) category (foreign citizens living abroad only): accept the liability waiver and health declaration on the entry form"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "berlin-half-marathon-2027",
@@ -14730,7 +14989,16 @@
           "currency": "EUR",
           "kind": "entry"
         }
-      }
+      },
+      "docsList": [
+        "領取比賽物資時須出示Start Card（起跑卡，大會於2027年3月中以電郵寄出，亦可於用戶帳戶下載）",
+        "領取比賽物資時須出示附相片證明文件（身份證、駕駛執照或護照），並須親身領取"
+      ],
+      "docsListEn": [
+        "At race pack collection, present your Start Card (emailed by the organiser in mid-March 2027; also downloadable from your user account)",
+        "At race pack collection, present a photo document (ID card, driver's licence or passport); collection is in person only"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-subic-bay-2027",
@@ -15532,7 +15800,8 @@
       "openTime": "12:00",
       "openTz": "日本時間",
       "openTzEn": "Japan time",
-      "openTimeHkt": "11:00"
+      "openTimeHkt": "11:00",
+      "coreTier": 1
     },
     {
       "sourceKey": "singapore-t100-2027",
@@ -15777,7 +16046,20 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "docsList": [
+        "領取號碼布：須出示有效身份證明文件，文件上的資料須與已報名參加者的資料相符",
+        "荷蘭全國馬拉松錦標賽：須為荷蘭公民並自 2026 年 4 月 1 日起持有田徑總會（Athletics Union）競賽牌照；須持有反興奮劑機構 Bronze 及 Silver 電子學習證書；報名時須能提供 2025 年 4 月 1 日至 2027 年 4 月 1 日期間完成的半馬或全馬成績",
+        "Super Marathon Masters：須於賽事前聯絡大會並提供過往參賽證明（申請第 10 次或以上參賽者須已完成至少 9 次鹿特丹馬拉松）",
+        "快速跑手邀請：須以電郵向大會提交個人資料及 2025 年 4 月 1 日後做出的完賽時間證明"
+      ],
+      "docsListEn": [
+        "Bib collection: present a valid ID document whose details match the registered entrant's details",
+        "Dutch National Marathon Championships: Dutch citizenship and an Athletics Union competition licence held since 1 April 2026; Bronze and Silver anti-doping e-learning certificates; at entry you must be able to provide a half or full marathon result from between 1 April 2025 and 1 April 2027",
+        "Super Marathon Masters: contact the organiser before the race with proof of previous finishes (applicants for a 10th or later participation must have completed at least 9 Rotterdam Marathons)",
+        "Fast-runner invitation: email the organiser your personal details and proof of a finish time achieved after 1 April 2025"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im-penghu-2027",
@@ -15968,7 +16250,8 @@
         "surcharges": [],
         "referenceItems": []
       },
-      "entryMethodEn": "Mixed: China-resident runners pre-register via the domestic entry platform (12 Nov – 20 Dec 2026), with draw results at 10:00 on 30 Dec 2026 and a supplementary window to 15 Mar 2027; international runners register and pay directly via MyUTMB / the official UTMB entry page."
+      "entryMethodEn": "Mixed: China-resident runners pre-register via the domestic entry platform (12 Nov – 20 Dec 2026), with draw results at 10:00 on 30 Dec 2026 and a supplementary window to 15 Mar 2027; international runners register and pay directly via MyUTMB / the official UTMB entry page.",
+      "coreTier": 1
     },
     {
       "sourceKey": "hkaaa-junior-age-group-3-2027",
@@ -16495,7 +16778,8 @@
         }
       ],
       "startTime": "08:30（日本時間）",
-      "startTimeEn": "08:30 (Japan time)"
+      "startTimeEn": "08:30 (Japan time)",
+      "coreTier": 1
     },
     {
       "sourceKey": "boston-marathon-2027",
@@ -16728,7 +17012,8 @@
         ],
         "sourcesLine": "資料來源：波士頓體育協會（BAA）官方網站參賽者資訊頁，2026 年 12 月 19 日核實；2027 年博覽會日期及起跑時間表尚未公布。",
         "sourcesLineEn": "Source: official Boston Athletic Association website — Info for Athletes page, checked 19 December 2026; 2027 Expo dates and the start schedule have not yet been published."
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "hyrox-ottawa-2027",
@@ -17078,7 +17363,18 @@
             ]
           }
         ]
-      }
+      },
+      "docsList": [
+        "ITRA 成績證明：須能在 ITRA 成績頁核實於一般報名開始前兩年內至前一日完成的 ITRA 認證賽事——FUJI100mi 須 1 場 ITRA 4 分或以上，或 2 場 3 分賽事；KAI70k 須 1 場 2 分或以上；ASUMI40k 須 1 場 1 分或以上（Virtual FUJI100mi/KAI70k/ASUMI40k 2026 不計算在內）",
+        "報名時須提供資格賽事資料：賽事名稱、舉行日期、號碼布編號、完成時間及 ITRA 發出的績效指數（Performance Index）",
+        "附相片身份證明文件（如駕駛執照或護照）：領取號碼布時出示以核實身份；如無附相片證件，須預先填妥大會秘書處以電郵寄出的確認表格、貼上照片，並以郵寄或電郵附件交回"
+      ],
+      "docsListEn": [
+        "ITRA result proof: your qualifying results must be verifiable on the ITRA results page, from ITRA-certified races completed within the two years before general entry opens up to the day before — FUJI100mi: one race of ITRA 4 points or more, or two races of 3 points; KAI70k: one race of 2 points or more; ASUMI40k: one race of 1 point or more (Virtual FUJI100mi/KAI70k/ASUMI40k 2026 do not count)",
+        "At entry you must provide your qualifying race details: race name, date held, bib number, finish time and the ITRA Performance Index",
+        "Photo ID (e.g. driver's licence or passport) must be shown at bib pick-up to verify identity; if you have no photo ID, complete the confirmation form emailed by the event secretariat in advance, attach a photo, and return it by post or email attachment"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "grand-raid-ventoux-2027",
@@ -17511,7 +17807,8 @@
         ],
         "sourcesLine": "資料來源：倫敦馬拉松官方網站 2027 年參賽條款、2027 年雙日賽常見問題及 Running Show 頁，2026 年 12 月 19 日核實。",
         "sourcesLineEn": "Source: official TCS London Marathon website — General Conditions of Entry, 2027 Double FAQs and Running Show page, checked 19 December 2026."
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "im-texas-2027",
@@ -17984,7 +18281,18 @@
         ],
         "sourcesLine": "資料來源：Haspa Marathon Hamburg 官方網站賽事資訊頁，2026 年 12 月 17 日核實。",
         "sourcesLineEn": "Source: official Haspa Marathon Hamburg race information page, checked 17 December 2026."
-      }
+      },
+      "docsList": [
+        "領取比賽物資時須出示附相片身份證明文件（Photo ID）",
+        "領取比賽物資時須出示報名確認（Registration Confirmation）",
+        "如由親友代領：須帶同大會隨官方報名確認電郵寄出的授權表格（Authorization Form）"
+      ],
+      "docsListEn": [
+        "At race pack collection, present a photo ID",
+        "At race pack collection, present your Registration Confirmation",
+        "If a friend or family member collects for you: they must bring the Authorization Form sent by the organiser with the official registration confirmation email"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "madrid-marathon-2027",
@@ -18168,7 +18476,16 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "docsList": [
+        "西班牙聯會牌照（必須持有）：費用 €4，未持牌者可於報名過程中購買",
+        "領取號碼布：須出示正式報名定位編號（Official Locator of Registration）或領布 QR Code，以及身份證、護照或附有持有人照片的其他身份證明文件（列印或數碼版本均可）；代領須出示已報名參加者的同一套文件"
+      ],
+      "docsListEn": [
+        "Spanish federation licence (mandatory): €4, purchasable during registration if you do not hold one",
+        "Bib collection: present your Official Locator of Registration or collection QR code and an ID card, passport or other photo ID (printed or digital accepted); proxy collection requires the same set of documents for the registered runner"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "big-sur-marathon-2027",
@@ -18649,7 +18966,8 @@
           "kind": "entry"
         }
       },
-      "eventsNoteEn": "BETONG 100M approx. 115 km / 5,600 m+, TUNNEL 100K approx. 91 km, JUNGLE 50K approx. 56 km, MIST 20K approx. 26 km, FLOWER 20K approx. 17 km, plus a Saturday Night Run of approx. 4 km"
+      "eventsNoteEn": "BETONG 100M approx. 115 km / 5,600 m+, TUNNEL 100K approx. 91 km, JUNGLE 50K approx. 56 km, MIST 20K approx. 26 km, FLOWER 20K approx. 17 km, plus a Saturday Night Run of approx. 4 km",
+      "coreTier": 1
     },
     {
       "sourceKey": "oh-meu-deus-2027",
@@ -18940,7 +19258,22 @@
       "ballotCloseTz": "太平洋時間",
       "ballotCloseTzEn": "Pacific Time",
       "ballotCloseTimeHkt": "15:59",
-      "ballotResultTime": null
+      "ballotResultTime": null,
+      "docsList": [
+        "領取比賽包時須出示附相片身份證明文件（Photo ID）",
+        "領取比賽包時須出示Package Pickup QR Code（由runvan.org以電郵寄出，內含Confirmation Number）",
+        "如由他人代領：代領者須同時帶同一份該參賽者Photo ID副本及其Package Pickup QR Code連Confirmation Number",
+        "僅限Elite／Competitive組別申請：須提供最近兩年內在認證賽道做出的達標成績詳情（電郵申請）——馬拉松精英標準男子2:35／女子2:55，Competitive／35+精英男子2:45／女子3:05",
+        "僅限Elite／Competitive組別：須為BC Athletics、所屬省份Athletics Canada分會或本國田徑聯會現行會員，並持有可出入境的本人身份證明"
+      ],
+      "docsListEn": [
+        "At race package pick-up, present photo ID",
+        "At race package pick-up, present your Package Pickup QR Code (emailed by runvan.org, containing your Confirmation Number)",
+        "Proxy pick-up: the proxy must bring a copy of that entrant's photo ID together with their Package Pickup QR Code and Confirmation Number",
+        "Elite / Competitive category applications only: provide details of a qualifying performance from the last two years on a certified course (by email application) — marathon elite standards: men 2:35 / women 2:55; Competitive / 35+ elite: men 2:45 / women 3:05",
+        "Elite / Competitive categories only: current membership of BC Athletics, your provincial Athletics Canada branch or your national athletics federation, and hold your own ID valid for border crossing"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-western-sydney-2027",
@@ -19852,7 +20185,20 @@
           "currency": "DKK",
           "kind": "entry"
         }
-      }
+      },
+      "docsList": [
+        "領取號碼布時須出示大會以電郵寄出的Start Card（起跑卡）",
+        "領取號碼布時須出示有效附相片身份證明文件",
+        "未滿18歲參賽者須獲家長同意（賽事日須年滿16歲）",
+        "僅限Elite B組別：須提供達標成績證明，達標時間須於2026年1月1日至2027年4月25日期間在合資格賽事做出——女子馬拉松2:52:00／半馬1:21:00／10公里37:00或更快；男子馬拉松2:25:00／半馬1:08:30／10公里31:00或更快"
+      ],
+      "docsListEn": [
+        "At bib collection, present the Start Card emailed to you by the organiser",
+        "At bib collection, present a valid photo ID document",
+        "Entrants under 18 must have parental consent (you must be 16 or over on race day)",
+        "Elite B category only: provide qualifying result proof, achieved between 1 January 2026 and 25 April 2027 at an eligible race — women: marathon 2:52:00 / half marathon 1:21:00 / 10 km 37:00 or faster; men: marathon 2:25:00 / half marathon 1:08:30 / 10 km 31:00 or faster"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-danang-2027",
@@ -19971,7 +20317,16 @@
         "surcharges": [],
         "referenceItems": []
       },
-      "entryType": "fcfs"
+      "entryType": "fcfs",
+      "docsList": [
+        "選手報到（Athlete Check-In）須帶附相片身份證明文件（photo ID）",
+        "選手報到須帶附 QR Code 的報名電郵"
+      ],
+      "docsListEn": [
+        "At Athlete Check-In, bring photo ID",
+        "At Athlete Check-In, bring your registration email with QR code"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "trihk-age-group-triathlon-2027",
@@ -20241,7 +20596,14 @@
           "currency": "JPY",
           "kind": "entry"
         }
-      }
+      },
+      "docsList": [
+        "一般の部Ⅰ參賽者須提交成績證明：於 2024 年 12 月 1 日至 2026 年 11 月 30 日期間跑出半馬 2 小時 00 分 00 秒以內或全馬 4 小時 30 分 00 秒以內（淨時間可接受），須於 2026 年 12 月 25 日前將完賽證明副本（掃描或影像）或顯示成績的文件電郵至大會事務局（sendai_half@spf-sendai.jp）；提交成績紀錄為強制要求，紀錄毋須為認證賽事；逾期未交或審核不達標者將自動改至一般の部Ⅱ"
+      ],
+      "docsListEn": [
+        "General Division I entrants must submit result proof: a half marathon in 2:00:00 or faster or a marathon in 4:30:00 or faster (net time accepted) run between 1 December 2024 and 30 November 2026; email a copy (scan or image) of the finisher certificate or a document showing the result to the event office (sendai_half@spf-sendai.jp) by 25 December 2026. Submission is mandatory; the record need not be from a certified race. Late submission or a record that fails review results in automatic transfer to General Division II"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "ultra-trail-australia-2027",
@@ -20390,7 +20752,18 @@
         }
       },
       "qualifyNote": "UTAMiler 組別設資格要求：須於 2025 年 3 月 28 日至 2027 年 3 月 28 日期間完成一項官方 50 公里以上越野賽成績，並於 2027 年 3 月 28 日前提交。其餘組別不設此要求。",
-      "qualifyNoteEn": "The UTAMiler requires an official trail result of 50 km or longer completed between 28 March 2025 and 28 March 2027, submitted by 28 March 2027. Other distances carry no such requirement."
+      "qualifyNoteEn": "The UTAMiler requires an official trail result of 50 km or longer completed between 28 March 2025 and 28 March 2027, submitted by 28 March 2027. Other distances carry no such requirement.",
+      "docsList": [
+        "UTAMiler資格證明：須提交於2025年3月28日至2027年3月28日期間完成、距離50公里或以上越野賽的官方完賽成績，截止提交日期為2027年3月28日（未達標者將轉至UTA100組別）",
+        "附相片身份證明文件：領取選手包（Race Check-In）時須出示",
+        "強制裝備檢查證書：UTA100及UTAMiler跑手如提早於認可合作商店完成裝備檢查，領取選手包時須出示該證書（亦可於報到時即場檢查裝備）"
+      ],
+      "docsListEn": [
+        "UTAMiler qualification proof: submit an official finish result from a trail race of 50 km or longer completed between 28 March 2025 and 28 March 2027; submission deadline 28 March 2027 (those who do not qualify are transferred to the UTA100 category)",
+        "Photo ID: to be shown at race pack collection (Race Check-In)",
+        "Mandatory gear check certificate: UTA100 and UTAMiler runners who complete their gear check early at an approved partner store must show the certificate at race pack collection (gear can also be checked on site at check-in)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "alsace-grand-est-2027",
@@ -21669,7 +22042,14 @@
           "kind": "entry"
         }
       },
-      "entryType": "fcfs"
+      "entryType": "fcfs",
+      "docsList": [
+        "領取號碼布時須在手機出示Start Confirmation（起跑確認）；代領者須出示該參賽者的起跑確認"
+      ],
+      "docsListEn": [
+        "At bib collection, show your Start Confirmation on your phone; a proxy must show that entrant's start confirmation"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "edinburgh-marathon-2027",
@@ -22016,7 +22396,16 @@
           "currency": "SGD",
           "kind": "entry"
         }
-      }
+      },
+      "docsList": [
+        "賽事確認電郵電子副本（2027年5月29日領取賽事包時出示，時間及地點待公佈）",
+        "附相片身份證明文件（領取賽事包時出示）"
+      ],
+      "docsListEn": [
+        "A digital copy of your race confirmation email (to be shown at race pack collection on 29 May 2027; time and venue to be announced)",
+        "Photo ID (to be shown at race pack collection)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "ottawa-marathon-2027",
@@ -23171,7 +23560,16 @@
             ]
           }
         ]
-      }
+      },
+      "docsList": [
+        "須提交資格賽成績證明：於資格期內（2026 年 6 月 15 日至 2027 年 5 月 3 日）完成至少 42.2 公里賽事並達標，只接受官方公布成績（Garmin、Strava 等個人追蹤數據不接受）；標準：42.2 公里 4:59:59／48 公里 5:59:59／50 公里 6:09:59／52–54 公里 6:29:59／56 公里 6:59:59／60 公里 7:39:59／64 公里 8:14:59／80 公里 10:34:59／90 公里 11:59:59／100 公里 13:34:59；資格資料須於 2027 年 5 月 3 日 16:30 前更新至報名檔案",
+        "所有參賽者必須填妥醫療問卷（medical questionnaire，登入網上報名檔案填寫）"
+      ],
+      "docsListEn": [
+        "Submit qualifying race proof: at least one race of 42.2 km or longer completed to standard within the qualifying period (15 June 2026 to 3 May 2027); only officially published results are accepted (personal tracking data such as Garmin or Strava is not accepted). Standards: 42.2 km 4:59:59 / 48 km 5:59:59 / 50 km 6:09:59 / 52–54 km 6:29:59 / 56 km 6:59:59 / 60 km 7:39:59 / 64 km 8:14:59 / 80 km 10:34:59 / 90 km 11:59:59 / 100 km 13:34:59; qualifying details must be updated on your entry profile by 16:30 on 3 May 2027",
+        "All entrants must complete the medical questionnaire (in your online entry profile)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im-cairns-2027",
@@ -23552,7 +23950,16 @@
           "currency": "USD",
           "kind": "entry"
         }
-      }
+      },
+      "docsList": [
+        "選手報到（Athlete Check-In）須帶附相片身份證明文件（駕駛執照或護照）",
+        "選手報到須帶附 QR Code 的確認電郵"
+      ],
+      "docsListEn": [
+        "At Athlete Check-In, bring photo ID (driver's licence or passport)",
+        "At Athlete Check-In, bring your confirmation email with QR code"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-eagleman-2027",
@@ -23798,7 +24205,8 @@
             ]
           }
         ]
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "zugspitz-ultratrail-2027",
@@ -24427,7 +24835,18 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "docsList": [
+        "競技運動醫療證明（所有組別必須，意大利法律規定）：須於2027年1月10日至5月15日期間上載至個人Dashboard，並於2027年6月27日仍然有效；非意大利跑手須提交符合意大利法例DM 18/02/1982的證明或主辦方提供的表格，證明簽發日期距賽事不超過12個月；意大利跑手須提交適用於田徑（Athletics）競技的證明；逾期未上載，報名將被取消且不設退款",
+        "UTMB Index證明：120K須達100K或以上組別、80K須達50K或以上組別、50K須達20K或以上組別；20K及10K不設Index要求，但須持有My UTMB帳戶",
+        "有效身份證明文件：須親身領取號碼布，不設代領"
+      ],
+      "docsListEn": [
+        "Competitive sports medical certificate (mandatory for all categories, required under Italian law): upload it to your personal Dashboard between 10 January and 15 May 2027, and it must still be valid on 27 June 2027; non-Italian runners must submit a certificate complying with Italian law DM 18/02/1982 or the organiser's form, issued no more than 12 months before the race; Italian runners must submit a certificate valid for competitive Athletics; late upload means cancellation of your entry with no refund",
+        "UTMB Index proof: 120K requires the 100K category or above, 80K the 50K category or above, 50K the 20K category or above; the 20K and 10K have no Index requirement but a My UTMB account is required",
+        "Valid ID document: bib collection is in person only; no proxy collection"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "marathon-du-mont-blanc-2027",
@@ -24628,7 +25047,18 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "docsList": [
+        "住址證明：報名時須上載主要住所證明（官方報名頁列明因強制碳抵銷計算而須提交；居民組別須為2026或2027年發出之住址證明）",
+        "FFA競賽／企業／跑步牌照（Licence Athlé Compétition、Entreprise或Running），或Pass Prévention Santé（PPS，€5、有效期12個月）；外國聯會牌照不獲接受，文件須於2027年5月31日前於跑手帳戶完成驗證，否則不能領取號碼布",
+        "火車／巴士組別跑手：須於2027年5月2日或之前上載來回車票證明（火車／巴士車票或ViaCham卡），車票須涵蓋賽事日期"
+      ],
+      "docsListEn": [
+        "Proof of address: upload proof of your main residence at entry (stated by the organiser as required for the mandatory carbon-offset calculation; the residents' category requires proof of address issued in 2026 or 2027)",
+        "FFA Compétition, Entreprise or Running licence, or a Pass Prévention Santé (PPS, €5, valid 12 months); foreign federation licences are not accepted; documents must be validated in your runner account by 31 May 2027 or you cannot collect your bib",
+        "Train/bus category runners: upload proof of your return tickets (train/bus tickets or ViaCham card) by 2 May 2027; the tickets must cover the race dates"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "torrencial-2027",
@@ -25174,7 +25604,16 @@
         ],
         "sourcesLine": "資料來源：黃金海岸馬拉松官方網站 2027 年號碼布領取、賽事區、起跑區及全馬賽事頁，2026 年 12 月 19 日核實。",
         "sourcesLineEn": "Source: official ASICS Gold Coast Marathon website — 2027 race number collection, race precinct, start zones and marathon pages, checked 19 December 2026."
-      }
+      },
+      "docsList": [
+        "領取號碼布時須帶同Entry Certificate（參賽證書，連結載於報名確認電郵）",
+        "如由他人代領：代領者須帶同一份該參賽者Entry Certificate副本"
+      ],
+      "docsListEn": [
+        "At race number collection, bring your Entry Certificate (link in your registration confirmation email)",
+        "Proxy collection: the proxy must bring a copy of that entrant's Entry Certificate"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "granfondo-kazakhstan-2027",
@@ -26044,7 +26483,7 @@
           {
             "kind": "entry",
             "labelZh": "E101",
-            "amount": 379.0,
+            "amount": 379,
             "currency": "CHF",
             "unit": null,
             "fxSrv": true,
@@ -26125,7 +26564,7 @@
         ],
         "surcharges": [],
         "headline": {
-          "amount": 379.0,
+          "amount": 379,
           "currency": "CHF",
           "kind": "entry"
         }
@@ -26829,7 +27268,8 @@
           "currency": "MYR",
           "kind": "entry"
         }
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-maine-2027",
@@ -27735,7 +28175,16 @@
       "ballotResultTime": "11:00",
       "ballotResultTz": "中歐時間",
       "ballotResultTzEn": "Central European Time",
-      "ballotResultTimeHkt": "18:00"
+      "ballotResultTimeHkt": "18:00",
+      "docsList": [
+        "Running Stones證明：預先登記抽籤時須持有至少1粒於過去24個月內賺取的Running Stone",
+        "有效UTMB Index證明：UTMB須達100K或以上組別、CCC須達50K或以上組別、OCC須達20K或以上組別（以2027年1月28日預先登記截止時合資格為準）"
+      ],
+      "docsListEn": [
+        "Running Stones proof: at pre-registration for the ballot you must hold at least 1 Running Stone earned within the past 24 months",
+        "Valid UTMB Index proof: UTMB requires the 100K category or above, CCC the 50K category or above, OCC the 20K category or above (based on eligibility at the pre-registration deadline, 28 January 2027)"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im-copenhagen-2027",
@@ -28110,7 +28559,8 @@
         ],
         "sourcesLine": "資料來源：悉尼馬拉松官方網站 2027 年 Running Show 頁、參賽者協議及賽事規則，2026 年 12 月 19 日核實。",
         "sourcesLineEn": "Source: official TCS Sydney Marathon website — 2027 Running Show page, Participant Agreement and Event Rules, checked 19 December 2026."
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-duisburg-2027",
@@ -28886,7 +29336,14 @@
           "currency": "JPY",
           "kind": "entry"
         }
-      }
+      },
+      "docsList": [
+        "附相片身份證明文件（駕駛執照、My Number 卡或護照）：大會官方選手清單列明須預先準備，於選手登記（Athlete Check-In）時出示"
+      ],
+      "docsListEn": [
+        "Photo ID (driver's licence, My Number card or passport): the official IRONMAN athlete checklist states this must be prepared in advance and shown at Athlete Check-In"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-weymouth-2027",
@@ -30079,7 +30536,8 @@
             ]
           }
         ]
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "warsaw-marathon-2027",
@@ -30895,7 +31353,8 @@
             ]
           }
         ]
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "baie-mont-saint-michel-2027",
@@ -31888,7 +32347,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "frankfurt-marathon-2027",
@@ -32061,7 +32521,16 @@
           "currency": "USD",
           "kind": "early-bird"
         }
-      }
+      },
+      "docsList": [
+        "領取號碼布及比賽物資時須出示E-Card（列印版或手機版均可）",
+        "如由指定人士代領：該參賽者須簽署其E-Card，並交代領者帶同其附相片身份證明文件副本（駕駛執照、政府身份證或護照）；代領者亦須簽署表格，並出示及提供其本人附相片身份證明文件副本"
+      ],
+      "docsListEn": [
+        "At bib and race pack pick-up, present your E-Card (printed or on your phone)",
+        "Proxy pick-up by a designated person: the entrant must sign their E-Card and give the proxy a photocopy of their photo ID (driver's licence, government ID or passport); the proxy must also sign the form and present and provide a copy of their own photo ID"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-greece-2027",
@@ -32420,7 +32889,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "im703-melbourne-2027",
@@ -32842,7 +33312,16 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "docsList": [
+        "如由他人代領比賽包：代領者須帶同一份該參賽者的報名確認電郵副本（Registration Confirmation Email）",
+        "僅限懷孕參賽者：須持有由合資格醫生發出、確認可安全參賽的書面確認，日期不得早於賽事前10日，並須於Athlete Check-In時隨身帶備"
+      ],
+      "docsListEn": [
+        "Proxy collection of your race pack: the proxy must bring a copy of your Registration Confirmation Email",
+        "Pregnant entrants only: hold a written confirmation from a qualified medical practitioner that you are cleared to take part safely, dated no earlier than 10 days before the event, and carry it with you at Athlete Check-In"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "bariloche-2027",
@@ -32980,7 +33459,16 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "docsList": [
+        "選手報到（Athlete Check-In）須帶附相片身份證明文件（駕駛執照或護照）",
+        "選手報到須帶附 QR Code 的報名確認電郵"
+      ],
+      "docsListEn": [
+        "At Athlete Check-In, bring photo ID (driver's licence or passport)",
+        "At Athlete Check-In, bring your registration confirmation email with QR code"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "philadelphia-marathon-2027",
@@ -33126,7 +33614,8 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "florence-marathon-2027",
@@ -34048,6 +34537,54 @@
       "eventsNote": "全程馬拉松、半程馬拉松、10K、5K",
       "entryMethod": "先到先得，經樂活報名網網上報名，額滿即止；不設現場報名，外國參加者須請台灣朋友協助繳費（不接受國外信用卡及跨國轉帳），並於會場服務台現場報到",
       "feeNote": "42K NT$1,200／21K NT$1,050／10K NT$900／5K NT$750，另加晶片押金 NT$100（連押金合計 NT$1,300／1,150／1,000／850）；每筆訂單另收行政處理費 NT$30，物資郵寄費按人數另計",
+      "feeNoteEn": "42K NT$1,200 / 21K NT$1,050 / 10K NT$900 / 5K NT$750, plus a NT$100 chip deposit (NT$1,300 / 1,150 / 1,000 / 850 including the deposit); a NT$30 admin fee applies per order, and postage is charged by headcount",
+      "fee": {
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "42K",
+            "amount": 1200,
+            "currency": "TWD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "21K",
+            "amount": 1050,
+            "currency": "TWD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "10K",
+            "amount": 900,
+            "currency": "TWD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "5K",
+            "amount": 750,
+            "currency": "TWD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          }
+        ],
+        "surcharges": [],
+        "headline": {
+          "amount": 1200,
+          "currency": "TWD",
+          "kind": "entry"
+        }
+      },
       "entryDeadline": "2026-12-31",
       "entryOpenDate": null,
       "ballotOpenDate": null,
@@ -34078,7 +34615,7 @@
       "entryType": "fcfs",
       "preracePack": {
         "edition": "2027",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "sections": [
           {
             "title": "領取選手包及比賽日安排",
@@ -34086,14 +34623,33 @@
               [
                 "詳情",
                 "本賽事一律採郵寄報到：主辦單位會於活動前一至兩週將號碼布等物資包裹寄達（郵資按人數計算），收到包裹即視為完成報到，活動當日不設現場報到領取物資，外國參加者則於比賽日到會場服務台現場報到；比賽日 05:20–05:40 集合及寄物，42K 於 06:00 起跑，21K 06:10、10K 06:20、5K 06:30 分批出發（台灣時間），高美濕地六九停車場設免費停車及接駁車往返會場。"
+              ],
+              [
+                "關門時間",
+                "42K 6 小時 30 分／21K 4 小時 30 分／10K 2 小時 30 分／5K 1 小時 30 分（官方簡章）"
               ]
             ]
           }
         ],
-        "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
-        "sourcesLineEn": "Source: official race website, checked 18 December 2026."
+        "sectionsEn": [
+          {
+            "title": "Race pack collection & race day",
+            "rows": [
+              [
+                "Details",
+                "Postal check-in only: the organiser mails the race pack (bib and supplies) one to two weeks before the event (postage charged by headcount); receiving the pack completes check-in, and there is no on-site pack collection on race day. Overseas participants check in at the venue service desk on race day instead. Assembly and bag drop 05:20-05:40; the 42K starts at 06:00, 21K at 06:10, 10K at 06:20 and 5K at 06:30 (Taiwan time). Free parking at Gaomei Wetland Car Park 69, with shuttle buses to the venue."
+              ],
+              [
+                "Cut-off times",
+                "42K 6h30 / 21K 4h30 / 10K 2h30 / 5K 1h30 (official race guide)"
+              ]
+            ]
+          }
+        ],
+        "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 19 日核實。",
+        "sourcesLineEn": "Source: official race website, checked 19 December 2026."
       },
-      "lastVerified": "2026-12-18",
+      "lastVerified": "2026-12-19",
       "stages": [
         {
           "kind": "entry-close",
@@ -34116,7 +34672,8 @@
           "startTimeNoteZh": "06:00（42K）・06:10（21K）・06:20（10K）・06:30（5K）",
           "startTimeNoteEn": "06:00 (42K) · 06:10 (21K) · 06:20 (10K) · 06:30 (5K)"
         }
-      ]
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "gifu-seiryu-half-marathon-2027",
@@ -34527,7 +35084,8 @@
       },
       "docsList": [
         "目標成績 3:32:00 以內者：2025 年 1 月 1 日或之後，於認證賽事跑出的 10 公里、15 公里、半馬或全馬成績證明（用作編配起跑區）"
-      ]
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "kanazawa-marathon-2027",
@@ -34660,7 +35218,16 @@
           "currency": "JPY",
           "kind": "entry"
         }
-      }
+      },
+      "docsList": [
+        "跑者受付須本人親身辦理，並攜帶護照正本作身份核實；不接受代理領取，比賽當日不設受付",
+        "起跑分區按報名時申報的成績編排，申報紀錄（時間、賽事名稱、年份）可能由大會事務局核查；如有需要，大會可能要求提交成績證明書"
+      ],
+      "docsListEn": [
+        "Runner check-in is in person only; bring your original passport for identity verification. Proxy pick-up is not accepted and there is no race-day check-in",
+        "Start blocks are assigned by the result declared at entry (time, race name, year), which the event office may verify; if necessary, the organiser may ask you to submit a result certificate"
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "fukuoka-marathon-2027",
@@ -34731,7 +35298,8 @@
           "currency": "JPY",
           "kind": "entry"
         }
-      }
+      },
+      "coreTier": 1
     },
     {
       "sourceKey": "hokkaido-marathon-2027",
@@ -35069,7 +35637,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "coreTier": 1
     },
     {
       "sourceKey": "shenzhen-marathon-2027",
