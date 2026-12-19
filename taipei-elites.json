@@ -7,7 +7,7 @@
         "name": "Bethwel Kibet Chumba",
         "pbDetail": "Amsterdam Marathon 2023 (2nd). PB as profiled in LTSports' 2025 pre-race elite preview; also 2:06:26 for 6th at Tokyo Marathon 2024 per the same preview.",
         "place": 1,
-        "returning2026": null,
+        "returning2026": true,
         "time2025": "2:09:31"
       },
       {
@@ -60,7 +60,7 @@
         "nameAlt": "Gadise Mulu Demissie",
         "pbDetail": "No verified career PB found in the sources checked; her 2:24:17 Taipei course record is her headline mark here. She also set a course record of 2:29:14 at the 2025 Wan Jin Shi Marathon in New Taipei (LTSports).",
         "place": 1,
-        "returning2026": null,
+        "returning2026": true,
         "time2025": "2:24:17",
         "timeNote": "Current course record."
       },
@@ -164,17 +164,17 @@
     }
   },
   "fieldStatus": {
-    "checkedOn": "2026-12-14",
-    "note": "As of 14 Dec 2026 the organiser has NOT published the 2026 invited international elite list. Taipei media (Yam News, 12 Dec 2026) states the full elite list is still awaiting official announcement (本屆完整菁英名單仍待大會公布）. In 2025 the field was unveiled at the pre-race press conference two days before race day (19 Dec 2025); a similar announcement is expected before 20 Dec 2026 but has not appeared yet. World Athletics' calendar lists the race (Gold Label) but publishes no pre-race elite entries for it. This file therefore contains: (A) athletes whose 2026 participation is confirmed by named reporting, and (B) the 2025 podium as the form benchmark. It is NOT the 2026 invited field.",
-    "officialInvitedEliteListPublished": false
+    "checkedOn": "2026-12-18",
+    "note": "On 18 Dec 2026 the Taipei City Department of Sports held the pre-race press conference and issued an official release naming the headline international elites (Moseti, Demissie, Chumba, and Belachew in the photo caption). No complete invited-elite roster with full names/countries/PBs has been officially published. World Athletics lists the race (Gold Label) but publishes no pre-race elite entries.",
+    "officialInvitedEliteListPublished": true
   },
   "race": {
     "date": "2026-12-20",
     "fieldSize": {
       "halfMarathon": 19000,
-      "internationalRunners": 5175,
+      "internationalRunners": 5309,
       "marathon": 9000,
-      "note": "Figures as announced by Taipei City Government for the 2026 edition.",
+      "note": "Figures as announced by Taipei City Government for the 2026 edition; international runners 5,309 from 58 countries/regions per the Department of Sports release of 18 Dec 2026.",
       "total": 28000,
       "wheelchairHalf": 30
     },
@@ -199,11 +199,37 @@
     "weekday": "Sunday"
   },
   "invited2026": {
-    "published": false,
-    "announcedOn": null,
-    "source": null,
-    "note": "The organiser announces the invited international elite list at the pre-race press conference (expected around 18 Dec 2026). When it lands: set published=true, announcedOn, source, and fill men/women with {name, nameZh (optional), country (ISO code), marathonPB (nullable), note (optional)}. The /taipei page renders this field automatically when published=true; until then it renders the 2025 benchmark section.",
-    "men": [],
-    "women": []
+    "published": true,
+    "announcedOn": "2026-12-18",
+    "source": "Taipei City Government / Department of Sports official press release, 18 Dec 2026 (post-press-conference release)",
+    "note": "The official release names the headline international elites only; it is NOT a complete invited roster. Only the athletes below were named (three in the release text, Belachew in the official photo caption). Do not present this as the full invited field.",
+    "men": [
+      {
+        "name": "Bethwel Kibet Chumba",
+        "country": "KEN",
+        "marathonPB": "2:04:37",
+        "note": "Returning champion (2025 winner, 2:09:31). PB as published in the official release; Amsterdam 2023 per existing sourcing."
+      },
+      {
+        "name": "Bizuneh Melaku Belachew",
+        "country": "ETH",
+        "marathonPB": "2:06:30",
+        "note": "Named in the official release photo caption. PB per World Athletics profile: Berlin, 29 Sep 2024."
+      }
+    ],
+    "women": [
+      {
+        "name": "Winfridah Moraa Moseti",
+        "country": "KEN",
+        "marathonPB": "2:16:56",
+        "note": "PB per the official release and World Athletics profile: Tokyo, 2 Mar 2025."
+      },
+      {
+        "name": "Gadise Mulu Demissie",
+        "country": "ETH",
+        "marathonPB": null,
+        "note": "Returning champion and course-record holder (2:24:17, 2025). No PB stated in the official release."
+      }
+    ]
   }
 }

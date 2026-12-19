@@ -67,12 +67,21 @@ function benchRows(list) {
   }).join('');
 }
 
+// Short public display notes for invited elites — facts only. The
+// `note` field in taipei-elites.json is internal sourcing prose and is
+// never rendered (same rule as BENCH_NOTES above).
+const INVITED_NOTES = {
+  'Bethwel Kibet Chumba': '上屆冠軍',
+  'Winfridah Moraa Moseti': '世界田總白金級選手',
+  'Gadise Mulu Demissie': '上屆冠軍・現賽會紀錄'
+};
+
 function invitedRows(list) {
   return (list || []).map(a => {
     const nm = a.nameZh
       ? '<strong style="font-size:var(--fs-3)">' + esc(a.nameZh) + '</strong><span style="font-size:var(--fs-1);color:var(--dim)">' + esc(a.name) + '</span>'
       : '<strong style="font-size:var(--fs-3)">' + esc(a.name) + '</strong>';
-    const note = a.note ? '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">' + esc(a.note) + '</div>' : '';
+    const note = INVITED_NOTES[a.name] ? '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">' + esc(INVITED_NOTES[a.name]) + '</div>' : '';
     return '<div style="display:flex;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--border)">'
       + '<div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap">' + nm
       + '<span style="font-size:var(--fs-1);color:var(--dim)">' + esc(country(a.country)) + '</span></div>' + note + '</div>'
@@ -91,7 +100,7 @@ function intlSection() {
     return `
   <section class="sec" id="sec-taipei-intl">
     <div class="sec-head"><h2>國際組形勢</h2><span class="line"></span></div>
-    <p class="sec-sub">大會已公布今年的邀請精英名單。以下按個人最佳成績整理，供對照各人的實力與近況。</p>
+    <p class="sec-sub">大會已公布今年的重點邀請精英。以下為官方新聞稿點名的國際精英跑手，按個人最佳成績整理；大會未有公布完整邀請名單。</p>
     <div class="panel">
       <h3 style="margin:4px 0 2px;font-size:var(--fs-3)">男子組</h3>
       ${invitedRows(inv.men)}
@@ -213,7 +222,7 @@ function buildBody() {
       ${(TP_RACE && TP_RACE.entryStatus === 'closed') ? factRow('報名狀態', '已截止' + (TP_RACE.entryDeadline ? ' · 截止日期：' + esc(TP_RACE.entryDeadline) : '')) : ''}
       ${factRow('路線', '市民廣場起步 → 台北田徑場終點')}
       ${factRow('級別', '世界田徑總會金標籤（Gold Label）')}
-      ${factRow('規模', '約 28,000 人（全馬 9,000 人），國際跑者逾 5,100 人')}
+      ${factRow('規模', '約 28,000 人（全馬 9,000 人），國際跑者 5,309 人（58 個國家及地區）')}
       ${factRow('冠軍獎金', '90,000 美元；破賽會紀錄 100,000 美元')}
       ${factRow('男子賽會紀錄', '<strong>' + esc(CR.men.time) + '</strong>（' + esc(CR.men.athlete) + '，' + esc(CR.men.year) + '）')}
       ${factRow('女子賽會紀錄', '<strong>' + esc(CR.women.time) + '</strong>（' + esc(CR.women.athlete) + '，' + esc(CR.women.year) + '）')}
@@ -278,7 +287,7 @@ const EN_SUMMARY = `
     <div class="panel">
       ${enRow('Date', 'Sunday, 20 December 2026 — marathon assembles 06:00, starts 06:30 (limit 5:30); half marathon assembles 06:30, starts 07:00 (limit 3:00)')}
       ${(TP_RACE && TP_RACE.entryStatus === 'closed') ? enRow('Entry status', 'Closed' + (TP_RACE.entryDeadline ? ' · Entry deadline: ' + esc(TP_RACE.entryDeadline) : '')) : ''}
-      ${enRow('Field', 'About 28,000 runners (9,000 marathon); 5,100+ international runners')}
+      ${enRow('Field', 'About 28,000 runners (9,000 marathon); 5,309 international runners from 58 countries and regions')}
       ${enRow('Prize money', 'Winner US$90,000; course-record prize US$100,000')}
       ${enRow('Course records', 'Men <strong>2:09:18</strong> (Paul Lonyangata, 2020) · Women <strong>2:24:17</strong> (Gadise Mulu, 2025)')}
       ${enRow('Bib collection', 'Taipei Expo Park (EXPO Dome, 1 Yumen Street) — Dec 17–18, 13:00–20:00; Dec 19, 11:00–18:00. Bring your receipt number and photo ID; proxy pickup is allowed. No race-day pickup — unclaimed packs mean no start.')}
@@ -294,7 +303,7 @@ const TAIPEI_EN_SUBS = [
   ['>級別</div>', '>Label</div>'],
   ['世界田徑總會金標籤（Gold Label）', 'World Athletics Gold Label'],
   ['>規模</div>', '>Field size</div>'],
-  ['約 28,000 人（全馬 9,000 人），國際跑者逾 5,100 人', 'About 28,000 runners (9,000 marathon); 5,100+ international runners'],
+  ['約 28,000 人（全馬 9,000 人），國際跑者 5,309 人（58 個國家及地區）', 'About 28,000 runners (9,000 marathon); 5,309 international runners from 58 countries and regions'],
   ['>冠軍獎金</div>', ">Winner's prize</div>"],
   ['90,000 美元；破賽會紀錄 100,000 美元', 'US$90,000; course-record prize US$100,000'],
   ['>男子賽會紀錄</div>', ">Men's course record</div>"],
@@ -358,9 +367,14 @@ function benchRowsEn(list) {
       + '<div style="font-size:var(--fs-1);color:var(--dim)">Last year</div></div></div>';
   }).join('');
 }
+const INVITED_NOTES_EN = {
+  'Bethwel Kibet Chumba': 'Defending champion',
+  'Winfridah Moraa Moseti': 'World Athletics Platinum Label athlete',
+  'Gadise Mulu Demissie': 'Defending champion · course record holder'
+};
 function invitedRowsEn(list) {
   return (list || []).map(a => {
-    const note = a.note ? '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">' + esc(a.note) + '</div>' : '';
+    const note = INVITED_NOTES_EN[a.name] ? '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">' + esc(INVITED_NOTES_EN[a.name]) + '</div>' : '';
     return '<div style="display:flex;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--border)">'
       + '<div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><strong style="font-size:var(--fs-3)">' + esc(a.name) + '</strong>'
       + '<span style="font-size:var(--fs-1);color:var(--dim)">' + esc(countryEn(a.country)) + '</span></div>' + note + '</div>'
@@ -385,7 +399,7 @@ function intlSectionEn() {
     return `
   <section class="sec" id="sec-taipei-intl">
     <div class="sec-head"><h2>International field</h2><span class="line"></span></div>
-    <p class="sec-sub">The organiser has announced this year's invited elite field. Below, ordered by personal best — a guide to each runner's strength and recent form.</p>
+    <p class="sec-sub">The organiser has announced this year's headline invited elites. Below are the international elites named in the official release, ordered by personal best; a complete invited roster has not been published.</p>
     <div class="panel">
       <h3 style="margin:4px 0 2px;font-size:var(--fs-3)">Men</h3>
       ${invitedRowsEn(inv.men)}
