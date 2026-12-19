@@ -3793,9 +3793,9 @@
       "dateLabel": null,
       "venue": "尖沙咀彌敦道起步，維多利亞公園終點",
       "organiser": "中國香港田徑總會",
-      "eventsNote": "全程馬拉松／半程馬拉松／10 公里",
+      "eventsNote": "全程馬拉松／半程馬拉松／10 公里／10 公里輪椅賽",
       "entryMethod": "公眾抽籤報名（2026 年 9 月 11 日 14:00 至 9 月 20 日 19:00，已截止）",
-      "feeNote": "全馬 HK$600／半馬 HK$520／10 公里 HK$420（本地參賽者）",
+      "feeNote": "全馬 HK$600／半馬 HK$520／10 公里 HK$420／10 公里輪椅賽 HK$350（本地參賽者）；非本地參賽者 US$90／US$85／US$70／US$60",
       "entryDeadline": "2026-09-20",
       "entryOpenDate": null,
       "ballotOpenDate": "2026-09-11",
@@ -3829,8 +3829,8 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "Marathon HK$600 / Half marathon HK$520 / 10 km HK$420 (local participants)",
-      "lastVerified": "2026-12-18",
+      "feeNoteEn": "Marathon HK$600 / Half marathon HK$520 / 10 km HK$420 / 10 km wheelchair race HK$350 (local participants); non-local participants US$90 / US$85 / US$70 / US$60",
+      "lastVerified": "2026-12-19",
       "guideStepsEn": [
         "The Standard Chartered Hong Kong Marathon uses a public ballot: during the entry period, register an account at hkmarathon.com and apply for the marathon / half marathon / 10K category.",
         "Wait for the ballot result (notified by email); if drawn, pay online within the deadline to secure the place.",
@@ -3844,7 +3844,7 @@
         "Challenge Group: proof of a personal finish (net) time run between 1 January 2025 and 31 August 2026 at an event recognised by the organiser, World Athletics or AIMS"
       ],
       "entryMethodEn": "Public ballot entry (11 Sep 2026 14:00 to 20 Sep 19:00, now closed)",
-      "eventsNoteEn": "Marathon / half marathon / 10 km",
+      "eventsNoteEn": "Marathon / half marathon / 10 km / 10 km wheelchair race",
       "courseFacts": {
         "climbs": [
           {
@@ -3991,7 +3991,170 @@
         }
       ],
       "qualifyNote": "達標跑手優先報名：於 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，在認可賽事以淨時間跑出年齡組別達標時間者，可優先報名挑戰組；名額經大會核實成績證明後才會被確認。",
-      "coreTier": 1
+      "coreTier": 1,
+      "fee": {
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "全馬（本地參賽者）",
+            "amount": 600,
+            "currency": "HKD",
+            "unit": null
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬（非本地參賽者）",
+            "amount": 90,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "半馬（本地參賽者）",
+            "amount": 520,
+            "currency": "HKD",
+            "unit": null
+          },
+          {
+            "kind": "entry",
+            "labelZh": "半馬（非本地參賽者）",
+            "amount": 85,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "10 公里（本地參賽者）",
+            "amount": 420,
+            "currency": "HKD",
+            "unit": null
+          },
+          {
+            "kind": "entry",
+            "labelZh": "10 公里（非本地參賽者）",
+            "amount": 70,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "10 公里輪椅賽（本地參賽者）",
+            "amount": 350,
+            "currency": "HKD",
+            "unit": null
+          },
+          {
+            "kind": "entry",
+            "labelZh": "10 公里輪椅賽（非本地參賽者）",
+            "amount": 60,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          }
+        ],
+        "surcharges": [],
+        "headline": {
+          "amount": 600,
+          "currency": "HKD",
+          "kind": "entry"
+        }
+      },
+      "stages": [
+        {
+          "kind": "route-open",
+          "date": "2026-09-04",
+          "time": "16:00",
+          "tzLabelZh": "香港時間",
+          "tzLabelEn": "Hong Kong time",
+          "ianaZone": "Asia/Hong_Kong",
+          "timeHkt": "16:00",
+          "routeType": "qualifying",
+          "labelZh": "達標跑手優先報名",
+          "labelEn": "Priority Entry"
+        },
+        {
+          "kind": "ballot-open",
+          "date": "2026-09-11",
+          "time": "14:00",
+          "tzLabelZh": "香港時間",
+          "tzLabelEn": "Hong Kong time",
+          "ianaZone": "Asia/Hong_Kong",
+          "timeHkt": "14:00"
+        },
+        {
+          "kind": "ballot-close",
+          "date": "2026-09-20",
+          "time": "19:00",
+          "tzLabelZh": "香港時間",
+          "tzLabelEn": "Hong Kong time",
+          "ianaZone": "Asia/Hong_Kong",
+          "timeHkt": "19:00"
+        },
+        {
+          "kind": "ballot-result",
+          "date": "2026-09-25",
+          "time": "14:00",
+          "tzLabelZh": "香港時間",
+          "tzLabelEn": "Hong Kong time",
+          "ianaZone": "Asia/Hong_Kong",
+          "timeHkt": "14:00"
+        },
+        {
+          "kind": "payment-deadline",
+          "date": "2026-10-10",
+          "time": "23:59",
+          "tzLabelZh": "香港時間",
+          "tzLabelEn": "Hong Kong time",
+          "ianaZone": "Asia/Hong_Kong",
+          "timeHkt": "23:59",
+          "labelZh": "公眾抽籤第二輪截止付款",
+          "labelEn": "Public ballot round 2 payment deadline"
+        },
+        {
+          "kind": "entry-close",
+          "date": "2026-09-20",
+          "time": "19:00",
+          "tzLabelZh": "香港時間",
+          "tzLabelEn": "Hong Kong time",
+          "ianaZone": "Asia/Hong_Kong",
+          "timeHkt": "19:00"
+        },
+        {
+          "kind": "race",
+          "date": "2027-01-17",
+          "time": null,
+          "tzLabelZh": null,
+          "tzLabelEn": null,
+          "ianaZone": null,
+          "timeHkt": null,
+          "endDate": null,
+          "startTimeNoteZh": "06:00（挑戰組）・06:25（第一組）・06:50（第二組）",
+          "startTimeNoteEn": "06:00 (Challenge) · 06:25 (Run 1) · 06:50 (Run 2)"
+        }
+      ],
+      "ballotOpenTime": "14:00",
+      "ballotOpenTz": "香港時間",
+      "ballotOpenTzEn": "Hong Kong time",
+      "ballotOpenTimeHkt": "14:00",
+      "ballotCloseTime": "19:00",
+      "ballotCloseTz": "香港時間",
+      "ballotCloseTzEn": "Hong Kong time",
+      "ballotCloseTimeHkt": "19:00",
+      "ballotResultTime": "14:00",
+      "ballotResultTz": "香港時間",
+      "ballotResultTzEn": "Hong Kong time",
+      "ballotResultTimeHkt": "14:00",
+      "payDeadline": "2026-10-10",
+      "payNote": "付款時段（香港時間）：達標跑手優先報名 2026 年 9 月 11 日 10:00 至 9 月 14 日 23:59；公眾抽籤第一輪 9 月 25 日 14:00 至 10 月 2 日 23:59；公眾抽籤第二輪 10 月 7 日 14:00 至 10 月 10 日 23:59。",
+      "payNoteEn": "Payment windows (Hong Kong time): Priority Entry 11 Sep 2026 10:00 to 14 Sep 23:59; public ballot round 1 from 25 Sep 14:00 to 2 Oct 23:59; round 2 from 7 Oct 14:00 to 10 Oct 23:59."
     },
     {
       "sourceKey": "hkba-league-2026-playoffs",
