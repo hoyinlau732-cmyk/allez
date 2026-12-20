@@ -16571,8 +16571,8 @@
    "certNote": "UTMB World Series賽事（首屆）",
    "guideSteps": [
     "前往 hiroshima.utmb.world 官方網站查看 Entry Info 頁面。",
-    "三個組別（100K／50K／25K）均已額滿，現時未能報名；官方頁面未有公布候補名單安排。",
-    "如官方其後公布候補或追加名額，本頁會更新；請勿循非官方途徑購買名額。",
+    "三個組別（100K／50K／25K）均已額滿；官方設候補名單（waitlist），可於官方頁面登記，有空位時按順序通知。",
+    "登記候補時無須付款；獲通知取得名額後，按指示於限期內完成報名及付款，逾期名額會轉予下一位候補者。",
     "賽前按官方強制裝備清單準備裝備（官方設有 Mandatory Gear 專頁，各組別清單不同），並到 Hiroshima Gate Park 領取選手包。"
    ],
    "sourceUrl": "https://hiroshima.utmb.world/overview",
@@ -16586,8 +16586,8 @@
    "feeNoteEn": "100K ¥46,200 (¥48,400 from 1 November 2026) / 50K ¥33,000 (¥35,200) / 25K ¥18,700 (¥19,800); each fee includes a ¥1,000 contribution to local trail maintenance. All three categories are sold out.",
    "guideStepsEn": [
     "Go to the official Entry Info page at hiroshima.utmb.world.",
-    "All three categories (100K / 50K / 25K) are sold out and entries are not currently available; the official pages publish no waiting-list arrangement.",
-    "If the organiser later announces a waiting list or further places, this page will be updated; do not buy places through unofficial channels.",
+    "All three categories (100K / 50K / 25K) are sold out; the organiser runs a waiting list — register on the official page and places are offered in order as they free up.",
+    "No payment is taken to join the waiting list; if offered a place, complete entry and payment by the stated deadline or the place passes to the next runner.",
     "Prepare your kit against the official Mandatory Gear list for your category (a dedicated page lists the requirements) and collect your race pack at Hiroshima Gate Park."
    ],
    "entryType": "fcfs",
@@ -16677,7 +16677,7 @@
     ],
     "surcharges": [],
     "headline": {
-     "amount": 46200,
+     "amount": 48400,
      "currency": "JPY",
      "kind": "entry"
     }
@@ -35221,13 +35221,13 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "前往 ironman.com 尋找此賽事頁面，按 Register，開設 IRONMAN 帳戶或登入現有帳戶。",
-    "選擇個人組或接力組，填寫個人資料及緊急聯絡人；部分歐洲站須持三鐵聯會牌照或購買日證，以賽事頁面為準。",
+    "前往 ironman.com 的 IRONMAN Malaysia 賽事頁面，按 Register，開設 IRONMAN 帳戶或登入現有帳戶。",
+    "選擇個人組，填寫個人資料及緊急聯絡人；本賽事不設歐洲三鐵聯會牌照要求。",
     "以信用卡付款：費用按報名時段分級，越早報名越便宜；確認電郵會即時寄出。",
-    "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
+    "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in，含 T2 轉換區安排）及領取選手包，不設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im-malaysia",
-   "note": "賽期由 11 月 13 日改至 11 月 20 日（潮汐／安全理由）；同日 IRONMAN 70.3 Langkawi。",
+   "note": "賽期由 11 月 13 日改至 11 月 20 日（潮汐／安全理由）；同日 IRONMAN 70.3 Langkawi。已報名者自動轉移至新日期；未能出席者，官方要求於 2026 年 12 月 18 日前電郵 malaysia@ironman.com 查詢其他安排（該限期已過，未聯絡者請盡快聯絡）。全程總限時 17 小時（官方 race week 資訊）。",
    "lastYearNote": null,
    "verifiedAt": "2026-12-18",
    "photoCc": null,
@@ -35236,10 +35236,10 @@
    "certUrl": null,
    "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
    "guideStepsEn": [
-    "Go to this race's page on ironman.com, click Register, and create an IRONMAN account or sign in to an existing one.",
-    "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
-    "Pay by credit card: fees are tiered by entry period, the earlier the cheaper; the confirmation email is sent immediately.",
-    "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
+    "Go to the IRONMAN Malaysia page on ironman.com, choose Register, and create or sign in to an IRONMAN account.",
+    "Enter the individual division and complete your personal and emergency-contact details; no European federation licence applies to this race.",
+    "Pay by credit card: fees are tiered by entry period, earlier is cheaper; a confirmation email follows immediately.",
+    "Before the race, check in in person, rack your bike (including the T2 transition arrangements) and collect your race pack as set out in the Athlete Guide; nothing is posted."
    ],
    "startTime": "07:45（全程組滾動起步）",
    "startTimeEn": "07:45 (full-distance rolling start)",
@@ -35261,7 +35261,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -35364,8 +35364,8 @@
    "venue": "Laguna Phuket, Cherng Talay",
    "organiser": "Laguna Phuket",
    "eventsNote": "個人三鐵／三人接力（游泳 1.8K／單車 50K／跑步 12K）；另設短距離三鐵（0.5K／20K／6K）及兩項賽（跑步 4K／單車 50K／跑步 12K）；前一日（11 月 20 日）設 Aquaman 公開水域游泳",
-   "entryMethod": "經官方網站 lagunaphukettri.com 網上報名，先到先得；2027 年第 33 屆現已接受報名。2027 年的報名截止日期官方尚未公布",
-   "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+   "entryMethod": "經官方網站 lagunaphukettri.com 網上報名，先到先得；官網分「海外（Registration Overseas）」與「泰國居民（Registration Thai Residents）」兩個報名入口，海外參加者請用海外入口。2027 年第 33 屆現已接受報名；2027 年的報名截止日期官方尚未公布（官方組別頁現仍載 2026 年的截止日期，請勿當作 2027 年限期）。",
+   "feeNote": "官方公開頁面未有列出個人組金額，報名時以官方平台顯示為準。官方接力組頁面列明：收費未包 8.7% 手續費，但已包增值稅及保險，費用不設退款、不可轉讓。",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -35376,9 +35376,9 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "此賽事採先到先得制：前往官方網站或指定報名平台開設帳戶，選擇距離組別，填寫個人資料。",
-    "以信用卡於網上付款；熱門賽事名額可能很快售罄，建議於開賣前先開設帳戶並登入。",
-    "海外跑手一般可以直接報名，付款後請保存確認電郵。",
+    "前往官方網站 lagunaphukettri.com，海外參加者選「Registration Overseas」入口（泰國居民另有專屬入口），選擇組別：個人三鐵、接力組（1.8K 游泳／50K 單車／12K 跑步，三名隊員均須年滿 18 歲）或其他組別。",
+    "填寫個人資料後以信用卡於網上付款；收費另加手續費（接力組官方列明 8.7%），付款後請保存確認電郵。費用不設退款、不可轉讓。",
+    "2027 年報名截止日期官方尚未公布；官方組別頁現仍載 2026 年日期，請勿當作 2027 年限期。",
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
    ],
    "sourceUrl": "https://www.lagunaphukettri.com/",
@@ -35389,15 +35389,15 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+   "feeNoteEn": "The official public pages do not list individual entry amounts; the fee shown on the official entry platform at the time of entry applies. The official relay page states that relay rates exclude an 8.7% handling fee but include VAT and insurance, and are non-refundable and non-transferable.",
    "guideStepsEn": [
-    "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
-    "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
-    "Overseas runners can usually enter directly; keep the confirmation email after paying.",
-    "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
+    "Go to the official site lagunaphukettri.com and use the \"Registration Overseas\" entry point (Thai residents have a separate route). Choose your category: the individual triathlon, the relay (1.8K swim / 50K bike / 12K run; all three members must be 18 or above), or another category.",
+    "Complete your details and pay by credit card online; a handling fee applies on top (8.7% for the relay, per the official page). Keep the confirmation email. Fees are non-refundable and non-transferable.",
+    "The 2027 entry closing date has not yet been published; category pages still show 2026 dates — do not treat those as 2027 deadlines.",
+    "Before the race, collect your bib at the expo as the organiser arranges, usually showing your passport and confirmation email; nothing is posted."
    ],
    "eventsNoteEn": "Individual triathlon / three-person relay (1.8K swim / 50K bike / 12K run); also a sprint triathlon (0.5K / 20K / 6K) and a duathlon (4K run / 50K bike / 12K run); the Aquaman open-water swim is held the day before (20 November)",
-   "entryMethodEn": "Online entry via the official site lagunaphukettri.com, first come, first served; entries for the 33rd edition in 2027 are now open. The 2027 entry closing date has not yet been published by the organiser",
+   "entryMethodEn": "Online entry via the official site lagunaphukettri.com, first come, first served; the official site has separate \"Registration Overseas\" and \"Registration Thai Residents\" entry points — overseas entrants should use the overseas route. Entries for the 33rd edition in 2027 are now open. The 2027 entry closing date has not yet been published (category pages on the official site still show 2026 closing dates; do not treat those as 2027 deadlines).",
    "entryType": "fcfs",
    "preracePack": {
     "edition": "2027",
@@ -35416,14 +35416,16 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
     "surcharges": [],
     "referenceItems": []
    },
-   "coreTier": 1
+   "coreTier": 1,
+   "qualifyNote": "接力組：三名隊員（游泳、單車、跑步各一）均須年滿 18 歲（官方接力組頁面）。個人組年齡資格官方公開頁面未有列明，報名時以官方平台為準。",
+   "qualifyNoteEn": "Relay teams: all three members (swimmer, cyclist, runner) must be aged 18 or above (official relay page). Individual age qualifications are not stated on the official public pages; the entry platform at the time of entry applies."
   },
   {
    "sourceKey": "florence-marathon-2027",
@@ -37024,8 +37026,8 @@
    "venue": "日本兵庫縣神戶市",
    "organiser": null,
    "eventsNote": "全程馬拉松",
-   "entryMethod": "2027 年賽事定於 11 月 21 日舉行，報名日期及安排尚未公佈。2026 年安排可作參考：日本國內跑手經 RUNNET 報名參加抽籤；海外跑手經 JTB Sports Station、RUN JAPAN 或 THAI RUN 以先到先得方式報名，付款確認後即確定名額。",
-   "feeNote": "日本國內 ¥18,000／海外 ¥24,200（2026 年賽事收費，供參考）",
+   "entryMethod": "2027 年賽事暫定於 11 月 21 日舉行（官方招標文件用「開催予定」，即暫定安排），報名日期及安排尚未公佈。2026 年安排可作參考：日本國內跑手經 RUNNET 報名參加抽籤；海外跑手經 JTB Sports Station、RUN JAPAN 或 THAI RUN 以先到先得方式報名（2026 年海外報名期：4 月 17 日 12:00 至 8 月 31 日 23:59 日本時間，香港時間 4 月 17 日 11:00 至 8 月 31 日 22:59），付款確認後即確定名額。",
+   "feeNote": "日本國內 ¥18,000／海外 ¥24,200（2026 年賽事收費，供參考）。海外收費已包 ¥200 慈善捐款，另收交易費（金額按報名平台而定）；可選慈善號碼布另加 ¥1,000。",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -37045,12 +37047,12 @@
    "photosUrl": null,
    "certUrl": null,
    "entryType": "mixed",
-   "qualifyNote": null,
-   "lastVerified": "2026-12-18",
+   "qualifyNote": "2026 年海外報名資格（供參考）：2008 年 4 月 1 日前出生，並須有能力於 6 小時 30 分內完成全程；海外途徑只限居於日本以外人士或居於日本的外國籍人士，居於日本的日本籍人士經海外途徑報名會被取消資格且不退款。2027 年資格以官方公布為準。",
+   "lastVerified": "2026-12-20",
    "tbcKind": null,
    "keyRace": true,
-   "feeNoteEn": "Japan domestic ¥18,000 / Overseas ¥24,200 (2026 race fees, for reference)",
-   "entryMethodEn": "The 2027 race date and entry arrangements have not yet been announced. The 2026 arrangements are a reference: runners in Japan entered the ballot via RUNNET; overseas runners entered first come, first served via JTB Sports Station, RUN JAPAN or THAI RUN, with the place confirmed on payment.",
+   "feeNoteEn": "Japan domestic ¥18,000 / Overseas ¥24,200 (2026 race fees, for reference). The overseas fee includes a ¥200 charity donation; a transaction fee is charged on top and varies by entry site. An optional charity bib costs an extra ¥1,000.",
+   "entryMethodEn": "The 2027 race is provisionally scheduled for 21 November 2027 (the official tender document says \"scheduled to be held\"); entry dates and arrangements have not yet been announced. The 2026 arrangements are a reference: runners in Japan entered the ballot via RUNNET; overseas runners entered first come, first served via JTB Sports Station, RUN JAPAN or THAI RUN (2026 overseas window: 17 April 12:00 to 31 August 23:59 Japan time, 11:00 to 22:59 Hong Kong time), with the place confirmed on payment.",
    "eventsNoteEn": "Marathon",
    "fee": {
     "status": "published",
@@ -37078,7 +37080,7 @@
     ],
     "surcharges": [],
     "headline": {
-     "amount": 18000,
+     "amount": 24200,
      "currency": "JPY",
      "kind": "entry"
     }
@@ -37091,7 +37093,8 @@
     "Runner check-in is in person only; bring your original passport for identity verification. Proxy pick-up is not accepted and there is no race-day check-in",
     "Start blocks are assigned by the result declared at entry (time, race name, year), which the event office may verify; if necessary, the organiser may ask you to submit a result certificate"
    ],
-   "coreTier": 1
+   "coreTier": 1,
+   "qualifyNoteEn": "2026 overseas-entry qualifications (for reference): born before 1 April 2008 and able to complete the marathon within 6 hours 30 minutes. The overseas route is open only to people living outside Japan or foreign nationals living in Japan; Japanese nationals living in Japan who enter via this route are disqualified without a refund. 2027 qualifications are subject to the official announcement."
   },
   {
    "sourceKey": "fukuoka-marathon-2027",
@@ -37106,7 +37109,7 @@
    "venue": "日本福岡縣福岡市至糸島市",
    "organiser": null,
    "eventsNote": "全程馬拉松",
-   "entryMethod": "2027年賽事日期及報名安排尚未公佈。2026年安排可作參考：一般跑手經RUNNET報名參加抽籤，福岡市及糸島市居民設有市民組別優先抽籤；海外居住跑手可經英文網站及RUNNET GLOBAL爭取500個先到先得名額，額滿後仍可參加一般抽籤。",
+   "entryMethod": "2027年賽事日期及報名安排尚未公佈。2026年安排可作參考：一般跑手經RUNNET報名參加抽籤，福岡市及糸島市居民設有市民組別優先抽籤；海外居住跑手可經英文網站及RUNNET GLOBAL爭取500個先到先得名額（2026年海外組別已額滿；申請人須先免費登記成為RUNNET GLOBAL會員），額滿後仍可參加一般抽籤。個人與團體報名不可重複申請。2026年申請期：4月20日10:00至5月20日20:00日本時間（香港時間09:00至19:00）。",
    "feeNote": "日本國內 ¥16,000／海外 ¥30,000（2026 年賽事收費，供參考）",
    "entryDeadline": null,
    "entryOpenDate": null,
@@ -37127,12 +37130,12 @@
    "photosUrl": null,
    "certUrl": null,
    "entryType": "mixed",
-   "qualifyNote": null,
-   "lastVerified": "2026-12-18",
+   "qualifyNote": "2026 年全馬資格（供參考）：2008 年 4 月 1 日或之前出生（高中生除外），並須有能力於 6 小時 45 分內完成全程；日本陸連登錄跑手須於 2026 年度完成登錄。2027 年資格以官方公布為準。",
+   "lastVerified": "2026-12-20",
    "tbcKind": "unannounced",
    "keyRace": true,
    "feeNoteEn": "Japan domestic ¥16,000 / Overseas ¥30,000 (2026 race fees, for reference)",
-   "entryMethodEn": "The 2027 race date and entry arrangements have not yet been announced. The 2026 arrangements are a reference: general runners entered the ballot via RUNNET, with a citizen-category priority ballot for Fukuoka City and Itoshima residents; runners living overseas could compete for 500 first-come-first-served places via the English website and RUNNET GLOBAL, and could still join the general ballot after those filled.",
+   "entryMethodEn": "The 2027 race date and entry arrangements have not yet been announced. The 2026 arrangements are a reference: general runners entered the ballot via RUNNET, with a citizen-category priority ballot for Fukuoka City and Itoshima residents; runners living overseas could compete for 500 first-come-first-served places via the English website and RUNNET GLOBAL (the 2026 overseas category filled up; applicants must first register free as RUNNET GLOBAL members), and could still join the general ballot after those filled. Duplicate individual and group applications are not allowed. The 2026 application period ran 20 April 10:00 to 20 May 20:00 Japan time (09:00 to 19:00 Hong Kong time).",
    "eventsNoteEn": "Marathon",
    "fee": {
     "status": "published",
@@ -37160,12 +37163,13 @@
     ],
     "surcharges": [],
     "headline": {
-     "amount": 16000,
+     "amount": 30000,
      "currency": "JPY",
      "kind": "entry"
     }
    },
-   "coreTier": 1
+   "coreTier": 1,
+   "qualifyNoteEn": "2026 marathon qualifications (for reference): born on or before 1 April 2008 (excluding high school students) and able to complete the marathon within 6 hours 45 minutes; JAAF-registered athletes must hold a fiscal-2026 registration. 2027 qualifications are subject to the official announcement."
   },
   {
    "sourceKey": "hokkaido-marathon-2027",
@@ -37442,10 +37446,10 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "此賽事採抽籤制：前往官方網站或指定平台開設帳戶，於公布的申請期內遞交申請（多數於中籤後才扣款）。",
-    "留意官方公布的抽籤結果日期；中籤後須於限期內確認並完成付款，逾期名額將被取消。",
-    "海外跑手多數設有國際抽籤或國際名額，申請時填寫護照資料並選擇所屬地區。",
-    "未中籤者可留意官方慈善名額或認可國際旅行社套餐，費用與條款以官方公布為準。"
+    "預報名：於官方公布的申請期內，登入上馬官網（shang-ma.com）或上馬 App 遞交預報名（2026 年參考：4 月 29 日至 5 月 29 日）。預報名本身不收費。",
+    "等候抽籤結果公布（2026 年參考：6 月 30 日下午公布）；另設成績直通名額，予上海女子半馬、蘇州河半馬及上海半馬的前列跑手，2027 年直通安排尚未公布。",
+    "中籤後須於限期前完成付款（2026 年參考：7 月 20 日 12:00 前），逾期名額將被取消；報名費不設退款。",
+    "賽前按官方安排領取號碼布及選手包，並留意官方公布的起點安排。"
    ],
    "sourceUrl": "https://www.shang-ma.com",
    "note": null,
@@ -37457,16 +37461,16 @@
    "certUrl": null,
    "feeNoteEn": "The 2027 fee has not been published (2026: CNY 200 for runners from mainland China, Hong Kong, Macao and Taiwan; US$160 for other foreign nationals)",
    "guideStepsEn": [
-    "Entries are by ballot: create an account on the official site or designated platform and apply within the announced application period (most charge only if you are drawn).",
-    "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
-    "Overseas runners usually have an international ballot or international quota — enter your passport details and select your region when applying.",
-    "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
+    "Pre-entry: during the announced window, submit a pre-entry on the official site (shang-ma.com) or the Shanghai Marathon app (2026 reference: 29 April to 29 May). Pre-entry itself is free.",
+    "Wait for the ballot results (2026 reference: announced on the afternoon of 30 June). Direct-entry places were also offered to top finishers at the Shanghai Women’s Half Marathon, the Suzhou Creek Half Marathon and the Shanghai Half Marathon; the 2027 direct-entry arrangements have not been announced.",
+    "If drawn, pay by the deadline (2026 reference: by 12:00 on 20 July) or the place is cancelled; entry fees are non-refundable.",
+    "Before the race, collect your bib and race pack as the organiser arranges, and check the officially announced start arrangements."
    ],
    "entryMethodEn": "Ballot entry via the official website (shang-ma.com) or the Shanghai Marathon app. The 2027 race is set for 5 December 2027; the organisers have announced that entry work will start no later than the end of April 2027, with the detailed ballot schedule not yet published. For reference, the 2026 arrangements were: pre-entry from 29 April to 29 May, ballot results on 30 June, and payment by 20 July for drawn runners; direct-entry places were also offered to top finishers at the Shanghai Women's Half Marathon, the Suzhou Creek Half Marathon and the Shanghai Half Marathon.",
    "eventsNoteEn": "Marathon and racing wheelchair marathon; a standalone fitness run (健康跑) is held the day before, on 4 December",
    "entryType": "ballot",
    "qualifyNote": "參賽者須於比賽日年滿 20 歲（2026 年賽事規程）。大眾名額以抽籤分配；2026 年另設成績直通名額，2027 年直通安排尚未公布。",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
