@@ -4793,31 +4793,17 @@ function renderDefaultPreview() {
 function renderHubPreview() {
   var el = document.getElementById('hub-grid');
   if (!el) return;
-  var pk0 = hubPersonalKeys();
-  var excl = pk0.concat(hubKeyKeys(pk0));
-  // Wave D (19 Dec critique): the package shelf above this grid is
-  // the one module that deliberately does NOT dedupe (its contract
-  // is the full live-package shelf, wave 20) — so the discovery
-  // modules below it must dedupe against the shelf instead, the
-  // same wave-7 rule the key and countdown modules already follow.
-  // Gaomei / Gifu / Daegu appeared in both the shelf and this grid.
-  excl = excl.concat(pkgColumnList().map(function (r) { return r.sourceKey; }));
-  excl = excl.concat(hubCdKeys(excl));
-  var list = curatedList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 6);
-  // Review bridge R43 (2026-12-20): dedupe against the shelves above can
-  // starve this grid (live: only 2 local cards left while /races showed 7
-  // curated overseas races under the same 精選 name). Backfill from the
-  // curated set itself so the home grid and /races never tell two stories;
-  // personal-key exclusions still hold, shelf/countdown dupes return only
-  // as backfill.
-  if (list.length < 4) {
-    var have = list.map(function (r) { return r.sourceKey; });
-    curatedList().forEach(function (r) {
-      if (list.length >= 6) return;
-      if (have.indexOf(r.sourceKey) >= 0 || pk0.indexOf(r.sourceKey) >= 0) return;
-      list.push(r); have.push(r.sourceKey);
-    });
-  }
+  // Review bridge R43 — Lau's decision, option A (2026-12-20): this
+  // section is headed 精選賽事， so it shows the REAL featured top 6 —
+  // curatedList().slice(0, 6), the same set and order the /races
+  // 精選 leads with. The wave-7/D cross-module dedupe (personal strip,
+  // key overseas, package shelf, countdown) starved this grid down to
+  // 2 local cards while /races showed the full curated set under the
+  // same name — the label lied. Duplication with the modules above is
+  // accepted by decision; the label now tells the truth. (The earlier
+  // backfill variant only fired below 4 cards and still reordered the
+  // set; it is superseded by this decision.)
+  var list = curatedList().slice(0, 6);
   el.innerHTML = list.length ? list.map(cardSlim).join('') : '<p style="color:var(--dim);font-size:13.5px">暫時未有精選賽事，去<a href="/races" style="color:var(--accent);font-weight:700">賽事頁</a>看全部。</p>';
   bindCardButtons();
 }
@@ -5758,7 +5744,9 @@ function renderHubBeginner() {
   var excl = hubPersonalKeys();
   excl = excl.concat(hubKeyKeys(excl));
   excl = excl.concat(hubCdKeys(excl));
-  var gridKeys = curatedList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 6).map(function (r) { return r.sourceKey; });
+  // R43 option A (2026-12-20): the featured grid above now shows the
+  // unfiltered curated top 6, so dedupe against exactly those keys.
+  var gridKeys = curatedList().slice(0, 6).map(function (r) { return r.sourceKey; });
   excl = excl.concat(gridKeys);
   var list = beginnerList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 3);
   var sec = document.getElementById('sec-hub-first');
