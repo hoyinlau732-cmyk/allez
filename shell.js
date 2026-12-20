@@ -1573,7 +1573,18 @@ function openSegmentsOf(r) {
       var s = r.stages[i];
       if (s.kind === 'entry-open-segment') segs.push({ labelZh: s.labelZh || null, labelEn: s.labelEn || null, time: s.time || null, tz: s.tzLabelZh || null, tzEn: s.tzLabelEn || null, timeHkt: s.timeHkt || null });
     }
-    if (segs.length) return segs;
+    // Review bridge R82 extension (2026-12-20): the entry-open stage's
+    // own label (e.g. the early-bird window) leads the segment list —
+    // without it the openings line showed the open date beside the
+    // regular/late segments with no word that the first window is the
+    // early bird.
+    if (segs.length) {
+      for (var j = 0; j < r.stages.length; j++) {
+        var s0 = r.stages[j];
+        if (s0.kind === 'entry-open' && (s0.labelZh || s0.labelEn)) { segs.unshift({ labelZh: s0.labelZh || null, labelEn: s0.labelEn || null, time: s0.time || null, tz: s0.tzLabelZh || null, tzEn: s0.tzLabelEn || null, timeHkt: s0.timeHkt || null }); break; }
+      }
+      return segs;
+    }
   }
   return (r && Array.isArray(r.openSegments) && r.openSegments.length) ? r.openSegments : null;
 }
@@ -2633,8 +2644,11 @@ function render(reset, appendMore) {
   // (the hide-finished universe) while the catalogue is 286; now the
   // line itself states the full catalogue and the hidden finished
   // count, so 282 can never be mistaken for the catalogue size.
-  document.getElementById('tb-count').textContent = '顯示 ' + list.length + ' / ' + universeN + ' 場'
-    + ((F.hidePast && finN) ? (EN ? ' (full catalogue ' + RACES.length + ' · ' + finN + ' finished hidden)' : '（全目錄 ' + RACES.length + ' 場・已完賽 ' + finN + ' 場已隱藏）') : '');
+  document.getElementById('tb-count').textContent = EN
+    ? 'Showing ' + list.length + ' / ' + universeN + ' races'
+      + ((F.hidePast && finN) ? ' (full catalogue ' + RACES.length + ' · ' + finN + ' finished hidden)' : '')
+    : '顯示 ' + list.length + ' / ' + universeN + ' 場'
+      + ((F.hidePast && finN) ? '（全目錄 ' + RACES.length + ' 場・已完賽 ' + finN + ' 場已隱藏）' : '');
   document.getElementById('tb-clear').style.display = filtersActive() ? 'block' : 'none';
   updateFilterCounts();
   updateBadge();
