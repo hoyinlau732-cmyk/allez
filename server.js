@@ -448,7 +448,18 @@ function entryPhaseSrv(r) {
     return 'closed';
   }
   if (r.entryStatus === 'closed' || r.entryStatus === 'soldout') return 'closed';
-  const effDl = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null);
+  let effDl = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null);
+  // Bridge R70 (mirror of shell.js): a partial race's headline deadline
+  // can be past while a stored route is still open — measure the
+  // LATEST verified closing on the record before flipping to closed.
+  if (r.entryStatus === 'partial') {
+    let lat = effDl;
+    const ecSt = stageOf(r, 'entry-close'), bcSt = stageOf(r, 'ballot-close');
+    if (ecSt && ecSt.date && (!lat || ecSt.date > lat)) lat = ecSt.date;
+    if (bcSt && bcSt.date && (!lat || bcSt.date > lat)) lat = bcSt.date;
+    if (Array.isArray(r.entryRoutes)) for (const rt of r.entryRoutes) { if (rt.closeDate && (!lat || rt.closeDate > lat)) lat = rt.closeDate; }
+    if (lat && lat >= hkToday()) effDl = lat;
+  }
   // Wave 13: a stage carrying a verified time flips at that moment,
   // not at the end of its date — the HKAAA pre-season trial kept
   // showing open for three hours after its 14:00 close because the

@@ -1327,6 +1327,19 @@ function entryPhase(r) {
   // 14:00 close under the date-only comparison. Date-only stages
   // return null and keep the date comparison.
   var effDl = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null);
+  // Bridge R70: a partial race's headline deadline can be past while a
+  // stored route (SAKUYA / Mini at Mt.FUJI100, to 2027-02-28) is still
+  // open — the past-deadline flip must measure the LATEST verified
+  // closing on the record (deadline, close stages, route close dates),
+  // or it buries the live routes under 已截止.
+  if (r.entryStatus === 'partial') {
+    var lat = effDl;
+    var ecSt = stageOf(r, 'entry-close'), bcSt = stageOf(r, 'ballot-close');
+    if (ecSt && ecSt.date && (!lat || ecSt.date > lat)) lat = ecSt.date;
+    if (bcSt && bcSt.date && (!lat || bcSt.date > lat)) lat = bcSt.date;
+    if (Array.isArray(r.entryRoutes)) for (var ri = 0; ri < r.entryRoutes.length; ri++) { var cd0 = r.entryRoutes[ri].closeDate; if (cd0 && (!lat || cd0 > lat)) lat = cd0; }
+    if (lat && daysToDate(lat) !== null && daysToDate(lat) >= 0) effDl = lat;
+  }
   var closeMs = closingInstantMs(r);
   if (closeMs !== null) { if (Date.now() > closeMs) return 'closed'; }
   else if (effDl && daysToDate(effDl) !== null && daysToDate(effDl) < 0) return 'closed';
