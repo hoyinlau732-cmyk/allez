@@ -553,7 +553,123 @@
       ],
       "coreTier": 1,
       "qualifyNote": "全馬：比賽日年滿 18 歲，並須能於 6 小時內完賽；河口湖環湖 17K：16 歲或以上，限時 3 小時；慈善歡樂跑 10.5K：12 歲或以上。",
-      "qualifyNoteEn": "Marathon: aged 18 or over on race day and able to finish within 6 hours; Around Kawaguchiko 17K: aged 16 or over, 3-hour limit; Charity Fun Run 10.5K: aged 12 or over."
+      "qualifyNoteEn": "Marathon: aged 18 or over on race day and able to finish within 6 hours; Around Kawaguchiko 17K: aged 16 or over, 3-hour limit; Charity Fun Run 10.5K: aged 12 or over.",
+      "preracePack": {
+        "edition": "2026",
+        "checkedAt": "2026-12-20",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "東京預領",
+                "Alpen TOKYO（新宿），2026 年 12 月 7 日（一）至 11 日（五）；最終參賽指南列明 12 月 10–11 日場次為 11:00–21:00（JST）"
+              ],
+              [
+                "會場領取（賽前一日）",
+                "船津濱 Hirahama 停車場（富士河口湖町），12 月 12 日（六）12:00–19:00"
+              ],
+              [
+                "會場領取（比賽日早上）",
+                "同一地點，12 月 13 日（日）07:00 起；領取與行李寄存於 08:30 截止（最終指南）"
+              ],
+              [
+                "郵寄選項",
+                "日本國內參賽者可於報名時付費（+¥1,500）預先郵寄號碼布、計時晶片及行李袋（只限日本國內）"
+              ],
+              [
+                "要帶什麼",
+                "電郵發送的報名 QR code／號碼布兌換憑證；號碼布套裝不含安全扣針，須自備扣針或號碼布夾（官方夾 ¥500，報名時訂購）"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起點／終點",
+                "船津濱 Hirahama 停車場（山梨縣富士河口湖町，河口湖畔）"
+              ],
+              [
+                "起步",
+                "2026 年 12 月 13 日（日）09:00（JST）；08:30 起按號碼布分區列隊；限時 6 小時（槍聲時間），終點 15:00 關閉"
+              ],
+              [
+                "寄物",
+                "Hirahama 停車場（主會場船津濱後方）；全馬費用已包寄存；大件行李（不入 50×70 cm 袋）於大件行李帳篷寄存 ¥500；不可存貴重物品"
+              ],
+              [
+                "更衣室",
+                "船津濱（起終點）紀念品店，12 月 13 日 07:00–16:00"
+              ],
+              [
+                "交通",
+                "會場周邊禁止停車；接送點在會場 1 公里內（大池公園停車場一帶，交通管制時段不可進出）；收費停車須於專用網站預先登記（先到先得，10 月 1 日起）；停車場設接駁巴士，跑手優先"
+              ],
+              [
+                "成績證書",
+                "網上即時發出（初步）；全馬正式證書其後發出"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Tokyo, in advance",
+                "Alpen TOKYO, Shinjuku, Mon 7 – Fri 11 Dec 2026; the final Participation Guide lists the 10–11 Dec sessions as 11:00–21:00 JST"
+              ],
+              [
+                "Venue, day before",
+                "Funatsuhama Hirahama Parking Lot, Fujikawaguchiko Town, Sat 12 Dec 12:00–19:00"
+              ],
+              [
+                "Venue, race morning",
+                "Same venue, Sun 13 Dec from 07:00; collection and baggage deposit close 08:30 per the final guide"
+              ],
+              [
+                "Postal option",
+                "Japan-resident runners could opt at entry for advance postal delivery of bib, timing chip and baggage bag (+¥1,500, domestic only)"
+              ],
+              [
+                "Bring",
+                "The emailed registration QR code / bib exchange voucher. Safety pins are NOT included in the bib set — bring your own pins or a bib clip (official clip ¥500, ordered at entry)"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start/finish",
+                "Funatsuhama Hirahama Parking Lot, Fujikawaguchiko Town, Yamanashi, on Lake Kawaguchiko"
+              ],
+              [
+                "Start",
+                "Sun 13 Dec 2026, 09:00 JST; line up by bib block from 08:30; 6-hour gross time limit, finish closes 15:00"
+              ],
+              [
+                "Baggage",
+                "Hirahama Parking Lot (behind the Funatsuhama main venue); included in the full-marathon fee; oversize items (not fitting a 50 × 70 cm bag) at the large-baggage tent, ¥500; no valuables"
+              ],
+              [
+                "Changing room",
+                "Souvenir shop at Funatsuhama (start/finish), 13 Dec 07:00–16:00"
+              ],
+              [
+                "Transport/parking",
+                "No parking around the venue; drop-off/pick-up under 1 km away (Oike Park parking area; no entry/exit during traffic restrictions); charged parking required advance registration via the dedicated site (first-come, from 1 Oct); shuttle bus runs from the parking lots, runners have priority"
+              ],
+              [
+                "Certificate",
+                "Online, issued immediately after finishing (preliminary); the official full-marathon certificate followed later"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "sourceKey": "taipei-marathon-2026",
@@ -16681,6 +16797,98 @@
           "currency": "JPY",
           "kind": "entry"
         }
+      },
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-20",
+        "sections": [
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起步",
+                "100K：2027 年 4 月 10 日 05:00；50K：同日 08:00；25K：4 月 11 日 08:00；地點 Hiroshima Gate Park（當地時間 JST，UTC+9）"
+              ],
+              [
+                "中途寄存袋（僅 100K）",
+                "報到時派發 30 L 袋；4 月 10 日 03:00–04:30 交到起點區寄存帳篷；於 AS5 Nabara 領取，賽後運回終點"
+              ],
+              [
+                "終點行李寄存",
+                "50K：4 月 10 日 06:00–07:30；25K：4 月 11 日 08:00–08:30；於起點附近指定區放低個人行李，完賽後領回"
+              ],
+              [
+                "領取選手包",
+                "大會尚未公布領取地點與時間；交通安排大會亦表示將稍後公布"
+              ]
+            ]
+          },
+          {
+            "title": "強制裝備",
+            "rows": [
+              [
+                "全組別",
+                "身份證明（護照／身份證）、手機連 LiveTrail App（全程開機、不可使用飛行模式）、跑山背包、哨子、個人摺疊杯（≥15 cl）、救生毯（總面積 ≥2.7 ㎡）、急救包、自我黏貼彈性繃帶、連帽防水外套連防水褲（建議 ≥10,000 Schmerber、RET ≤13）、保暖長袖第二層、長褲／長緊身褲、全指保暖手套、越野跑鞋、餐具、號碼布前後各一（共 2 張）"
+              ],
+              [
+                "50K／100K 額外",
+                "飲用水 ≥1 L、約 800 kcal 後備食物、頭燈 2 枝連後備電池、反光／閃燈"
+              ],
+              [
+                "25K 額外",
+                "飲用水 ≥500 mL、約 500 kcal 後備食物"
+              ],
+              [
+                "檢查",
+                "裝備會隨機檢查；欠缺裝備不得繼續作賽並會被罰時"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Starts",
+                "100K: 10 Apr 2027 05:00; 50K: same day 08:00; 25K: 11 Apr 08:00, at Hiroshima Gate Park (local time JST, UTC+9)"
+              ],
+              [
+                "Mid-race drop bag (100K only)",
+                "A 30 L bag is issued at check-in; drop it at the start-area tents on 10 Apr, 03:00–04:30; access it at AS5 Nabara; it is returned to the finish"
+              ],
+              [
+                "Finish-line bag drop",
+                "50K: 10 Apr 06:00–07:30; 25K: 11 Apr 08:00–08:30; leave personal baggage in the designated area near the start and collect it after finishing"
+              ],
+              [
+                "Race pack collection",
+                "The organiser has not yet published the collection venue or times; transport arrangements are also to be announced"
+              ]
+            ]
+          },
+          {
+            "title": "Mandatory gear",
+            "rows": [
+              [
+                "All distances",
+                "ID (passport/ID card), smartphone with the LiveTrail app (on at all times, airplane mode forbidden), running pack, whistle, personal collapsible cup (≥15 cl), survival blanket (≥2.7 m² total), first-aid kit, self-adhering elastic bandage, hooded waterproof jacket and overpants (recommended ≥10,000 Schmerber, RET ≤13), warm long-sleeve second layer, long trousers/leggings, full-finger warm gloves, trail shoes, tableware, and a bib on the front and back (2 bibs)"
+              ],
+              [
+                "50K/100K extra",
+                "At least 1 L of water, about 800 kcal of food reserve, 2 headtorches with spare batteries, and a reflector/flashing light"
+              ],
+              [
+                "25K extra",
+                "At least 500 mL of water and about 500 kcal of food reserve"
+              ],
+              [
+                "Checks",
+                "Gear is checked at random; missing gear means you cannot continue and a time penalty applies"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -16973,7 +17181,107 @@
         "Super Marathon Masters: contact the organiser before the race with proof of previous finishes (applicants for a 10th or later participation must have completed at least 9 Rotterdam Marathons)",
         "Fast-runner invitation: email the organiser your personal details and proof of a finish time achieved after 1 April 2025"
       ],
-      "coreTier": 1
+      "coreTier": 1,
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-20",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "地點",
+                "Postillion Convention Centre WTC Rotterdam（Marathon Sport Expo）"
+              ],
+              [
+                "時間",
+                "2027 年 4 月 9 日（五）10:00–20:00；4 月 10 日（六）10:00–19:00；4 月 11 日（日）07:00–10:00（當地時間；大會註明時間表或有更改）"
+              ],
+              [
+                "要帶什麼",
+                "有效身份證明文件，資料須與報名者相符（2027 年個人參賽條款）；參賽 T 恤於同一博覽會領取"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "起步",
+                "2027 年 4 月 11 日 09:30，Schiedamsedijk；起步區 09:00 開放；分批起步 09:30／09:45／10:00／10:15／10:30，須於所屬批次關閉前進入，可改往較後批次起步"
+              ],
+              [
+                "終點",
+                "Coolsingel"
+              ],
+              [
+                "寄物",
+                "Schouwburgplein 帳篷，08:00–17:00；只限報名時已選購寄存的馬拉松參賽者；袋尺寸上限 30×20×50 cm，不可存貴重物品"
+              ],
+              [
+                "更衣",
+                "De Doelen（Kruisplein 入口）08:00–17:00，憑號碼布上的更衣圖標入場；不設淋浴，不可在更衣室留置物品；4 月 10 日不設更衣／寄存"
+              ],
+              [
+                "交通",
+                "大會建議乘公共交通或單車前往；多條道路封閉，市中心繁忙"
+              ],
+              [
+                "限時",
+                "5 小時 30 分"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Venue",
+                "Postillion Convention Centre WTC Rotterdam (Marathon Sport Expo)"
+              ],
+              [
+                "Hours",
+                "Fri 9 Apr 2027 10:00–20:00; Sat 10 Apr 10:00–19:00; Sun 11 Apr 07:00–10:00 local time (organiser marks the programme subject to change)"
+              ],
+              [
+                "Bring",
+                "Valid proof of identity; the details must correspond with the registered participant (General Conditions 2027, individual participation). The race T-shirt is collected at the same expo"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Start",
+                "Sun 11 Apr 2027, 09:30, Schiedamsedijk; start area opens 09:00; waves 09:30 / 09:45 / 10:00 / 10:15 / 10:30 — be in your wave before it closes; starting in a later wave is allowed"
+              ],
+              [
+                "Finish",
+                "Coolsingel"
+              ],
+              [
+                "Bag drop",
+                "Tents at Schouwburgplein, 08:00–17:00; only for marathon participants who selected bag drop at registration; max bag 30 × 20 × 50 cm; no valuables"
+              ],
+              [
+                "Changing",
+                "De Doelen via the Kruisplein entrance, 08:00–17:00, entry with the changing-facilities icon on your bib; no showers; nothing may be left there. No changing or bag drop on Sat 10 Apr"
+              ],
+              [
+                "Transport",
+                "The organiser advises public transport or bicycle; many roads are closed and the city centre is very busy"
+              ],
+              [
+                "Time limit",
+                "5 hours 30 minutes"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "sourceKey": "im-penghu-2027",
@@ -20075,7 +20383,83 @@
       "eventsNoteEn": "BETONG 100M approx. 115 km / 5,600 m+, TUNNEL 100K approx. 91 km, JUNGLE 50K approx. 56 km, MIST 20K approx. 26 km, FLOWER 20K approx. 17 km, plus a Saturday Night Run of approx. 4 km",
       "coreTier": 1,
       "qualifyNote": "最低年齡：BETONG 100M、TUNNEL 100K、JUNGLE 50K、MIST 20K 須於 2007 年或以前出生；FLOWER 20K 須於 2014 年或以前出生。UTMB Index 為官方「建議」準則（供首 48 小時優先報名之用，並非硬性要求）：100M 組別建議持 100M 或 100K 級別 Index、100K 組別建議持 100M／100K／50K 級別 Index、50K 組別建議持 100M／100K／50K／20K 級別 Index（兩年內有效）。",
-      "qualifyNoteEn": "Minimum age: born in or before 2007 for BETONG 100M, TUNNEL 100K, JUNGLE 50K and MIST 20K; born in or before 2014 for FLOWER 20K. UTMB Index criteria are official recommendations (for the first-48-hours priority registration window, not a hard requirement): 100M category — a 100M or 100K category Index; 100K category — 100M, 100K or 50K; 50K category — 100M, 100K, 50K or 20K (valid within 2 years)."
+      "qualifyNoteEn": "Minimum age: born in or before 2007 for BETONG 100M, TUNNEL 100K, JUNGLE 50K and MIST 20K; born in or before 2014 for FLOWER 20K. UTMB Index criteria are official recommendations (for the first-48-hours priority registration window, not a hard requirement): 100M category — a 100M or 100K category Index; 100K category — 100M, 100K or 50K; 50K category — 100M, 100K, 50K or 20K (valid within 2 years).",
+      "preracePack": {
+        "edition": "2027",
+        "checkedAt": "2026-12-20",
+        "sections": [
+          {
+            "title": "領取選手包",
+            "rows": [
+              [
+                "時間與地點",
+                "2027 年 4 月 29 日、4 月 30 日及 5 月 1 日，每日 11:00–20:00，地點 Betong Mongkollit Tunnel（當地時間 ICT，UTC+7）；同場設博覽會"
+              ],
+              [
+                "賽事簡報",
+                "BETONG 100M：4 月 29 日 17:00–18:00；TUNNEL 100K／JUNGLE 50K／MIST 20K／FLOWER 20K：4 月 30 日 17:00–18:00；地點 Betong Clock Tower"
+              ]
+            ]
+          },
+          {
+            "title": "比賽日安排",
+            "rows": [
+              [
+                "寄物",
+                "100M：4 月 30 日 13:00–15:45；100K／50K：5 月 1 日 03:00–05:45；MIST／FLOWER：5 月 2 日 04:00–06:45；地點 Betong Mongkollit Tunnel（起點線後）"
+              ],
+              [
+                "起步",
+                "地點均為 Betong Mongkollit Tunnel：BETONG 100M 4 月 30 日 16:00；TUNNEL 100K 5 月 1 日 04:00；JUNGLE 50K 同日 06:00；Saturday Night Run 同日 18:30；MIST 20K 5 月 2 日 05:00；FLOWER 20K 同日 07:00"
+              ],
+              [
+                "終點",
+                "Betong Clock Tower，5 月 2 日 14:00 關閉"
+              ],
+              [
+                "強制裝備與交通",
+                "大會尚未公布 2027 年強制裝備清單與交通安排"
+              ]
+            ]
+          }
+        ],
+        "sectionsEn": [
+          {
+            "title": "Race pack collection",
+            "rows": [
+              [
+                "Hours and venue",
+                "29 Apr, 30 Apr and 1 May 2027, 11:00–20:00 daily, at Betong Mongkollit Tunnel (local time ICT, UTC+7); the expo is held at the same venue"
+              ],
+              [
+                "Race briefings",
+                "BETONG 100M: 29 Apr 17:00–18:00; TUNNEL 100K / JUNGLE 50K / MIST 20K / FLOWER 20K: 30 Apr 17:00–18:00, at Betong Clock Tower"
+              ]
+            ]
+          },
+          {
+            "title": "Race day",
+            "rows": [
+              [
+                "Bag deposit",
+                "100M: 30 Apr 13:00–15:45; 100K/50K: 1 May 03:00–05:45; MIST/FLOWER: 2 May 04:00–06:45, at Betong Mongkollit Tunnel (over the start line)"
+              ],
+              [
+                "Starts",
+                "All at Betong Mongkollit Tunnel: BETONG 100M 30 Apr 16:00; TUNNEL 100K 1 May 04:00; JUNGLE 50K same day 06:00; Saturday Night Run same day 18:30; MIST 20K 2 May 05:00; FLOWER 20K same day 07:00"
+              ],
+              [
+                "Finish",
+                "Betong Clock Tower, closes 2 May 14:00"
+              ],
+              [
+                "Mandatory gear and transport",
+                "The organiser has not yet published the 2027 mandatory gear list or transport arrangements"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "sourceKey": "oh-meu-deus-2027",
