@@ -150,9 +150,12 @@ function build(lang) {
     + '<p class="sec-sub">' + (en
       ? 'These races have a package (race entry + hotel) from Holication, a licensed travel agency — details and the booking link are on each race page.'
       : '以下賽事有持牌旅行社 Holication 的套票（參賽名額＋酒店），詳情與訂購連結在賽事頁。') + '</p>'
-    + '<div class="rk-attr">' + (en
+    // R108 (Lau 2026-12-20, Doom's version): the seller disclaimer stays
+    // word-for-word but renders as a quiet note, not the accent rk-attr
+    // callout box, so the package cards lead the page.
+    + '<p class="p-note" style="margin:0 0 4px">' + (en
       ? '<strong>About these packages:</strong> The packages are provided and sold by Holication Travel Service Limited, a licensed travel agency (licence no. 354708). ALLEZ only compiles this information — we are not the seller and not Holication\'s agent. Prices, availability and terms are as published by Holication.'
-      : '<strong>關於套票：</strong>套票由持牌旅行社 Holication Travel Service Limited（牌照編號 354708）提供及售賣，ALLEZ 只是整理資訊，不是賣家，亦不是 Holication 的代理。價錢、供應與條款，一律以 Holication 公布為準。') + '</div>'
+      : '<strong>關於套票：</strong>套票由持牌旅行社 Holication Travel Service Limited（牌照編號 354708）提供及售賣，ALLEZ 只是整理資訊，不是賣家，亦不是 Holication 的代理。價錢、供應與條款，一律以 Holication 公布為準。') + '</p>'
     + '<p class="p-note" style="margin:0 0 14px">' + (en
       ? 'Sportiverse is a cooperation partner of ALLEZ; the race training classes linked from this site are provided by Sportiverse.'
       : 'Sportiverse 為 ALLEZ 的合作夥伴；本站所連結的比賽訓練課程由 Sportiverse 提供。') + '</p>'
