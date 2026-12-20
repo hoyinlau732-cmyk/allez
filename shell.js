@@ -930,7 +930,7 @@ function feeText(r) { return (KO && r.feeNoteKo) ? r.feeNoteKo : ((JA && r.feeNo
    the stored venue text). Filled only in the EN build; other races keep
    their stored venue until the data pass adds verified English names. */
 var VENUE_EN = {};
-function dispVenue(r) { return (KO && r.venueKo) || (JA && r.venueJa) || (EN && VENUE_EN[r.sourceKey]) || r.venue || ''; }
+function dispVenue(r) { return (KO && r.venueKo) || (JA && r.venueJa) || (EN && r.venueEn) || (EN && VENUE_EN[r.sourceKey]) || r.venue || ''; }
 
 /* ---------- 「差幾多」calculator data ---------- */
 // 百傑 thresholds (seconds), source-stated on hktop100.run
@@ -1194,7 +1194,7 @@ function stageInstantMs(dateStr, timeStr, tzLabel, tzEnLabel, timeHktStr) {
    the given kind, or null. */
 function stageOf(r, kind) {
   if (!r || !Array.isArray(r.stages)) return null;
-  for (var i = 0; i < r.stages.length; i++) if (r.stages[i].kind === kind) return r.stages[i];
+  for (var i = 0; i < r.stages.length; i++) if (r.stages[i].kind === kind && !r.stages[i].reference) return r.stages[i];
   return null;
 }
 function closingInstantMs(r) {
@@ -1720,17 +1720,14 @@ function nextEditionOf(r) {
    and point at the next edition when the catalogue already has it.
    Renders nothing while every field is empty. */
 function postRaceHtml(r) {
+  // Cut batch 2 (audit item 46): results / photos / certificate links
+  // live ONLY in the page-level post-race section (server.js
+  // postRaceSection); the in-card block keeps just the next-edition link.
   if (!raceFinished(r)) return '';
-  var links = '';
-  if (r.resultsUrl) links += '<a class="btn btn-line" href="' + esc(r.resultsUrl) + '" target="_blank" rel="noopener">' + (EN ? 'Official results ↗' : '比賽成績 ↗') + '</a>';
-  if (r.photosUrl) links += '<a class="btn btn-line" href="' + esc(r.photosUrl) + '" target="_blank" rel="noopener">' + (EN ? 'Official photos ↗' : '官方相片 ↗') + '</a>';
-  if (r.certUrl) links += '<a class="btn btn-line" href="' + esc(r.certUrl) + '" target="_blank" rel="noopener">' + (EN ? 'Finisher certificate ↗' : '完賽證書 ↗') + '</a>';
   var next = nextEditionOf(r);
-  var nextHtml = next ? '<div class="cf-line">' + (EN ? 'Next edition: ' : '下屆：') + '<a href="/race/' + esc(next.sourceKey) + '">' + esc(dispName(next)) + ' (' + fmtDateYMD(next.startDate) + ')</a></div>' : '';
-  if (!links && !nextHtml) return '';
+  if (!next) return '';
   return '<div class="lifecycle" id="rs-post"><div class="lc-title">' + (EN ? 'After the race' : '賽後') + '</div>'
-    + (links ? '<div class="rowin">' + links + '</div>' : '')
-    + nextHtml + '</div>';
+    + '<div class="cf-line">' + (EN ? 'Next edition: ' : '下屆：') + '<a href="/race/' + esc(next.sourceKey) + '">' + esc(dispName(next)) + ' (' + fmtDateYMD(next.startDate) + ')</a></div></div>';
 }
 /* Course-facts block (2026-12-17): aid stations, notable climbs and
    toilets, driven by the optional courseFacts data field — filled
@@ -1793,7 +1790,7 @@ function card(r) {
   // entries were still open. Prefix a closed note for that case only;
   // race-specific guides already state their own status.
   var gClosedNote = (gGeneric && entryPhase(r) === 'closed') ? '<p class="guide-closed">' + (EN ? 'Entries for this edition have closed. The steps below describe the usual entry process for reference only; see the organiser’s announcements for the next edition.' : '本屆報名已經截止，以下為一般報名流程，只供參考；下一屆安排以大會公布為準。') + '</p>' : '';
-  if (gSteps && gSteps.length) guide = (gGeneric ? '<p class="guide-gen">' + (EN ? 'General guide' : '通用指南') + '</p>' : '') + gClosedNote + '<ol>' + gSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' + guideUpdHtml(r);
+  if (gSteps && gSteps.length) { var gBody = gClosedNote + '<ol>' + gSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' + guideUpdHtml(r); guide = gGeneric ? '<details><summary style="cursor:pointer;font-weight:700">' + (EN ? 'General entry guide' : '通用報名指南') + '</summary>' + gBody + '</details>' : gBody; }
   else guide = '<p>請去官方頁面看報名詳情。</p>';
   if (r.sourceUrl) guide += '<p style="margin-top:8px"><a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方頁面 ↗</a></p>';
   var key = esc(r.sourceKey);
@@ -1808,7 +1805,6 @@ function card(r) {
   if (r.deep) {
     deep = '<div class="deepbox"><div class="dt2">深度資料</div><div class="fields">'
       + field('認證', r.deep.cert || dateTbc(r))
-      + field('達標', r.deep.qualify || dateTbc(r))
       + (r.raceType !== 'track' && r.sport !== 'hyrox' ? field('爬升', r.deep.elevation || dateTbc(r)) + field('氣溫', r.deep.weather || dateTbc(r)) : '')
       + '</div>'
       + (r.deep.sources && r.deep.sources.length ? '<div class="dsrc">來源：' + r.deep.sources.map(function (u, i) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">官方頁面 ' + (i + 1) + '</a>'; }).join(' · ') + '</div>' : '')
@@ -1851,7 +1847,7 @@ function card(r) {
   // crowd the card tail (guide, entered toggle, requirements,
   // details, share, ask, comments, official site). Nothing is
   // removed — only regrouped into the sheet.
-  var primaryHtml = '<button type="button" class="btn btn-red act-primary" data-esheet="' + key + '">' + (EN ? (entryLive(r) ? 'Enter' : 'Entry details') : (entryLive(r) ? '報名' : '報名詳情')) + '</button>';
+  var primaryHtml = '<button type="button" class="btn ' + (entryLive(r) ? 'btn-red' : 'btn-line') + ' act-primary" data-esheet="' + key + '">' + (EN ? (entryLive(r) ? 'Enter' : 'Entry details') : (entryLive(r) ? '報名' : '報名詳情')) + '</button>';
   var ddE = daysTo(r.startDate);
   var isFinished = ddE !== null && ddE < 0;
   var officialRow = r.sourceUrl ? '<a class="es-row" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '"><span>' + (EN ? 'Official site' : '官方網站') + '</span><span aria-hidden="true">↗</span></a>' : '';
@@ -1902,7 +1898,6 @@ function card(r) {
     + (r.nameEn && r.nameZh ? '<div class="en">' + esc(r.nameEn) + '</div>' : '')
     + '<div class="badges">' + badges + '</div>'
     + distChips
-    + anch
     + '<div class="fields">'
     + field('日期', dateTxt, true)
     + field('地點', dispVenue(r))
@@ -1922,7 +1917,7 @@ function card(r) {
     + field('報名', (KO && r.entryMethodKo) ? r.entryMethodKo : ((JA && r.entryMethodJa) ? r.entryMethodJa : ((EN && r.entryMethodEn) ? r.entryMethodEn : r.entryMethod)))
     + (openTxt ? field('開報', openTxt) : '')
     + (ballotTxt && !lifecycleHtml(r) ? field('抽籤', ballotTxt) : '')
-    + (r.qualifyNote ? field('達標', (KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : r.qualifyNote)) : '')
+    + (r.qualifyNote ? field('達標', (KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : ((EN && r.qualifyNoteEn) ? r.qualifyNoteEn : r.qualifyNote))) : '')
     + field('獎金', r.prizeNote)
     + field('備註', r.note)
     + '</div>'
@@ -1937,7 +1932,7 @@ function card(r) {
     + eligHtml(r)
     + postRaceHtml(r)
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
-    + '<div class="askbox" id="ask-' + key + '"><div class="rowin"><input id="askq-' + key + '" placeholder="問問這場比賽（例如：外國人能報名嗎？）"><button class="btn btn-red" data-ask="' + key + '">提問</button></div><div class="askans" id="askans-' + key + '"></div></div>'
+    + '<div class="askbox" id="ask-' + key + '"><a class="btn btn-line" href="/match?race=' + key + '" style="text-decoration:none">' + (EN ? 'Ask about this race →' : '問呢場賽事 →') + '</a></div>'
     + cmtBoxHtml(key)
     + prompt
     + '</div></div>';
@@ -1984,7 +1979,7 @@ function cardSlim(r) {
     + '<button class="btn ' + (wantOn ? 'btn-ok' : 'btn-line') + '" data-want="' + key + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
     + (entryLive(r) && r.sourceUrl
       ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + key + '" style="text-decoration:none">' + (entryPhase(r) === 'ballot-open' ? '去抽籤 ↗' : '去報名 ↗') + '</a>'
-      : '<a class="btn btn-red" href="/race/' + key + '" style="text-decoration:none">詳情</a>')
+      : '<a class="btn btn-line" href="/race/' + key + '" style="text-decoration:none">詳情</a>')
     + (notifyPhase(r) ? notifyBtnHtml(key) : '')
     + '</div>'
     + (notifyPhase(r) ? notifySlotHtml(key) : '')
@@ -2395,7 +2390,7 @@ function nameHitQ(r, q) {
 }
 function filtered() {
   var list = RACES.filter(function (r) { return matchRace(r, F); });
-  if (MODE === 'curated' && !filtersActive()) return featuredOrder(sortRaces(list.filter(isFeatured)));
+  if (MODE === 'curated' && !filtersActive()) return sortRaces(list.filter(isFeatured));
   // Wave 14 local priority: on a .hk service, when a search matches
   // races by NAME, a Hong Kong race outranks overseas namesakes —
   // 「渣打馬拉松」 matched both the Hong Kong and Taipei Standard
@@ -2462,6 +2457,8 @@ function sortRaces(list) {
     var g = dlGroup(a) - dlGroup(b); if (g) return g;
     var ka = dlSortKey(a), kb = dlSortKey(b);
     if (ka !== kb) return ka < kb ? -1 : 1;
+    var ia = closingInstantMs(a), ib = closingInstantMs(b);
+    if (ia !== null && ib !== null && ia !== ib) return ia - ib;
     return String(a.startDate || '9999').localeCompare(String(b.startDate || '9999'));
   });
   return arr;
@@ -3181,7 +3178,7 @@ function eligHtml(r) {
     }
     items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + right + '</span></div>');
   }
-  if (!q && !flat && r.qualifyNote) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + esc((KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : r.qualifyNote)) + '</span></div>');
+  if (!q && !flat && r.qualifyNote) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + esc((KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : ((EN && r.qualifyNoteEn) ? r.qualifyNoteEn : r.qualifyNote))) + '</span></div>');
   if (docs && docs.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Documents' : '所需文件') + '</span><span>' + docs.map(function (d) { return esc(d); }).join('<br>') + '</span></div>');
   var dlParts = [];
   if (r.ballotOpenDate) dlParts.push((EN ? 'Ballot ' : '抽籤 ') + fmtMDW(r.ballotOpenDate) + ballotOpenTimeTxt(r) + (r.ballotCloseDate ? ' – ' + fmtMDW(r.ballotCloseDate) + ballotCloseTimeTxt(r) : ''));
@@ -3249,7 +3246,7 @@ var ROUTE_TYPE_EN = { ballot: 'Public ballot', qualifying: 'Qualifying entry', f
 var ROUTE_TAG_ZH = { ballot: '抽籤', qualifying: '達標', fcfs: '先到先得', charity: '慈善', package: '套票', tour: '旅行社', waitlist: '候補', member: '會員優先', elite: '精英' };
 var ROUTE_TAG_EN = { ballot: 'Ballot', qualifying: 'Qualifying', fcfs: 'First come', charity: 'Charity', package: 'Package', tour: 'Tour', waitlist: 'Waitlist', member: 'Member', elite: 'Elite' };
 function routeStatusOf(rt) {
-  if (rt.soldOut) return 'soldout';
+  if (rt.soldOut || rt.status === 'sold_out' || rt.status === 'soldout') return 'soldout';
   if (rt.closeDate) {
     var cms = stageInstantMs(rt.closeDate, rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt);
     if (cms !== null ? Date.now() > cms : (daysToDate(rt.closeDate) !== null && daysToDate(rt.closeDate) < 0)) return 'closed';
@@ -3311,7 +3308,12 @@ function entryRoutesOf(r) {
       noteZh: pkg ? pkg.contentsZh : '', noteEn: pkg ? pkg.contentsEn : '', provider: pkg ? pkg.provider : 'Holication' });
   }
   routes = routes.concat(extras);
-  routes.forEach(function (rt) { rt._st = rt.main ? rt.phaseStatus : (rt.pkg ? (rt.soldOut ? 'soldout' : 'open') : routeStatusOf(rt)); });
+  // A travel package sells entry for THIS edition, so its chip follows
+  // the race's own phase: a package on an unannounced race must never
+  // read 接受報名 while the page itself says entries are not open
+  // (bridge R100, Sapporo).
+  var pkgPhase = (function () { var p = entryPhase(r); return (p === 'open' || p === 'ballot-open' || p === 'partial') ? 'open' : p; })();
+  routes.forEach(function (rt) { rt._st = rt.main ? rt.phaseStatus : (rt.pkg ? (rt.soldOut ? 'soldout' : pkgPhase) : routeStatusOf(rt)); });
   var rank = { open: 0, partial: 0, upcoming: 1, pending: 2, unannounced: 2, unchecked: 2, closed: 3, soldout: 3 };
   routes.sort(function (a, b) {
     var ra = rank[a._st] !== undefined ? rank[a._st] : 2, rb = rank[b._st] !== undefined ? rank[b._st] : 2;
@@ -4374,7 +4376,7 @@ function renderMine() {
       var dd = daysToDate(r.startDate);
       var big = dd === null ? '日期待核實' : (dd > 0 ? dd + '<small> 日後</small>' : (dd === 0 ? '今日' : '已完賽'));
       var tag = list[r.sourceKey].tag || '';
-      var row = '<div class="mine-item">' + cmpPickHtml(r.sourceKey) + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (r.venue ? ' · ' + esc(dispVenue(r)) : '') + '</div><div class="meta">' + statusBadge(r) + restrictionBadge(r) + '</div>' + mineDlLine(r) + '</div>'
+      var row = '<div class="mine-item">' + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (r.venue ? ' · ' + esc(dispVenue(r)) : '') + '</div><div class="meta">' + statusBadge(r) + restrictionBadge(r) + '</div>' + mineDlLine(r) + '</div>'
         + '<select class="tagselect" data-tagfor="' + esc(r.sourceKey) + '"><option value="">未分級</option><option value="A"' + (tag === 'A' ? ' selected' : '') + '>A 賽事（主目標）</option><option value="B"' + (tag === 'B' ? ' selected' : '') + '>B 賽事</option><option value="C"' + (tag === 'C' ? ' selected' : '') + '>C 賽事</option></select>'
         + '<div class="mine-days fd">' + big + '</div>';
       if (dd !== null && dd < 0) row += '<button class="btn btn-ink" data-gocmt="' + esc(r.sourceKey) + '">留一句</button>';
@@ -4384,7 +4386,7 @@ function renderMine() {
   if (want.length) {
     listHtml += '<div class="mine-gt" style="margin-top:16px">想報名</div>' + want.map(function (r) {
       var cd = myCountTxt(r);
-      return '<div class="mine-item">' + cmpPickHtml(r.sourceKey) + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + '</div><div class="meta">' + statusBadge(r) + restrictionBadge(r) + (cd ? ' <span class="mcd">' + esc(cd) + '</span>' : '') + '</div>' + mineDlLine(r) + '</div>'
+      return '<div class="mine-item">' + '<div class="mine-info"><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + '</div><div class="meta">' + statusBadge(r) + restrictionBadge(r) + (cd ? ' <span class="mcd">' + esc(cd) + '</span>' : '') + '</div>' + mineDlLine(r) + '</div>'
         + '<button class="btn btn-line" data-toentered="' + esc(r.sourceKey) + '">轉做已報名</button>'
         + '<button class="btn btn-line" data-unlist="' + esc(r.sourceKey) + '">移除</button></div>';
     }).join('');
@@ -4454,12 +4456,12 @@ function renderMine() {
     var s2 = '<div class="mine-gt" style="margin-top:16px">' + (EN ? 'Saved races' : '已儲存賽事') + '</div>'
       + listHtml
       + (seasonHtml || '<div class="mine-gt" style="margin-top:16px">' + (EN ? 'My season timeline' : '我的賽季時間表') + '</div><p style="font-size:14px;color:var(--dim)">' + (EN ? 'No upcoming key dates yet.' : '暫時未有未來的關鍵日子。') + '</p>')
-      + exportHtml + cmpSectionHtml(keys);
+      + exportHtml;
     h = s1 + s2 + subPaneHtml() + profileSectionHtml(hasProf);
   } else if (isMyPage && hasProf) {
     h = profileSectionHtml(hasProf);
   } else {
-    h = listHtml + seasonHtml + exportHtml + ((entered.length || want.length) ? cmpSectionHtml(keys) : '') + profHtml;
+    h = listHtml + seasonHtml + exportHtml + profHtml;
   }
   body.innerHTML = h;
   var sics = document.getElementById('season-ics');
@@ -4784,13 +4786,12 @@ function renderDefaultPreview() {
   var el = document.getElementById('def-list');
   if (!wrap || !el) return;
   var list = RACES.filter(function (r) {
-    // Wave 18: the no-form preview on /match carried NO gates at all
-    // — it listed 田徑錦標賽 to first-time visitors although entry
-    // requires an association registration number. Same gates as the
-    // beginner list: registration-required races are out, and the
-    // record must be core-complete.
-    return r.region === 'hong_kong' && r.startDate && daysToDate(r.startDate) >= 0 && !raceFinished(r) && entryLive(r) && !associationGate(r) && isComplete(r);
-  }).slice(0, 5);
+    // Cut batch 2 (audit item 20): the no-form preview on /match now
+    // leads with overseas races closing soon — the sword — instead of
+    // a Hong Kong list. Same gates as before: registration-required
+    // races are out, and the record must be core-complete.
+    return r.region !== 'hong_kong' && r.startDate && daysToDate(r.startDate) >= 0 && !raceFinished(r) && entryLive(r) && !associationGate(r) && isComplete(r);
+  }).sort(function (a, b) { return String(a.entryDeadline || a.ballotCloseDate || a.startDate).localeCompare(String(b.entryDeadline || b.ballotCloseDate || b.startDate)); }).slice(0, 5);
   if (!list.length) { wrap.style.display = 'none'; return; }
   el.innerHTML = list.map(function (r) {
     var meta = fmtMDW(r.startDate) + (r.venue ? ' · ' + esc(dispVenue(r)) : '') + (feeShort(r) ? ' · ' + esc(feeShort(r)) : '') + (r.entryDeadline ? ' · ' + dlLabel(r) + ' ' + fmtMDW(r.entryDeadline) : '');
@@ -5888,9 +5889,18 @@ function hubPersonalKeys() {
   var list = loadList();
   return Object.keys(list).filter(function (k) { return RACE_BY_KEY[k]; });
 }
+function cdInstantMs(r, a) {
+  // Bridge R106: order by the true closing/opening instant (verified
+  // stage time + timezone, Hong Kong instant), not the local date
+  // string — two closings on adjacent local dates can invert in HKT.
+  var ms = a.kind === 'open' ? openingInstantMs(r) : closingInstantMs(r);
+  if (ms !== null) return ms;
+  var t = Date.parse(String(a.date).slice(0, 10) + 'T00:00:00+08:00');
+  return isNaN(t) ? 0 : t;
+}
 function cdClosings() {
   var ups = RACES.filter(function (r) { var a = cdAction(r); return a && daysTo(a.date) !== null && daysTo(a.date) >= 0; })
-    .sort(function (a, b) { return cdAction(a).date.localeCompare(cdAction(b).date); });
+    .sort(function (a, b) { return cdInstantMs(a, cdAction(a)) - cdInstantMs(b, cdAction(b)); });
   return ups.filter(function (r) { return cdAction(r).kind !== 'open'; });
 }
 function hubCdKeys(excl) {
@@ -6287,6 +6297,13 @@ function gapRow(label, distZh, goal, pb, href) {
 function renderPbGap() {
   var host = document.getElementById('pbgap-body');
   if (!host) return;
+  // Cut batch 2 (audit item 60): no PB on file -> the whole section
+  // stays hidden instead of showing an empty panel to new visitors.
+  var _p0 = loadProfile() || {};
+  var _hasPb = !!((_p0.pb && ['5k', '10k', 'half', 'marathon'].some(function (k) { return Number(_p0.pb[k]) > 0; })) || (_p0.level && parseLevelPBs(_p0.level) && Object.keys(parseLevelPBs(_p0.level)).length));
+  var _sec = document.getElementById('sec-pbgap');
+  if (_sec) _sec.style.display = _hasPb ? '' : 'none';
+  if (!_hasPb) return;
   var p = loadProfile() || {};
   var sex = (p.pb && p.pb.sex) || p.gender || '';
   var band = (p.pb && typeof p.pb.ageBand === 'number') ? p.pb.ageBand : pbAgeBandFromAge(p.age);
@@ -6808,7 +6825,6 @@ function profileSummary(p) {
   if (p.budget) bits.push('預算：' + p.budget);
   if (d.region && d.region !== 'any') bits.push('地區：' + (REGION_ZH[d.region] || d.region));
   if (p.target) bits.push('目標：' + p.target);
-  if (p.coach === 'yes') bits.push('想找教練／跑班' + (p.coachArea ? '（' + p.coachArea + '）' : ''));
   return '我們記錄了你的資料：' + bits.join(' · ');
 }
 function profilePayload(p) {
@@ -7677,7 +7693,7 @@ function renderCalendar() {
     document.getElementById('cal-prev').onclick = function () { CAL.m--; if (CAL.m < 0) { CAL.m = 11; CAL.y--; } calSyncUrl(); renderCalendar(); };
     document.getElementById('cal-next').onclick = function () { CAL.m++; if (CAL.m > 11) { CAL.m = 0; CAL.y++; } calSyncUrl(); renderCalendar(); };
     var inv = document.getElementById('cal-invite');
-    if (prof && (prof.sport || prof.level || prof.goal || prof.budget)) {
+    if (false && prof && (prof.sport || prof.level || prof.goal || prof.budget)) {
       // Opt-in only (2026-12-18): opening the calendar used to POST the
       // visitor's profile to /api/match automatically, with no notice at
       // the moment it happened. Nothing is sent now until the visitor
@@ -7697,7 +7713,7 @@ function renderCalendar() {
         });
       };
     } else {
-      inv.innerHTML = '填寫 3 項個人資料，適合你的賽事會在日曆亮起。<a href="/match" style="color:var(--accent);font-weight:700">去填 →</a>';
+      inv.innerHTML = '';
     }
   }
   var swb = document.querySelectorAll('[data-calsport]');
@@ -7886,7 +7902,7 @@ try {
   }
 } catch (e) {}`;
 const NAV = [
-  ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/deadlines', '截止倒數', 'Deadlines', 'deadlines'], ['/packages', '套票', 'Packages', 'packages'], ['/beginner', '新手', 'First race', 'beginner'],
+  ['/races', '賽事', 'Races', 'races'], ['/calendar', '日曆', 'Calendar', 'calendar'], ['/deadlines', '截止倒數', 'Deadlines', 'deadlines'], ['/packages', '套票', 'Packages', 'packages'],
   ['/match', '幫我選', 'Race Finder', 'match'], ['/rankings', '達標計數機', 'Standards', 'rankings'],
   ['/my', '我的清單', 'My List', 'my']
 ];
@@ -7899,8 +7915,7 @@ const TABS = [
 ];
 const MORE = [
   ['/running-class', '跑班', 'Running Class', 'running-class'], ['/packages', '套票', 'Packages', 'packages'], ['/match', '幫我選', 'Race Finder', 'match'],
-  ['/deadlines', '截止倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings'],
-  ['/beginner', '新手', 'First race', 'beginner']
+  ['/deadlines', '截止倒數', 'Deadlines', 'deadlines'], ['/rankings', '達標計數機', 'Standards Calculator', 'rankings']
 ];
 const TB_ICONS = {
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.8V20h11V9.8"/></svg>',
@@ -7998,6 +8013,7 @@ const FOOTER = `  <footer>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">主辦方・品牌合作：<a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">合作方案 →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">資料如何核實、出錯如何處理：<a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">我們如何核實資料 →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">去海外比賽：<a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">海外賽事套票 →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">焦點專頁：<a href="/schkm" style="color:var(--ink);font-weight:700;text-decoration:none">渣打香港馬拉松</a>・<a href="/hakone" style="color:var(--ink);font-weight:700;text-decoration:none">箱根駅伝</a>・<a href="/taipei" style="color:var(--ink);font-weight:700;text-decoration:none">台北馬拉松</a>・<a href="/running-class" style="color:var(--ink);font-weight:700;text-decoration:none">跑步訓練班</a>・<a href="/beginner" style="color:var(--ink);font-weight:700;text-decoration:none">新手指南</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)"><a href="/about" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">關於 ALLEZ</a>・<a href="/privacy" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">私隱政策</a>・<a href="/terms" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">使用條款</a></div>
       </div>
       <div class="src">資料來自各賽事主辦單位官方頁面；日期、費用與名額隨時可能改動，報名前以主辦單位最新公布為準。外幣費用的港幣數字是估算，實際收費以付款時為準。© 2026 ALLEZ。</div>
@@ -8012,6 +8028,7 @@ const FOOTER_EN = `  <footer>
         <div style="margin-top:14px;font-size:13.5px;color:var(--dim)">Organisers &amp; brands: <a href="/partners" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Partnership options →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">How data is verified and corrected: <a href="/trust" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">How we check our data →</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">Racing overseas: <a href="/packages" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Overseas race packages →</a></div>
+        <div style="margin-top:10px;font-size:13.5px;color:var(--dim)">Featured pages: <a href="/schkm" style="color:var(--ink);font-weight:700;text-decoration:none">Standard Chartered Hong Kong Marathon</a> · <a href="/hakone" style="color:var(--ink);font-weight:700;text-decoration:none">Hakone Ekiden</a> · <a href="/taipei" style="color:var(--ink);font-weight:700;text-decoration:none">Taipei Marathon</a> · <a href="/running-class" style="color:var(--ink);font-weight:700;text-decoration:none">Running class</a> · <a href="/beginner" style="color:var(--ink);font-weight:700;text-decoration:none">Beginner guide</a></div>
         <div style="margin-top:10px;font-size:13.5px;color:var(--dim)"><a href="/about" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">About ALLEZ</a> · <a href="/privacy" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Privacy</a> · <a href="/terms" style="color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">Terms</a></div>
       </div>
       <div class="src">Race information comes from each event organiser's official pages; dates, fees and quotas can change — check the organiser's latest announcement before entering. Hong Kong dollar figures for foreign-currency fees are estimates; the amount charged at payment applies. © 2026 ALLEZ.</div>

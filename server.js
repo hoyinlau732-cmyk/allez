@@ -107,7 +107,7 @@ const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 // post-race URLs…) stay out of the slim payload; the full card on the
 // detail page / SCHKM hub fetches its one race from /api/race/<key>.
 // races.json itself is never modified here — only what is served.
-const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'organiser', 'eventsNote', 'entryMethod', 'feeNote', 'feeNoteEn', 'nameJa', 'organiserJa', 'venueJa', 'feeNoteJa', 'entryMethodJa', 'eventsNoteJa', 'qualifyNoteJa', 'nameKo', 'organiserKo', 'venueKo', 'feeNoteKo', 'entryMethodKo', 'eventsNoteKo', 'qualifyNoteKo', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'deadlineTimeHkt', 'openTime', 'openTz', 'openTzEn', 'openTimeHkt', 'ballotOpenTime', 'ballotOpenTz', 'ballotOpenTzEn', 'ballotOpenTimeHkt', 'ballotCloseTime', 'ballotCloseTz', 'ballotCloseTzEn', 'ballotCloseTimeHkt', 'ballotResultTime', 'ballotResultTz', 'ballotResultTzEn', 'ballotResultTimeHkt', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn', 'aliases', 'partialNote', 'partialNoteEn', 'deadlineLabelZh', 'deadlineLabelEn', 'entryRoutes', 'openSegments', 'fee', 'stages', 'coreTier'];
+const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'venueEn', 'organiser', 'organiserEn', 'eventsNote', 'eventsNoteEn', 'entryMethod', 'entryMethodEn', 'qualifyNoteEn', 'feeNote', 'feeNoteEn', 'nameJa', 'organiserJa', 'venueJa', 'feeNoteJa', 'entryMethodJa', 'eventsNoteJa', 'qualifyNoteJa', 'nameKo', 'organiserKo', 'venueKo', 'feeNoteKo', 'entryMethodKo', 'eventsNoteKo', 'qualifyNoteKo', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'deadlineTimeHkt', 'openTime', 'openTz', 'openTzEn', 'openTimeHkt', 'ballotOpenTime', 'ballotOpenTz', 'ballotOpenTzEn', 'ballotOpenTimeHkt', 'ballotCloseTime', 'ballotCloseTz', 'ballotCloseTzEn', 'ballotCloseTimeHkt', 'ballotResultTime', 'ballotResultTz', 'ballotResultTzEn', 'ballotResultTimeHkt', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn', 'aliases', 'partialNote', 'partialNoteEn', 'deadlineLabelZh', 'deadlineLabelEn', 'entryRoutes', 'openSegments', 'fee', 'stages', 'coreTier'];
 function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; o.hasPkg = hasLivePackageSrv(r); return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
 const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
@@ -337,7 +337,7 @@ function stageInstantMs(dateStr, timeStr, tzLabel, tzEnLabel, timeHktStr) {
    the given kind, or null. */
 function stageOf(r, kind) {
   if (!r || !Array.isArray(r.stages)) return null;
-  for (var i = 0; i < r.stages.length; i++) if (r.stages[i].kind === kind) return r.stages[i];
+  for (var i = 0; i < r.stages.length; i++) if (r.stages[i].kind === kind && !r.stages[i].reference) return r.stages[i];
   return null;
 }
 function closingInstantMs(r) {
@@ -3782,8 +3782,6 @@ async function handleMatch(body) {
   const goal = String(body.goal || '').slice(0, 200).trim();
   const budget = String(body.budget || '').slice(0, 100).trim();
   const months = String(body.months || '').slice(0, 100).trim();
-  const shoeSize = String(body.shoeSize || '').slice(0, 60).trim();
-  const diet = String(body.diet || '').slice(0, 200).trim();
   const target = String(body.target || '').slice(0, 120).trim();
   if (!level && !goal) return { error: isEn(body) ? 'Please fill in at least your level / PB or your goal' : '請至少填寫你的水平／PB 或者目標' };
 
@@ -3831,7 +3829,7 @@ async function handleMatch(body) {
   const profile = '訪客資料：年齡 ' + (hasAge ? age + ' 歲' : '未填') + '；性別 ' + (gender ? (gender === 'male' ? '男' : gender === 'female' ? '女' : gender) : '未填')
     + '；水平／PB：' + (level || '未填') + '；目標：' + (goal || '未填')
     + '；預算（報名費上限）：' + (budget || '未填') + '；偏好月份：' + (months || '未填')
-    + (shoeSize ? '；鞋碼：' + shoeSize : '') + (diet ? '；飲食／恢復習慣：' + diet : '') + (target ? '；目標賽事：' + target : '') + '。';
+    + (target ? '；目標賽事：' + target : '') + '。';
   const answer = await deepseek([
     { role: 'system', content: sysRules(body) },
     { role: 'user', content: profile + '\n\n候選賽事資料：\n' + context + '\n\n請做「幫我選」：只推介這位訪客真正有資格參加、又配合他喜好與預算的賽事，最多 5 場。逐場說明：（1）為什麼適合他（配合哪項資料）；（2）資格如何符合 — 按資料中的組別年齡分組、性別組別、達標或者註冊要求逐項對照他的年齡與性別，資料沒有寫明資格要求就老實說「資料未有列明資格限制，報名前要去官方頁面確認」，不可以當他一定合資格；（3）大約多少錢 — 只可以用資料中的官方費用與他的預算比較，資料沒有費用就說明未有提供。如果訪客沒有填年齡或者性別，資格那部分要說明年齡／性別組別未有資料核對，提醒他報名前去官方頁面確認。如果候選中沒有一場可以確認合資格，老實說明原因，不要勉強推介。候選中如有報名已截止的賽事（例如渣打香港馬拉松），絕對不可以說成可以報名；如它配合訪客的目標，可以簡短提及它已截止、建議留意下屆，主要推介仍以未截止的賽事為準。語氣要友善，不要拿訪客與其他跑手或者排名比較；推介要按他現在的狀態來說，不要催谷。重要：每場候選都附有「系統核對」一行。凡系統核對標示為「接受報名中」或「抽籤進行中」、費用屬「預算內」、而賽事資料未有列明資格限制的賽事，必須列入推介，不可以「未能確認資格」為由拒絕 — 資格一項照上文說明資料未有列明、報名前去官方頁面確認即可。只有在候選中完全沒有這類賽事時，才可以說沒有可以推介的賽事，而且要逐場說明最接近的賽事各自因為哪個已核實原因（已截止／超出預算／組別不合）未被推介。每場候選另附「系統核對・結論」一行，由系統按資料判定：結論為「可推介」的賽事必須列入推介，不可以任何理由略過或者改稱未能確認；結論為「未推介」的，只可引用該行列出的原因說明，不可另加理由。最後重申：未推介賽事的原因只限其結論行所列，一個字都不可另加（包括費用理由）；費用是否超出預算，一律以「系統核對」行的港幣費用及預算判定為準，不可自行按費用原文的個別金額判斷。' + (isEn(body) ? '\n\nFINAL REMINDER: Write the ENTIRE answer in English.' : '') },
