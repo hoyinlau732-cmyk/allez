@@ -16682,7 +16682,7 @@
       "ballotCloseDate": null,
       "ballotResultDate": null,
       "entryMethodType": null,
-      "entryStatus": "closed",
+      "entryStatus": "partial",
       "prizeNote": null,
       "certNote": "UTMB World Series賽事（首屆）",
       "guideSteps": [
@@ -16719,7 +16719,9 @@
           "tzLabelZh": "日本時間",
           "tzLabelEn": "Japan time",
           "ianaZone": "Asia/Tokyo",
-          "timeHkt": "11:00"
+          "timeHkt": "11:00",
+          "labelZh": "一般報名開始",
+          "labelEn": "General entry opens"
         },
         {
           "kind": "race",
@@ -16889,7 +16891,19 @@
             ]
           }
         ]
-      }
+      },
+      "partialNote": "一般報名三個組別均已額滿；候補名單（waitlist）現正開放登記，有名額釋出時主辦方會按順序聯絡。候補截止日期官方未公布。",
+      "partialNoteEn": "General entry is full in all three categories; the waiting list is now open, and the organiser contacts waitlisted runners in order as places are released. No waiting-list closing date has been announced.",
+      "entryRoutes": [
+        {
+          "type": "waitlist",
+          "nameZh": "候補名單",
+          "nameEn": "Waiting list",
+          "status": "open",
+          "noteZh": "三個組別均已額滿，現可登記候補名單；有名額釋出時主辦方會按順序聯絡。候補截止日期官方未公布。",
+          "noteEn": "All three categories are full; the waiting list is open and the organiser contacts runners in order as places are released. No waiting-list closing date has been announced."
+        }
+      ]
     },
     {
       "sourceKey": "singapore-t100-2027",
@@ -18490,13 +18504,57 @@
       "lastVerified": "2026-12-20",
       "entryRoutes": [
         {
+          "type": "ballot",
+          "nameZh": "一般組別（抽籤）",
+          "nameEn": "General categories (ballot)",
+          "status": "closed",
+          "openDate": "2026-11-02",
+          "closeDate": "2026-11-15",
+          "closeTime": "23:59",
+          "closeTz": "日本時間",
+          "closeTzEn": "Japan time",
+          "closeTimeHkt": "22:59",
+          "noteZh": "一般組別超額時抽籤，報名已於 2026 年 11 月 15 日截止，結果已於 12 月 1 日公布。",
+          "noteEn": "General categories were balloted if oversubscribed; entry closed on 15 November 2026 and results were announced on 1 December."
+        },
+        {
+          "type": "fcfs",
+          "nameZh": "SAKUYA 短距離組別",
+          "nameEn": "SAKUYA short-distance categories",
+          "status": "open",
+          "openDate": "2026-11-02",
+          "closeDate": "2027-02-28",
+          "feeZh": "SAKUYA 9k JPY 5,500／SAKUYA U-20 6k JPY 3,300",
+          "feeEn": "SAKUYA 9k JPY 5,500 / SAKUYA U-20 6k JPY 3,300",
+          "noteZh": "先到先得，兩組別合共 300 個名額，報名至 2027 年 2 月 28 日。",
+          "noteEn": "First come, first served; 300 places across both categories, entry open until 28 February 2027."
+        },
+        {
+          "type": "fcfs",
+          "nameZh": "Mt.FUJI100 Mini（兒童組）",
+          "nameEn": "Mt.FUJI100 Mini (children)",
+          "status": "open",
+          "openDate": "2026-11-02",
+          "closeDate": "2027-02-28",
+          "feeZh": "JPY 3,500（無伴跑）／JPY 4,000（連一位伴跑者）",
+          "feeEn": "JPY 3,500 (no escort) / JPY 4,000 (with one accompanying person)",
+          "noteZh": "供 3 歲至小學生參加，於大會最後一日（4 月 25 日）舉行；全組別合共 200 個名額，先到先得，報名至 2027 年 2 月 28 日。",
+          "noteEn": "For children aged 3 to primary-school age, held on the final day (25 April); 200 places across all categories, first come first served, entry open until 28 February 2027."
+        },
+        {
           "type": "charity",
           "nameZh": "捐贈名額",
           "nameEn": "Donation entry",
           "feeZh": "FUJI100mi JPY 105,000／KAI70k JPY 81,000／ASUMI40k JPY 60,000",
           "feeEn": "FUJI100mi JPY 105,000 / KAI70k JPY 81,000 / ASUMI40k JPY 60,000",
-          "noteZh": "捐贈名額先到先得。",
-          "noteEn": "Donation places are first come, first served."
+          "noteZh": "捐贈名額先到先得，報名期與一般組別相同，已於 2026 年 11 月 15 日截止；獲選者付款期為 2026 年 12 月 1–15 日。",
+          "noteEn": "Donation places were first come, first served, in the same window as general entry, which closed on 15 November 2026; the payment period for successful entrants was 1–15 December 2026.",
+          "status": "closed",
+          "closeDate": "2026-11-15",
+          "closeTime": "23:59",
+          "closeTz": "日本時間",
+          "closeTzEn": "Japan time",
+          "closeTimeHkt": "22:59"
         }
       ],
       "fee": {
@@ -18697,7 +18755,9 @@
           "labelEn": "SAKUYA and Mini entry closes"
         }
       ],
-      "qualifyNoteEn": "Runners must be 18 or older on race day and, within the two years before general entry opens, have completed ITRA-certified races verifiable on ITRA: FUJI100mi — one race of 4 points or more, or two races of 3 points or more; KAI70k — one race of 2 points or more; ASUMI40k — one race of 1 point or more. General categories are balloted if oversubscribed; priority places and donation places (first come, first served) are also available. SAKUYA and Mini are first come, first served, with entry open to 28 February 2027. Mt.FUJI100 Mini (held on the final day, 25 April) is for children aged 3 to primary-school age: parent-and-child (pre-school child + parent) 1.36 km, lower primary (grades 1–3) 1.36 km, upper primary (grades 4–6) 2.04 km; 200 places across all categories, first come first served, entry from 2 November 2026 to 28 February 2027."
+      "qualifyNoteEn": "Runners must be 18 or older on race day and, within the two years before general entry opens, have completed ITRA-certified races verifiable on ITRA: FUJI100mi — one race of 4 points or more, or two races of 3 points or more; KAI70k — one race of 2 points or more; ASUMI40k — one race of 1 point or more. General categories are balloted if oversubscribed; priority places and donation places (first come, first served) are also available. SAKUYA and Mini are first come, first served, with entry open to 28 February 2027. Mt.FUJI100 Mini (held on the final day, 25 April) is for children aged 3 to primary-school age: parent-and-child (pre-school child + parent) 1.36 km, lower primary (grades 1–3) 1.36 km, upper primary (grades 4–6) 2.04 km; 200 places across all categories, first come first served, entry from 2 November 2026 to 28 February 2027.",
+      "venueEn": "Mt Fuji foothills: start at Fujiyama Kodomo-no-Kuni (Fuji City, Shizuoka); finish at Fuji Hokuroku Park (Fujiyoshida, Yamanashi)",
+      "entryMethodEn": "General categories enter via the Run Japan platform, with a ballot if oversubscribed (12:00 on 2 November 2026 to 23:59 on 15 November 2026, Japan time; results announced 1 December), and runners must meet the ITRA qualification requirements; priority places and donation places are also offered."
     },
     {
       "sourceKey": "grand-raid-ventoux-2027",
@@ -35629,7 +35689,7 @@
       "venue": "蘭卡威 (Langkawi)",
       "organiser": "IRONMAN",
       "eventsNote": "全程三鐵：游泳 3.8K／單車 180K／跑步 42.2K",
-      "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報賽期已改至 11 月 20 日：已報名者自動轉移至新日期；未能出席者，官方要求於 2026 年 12 月 18 日前電郵 malaysia@ironman.com 查詢其他安排（該限期已過，未聯絡者請盡快聯絡）。",
+      "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報。賽期已改至 11 月 20 日：已報名者自動轉移至新日期；未能出席者，官方要求於 2026 年 12 月 18 日前電郵 malaysia@ironman.com 查詢其他安排（該限期已過，未聯絡者請盡快聯絡）。",
       "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
       "entryDeadline": null,
       "entryOpenDate": null,
@@ -37531,7 +37591,8 @@
           "ianaZone": "Asia/Tokyo",
           "timeHkt": "11:00",
           "labelZh": "2026 年海外報名開始（參考）",
-          "labelEn": "2026 overseas entry opens (reference)"
+          "labelEn": "2026 overseas entry opens (reference)",
+          "reference": true
         },
         {
           "kind": "entry-close",
@@ -37542,7 +37603,8 @@
           "ianaZone": "Asia/Tokyo",
           "timeHkt": "22:59",
           "labelZh": "2026 年海外報名截止（參考）",
-          "labelEn": "2026 overseas entry closes (reference)"
+          "labelEn": "2026 overseas entry closes (reference)",
+          "reference": true
         }
       ]
     },
@@ -37637,7 +37699,8 @@
           "ianaZone": "Asia/Tokyo",
           "timeHkt": "09:00",
           "labelZh": "2026 年申請開始（參考）",
-          "labelEn": "2026 applications open (reference)"
+          "labelEn": "2026 applications open (reference)",
+          "reference": true
         },
         {
           "kind": "entry-close",
@@ -37648,7 +37711,8 @@
           "ianaZone": "Asia/Tokyo",
           "timeHkt": "19:00",
           "labelZh": "2026 年申請截止（參考）",
-          "labelEn": "2026 applications close (reference)"
+          "labelEn": "2026 applications close (reference)",
+          "reference": true
         }
       ]
     },
