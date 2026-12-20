@@ -1638,6 +1638,20 @@ function ballotCloseTimeTxt(r) {
   return stageTimeTxt(r, 'ballot-close', r.ballotCloseDate) || stageTimeTxt(r, 'entry-close', r.ballotCloseDate);
 }
 function ballotResultTimeTxt(r) { var t = timeSuffix(r.ballotResultTime, r.ballotResultTz, r.ballotResultTzEn, r.ballotResultTimeHkt, r.ballotResultDate); return t || stageTimeTxt(r, 'ballot-result', r.ballotResultDate); }
+
+/* Bridge Turn 12 (R70 residual): the latest verified closing on the
+   record — headline deadline, close stages and stored route close
+   dates — the same measure entryPhase uses for partial races, so the
+   deadline chip/field can point at the routes that are still open
+   instead of a past general deadline. */
+function latestCloseDate(r) {
+  var lat = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null);
+  var ecSt = stageOf(r, 'entry-close'), bcSt = stageOf(r, 'ballot-close');
+  if (ecSt && ecSt.date && (!lat || ecSt.date > lat)) lat = ecSt.date;
+  if (bcSt && bcSt.date && (!lat || bcSt.date > lat)) lat = bcSt.date;
+  if (Array.isArray(r.entryRoutes)) for (var i = 0; i < r.entryRoutes.length; i++) { var cd = r.entryRoutes[i].closeDate; if (cd && (!lat || cd > lat)) lat = cd; }
+  return lat;
+}
 function dlChip(r) {
   var p = entryPhase(r);
   if (entryWindow(r) && p === 'upcoming') return '<span class="dlchip dl-amber">' + esc(entryWindowText(r)) + '</span>';
@@ -1665,6 +1679,11 @@ function dlChip(r) {
   }
   var dlT = r.entryDeadline ? dlTimeTxt(r) : ballotCloseTimeTxt(r);
   var d = daysTo(dlDate);
+  if (p === 'partial') {
+    var latP = latestCloseDate(r);
+    var dlp = latP ? daysTo(latP) : null;
+    if (latP && dlp !== null && dlp >= 0) return '<span class="dlchip dl-amber">' + (EN ? 'Some categories open · closes ' : '部分組別接受報名 · 截止 ') + fmtMDW(latP) + '</span>';
+  }
   if (p === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + fmtMDW(dlDate) + '</span>';
   if (d === 0) return '<span class="dlchip dl-warn">今日' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';
   if (d !== null && d <= 7) return '<span class="dlchip dl-warn">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + fmtMDW(dlDate) + dlT + '</span>';
@@ -1784,11 +1803,22 @@ function card(r) {
     dlHtml = '<span class="urgent">' + esc(entryWindowText(r)) + (entryPhase(r) === 'upcoming' && wdleft !== null && wdleft > 0 ? '（還有 ' + wdleft + ' 日）' : '') + '</span>';
   } else if (r.entryDeadline) {
     var dleft = daysTo(r.entryDeadline);
+    // Bridge Turn 12 (R70 residual): for a partial race whose headline
+    // deadline has passed, the 截止 field points at the latest closing
+    // still open (the routes a runner can still enter), not the past
+    // general deadline — that date stays visible in the routes list.
+    if (entryPhase(r) === 'partial') {
+      var latC = latestCloseDate(r);
+      var dlc = latC ? daysTo(latC) : null;
+      if (latC && latC > r.entryDeadline && dlc !== null && dlc >= 0) dlHtml = '<span class="urgent">' + fmtMDW(latC) + (EN ? ' (categories still open' : '（部分組別') + (dlc === 0 ? (EN ? ' · closes today)' : ' · 今日截止）') : (EN ? ' · ' + dlc + ' days left)' : ' · 還有 ' + dlc + ' 日）')) + '</span>';
+    }
+    if (!dlHtml) {
     var cls = (dleft !== null && dleft >= 0 && dleft <= 14 && r.entryStatus !== 'closed') ? ' class="urgent"' : '';
     dlHtml = '<span' + cls + '>' + fmtMDW(r.entryDeadline) + (dleft !== null && dleft >= 0 && r.entryStatus !== 'closed' ? (dleft === 0 ? '（今日截止）' : '（還有 ' + dleft + ' 日）') : '') + '</span>';
     // Official deadline time + timezone (+ Hong Kong conversion),
     // where the organiser publishes one and it is stored.
     if (r.deadlineTime) dlHtml += dlTimeTxt(r);
+    }
   }
   var guide = '';
   var gSteps = (typeof EN !== 'undefined' && EN && r.guideStepsEn && r.guideStepsEn.length) ? r.guideStepsEn : r.guideSteps;
@@ -5908,8 +5938,54 @@ function cdInstantMs(r, a) {
   // string — two closings on adjacent local dates can invert in HKT.
   var ms = a.kind === 'open' ? openingInstantMs(r) : closingInstantMs(r);
   if (ms !== null) return ms;
-  var t = Date.parse(String(a.date).slice(0, 10) + 'T00:00:00+08:00');
+  // Bridge Turn 12 (R106 residual): a date-only closing means the
+  // race closes ON that date, so its fallback instant is the END of
+  // that Hong Kong date — the start-of-day fallback put Chianti
+  // (27 Feb, date-only) ahead of Puerto Vallarta (26 Feb 23:59 CST =
+  // 27 Feb 13:59 HKT), an inversion against both date and instant.
+  var t = Date.parse(String(a.date).slice(0, 10) + 'T23:59:59+08:00');
   return isNaN(t) ? 0 : t;
+}
+
+/* Bridge Turn 12 (R89 PTL): route-level closings. cdAction answers
+   ONE next action per race, so an open route closing weeks before the
+   race's next headline action (UTMB PTL team applications, closing
+   22 Dec, while the ballot opens 19 Jan) never reached /deadlines,
+   the home strip or the calendar. Stored routes that are still open
+   with their own future close date get their own countdown rows —
+   except where the race-level action already IS that closing (same
+   date), which would duplicate the row. */
+function cdRouteActions(r) {
+  if (!r || raceFinished(r) || !Array.isArray(r.entryRoutes)) return [];
+  var a = cdAction(r);
+  var out = [];
+  for (var i = 0; i < r.entryRoutes.length; i++) {
+    var rt = r.entryRoutes[i];
+    if (!rt || !rt.closeDate) continue;
+    if (routeStatusOf(rt) !== 'open') continue;
+    var dleft = daysTo(rt.closeDate);
+    if (dleft === null || dleft < 0) continue;
+    if (a && a.date === rt.closeDate) continue;
+    var ms = stageInstantMs(rt.closeDate, rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt);
+    if (ms === null) { var t = Date.parse(String(rt.closeDate).slice(0, 10) + 'T23:59:59+08:00'); ms = isNaN(t) ? 0 : t; }
+    out.push({ date: rt.closeDate, ms: ms, route: rt });
+  }
+  return out;
+}
+function cdRowRoute(r, ra) {
+  var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
+  var d = daysTo(ra.date);
+  var key = esc(r.sourceKey);
+  var rname = EN ? (ra.route.nameEn || ra.route.nameZh || '') : (ra.route.nameZh || ra.route.nameEn || '');
+  var timeTxt = '';
+  if (ra.route.closeTime) timeTxt = ' ' + ra.route.closeTime + (ra.route.closeTz ? ' (' + (EN ? (ra.route.closeTzEn || ra.route.closeTz) : ra.route.closeTz) + (ra.route.closeTimeHkt ? (EN ? '; Hong Kong ' : '；香港 ') + ra.route.closeTimeHkt : '') + ')' : '');
+  return '<div class="cd-wrap"><div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
+    + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + esc(rname) + (EN ? ' closes ' : '截止 ') + fmtMDW(ra.date) + esc(timeTxt) + ' · ' + (EN ? 'Race day ' : '比賽日 ') + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div><div style="margin-top:4px">' + statusBadge(r) + '</div></div>'
+    + (d === 0
+      ? '<div class="cd-days"><div class="n fd" style="color:var(--warn-text)">' + (EN ? 'Today' : '今日') + '</div><div class="u">' + (EN ? 'deadline' : '截止') + '</div></div>'
+      : '<div class="cd-days"><div class="n fd" style="color:' + (d <= 14 ? 'var(--warn-text)' : 'inherit') + '">' + d + '</div><div class="u">' + (EN ? 'days left' : '日後截止') + '</div></div>')
+    + '<div><a class="btn btn-line" href="/race/' + key + '" style="text-decoration:none">' + (EN ? 'View' : '查看') + '</a></div>'
+    + '</div></div></div>';
 }
 function cdClosings() {
   var ups = RACES.filter(function (r) { var a = cdAction(r); return a && daysTo(a.date) !== null && daysTo(a.date) >= 0; })
@@ -5952,10 +6028,19 @@ function renderCountdown() {
         { max: 90, zh: '31 至 90 日', en: '31–90 days' }
       ];
       var html = '', used = {};
+      // Bridge Turn 12 (R89): merge route-level closings into the same
+      // tiers, ordered by true instant alongside the race-level rows.
+      var items = list.map(function (r) { var a = cdAction(r); return { r: r, date: a.date, ms: cdInstantMs(r, a), route: null }; });
+      RACES.forEach(function (r) {
+        if (CD_F.hk && r.region !== 'hong_kong') return;
+        if (CD_F.road && r.raceType !== 'road') return;
+        cdRouteActions(r).forEach(function (ra) { items.push({ r: r, date: ra.date, ms: ra.ms, route: ra.route, ra: ra }); });
+      });
+      items.sort(function (x, y) { return x.ms - y.ms; });
       tiers.forEach(function (t) {
-        var rows = list.filter(function (r) { var d = daysTo(cdAction(r).date); return d !== null && d <= t.max && !used[r.sourceKey]; });
-        rows.forEach(function (r) { used[r.sourceKey] = 1; });
-        if (rows.length) html += '<div class="mine-gt" style="margin:16px 0 8px">' + (EN ? t.en : t.zh) + '</div>' + rows.map(cdRow).join('');
+        var rows = items.filter(function (it) { var d = daysTo(it.date); return d !== null && d <= t.max && !used[it.r.sourceKey + '|' + it.date + '|' + (it.route ? (it.route.nameZh || '') : '')]; });
+        rows.forEach(function (it) { used[it.r.sourceKey + '|' + it.date + '|' + (it.route ? (it.route.nameZh || '') : '')] = 1; });
+        if (rows.length) html += '<div class="mine-gt" style="margin:16px 0 8px">' + (EN ? t.en : t.zh) + '</div>' + rows.map(function (it) { return it.route ? cdRowRoute(it.r, it.ra) : cdRow(it.r); }).join('');
       });
       if (beyond) html += '<p class="p-note" style="margin-top:12px">' + (EN ? beyond + ' more races close more than 90 days out — see the <a href="/races" style="color:var(--accent);font-weight:700">race catalogue</a>, or subscribe to the full deadline calendar below.' : '另有 ' + beyond + ' 場於 90 日後截止 — 可到<a href="/races" style="color:var(--accent);font-weight:700">賽事目錄</a>查看，或訂閱下方完整截止日曆。') + '</p>';
       el.innerHTML = html;
@@ -5974,7 +6059,12 @@ function renderCountdown() {
   // six soonest real deadlines, even when the overseas module above
   // shows the same race (see hubCdKeys).
   var hubEl = document.getElementById('hub-cd-list');
-  if (hubEl) { hubEl.innerHTML = closings.slice(0, 6).map(cdRow).join(''); }
+  if (hubEl) {
+    var hubItems = closings.map(function (r) { var a = cdAction(r); return { r: r, date: a.date, ms: cdInstantMs(r, a), route: null }; });
+    RACES.forEach(function (r) { cdRouteActions(r).forEach(function (ra) { hubItems.push({ r: r, date: ra.date, ms: ra.ms, route: ra.route, ra: ra }); }); });
+    hubItems.sort(function (x, y) { return x.ms - y.ms; });
+    hubEl.innerHTML = hubItems.slice(0, 6).map(function (it) { return it.route ? cdRowRoute(it.r, it.ra) : cdRow(it.r); }).join('');
+  }
   bindCountdown();
   paintPressed();
   if (typeof allezLangPass === 'function') allezLangPass();
@@ -7749,6 +7839,10 @@ function renderCalendar() {
     if (r.entryDeadline && entryPhase(r) !== 'closed' && !entryWindow(r)) (dlDay[r.entryDeadline] = dlDay[r.entryDeadline] || []).push(r);
     if (entryWindow(r)) kdPush(entryOpenDateOf(r), 'op', r); else { kdPush(r.ballotOpenDate, 'op', r); kdPush(r.entryOpenDate, 'op', r); }
     kdPush(r.ballotResultDate, 'rs', r); kdPush(r.ballotPayDeadline, 'py', r);
+    // Bridge Turn 12 (R89): an open route's own close date is a key
+    // date too (UTMB PTL applications close 22 Dec) — mark it as a
+    // deadline day unless the race-level deadline already marks it.
+    if (Array.isArray(r.entryRoutes)) for (var rci = 0; rci < r.entryRoutes.length; rci++) { var rc = r.entryRoutes[rci]; if (rc && rc.closeDate && rc.closeDate !== r.entryDeadline && routeStatusOf(rc) === 'open') kdPush(rc.closeDate, 'dl', r); }
   });
   var list = loadList();
   var h = '';
@@ -7771,6 +7865,7 @@ function renderCalendar() {
     var marks = '';
     if (dls.length) marks += '<span class="cal-mk"><i class="cal-dot dl"></i>' + dls.length + '</span>';
     if (kd.op) marks += '<span class="cal-mk"><i class="cal-dot op"></i>' + kd.op.length + '</span>';
+    if (kd.dl) marks += '<span class="cal-mk"><i class="cal-dot dl"></i>' + kd.dl.length + '</span>';
     if (kd.rs) marks += '<span class="cal-mk"><i class="cal-dot rs"></i>' + kd.rs.length + '</span>';
     if (kd.py) marks += '<span class="cal-mk"><i class="cal-dot py"></i>' + kd.py.length + '</span>';
     if (rs.length) marks += '<span class="cal-mk"><i class="cal-dot rc"></i>' + rs.length + '</span>';
@@ -7792,6 +7887,7 @@ function calShowDay(key) {
     if (entryWindow(r) ? entryOpenDateOf(r) === key : (r.ballotOpenDate === key || r.entryOpenDate === key)) kdRows.push({ r: r, t: entryWindow(r) ? entryWindowText(r) : (EN ? 'Entries open' : '開報') });
     if (r.ballotResultDate === key) kdRows.push({ r: r, t: EN ? 'Ballot results announced' : '公布抽籤結果' });
     if (r.ballotPayDeadline === key) kdRows.push({ r: r, t: EN ? 'Payment deadline' : '繳費期限' });
+    if (Array.isArray(r.entryRoutes)) for (var rci2 = 0; rci2 < r.entryRoutes.length; rci2++) { var rc2 = r.entryRoutes[rci2]; if (rc2 && rc2.closeDate === key && rc2.closeDate !== r.entryDeadline && routeStatusOf(rc2) === 'open') kdRows.push({ r: r, t: (EN ? (rc2.nameEn || rc2.nameZh || 'Route') : (rc2.nameZh || rc2.nameEn || '途徑')) + (EN ? ' closes' : '截止') }); }
   });
   var p = key.split('-');
   var head = EN ? (Number(p[1]) + '/' + Number(p[2])) : (Number(p[1]) + '月' + Number(p[2]) + '日');

@@ -2049,9 +2049,11 @@
    "endDate": "2027-01-10",
    "dateLabel": null,
    "venue": "大叻 (Dalat)：起點 Lam Vien Square",
+   "venueEn": "Dalat, Lam Dong Province, Vietnam: start at Lam Vien Square",
    "organiser": "UTMB World Series",
    "eventsNote": "100K LANGBIANG（101K）、50K ELEPHANT（54.3K）、20K PINHATT（22.2K）、10K TUYEN LAM（10.9K）；100K、50K、20K 報名已截止，10K 仍接受報名",
    "entryMethod": "先到先得，經 vietnamhighlands.utmb.world 報名；所有跑手均可報名（無須 UTMB Index）；UTMB Index 持有人於 2026 年 6 月 9 日起優先報名，一般報名 6 月 11 日開始；100K、50K、20K 已截止，10K 報名至 2026 年 12 月 25 日 23:59（GMT+7，香港時間 12 月 26 日 00:59）或額滿即止",
+   "entryMethodEn": "First come, first served, via vietnamhighlands.utmb.world; open to all runners (no UTMB Index required). UTMB Index holders had priority entry from 9 June 2026 and general entry opened on 11 June. The 100K, 50K and 20K categories have closed; 10K entry runs until 25 December 2026 at 23:59 (GMT+7; 00:59 Hong Kong time on 26 December) or until full.",
    "feeNote": "後期收費（至 12 月 25 日，已包稅及手續費）：100K US$231；50K US$130.9；20K US$94.6；10K US$71.5",
    "entryDeadline": "2026-12-25",
    "entryOpenDate": "2026-06-11",
@@ -6347,7 +6349,9 @@
    "endDate": null,
    "dateLabel": null,
    "venue": "香港科學園",
+   "venueEn": "Hong Kong Science Park",
    "organiser": "明愛之友",
+   "organiserEn": "Friends of Caritas",
    "eventsNote": "10 公里／5 公里／3 公里／1 公里（設個人組及團體組）",
    "entryMethod": "經賽事官網網上報名，先到先得",
    "feeNote": "個人組每人 HK$380（早鳥優惠 HK$350）；團體組費用見官網",
@@ -6385,7 +6389,7 @@
    "photosUrl": null,
    "certUrl": null,
    "feeNoteEn": "Individual HK$380 per person (early bird HK$350); team fees see official site",
-   "lastVerified": "2026-12-17",
+   "lastVerified": "2026-12-20",
    "guideStepsEn": [
     "This race is listed on the HKAAA official calendar, but the calendar itself does not publish entry details — check the organiser's own channels.",
     "Use \"Official details\" to check the date on the HKAAA calendar, then find the organiser's official website or social page by its name.",
@@ -10579,6 +10583,7 @@
    "endDate": "2027-03-07",
    "dateLabel": null,
    "venue": "墾丁",
+   "venueEn": "Kenting, Taiwan",
    "organiser": "UTMB World Series",
    "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
    "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名；海外跑手可報；報名於 2026 年 12 月 31 日截止（大會未有公布截止確實時間）",
@@ -11904,6 +11909,7 @@
    "endDate": null,
    "dateLabel": null,
    "venue": "Vantelin Dome Nagoya 起步及終點",
+   "venueEn": "Vantelin Dome Nagoya (start and finish)",
    "organiser": "名古屋女子馬拉松大會",
    "eventsNote": "女子全程馬拉松 42.195 公里；只限女性，比賽日年滿 19 歲；總名額 22,000",
    "entryMethod": "日本國內居住跑手經Go Sports Web報名，一般組別超額時抽籤；海外居住跑手經JTB以先到先得方式報名，分早鳥及常規兩階段，毋須抽籤，2027年賽事的海外報名於2026年12月25日截止。",
@@ -11941,6 +11947,7 @@
    "tbcKind": null,
    "entryType": "mixed",
    "qualifyNote": "一般組別資格：比賽日年滿 19 歲的女性跑手（海外組別以先到先得方式報名，毋須抽籤）；賽事限時 7 小時。精英組別須為2026年度日本陸連註冊選手，並於2025年3月1日或之後在認證賽事跑出指定成績，例如全馬3小時00分00秒以內或半馬1小時20分00秒以內。",
+   "qualifyNoteEn": "General category: women runners aged 19 or over on race day (the overseas category is first come, first served, with no ballot); the race time limit is 7 hours. The elite category is for runners registered with the Japan Association of Athletics Federations for 2026 who have run a specified qualifying time at a certified race on or after 1 March 2025, e.g. a marathon in 3:00:00 or faster or a half marathon in 1:20:00 or faster.",
    "lastVerified": "2026-12-20",
    "keyRace": true,
    "feeNoteEn": "Overseas early ¥24,000 (11–24 Aug) / Overseas regular ¥25,000 (25 Aug – 25 Dec) / Elite ¥19,000 (1 Dec 2026 – 1 Feb 2027) / General (ballot) ¥19,000 (ballot closed on 24 Sep); an administrative fee also applies — see the JTB entry page for the amount",
@@ -12736,6 +12743,7 @@
    "endDate": null,
    "dateLabel": null,
    "venue": "起點：太湖大道隱秀路口；全馬終點：無錫太湖國際博覽中心；半馬終點：江南大學體育中心",
+   "venueEn": "Start: junction of Taihu Avenue and Yinxiu Road; marathon finish: Wuxi Taihu International Expo Centre; half marathon finish: Jiangnan University Sports Centre",
    "organiser": "無錫市人民政府／匯跑賽事",
    "eventsNote": "全程馬拉松（27,000 人）、半程馬拉松（9,000 人）",
    "entryMethod": "抽籤制預報名：經官網、「參賽助手」小程序等官方渠道，2026 年 12 月 8 日至 31 日 17:00；2027 年 1 月 12 日公布結果，中籤先付款",
@@ -18460,6 +18468,7 @@
    "dateLabel": null,
    "venue": "富士山麓：富士市富士山兒童之國起步 → 富士吉田富士北麓公園終點",
    "organiser": "Mt.FUJI100 大會",
+   "organiserEn": "Mt.FUJI100 Organising Committee",
    "eventsNote": "FUJI100mi 約 165 公里（2,000 人）／KAI70k 約 70 公里（1,000 人）／ASUMI40k 約 40 公里（1,000 人）；另設 SAKUYA 及 Mini 短距離組",
    "entryMethod": "一般組別於 Run Japan 平台報名，超額時抽籤（2026 年 11 月 2 日 12:00 至 11 月 15 日 23:59，日本時間；結果 12 月 1 日公布），並須符合 ITRA 資格要求；另設優先名額及捐贈名額等途徑",
    "feeNote": "FUJI100mi JPY 50,000／KAI70k JPY 30,000／ASUMI40k JPY 22,000（已包稅）；捐贈名額（先到先得）：FUJI100mi JPY 105,000／KAI70k JPY 81,000／ASUMI40k JPY 60,000",
@@ -21970,7 +21979,7 @@
    "venue": "弘進ゴム Athlete Park Sendai（仙台市陸上競技場）",
    "organiser": "Sendai International Half Marathon Committee",
    "eventsNote": "半程馬拉松（一般組 I／II、輪椅組）",
-   "entryMethod": "先到先得。海外居住跑手經官方海外報名平台 RUN Japan 報名（2026 年 11 月 17 日 09:00 至 12 月 23 日 23:59，日本時間；JTB Sports Station 海外名額已於 12 月 8 日額滿關閉）；日本居民經 RUNNET 報名：故鄉納稅（仙台市外）名額已額滿，一般組 II 報名期為 12 月 15 日至 23 日。一般組 I 設達標要求（見資格說明）",
+   "entryMethod": "先到先得。海外居住跑手經官方海外報名平台 RUN Japan 報名（2026 年 11 月 17 日 09:00 至 12 月 23 日 23:59，日本時間；JTB Sports Station 海外名額已於 12 月 8 日額滿關閉）；日本居民經 RUNNET 報名：故鄉納稅（仙台市外）名額已額滿，一般組 II 報名期為 12 月 15 日至 23 日。一般組 I 設達標要求（見資格說明）兩個是不同的海外報名渠道：RUN Japan 名額仍接受報名至 12 月 23 日，JTB 名額已額滿並不影響 RUN Japan 名額。",
    "feeNote": "半馬報名費 8,000 日圓（官方海外報名平台 RUN Japan 列明）；經 RUN Japan 報名另須繳付平台使用費，金額於報名流程中顯示，總額以結帳頁為準。JTB Sports Station 海外名額已於 2026 年 12 月 8 日額滿關閉，海外報名只經 RUN Japan。",
    "entryDeadline": "2026-12-23",
    "entryOpenDate": "2026-11-17",
@@ -22008,7 +22017,7 @@
     "Pay by credit card or PayPal: entry fee JPY 8,000 plus the platform usage fee shown during entry; keep the confirmation email. General Division I entrants must email their result proof by 25 December.",
     "Overseas runners collect their race kit on Saturday 8 May 2027, 10:00–17:00 at Kohshin Rubber Athlete Park Sendai; the race guide is emailed by 25 April. Kits are not posted."
    ],
-   "entryMethodEn": "First come, first served. Overseas residents enter via RUN Japan, the official overseas entry platform (17 November 2026, 09:00 to 23 December 2026, 23:59 JST; the JTB Sports Station overseas quota filled and closed on 8 December); Japan residents enter via RUNNET: the furusato-nozei (outside Sendai) allocation is full, and the General II window runs from 15 to 23 December. General I carries a qualifying standard (see the qualifying note)",
+   "entryMethodEn": "First come, first served. Overseas residents enter via RUN Japan, the official overseas entry platform (17 November 2026, 09:00 to 23 December 2026, 23:59 JST; the JTB Sports Station overseas quota filled and closed on 8 December); Japan residents enter via RUNNET: the furusato-nozei (outside Sendai) allocation is full, and the General II window runs from 15 to 23 December. General I carries a qualifying standard (see the qualifying note) The two are separate overseas entry channels: the RUN Japan quota remains open until 23 December, and the filled JTB quota does not affect RUN Japan places.",
    "eventsNoteEn": "Half marathon (General I / II, wheelchair category)",
    "entryType": "fcfs",
    "openTime": "09:00",
@@ -22085,8 +22094,8 @@
      "closeTz": "日本時間",
      "closeTzEn": "Japan time",
      "closeTimeHkt": "22:59",
-     "noteZh": "海外居住跑手專用，先到先得，額滿即止；經 RUN Japan 報名另加平台使用費，金額於報名流程中顯示。JTB Sports Station 海外名額已於 12 月 8 日額滿關閉。",
-     "noteEn": "For overseas residents: first come first served until full; entries via RUN Japan also incur the platform usage fee, shown during the entry process. The JTB Sports Station overseas quota filled and closed on 8 December."
+     "noteZh": "海外居住跑手專用，先到先得，額滿即止；經 RUN Japan 報名另加平台使用費，金額於報名流程中顯示。JTB Sports Station 海外名額已於 12 月 8 日額滿關閉（與 RUN Japan 為不同渠道，不影響本途徑名額）。",
+     "noteEn": "For overseas residents: first come first served until full; entries via RUN Japan also incur the platform usage fee, shown during the entry process. The JTB Sports Station overseas quota filled and closed on 8 December (a separate channel from RUN Japan; it does not affect places on this route)."
     },
     {
      "type": "fcfs",
@@ -37711,6 +37720,9 @@
    },
    "docsList": [
     "目標成績 3:32:00 以內者：2025 年 1 月 1 日或之後，於認證賽事跑出的 10 公里、15 公里、半馬或全馬成績證明（用作編配起跑區）"
+   ],
+   "docsListEn": [
+    "For a target time of 3:32:00 or faster: proof of a 10 km, 15 km, half marathon or marathon result run at a certified race on or after 1 January 2025 (used for start-wave allocation)"
    ],
    "coreTier": 1,
    "qualifyNoteEn": "Runners must be aged 18 or over on race day."

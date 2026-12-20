@@ -2383,9 +2383,16 @@ function packageSection(r, lang) {
   // opened yet (e.g. Daegu's next window is still to come), the
   // package banner must say so — the package being listed is not the
   // race being enterable today.
-  const notOpen = entryPhaseSrv(r) === 'upcoming'
+  const phasePkg = entryPhaseSrv(r);
+  const notOpen = phasePkg === 'upcoming'
     ? '<span class="badge b-tbc">' + (en ? 'Race entry not yet open' : '賽事尚未開報') + '</span>'
       + (entryWindowSrv(r) ? '<span style="font-size:13px">' + svgEsc(entryWindowTextSrv(r, en)) + '</span>' : '')
+    : phasePkg === 'unannounced'
+    // Bridge Turn 12 (R100 residual): beside a "not yet enterable"
+    // notice, a bare package link left readers guessing whether the
+    // package itself could be bought — the package section now states
+    // the race's own arrangements are unannounced too.
+    ? '<span class="badge b-tbc">' + (en ? 'Race arrangements not yet announced' : '賽事安排：官方未公布') + '</span>'
     : '';
   return '<section class="sec" id="sec-package"><div class="sec-head"><h2>' + (en ? 'Race travel package' : '海外賽事套票') + '</h2><span class="line"></span></div>'
     + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. See Holication for prices.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。價錢以 Holication 為準。') + '</p>'
@@ -2959,9 +2966,13 @@ function raceJsonLd(r, lang) {
     o.eventStatus = 'https://schema.org/EventScheduled';
     if (okDate(r.endDate) && r.endDate !== r.startDate) o.endDate = r.endDate;
   }
-  const venueTxt = en ? (VENUE_EN[r.sourceKey] || r.venue || '') : (r.venue || '');
+  // Bridge Turn 12 (R110/R116/R117 residual): the English subtitle
+  // ignored the record's own venueEn and fell back to the Chinese
+  // venue for every race outside the hard-coded VENUE_EN dictionary.
+  const venueTxt = en ? (r.venueEn || VENUE_EN[r.sourceKey] || r.venue || '') : (r.venue || '');
+  const orgTxt = en ? (r.organiserEn || r.organiser || '') : (r.organiser || '');
   if (venueTxt) o.location = { '@type': 'Place', name: venueTxt };
-  if (r.organiser) o.organizer = { '@type': 'Organization', name: r.organiser };
+  if (r.organiser) o.organizer = { '@type': 'Organization', name: orgTxt || r.organiser };
   o.url = SITE_BASE + '/race/' + encodeURIComponent(r.sourceKey);
   const f = r.fee;
   if (f && f.status === 'published') {
@@ -3003,7 +3014,8 @@ function raceJsonLd(r, lang) {
 function raceLanding(r, lang) {
   const shell = require('./shell');
   const en = lang === 'en';
-  const venueTxt = en ? (VENUE_EN[r.sourceKey] || r.venue || '') : (r.venue || '');
+  const venueTxt = en ? (r.venueEn || VENUE_EN[r.sourceKey] || r.venue || '') : (r.venue || '');
+  const orgTxt = en ? (r.organiserEn || r.organiser || '') : (r.organiser || '');
   let name = en ? (r.nameEn || r.nameZh || '') : (r.nameZh || r.nameEn || '');
   // Same-name editions (e.g. Honolulu 2026 vs 2027) carry their year in
   // the title so the two can never be mistaken for one another.
@@ -3021,7 +3033,7 @@ function raceLanding(r, lang) {
   const fl = (en ? FORM_PAGE_LINKS_EN : FORM_PAGE_LINKS)[r.sourceKey];
   const formCard = fl ? '<a class="rk-linkcard" href="' + fl.href + '"><span class="t">' + svgEsc(fl.title) + '</span><br><span style="color:var(--dim);font-size:13.5px">' + svgEsc(fl.sub) + '</span><br><span class="go">' + svgEsc(fl.go) + '</span></a>' : '';
   const body = '<section class="sec" style="margin-top:26px"><div class="sec-head"><h2>' + svgEsc(name) + '</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">' + (en ? '← All races' : '← 全部賽事') + '</a></div>'
-    + '<p class="sec-sub">' + svgEsc([dateTxt, venueTxt, r.organiser || ''].filter(Boolean).join(' · ')) + '</p>'
+    + '<p class="sec-sub">' + svgEsc([dateTxt, venueTxt, orgTxt].filter(Boolean).join(' · ')) + '</p>'
     + '<div id="race-detail" data-key="' + svgEsc(r.sourceKey) + '"><div class="skel" aria-hidden="true"><div class="sk-bar w40"></div><div class="sk-bar w70"></div><div class="sk-bar w55"></div><div class="sk-bar"></div><div class="sk-bar w70"></div></div></div>' + formCard + '</section>'
     + packageSection(r, lang)
     + postRaceSection(r, lang)
