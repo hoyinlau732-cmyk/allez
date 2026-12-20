@@ -2360,10 +2360,12 @@ function packageSection(r, lang) {
   const en = lang === 'en';
   const provider = tp.provider || 'Holication';
   if (tp.soldOut) {
-    const sbtn = '<a class="btn btn-line" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — ' + provider + ' ↗' : '報名套票 — ' + provider + ' ↗') + '</a>';
+    // Review bridge R56 (2026-12-20): a sold-out package keeps its badge
+    // and explanation but no longer renders a live purchase button —
+    // a buy link beside a sold-out badge contradicts itself.
     return '<section class="sec" id="sec-package"><div class="sec-head"><h2>' + (en ? 'Race travel package' : '海外賽事套票') + '</h2><span class="line"></span></div>'
       + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. This package is sold out.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。這個套票已經售罄。') + '</p>'
-      + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="badge b-closed">' + (en ? 'Package sold out' : '套票已售罄') + '</span>' + sbtn + trainingBtn(en) + '</div>' + partnerNote(en) + '</div></section>';
+      + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="badge b-closed">' + (en ? 'Package sold out' : '套票已售罄') + '</span>' + trainingBtn(en) + '</div>' + partnerNote(en) + '</div></section>';
   }
   const btn = '<a class="btn btn-red" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — ' + provider + ' ↗' : '報名套票 — ' + provider + ' ↗') + '</a>';
   // Review bridge R9 (2026-12-20): when the race's own entry has not
@@ -2527,6 +2529,7 @@ function agentRace(r, phase) {
     region: r.region, sport: r.sport, raceType: r.raceType
   };
   if (r.startDate) o.startDate = r.startDate;
+  if (r.endDate) o.endDate = r.endDate;
   if (r.venue) o.venue = r.venue;
   if (r.entryType) o.entryType = r.entryType;
   o.phase = phase;
@@ -2535,8 +2538,18 @@ function agentRace(r, phase) {
   if (r.deadlineTzEn) o.deadlineTzEn = r.deadlineTzEn;
   if (r.deadlineTimeHkt) o.deadlineTimeHkt = r.deadlineTimeHkt;
   if (r.ballotOpenDate) o.ballotOpenDate = r.ballotOpenDate;
+  if (r.ballotOpenTimeHkt) o.ballotOpenTimeHkt = r.ballotOpenTimeHkt;
   if (r.ballotCloseDate) o.ballotCloseDate = r.ballotCloseDate;
   if (r.ballotCloseTimeHkt) o.ballotCloseTimeHkt = r.ballotCloseTimeHkt;
+  if (r.ballotCloseDateHkt) o.ballotCloseDateHkt = r.ballotCloseDateHkt;
+  if (r.ballotResultDate) o.ballotResultDate = r.ballotResultDate;
+  if (r.entryMethod) o.entryMethod = r.entryMethod;
+  if (r.entryMethodEn) o.entryMethodEn = r.entryMethodEn;
+  if (r.feeNote) o.feeNote = r.feeNote;
+  if (r.feeNoteEn) o.feeNoteEn = r.feeNoteEn;
+  if (Array.isArray(r.entryRoutes) && r.entryRoutes.length) o.entryRoutes = r.entryRoutes;
+  if (r.openRouteNote) o.openRouteNote = r.openRouteNote;
+  if (r.openRouteNoteEn) o.openRouteNoteEn = r.openRouteNoteEn;
   if (r.fee && r.fee.status) {
     o.fee = { status: r.fee.status };
     if (Array.isArray(r.fee.items) && r.fee.items.length) {
@@ -2964,6 +2977,12 @@ function raceJsonLd(r, lang) {
       });
     } else if (f.headline && typeof f.headline.amount === 'number' && f.headline.currency) {
       const offer = { '@type': 'Offer', price: f.headline.amount, priceCurrency: f.headline.currency, url: o.url };
+      // Review bridge R59 follow-up (2026-12-20): the headline fallback
+      // offer gets a name too (the race's published fee note, or a plain
+      // "Entry fee"), so no nameless offer can render downstream as a
+      // bare "Tickets: <amount>".
+      const hnm = (en ? (r.feeNoteEn || r.feeNote) : (r.feeNote || r.feeNoteEn)) || (en ? 'Entry fee' : '報名費');
+      if (hnm) offer.name = hnm;
       if (avail) offer.availability = avail;
       o.offers = offer;
     }
