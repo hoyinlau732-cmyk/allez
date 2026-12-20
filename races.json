@@ -10045,7 +10045,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-20",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -17472,10 +17472,10 @@
    "startTimeEn": "08:30 (Japan time)",
    "coreTier": 1,
    "docsList": [
-    "預計完賽時間 3 小時 30 分以內（不含 3:30:00）的跑手，須提交 2023 年 10 月 1 日或之後認證賽事的成績證明，並於 2026 年 11 月 6 日或之前上載；半精英組別（2 小時 40 分以內）同樣須提交成績證明"
+    "預計完賽時間 3 小時 30 分以內（包括 3:30:00）的跑手，須提交 2023 年 10 月 1 日或之後舉行的全馬認證賽事成績證明（槍聲時間），並於 2026 年 11 月 6 日或之前上載；半精英組別（須達 2:40:00 標準）同樣須提交成績證明"
    ],
    "docsListEn": [
-    "Runners declaring a predicted finish time faster than 3:30:00 must submit a record certificate from a certified race held on or after 1 October 2023, uploaded by 6 November 2026; the semi-elite category (under 2:40:00) likewise requires a record certificate."
+    "Runners declaring a predicted finish time of 3:30:00 or faster (3:30:00 inclusive) must submit a record certificate (gross time) from a certified full marathon held on or after 1 October 2023, uploaded by 6 November 2026; the semi-elite category (meeting the 2:40:00 standard) likewise requires a record certificate."
    ]
   },
   {
@@ -29297,7 +29297,7 @@
    "entryType": "qualifying",
    "qualifyNote": "2027 Precision Fuel & Hydration IRONMAN 70.3 世界錦標賽：名額只經資格賽分配。資格週期於 2026 年 7 月 5 日展開（首批資格賽：IRONMAN 70.3 Jönköping 歐洲錦標賽、Les Sables d'Olonne、Muskoka）；官方資格賽名單列出每場男／女名額數目（多為每性別 25–35 個）。須於資格賽年齡組別名列前茅，並親身出席賽後名額分配儀式接受名額，缺席視作放棄，名額按 roll-down 順延",
    "qualifyNoteEn": "2027 Precision Fuel & Hydration IRONMAN 70.3 World Championship: slots are allocated only through qualifying races. The qualifying cycle began on 5 July 2026 (first qualifiers: IRONMAN 70.3 Jönköping European Championship, Les Sables d'Olonne and Muskoka); the official qualifying-events list shows the male/female slot allocation per race (mostly 25–35 per gender). Athletes must finish among the fastest in their age group and accept their slot in person at the post-race roll-down ceremony; unclaimed slots roll down",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -29574,7 +29574,7 @@
    "entryMethodEn": "First come, first served via ironman.com; 2027 entry is sold out (the official race page shows 'Registration Sold Out', with a Notify Me sign-up on the page)",
    "entryType": "fcfs",
    "eventsNoteEn": "IRONMAN 70.3: 1.9 km swim / 90 km bike / 21.1 km run (individual and relay teams)",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -29629,7 +29629,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com; 2027 entry is sold out (the official race page shows 'Registration Sold Out', with a Notify Me sign-up on the page)",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -29708,7 +29708,7 @@
    "entryMethodEn": "First come, first served via malaysia.utmb.world until full; holders of a valid UTMB Index had priority entry from 3 November 2026 (limited allocation, first come, first served), general entries opened 5 November 2026 (dates/times GMT+8); no pre-requisite or qualification is required for any distance",
    "entryType": "fcfs",
    "eventsNoteEn": "MYULTRA100 (100K), MYULTRA50 (50K), MYULTRA25 (25K) and MYULTRA13 (13K), all starting in Taiping on Saturday 4 September 2027: 100K and 50K at 05:00, 25K at 07:00, 13K at 08:00 (Malaysia time, GMT+8); plus MYULTRAKIDS on 3 September. The 2027 edition is the 10-year X-Edition on the Taiping trails",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -29847,7 +29847,7 @@
    ],
    "entryMethodEn": "First come, first served via utmb.world (MyUTMB account); overseas runners may enter; online registration closes on 30 August 2027 at 23:59 Turkish Time, or earlier if sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "deadlineTime": "23:59",
    "deadlineTz": "土耳其時間",
    "deadlineTzEn": "Turkey time",
@@ -29874,7 +29874,66 @@
      "startTimeNoteEn": null
     }
    ],
-   "deadlineTimeHkt": "04:59"
+   "deadlineTimeHkt": "04:59",
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "100K（€155–190）",
+      "amount": 155,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "100K (€155–190 tier range)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "50K（€115–145）",
+      "amount": 115,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "50K (€115–145 tier range)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "20K（€65–105）",
+      "amount": 65,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "20K (€65–105 tier range)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "Ayder 4K（€25–35）",
+      "amount": 25,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Ayder 4K (€25–35 tier range)"
+     }
+    ],
+    "surcharges": [
+     {
+      "kind": "admin-fee-percent",
+      "percent": 8,
+      "included": false,
+      "labelZh": "服務費",
+      "labelEn": "service fee"
+     }
+    ],
+    "headline": {
+     "amount": 155,
+     "currency": "EUR",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "challenge-almere-2027",
@@ -30027,7 +30086,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -30254,7 +30313,7 @@
    ],
    "entryType": "fcfs",
    "startTime": "06:30",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -30359,7 +30418,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "General registration is sold out; special entries remain available via the race page on ironman.com",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -30495,7 +30554,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -30549,7 +30608,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -30604,7 +30663,7 @@
    ],
    "entryMethodEn": "First come, first served, online at julianalps.utmb.world; a UTMB account is required. Runners with a valid UTMB Index could enter first; registration for all runners opened on 10 December at 10:00 CET. On-the-day entry only for distances not sold out.",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-18"
+   "lastVerified": "2026-12-20"
   },
   {
    "sourceKey": "snowbasin-2027",
@@ -30653,7 +30712,7 @@
    ],
    "entryMethodEn": "First come, first served, online at snowbasin.utmb.world. Online registration closes Sunday 12 September 2027 at 11:59 pm PT or when sold out; after that, onsite entry at the BASECAMP expo only for distances not sold out. No race-day registration.",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "stages": [
     {
      "kind": "entry-close",
@@ -30838,7 +30897,7 @@
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
    "startTime": "09:00",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "published",
     "items": [
@@ -30932,7 +30991,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com; general registration for 2027 is sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -30991,7 +31050,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com; the official race page shows 'Registration Sold Out' for 2027",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -31046,7 +31105,7 @@
    ],
    "entryMethodEn": "First come, first served via the registration platform linked from the organiser's site; pricing is dynamic and shown at checkout",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-18"
+   "lastVerified": "2026-12-20"
   },
   {
    "sourceKey": "grindstone-2027",
@@ -31095,7 +31154,7 @@
    ],
    "entryMethodEn": "First come, first served, online via grindstone.utmb.world (My UTMB account); no race-day registration; online registration closes Sunday, September 19, 2027 at 11:59 pm PST or until sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "fee": {
     "status": "published",
     "items": [
@@ -31595,7 +31654,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-18",
+   "lastVerified": "2026-12-20",
    "nameKo": "바르샤바 마라톤",
    "organiserKo": "Fundacja Maraton Warszawski",
    "venueKo": "출발·결승점은 미정 (2026년: 문화과학궁전 옆 Świętokrzyska 거리)",
