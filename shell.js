@@ -3320,7 +3320,11 @@ function eligHtml(r) {
     items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + right + '</span></div>');
   }
   if (!q && !flat && r.qualifyNote) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + esc((KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : ((EN && r.qualifyNoteEn) ? r.qualifyNoteEn : r.qualifyNote))) + '</span></div>');
-  if (docs && docs.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Documents' : '所需文件') + '</span><span>' + docs.map(function (d) { return esc(d); }).join('<br>') + '</span></div>');
+  // Design build (item 5): the documents list itself lives once, in
+  // the rs-docs section — this block used to re-print it as a
+  // 所需文件 item, so a documented race showed its documents twice.
+  // The block keeps a pointer instead of a second copy.
+  if (docs && docs.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Documents' : '所需文件') + '</span><span>' + (EN ? 'See the documents list on this page' : '見本頁文件清單') + '</span></div>');
   var dlParts = [];
   if (r.ballotOpenDate) dlParts.push((EN ? 'Ballot ' : '抽籤 ') + fmtMDW(r.ballotOpenDate) + ballotOpenTimeTxt(r) + (r.ballotCloseDate ? ' – ' + fmtMDW(r.ballotCloseDate) + ballotCloseTimeTxt(r) : ''));
   if (r.entryDeadline) dlParts.push((EN ? 'Deadline ' : '截止 ') + fmtMDW(r.entryDeadline) + dlTimeTxt(r));
