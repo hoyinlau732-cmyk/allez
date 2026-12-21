@@ -2550,7 +2550,7 @@
       "eventsNoteEn": "10 Jan: marathon / half marathon; 9 Jan: Fun Run (5K) and Pet Run Carnival",
       "entryType": "fcfs",
       "tbcKind": null,
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "fee": {
         "status": "published",
         "items": [
@@ -2728,7 +2728,7 @@
         "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
@@ -2866,7 +2866,7 @@
       "tbcKind": null,
       "entryType": "ballot",
       "qualifyNote": "一般資格：須於 2007 年 1 月 1 日前出生（比賽日年滿 20 歲），並符合中國田徑協會馬拉松參賽經驗要求；65 歲或以上跑手須提交本人及家屬簽署的聲明。成績直通：賽事設10,000個成績直通名額，按年齡組別設直通成績線，例如20至29歲男子2小時50分08秒、女子3小時15分13秒，達標者仍須於預報名期內報名並按排名錄取。",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "keyRace": true,
       "feeNoteEn": "Mainland China / Hong Kong, Macao and Taiwan runners CNY 200; foreign runners US$80",
       "guideStepsEn": [
@@ -3116,7 +3116,7 @@
       "certUrl": null,
       "tbcKind": null,
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "keyRace": true,
       "feeNoteEn": "International runners: Marathon US$75; Half marathon US$55; 10K US$35; 5K US$25 (VAT not included)",
       "guideStepsEn": [
@@ -3389,7 +3389,7 @@
         "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "fee": {
         "status": "published",
         "items": [
@@ -3531,7 +3531,7 @@
       "eventsNoteEn": "Marathon, half marathon, 12K, 3K fun run (26,500 runners in total)",
       "entryType": "fcfs",
       "tbcKind": null,
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -3737,7 +3737,7 @@
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "tbcKind": "unannounced",
       "preracePack": {
         "edition": "2027",
@@ -3853,7 +3853,7 @@
       "organiser": "Ooredoo",
       "eventsNote": "42K、42K 接力（每隊 3–4 人）、半馬、10K、5K、家庭跑",
       "entryMethod": "先到先得，經官方 register 平台報名；按官方 FAQ，報名於名額售罄或比賽前一星期截止（以較早者為準），2027 年屆別各組別已於 2026 年 12 月初售罄；報名費不設退款；同一訂單報名 4 人或以上可享 25% 折扣",
-      "feeNote": "42K QAR 295（早鳥 245）；42K 接力 QAR 850／隊（早鳥 650／隊，每隊 3–4 人）；半馬 QAR 270；10K QAR 220；5K QAR 180",
+      "feeNote": "42K QAR 295（早鳥 245）；42K 接力 QAR 850／隊（早鳥 650／隊，每隊 3–4 人）；半馬 QAR 270；10K QAR 220；5K QAR 180；家庭跑 QAR 150（1 成人＋1 小童）／QAR 200（1 成人＋2 小童）",
       "entryDeadline": null,
       "entryOpenDate": "2026-06-29",
       "ballotOpenDate": null,
@@ -3876,7 +3876,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "42K QAR 295 (early bird 245); 42K Relay QAR 850 per team (early bird 650 per team; teams of 3–4 runners); Half marathon QAR 270; 10K QAR 220; 5K QAR 180",
+      "feeNoteEn": "42K QAR 295 (early bird 245); 42K Relay QAR 850 per team (early bird 650 per team; teams of 3–4 runners); Half marathon QAR 270; 10K QAR 220; 5K QAR 180; Family Run QAR 150 (1 adult + 1 child) / QAR 200 (1 adult + 2 children)",
       "guideStepsEn": [
         "All categories for the 2027 edition sold out in early December 2026; entries are not currently available.",
         "Per the official FAQ, entry closes when places sell out or one week before race day, whichever is earlier; entry fees are non-refundable.",
@@ -3953,7 +3953,7 @@
         "sourcesLineEn": "Source: official FAQ of the Doha Marathon by Ooredoo, checked 16 December 2026."
       },
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "fee": {
         "status": "published",
         "items": [
@@ -4001,6 +4001,24 @@
             "unit": null,
             "fxSrv": true,
             "labelEn": "5K"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "家庭跑（1 成人＋1 小童）",
+            "amount": 150,
+            "currency": "QAR",
+            "unit": null,
+            "fxSrv": true,
+            "labelEn": "Family Run (1 adult + 1 child)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "家庭跑（1 成人＋2 小童）",
+            "amount": 200,
+            "currency": "QAR",
+            "unit": null,
+            "fxSrv": true,
+            "labelEn": "Family Run (1 adult + 2 children)"
           }
         ],
         "surcharges": [],
@@ -4042,8 +4060,8 @@
         "At registration you must upload an image of the first page of your passport, or the front and back of your Qatar ID (QID)"
       ],
       "coreTier": 1,
-      "qualifyNote": "參賽年齡：半馬 16 歲或以上；10K 14 歲或以上；5K 10 歲或以上（全馬最低年齡官方資料有出入，待確認）。",
-      "qualifyNoteEn": "Minimum ages: half marathon 16 or over; 10K 14 or over; 5K 10 or over. (The organiser's own pages conflict on the marathon minimum age; to be confirmed.)"
+      "qualifyNote": "參賽年齡：全馬 18 歲或以上；半馬 16 歲或以上；10K 14 歲或以上；5K 10 歲或以上。",
+      "qualifyNoteEn": "Minimum ages: marathon 18 or over; half marathon 16 or over; 10K 14 or over; 5K 10 or over."
     },
     {
       "sourceKey": "hyrox-noida-2027",
@@ -4590,7 +4608,7 @@
         "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "startTime": "05:45（精英組）・06:30（大眾組）",
       "startTimeEn": "05:45 (elites) · 06:30 (masses)",
       "nameJa": "ドバイマラソン",
@@ -4764,7 +4782,7 @@
         "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -4874,7 +4892,7 @@
         "Collect your bib at the official expo before race day; bibs are not posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -4956,11 +4974,11 @@
         {
           "kind": "entry-open",
           "date": "2026-06-23",
-          "time": null,
-          "tzLabelZh": null,
-          "tzLabelEn": null,
-          "ianaZone": null,
-          "timeHkt": null
+          "time": "15:00",
+          "tzLabelZh": "越南時間",
+          "tzLabelEn": "Vietnam time (ICT)",
+          "ianaZone": "Asia/Ho_Chi_Minh",
+          "timeHkt": "16:00"
         },
         {
           "kind": "race",
@@ -5167,7 +5185,7 @@
       },
       "entryType": "mixed",
       "qualifyNote": "全馬報名須持成績證書確認：於 2025 年 7 月 17 日或之後的實體賽事取得 — 全馬 7:00 以內（男女相同）、25K 男子 3:18／女子 3:35 以內、半馬男子 2:45／女子 3:00 以內。名額按年齡組別先到先得。成績賽事必須為經 AIMS／世界田聯認可量度員認證的賽道、採用 RFID 計時並以淨時間（晶片時間）計算；虛擬賽、越野賽及未認證賽事不獲接納。年齡下限：全馬及半馬 18 歲（2009 年 1 月 16 日或之前出生）、公開 10K 15 歲。",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "deadlineTime": "23:59",
       "deadlineTz": "印度時間",
       "deadlineTzEn": "India time",
@@ -5263,6 +5281,38 @@
           "status": "open",
           "noteZh": "籌得 ₹200,000 或以上（至少 5 位捐款人）可獲 Change Runner 名額；另設 Early Bird／Top Fundraiser 名額（₹10,000 或以上、至少 5 位捐款人）。慈善名額截止日期官方說法不一，待確認；全馬慈善名額仍須符合全馬達標成績要求。",
           "noteEn": "Raise INR 200,000 or more (from at least 5 donors) for a Change Runner place; Early Bird / Top Fundraiser places from INR 10,000 (at least 5 donors). The charity closing date is stated inconsistently by the organiser and is to be confirmed; marathon charity places still require the marathon qualifying standard."
+        }
+      ],
+      "stages": [
+        {
+          "kind": "entry-open",
+          "date": "2026-07-31",
+          "time": "07:00",
+          "tzLabelZh": "印度時間",
+          "tzLabelEn": "India time (IST)",
+          "ianaZone": "Asia/Kolkata",
+          "timeHkt": "09:30"
+        },
+        {
+          "kind": "entry-close",
+          "date": "2026-11-05",
+          "time": "23:59",
+          "tzLabelZh": "印度時間",
+          "tzLabelEn": "India time (IST)",
+          "ianaZone": "Asia/Kolkata",
+          "timeHkt": "02:29"
+        },
+        {
+          "kind": "race",
+          "date": "2027-01-17",
+          "time": null,
+          "tzLabelZh": null,
+          "tzLabelEn": null,
+          "ianaZone": null,
+          "timeHkt": null,
+          "endDate": null,
+          "startTimeNoteZh": null,
+          "startTimeNoteEn": null
         }
       ]
     },
@@ -5628,7 +5678,7 @@
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
@@ -6542,7 +6592,7 @@
         "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
       ],
       "entryType": "mixed",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -6728,7 +6778,7 @@
         "Check the Athlete Guide before the race"
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "tbcKind": "unannounced",
       "nameJa": "IRONMAN 70.3 ネルソン・マンデラ・ベイ アフリカ選手権",
       "organiserJa": "IRONMANグループ／ISUZU",
@@ -6997,7 +7047,7 @@
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "tbcKind": "unannounced",
       "startTime": null,
       "startTimeEn": null,
@@ -7489,7 +7539,7 @@
       ],
       "entryType": "mixed",
       "qualifyNote": "TMiler 組別設資格要求，資格核查於 2027 年 1 月 3 日截止，詳情以官方 TMiler 賽事頁公布為準；其餘組別不設資格要求。UTMB Index 持有人可於 2026 年 4 月 14 日起優先報名，一般報名 4 月 16 日開始。最低年齡（以比賽日計）：TMiler、T102、T50 為 18 歲。官方未有公布一般報名截止日期，名額售罄即止。",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
@@ -8831,7 +8881,7 @@
       "certUrl": null,
       "tbcKind": null,
       "entryType": "mixed",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "keyRace": true,
       "feeNoteEn": "Japan domestic: Kyoto City ¥18,500 / other domestic ¥19,500; overseas ¥35,000",
       "guideStepsEn": [
@@ -9235,7 +9285,7 @@
         "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -9436,7 +9486,7 @@
       ],
       "entryType": "mixed",
       "tbcKind": null,
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "entryRoutes": [
         {
           "type": "fcfs",
@@ -31775,7 +31825,7 @@
       ],
       "entryMethodEn": "First come, first served, online via ironman.com; overseas athletes may enter. French races require an FFTri licence or a Licence Expérience day licence — see the official announcement",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "fee": {
         "status": "unannounced",
         "items": [],
