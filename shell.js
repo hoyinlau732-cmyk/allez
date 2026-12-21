@@ -1880,7 +1880,7 @@ function card(r) {
     var wdleft = daysTo(entryOpenDateOf(r));
     dlHtml = '<span class="urgent">' + esc(entryWindowText(r)) + (entryPhase(r) === 'upcoming' && wdleft !== null && wdleft > 0 ? '（還有 ' + wdleft + ' 日）' : '') + '</span>';
   } else if (r.entryDeadline) {
-    var dleft = daysTo(r.entryDeadline);
+    var dleft = cdDaysMs(closingInstantMs(r), r.entryDeadline);
     // Bridge Turn 12 (R70 residual): for a partial race whose headline
     // deadline has passed, the 截止 field points at the latest closing
     // still open (the routes a runner can still enter), not the past
