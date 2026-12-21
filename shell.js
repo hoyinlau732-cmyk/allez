@@ -1351,7 +1351,15 @@ function entryPhase(r) {
   // A future opening date beats a stored "open": entries that start
   // tomorrow are not open today, whatever the stored status says.
   var od0 = entryOpenDateOf(r);
-  if (od0 && daysToDate(od0) !== null && daysToDate(od0) > 0) return 'upcoming';
+  if (od0 && daysToDate(od0) !== null && daysToDate(od0) > 0) {
+    // Bridge Turn 13 (R118): a stored route that is open NOW (UTMB
+    // PTL team applications, open while the main ballot is still
+    // weeks away) makes the race partially enterable today — the
+    // future headline opening must not stamp the whole race 尚未開報
+    // on the deadlines board, the home strip and the calendar.
+    if (hasOpenRouteNow(r)) return 'partial';
+    return 'upcoming';
+  }
   // Wave A: segmented openings flip at the first segment's instant
   // (mirror of entryPhaseSrv in server.js).
   var segMs = firstSegmentInstantMs(r);
@@ -1361,6 +1369,13 @@ function entryPhase(r) {
   }
   var openMs = openingInstantMs(r);
   if (openMs !== null && od0 && daysToDate(od0) === 0 && Date.now() < openMs) return 'upcoming';
+  // Bridge Turn 14 (R123): a mixed race whose headline deadline IS
+  // its ballot close, with the ballot window open today, is in its
+  // ballot right now — the badge and the countdown must say 抽籤中
+  // and count to the ballot close with its verified time, not 接受報名
+  // beside a bare date (Gold Coast: ballot closes 8 Jan 23:59 AEST =
+  // 21:59 Hong Kong time).
+  if (r.entryStatus === 'open' && openSupported && r.ballotOpenDate && r.ballotCloseDate && r.entryDeadline && r.entryDeadline === r.ballotCloseDate && daysToDate(r.ballotOpenDate) !== null && daysToDate(r.ballotOpenDate) <= 0 && daysToDate(r.ballotCloseDate) !== null && daysToDate(r.ballotCloseDate) >= 0) return 'ballot-open';
   if (r.entryStatus === 'open' && openSupported) return (r.entryType === 'ballot') ? 'ballot-open' : 'open';
   // Partial entry (wave 11): the headline distances are full/closed
   // but some distances still take general entries (Vienna 10K/5K).
@@ -1444,6 +1459,12 @@ function openRouteHtml(r) {
    entry-routes section below it. entryStatus itself is unchanged. */
 function hasOpenAltRoute(r) {
   return Array.isArray(r.entryRoutes) && r.entryRoutes.some(function (rt) { return rt && rt.status === 'open'; });
+}
+/* Bridge Turn 13 (R118): a route counts as open NOW only when its
+   own stored window says so today (routeStatusOf is time-aware) —
+   a future or closed route must not flip the headline phase. */
+function hasOpenRouteNow(r) {
+  return Array.isArray(r.entryRoutes) && r.entryRoutes.some(function (rt) { return rt && routeStatusOf(rt) === 'open'; });
 }
 function statusBadge(r) {
   if (raceFinished(r)) return '<span class="badge b-closed">' + (EN ? 'Finished' : '已完賽') + '</span>';
@@ -1530,7 +1551,11 @@ function timeSuffix(time, tz, tzEn, hkt, dateStr) {
     var instD = stageInstantMs(dateStr, time, tz, tzEn, null);
     if (instD !== null) { var derived = hkTimeOfMs(instD); if (derived) hkt = derived; }
   }
+  // Bridge Turn 13 (R120): a stored Hong Kong conversion can carry a
+  // Chinese next-day suffix (00:59（翌日）) — on the English page it
+  // renders in English, never as leaked Chinese.
   var hkTxt = hkt ? esc(hkt) : '';
+  if (EN) hkTxt = hkTxt.replace(/（翌日）/g, ' (next day)').replace(/\(翌日\)/g, ' (next day)');
   // Wave C (critique fix, 2026-12-19): the date printed beside a time
   // is the LOCAL date, but the Hong Kong conversion can land on a
   // different date (Vancouver's ballot closes 2027-01-10 23:59 Pacific
@@ -5823,7 +5848,7 @@ function cdAction(r) {
   var p = entryPhase(r);
   if (p === 'upcoming') { var od = entryOpenDateOf(r); return od ? { date: od, kind: 'open' } : null; }
   if (p === 'ballot-open') { var bd = r.ballotCloseDate || r.entryDeadline; return bd ? { date: bd, kind: 'ballot' } : null; }
-  if (p === 'open' || p === 'partial') { var dd = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null); return dd ? { date: dd, kind: 'deadline' } : null; }
+  if (p === 'open' || p === 'partial') { var dd = r.entryDeadline || r.ballotCloseDate; if (!dd) return null; return { date: dd, kind: (!r.entryDeadline && dd === r.ballotCloseDate) ? 'ballot' : 'deadline' }; }
   return null;
 }
 function cdMarker(r, a) { return a.kind === 'open' ? r.sourceKey + ':open' : (a.kind === 'ballot' ? r.sourceKey + ':lc' : r.sourceKey); }
@@ -5978,7 +6003,20 @@ function cdRowRoute(r, ra) {
   var key = esc(r.sourceKey);
   var rname = EN ? (ra.route.nameEn || ra.route.nameZh || '') : (ra.route.nameZh || ra.route.nameEn || '');
   var timeTxt = '';
-  if (ra.route.closeTime) timeTxt = ' ' + ra.route.closeTime + (ra.route.closeTz ? ' (' + (EN ? (ra.route.closeTzEn || ra.route.closeTz) : ra.route.closeTz) + (ra.route.closeTimeHkt ? (EN ? '; Hong Kong ' : '；香港 ') + ra.route.closeTimeHkt : '') + ')' : '');
+  if (ra.route.closeTime) {
+    // Bridge Turn 13 (R118): when the Hong Kong conversion lands on a
+    // different date than the local closing date (PTL closes 22 Dec
+    // 23:59 CET = 23 Dec 06:59 in Hong Kong), name the Hong Kong date
+    // too — a bare "Hong Kong 06:59" reads as the morning of the
+    // local date, a day early.
+    var hkPart = ra.route.closeTimeHkt || '';
+    if (hkPart) {
+      var cms2 = stageInstantMs(ra.route.closeDate, ra.route.closeTime, ra.route.closeTz, ra.route.closeTzEn, ra.route.closeTimeHkt);
+      var hd2 = cms2 !== null ? hkDateOfMs(cms2) : null;
+      if (hd2 && hd2 !== String(ra.route.closeDate).slice(0, 10)) hkPart = fmtMDW(hd2) + ' ' + hkPart;
+    }
+    timeTxt = ' ' + ra.route.closeTime + (ra.route.closeTz ? ' (' + (EN ? (ra.route.closeTzEn || ra.route.closeTz) : ra.route.closeTz) + (hkPart ? (EN ? '; Hong Kong ' : '；香港 ') + hkPart : '') + ')' : '');
+  }
   return '<div class="cd-wrap"><div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + esc(rname) + (EN ? ' closes ' : '截止 ') + fmtMDW(ra.date) + esc(timeTxt) + ' · ' + (EN ? 'Race day ' : '比賽日 ') + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div><div style="margin-top:4px">' + statusBadge(r) + '</div></div>'
     + (d === 0

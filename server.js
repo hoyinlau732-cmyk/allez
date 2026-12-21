@@ -439,6 +439,26 @@ function entryOpenDateSrv(r) {
   if (eoS && eoS.date) return eoS.date;
   return r.entryOpenDate || null;
 }
+/* Bridge Turn 13 (R118): server twin of shell.js routeStatusOf for
+   the one question the phase machine needs — is any stored route
+   open right now (its own window, time-aware where a time is stored)? */
+function hasOpenRouteSrv(r) {
+  if (!Array.isArray(r.entryRoutes)) return false;
+  const today = hkToday();
+  return r.entryRoutes.some(rt => {
+    if (!rt || rt.soldOut || rt.status === 'sold_out' || rt.status === 'soldout') return false;
+    if (rt.closeDate) {
+      const cms = stageInstantMs(rt.closeDate, rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt);
+      if (cms !== null ? Date.now() > cms : rt.closeDate < today) return false;
+    }
+    if (rt.openDate) {
+      const oms = stageInstantMs(rt.openDate, rt.openTime, rt.openTz, rt.openTzEn, rt.openTimeHkt);
+      if (oms !== null ? Date.now() < oms : rt.openDate > today) return false;
+    }
+    if (rt.status === 'closed' || rt.status === 'pending') return false;
+    return rt.status === 'open' || !!rt.openDate || !!rt.closeDate;
+  });
+}
 function entryPhaseSrv(r) {
   const w = entryWindowSrv(r);
   if (w) {
@@ -469,7 +489,15 @@ function entryPhaseSrv(r) {
   if (closeMs !== null) { if (Date.now() > closeMs) return 'closed'; }
   else if (effDl && effDl < hkToday()) return 'closed';
   const od = entryOpenDateSrv(r);
-  if (od && od > hkToday()) return 'upcoming';
+  if (od && od > hkToday()) {
+    // Bridge Turn 13 (R118, mirror of shell.js entryPhase): a stored
+    // route that is open NOW (UTMB PTL team applications, open while
+    // the main ballot is still weeks away) makes the race partially
+    // enterable today — the future headline opening must not stamp
+    // the whole race as not yet open.
+    if (hasOpenRouteSrv(r)) return 'partial';
+    return 'upcoming';
+  }
   // Wave A: segmented openings flip at the first segment's instant,
   // not the headline entry-open stage — one story across API, cards
   // and detail page (see firstSegmentInstantMs).
@@ -481,6 +509,9 @@ function entryPhaseSrv(r) {
   const openMs = openingInstantMs(r);
   if (openMs !== null && od && od === hkToday() && Date.now() < openMs) return 'upcoming';
   const openSupported = !!(r.entryDeadline || r.ballotCloseDate || r.ballotOpenDate || r.lastVerified || r.verifiedAt);
+  // Bridge Turn 14 (R123, mirror of shell.js): headline deadline ==
+  // ballot close with the ballot window open today => ballot-open.
+  if (r.entryStatus === 'open' && openSupported && r.ballotOpenDate && r.ballotCloseDate && r.entryDeadline && r.entryDeadline === r.ballotCloseDate && r.ballotOpenDate <= hkToday() && r.ballotCloseDate >= hkToday()) return 'ballot-open';
   if (r.entryStatus === 'open' && openSupported) return r.entryType === 'ballot' ? 'ballot-open' : 'open';
   // Partial entry (wave 11, mirror of shell.js): headline distances
   // full/closed, some distances still take general entries.
