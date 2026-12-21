@@ -4384,7 +4384,7 @@ function renderStrip() {
   try { var sx = JSON.parse(localStorage.getItem('allez-strip-x') || 'null'); if (sx && sx.sig === stripSig && (Date.now() - (sx.ts || 0)) < 7 * 864e5) { box.innerHTML = ''; box.style.display = 'none'; return; } } catch (e) {}
   box.style.display = '';
   var h = '<div class="mystrip-in"><span class="ms-t">' + (EN ? 'Your latest' : '我的近況') + '</span>';
-  if (next) { var dd = daysToDate(next.startDate); h += '<a class="ms-item" href="/race/' + esc(next.sourceKey) + '">' + esc(dispName(next)) + ' · ' + (dd === 0 ? (EN ? 'today' : '今日') : (EN ? 'in ' + dd + (dd === 1 ? ' day' : ' days') : '還有 ' + dd + ' 日')) + '</a>'; }
+  if (next) { var dd = daysToDate(next.startDate); h += '<a class="ms-item" href="/race/' + esc(next.sourceKey) + '">' + esc(dispName(next)) + ' · ' + (dd === 0 ? (EN ? 'race day today' : '今日比賽') : (EN ? 'race day in ' + dd + (dd === 1 ? ' day' : ' days') : '還有 ' + dd + ' 日比賽')) + '</a>'; }
   if (nd) h += '<a class="ms-item" href="/race/' + esc(nd.r.sourceKey) + '">' + esc(nd.label) + '：' + esc(dispName(nd.r)) + ' · ' + fmtMDW(nd.date) + '</a>';
   h += '<a class="ms-item ms-go" href="/my">' + (EN ? 'My list →' : '我的清單 →') + '</a><button type="button" class="ms-x" id="mystrip-x" aria-label="' + (EN ? 'Dismiss' : '關閉') + '">✕</button></div>';
   box.innerHTML = h;
