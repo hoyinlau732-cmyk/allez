@@ -15411,7 +15411,9 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "報名不設 UTMB Index 或履歷要求；168K／110K／69K／42K 須年滿 18 歲，21K 須年滿 16 歲。報名至 2027 年 1 月 31 日止，官方未有公布確實截止時間。",
-   "qualifyNoteEn": "No UTMB Index or resume requirements to sign up. Entrants must be at least 18 years old for the 168K, 110K, 69K and 42K, and at least 16 for the 21K. Entries close on 31 January 2027 at the latest; the organiser has not published an exact closing time."
+   "qualifyNoteEn": "No UTMB Index or resume requirements to sign up. Entrants must be at least 18 years old for the 168K, 110K, 69K and 42K, and at least 16 for the 21K. Entries close on 31 January 2027 at the latest; the organiser has not published an exact closing time.",
+   "venueEn": "Race centre in Umag; each distance starts separately in Labin / Buzet / Motovun / Grožnjan",
+   "entryMethodEn": "First come, first served, via istria.utmb.world; until full or 31 January 2027 (the organiser has not published an exact closing time)"
   },
   {
    "sourceKey": "hyrox-houston-2027",
@@ -38158,8 +38160,10 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-20",
-   "venueEn": "Gifu Memorial Center, Gifu City — start: the Memorial Center marathon gate; finish: Himalaya Stadium Gifu"
+   "lastVerified": "2026-12-21",
+   "venueEn": "Gifu Memorial Center, Gifu City — start: the Memorial Center marathon gate; finish: Himalaya Stadium Gifu",
+   "feeNoteEn": "Half marathon ¥11,000 (same price for early-bird and general entries, plus a platform handling fee); 3km ¥3,500 (junior high school students ¥2,000); first-period entrants may choose advance bib mailing for ¥1,500",
+   "entryMethodEn": "First come, first served, until full; the general-category half marathon filled and closed on 4 December 2026; the overseas category (people living outside Japan and foreign residents of Japan) enters via the official designated platform JTBSports Station until 28 February 2027; the 3km category also remains open"
   },
   {
    "sourceKey": "huangyaguan-great-wall-marathon-2027",

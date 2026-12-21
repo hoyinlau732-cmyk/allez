@@ -5869,7 +5869,7 @@ function cdRow(r) {
   var a = cdAction(r);
   if (!a) return '';
   var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
-  var d = daysTo(a.date);
+  var d = cdDays(r, a);
   var key = esc(r.sourceKey);
   var lbl = a.kind === 'open' ? (EN ? (r.entryType === 'ballot' ? 'Ballot opens' : 'Entries open') : (r.entryType === 'ballot' ? '抽籤開報' : '報名開報')) : (a.kind === 'ballot' ? (EN ? 'Ballot closes' : '抽籤截止') : dlLabel(r));
   var unit = a.kind === 'open' ? (EN ? 'opens' : '開報') : (EN ? 'deadline' : '截止');
@@ -5984,6 +5984,15 @@ function cdInstantMs(r, a) {
   var t = Date.parse(String(a.date).slice(0, 10) + 'T23:59:59+08:00');
   return isNaN(t) ? 0 : t;
 }
+/* Bridge Turn 20 (R135): the countdown day-count follows the Hong Kong
+   date of the true instant, the same basis Lau's R125 decision put the
+   calendar on. A closing stored as 22 Dec 23:59 CET is 23 Dec 06:59 in
+   Hong Kong, so from 21 Dec it is 2 days away, not 1 — counting from
+   the local date string contradicted the calendar grid. Date-only
+   closings fall back to the end of that Hong Kong date inside
+   cdInstantMs, so their count is unchanged. */
+function cdDaysMs(ms, dateStr) { if (ms === null || ms === undefined) return daysTo(dateStr); var hd = hkDateOfMs(ms); return hd ? daysTo(hd) : daysTo(dateStr); }
+function cdDays(r, a) { return cdDaysMs(cdInstantMs(r, a), a.date); }
 
 /* Bridge Turn 12 (R89 PTL): route-level closings. cdAction answers
    ONE next action per race, so an open route closing weeks before the
@@ -6001,18 +6010,18 @@ function cdRouteActions(r) {
     var rt = r.entryRoutes[i];
     if (!rt || !rt.closeDate) continue;
     if (routeStatusOf(rt) !== 'open') continue;
-    var dleft = daysTo(rt.closeDate);
-    if (dleft === null || dleft < 0) continue;
     if (a && a.date === rt.closeDate) continue;
     var ms = stageInstantMs(rt.closeDate, rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt);
     if (ms === null) { var t = Date.parse(String(rt.closeDate).slice(0, 10) + 'T23:59:59+08:00'); ms = isNaN(t) ? 0 : t; }
+    var dleft = cdDaysMs(ms, rt.closeDate);
+    if (dleft === null || dleft < 0) continue;
     out.push({ date: rt.closeDate, ms: ms, route: rt });
   }
   return out;
 }
 function cdRowRoute(r, ra) {
   var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
-  var d = daysTo(ra.date);
+  var d = cdDaysMs(ra.ms, ra.date);
   var key = esc(r.sourceKey);
   var rname = EN ? (ra.route.nameEn || ra.route.nameZh || '') : (ra.route.nameZh || ra.route.nameEn || '');
   var timeTxt = '';
@@ -6039,7 +6048,7 @@ function cdRowRoute(r, ra) {
     + '</div></div></div>';
 }
 function cdClosings() {
-  var ups = RACES.filter(function (r) { var a = cdAction(r); return a && daysTo(a.date) !== null && daysTo(a.date) >= 0; })
+  var ups = RACES.filter(function (r) { var a = cdAction(r); return a && cdDays(r, a) !== null && cdDays(r, a) >= 0; })
     .sort(function (a, b) { return cdInstantMs(a, cdAction(a)) - cdInstantMs(b, cdAction(b)); });
   return ups.filter(function (r) { return cdAction(r).kind !== 'open'; });
 }
@@ -6069,7 +6078,7 @@ function renderCountdown() {
     // 90 days; further-out closings stay in the race catalogue (and
     // in the full .ics subscription), and a closing line says how
     // many were left beyond the horizon.
-    var beyond = list.filter(function (r) { var d = daysTo(cdAction(r).date); return d !== null && d > 90; }).length;
+    var beyond = list.filter(function (r) { var d = cdDays(r, cdAction(r)); return d !== null && d > 90; }).length;
     if (!list.length) {
       el.innerHTML = '<div class="empty">' + (EN ? 'No verified closing dates match — loosen a filter to see more.' : '暫時沒有符合的已核實截止日期 — 放寬篩選可看更多。') + '</div>';
     } else {
@@ -6089,7 +6098,7 @@ function renderCountdown() {
       });
       items.sort(function (x, y) { return x.ms - y.ms; });
       tiers.forEach(function (t) {
-        var rows = items.filter(function (it) { var d = daysTo(it.date); return d !== null && d <= t.max && !used[it.r.sourceKey + '|' + it.date + '|' + (it.route ? (it.route.nameZh || '') : '')]; });
+        var rows = items.filter(function (it) { var d = cdDaysMs(it.ms, it.date); return d !== null && d <= t.max && !used[it.r.sourceKey + '|' + it.date + '|' + (it.route ? (it.route.nameZh || '') : '')]; });
         rows.forEach(function (it) { used[it.r.sourceKey + '|' + it.date + '|' + (it.route ? (it.route.nameZh || '') : '')] = 1; });
         if (rows.length) html += '<div class="mine-gt" style="margin:16px 0 8px">' + (EN ? t.en : t.zh) + '</div>' + rows.map(function (it) { return it.route ? cdRowRoute(it.r, it.ra) : cdRow(it.r); }).join('');
       });
@@ -6103,7 +6112,7 @@ function renderCountdown() {
     }
   }
   var sub = document.getElementById('cd-sub');
-  if (sub && closings.length && !sub.getAttribute('data-counted')) { sub.setAttribute('data-counted', '1'); var soonN = closings.filter(function (r) { var d = daysTo(cdAction(r).date); return d !== null && d <= 90; }).length; sub.textContent += (EN ? ' (' + soonN + ' races closing within 90 days)' : '（' + soonN + ' 場於 90 日內截止）'); }
+  if (sub && closings.length && !sub.getAttribute('data-counted')) { sub.setAttribute('data-counted', '1'); var soonN = closings.filter(function (r) { var d = cdDays(r, cdAction(r)); return d !== null && d <= 90; }).length; sub.textContent += (EN ? ' (' + soonN + ' races closing within 90 days)' : '（' + soonN + ' 場於 90 日內截止）'); }
   // Home strip is headed 即將截止 (closing soon): openings never
   // appear in it (wave 4) — closings only, up to six, urgency order.
   // Wave 14: pure deadline order with NO cross-module dedupe — the
