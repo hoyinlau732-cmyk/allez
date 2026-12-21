@@ -15183,7 +15183,7 @@
    "venue": "賽事中心 Umag；各距離分別喺 Labin／Buzet／Motovun／Grožnjan 起步",
    "organiser": "UTMB World Series",
    "eventsNote": "168K（4 月 2 日）、110K／69K／42K（4 月 3 日）、21K（4 月 4 日）；69K／42K／21K 已售罄",
-   "entryMethod": "先到先得，經 istria.utmb.world 報名；至額滿或 2027 年 1 月 31 日",
+   "entryMethod": "先到先得，經 istria.utmb.world 報名；至額滿或 2027 年 1 月 31 日（官方未有公布確實截止時間）",
    "feeNote": "168K €320.63；110K €270.00；69K／42K／21K 已售罄（費用已包報名費、處理費及增值稅）",
    "entryDeadline": "2027-01-31",
    "entryOpenDate": null,
@@ -15195,7 +15195,7 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；部分長距離組別要求有效的 UTMB Index。",
+    "先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；報名不設 UTMB Index 或履歷要求。",
     "前往賽事官方頁面選擇距離組別，於報名期內網上報名，先到先得，額滿即止。",
     "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
     "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
@@ -15210,7 +15210,7 @@
    "certUrl": null,
    "feeNoteEn": "168K €320.63; 110K €270.00; 69K / 42K / 21K sold out (fees include the entry fee, processing fee and VAT)",
    "guideStepsEn": [
-    "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
+    "First create a MyUTMB account at utmb.world and complete your profile; no UTMB Index or resume is required to enter.",
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
@@ -15254,8 +15254,8 @@
     }
    ],
    "entryType": "fcfs",
-   "qualifyNote": "長距離組別須持有有效 UTMB Index，參賽條件以官方報名頁公布為準。",
-   "qualifyNoteEn": "Longer distances require a valid UTMB Index; entry conditions are as published on the official registration page."
+   "qualifyNote": "報名不設 UTMB Index 或履歷要求；168K／110K／69K／42K 須年滿 18 歲，21K 須年滿 16 歲。報名至 2027 年 1 月 31 日止，官方未有公布確實截止時間。",
+   "qualifyNoteEn": "No UTMB Index or resume requirements to sign up. Entrants must be at least 18 years old for the 168K, 110K, 69K and 42K, and at least 16 for the 21K. Entries close on 31 January 2027 at the latest; the organiser has not published an exact closing time."
   },
   {
    "sourceKey": "hyrox-houston-2027",

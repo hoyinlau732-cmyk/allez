@@ -1572,7 +1572,13 @@ function timeSuffix(time, tz, tzEn, hkt, dateStr) {
       if (hd && hd !== String(dateStr).slice(0, 10)) hkTxt = fmtMD(hd) + ' ' + hkTxt;
     }
   }
-  if (z || hkt) s += '（' + esc(z || '') + (hkt ? (z ? (EN ? '; ' : '；') : '') + (EN ? 'Hong Kong ' : '香港時間 ') + hkTxt : '') + '）';
+  // Bridge Turn 19 (R134): bracket style follows the page language —
+  // full-width on Chinese pages, half-width on English pages. One path
+  // (a stored conversion string) already rendered half-width in English
+  // while this one rendered full-width, so the same page mixed both.
+  if (z || hkt) s += EN
+    ? ' (' + esc(z || '') + (hkt ? (z ? '; ' : '') + 'Hong Kong ' + hkTxt : '') + ')'
+    : '（' + esc(z || '') + (hkt ? (z ? '；' : '') + '香港時間 ' + hkTxt : '') + '）';
   return s;
 }
 /* Wave E (critique fix, 2026-12-19): the structured-first migration
