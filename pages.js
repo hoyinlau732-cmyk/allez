@@ -347,7 +347,7 @@ const HUB_TOP100 = `  <section class="sec" id="sec-hub-top100">
 `;
 const CAL_SEC = `  <section class="sec" id="sec-calendar">
     <div class="sec-head"><h2>賽事日曆</h2><span class="line"></span></div>
-    <p class="sec-sub">比賽日與關鍵日期同在一曆：邊日比賽、邊日截止、開報、公布結果與繳費，一目了然。日期為主辦單位當地日期；有確實時間的，賽事頁列出主辦時區時間及香港時間。</p>
+    <p class="sec-sub">比賽日與關鍵日期同在一曆：邊日比賽、邊日截止、開報、公布結果與繳費，一目了然。有確實時間的關鍵日期按香港日期入格，只公布日期的按主辦單位當地日期；賽事頁列出主辦時區時間及香港時間。</p>
     <p class="p-note" style="margin-top:6px">想查開報、抽籤與報名截止日期？請看<a href="/deadlines" style="color:var(--accent);font-weight:700">截止倒數</a>。</p>
     <div class="chips" id="cal-sports" style="margin-top:2px"></div>
     <p style="font-size:13.5px;color:var(--dim);margin-top:10px" id="cal-invite"></p>
@@ -670,7 +670,7 @@ const PAGES_EN_SUBS = [
   ["<span class=\"tt\">手球</span><span class=\"ts\">聯賽・公開賽</span>", "<span class=\"tt\">Handball</span><span class=\"ts\">Leagues · Opens</span>"],
   // calendar
   ["<h2>賽事日曆</h2>", "<h2>Race calendar</h2>"],
-  ["比賽日與關鍵日期同在一曆：邊日比賽、邊日截止、開報、公布結果與繳費，一目了然。日期為主辦單位當地日期；有確實時間的，賽事頁列出主辦時區時間及香港時間。", "Race days and key dates on one calendar: race day, deadlines, openings, results and payment dates at a glance. Dates are the organiser's local dates; where an exact time is published, the race page shows it in the organiser's time zone and in Hong Kong time."],
+  ["比賽日與關鍵日期同在一曆：邊日比賽、邊日截止、開報、公布結果與繳費，一目了然。有確實時間的關鍵日期按香港日期入格，只公布日期的按主辦單位當地日期；賽事頁列出主辦時區時間及香港時間。", "Race days and key dates on one calendar: race day, deadlines, openings, results and payment dates at a glance. A key date with an exact published time sits in the grid on its Hong Kong date; a date published without a time keeps the organiser's local date. The race page shows each time in the organiser's time zone and in Hong Kong time."],
   [">‹ 上月</button>", ">‹ Prev</button>"],
   [">下月 ›</button>", ">Next ›</button>"],
   ["<span class=\"cal-mk\">實心＝已報名</span>", "<span class=\"cal-mk\">Filled = entered</span>"],

@@ -7826,6 +7826,87 @@ function calDistLabel(r) {
   if (!r._dist || !r._dist.length) return '';
   return r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join('・');
 }
+/* R125 (Lau decision 2026-12-21): the calendar grid places every
+   dated item on its HONG KONG date. An item whose record carries a
+   verified time converts through the same stage-instant machinery
+   the phase engine uses (stageInstantMs), and the cell is the Hong
+   Kong date of that instant; the day-detail row keeps the
+   organiser-local date and time. An item with no computable time
+   (date only, or a time with neither a mapped timezone nor a stored
+   Hong Kong conversion) keeps its stored local date — no conversion
+   is invented. One stored-conversion exception: when the timezone
+   label has no mapped zone, stageInstantMs reads the stored Hong
+   Kong clock on the LOCAL date; where that stored conversion itself
+   marks the Hong Kong time as next-day （翌日）, the Hong Kong date
+   is the day after, read from the data. Race days convert only from
+   a structured race stage carrying a time (the catalogue's flat
+   startTime is prose with no timezone), so a race day otherwise
+   keeps startDate. Grid and day detail share these helpers, so a
+   marker and its row can never sit on different days. */
+function calNextDayStr(d) {
+  var t = new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) + 86400000);
+  return t.getUTCFullYear() + '-' + ('0' + (t.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + t.getUTCDate()).slice(-2);
+}
+function calKeyHkDate(dateStr, cands) {
+  if (!dateStr) return dateStr;
+  var d = String(dateStr).slice(0, 10);
+  for (var i = 0; i < cands.length; i++) {
+    var c = cands[i];
+    if (!c || !c[1]) continue;
+    var inst = stageInstantMs(c[0] || d, c[1], c[2], c[3], c[4]);
+    if (inst === null) continue;
+    if (!(STAGE_TZ_ZONES[String(c[2] || '')] || STAGE_TZ_ZONES[String(c[3] || '')]) && c[4] && /翌日/.test(String(c[4]))) return calNextDayStr(d);
+    return hkDateOfMs(inst) || d;
+  }
+  return d;
+}
+function calStageCand(r, kind, dateStr) {
+  var s = stageOf(r, kind);
+  if (s && s.time && s.date && String(s.date).slice(0, 10) === String(dateStr).slice(0, 10)) return [s.date, s.time, s.tzLabelZh, s.tzLabelEn, s.timeHkt];
+  return null;
+}
+function calRaceHkDate(r) {
+  if (!r.startDate) return r.startDate;
+  var c = calStageCand(r, 'race', r.startDate);
+  return c ? calKeyHkDate(r.startDate, [c]) : String(r.startDate).slice(0, 10);
+}
+function calDlHkDate(r) {
+  var d = r.entryDeadline;
+  if (!d) return d;
+  var cands = [[d, r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt]];
+  var ec = calStageCand(r, 'entry-close', d); if (ec) cands.push(ec);
+  if (r.ballotCloseDate && String(r.ballotCloseDate).slice(0, 10) === String(d).slice(0, 10)) {
+    cands.push([r.ballotCloseDate, r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt]);
+    var bc = calStageCand(r, 'ballot-close', d); if (bc) cands.push(bc);
+  }
+  return calKeyHkDate(d, cands);
+}
+function calOpenHkDate(r) {
+  var w = entryWindow(r);
+  if (!w) return entryOpenDateOf(r);
+  return hkDateOfMs(w.open) || entryOpenDateOf(r);
+}
+function calBallotOpenHkDate(r) {
+  if (!r.ballotOpenDate) return r.ballotOpenDate;
+  var cands = [[r.ballotOpenDate, r.ballotOpenTime, r.ballotOpenTz, r.ballotOpenTzEn, r.ballotOpenTimeHkt]];
+  var s = calStageCand(r, 'ballot-open', r.ballotOpenDate); if (s) cands.push(s);
+  return calKeyHkDate(r.ballotOpenDate, cands);
+}
+function calEntryOpenHkDate(r) {
+  if (!r.entryOpenDate) return r.entryOpenDate;
+  var cands = [[r.entryOpenDate, r.openTime, r.openTz, r.openTzEn, r.openTimeHkt]];
+  var s = calStageCand(r, 'entry-open', r.entryOpenDate); if (s) cands.push(s);
+  return calKeyHkDate(r.entryOpenDate, cands);
+}
+function calResultHkDate(r) {
+  if (!r.ballotResultDate) return r.ballotResultDate;
+  var cands = [[r.ballotResultDate, r.ballotResultTime, r.ballotResultTz, r.ballotResultTzEn, r.ballotResultTimeHkt]];
+  var s = calStageCand(r, 'ballot-result', r.ballotResultDate); if (s) cands.push(s);
+  return calKeyHkDate(r.ballotResultDate, cands);
+}
+function calRouteCloseHkDate(rc) {
+  return calKeyHkDate(rc.closeDate, [[rc.closeDate, rc.closeTime, rc.closeTz, rc.closeTzEn, rc.closeTimeHkt]]);
+}
 function renderCalendar() {
   var grid = document.getElementById('cal-grid');
   if (!grid) return;
@@ -7886,14 +7967,16 @@ function renderCalendar() {
   function kdPush(dateStr, type, r) { if (!dateStr) return; var a = kdDay[dateStr] = kdDay[dateStr] || {}; (a[type] = a[type] || []).push(r); }
   RACES.forEach(function (r) {
     if (!calSportMatch(r)) return;
-    if (r.startDate) (byDay[r.startDate] = byDay[r.startDate] || []).push(r);
-    if (r.entryDeadline && entryPhase(r) !== 'closed' && !entryWindow(r)) (dlDay[r.entryDeadline] = dlDay[r.entryDeadline] || []).push(r);
-    if (entryWindow(r)) kdPush(entryOpenDateOf(r), 'op', r); else { kdPush(r.ballotOpenDate, 'op', r); kdPush(r.entryOpenDate, 'op', r); }
-    kdPush(r.ballotResultDate, 'rs', r); kdPush(r.ballotPayDeadline, 'py', r);
+    // R125: every item is placed by its Hong Kong date (helpers
+    // above); an item with no computable time keeps its local date.
+    if (r.startDate) { var rd = calRaceHkDate(r); (byDay[rd] = byDay[rd] || []).push(r); }
+    if (r.entryDeadline && entryPhase(r) !== 'closed' && !entryWindow(r)) { var dd = calDlHkDate(r); (dlDay[dd] = dlDay[dd] || []).push(r); }
+    if (entryWindow(r)) kdPush(calOpenHkDate(r), 'op', r); else { kdPush(calBallotOpenHkDate(r), 'op', r); kdPush(calEntryOpenHkDate(r), 'op', r); }
+    kdPush(calResultHkDate(r), 'rs', r); kdPush(r.ballotPayDeadline, 'py', r);
     // Bridge Turn 12 (R89): an open route's own close date is a key
     // date too (UTMB PTL applications close 22 Dec) — mark it as a
     // deadline day unless the race-level deadline already marks it.
-    if (Array.isArray(r.entryRoutes)) for (var rci = 0; rci < r.entryRoutes.length; rci++) { var rc = r.entryRoutes[rci]; if (rc && rc.closeDate && rc.closeDate !== r.entryDeadline && routeStatusOf(rc) === 'open') kdPush(rc.closeDate, 'dl', r); }
+    if (Array.isArray(r.entryRoutes)) for (var rci = 0; rci < r.entryRoutes.length; rci++) { var rc = r.entryRoutes[rci]; if (rc && rc.closeDate && rc.closeDate !== r.entryDeadline && routeStatusOf(rc) === 'open') kdPush(calRouteCloseHkDate(rc), 'dl', r); }
   });
   var list = loadList();
   var h = '';
@@ -7930,15 +8013,27 @@ function renderCalendar() {
 function calShowDay(key) {
   var box = document.getElementById('cal-day');
   if (!box) return;
-  var rs = RACES.filter(function (r) { return calSportMatch(r) && r.startDate === key; });
-  var dls = RACES.filter(function (r) { return calSportMatch(r) && r.entryDeadline === key && entryPhase(r) !== 'closed' && !entryWindow(r) && r.startDate !== key; });
+  var rs = RACES.filter(function (r) { return calSportMatch(r) && calRaceHkDate(r) === key; });
+  var dls = RACES.filter(function (r) { return calSportMatch(r) && r.entryDeadline && calDlHkDate(r) === key && entryPhase(r) !== 'closed' && !entryWindow(r) && calRaceHkDate(r) !== key; });
   var kdRows = [];
+  // R125: a row whose item moved cells under the Hong Kong-date rule
+  // keeps its organiser-local date (and time) in the row text.
+  function movedNote(localDate, timeTxt) {
+    if (!localDate || String(localDate).slice(0, 10) === key) return '';
+    return (EN ? ' · local ' : ' · 當地 ') + fmtMDW(localDate) + (timeTxt || '');
+  }
   RACES.forEach(function (r) {
     if (!calSportMatch(r)) return;
-    if (entryWindow(r) ? entryOpenDateOf(r) === key : (r.ballotOpenDate === key || r.entryOpenDate === key)) kdRows.push({ r: r, t: entryWindow(r) ? entryWindowText(r) : (EN ? 'Entries open' : '開報') });
-    if (r.ballotResultDate === key) kdRows.push({ r: r, t: EN ? 'Ballot results announced' : '公布抽籤結果' });
+    if (entryWindow(r)) {
+      if (calOpenHkDate(r) === key) kdRows.push({ r: r, t: entryWindowText(r) + movedNote(entryOpenDateOf(r), '') });
+    } else if (r.ballotOpenDate && calBallotOpenHkDate(r) === key) {
+      kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + movedNote(r.ballotOpenDate, ballotOpenTimeTxt(r)) });
+    } else if (r.entryOpenDate && calEntryOpenHkDate(r) === key) {
+      kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + movedNote(r.entryOpenDate, openTimeTxt(r)) });
+    }
+    if (r.ballotResultDate && calResultHkDate(r) === key) kdRows.push({ r: r, t: (EN ? 'Ballot results announced' : '公布抽籤結果') + movedNote(r.ballotResultDate, ballotResultTimeTxt(r)) });
     if (r.ballotPayDeadline === key) kdRows.push({ r: r, t: EN ? 'Payment deadline' : '繳費期限' });
-    if (Array.isArray(r.entryRoutes)) for (var rci2 = 0; rci2 < r.entryRoutes.length; rci2++) { var rc2 = r.entryRoutes[rci2]; if (rc2 && rc2.closeDate === key && rc2.closeDate !== r.entryDeadline && routeStatusOf(rc2) === 'open') kdRows.push({ r: r, t: (EN ? (rc2.nameEn || rc2.nameZh || 'Route') : (rc2.nameZh || rc2.nameEn || '途徑')) + (EN ? ' closes' : '截止') + (rc2.closeTime ? timeSuffix(rc2.closeTime, rc2.closeTz, rc2.closeTzEn, rc2.closeTimeHkt, rc2.closeDate) : '') }); }
+    if (Array.isArray(r.entryRoutes)) for (var rci2 = 0; rci2 < r.entryRoutes.length; rci2++) { var rc2 = r.entryRoutes[rci2]; if (rc2 && rc2.closeDate && rc2.closeDate !== r.entryDeadline && routeStatusOf(rc2) === 'open' && calRouteCloseHkDate(rc2) === key) kdRows.push({ r: r, t: (EN ? (rc2.nameEn || rc2.nameZh || 'Route') : (rc2.nameZh || rc2.nameEn || '途徑')) + (EN ? ' closes' : '截止') + (rc2.closeTime ? timeSuffix(rc2.closeTime, rc2.closeTz, rc2.closeTzEn, rc2.closeTimeHkt, rc2.closeDate) : '') + movedNote(rc2.closeDate, '') }); }
   });
   var p = key.split('-');
   var head = EN ? (Number(p[1]) + '/' + Number(p[2])) : (Number(p[1]) + '月' + Number(p[2]) + '日');
@@ -7947,7 +8042,13 @@ function calShowDay(key) {
     return '<a class="first-row" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + esc(calDistLabel(r)) + (r.venue ? ' · ' + esc(dispVenue(r)) : '') + '</div></div>' + statusBadge(r) + '</a>';
   }).join('');
   rows += dls.map(function (r) {
-    return '<a class="first-row" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + (EN ? 'Entry deadline · race ' : '報名截止日 · 比賽 ') + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div></div>' + dlChip(r) + '</a>';
+    // R125: a deadline that moved cells under the Hong Kong-date
+    // rule keeps its organiser-local date and time in the row.
+    var dlMoved = calDlHkDate(r) !== String(r.entryDeadline).slice(0, 10);
+    var dlMeta = dlMoved
+      ? (EN ? 'Entry deadline ' : '報名截止 ') + fmtMDW(r.entryDeadline) + dlTimeTxt(r) + (EN ? ' · race ' : ' · 比賽 ') + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r))
+      : (EN ? 'Entry deadline · race ' : '報名截止日 · 比賽 ') + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r));
+    return '<a class="first-row" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + dlMeta + '</div></div>' + dlChip(r) + '</a>';
   }).join('');
   rows += kdRows.map(function (k) {
     return '<a class="first-row" href="/race/' + encodeURIComponent(k.r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(k.r)) + '</div><div class="meta">' + k.t + (k.r.startDate ? (EN ? ' · race ' : ' · 比賽 ') + fmtMDW(k.r.startDate) : '') + '</div></div>' + statusBadge(k.r) + '</a>';
