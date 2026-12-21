@@ -271,7 +271,7 @@ function secRankings(lang) {
 const SEC_RANKINGS = secRankings('zh');
 const HUB_RACES = `  <section class="sec" id="sec-hub-races">
     <div class="sec-head"><h2>精選賽事</h2><span class="line"></span><a class="btn btn-line" href="/races" style="text-decoration:none">全部 →</a></div>
-    <div class="grid" id="hub-grid"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
+    <div class="grid hub-ed" id="hub-grid"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>
 `;
 // 幫我選 band (2026-12-18): ONE full-width band carrying the match CTA,
@@ -751,7 +751,7 @@ function build(name, lang) {
   // search + /races filters cover it), the 焦點專頁 card stack (its
   // links survive in the tools block), 按類型 tiles and 按地區 chips
   // (both duplicate the /races filters).
-  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', path: PAGE_META.hub.path, desc: PAGE_META.hub.desc[lang === 'en' ? 1 : 0], ogDesc: PAGE_META.hub.desc[lang === 'en' ? 1 : 0], active: 'home', lang: lang, jsonLd: HUB_JSONLD, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + HUB_KEY + HUB_PKG + HUB_CD + HUB_MATCH + HUB_RACES + HUB_TOP100, lang) });
+  if (name === 'hub') out = shell.page({ title: TITLES.hub[lang === 'en' ? 1 : 0], page: 'hub', path: PAGE_META.hub.path, desc: PAGE_META.hub.desc[lang === 'en' ? 1 : 0], ogDesc: PAGE_META.hub.desc[lang === 'en' ? 1 : 0], active: 'home', lang: lang, jsonLd: HUB_JSONLD, hero: T(HERO, lang), body: T('<div id="mystrip" style="display:none"></div>' + HUB_KEY + HUB_CD + HUB_MATCH + HUB_PKG + HUB_RACES + HUB_TOP100, lang) });
   else if (name === 'races') out = shell.page({ title: TITLES.races[lang === 'en' ? 1 : 0], page: 'races', path: PAGE_META.races.path, desc: PAGE_META.races.desc[lang === 'en' ? 1 : 0], ogDesc: PAGE_META.races.desc[lang === 'en' ? 1 : 0], active: 'races', lang: lang, body: T(TOOLBAR + SEC_RACES, lang) });
   else if (name === 'beginner') out = shell.page({ title: TITLES.beginner[lang === 'en' ? 1 : 0], page: 'beginner', path: PAGE_META.beginner.path, desc: PAGE_META.beginner.desc[lang === 'en' ? 1 : 0], ogDesc: PAGE_META.beginner.desc[lang === 'en' ? 1 : 0], active: 'beginner', lang: lang, body: T(SEC_FIRST + '\n' + SEC_HOW, lang) });
   else if (name === 'match') out = shell.page({ title: TITLES.match[lang === 'en' ? 1 : 0], page: 'match', path: PAGE_META.match.path, desc: PAGE_META.match.desc[lang === 'en' ? 1 : 0], ogDesc: PAGE_META.match.desc[lang === 'en' ? 1 : 0], active: 'match', lang: lang, body: T(SEC_AI, lang) });

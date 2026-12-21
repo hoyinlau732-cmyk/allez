@@ -417,6 +417,38 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .dlchip.dl-grey { background: var(--surface-alt); border-color: var(--border); color: var(--dim); }
   .dlchip.dl-tbc { background: #fdf0d3; border-color: #fdf0d3; color: #8a5f00; }
   @media (prefers-color-scheme: dark) { .dlchip.dl-tbc { background: #3d2f08; border-color: #3d2f08; color: #f0c75e; } }
+  /* Design build (2026-12-21, proposal items 1/4/6): the decision
+     summary at the top of every race detail page — four cells answer
+     enterable / deadline / fee / qualifying at a glance, followed by
+     the ONE canonical trust stamp for the page. */
+  .dsum { border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); padding: 14px 16px; margin-bottom: 14px; }
+  .dsum-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .dsum-title { font-weight: 900; font-size: 15px; }
+  .dsum-tag { font-size: 11.5px; font-weight: 800; background: var(--accent); color: var(--on-accent, #fff); border-radius: 999px; padding: 2px 9px; }
+  .dsum-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 760px) { .dsum-grid { grid-template-columns: 1fr 1fr; } }
+  .dsum-cell { background: var(--surface-alt); border-radius: 10px; padding: 9px 11px; min-width: 0; }
+  .dsum-k { font-size: 11.5px; font-weight: 800; color: var(--dim); letter-spacing: .04em; margin-bottom: 4px; }
+  .dsum-v { font-size: 14.5px; font-weight: 800; line-height: 1.45; }
+  .dsum-s { font-size: 12.5px; color: var(--dim); font-weight: 700; margin-top: 2px; }
+  .dsum-qual { font-weight: 700; font-size: 13.5px; }
+  .dsum-stamp { margin-top: 11px; font-size: 12.5px; color: var(--dim); border-top: 1px solid var(--border); padding-top: 9px; }
+  .dsum-stamp a { color: var(--accent); font-weight: 700; }
+  .dsum-band { margin-top: 10px; background: #fdf0d3; color: #8a5f00; border-radius: 10px; padding: 9px 11px; font-size: 13px; line-height: 1.55; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  @media (prefers-color-scheme: dark) { .dsum-band { background: #3d2f08; color: #f0c75e; } }
+  .dsum-band .btn { flex: 0 0 auto; }
+  /* Design build (proposal item 7): the home featured shelf reads as
+     an editorial strip, not a second copy of the card grids above. */
+  .grid.hub-ed { display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+  .grid.hub-ed > .card { flex: 0 0 330px; scroll-snap-align: start; margin: 0; }
+  @media (max-width: 760px) { .grid.hub-ed > .card { flex-basis: 85vw; } }
+  /* Design build (proposal item 9): per-race reason lines under a
+     /match answer — the match engine's own judgements, stated. */
+  .match-whys { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .match-whys-t { font-weight: 800; font-size: 13.5px; margin-bottom: 6px; }
+  .match-why { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; font-size: 13.5px; padding: 3px 0; }
+  .match-why a { font-weight: 700; color: var(--accent); }
+  .match-why span { color: var(--dim); }
   .subpick { display: flex; gap: 2px; align-items: center; margin-top: 4px; }
   .subpick .lbl { font-size: 12.5px; color: var(--dim); margin-right: 4px; min-width: 34px; }
   .subpick button { background: none; border: none; font-size: 19px; line-height: 1; cursor: pointer; color: var(--border); padding: 2px; font-family: inherit; }
@@ -1436,6 +1468,9 @@ function isComplete(r) { return completenessOf(r).score === 5; }
    shows (and shown only under the same keyFieldsVerified rule) —
    a reader of the guide alone can see how fresh it is. */
 function guideUpdHtml(r) {
+  // Design build (item 4): on detail pages the summary's canonical
+  // stamp is the page's only verification line.
+  if (DETAIL_CANON) return '';
   var v = verifiedShown(r);
   if (!v) return '';
   return '<div class="guide-upd">' + (EN ? 'Last updated ' : '最後更新 ') + esc(fmtDateYMD(v)) + '</div>';
@@ -1725,6 +1760,11 @@ function dlChip(r) {
   if (p === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + fmtMDW(dlDate) + '</span>';
   if (d === 0) return '<span class="dlchip dl-warn">今日' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';
   if (d !== null && d <= 7) return '<span class="dlchip dl-warn">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + fmtMDW(dlDate) + dlT + '</span>';
+  // Design build (proposal item 2): one grading everywhere — ≤7 days
+  // red, ≤30 days amber WITH the day count, beyond that neutral. The
+  // same-month amber below stays for 31+ day deadlines inside the
+  // current month only as a date chip (no count needed past 30).
+  if (d !== null && d <= 30) return '<span class="dlchip dl-amber">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + fmtMDW(dlDate) + dlT + '</span>';
   var hpM = hkTodayParts(); var dl = new Date(dlDate + 'T12:00:00');
   if (!isNaN(dl) && dl.getFullYear() === hpM[0] && dl.getMonth() === hpM[1] - 1) return '<span class="dlchip dl-amber">今個月' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';
   return '<span class="dlchip">' + dlLabel(r) + ' ' + fmtMDW(dlDate) + dlT + '</span>';
@@ -1891,20 +1931,31 @@ function card(r) {
       + (r.deep.sources && r.deep.sources.length ? '<div class="dsrc">來源：' + r.deep.sources.map(function (u, i) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">官方頁面 ' + (i + 1) + '</a>'; }).join(' · ') + '</div>' : '')
       + '</div>';
   }
-  var srcLine = '<div class="srcline">' + (r.sourceUrl ? '來源：<a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方網站</a>' : '來源：主辦單位公布')
+  // Design build (item 4): on detail pages the source + verified
+  // line lives once, in the decision summary's canonical stamp.
+  var srcLine = DETAIL_CANON ? '' : '<div class="srcline">' + (r.sourceUrl ? '來源：<a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">官方網站</a>' : '來源：主辦單位公布')
     + (verifiedShown(r) ? ' · 資料核實：' + esc(fmtDateYMD(verifiedShown(r))) : ' · 資料核實：待核實')
     + '</div>';
   var ballotTxt = '';
   if (r.ballotOpenDate) ballotTxt = fmtDateYMD(r.ballotOpenDate) + ballotOpenTimeTxt(r) + (r.ballotCloseDate ? ' 至 ' + fmtDateYMD(r.ballotCloseDate) + ballotCloseTimeTxt(r) : '') + (r.ballotResultDate ? '；結果公布：' + fmtDateYMD(r.ballotResultDate) + ballotResultTimeTxt(r) : '');
   var openTxt = entryWindow(r) ? '' : (entryOpenDateOf(r) ? fmtDateYMD(entryOpenDateOf(r)) + openTimeTxt(r) : '');
+  // Design build (item 5): the eligibility block is rendered once
+  // and is the canonical home of 報名方法 + 資格門檻 — the detail
+  // field grid below stands down on both when this block exists,
+  // so the same prose never prints twice on one page.
+  var elig = eligHtml(r);
+  // Design build (item 6c): the review form belongs to finished
+  // races and complete pages; an unfinished thin page does not
+  // carry it (the hakone support box is a standing exception).
+  var showCmt = raceFinished(r) || isComplete(r) || key === 'hakone-2027';
   var anch = '';
   if (lifecycleHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-ballot">' + (r.entryType === 'mixed' ? (EN ? 'Entry timeline' : '報名時間表') : ((r.entryType === 'qualifying' || r.entryMethodType === 'qualifying') ? (EN ? 'Qualifying' : '達標安排') : (EN ? 'Ballot' : '抽籤安排'))) + '</button>';
   if (routesHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-routes">' + (EN ? 'Entry routes' : '報名途徑') + '</button>';
   if (docsHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-docs">' + (EN ? 'Documents' : '文件清單') + '</button>';
   if (preraceHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-prerace">' + (EN ? 'Pre-race pack' : '賽前包') + '</button>';
-  if (eligHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-elig">' + (EN ? 'Requirements' : '資格') + '</button>';
+  if (elig) anch += '<button type="button" class="chip anch" data-scrollto="rs-elig">' + (EN ? 'Requirements' : '資格') + '</button>';
   if (postRaceHtml(r)) anch += '<button type="button" class="chip anch" data-scrollto="rs-post">' + (EN ? 'After the race' : '賽後') + '</button>';
-  anch += '<button type="button" class="chip anch" data-cmttoggle="' + key + '" data-scrollto="cmt-' + key + '">' + (EN ? 'Reviews' : '後感') + '</button>';
+  if (showCmt) anch += '<button type="button" class="chip anch" data-cmttoggle="' + key + '" data-scrollto="cmt-' + key + '">' + (EN ? 'Reviews' : '後感') + '</button>';
   anch = '<div class="anchorrow">' + anch + '</div>';
   var prompt = '';
   // Wave E (critique fix, 2026-12-19): a race with a ballot/entry
@@ -1956,12 +2007,12 @@ function card(r) {
   var esSec = '';
   esSec += '<button type="button" class="es-row es-nav" data-guide="' + key + '" data-esgoto="g-' + key + '">' + (EN ? 'Entry guide' : '報名指南') + '</button>';
   esSec += '<button type="button" class="es-row" data-entered="' + key + '">' + (entOn ? (EN ? '✓ Entered' : '✓ 已報名') : (EN ? 'Mark as entered' : '標記已報名')) + '</button>';
-  if (eligHtml(r)) esSec += '<button type="button" class="es-row es-nav" data-scrollto="rs-elig" data-esgoto="rs-elig">' + (EN ? 'Entry requirements' : '資格清單') + '</button>';
+  if (elig) esSec += '<button type="button" class="es-row es-nav" data-scrollto="rs-elig" data-esgoto="rs-elig">' + (EN ? 'Entry requirements' : '資格清單') + '</button>';
   /* Wave 7 dedupe: no 賽事詳情 row — the sheet only exists on the race
      detail page itself, so a row scrolling to the details block of the
      page the visitor is already reading is a duplicate action. */
   esSec += '<button type="button" class="es-row es-nav" data-asktoggle="' + key + '" data-esgoto="ask-' + key + '">' + (EN ? 'Ask a question' : '提問') + '</button>';
-  esSec += '<button type="button" class="es-row es-nav" data-cmttoggle="' + key + '" data-esgoto="cmt-' + key + '">' + (EN ? 'Comments' : '留言') + '</button>';
+  if (showCmt) esSec += '<button type="button" class="es-row es-nav" data-cmttoggle="' + key + '" data-esgoto="cmt-' + key + '">' + (EN ? 'Comments' : '留言') + '</button>';
   /* Wave 7 dedupe: no second 官方網站 row here — for an entry-live race
      the sheet's primary row already goes to the same official URL. */
   if (r.sourceKey === 'schkm-2027' && location.pathname !== '/schkm') esSec += '<a class="es-row" href="/schkm">' + (EN ? 'SCHKM page →' : '渣馬專頁 →') + '</a>';
@@ -1986,7 +2037,7 @@ function card(r) {
     + (r.feeNote ? field('費用', esc(feeText(r)) + feeMark + fx, true) : '')
     + (dlHtml ? field(entryWindow(r) ? '下一輪' : (r.deadlineLabelZh ? (EN ? (r.deadlineLabelEn || r.deadlineLabelZh) : r.deadlineLabelZh) : '截止'), dlHtml, true) : '')
     + '</div>'
-    + verifiedLine(r).replace('srcline', 'srcline vshow')
+    + (DETAIL_CANON ? '' : verifiedLine(r).replace('srcline', 'srcline vshow'))
     + openRouteHtml(r).replace('srcline', 'srcline vshow')
     + '<div class="card-stars" data-starsfor="' + key + '"></div>'
     + actionsHtml
@@ -1995,10 +2046,10 @@ function card(r) {
     + (dispVenue(r) ? field('地點', esc(dispVenue(r)) + ' <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(dispVenue(r)) + '" target="_blank" rel="noopener">' + (EN ? 'Map ↗' : '地圖 ↗') + '</a>') : '')
     + field('主辦', (KO && r.organiserKo) ? r.organiserKo : ((JA && r.organiserJa) ? r.organiserJa : ((EN && r.organiserEn) ? r.organiserEn : r.organiser)))
     + field('組別', (KO && r.eventsNoteKo) ? r.eventsNoteKo : ((JA && r.eventsNoteJa) ? r.eventsNoteJa : ((EN && r.eventsNoteEn) ? r.eventsNoteEn : r.eventsNote)))
-    + field('報名', (KO && r.entryMethodKo) ? r.entryMethodKo : ((JA && r.entryMethodJa) ? r.entryMethodJa : ((EN && r.entryMethodEn) ? r.entryMethodEn : r.entryMethod)))
+    + (elig ? '' : field('報名', (KO && r.entryMethodKo) ? r.entryMethodKo : ((JA && r.entryMethodJa) ? r.entryMethodJa : ((EN && r.entryMethodEn) ? r.entryMethodEn : r.entryMethod))))
     + (openTxt ? field('開報', openTxt) : '')
     + (ballotTxt && !lifecycleHtml(r) ? field('抽籤', ballotTxt) : '')
-    + (r.qualifyNote ? field('達標', (KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : ((EN && r.qualifyNoteEn) ? r.qualifyNoteEn : r.qualifyNote))) : '')
+    + (r.qualifyNote && !elig ? field('達標', (KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : ((EN && r.qualifyNoteEn) ? r.qualifyNoteEn : r.qualifyNote))) : '')
     + field('獎金', r.prizeNote)
     + field('備註', r.note)
     + '</div>'
@@ -2010,11 +2061,11 @@ function card(r) {
     + routesHtml(r)
     + docsHtml(r)
     + preraceHtml(r)
-    + eligHtml(r)
+    + elig
     + postRaceHtml(r)
     + '<div class="guide" id="g-' + key + '">' + guide + '</div>'
     + '<div class="askbox" id="ask-' + key + '"><a class="btn btn-line" href="/match?race=' + key + '" style="text-decoration:none">' + (EN ? 'Ask about this race →' : '問呢場賽事 →') + '</a></div>'
-    + cmtBoxHtml(key)
+    + (showCmt ? cmtBoxHtml(key) : '')
     + prompt
     + '</div></div>';
 }
@@ -2044,7 +2095,16 @@ function cardSlim(r) {
   var fxTxt = fxLine(r).replace(/<[^>]+>/g, '');
   var fact0 = '';
   if (r.startDate) { var _tw = new Date(r.startDate + 'T12:00:00'); fact0 = WD[_tw.getDay()] + (r.venue ? ' · ' + dispVenue(r) : ''); }
-  var fact2 = r.feeNote ? esc(feeText(r)) + ((feeClosed(r) && feeClosedMarkNeeded(r)) ? esc(feeClosedMark(r)) : '') + (fxTxt ? esc(' · ' + fxTxt) : '') : '';
+  // Design build (item 8): the slim card states only the price a
+  // runner can enter at now (cardFeeLine) — the full tier table
+  // lives on the detail page, and a closed race shows no price
+  // here at all (its status badge already speaks).
+  var fact2 = '';
+  if (!feeClosed(r)) {
+    var cfl = cardFeeLine(r);
+    if (cfl) fact2 = esc(cfl);
+    else if (r.feeNote && feeClaimsUnpublished(feeText(r))) fact2 = EN ? 'Fee: not yet announced' : '費用：官方未公布';
+  }
   return '<div class="card slim" id="card-' + key + '">' + db + '<div class="card-main">'
     + '<h3><a href="/race/' + key + '">' + esc(dispName(r)) + '</a></h3>'
     + '<div class="badges">' + badges + '</div>'
@@ -3959,9 +4019,30 @@ function showSticky(key) {
   var bar = stickyEl();
   var lst = listState(key);
   var wantOn = !!(lst && lst.st === 'want');
+  // Design build (item 3): the primary action follows the race's
+  // stage — enter now / reminder for the opening / reminder for the
+  // ballot result / next edition or Plan B once it is over. The
+  // reminder labels open the entry sheet, whose first row is that
+  // exact signup; nothing here gates a core action.
+  var primary = '';
+  if (entryLive(r) && r.sourceUrl) {
+    primary = '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(key) + '" style="text-decoration:none">' + (entryPhase(r) === 'ballot-open' ? (EN ? 'Enter ballot ↗' : '去抽籤 ↗') : (EN ? 'Enter ↗' : '去報名 ↗')) + '</a>';
+  } else if (raceFinished(r)) {
+    var ne = nextEditionOf(r);
+    if (postRaceHtml(r)) primary = '<a class="btn btn-red" href="#rs-post" style="text-decoration:none">' + (EN ? 'Results & photos' : '賽後資料') + '</a>';
+    else if (ne) primary = '<a class="btn btn-red" href="/race/' + esc(ne.sourceKey) + '" style="text-decoration:none">' + (EN ? 'Next edition →' : '下屆賽事 →') + '</a>';
+    else if (planBFor(r).length) primary = '<a class="btn btn-red" href="#planb" style="text-decoration:none">' + (EN ? 'Plan B options' : 'Plan B 後備選擇') + '</a>';
+  } else {
+    var ph = entryPhase(r);
+    var lbl;
+    if (ph === 'closed' && r.entryType === 'ballot' && r.ballotResultDate && daysToDate(r.ballotResultDate) !== null && daysToDate(r.ballotResultDate) >= 0) lbl = EN ? 'Remind me — ballot result' : '登記結果提醒';
+    else if (ph === 'closed') lbl = EN ? 'Remind me — next edition' : '登記下屆開報提醒';
+    else lbl = EN ? 'Remind me when entries open' : '登記開報提醒';
+    primary = '<button class="btn btn-red" data-sb-sheet="' + esc(key) + '">' + lbl + '</button>';
+  }
   bar.innerHTML = '<span class="sb-name">' + esc(dispName(r)) + '</span>'
     + '<button class="btn btn-line" data-sb-want="' + esc(key) + '">' + (wantOn ? '✓ 想報名' : '想報名') + '</button>'
-    + (entryLive(r) && r.sourceUrl ? '<a class="btn btn-red" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(key) + '" style="text-decoration:none">' + (entryPhase(r) === 'ballot-open' ? '去抽籤 ↗' : '去報名 ↗') + '</a>' : '');
+    + primary;
   bar.classList.add('show');
   var wb2 = bar.querySelector('[data-sb-want]');
   if (wb2) wb2.onclick = function () {
@@ -3970,6 +4051,8 @@ function showSticky(key) {
     if (cur && cur.st === 'want') setListState(k, null); else { setListState(k, 'want'); track('list_add', k); }
     renderMine(); render(false); renderRaceDetail(); showSticky(k);
   };
+  var sb2 = bar.querySelector('[data-sb-sheet]');
+  if (sb2) sb2.onclick = function () { esheetOpen(this.getAttribute('data-sb-sheet'), null); };
 }
 function hideSticky() { var bar = document.getElementById('stickybar'); if (bar) bar.classList.remove('show'); }
 
@@ -4772,20 +4855,132 @@ function planBHtml(r) {
     if (fs) meta += ' · ' + esc(fs);
     return '<div class="rel-row"><a href="/race/' + esc(o.sourceKey) + '">' + esc(dispName(o)) + '</a><span class="rel-meta">' + meta + '</span></div>';
   }).join('');
-  return '<div class="relblock"><div class="rel-title">' + (EN ? 'Plan B — if the ballot does not come off' : '抽籤落選的後備選擇') + '</div>'
+  return '<div class="relblock" id="planb"><div class="rel-title">' + (EN ? 'Plan B — if the ballot does not come off' : '抽籤落選的後備選擇') + '</div>'
     + '<div style="font-size:13px;color:var(--dim);margin:2px 0 6px">' + (EN ? 'These races do not allocate places by ballot, and their entry routes are published — a workable fallback in the same season.' : '以下賽事不以抽籤分配名額，報名途徑已公布，同季可作後備計劃。') + '</div>'
     + rows + '</div>';
+}
+/* Design build (2026-12-21, proposal items 1/2/4/6/8): the card's
+   fee line states ONLY the price a runner can enter at now — the
+   same guarded figure the 費用最低 sort uses (feeHkdOf), so a card
+   and the sort order can never disagree. Tier composition lives on
+   the detail page's fee field, not on cards. Closed / sold-out /
+   finished races show no price here at all: their status badge
+   already speaks, and a historical figure reads as a live offer. */
+function cardFeeLine(r) {
+  if (feeClosed(r)) return '';
+  var pe = perEventShort(r);
+  if (pe) return pe;
+  var v = feeHkdOf(r);
+  if (v === null) return '';
+  var note = (EN && r.feeNoteEn) ? r.feeNoteEn : (r.feeNote || '');
+  var approx = !/HK\$|港幣/.test(String(note));
+  if (EN) return 'Entry fee from ' + (approx ? '≈ ' : '') + 'HK$' + Math.round(v).toLocaleString('en-US');
+  return '報名費' + (approx ? '約 ' : '') + 'HK$' + Math.round(v).toLocaleString('en-US') + ' 起';
+}
+function entryTypeLabel(r) {
+  var m = {
+    ballot: EN ? 'Ballot' : '抽籤制',
+    fcfs: EN ? 'First come, first served' : '先到先得',
+    qualifying: EN ? 'Qualifying standard' : '達標制',
+    mixed: EN ? 'Multiple entry routes' : '多種報名途徑'
+  };
+  return m[r.entryType] || '';
+}
+/* One-line qualifying answer for the summary's fourth cell: the
+   structured standard when one is stored, else the first sentence
+   of the stored qualifying note, else the documents pointer, else
+   an honest "not published" — never an invented threshold. */
+function dsumQualLine(r) {
+  var q = QUAL_STD[r.sourceKey];
+  if (q) return (EN ? q.en : q.zh) + (EN ? ' qualifying standard' : '達標');
+  var flat = ELIG_FLAT[r.sourceKey];
+  if (flat) return EN ? flat.en : flat.zh;
+  var qn = (EN && r.qualifyNoteEn) ? r.qualifyNoteEn : (r.qualifyNote || '');
+  if (qn) {
+    var s = String(qn);
+    var cut = s.search(/[。；]/);
+    if (cut > 0) s = s.slice(0, cut + 1);
+    if (s.length > 64) s = s.slice(0, 64) + '…';
+    return s;
+  }
+  var docs = EN ? (r.docsListEn || r.docsList) : r.docsList;
+  if (docs && docs.length) return EN ? 'Documents required — see the list below' : '需備文件 — 見下方文件清單';
+  return EN ? 'No qualifying standard published' : '官方未公布達標要求';
+}
+/* Proposal item 4: ONE canonical trust stamp per race page — the
+   verified date and the official source, in the summary. The card's
+   own verified line, detail source line and guide update line stand
+   down on detail pages (DETAIL_CANON) so the page never shows two
+   dates for the same claim. */
+var DETAIL_CANON = false;
+function trustStampHtml(r) {
+  var v = verifiedShown(r);
+  var src = r.sourceUrl
+    ? '<a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '">' + (EN ? 'Official site' : '官方網站') + '</a>'
+    : (EN ? 'Organiser announcement' : '主辦單位公布');
+  return '<div class="dsum-stamp">'
+    + (v ? (EN ? 'Data verified: ' : '資料核實：') + esc(fmtDateYMD(v)) : (EN ? 'Data verified: pending' : '資料核實：待核實'))
+    + ' · ' + (EN ? 'Source: ' : '來源：') + src + '</div>';
+}
+/* Proposal item 6(b): a thin page says plainly what is missing and
+   puts the stage-appropriate action (open-entry reminder) in the
+   band, instead of dressing up like a complete page. The missing
+   list is the completeness gate's own parts, in reader words. */
+function thinBandHtml(r) {
+  var parts = completenessOf(r).parts;
+  var miss = [];
+  if (!parts.fee) miss.push(EN ? 'entry fee' : '費用');
+  if (!parts.deadline) miss.push(EN ? 'closing date' : '截止日期');
+  if (!parts.venue) miss.push(EN ? 'venue' : '比賽地點');
+  if (!parts.method) miss.push(EN ? 'how to enter' : '報名方法');
+  if (!miss.length) return '';
+  return '<div class="dsum-band"><span>' + (EN
+    ? 'Details for this race are still being compiled — ' + miss.join(', ') + ' not yet announced by the organiser or still to be verified. They will be added as soon as they are published.'
+    : '這場的資料仍在整理——' + miss.join('、') + '官方未公布或尚待核實，公布後即補上。') + '</span>'
+    + (notifyPhase(r) ? notifyBtnHtml(r.sourceKey) : '') + '</div>';
+}
+function decisionSummaryHtml(r) {
+  var fin = raceFinished(r);
+  var c1 = '<div class="dsum-v">' + esc(phaseLabelTxt(r)) + '</div>'
+    + (entryTypeLabel(r) ? '<div class="dsum-s">' + esc(entryTypeLabel(r)) + '</div>' : '');
+  var c2 = fin
+    ? '<div class="dsum-v">' + (r.startDate ? fmtMDW(r.startDate) : '') + '</div>'
+    : dlChip(r);
+  var fee = cardFeeLine(r);
+  var c3;
+  if (fee) c3 = '<div class="dsum-v">' + esc(fee) + '</div>';
+  else if (feeClosed(r)) c3 = '<div class="dsum-v">' + esc(phaseLabelTxt(r)) + '</div>';
+  else c3 = '<div class="dsum-v">' + (EN ? 'Not yet announced' : '官方未公布') + '</div>';
+  var c4 = '<div class="dsum-v dsum-qual">' + esc(dsumQualLine(r)) + '</div>';
+  var tag = isComplete(r) ? '<span class="dsum-tag">' + (EN ? 'Complete guide' : '完整指南') + '</span>' : '';
+  var band = (!isComplete(r) && !fin) ? thinBandHtml(r) : '';
+  return '<div class="dsum"><div class="dsum-head"><span class="dsum-title">' + (EN ? 'At a glance' : '決策摘要') + '</span>' + tag + '</div>'
+    + '<div class="dsum-grid">'
+    + '<div class="dsum-cell"><div class="dsum-k">' + (EN ? 'ENTRY STATUS' : '報名狀態') + '</div>' + c1 + '</div>'
+    + '<div class="dsum-cell"><div class="dsum-k">' + (EN ? 'KEY DEADLINE' : '關鍵截止') + '</div>' + c2 + '</div>'
+    + '<div class="dsum-cell"><div class="dsum-k">' + (EN ? 'FEE' : '費用') + '</div>' + c3 + '</div>'
+    + '<div class="dsum-cell"><div class="dsum-k">' + (EN ? 'QUALIFYING' : '資格') + '</div>' + c4 + '</div>'
+    + '</div>' + trustStampHtml(r) + band + '</div>';
 }
 function paintRaceDetail(host, key, r) {
   // The page already heads itself with the race name (H1 + meta line);
   // the full card repeats both as its own title block, so strip the
   // card's title lines here — the card keeps them on hub pages, where
   // it is not under a same-name heading.
+  // Design build (item 4): while the detail card renders, its own
+  // verified / source / guide-update lines stand down — the summary
+  // below carries the page's one canonical trust stamp.
+  DETAIL_CANON = true;
   var html = card(r);
+  DETAIL_CANON = false;
   var i1 = html.indexOf('<h3>');
   if (i1 >= 0) { var i2 = html.indexOf('</h3>', i1); if (i2 > i1) html = html.slice(0, i1) + html.slice(i2 + 5); }
   var j1 = html.indexOf('<div class="en">');
   if (j1 >= 0) { var j2 = html.indexOf('</div>', j1); if (j2 > j1) html = html.slice(0, j1) + html.slice(j2 + 6); }
+  // Design build (item 1): the decision summary leads the page —
+  // status, deadline, fee and qualifying answered before the deep
+  // content starts.
+  html = decisionSummaryHtml(r) + html;
   // Wave 14: sharing lives ON the detail page, not only inside the
   // entry action sheet — WhatsApp, Telegram and copy-link (the same
   // data-share / data-washare handlers the sheet uses, plus the new
@@ -4796,7 +4991,15 @@ function paintRaceDetail(host, key, r) {
     + '<button type="button" class="btn btn-line" data-share="' + esc(key) + '">' + (EN ? 'Share link' : '分享連結') + '</button></div>';
   // Insurance build (2026-12-20): a ballot race carries its Plan B
   // block on its own page — see planBFor for the selection rule.
-  html += planBHtml(r);
+  // Design build (item 10): Plan B is decision information, so it
+  // sits under the entry routes and before the guide — spliced into
+  // the card just ahead of the guide block, not at the page foot.
+  var pbHtml = planBHtml(r);
+  if (pbHtml) {
+    var gi = html.indexOf('<div class="guide"');
+    if (gi >= 0) html = html.slice(0, gi) + pbHtml + html.slice(gi);
+    else html += pbHtml;
+  }
   var rel = relatedRaces(r);
   if (rel.length) {
     html += '<div class="relblock"><div class="rel-title">' + (EN ? 'Related races' : '相關賽事') + '</div>'
@@ -4807,6 +5010,10 @@ function paintRaceDetail(host, key, r) {
   }
   host.innerHTML = html;
   bindCardButtons();
+  // Design build (item 3): the mobile sticky action bar belongs to
+  // the detail page too (it previously only appeared when a list
+  // card was expanded).
+  try { showSticky(key); } catch (e) {}
   try {
     if (new URLSearchParams(location.search).get('cmt')) {
       var box = document.getElementById('cmt-' + key);
@@ -7022,10 +7229,46 @@ function profilePayload(p) {
     target: p.target || ''
   };
 }
+/* Design build (item 9b): each recommended race gets one reason
+   line built from the match engine's own judgements — the stored
+   fee against the stated budget, the closing countdown, the entry
+   route — never a new claim. The budget parse mirrors the server
+   rule at headline level: distance tokens are not money, and the
+   figure is the largest plausible amount in the field. */
+function matchBudgetNum(p) {
+  var s = String((p && p.budget) || '');
+  if (!s) return null;
+  s = s.replace(/\d+\s*(公里|km|k)\b/gi, ' ').replace(/(半馬|全馬|馬拉松)/g, ' ');
+  var m = s.match(/(\d[\d,]*(?:\.\d+)?)/g);
+  if (!m) return null;
+  var nums = m.map(function (x) { return parseFloat(x.replace(/,/g, '')); }).filter(function (n) { return n >= 50; });
+  if (!nums.length) return null;
+  return Math.max.apply(null, nums);
+}
+function appendMatchReasons(el, p, d) {
+  if (!el || !d || !d.races || !d.races.length) return;
+  var bn = matchBudgetNum(p);
+  var rows = [];
+  d.races.filter(function (k) { return RACE_BY_KEY[k]; }).slice(0, 6).forEach(function (k) {
+    var r = RACE_BY_KEY[k];
+    var bits = [];
+    var v = feeHkdOf(r);
+    if (bn && v !== null) bits.push(v <= bn
+      ? (EN ? 'Within your HK$' + bn.toLocaleString('en-US') + ' budget' : '喺你 HK$' + bn.toLocaleString('en-US') + ' 預算內')
+      : (EN ? 'Above the budget you gave' : '高過你填的預算'));
+    var dld = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null);
+    var dd2 = dld ? daysTo(dld) : null;
+    if (dd2 !== null && dd2 >= 0 && !raceFinished(r)) bits.push(dd2 === 0 ? (EN ? 'Closes today' : '今日截止') : (EN ? 'Closes in ' + dd2 + ' days' : '仲有 ' + dd2 + ' 日截止'));
+    if (entryLive(r)) bits.push(EN ? 'Entries open now' : '而家報得');
+    if (r.entryType === 'qualifying') bits.push(EN ? 'Qualifying standard applies' : '達標制，要符合資格門檻');
+    if (bits.length) rows.push('<div class="match-why"><a href="/race/' + esc(k) + '">' + esc(dispName(r)) + '</a><span>' + bits.join(' · ') + '</span></div>');
+  });
+  if (rows.length) el.innerHTML += '<div class="match-whys"><div class="match-whys-t">' + (EN ? 'Why these fit' : '點解呢幾場啱你') + '</div>' + rows.join('') + '</div>';
+}
 function runProfileMatch(p) {
   var el = document.getElementById('p-answer');
   el.style.display = 'block'; el.textContent = '對照中…';
-  post('/api/match', profilePayload(p)).then(function (d) { showAnswer(el, d); renderMatchShare(p, d); })
+  post('/api/match', profilePayload(p)).then(function (d) { showAnswer(el, d); renderMatchShare(p, d); appendMatchReasons(el, p, d); })
     .catch(function () { el.textContent = '連線出了問題，請再試。'; });
 }
 function renderMatchShare(p, d) {

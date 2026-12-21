@@ -114,6 +114,43 @@ function notOpenHtml(r, en) {
   return '';
 }
 
+// Design build (proposal item 11, Lau 2026-12-21): every package
+// card carries the race's own entry status plus its next key date
+// (Hong Kong time where the organiser's time is stored), so a
+// runner can judge urgency on this page. Status comes from the
+// stored record's dates first (a stored "open" whose deadline has
+// passed reads closed), never from the package's availability —
+// and no price is ever added here.
+function pkgStatusHtml(r, en, notOpen) {
+  const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  let status;
+  if (r.startDate && r.startDate < today) status = en ? 'Race finished' : '已完賽';
+  else if (notOpen) status = en ? 'Entry not yet open' : '尚未開報';
+  else if (r.entryStatus === 'open' && r.entryDeadline && r.entryDeadline < today) status = en ? 'Entries closed' : '報名已截止';
+  else if (r.entryStatus === 'open') status = en ? 'Entries open' : '接受報名中';
+  else if (r.entryStatus === 'partial') status = en ? 'Some categories open' : '部分組別接受報名';
+  else if (r.entryStatus === 'closed') status = en ? 'Entries closed' : '報名已截止';
+  else status = r.tbcKind === 'unannounced' ? (en ? 'Not yet announced' : '官方未公布') : (en ? 'To be confirmed' : '待核實');
+  let next = '';
+  if (!notOpen && !(r.startDate && r.startDate < today)) {
+    const cands = [];
+    const push = function (date, zh, enLbl, timeHkt) { if (date && date >= today) cands.push({ date: date, zh: zh, en: enLbl, timeHkt: timeHkt }); };
+    push(r.ballotOpenDate, '抽籤開始', 'Ballot opens');
+    push(r.entryOpenDate, '開報', 'Entries open');
+    push(r.ballotCloseDate, '抽籤截止', 'Ballot closes', r.ballotCloseTimeHkt);
+    push(r.entryDeadline, '截止', 'Entries close', r.deadlineTimeHkt);
+    push(r.ballotResultDate, '抽籤結果', 'Ballot results');
+    cands.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    if (cands.length) {
+      const c = cands[0];
+      next = ' · ' + (en ? c.en : c.zh) + ' ' + fmtPkgDate(c.date, en)
+        + (c.timeHkt ? (en ? ' (Hong Kong ' + c.timeHkt + ')' : '（香港時間 ' + c.timeHkt + '）') : '');
+    }
+  }
+  return '<div style="font-size:13.5px;margin-top:8px"><span style="font-weight:700">' + (en ? 'Entry status: ' : '報名狀態：') + '</span>' + esc(status + next)
+    + ' <a href="/race/' + encodeURIComponent(r.sourceKey) + '" style="color:var(--accent);font-weight:700">' + (en ? 'Details →' : '詳情 →') + '</a></div>';
+}
+
 function card(r, en) {
   const tp = r.travelPackage;
   const name = en ? (r.nameEn || r.nameZh || '') : (r.nameZh || r.nameEn || '');
@@ -125,6 +162,7 @@ function card(r, en) {
     + '<div style="font-weight:900;font-size:16.5px">' + esc(name) + '</div>'
     + (meta ? '<div style="color:var(--dim);font-size:13px;margin-top:3px">' + meta + '</div>' : '')
     + notOpenHtml(r, en)
+    + pkgStatusHtml(r, en, !!notOpenHtml(r, en))
     + (dist ? '<div style="font-size:13.5px;margin-top:8px">' + (en ? 'Distances: ' : '距離：') + esc(dist) + '</div>' : '')
     + (contents ? '<div style="font-size:13.5px;margin-top:2px">' + (en ? 'Package: ' : '套票：') + esc(contents) + '</div>' : '')
     + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">'
