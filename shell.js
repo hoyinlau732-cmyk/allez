@@ -6460,14 +6460,14 @@ function entryTypeLabel(r) {
     if (t === 'ballot') return 'Ballot';
     if (t === 'fcfs' || t === 'first_come') return 'First come, first served';
     if (t === 'qualifying') return 'Qualifying standard';
-    if (t === 'mixed') return 'Ballot (domestic) · first-come (overseas)';
+    if (t === 'mixed') return 'Multiple entry routes';
     if (t === 'member') return 'Members first';
     return 'See the race page';
   }
   if (t === 'ballot') return '抽籤';
   if (t === 'fcfs' || t === 'first_come') return '先到先得';
   if (t === 'qualifying') return '成績達標';
-  if (t === 'mixed') return '國內抽籤・海外先到先得';
+  if (t === 'mixed') return '多種報名途徑';
   if (t === 'member') return '會員優先';
   return '見賽事頁';
 }
