@@ -4877,7 +4877,7 @@ function cardFeeLine(r) {
   var v = feeHkdOf(r);
   if (v === null) return '';
   var note = (EN && r.feeNoteEn) ? r.feeNoteEn : (r.feeNote || '');
-  var approx = !/HK\$|港幣/.test(String(note));
+  var approx = !/HK[$]|港幣/.test(String(note));
   if (EN) return 'Entry fee from ' + (approx ? '≈ ' : '') + 'HK$' + Math.round(v).toLocaleString('en-US');
   return '報名費' + (approx ? '約 ' : '') + 'HK$' + Math.round(v).toLocaleString('en-US') + ' 起';
 }
@@ -7242,8 +7242,8 @@ function profilePayload(p) {
 function matchBudgetNum(p) {
   var s = String((p && p.budget) || '');
   if (!s) return null;
-  s = s.replace(/\d+\s*(公里|km|k)\b/gi, ' ').replace(/(半馬|全馬|馬拉松)/g, ' ');
-  var m = s.match(/(\d[\d,]*(?:\.\d+)?)/g);
+  s = s.replace(/\\d+\\s*(公里|km|k)\\b/gi, ' ').replace(/(半馬|全馬|馬拉松)/g, ' ');
+  var m = s.match(/(\\d[\\d,]*(?:\\.\\d+)?)/g);
   if (!m) return null;
   var nums = m.map(function (x) { return parseFloat(x.replace(/,/g, '')); }).filter(function (n) { return n >= 50; });
   if (!nums.length) return null;
