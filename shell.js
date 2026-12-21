@@ -7925,7 +7925,7 @@ function calShowDay(key) {
     if (entryWindow(r) ? entryOpenDateOf(r) === key : (r.ballotOpenDate === key || r.entryOpenDate === key)) kdRows.push({ r: r, t: entryWindow(r) ? entryWindowText(r) : (EN ? 'Entries open' : '開報') });
     if (r.ballotResultDate === key) kdRows.push({ r: r, t: EN ? 'Ballot results announced' : '公布抽籤結果' });
     if (r.ballotPayDeadline === key) kdRows.push({ r: r, t: EN ? 'Payment deadline' : '繳費期限' });
-    if (Array.isArray(r.entryRoutes)) for (var rci2 = 0; rci2 < r.entryRoutes.length; rci2++) { var rc2 = r.entryRoutes[rci2]; if (rc2 && rc2.closeDate === key && rc2.closeDate !== r.entryDeadline && routeStatusOf(rc2) === 'open') kdRows.push({ r: r, t: (EN ? (rc2.nameEn || rc2.nameZh || 'Route') : (rc2.nameZh || rc2.nameEn || '途徑')) + (EN ? ' closes' : '截止') }); }
+    if (Array.isArray(r.entryRoutes)) for (var rci2 = 0; rci2 < r.entryRoutes.length; rci2++) { var rc2 = r.entryRoutes[rci2]; if (rc2 && rc2.closeDate === key && rc2.closeDate !== r.entryDeadline && routeStatusOf(rc2) === 'open') kdRows.push({ r: r, t: (EN ? (rc2.nameEn || rc2.nameZh || 'Route') : (rc2.nameZh || rc2.nameEn || '途徑')) + (EN ? ' closes' : '截止') + (rc2.closeTime ? timeSuffix(rc2.closeTime, rc2.closeTz, rc2.closeTzEn, rc2.closeTimeHkt, rc2.closeDate) : '') }); }
   });
   var p = key.split('-');
   var head = EN ? (Number(p[1]) + '/' + Number(p[2])) : (Number(p[1]) + '月' + Number(p[2]) + '日');
