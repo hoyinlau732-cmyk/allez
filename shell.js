@@ -1693,6 +1693,13 @@ function dlChip(r) {
   // The effective closing date mirrors entryPhase: the entry deadline,
   // or the ballot close for ballot races that store only that.
   var dlDate = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null);
+  // Bridge Turn 15 (R126/R129): a partial race with no headline entry
+  // deadline may still carry a verified closing on the record — the
+  // ballot close (Vancouver) or a route close such as a waiting-list
+  // deadline (Vienna). latestCloseDate already gathers exactly those;
+  // without this fallback the chip claimed 截止日期：待核實 on the same
+  // page that lists the verified closing time.
+  if (!dlDate && p === 'partial') dlDate = latestCloseDate(r);
   if (!dlDate) {
     if (p === 'unannounced') return '<span class="dlchip dl-tbc">截止：官方未公布</span>';
     if (p === 'closed') return '<span class="dlchip dl-grey">已截止</span>';

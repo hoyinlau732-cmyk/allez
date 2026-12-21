@@ -6085,7 +6085,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-20",
+   "lastVerified": "2026-12-21",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -6171,7 +6171,58 @@
      "startTimeNoteZh": null,
      "startTimeNoteEn": null
     }
-   ]
+   ],
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "XL（現行最終階段，未包 GST）",
+      "amount": 199,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "XL (current final tier, before GST)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "Sprint（現行最終階段，未包 GST）",
+      "amount": 137,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Sprint (current final tier, before GST)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "Discovery（現行最終階段，未包 GST）",
+      "amount": 98,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Discovery (current final tier, before GST)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "Fun Kids（現行最終階段，未包 GST）",
+      "amount": 45,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Fun Kids (current final tier, before GST)"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 199,
+     "currency": "SGD",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "hkgsa-age-group-sc-champs-2027",
@@ -8548,7 +8599,7 @@
    "organiser": "Challenge Family",
    "eventsNote": "「100」賽制（游泳 2K／單車 80K／跑步 18K）及 Aquabike",
    "entryMethod": "先到先得，經 Challenge Family 官網報名",
-   "feeNote": "個人組 NZ$470（早鳥）／NZ$520（標準）／NZ$575（後期，11 月 15 日至 2 月 7 日）；隊際 NZ$605／660／715；Aquabike NZ$299／335／365；非 Triathlon NZ 年度會員另加一日會籍 NZ$29",
+   "feeNote": "個人組 NZ$470（早鳥）／NZ$520（標準）／NZ$575（後期，11 月 15 日至 2 月 7 日）；隊際 NZ$605／NZ$660／NZ$715；Aquabike NZ$299／NZ$335／NZ$365；非 Triathlon NZ 年度會員另加一日會籍 NZ$29",
    "entryDeadline": "2027-02-07",
    "entryOpenDate": "2026-05-15",
    "ballotOpenDate": null,
@@ -8572,7 +8623,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Individual NZ$470 (early bird) / NZ$520 (standard) / NZ$575 (late, 15 Nov – 7 Feb); Team NZ$605 / 660 / 715; Aquabike NZ$299 / 335 / 365; plus a NZ$29 Triathlon NZ one-day membership if not an annual member",
+   "feeNoteEn": "Individual NZ$470 (early bird) / NZ$520 (standard) / NZ$575 (late, 15 Nov – 7 Feb); Team NZ$605 / NZ$660 / NZ$715; Aquabike NZ$299 / NZ$335 / NZ$365; plus a NZ$29 Triathlon NZ one-day membership if not an annual member",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -8625,7 +8676,48 @@
      "startTimeNoteZh": null,
      "startTimeNoteEn": null
     }
-   ]
+   ],
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "個人組（現行後期）",
+      "amount": 575,
+      "currency": "NZD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Individual (current late tier)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "隊際（現行後期）",
+      "amount": 715,
+      "currency": "NZD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Team (current late tier)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "Aquabike（現行後期）",
+      "amount": 365,
+      "currency": "NZD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Aquabike (current late tier)"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 575,
+     "currency": "NZD",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "china-coast-marathon-2027",
@@ -15090,7 +15182,7 @@
    "organiser": "UTMB World Series",
    "eventsNote": "168K（4 月 2 日）、110K／69K／42K（4 月 3 日）、21K（4 月 4 日）；69K／42K／21K 已售罄",
    "entryMethod": "先到先得，經 istria.utmb.world 報名；至額滿或 2027 年 1 月 31 日",
-   "feeNote": "168K €320.63；110K €270.00（其他距離收費以官方報名頁為準）",
+   "feeNote": "168K €320.63；110K €270.00；69K／42K／21K 已售罄（費用已包報名費、處理費及增值稅）",
    "entryDeadline": "2027-01-31",
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -15114,7 +15206,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "168K €320.63; 110K €270.00 (fees for other distances as on the official entry page)",
+   "feeNoteEn": "168K €320.63; 110K €270.00; 69K / 42K / 21K sold out (fees include the entry fee, processing fee and VAT)",
    "guideStepsEn": [
     "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
@@ -15123,7 +15215,7 @@
    ],
    "startTime": "17:00（168K，4 月 2 日）・07:00（110K，4 月 3 日）・09:00（69K，4 月 3 日）・12:00（42K，4 月 3 日）・10:00（21K，4 月 4 日）",
    "startTimeEn": "17:00 (168K, 2 Apr) · 07:00 (110K, 3 Apr) · 09:00 (69K, 3 Apr) · 12:00 (42K, 3 Apr) · 10:00 (21K, 4 Apr)",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "nameJa": "イストリア100 by UTMB",
    "organiserJa": "UTMBワールドシリーズ",
    "venueJa": "大会本部はウマグ。各距離のスタートはラビン／ブゼト／モトブン／グロジュニャン",
@@ -15159,7 +15251,9 @@
      "startTimeNoteEn": "17:00 (168K, 2 Apr) · 07:00 (110K, 3 Apr) · 09:00 (69K, 3 Apr) · 12:00 (42K, 3 Apr) · 10:00 (21K, 4 Apr)"
     }
    ],
-   "entryType": "fcfs"
+   "entryType": "fcfs",
+   "qualifyNote": "長距離組別須持有有效 UTMB Index，參賽條件以官方報名頁公布為準。",
+   "qualifyNoteEn": "Longer distances require a valid UTMB Index; entry conditions are as published on the official registration page."
   },
   {
    "sourceKey": "hyrox-houston-2027",
@@ -17916,7 +18010,7 @@
    "organiser": "VCM Group",
    "eventsNote": "全程馬拉松（已售罄；免費候補名單開放至 2027 年 3 月 7 日）、半程馬拉松（已售罄；候補名單開放）、接力（已售罄；候補名單開放）、10K（仍接受報名）、5K（仍接受報名）",
    "entryMethod": "先到先得，經官方 events 平台報名；全馬、半馬及接力已於 2026 年 9 月售罄，免費候補名單開放至 2027 年 3 月 7 日；10K 及 5K 仍接受報名",
-   "feeNote": "全馬 €155（已售罄；免費候補名單至 2027 年 3 月 7 日，獲分配名額時才自動扣款）",
+   "feeNote": "全馬 €155（已售罄；免費候補名單至 2027 年 3 月 7 日，獲分配名額時才自動扣款）；10K €55（接受報名至 2027 年 4 月 11 日）；5K €40（接受報名）",
    "entryDeadline": null,
    "entryOpenDate": "2026-04-19",
    "ballotOpenDate": null,
@@ -17940,7 +18034,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Marathon €155 (sold out; free waiting list until 7 March 2027, charged automatically only if a place is allocated)",
+   "feeNoteEn": "Marathon €155 (sold out; free waiting list until 7 March 2027, charged automatically only if a place is allocated); 10K €55 (entries open until 11 April 2027); 5K €40 (entries open)",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -17951,7 +18045,7 @@
    "entryMethodEn": "First come, first served via the official events platform; the marathon, half marathon and relay sold out in September 2026, with a free waiting list open until 7 March 2027; the 10K and 5K are still open for entries",
    "startTime": "09:00",
    "startTimeEn": "09:00",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "eventsNoteEn": "Marathon (sold out; free waiting list open until 7 March 2027), Half Marathon (sold out; waiting list open), Relay (sold out; waiting list open), 10K (entries open), 5K (entries open)",
    "partialNote": "10K・5K 開放；全馬・半馬・接力候補",
    "partialNoteEn": "10K & 5K open; marathon, half marathon & relay waiting list only",
@@ -17963,6 +18057,23 @@
      "closeDate": "2027-03-07",
      "noteZh": "免費登記候補；獲分配名額時才自動扣款。",
      "noteEn": "Free to join; payment is taken automatically only if you are allocated a place."
+    },
+    {
+     "type": "fcfs",
+     "nameZh": "10K（Tchibo Coffee Run）",
+     "nameEn": "10K (Tchibo Coffee Run)",
+     "status": "open",
+     "closeDate": "2027-04-11",
+     "noteZh": "先到先得，報名費 €55，報名至 2027 年 4 月 11 日。",
+     "noteEn": "First come, first served; entry fee €55; entries close 11 April 2027."
+    },
+    {
+     "type": "fcfs",
+     "nameZh": "5K（Vienna 5K）",
+     "nameEn": "5K (Vienna 5K)",
+     "status": "open",
+     "noteZh": "先到先得，報名費 €40。",
+     "noteEn": "First come, first served; entry fee €40."
     }
    ],
    "stages": [
