@@ -9862,7 +9862,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "一般組別不設成績門檻，但須符合資格文件要求：2027 年 FIDAL 屬會會員，或持 Runcard（20 歲以上）連有效田徑醫療證書，或 Runcard-EPS；海外跑手可憑所屬國家田徑總會會籍連自我聲明參加競賽組，或參加非競賽旅遊組別。",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -9933,7 +9933,58 @@
     }
    ],
    "startTime": "09:00",
-   "startTimeEn": "09:00"
+   "startTimeEn": "09:00",
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "基本報名費（首 2,000 名）",
+      "amount": 38,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Basic entry fee (first 2,000 entrants)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "基本報名費（第 2,001–4,000 名）",
+      "amount": 45,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Basic entry fee (entrants 2,001–4,000)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "基本報名費（第 4,001 名起）",
+      "amount": 52,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Basic entry fee (from entrant 4,001)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "基本報名費（博覽會現場）",
+      "amount": 60,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Basic entry fee (at the Expo)"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 38,
+     "currency": "EUR",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "spartan-chichibu-2027",
@@ -11580,7 +11631,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "startTime": "07:00（全場；職業輪椅組 06:30、職業及精英女子組 06:40 先行）",
    "startTimeEn": "07:00 (full field; pro wheelchair 06:30, pro/elite women 06:40)"
   },
@@ -12002,7 +12053,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "ballot",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "entryRoutes": [
     {
      "type": "charity",
@@ -14833,7 +14884,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -14893,10 +14944,115 @@
    "eventsNoteKo": "트라이애슬론: Sprint (750m/18K/5K), XL (1.5K/40K/10K) 등의 부문",
    "entryMethodKo": "선착순, MetaSport 공식 웹사이트에서 접수; 접수 개시됨, 3개 대회 패키지 있음",
    "fee": {
-    "status": "unannounced",
-    "items": [],
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "XL（一般階段，未包 GST）",
+      "amount": 235,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "XL (standard tier, before GST)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "XL（最終階段，未包 GST）",
+      "amount": 259,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "XL (final tier, before GST)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "Sprint（一般階段，未包 GST）",
+      "amount": 157,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Sprint (standard tier, before GST)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "Sprint（最終階段，未包 GST）",
+      "amount": 170,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Sprint (final tier, before GST)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "Sprint 接力（一般階段，未包 GST）",
+      "amount": 238,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Sprint Relay (standard tier, before GST)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "Sprint 接力（最終階段，未包 GST）",
+      "amount": 265,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Sprint Relay (final tier, before GST)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "Discovery（一般階段，未包 GST）",
+      "amount": 108,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Discovery (standard tier, before GST)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "Discovery（最終階段，未包 GST）",
+      "amount": 118,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Discovery (final tier, before GST)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "青少年（一般階段，未包 GST）",
+      "amount": 98,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Youth (standard tier, before GST)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "青少年（最終階段，未包 GST）",
+      "amount": 110,
+      "currency": "SGD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Youth (final tier, before GST)"
+     }
+    ],
     "surcharges": [],
-    "referenceItems": []
+    "headline": {
+     "amount": 235,
+     "currency": "SGD",
+     "kind": "entry"
+    }
    }
   },
   {
@@ -15042,7 +15198,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "長距離組別須持有效 UTMB Index；參賽前須於 MyUTMB 上載醫療證書及榮譽聲明。",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "fee": {
     "status": "published",
     "items": [
@@ -16444,7 +16600,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "tbcKind": "unannounced",
    "fee": {
     "status": "unannounced",
@@ -18365,7 +18521,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -19893,7 +20049,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站設 IRONMAN 70.3 世界錦標賽資格名額；於意大利作賽須持有國家三項鐵人總會牌照或 FITRI 一日牌照。",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -19992,7 +20148,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-19",
@@ -20066,7 +20222,68 @@
    "eventsNoteKo": "풀코스, 하프, 10K, 5K (4월 24일); 다음 날 1마일, KiDS ROCK, Doggie Dash",
    "entryMethodKo": "선착순, Rock 'n' Roll 공식 웹사이트에서 접수",
    "startTime": "07:00（全馬、半馬）・06:30（10K、5K），4 月 24 日，起點 6th & Demonbreun（當地時間）",
-   "startTimeEn": "07:00 (marathon, half marathon) · 06:30 (10K, 5K), 24 Apr, start at 6th & Demonbreun (local time)"
+   "startTimeEn": "07:00 (marathon, half marathon) · 06:30 (10K, 5K), 24 Apr, start at 6th & Demonbreun (local time)",
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "全馬（連處理費）",
+      "amount": 176,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Marathon (all-in, incl. processing fees)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "半馬（連處理費）",
+      "amount": 162.75,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Half marathon (all-in, incl. processing fees)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "10K（連處理費）",
+      "amount": 145.96,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "10K (all-in, incl. processing fees)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "5K（連處理費）",
+      "amount": 94.51,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "5K (all-in, incl. processing fees)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "1 英里（連處理費）",
+      "amount": 37.79,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "1 Mile (all-in, incl. processing fees)"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 176,
+     "currency": "USD",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "hamburg-marathon-2027",
@@ -21061,7 +21278,7 @@
    "openTime": "09:00",
    "openTimeHkt": "16:00",
    "entryMethodEn": "First come, first served via the official website (MyUTMB account); UTMB Index holders could enter from 4 August 2026, 09:00 WEST, and general entries opened 6 August 2026, 09:00 WEST (16:00 Hong Kong time); overseas runners may enter",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -23800,7 +24017,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -23939,7 +24156,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "fee": {
     "status": "published",
     "items": [
@@ -24986,7 +25203,7 @@
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "open",
+   "entryStatus": "partial",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -25011,7 +25228,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "fee": {
     "status": "published",
     "items": [
@@ -25566,7 +25783,7 @@
     "sourcesLine": "資料來源：Trail of the Kings – Lake Toba by UTMB 官方網站報名資訊及賽程頁，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official Trail of the Kings – Lake Toba by UTMB entry information and event schedule pages, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -29129,7 +29346,7 @@
    "entryMethodEn": "First come, first served via mrww.utmb.world with a MyUTMB account: runners with a valid UTMB Index entered first, 18 Aug 2026 11:00 CEST to 20 Aug 2026 11:00 CEST, then entry opened to all runners until places fill; no waiting list",
    "entryType": "fcfs",
    "eventsNoteEn": "Les Sentiers des Valdôtains 120 km (8,200 m D+), Monte Rosa Trail 82 km (6,300 m D+), Walserwaeg Trail 43 km (3,100 m D+), Gressoney Lys Trail 35 km (1,800 m D+), Regina Margherita Trail 15 km (650 m D+), Junior Walser Trail 9 km (600 m D+), plus Becca Pink 4 km",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -30092,7 +30309,7 @@
    ],
    "entryMethodEn": "First come, first served via MyUTMB; UTMB Index holders had priority entry from 22 September 2026 14:00 CEST, general entry from 24 September 2026 14:00; closes 21 July 2027 00:00 CEST or when full, no waiting list; the 100 Miles requires a UTMB Index in the 100K/100M category and the Endurance Trail one in the 50K/100K/100M category",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-19",
+   "lastVerified": "2026-12-21",
    "fee": {
     "status": "published",
     "items": [
