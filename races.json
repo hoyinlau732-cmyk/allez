@@ -10311,6 +10311,7 @@
    "endDate": null,
    "dateLabel": null,
    "venue": "起點：國債報償紀念公園一帶",
+      "venueEn": "Start: around the National Debt Compensation Memorial Park",
    "organiser": "Daegu Metropolitan City",
    "eventsNote": "全程馬拉松、10K、5K 健康跑",
    "entryMethod": "經官網「Foreigner Registration」先到先得；第一、二輪已結束，第三輪（最後一輪）於 2026 年 12 月 22 日 10:00–18:00（韓國時間）接受申請，12 月 23–24 日繳費；第三輪海外跑手資格官方未有公布。退費申請已於 2026 年 12 月 10 日 23:59（韓國時間）截止。官網報名與套票為不同渠道：套票名額由 Holication 售賣，不受官網輪次時間限制。",
@@ -10346,7 +10347,7 @@
     "soldOut": false
    },
    "feeNoteEn": "Marathon KRW 90,000; 10K KRW 60,000; 5K health run KRW 30,000",
-   "lastVerified": "2026-12-20",
+   "lastVerified": "2026-12-21",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",

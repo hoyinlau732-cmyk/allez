@@ -1237,14 +1237,14 @@ function closingInstantMs(r) {
     if (bcS && ecS.date === bcS.date) return stageInstantMs(bcS.date, bcS.time, bcS.tzLabelZh, bcS.tzLabelEn, bcS.timeHkt);
     return null;
   }
-  if (!r.entryDeadline && r.entryType === 'ballot' && bcS) return stageInstantMs(bcS.date, bcS.time, bcS.tzLabelZh, bcS.tzLabelEn, bcS.timeHkt);
+  if (!r.entryDeadline && bcS) return stageInstantMs(bcS.date, bcS.time, bcS.tzLabelZh, bcS.tzLabelEn, bcS.timeHkt);
   if (r.entryDeadline) {
     var t = stageInstantMs(r.entryDeadline, r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt);
     if (t !== null) return t;
     if (r.ballotCloseDate && r.entryDeadline === r.ballotCloseDate) return stageInstantMs(r.ballotCloseDate, r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt);
     return null;
   }
-  if (r.entryType === 'ballot' && r.ballotCloseDate) return stageInstantMs(r.ballotCloseDate, r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt);
+  if (r.ballotCloseDate) return stageInstantMs(r.ballotCloseDate, r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt);
   return null;
 }
 function openingInstantMs(r) {
@@ -1751,7 +1751,7 @@ function dlChip(r) {
     return '<span class="dlchip dl-tbc">截止：待核實</span>';
   }
   var dlT = r.entryDeadline ? dlTimeTxt(r) : ballotCloseTimeTxt(r);
-  var d = daysTo(dlDate);
+  var d = cdDaysMs(closingInstantMs(r), dlDate);
   if (p === 'partial') {
     var latP = latestCloseDate(r);
     var dlp = latP ? daysTo(latP) : null;
@@ -4878,8 +4878,8 @@ function cardFeeLine(r) {
   if (v === null) return '';
   var note = (EN && r.feeNoteEn) ? r.feeNoteEn : (r.feeNote || '');
   var approx = !/HK[$]|港幣/.test(String(note));
-  if (EN) return 'Entry fee from ' + (approx ? '≈ ' : '') + 'HK$' + Math.round(v).toLocaleString('en-US');
-  return '報名費' + (approx ? '約 ' : '') + 'HK$' + Math.round(v).toLocaleString('en-US') + ' 起';
+  if (EN) return 'Entry fee ' + (approx ? '≈ ' : '') + 'HK$' + Math.round(v).toLocaleString('en-US');
+  return '報名費' + (approx ? '約 ' : '') + 'HK$' + Math.round(v).toLocaleString('en-US');
 }
 function entryTypeLabel(r) {
   var m = {
@@ -5088,8 +5088,8 @@ function feeShort(r) {
   // 售罄/sold out, is not visible), so "from HK$X" must never stand
   // alone as what reads as a live offer.
   var cm = feeClosed(r) ? feeClosedMark(r) : '';
-  if (EN) return 'Entry fee from ' + (approx ? '≈ ' : '') + 'HK$' + Math.round(v).toLocaleString('en-US') + cm;
-  return '報名費' + (approx ? '約 ' : '') + 'HK$' + Math.round(v).toLocaleString('en-US') + ' 起' + cm;
+  if (EN) return 'Entry fee ' + (approx ? '≈ ' : '') + 'HK$' + Math.round(v).toLocaleString('en-US') + cm;
+  return '報名費' + (approx ? '約 ' : '') + 'HK$' + Math.round(v).toLocaleString('en-US') + cm;
 }
 function renderDefaultPreview() {
   var wrap = document.getElementById('ai-default');
@@ -6385,7 +6385,7 @@ function keyStage(r) {
   if (r.payDeadline) cands.push({ d: r.payDeadline, zh: '日後繳費截止', zh0: '繳費截止', en: 'days to payment deadline', en0: 'Payment deadline' });
   if (r.ballotResultDate) cands.push({ d: r.ballotResultDate, zh: '日後公布結果', zh0: '公布結果', en: 'days to results', en0: 'Results' });
   var best = null;
-  cands.forEach(function (c) { var n = daysToDate(c.d); if (n !== null && n >= 0 && (!best || c.d < best.d)) { c.n = n; best = c; } });
+  cands.forEach(function (c) { var n = daysToDate(c.d); if (n !== null && (c.d === r.entryDeadline || c.d === r.ballotCloseDate)) { var cmsK = closingInstantMs(r); var hdK = cmsK !== null ? hkDateOfMs(cmsK) : null; if (hdK) n = daysToDate(hdK); } if (n !== null && n >= 0 && (!best || c.d < best.d)) { c.n = n; best = c; } });
   if (best) return best;
   if (r.startDate) { var m = daysToDate(r.startDate); if (m !== null && m >= 0) return { d: r.startDate, n: m, zh: '日後比賽', zh0: '比賽', en: 'days to race day', en0: 'Race day' }; }
   return null;
@@ -9005,6 +9005,8 @@ const EN_SUBS = [
   ["'<span class=\"dlchip dl-tbc\">截止：待核實</span>'", "'<span class=\"dlchip dl-tbc\">Deadline: verification pending</span>'"],
   ["return '<span class=\"dlchip dl-warn\">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + fmtMDW(dlDate) + dlT + '</span>';",
    "return '<span class=\"dlchip dl-warn\">' + dlLabel(r) + ': ' + d + (d === 1 ? ' day' : ' days') + ' left · ' + fmtMDW(dlDate) + dlT + '</span>';"],
+  ["return '<span class=\"dlchip dl-amber\">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + fmtMDW(dlDate) + dlT + '</span>';",
+   "return '<span class=\"dlchip dl-amber\">' + dlLabel(r) + ': ' + d + (d === 1 ? ' day' : ' days') + ' left · ' + fmtMDW(dlDate) + dlT + '</span>';"],
   ["return '<span class=\"dlchip dl-amber\">今個月' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';",
    "return '<span class=\"dlchip dl-amber\">' + dlLabel(r) + ' this month · ' + fmtMDW(dlDate) + dlT + '</span>';"],
   ["return '<span class=\"dlchip\">' + dlLabel(r) + ' ' + fmtMDW(dlDate) + dlT + '</span>';",

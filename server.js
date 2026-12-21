@@ -348,14 +348,14 @@ function closingInstantMs(r) {
     if (bcS && ecS.date === bcS.date) return stageInstantMs(bcS.date, bcS.time, bcS.tzLabelZh, bcS.tzLabelEn, bcS.timeHkt);
     return null;
   }
-  if (!r.entryDeadline && r.entryType === 'ballot' && bcS) return stageInstantMs(bcS.date, bcS.time, bcS.tzLabelZh, bcS.tzLabelEn, bcS.timeHkt);
+  if (!r.entryDeadline && bcS) return stageInstantMs(bcS.date, bcS.time, bcS.tzLabelZh, bcS.tzLabelEn, bcS.timeHkt);
   if (r.entryDeadline) {
     var t = stageInstantMs(r.entryDeadline, r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt);
     if (t !== null) return t;
     if (r.ballotCloseDate && r.entryDeadline === r.ballotCloseDate) return stageInstantMs(r.ballotCloseDate, r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt);
     return null;
   }
-  if (r.entryType === 'ballot' && r.ballotCloseDate) return stageInstantMs(r.ballotCloseDate, r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt);
+  if (r.ballotCloseDate) return stageInstantMs(r.ballotCloseDate, r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt);
   return null;
 }
 function openingInstantMs(r) {
