@@ -3357,10 +3357,28 @@ function entryRoutesOf(r) {
   var routes = [];
   var hasBallot = !!(r.ballotOpenDate || r.ballotCloseDate);
   if (hasBallot && !hasType('ballot')) {
+    // Bridge Turn 21 (R137): the derived ballot route must carry the
+    // verified closing TIME, not just the date. Many records store the
+    // ballot times only on the structured ballot-close stage, or only
+    // on the headline deadline fields when entryDeadline == the ballot
+    // close (the closingInstantMs / dlTimeTxt fallback chain). Without
+    // them routeStatusOf fell back to a date-only comparison and the
+    // route chip kept reading 抽籤中 for hours after the ballot had
+    // closed at its published time (Valencia, closed 17:59 HKT, chip
+    // still open at 18:08) while the page-top badge had already flipped.
+    var boS = stageOf(r, 'ballot-open'), bcS = stageOf(r, 'ballot-close'), brS = stageOf(r, 'ballot-result');
+    var bCloseTime = r.ballotCloseTime || (bcS && bcS.date === r.ballotCloseDate ? bcS.time : null)
+      || (r.entryDeadline && r.ballotCloseDate && String(r.entryDeadline).slice(0, 10) === String(r.ballotCloseDate).slice(0, 10) ? r.deadlineTime : null);
+    var bCloseTz = r.ballotCloseTz || (bcS && bcS.date === r.ballotCloseDate ? bcS.tzLabelZh : null)
+      || (bCloseTime === r.deadlineTime && r.ballotCloseTime == null && !(bcS && bcS.time) ? r.deadlineTz : null);
+    var bCloseTzEn = r.ballotCloseTzEn || (bcS && bcS.date === r.ballotCloseDate ? bcS.tzLabelEn : null)
+      || (bCloseTime === r.deadlineTime && r.ballotCloseTime == null && !(bcS && bcS.time) ? r.deadlineTzEn : null);
+    var bCloseHkt = r.ballotCloseTimeHkt || (bcS && bcS.date === r.ballotCloseDate ? bcS.timeHkt : null)
+      || (bCloseTime === r.deadlineTime && r.ballotCloseTime == null && !(bcS && bcS.time) ? r.deadlineTimeHkt : null);
     routes.push({ type: 'ballot', derived: true,
-      openDate: r.ballotOpenDate, openTime: r.ballotOpenTime, openTz: r.ballotOpenTz, openTzEn: r.ballotOpenTzEn, openTimeHkt: r.ballotOpenTimeHkt,
-      closeDate: r.ballotCloseDate, closeTime: r.ballotCloseTime, closeTz: r.ballotCloseTz, closeTzEn: r.ballotCloseTzEn, closeTimeHkt: r.ballotCloseTimeHkt,
-      resultDate: r.ballotResultDate, resultTime: r.ballotResultTime, resultTz: r.ballotResultTz, resultTzEn: r.ballotResultTzEn, resultTimeHkt: r.ballotResultTimeHkt });
+      openDate: r.ballotOpenDate, openTime: r.ballotOpenTime || (boS && boS.date === r.ballotOpenDate ? boS.time : null), openTz: r.ballotOpenTz || (boS && boS.date === r.ballotOpenDate ? boS.tzLabelZh : null), openTzEn: r.ballotOpenTzEn || (boS && boS.date === r.ballotOpenDate ? boS.tzLabelEn : null), openTimeHkt: r.ballotOpenTimeHkt || (boS && boS.date === r.ballotOpenDate ? boS.timeHkt : null),
+      closeDate: r.ballotCloseDate, closeTime: bCloseTime, closeTz: bCloseTz, closeTzEn: bCloseTzEn, closeTimeHkt: bCloseHkt,
+      resultDate: r.ballotResultDate, resultTime: r.ballotResultTime || (brS && brS.date === r.ballotResultDate ? brS.time : null), resultTz: r.ballotResultTz || (brS && brS.date === r.ballotResultDate ? brS.tzLabelZh : null), resultTzEn: r.ballotResultTzEn || (brS && brS.date === r.ballotResultDate ? brS.tzLabelEn : null), resultTimeHkt: r.ballotResultTimeHkt || (brS && brS.date === r.ballotResultDate ? brS.timeHkt : null) });
   }
   var mainKind = '';
   if (r.entryType === 'fcfs' || r.entryType === 'qualifying') mainKind = r.entryType;
