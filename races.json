@@ -8314,6 +8314,7 @@
    "organiserEn": "High Five Events",
    "eventsNote": "全馬、半馬、5K",
    "entryMethod": "先到先得，經官網報名",
+   "entryMethodEn": "First come, first served — enter via the official website",
    "feeNote": "現行級別（2026 年 12 月上旬官方報名頁）：全馬 US$219、半馬 US$209、5K US$84；分級收費隨賽期接近上升，付款前以官方報名頁顯示為準",
    "entryDeadline": "2027-02-13",
    "entryOpenDate": "2026-05-12",
@@ -8347,6 +8348,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "精英組（Elite Field）設成績門檻，須於 2027 年 2 月 14 日前三年內取得：男子全馬 2:29／半馬 1:09、女子全馬 2:55／半馬 1:18；申請至 2026 年 12 月 31 日。一般組別不設成績要求。",
+   "qualifyNoteEn": "The Elite Field has qualifying standards: a result achieved within three years before 14 February 2027 — men: marathon 2:29 / half marathon 1:09; women: marathon 2:55 / half marathon 1:18. Applications close on 31 December 2026. The general categories have no qualifying standard.",
    "lastVerified": "2026-12-21",
    "preracePack": {
     "edition": "2027",

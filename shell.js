@@ -1589,7 +1589,7 @@ function stageTimeTxt(r, kind, dateStr) {
   if (dateStr && s.date && String(s.date).slice(0, 10) !== String(dateStr).slice(0, 10)) return '';
   return timeSuffix(s.time, s.tzLabelZh, s.tzLabelEn, s.timeHkt, s.date);
 }
-function dlTimeTxt(r) { var t = timeSuffix(r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt, r.entryDeadline); return t || stageTimeTxt(r, 'entry-close', r.entryDeadline); }
+function dlTimeTxt(r) { var t = timeSuffix(r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt, r.entryDeadline); if (t) return t; t = stageTimeTxt(r, 'entry-close', r.entryDeadline); if (t) return t; /* Bridge Turn 18 (R123 residual): when the headline entry deadline IS the ballot close (Gold Coast: entryDeadline = ballotCloseDate, time stored only on the ballot fields), the verified ballot closing time rides along — cards previously showed the date with no time while the deadlines page showed it. */ if (r.ballotCloseDate && r.entryDeadline && String(r.ballotCloseDate).slice(0, 10) === String(r.entryDeadline).slice(0, 10)) { t = timeSuffix(r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt, r.ballotCloseDate); if (t) return t; return stageTimeTxt(r, 'ballot-close', r.entryDeadline); } return ''; }
 /* Wave 18: segmented openings. Some organisers open categories at
    DIFFERENT times on the same day (Amsterdam 2027: half marathon
    10:00, marathon 12:00, 7.5K/other 14:00 CET — verified on the
@@ -6022,7 +6022,7 @@ function cdRowRoute(r, ra) {
       var hd2 = cms2 !== null ? hkDateOfMs(cms2) : null;
       if (hd2 && hd2 !== String(ra.route.closeDate).slice(0, 10)) hkPart = fmtMDW(hd2) + ' ' + hkPart;
     }
-    timeTxt = ' ' + ra.route.closeTime + (ra.route.closeTz ? ' (' + (EN ? (ra.route.closeTzEn || ra.route.closeTz) : ra.route.closeTz) + (hkPart ? (EN ? '; Hong Kong ' : '；香港 ') + hkPart : '') + ')' : '');
+    timeTxt = ' ' + ra.route.closeTime + (ra.route.closeTz ? (EN ? ' (' : '（') + (EN ? (ra.route.closeTzEn || ra.route.closeTz) : ra.route.closeTz) + (hkPart ? (EN ? '; Hong Kong ' : '；香港 ') + hkPart : '') + (EN ? ')' : '）') : '');
   }
   return '<div class="cd-wrap"><div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + esc(rname) + (EN ? ' closes ' : '截止 ') + fmtMDW(ra.date) + esc(timeTxt) + ' · ' + (EN ? 'Race day ' : '比賽日 ') + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div><div style="margin-top:4px">' + statusBadge(r) + '</div></div>'
