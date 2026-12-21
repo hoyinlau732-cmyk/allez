@@ -112,7 +112,17 @@ function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== u
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
 const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
 const RACES_ETAG = etagFor(RACES_JSON);
-const DATA_SLIM = Object.assign({}, DATA, { races: PUBLIC_RACES.map(slimRace), count: PUBLIC_RACES.length });
+// Freshness markers (decided-queue, 2026-12-21): the stored document's
+// generatedAt / sourceLastCheckedAt went stale (16 / 18 Dec) while the
+// catalogue's lastVerified reached 21 Dec, so AI agents reading the
+// full payload were told the data was older than it is. The markers
+// are computed, never stored: sourceLastCheckedAt is the catalogue's
+// maximum lastVerified, and the full-catalogue route stamps
+// generatedAt at response time (its ETag stays over the data payload,
+// like raceQueryResponse, so revalidation still works).
+const MAX_LAST_VERIFIED = PUBLIC_RACES.reduce((m, r) => { const v = r.lastVerified || r.verifiedAt || ''; return v > m ? v : m; }, '');
+function racesJsonNow() { return JSON.stringify(Object.assign({}, DATA, { generatedAt: new Date().toISOString(), sourceLastCheckedAt: MAX_LAST_VERIFIED || DATA.sourceLastCheckedAt, races: PUBLIC_RACES, count: PUBLIC_RACES.length })); }
+const DATA_SLIM = Object.assign({}, DATA, { generatedAt: new Date().toISOString(), sourceLastCheckedAt: MAX_LAST_VERIFIED || DATA.sourceLastCheckedAt, races: PUBLIC_RACES.map(slimRace), count: PUBLIC_RACES.length });
 const RACES_SLIM_JSON = JSON.stringify(DATA_SLIM);
 const RACES_SLIM_ETAG = etagFor(RACES_SLIM_JSON);
 const RANKINGS_JSON = JSON.stringify(RANKINGS);
@@ -4118,7 +4128,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/races') {
       // No recognised query parameter: the original full-catalogue
       // payload, byte-for-byte (agent layer v2, see raceQueryResponse).
-      if (!RACE_QUERY_PARAMS.some(p => url.searchParams.has(p))) return sendCachedJson(RACES_JSON, RACES_ETAG);
+      if (!RACE_QUERY_PARAMS.some(p => url.searchParams.has(p))) return sendCachedJson(racesJsonNow(), RACES_ETAG);
       const qr = raceQueryResponse(url.searchParams);
       if (qr.error) return send(400, qr.error);
       return sendCachedJson(qr.body, qr.etag);
