@@ -1765,6 +1765,11 @@ function dlChip(r) {
     var dlp = latP ? daysTo(latP) : null;
     if (latP && dlp !== null && dlp >= 0) return '<span class="dlchip dl-amber">' + (EN ? 'Some categories open · closes ' : '部分組別接受報名 · 截止 ') + fmtMDW(latP) + '</span>';
   }
+  // Bridge Turn 30 (R203/R204): a partial race whose only stored closing
+  // is the past ballot close must never read as fully closed — the groups
+  // still open are first come, first served with no fixed date, so the
+  // chip says exactly that instead of falling through to 已截止.
+  if (p === 'partial' && d !== null && d < 0) return '<span class="dlchip dl-tbc">' + (EN ? 'Some categories open · until full' : '部分組別接受報名 · 額滿即止') + '</span>';
   if (p === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + fmtMDW(dlDate) + '</span>';
   if (d === 0) return '<span class="dlchip dl-warn">今日' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';
   if (d !== null && d <= 7) return '<span class="dlchip dl-warn">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + fmtMDW(dlDate) + dlT + '</span>';
@@ -1902,8 +1907,12 @@ function card(r) {
     var cls = (dleft !== null && dleft >= 0 && dleft <= 14 && r.entryStatus !== 'closed') ? ' class="urgent"' : '';
     dlHtml = '<span' + cls + '>' + fmtMDW(r.entryDeadline) + (dleft !== null && dleft >= 0 && r.entryStatus !== 'closed' ? (dleft === 0 ? '（今日截止）' : '（還有 ' + dleft + ' 日）') : '') + '</span>';
     // Official deadline time + timezone (+ Hong Kong conversion),
-    // where the organiser publishes one and it is stored.
-    if (r.deadlineTime) dlHtml += dlTimeTxt(r);
+    // where the organiser publishes one and it is stored. Bridge
+    // Turn 30 (R205): use dlTimeTxt's own fallbacks (ballot-close /
+    // stage times) — gating on r.deadlineTime alone dropped the time
+    // for races that store it only on the ballot fields (Gold Coast).
+    var dltX = dlTimeTxt(r);
+    if (dltX) dlHtml += dltX;
     }
   }
   var guide = '';
