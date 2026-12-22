@@ -496,7 +496,18 @@ function entryPhaseSrv(r) {
   // phase only compared dates. closingInstantMs returns null for
   // date-only stages, which keep the date comparison below.
   const closeMs = closingInstantMs(r);
-  if (closeMs !== null) { if (Date.now() > closeMs) return 'closed'; }
+  // Bridge R200/R201: for a partial race the ballot close is NOT the
+  // final closing — groups still open first-come (Lavaredo 10K;
+  // Mont-Blanc 10K / Vertical KM / Young Race / Mini-Cross) carry no
+  // deadline and stay open until full, so the ballot-close instant
+  // must not stamp the whole race closed. The R70 latest-closing
+  // measure (effDl) decides instead: a partial race is closed only
+  // when every verified closing on the record has passed and no
+  // stored route is open now.
+  if (r.entryStatus === 'partial') {
+    if (!hasOpenRouteSrv(r) && effDl && effDl < hkToday()) return 'closed';
+  }
+  else if (closeMs !== null) { if (Date.now() > closeMs) return 'closed'; }
   else if (effDl && effDl < hkToday()) return 'closed';
   const od = entryOpenDateSrv(r);
   if (od && od > hkToday()) {
