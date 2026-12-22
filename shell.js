@@ -1373,7 +1373,15 @@ function entryPhase(r) {
     if (lat && daysToDate(lat) !== null && daysToDate(lat) >= 0) effDl = lat;
   }
   var closeMs = closingInstantMs(r);
-  if (closeMs !== null) { if (Date.now() > closeMs) return 'closed'; }
+  // Bridge R200/R201 (mirror of entryPhaseSrv in server.js): for a
+  // partial race the ballot close is NOT the final closing — groups
+  // still open first-come carry no deadline and stay open until full,
+  // so the ballot-close instant must not stamp the whole race closed.
+  // The R70 latest-closing measure (effDl) decides instead.
+  if (r.entryStatus === 'partial') {
+    if (!hasOpenRouteNow(r) && effDl && daysToDate(effDl) !== null && daysToDate(effDl) < 0) return 'closed';
+  }
+  else if (closeMs !== null) { if (Date.now() > closeMs) return 'closed'; }
   else if (effDl && daysToDate(effDl) !== null && daysToDate(effDl) < 0) return 'closed';
   // "Open" is a claim a runner acts on: it is only shown when the record
   // carries a verified entry window (a deadline or ballot dates) or a
@@ -2051,7 +2059,7 @@ function card(r) {
     + (ballotTxt && !lifecycleHtml(r) ? field('抽籤', ballotTxt) : '')
     + (r.qualifyNote && !elig ? field('達標', (KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : ((EN && r.qualifyNoteEn) ? r.qualifyNoteEn : r.qualifyNote))) : '')
     + field('獎金', r.prizeNote)
-    + field('備註', (EN && r.noteEn) ? r.noteEn : r.note)
+    + (DETAIL_CANON ? '' : field('備註', (EN && r.noteEn) ? r.noteEn : r.note))
     + '</div>'
     + (r.certNote ? '<div class="cert">' + esc(r.certNote) + '</div>' : '')
     + deep
@@ -4984,7 +4992,15 @@ function paintRaceDetail(host, key, r) {
   // Design build (item 1): the decision summary leads the page —
   // status, deadline, fee and qualifying answered before the deep
   // content starts.
-  html = decisionSummaryHtml(r) + html;
+  // Bridge R189 residual: the race note (e.g. SCHKM's side events)
+  // lived only inside the collapsed card detail, so detail-page
+  // readers never saw it. On the detail page it renders visibly under
+  // the decision summary instead (the card's own note field stands
+  // down under DETAIL_CANON, so it appears exactly once).
+  var dnote = EN ? (r.noteEn || r.note) : r.note;
+  html = decisionSummaryHtml(r)
+    + (dnote ? '<p class="p-note" style="margin-top:8px">' + (EN ? 'Note: ' : '備註：') + esc(dnote) + '</p>' : '')
+    + html;
   // Wave 14: sharing lives ON the detail page, not only inside the
   // entry action sheet — WhatsApp, Telegram and copy-link (the same
   // data-share / data-washare handlers the sheet uses, plus the new
