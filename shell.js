@@ -2051,7 +2051,7 @@ function card(r) {
     + (ballotTxt && !lifecycleHtml(r) ? field('抽籤', ballotTxt) : '')
     + (r.qualifyNote && !elig ? field('達標', (KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : ((EN && r.qualifyNoteEn) ? r.qualifyNoteEn : r.qualifyNote))) : '')
     + field('獎金', r.prizeNote)
-    + field('備註', r.note)
+    + field('備註', (EN && r.noteEn) ? r.noteEn : r.note)
     + '</div>'
     + (r.certNote ? '<div class="cert">' + esc(r.certNote) + '</div>' : '')
     + deep
