@@ -24578,7 +24578,7 @@
       "sourceUrl": "https://stockholmmarathon.se/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -24622,7 +24622,7 @@
           }
         ]
       },
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "published",
         "items": [
@@ -32879,7 +32879,7 @@
       "sourceUrl": "https://www.ironman.com/races/im703-wisconsin",
       "note": "翌日（9 月 12 日）同城舉行 IRONMAN Wisconsin 全程賽。",
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -32892,7 +32892,7 @@
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -33050,7 +33050,7 @@
       "sourceUrl": "https://www.ironman.com/races/im-france",
       "note": "同日 IRONMAN 70.3 Nice。",
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -33064,7 +33064,7 @@
       ],
       "entryMethodEn": "General registration is sold out; entries were via ironman.com, and any special entries are as shown on the official registration page",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -33105,7 +33105,7 @@
       "sourceUrl": "https://www.ironman.com/races/im-south-hokkaido",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -33119,7 +33119,7 @@
       ],
       "entryType": "fcfs",
       "startTime": "06:30",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -33457,7 +33457,7 @@
       "sourceUrl": "https://julianalps.utmb.world/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -33471,7 +33471,7 @@
       ],
       "entryMethodEn": "First come, first served, online at julianalps.utmb.world; a UTMB account is required. Runners with a valid UTMB Index could enter first; registration for all runners opened on 10 December at 10:00 CET. On-the-day entry only for distances not sold out.",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20"
+      "lastVerified": "2026-12-22"
     },
     {
       "sourceKey": "snowbasin-2027",
@@ -33506,7 +33506,7 @@
       "sourceUrl": "https://snowbasin.utmb.world/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -33520,7 +33520,7 @@
       ],
       "entryMethodEn": "First come, first served, online at snowbasin.utmb.world. Online registration closes Sunday 12 September 2027 at 11:59 pm PT or when sold out; after that, onsite entry at the BASECAMP expo only for distances not sold out. No race-day registration.",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "stages": [
         {
           "kind": "entry-close",
@@ -33673,7 +33673,7 @@
       "sourceUrl": "https://oslomaraton.no/en/distanser/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -33705,7 +33705,7 @@
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
       },
       "startTime": "09:00",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "published",
         "items": [
@@ -33785,7 +33785,7 @@
       "sourceUrl": "https://www.ironman.com/races/im-wales",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -33799,7 +33799,7 @@
       ],
       "entryMethodEn": "First come, first served via ironman.com; general registration for 2027 is sold out",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -33899,7 +33899,7 @@
       "sourceUrl": "https://couronsmtl.com/en/marathon-beneva/home",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -33913,7 +33913,7 @@
       ],
       "entryMethodEn": "First come, first served via the registration platform linked from the organiser's site; pricing is dynamic and shown at checkout",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20"
+      "lastVerified": "2026-12-22"
     },
     {
       "sourceKey": "grindstone-2027",
@@ -34244,7 +34244,7 @@
       "sourceUrl": "https://www.generali-berlin-marathon.com/en/registration/run",
       "note": "賽事冠名由 BMW 改為 Generali。",
       "lastYearNote": null,
-      "verifiedAt": "2026-12-16",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -34252,7 +34252,7 @@
       "tbcKind": null,
       "entryType": "ballot",
       "qualifyNote": "一般參賽資格：2009 年或之前出生。快速跑手組須提交2025或2026年在AIMS認證、USATF名錄或世界馬拉松大滿貫年齡組排名賽事跑出的全馬成績（1983至2009年出生：男子2:45、女子3:10；1968至1982年出生：2:55／3:30；1967年或以前：3:25／4:20），惟達標並不保證獲得名額。",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "keyRace": true,
       "feeNoteEn": "€215 (charged only if selected in the ballot)",
       "guideStepsEn": [
@@ -34493,7 +34493,7 @@
       "sourceUrl": "https://maratonwarszawski.com/wp-content/uploads/2026/09/Regulations_49-Warsaw-Marathon-1.pdf",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -34537,7 +34537,7 @@
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "nameKo": "바르샤바 마라톤",
       "organiserKo": "Fundacja Maraton Warszawski",
       "venueKo": "출발·결승점은 미정 (2026년: 문화과학궁전 옆 Świętokrzyska 거리)",
@@ -34576,7 +34576,118 @@
           "startTimeNoteEn": null
         }
       ],
-      "deadlineTimeHkt": "01:00"
+      "deadlineTimeHkt": "01:00",
+      "fee": {
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "全馬（波蘭居民，至 2026 年 9 月 30 日）",
+            "amount": 250,
+            "currency": "PLN",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Marathon (Polish residents, Until 30 September 2026)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬（波蘭居民，至 2026 年 12 月 31 日）",
+            "amount": 300,
+            "currency": "PLN",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Marathon (Polish residents, Until 31 December 2026)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬（波蘭居民，至 2027 年 2 月 28 日）",
+            "amount": 350,
+            "currency": "PLN",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Marathon (Polish residents, Until 28 February 2027)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬（波蘭居民，至 2027 年 5 月 31 日）",
+            "amount": 400,
+            "currency": "PLN",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Marathon (Polish residents, Until 31 May 2027)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬（波蘭居民，2027 年 6 月 1 日起）",
+            "amount": 500,
+            "currency": "PLN",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Marathon (Polish residents, From 1 June 2027)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬（非波蘭居民，至 2026 年 9 月 30 日）",
+            "amount": 63,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Marathon (non-Polish residents, Until 30 September 2026)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬（非波蘭居民，至 2026 年 12 月 31 日）",
+            "amount": 75,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Marathon (non-Polish residents, Until 31 December 2026)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬（非波蘭居民，至 2027 年 2 月 28 日）",
+            "amount": 88,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Marathon (non-Polish residents, Until 28 February 2027)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬（非波蘭居民，至 2027 年 5 月 31 日）",
+            "amount": 100,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Marathon (non-Polish residents, Until 31 May 2027)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬（非波蘭居民，2027 年 6 月 1 日起）",
+            "amount": 125,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Marathon (non-Polish residents, From 1 June 2027)"
+          }
+        ],
+        "surcharges": [],
+        "headline": {
+          "amount": 300,
+          "currency": "PLN",
+          "kind": "entry"
+        }
+      }
     },
     {
       "sourceKey": "cologne-marathon-2027",
@@ -34610,7 +34721,7 @@
       "sourceUrl": "https://www.generali-koeln-marathon.de",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -34641,7 +34752,7 @@
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "published",
         "items": [
@@ -34781,7 +34892,7 @@
       "sourceUrl": "https://www.ironman.com/races/im-barcelona",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -34800,7 +34911,7 @@
       ],
       "entryMethodEn": "General registration is sold out (the official race page shows 'Registration Sold Out') with only a 'Notify Me' sign-up on the page; entries were first come, first served via ironman.com",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -34991,7 +35102,7 @@
       "sourceUrl": "https://running-portugal.com/lisbon/marathon/en/info.html",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -35026,7 +35137,7 @@
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-20"
+      "lastVerified": "2026-12-22"
     },
     {
       "sourceKey": "chicago-marathon-2027",
@@ -35061,7 +35172,7 @@
       "sourceUrl": "https://www.chicagomarathon.com/apply/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": "2026-12-16",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -35069,7 +35180,7 @@
       "tbcKind": null,
       "entryType": "mixed",
       "qualifyNote": "參賽者於比賽日須年滿 16 歲，並須有能力於 6 小時 30 分 59 秒內完成全馬。時間達標組按比賽日年齡分組（16至34歲男子2:50:00、女子3:20:00，隨年齡組遞增至80歲以上4:50:00／5:20:00），成績須於2025年1月1日至2026年10月29日在USATF、世界田聯或同等機構認證賽道取得；另設過去十年完成芝加哥馬拉松五次或以上的Legacy Finisher保證名額。",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "keyRace": true,
       "feeNoteEn": "US$250 (US residents) / US$260 (non-US residents); a processing fee applies to all entry fees, at the amount shown in the official entry system",
       "guideStepsEn": [
