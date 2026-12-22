@@ -107,7 +107,7 @@ const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 // post-race URLs…) stay out of the slim payload; the full card on the
 // detail page / SCHKM hub fetches its one race from /api/race/<key>.
 // races.json itself is never modified here — only what is served.
-const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'venueEn', 'organiser', 'organiserEn', 'eventsNote', 'eventsNoteEn', 'entryMethod', 'entryMethodEn', 'qualifyNoteEn', 'feeNote', 'feeNoteEn', 'nameJa', 'organiserJa', 'venueJa', 'feeNoteJa', 'entryMethodJa', 'eventsNoteJa', 'qualifyNoteJa', 'nameKo', 'organiserKo', 'venueKo', 'feeNoteKo', 'entryMethodKo', 'eventsNoteKo', 'qualifyNoteKo', 'entryDeadline', 'entryStatus', 'certNote', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'deadlineTimeHkt', 'openTime', 'openTz', 'openTzEn', 'openTimeHkt', 'ballotOpenTime', 'ballotOpenTz', 'ballotOpenTzEn', 'ballotOpenTimeHkt', 'ballotCloseTime', 'ballotCloseTz', 'ballotCloseTzEn', 'ballotCloseTimeHkt', 'ballotResultTime', 'ballotResultTz', 'ballotResultTzEn', 'ballotResultTimeHkt', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn', 'aliases', 'partialNote', 'partialNoteEn', 'deadlineLabelZh', 'deadlineLabelEn', 'entryRoutes', 'openSegments', 'fee', 'stages', 'coreTier'];
+const SLIM_FIELDS = ['sourceKey', 'nameZh', 'nameEn', 'region', 'sport', 'raceType', 'startDate', 'endDate', 'dateLabel', 'venue', 'venueEn', 'organiser', 'organiserEn', 'eventsNote', 'eventsNoteEn', 'entryMethod', 'entryMethodEn', 'qualifyNoteEn', 'feeNote', 'feeNoteEn', 'nameJa', 'organiserJa', 'venueJa', 'feeNoteJa', 'entryMethodJa', 'eventsNoteJa', 'qualifyNoteJa', 'nameKo', 'organiserKo', 'venueKo', 'feeNoteKo', 'entryMethodKo', 'eventsNoteKo', 'qualifyNoteKo', 'entryDeadline', 'entryStatus', 'certNote', 'note', 'noteEn', 'deep', 'sourceUrl', 'entryType', 'entryOpenDate', 'ballotOpenDate', 'ballotCloseDate', 'ballotResultDate', 'lastVerified', 'verifiedAt', 'qualifyNote', 'tbcKind', 'keyRace', 'payDeadline', 'payNote', 'payNoteEn', 'docsList', 'docsListEn', 'preracePack', 'deadlineTime', 'deadlineTz', 'deadlineTzEn', 'deadlineTimeHkt', 'openTime', 'openTz', 'openTzEn', 'openTimeHkt', 'ballotOpenTime', 'ballotOpenTz', 'ballotOpenTzEn', 'ballotOpenTimeHkt', 'ballotCloseTime', 'ballotCloseTz', 'ballotCloseTzEn', 'ballotCloseTimeHkt', 'ballotResultTime', 'ballotResultTz', 'ballotResultTzEn', 'ballotResultTimeHkt', 'startTime', 'startTimeEn', 'entryWindowOpen', 'entryWindowClose', 'entryWindowLabelZh', 'entryWindowLabelEn', 'entryWindowTzZh', 'entryWindowTzEn', 'openRouteNote', 'openRouteNoteEn', 'aliases', 'partialNote', 'partialNoteEn', 'deadlineLabelZh', 'deadlineLabelEn', 'entryRoutes', 'openSegments', 'fee', 'stages', 'coreTier'];
 function slimRace(r) { const o = {}; for (const k of SLIM_FIELDS) if (r[k] !== undefined) o[k] = r[k]; o.hasPkg = hasLivePackageSrv(r); return o; }
 function etagFor(str) { return '"' + crypto.createHash('sha1').update(str).digest('hex').slice(0, 20) + '"'; }
 const RACES_JSON = JSON.stringify(Object.assign({}, DATA, { races: PUBLIC_RACES, count: PUBLIC_RACES.length }));
@@ -2590,6 +2590,18 @@ function agentRace(r, phase) {
   if (r.startDate) o.startDate = r.startDate;
   if (r.endDate) o.endDate = r.endDate;
   if (r.venue) o.venue = r.venue;
+  // Bridge turn 28 (R180/R197 residual): the English venue / organiser
+  // and the events / note lines were stored but never projected here,
+  // so agents reading the API fell back to the Chinese venue and
+  // missed side-event notes entirely. Project them as stored.
+  const agentVenueEn = r.venueEn || VENUE_EN[r.sourceKey];
+  if (agentVenueEn) o.venueEn = agentVenueEn;
+  if (r.organiser) o.organiser = r.organiser;
+  if (r.organiserEn) o.organiserEn = r.organiserEn;
+  if (r.eventsNote) o.eventsNote = r.eventsNote;
+  if (r.eventsNoteEn) o.eventsNoteEn = r.eventsNoteEn;
+  if (r.note) o.note = r.note;
+  if (r.noteEn) o.noteEn = r.noteEn;
   if (r.entryType) o.entryType = r.entryType;
   o.phase = phase;
   if (r.entryDeadline) o.entryDeadline = r.entryDeadline;
