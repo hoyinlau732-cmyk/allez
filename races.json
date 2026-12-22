@@ -18678,7 +18678,7 @@
       "organiser": "UTMB World Series",
       "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
       "entryMethod": "混合制：中國內地跑手經國內報名平台預報名並付款（據國內平台公布：2026 年 11 月 12 日至 12 月 20 日；確實截止時刻官方未有公布），抽籤結果據報於 2026 年 12 月 30 日 10:00（中國時間）公布，其後設補錄時段至 2027 年 3 月 15 日；國際跑手經官方報名頁的國際連結直接報名，國際連結的條款及日期官方未有另行公布，以該連結頁面顯示為準。",
-      "feeNote": "國際報名平台（MyUTMB）標準價：DMG 100K 美金 153 元、CMG 65K 美金 107 元、MMG 51K 美金 85 元、NMG 35K 美金 71 元、EMG 20K 美金 51 元。抽籤後設補充報名時段（2026 年 12 月 30 日 10:00 至 2027 年 3 月 15 日 23:59，按付款次序候補），補充報名價較高：100K 美金 170 元、65K 美金 119 元、51K 美金 95 元、35K 美金 80 元、20K 美金 58 元。FMG 10K 於國際平台暫未開放。中國內地跑手經隆景體育平台報名，人民幣價格請登入該平台查閱。",
+      "feeNote": "國際報名平台（MyUTMB）標準價：DMG 100K US$153、CMG 65K US$107、MMG 51K US$85、NMG 35K US$71、EMG 20K US$51。抽籤後設補充報名時段（2026 年 12 月 30 日 10:00 至 2027 年 3 月 15 日 23:59，按付款次序候補），補充報名價較高：100K US$170、65K US$119、51K US$95、35K US$80、20K US$58。FMG 10K 於國際平台暫未開放。中國內地跑手經隆景體育平台報名，人民幣價格請登入該平台查閱。",
       "entryDeadline": null,
       "entryOpenDate": "2026-11-12",
       "ballotOpenDate": "2026-11-12",
@@ -18702,7 +18702,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "Standard prices on the international entry platform (MyUTMB): DMG 100K USD 153, CMG 65K USD 107, MMG 51K USD 85, NMG 35K USD 71, EMG 20K USD 51. A supplementary entry window follows the draw (30 December 2026, 10:00 to 15 March 2027, 23:59; waitlist in order of payment) at higher prices: 100K USD 170, 65K USD 119, 51K USD 95, 35K USD 80, 20K USD 58. The FMG 10K is not yet open on the international platform. China-resident runners enter via the Lungking platform; please log in there to see the CNY prices.",
+      "feeNoteEn": "Standard prices on the international entry platform (MyUTMB): DMG 100K US$153, CMG 65K US$107, MMG 51K US$85, NMG 35K US$71, EMG 20K US$51. A supplementary entry window follows the draw (30 December 2026, 10:00 to 15 March 2027, 23:59; waitlist in order of payment) at higher prices: 100K US$170, 65K US$119, 51K US$95, 35K US$80, 20K US$58. The FMG 10K is not yet open on the international platform. China-resident runners enter via the Lungking platform; please log in there to see the CNY prices.",
       "guideStepsEn": [
         "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
         "Routes differ by residence: Chinese residents pre-register on the domestic platform and go through a draw; runners outside China register directly via the link on the official registrations page.",
@@ -18730,65 +18730,65 @@
       "eventsNoteKo": "UTMB 월드 시리즈 대회; 거리 부문은 해당 대회 공식 페이지를 기준으로 합니다",
       "entryMethodKo": "추첨제: 먼저 공식 접수 플랫폼에서 사전 접수하고 결제합니다 (2026년 11월 12일 ~ 12월 20일). 추첨 결과는 2026년 12월 30일 10:00에 발표되며, 이후 2027년 3월 15일까지 추가 접수 기간이 있습니다. 국제 러너는 MyUTMB / UTMB 공식 접수 페이지에서 접수합니다.",
       "fee": {
-        "status": "published",
-        "items": [
-          {
-            "kind": "entry",
-            "labelZh": "DMG 100K",
-            "amount": 153,
-            "currency": "USD",
-            "unit": null,
-            "fxSrv": true,
-            "fxCard": true,
-            "labelEn": "DMG 100K"
-          },
-          {
-            "kind": "entry",
-            "labelZh": "CMG 65K",
-            "amount": 107,
-            "currency": "USD",
-            "unit": null,
-            "fxSrv": true,
-            "fxCard": true,
-            "labelEn": "CMG 65K"
-          },
-          {
-            "kind": "entry",
-            "labelZh": "MMG 51K",
-            "amount": 85,
-            "currency": "USD",
-            "unit": null,
-            "fxSrv": true,
-            "fxCard": true,
-            "labelEn": "MMG 51K"
-          },
-          {
-            "kind": "entry",
-            "labelZh": "NMG 35K",
-            "amount": 71,
-            "currency": "USD",
-            "unit": null,
-            "fxSrv": true,
-            "fxCard": true,
-            "labelEn": "NMG 35K"
-          },
-          {
-            "kind": "entry",
-            "labelZh": "EMG 20K",
-            "amount": 51,
-            "currency": "USD",
-            "unit": null,
-            "fxSrv": true,
-            "fxCard": true,
-            "labelEn": "EMG 20K"
-          }
-        ],
-        "surcharges": [],
-        "headline": {
-          "amount": 153,
-          "currency": "USD",
-          "kind": "entry"
-        }
+            "status": "published",
+            "items": [
+                  {
+                        "kind": "entry",
+                        "labelZh": "DMG 100K",
+                        "amount": 153,
+                        "currency": "USD",
+                        "unit": null,
+                        "fxSrv": true,
+                        "fxCard": true,
+                        "labelEn": "DMG 100K"
+                  },
+                  {
+                        "kind": "entry",
+                        "labelZh": "CMG 65K",
+                        "amount": 107,
+                        "currency": "USD",
+                        "unit": null,
+                        "fxSrv": true,
+                        "fxCard": true,
+                        "labelEn": "CMG 65K"
+                  },
+                  {
+                        "kind": "entry",
+                        "labelZh": "MMG 51K",
+                        "amount": 85,
+                        "currency": "USD",
+                        "unit": null,
+                        "fxSrv": true,
+                        "fxCard": true,
+                        "labelEn": "MMG 51K"
+                  },
+                  {
+                        "kind": "entry",
+                        "labelZh": "NMG 35K",
+                        "amount": 71,
+                        "currency": "USD",
+                        "unit": null,
+                        "fxSrv": true,
+                        "fxCard": true,
+                        "labelEn": "NMG 35K"
+                  },
+                  {
+                        "kind": "entry",
+                        "labelZh": "EMG 20K",
+                        "amount": 51,
+                        "currency": "USD",
+                        "unit": null,
+                        "fxSrv": true,
+                        "fxCard": true,
+                        "labelEn": "EMG 20K"
+                  }
+            ],
+            "surcharges": [],
+            "headline": {
+                  "amount": 153,
+                  "currency": "USD",
+                  "kind": "entry"
+            }
       },
       "entryMethodEn": "Mixed system: China-resident runners pre-register and pay via the domestic entry platform (per the domestic platform's published dates: 12 November to 20 December 2026; no exact closing time has been published), with draw results reported for 10:00 China time on 30 December 2026 and a supplementary window to 15 March 2027; international runners enter directly via the international link on the official registrations page — its terms and dates are not separately published, and the linked page prevails.",
       "coreTier": 1,
