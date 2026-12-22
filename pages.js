@@ -166,7 +166,7 @@ const SEC_COUNTDOWN = `  <section class="sec" id="sec-countdown">
     <p class="p-note" style="margin-top:6px">想查比賽日？請看<a href="/calendar" style="color:var(--accent);font-weight:700">賽事日曆</a>。</p>
     <div class="chips" id="cd-filters" style="margin-bottom:10px"><button type="button" class="chip" data-cdf="hk">只睇香港</button><button type="button" class="chip" data-cdf="road">只睇路跑</button></div>
     <div class="cd-list" id="cd-list"></div>
-    <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入行事曆，每場截止前約一星期及前一日提醒；登記時如已不足一星期，會盡快補寄較早的一封。</p><p class="p-note" style="margin-top:8px">未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期；時間只列官方公布了的，官方只公布日期的賽事不會估時間。</p></div>
+    <div style="margin-top:14px"><a class="btn btn-ink" href="/api/deadlines.ics" download="allez-deadlines.ics" style="text-decoration:none">訂閱截止日曆（全部賽事）</a><p class="p-note" style="margin-top:8px">下載 .ics 加入行事曆，每場截止前約一星期及前一日提醒；登記時如已不足一星期，會盡快補寄較早的一封。</p><p class="p-note" style="margin-top:8px">未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。標示日期為主辦單位當地日期，倒數日數按香港日期計算；時間只列官方公布了的，官方只公布日期的賽事不會估時間。</p></div>
   </section>`;
 const SEC_OPENINGS = `  <section class="sec" id="sec-openings">
     <div class="sec-head"><h2>即將開報</h2><span class="line"></span></div>
@@ -520,7 +520,7 @@ const PAGES_EN_SUBS = [
   ["想查開報、抽籤與報名截止日期？請看", "Looking for opening, ballot and entry-deadline dates? See the "],
   ["</a>。", "</a>."],
   ["本頁只看報名：開報、抽籤與報名截止，最緊急排前面；確實時間只在官方有公布時一併列出，官方只公布日期的，只列日期。時間以主辦單位公布的時區列出，括號內為香港時間；只公布日期的賽事不列時間。日期為主辦單位當地日期。", "Entry only: opening, ballot and entry-deadline dates, most urgent first. An exact time is shown only where the organiser publishes one; where only a date is published, only the date is shown. Times are shown in the organiser's published time zone, with Hong Kong time in brackets; races with a published date only show no time. Dates are the organiser's local dates."],
-  ["未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。日期為主辦單位當地日期；時間只列官方公布了的，官方只公布日期的賽事不會估時間。", "Unopened races count to their opening day, ballots to the ballot close, open races to their entry deadline. Dates are the organiser's local date; a time is shown only where the organiser has published one — no time is estimated where only a date is published."],
+  ["未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。標示日期為主辦單位當地日期，倒數日數按香港日期計算；時間只列官方公布了的，官方只公布日期的賽事不會估時間。", "Unopened races count to their opening day, ballots to the ballot close, open races to their entry deadline. Headline dates are the organiser's local date, while countdown day counts are calculated on the Hong Kong date; a time is shown only where the organiser has published one — no time is estimated where only a date is published."],
   ["訂閱截止日曆（全部賽事）</a>", "Subscribe to the deadline calendar (all races)</a>"],
   ["下載 .ics 加入行事曆，每場截止前約一星期及前一日提醒；登記時如已不足一星期，會盡快補寄較早的一封。", "Add the .ics file to your calendar — every deadline gets a reminder about a week before and 1 day before; sign up inside the last week and the earlier reminder follows as soon as possible."],
   // race finder (SEC_AI)
