@@ -12894,7 +12894,7 @@
             "rows": [
               [
                 "領取方式",
-                "大會不設會場現場受付；號碼布（連晶片）、行李袋等參賽物品約於賽前一個月以郵寄送出，詳情以大會電郵通知為準"
+                "海外跑手（經 Run Japan 報名）須親身到會場領取：按大會英文參賽指引，於 2027 年 3 月 13 日（星期六）在靜岡市役所領取號碼布（連晶片）、行李袋等參賽物品，只限報名跑手本人領取，領取時段尚未公布；大會約於賽前 2 至 3 星期以電郵通知詳情。日本國內跑手（經 RUNNET 報名）不設會場受付，參賽物品約於賽前一個月郵寄送出。"
               ]
             ]
           },
@@ -12914,7 +12914,7 @@
             "rows": [
               [
                 "How",
-                "There is no on-site runner reception: race bibs (with integrated timing chip), baggage bags and other race items are sent by post about one month before the race, with details confirmed by email"
+                "Overseas entrants (entered via Run Japan) collect in person at the check-in venue: under the organiser's English participation guidelines, bibs (with integrated timing chip), baggage bags and other race items are collected at Shizuoka City Hall on Saturday 13 March 2027, by the registered runner in person only; collection hours have not yet been published, and the organiser emails details about 2 to 3 weeks before the race. Entrants resident in Japan (entered via RUNNET) have no venue check-in: their race items are posted about one month before the race."
               ]
             ]
           },
@@ -13314,7 +13314,7 @@
       "organiser": "無錫市人民政府／匯跑賽事",
       "organiserEn": "Wuxi Municipal People's Government / Wuxi HuiPao Sports",
       "eventsNote": "全程馬拉松（27,000 人）、半程馬拉松（9,000 人）",
-      "entryMethod": "抽籤制預報名：經官網、「參賽助手」小程序等官方渠道，2026 年 12 月 8 日至 31 日 17:00；2027 年 1 月 12 日公布結果，中中籤先付款；另設兩類直通名額（僅限全馬，免抽籤）：大眾高水平選手直通及摯愛直通（十年忠實跑手），詳見報名途徑",
+      "entryMethod": "抽籤制預報名：經官網、「參賽助手」小程序等官方渠道，2026 年 12 月 8 日至 31 日 17:00；2027 年 1 月 12 日公布結果，中籤者先付款；另設兩類直通名額（僅限全馬，免抽籤）：大眾高水平選手直通及摯愛直通（十年忠實跑手），詳見報名途徑",
       "feeNote": "全馬／半馬均 CNY 200",
       "entryDeadline": "2026-12-31",
       "entryOpenDate": null,
@@ -14362,7 +14362,7 @@
       "ballotCloseDate": null,
       "ballotResultDate": null,
       "entryMethodType": "first_come",
-      "entryStatus": "closed",
+      "entryStatus": "partial",
       "prizeNote": null,
       "certNote": null,
       "guideSteps": [
@@ -14575,7 +14575,9 @@
         "sourcesLineEn": "Source: official Seoul Marathon website — 2027 Participant Instructions (en.seoul-marathon.com), checked 19 December 2026."
       },
       "coreTier": 1,
-      "venueEn": "Marathon: Gwanghwamun Square; 10K: Jamsil Sports Complex area"
+      "venueEn": "Marathon: Gwanghwamun Square; 10K: Jamsil Sports Complex area",
+      "partialNote": "全馬已截止：海外跑手須於 2026 年 11 月 30 日 14:00（韓國時間）前提交合資格成績，未有提交成績的新報名會被取消，現時無法新增全馬報名。10K 海外報名仍開放：無須成績，主辦單位公布開放至 2026 年 12 月底，惟官方報名網站並無刊出確實截止日期及時間，先到先得，額滿即止。",
+      "partialNoteEn": "The marathon has closed to new overseas entrants: a qualifying record had to be submitted by 14:00 KST on 30 November 2026, and new marathon entries without one will be cancelled. Overseas 10K entry remains open: no qualifying record is required, the organisers have announced entry stays open until the end of December 2026, but no exact closing date or time is published on the official entry site; first come, first served until sold out."
     },
     {
       "sourceKey": "nyc-half-2027",
@@ -33397,7 +33399,7 @@
       "sourceUrl": "https://www.ironman.com/races/im703-weymouth",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -33411,7 +33413,7 @@
       ],
       "entryType": "fcfs",
       "entryMethodEn": "General registration is sold out; special entries remain available via the race page on ironman.com",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -33534,7 +33536,7 @@
       "sourceUrl": "https://www.ironman.com/races/im703-erkner",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -33547,7 +33549,7 @@
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -33744,8 +33746,8 @@
       "organiser": "UTMB World Series",
       "eventsNote": "UTMB 世界系列賽分站（2027 年新加入，英國第三站、蘇格蘭首站）；6 個項目：Grand Tour of The Ben 100K（103K）、Tour of the Ben 50K（69K）、Ben Nevis Skyline（38K）、Aonach Mòr Anarchy（21K）、Nevis Ascent（6K）、Nevis Avalanche（7K）",
       "entryMethod": "先到先得，經 MyUTMB／skylinescotland.utmb.world 網上報名：2026 年 11 月 10 日起 UTMB Index 持有人優先報名，11 月 12 日起公開報名；2026 年取消場次的已報名跑手名額將獲保留至 2027 年場次；不設最低 UTMB Index 要求，報名個人專屬、不可轉讓",
-      "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
-      "entryDeadline": null,
+      "feeNote": "分級收費（按名額階段遞增，另加 8% 平台手續費，已包 20% VAT）：Grand Tour of The Ben £194–£229／Tour of The Ben £145–£177／Ben Nevis Skyline £145–£177／Aonach Mòr Anarchy £96–£125／Nevis Avalanche 及 Nevis Ascent £29–£44",
+      "entryDeadline": "2027-08-29",
       "entryOpenDate": "2026-11-10",
       "ballotOpenDate": null,
       "ballotCloseDate": null,
@@ -33763,12 +33765,12 @@
       "sourceUrl": "https://skylinescotland.utmb.world/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+      "feeNoteEn": "Tiered pricing (rises by inventory band; plus 8% booking fee, incl. 20% VAT): Grand Tour of The Ben £194–£229 / Tour of The Ben £145–£177 / Ben Nevis Skyline £145–£177 / Aonach Mòr Anarchy £96–£125 / Nevis Avalanche and Nevis Ascent £29–£44",
       "guideStepsEn": [
         "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
         "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
@@ -33794,12 +33796,77 @@
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
-        "status": "unannounced",
-        "items": [],
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "Grand Tour of The Ben 100K（£194–£229，按名額階段）",
+            "amount": 194,
+            "currency": "GBP",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Grand Tour of The Ben 100K (£194–£229, inventory-based tiers)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "Tour of The Ben 50K（£145–£177，按名額階段）",
+            "amount": 145,
+            "currency": "GBP",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Tour of The Ben 50K (£145–£177, inventory-based tiers)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "Ben Nevis Skyline（£145–£177，按名額階段）",
+            "amount": 145,
+            "currency": "GBP",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Ben Nevis Skyline (£145–£177, inventory-based tiers)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "Aonach Mòr Anarchy 21K（£96–£125，按名額階段）",
+            "amount": 96,
+            "currency": "GBP",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Aonach Mòr Anarchy 21K (£96–£125, inventory-based tiers)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "Nevis Avalanche 7K（£29–£44，按名額階段）",
+            "amount": 29,
+            "currency": "GBP",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Nevis Avalanche 7K (£29–£44, inventory-based tiers)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "Nevis Ascent 6K（£29–£44，按名額階段）",
+            "amount": 29,
+            "currency": "GBP",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Nevis Ascent 6K (£29–£44, inventory-based tiers)"
+          }
+        ],
         "surcharges": [],
-        "referenceItems": []
+        "headline": {
+          "amount": 194,
+          "currency": "GBP",
+          "kind": "entry"
+        }
       },
       "stages": [
         {
@@ -33810,6 +33877,15 @@
           "tzLabelEn": null,
           "ianaZone": null,
           "timeHkt": null
+        },
+        {
+          "kind": "entry-close",
+          "date": "2027-08-29",
+          "time": "23:59",
+          "tzLabelZh": "英國時間",
+          "tzLabelEn": "UK time",
+          "ianaZone": "Europe/London",
+          "timeHkt": "06:59"
         },
         {
           "kind": "race",
@@ -33823,7 +33899,11 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "deadlineTime": "23:59",
+      "deadlineTz": "英國時間",
+      "deadlineTzEn": "UK time",
+      "deadlineTimeHkt": "06:59"
     },
     {
       "sourceKey": "oslo-marathon-2027",
@@ -34024,7 +34104,7 @@
       "sourceUrl": "https://www.ironman.com/races/im703-emilia-romagna",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -34043,7 +34123,7 @@
       ],
       "entryMethodEn": "First come, first served via ironman.com; the official race page shows 'Registration Sold Out' for 2027",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -34133,7 +34213,7 @@
       "sourceUrl": "https://grindstone.utmb.world/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -34147,7 +34227,7 @@
       ],
       "entryMethodEn": "First come, first served, online via grindstone.utmb.world (My UTMB account); no race-day registration; online registration closes Sunday, September 19, 2027 at 11:59 pm PST or until sold out",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "published",
         "items": [
@@ -34295,7 +34375,7 @@
       "sourceUrl": "https://paraty.utmb.world/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -34313,7 +34393,7 @@
       "entryMethodEn": "First come, first served, online via paraty.utmb.world / MyUTMB: early access for runners with a valid UTMB Index from 26 Oct 2026 at 10:00 Brasília time (UTC-3); general registration from 28 Oct 2026 at 10:00 Brasília time. PTR 100 requires a valid UTMB Index in the 50K category, PTR 55 in the 20K category. Start times (Brasília time): PTR 100 Sep 24 19:00, PTR 55 Sep 25 05:00, PTR 25 06:00, PTR 34 07:00, PTR 17 15:00, NIGHT 10 19:00, RUN 7 Sep 26 07:00",
       "entryType": "fcfs",
       "qualifyNote": "PTR 100 (101 km) requires a valid UTMB Index in the 50K category and PTR 55 (53 km) requires a valid UTMB Index in the 20K category, valid at registration; PTR 34, PTR 25, PTR 17, NIGHT 10 and RUN 7 require no UTMB Index. UTMB Index holders had early access 26–27 Oct 2026 from 10:00 Brasília time (UTC-3) before general registration.",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "published",
         "items": [
@@ -35136,7 +35216,7 @@
       "sourceUrl": "https://kodiak.utmb.world/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -35167,7 +35247,7 @@
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -35231,7 +35311,7 @@
       "sourceUrl": "https://www.ironman.com/races/im-world-championship-kona",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -35246,7 +35326,7 @@
       "entryMethodEn": "Qualification only: earn an age-group slot at an IRONMAN qualifying race, then claim it in person at the post-race awards/rolldown ceremony with photo ID and payment by Visa/Mastercard; no public entry",
       "entryType": "qualifying",
       "qualifyNote": "資格制，不設公開報名：須於全球 IRONMAN 資格賽成為年齡組最快完賽者之一——每組冠軍自動取得名額（Automatic Qualifying Slot，可 roll-down 至第 2／3 名），其餘名額經 Performance Pool 按 Kona Standard（過去 5 屆雙性別 Kona 賽事各年齡組前 20% 成績平均）計算年齡調整時間排名分配；得名額者須親身出席賽後頒獎及 roll-down 儀式領取名額，出示附相片身份證明並即場以 Visa／Mastercard 付款。",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -35614,7 +35694,7 @@
       "sourceUrl": "https://montsaintmichel.utmb.world/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -35628,7 +35708,7 @@
       ],
       "entryMethodEn": "First come, first served via the official site with a MyUTMB account: priority entry for UTMB Index holders opened 1 Dec 2026, general entry followed on 3 Dec 2026 subject to availability; the inaugural edition sold out on the first day — charity bibs follow in early 2027 (details to be announced)",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -35692,7 +35772,7 @@
       "sourceUrl": "https://www.freepmarathon.com/marathon/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -35726,7 +35806,7 @@
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -35781,7 +35861,7 @@
       "organiser": "Twin Cities In Motion",
       "eventsNote": "比賽週末 10 月 15–17 日：全馬、TC 10 英里、10K、5K、家庭活動",
       "entryMethod": "先到先得，經 tcmevents.org／Race Roster 報名：2027 年賽事曾於 2026 年 10 月 4–21 日低價早鳥期開放報名，現已暫停，官方公布將於 2027 年 3 月 2 日重新開放報名",
-      "feeNote": null,
+      "feeNote": "全馬公開報名最低價 US$162（另加處理費）；慈善保證名額 US$142（另加處理費）。完整分級收費官方未有公布",
       "entryDeadline": null,
       "entryOpenDate": null,
       "ballotOpenDate": null,
@@ -35798,12 +35878,12 @@
       "sourceUrl": "https://www.tcmevents.org/alleventsandraces/medtronictwincitiesmarathonweekend/medtronictwincitiesmarathon",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": null,
+      "feeNoteEn": "Marathon lowest public price US$162 (plus processing fees); charity guaranteed entry US$142 (plus processing fees). Full tiered pricing has not been published by the organiser",
       "guideStepsEn": [
         "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
         "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -35812,7 +35892,7 @@
       ],
       "entryMethodEn": "First come, first served via tcmevents.org / Race Roster: 2027 entry first opened in a special low-price window on 4-21 Oct 2026, is currently paused, and will reopen on 2 March 2027 per the organiser",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "stages": [
         {
           "kind": "entry-open",
@@ -35825,7 +35905,38 @@
           "labelZh": "重新開放報名",
           "labelEn": "Entries reopen"
         }
-      ]
+      ],
+      "fee": {
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "全馬（最低公開價）",
+            "amount": 162,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Marathon (lowest public price)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬慈善保證名額",
+            "amount": 142,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true,
+            "labelEn": "Marathon charity guaranteed entry"
+          }
+        ],
+        "surcharges": [],
+        "headline": {
+          "amount": 162,
+          "currency": "USD",
+          "kind": "entry"
+        }
+      }
     },
     {
       "sourceKey": "im703-port-macquarie-2027",
@@ -35915,7 +36026,7 @@
       "sourceUrl": "https://www.ironman.com/races/im703-cascais",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -35929,7 +36040,7 @@
       ],
       "entryMethodEn": "First come, first served, online via ironman.com; general entry for 2027 is sold out",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -35970,7 +36081,7 @@
       "sourceUrl": "https://www.ironman.com/races/im703-dhofar",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -35984,7 +36095,7 @@
       ],
       "entryMethodEn": "First come, first served, online via ironman.com; the official page shows 'Registration Opening Soon'; overseas athletes may enter",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -36025,7 +36136,7 @@
       "sourceUrl": "https://irishlifedublinmarathon.ie/2027-event-dates-entry-information/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -36039,7 +36150,7 @@
       ],
       "entryType": "ballot",
       "entryMethodEn": "General entry by public ballot: applications 09:00 on 12 November 2026 to midnight on 17 November 2026 (17,200 places; capacity 22,500), results 25 November 2026, successful applicants charged the balance between 1–3 December; also Good for Age applications (7–26 May 2027), official charity places via realbuzz (from 26 October 2026) and a first-come-first-served resale of refunded places on 14 July 2027",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "entryRoutes": [
         {
           "type": "charity",
@@ -36222,7 +36333,7 @@
       "sourceUrl": "https://www.ironman.com/races/im703-florianopolis",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -36253,7 +36364,7 @@
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "published",
         "items": [
@@ -36309,7 +36420,7 @@
       "sourceUrl": "https://www.neapolismarathon.it/regolamento-marathon/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -36342,7 +36453,7 @@
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "stages": [
         {
           "kind": "entry-close",
@@ -36957,7 +37068,7 @@
       "sourceUrl": "https://www.ironman.com/races/im703-greece",
       "note": "希臘站要買日證，以賽事頁面為準。",
       "lastYearNote": null,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -36989,7 +37100,7 @@
         "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
         "sourcesLineEn": "Source: official race website, checked 18 December 2026."
       },
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -37030,7 +37141,7 @@
       "sourceUrl": "https://aucklandmarathon.co.nz",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -37043,7 +37154,7 @@
         "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20"
+      "lastVerified": "2026-12-22"
     },
     {
       "sourceKey": "kullamannen-2027",
@@ -37078,7 +37189,7 @@
       "sourceUrl": "https://kullamannen.utmb.world/registration",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -37091,7 +37202,7 @@
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20"
+      "lastVerified": "2026-12-22"
     },
     {
       "sourceKey": "nyc-marathon-2027",
@@ -37617,7 +37728,7 @@
       "sourceUrl": "http://www.torinocitymarathon.it",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -37631,7 +37742,7 @@
       ],
       "organiserEn": "Team Marathon S.S.D.",
       "entryType": "fcfs",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "published",
         "items": [
