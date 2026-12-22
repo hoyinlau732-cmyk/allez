@@ -2223,7 +2223,7 @@
         ],
         "surcharges": [],
         "headline": {
-          "amount": 231,
+          "amount": 71.5,
           "currency": "USD",
           "kind": "entry"
         }
@@ -4159,7 +4159,7 @@
         "賽前按大會安排領取跑手包，比賽日攜帶號碼布及計時晶片到起點。"
       ],
       "sourceUrl": "https://www.hkmarathon.com/zh-hant/race-information",
-      "note": "今屆名額 78,000；半馬名額增至 29,000。",
+      "note": "今屆名額 78,000；半馬名額增至 29,000。主賽事前一日（2027 年 1 月 16 日，星期六）另設兩項活動：「五公里海濱跑」（非競賽項目，啟德青年運動場起步，名額 4,500，報名費 HK$300；設個人及家庭組公眾抽籤，家庭組青少年須為 6 至 15 歲並由成人陪同，另設輪椅人士名額）及「躍動少年跑」（約 2 公里，供 10 至 15 歲青少年參加，名額 3,000，報名費 HK$200）；兩項活動均經大會網站獨立報名，不屬主賽事報名途徑。",
       "deep": {
         "cert": "2026 屆獲世界田聯金標路跑賽事認證及 AIMS 認證（官方參賽者手冊）；2027 屆官方暫未有明文公布標籤等級",
         "elevation": null,
@@ -4171,13 +4171,13 @@
         ]
       },
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
       "feeNoteEn": "Marathon HK$600 / Half marathon HK$520 / 10 km HK$420 / 10 km wheelchair race HK$350 (local participants); non-local participants US$90 / US$85 / US$70 / US$60",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-22",
       "guideStepsEn": [
         "The Standard Chartered Hong Kong Marathon uses a public ballot: during the entry period, register an account at hkmarathon.com and apply for the marathon / half marathon / 10K category.",
         "Wait for the ballot result (notified by email); if drawn, pay online within the deadline to secure the place.",
@@ -4185,10 +4185,12 @@
         "Before the race, collect your race pack as the organiser arranges, and bring your bib and timing chip to the start on race day."
       ],
       "docsList": [
-        "挑戰組：2025 年 1 月 1 日至 2026 年 8 月 31 日期間，於主辦單位、世界田聯或 AIMS 認可賽事跑出的個人完賽淨時間成績證明"
+        "挑戰組：2025 年 1 月 1 日至 2026 年 8 月 31 日期間，於主辦單位、世界田聯或 AIMS 認可賽事跑出的個人完賽淨時間成績證明",
+        "傷健人士名額：由香港特區政府或申請人所屬國家／地區政府簽發的有效殘疾人士登記證（經大會核實後方獲確認）"
       ],
       "docsListEn": [
-        "Challenge Group: proof of a personal finish (net) time run between 1 January 2025 and 31 August 2026 at an event recognised by the organiser, World Athletics or AIMS"
+        "Challenge Group: proof of a personal finish (net) time run between 1 January 2025 and 31 August 2026 at an event recognised by the organiser, World Athletics or AIMS",
+        "Persons-with-disabilities quota: a valid Registration Card for People with Disabilities issued by the HKSAR Government or the government of the applicant's home country/region (places are confirmed only after organiser verification)"
       ],
       "entryMethodEn": "Public ballot entry (11 Sep 2026 14:00 to 20 Sep 19:00, now closed)",
       "eventsNoteEn": "Marathon / half marathon / 10 km / 10 km wheelchair race",
@@ -4337,7 +4339,7 @@
           "noteEn": "Qualifying times must be run (net time) at recognised races between 1 January 2025 and 31 August 2026; places are confirmed only after the organiser verifies the result proof."
         }
       ],
-      "qualifyNote": "一般參賽資格（馬拉松）：參賽者須於 2027 年年滿 20 歲或以上（以出生年份計），並須於 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，完成渣打香港馬拉松或任何本地／海外 10 公里或以上賽事至少一次，報名時須如實填報有關成績。達標跑手優先報名：於 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，在認可賽事以淨時間跑出年齡組別達標時間者，可優先報名挑戰組；名額經大會核實成績證明後才會被確認。",
+      "qualifyNote": "一般參賽資格（馬拉松）：參賽者須於 2027 年年滿 20 歲或以上（以出生年份計），並須於 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，完成渣打香港馬拉松或任何本地／海外 10 公里或以上賽事至少一次，報名時須如實填報有關成績。半程馬拉松、10 公里及 10 公里輪椅賽參賽者須於 2027 年年滿 16 歲或以上（以出生年份計）。達標跑手優先報名：於 2025 年 1 月 1 日至 2026 年 8 月 31 日期間，在認可賽事以淨時間跑出年齡組別達標時間者，可優先報名挑戰組；名額經大會核實成績證明後才會被確認。傷健人士名額採先到先得方式分配，經此名額報名者須提供由香港特區政府或所屬國家／地區政府簽發的有效殘疾人士登記證，經大會核實後方獲確認。",
       "coreTier": 1,
       "fee": {
         "status": "published",
@@ -4510,7 +4512,9 @@
       "payDeadline": "2026-10-10",
       "payNote": "付款時段（香港時間）：達標跑手優先報名 2026 年 9 月 11 日 10:00 至 9 月 14 日 23:59；公眾抽籤第一輪 9 月 25 日 14:00 至 10 月 2 日 23:59；公眾抽籤第二輪 10 月 7 日 14:00 至 10 月 10 日 23:59。",
       "payNoteEn": "Payment windows (Hong Kong time): Priority Entry 11 Sep 2026 10:00 to 14 Sep 23:59; public ballot round 1 from 25 Sep 14:00 to 2 Oct 23:59; round 2 from 7 Oct 14:00 to 10 Oct 23:59.",
-      "qualifyNoteEn": "General eligibility (marathon): entrants must be aged 20 or above in 2027 (by year of birth) and must have completed the Standard Chartered Hong Kong Marathon or any local or overseas race of 10 km or longer at least once between 1 January 2025 and 31 August 2026, declaring the result truthfully on the entry form. Priority entry for qualifying runners: runners who met their age-group standard (net time) at a recognised event in the same period may enter the Challenge Group by priority entry; places are confirmed only after the organiser verifies the proof of result."
+      "qualifyNoteEn": "General eligibility (marathon): entrants must be aged 20 or above in 2027 (by year of birth) and must have completed the Standard Chartered Hong Kong Marathon or any local or overseas race of 10 km or longer at least once between 1 January 2025 and 31 August 2026, declaring the result truthfully on the entry form. Half marathon, 10 km and 10 km wheelchair race entrants must be aged 16 or above in 2027 (by year of birth). Priority entry for qualifying runners: runners who met their age-group standard (net time) at a recognised event in the same period may enter the Challenge Group by priority entry; places are confirmed only after the organiser verifies the proof of result. Places for persons with disabilities are allocated first come, first served; entrants through this quota must provide a valid Registration Card for People with Disabilities issued by the HKSAR Government or the government of their home country/region, and are confirmed only after organiser verification.",
+      "noteEn": "The main races have a record quota of 78,000, with the half marathon raised to 29,000. Two further events take place the day before the main races, on Saturday 16 January 2027: the 5km Harbourfront Run (a non-competitive event starting at Kai Tak Youth Sports Ground; quota 4,500; entry fee HK$300; public ballot for individual and family entries — family-group teenagers must be aged 6 to 15 and accompanied by an adult — plus a wheelchair entry quota) and the Youth Run (about 2 km, for young people aged 10 to 15; quota 3,000; entry fee HK$200). Both events are entered separately via the official website and are not entry routes for the main races.",
+      "venueEn": "Start: Nathan Road, Tsim Sha Tsui; finish: Victoria Park"
     },
     {
       "sourceKey": "hkba-league-2026-playoffs",
@@ -5503,7 +5507,7 @@
         "此賽事全部組別均須抽籤：於 hk100ultra.com 的抽籤期內遞交申請。",
         "留意公布日期，中籤後須於限期前完成正式報名及付款，逾期視作放棄。",
         "名額上限：HK100 1,800 人、半程 500 人、三分一組 500 人。",
-        "未中籤名額將由 2026 年 8 月 31 日起重新分配；慈善名額安排以官網公布為準。"
+        "未中籤名額將由 2026 年 8 月 31 日起重新分配。"
       ],
       "sourceUrl": "https://hk100ultra.com/entry/",
       "note": null,
@@ -5518,7 +5522,7 @@
         ]
       },
       "lastYearNote": null,
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -5528,12 +5532,12 @@
         "All categories of this race are by ballot: apply during the ballot period at hk100ultra.com.",
         "Watch the announcement date; if drawn, complete the formal entry and payment before the deadline or the place is forfeited.",
         "Quotas: HK100 1,800 runners, the half course 500, the third course 500.",
-        "Unclaimed places are reallocated from 31 August 2026; any charity-place arrangements are as announced on the official site."
+        "Unclaimed places are reallocated from 31 August 2026."
       ],
       "entryMethodEn": "All places by ballot via hk100ultra.com (ballot 30 Jul – 4 Aug 2026, results 17 Aug, drawn runners to complete full registration by 23 Aug). Exempt from the ballot: past winners, 2026 volunteers, runners who took part in all 16 editions (2011–2026) and sponsor nominees",
       "eventsNoteEn": "HK100 approx. 100K (23 Jan), The Half 53K (22 Jan), The Third 34K (21 Jan), Grand Sam (all three races)",
       "entryType": "ballot",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
@@ -5580,15 +5584,6 @@
         "sourcesLine": "資料來源：香港一百官方網站（報名頁及 Expo 頁），2026 年 12 月 17 日核實。",
         "sourcesLineEn": "Source: official Hong Kong 100 website (entry and expo pages), checked 17 December 2026."
       },
-      "entryRoutes": [
-        {
-          "type": "charity",
-          "feeZh": "HK$5,180",
-          "feeEn": "HK$5,180",
-          "noteZh": "另設慈善名額。",
-          "noteEn": "Charity places are also offered."
-        }
-      ],
       "fee": {
         "status": "published",
         "items": [
@@ -5651,7 +5646,8 @@
       ],
       "docsListEn": [
         "Enter under your full name in the English alphabet; if you have an ITRA account, use the same name format and provide your ITRA ID so results link correctly and elite status can be verified."
-      ]
+      ],
+      "venueEn": "Start: Pak Tam Chung, Sai Kung; finish: Rotary Club Park, Tai Mo Shan"
     },
     {
       "sourceKey": "arc-of-attrition-2027",
@@ -7551,7 +7547,7 @@
       "sourceUrl": "https://tarawera.utmb.world/runners/entry-info",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -7775,7 +7771,9 @@
           "kind": "entry"
         }
       },
-      "qualifyNoteEn": "The TMiler category has a qualification requirement; qualification checks close on 3 January 2027 — see the official TMiler race page for details. Other categories have no qualification requirement. UTMB Index holders could enter in the priority window from 14 April 2026; general entries opened on 16 April 2026. Minimum age (on race day): 18 for TMiler, T102 and T50; 16 for T21; 14 for T14. The organiser publishes no general entry closing date; entries close when sold out."
+      "qualifyNoteEn": "The TMiler category has a qualification requirement; qualification checks close on 3 January 2027 — see the official TMiler race page for details. Other categories have no qualification requirement. UTMB Index holders could enter in the priority window from 14 April 2026; general entries opened on 16 April 2026. Minimum age (on race day): 18 for TMiler, T102 and T50; 16 for T21; 14 for T14. The organiser publishes no general entry closing date; entries close when sold out.",
+      "entryMethodEn": "First come, first served, online entry via utmb.world (MyUTMB account); overseas runners may enter. Priority entry for UTMB Index runners opened on 14 April 2026, and general entry opened on 16 April 2026. The TMiler has a separate qualification requirement (proof of a certified finish in a trail race of 50K or longer must be submitted; the qualification period runs to 3 January 2027).",
+      "venueEn": "Rotorua (T14 start: Te Puia)"
     },
     {
       "sourceKey": "mesa-marathon-2027",
@@ -12930,7 +12928,9 @@
             ]
           }
         ]
-      }
+      },
+      "qualifyNote": "全馬限時 6 小時（以鳴槍總時間計算），沿途設 10 個關門點（暫定）；參賽者須於比賽日年滿 18 歲。",
+      "qualifyNoteEn": "The marathon time limit is 6 hours on gross (gun) time, with 10 cut-off points along the course (tentative); entrants must be aged 18 or over on race day."
     },
     {
       "sourceKey": "barcelona-marathon-2027",
@@ -13314,7 +13314,7 @@
       "organiser": "無錫市人民政府／匯跑賽事",
       "organiserEn": "Wuxi Municipal People's Government / Wuxi HuiPao Sports",
       "eventsNote": "全程馬拉松（27,000 人）、半程馬拉松（9,000 人）",
-      "entryMethod": "抽籤制預報名：經官網、「參賽助手」小程序等官方渠道，2026 年 12 月 8 日至 31 日 17:00；2027 年 1 月 12 日公布結果，中籤先付款",
+      "entryMethod": "抽籤制預報名：經官網、「參賽助手」小程序等官方渠道，2026 年 12 月 8 日至 31 日 17:00；2027 年 1 月 12 日公布結果，中中籤先付款；另設兩類直通名額（僅限全馬，免抽籤）：大眾高水平選手直通及摯愛直通（十年忠實跑手），詳見報名途徑",
       "feeNote": "全馬／半馬均 CNY 200",
       "entryDeadline": "2026-12-31",
       "entryOpenDate": null,
@@ -13329,12 +13329,12 @@
         "於官網或「參賽助手」小程序開設帳戶，選擇全馬或半馬預報名。",
         "上載成績證明：全馬須提交 24 個月內 1 次全馬或 2 次半馬完賽證明；半馬須提交 1 次半馬或 2 次 10K 以上完賽證明。",
         "於 2026 年 12 月 31 日 17:00 前完成預報名，無須即時付款。",
-        "2027 年 1 月 12 日查閱抽籤結果，中籤後於 1 月 17 日 17:00 前付款確認。"
+        "2027 年 1 月 12 日查閱抽籤結果；中籤者須於 1 月 17 日 17:00 前付款確認；未中籤者如欲保留候補資格，亦須於 1 月 17 日 17:00 前繳付報名費，逾期視作自動放棄候補機會、候補序號不予保留（中國時間，與香港時間相同）。"
       ],
       "sourceUrl": "https://www.wuximarathon.com",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -13344,9 +13344,9 @@
         "Create an account on the official site or the Race Assistant (Can Sai Zhu Shou) mini-programme and pre-register for the marathon or half marathon.",
         "Upload proof of results: the marathon requires one marathon or two half-marathon finishes within 24 months; the half marathon requires one half-marathon or two finishes of 10K or longer.",
         "Complete pre-registration before 17:00 on 31 December 2026; no payment is needed at this stage.",
-        "Check the ballot result on 12 January 2027; if drawn, pay to confirm before 17:00 on 17 January 2027."
+        "Check the ballot result on 12 January 2027; drawn runners must pay to confirm before 17:00 on 17 January 2027. Runners who are not drawn must also pay the entry fee by 17:00 on 17 January 2027 to keep their waitlist place — otherwise they are treated as having given up the waitlist and their waitlist number is not retained (China time, the same as Hong Kong time)."
       ],
-      "entryMethodEn": "Ballot pre-registration via official channels including the official website and the Race Assistant mini-programme, 8-31 Dec 2026 until 17:00; results announced 12 Jan 2027; drawn runners pay first",
+      "entryMethodEn": "Ballot pre-registration via official channels including the official website and the Race Assistant mini-programme, 8-31 Dec 2026 until 17:00; results announced 12 Jan 2027; drawn runners pay first; two direct-entry categories (marathon only, no ballot) also apply — high-level public runners and ten-year loyal runners (see entry routes). Non-drawn runners must also pay by 17:00 on 17 January 2027 to keep waitlist eligibility",
       "eventsNoteEn": "Marathon (27,000 runners), half marathon (9,000 runners)",
       "entryType": "ballot",
       "deadlineTime": "17:00",
@@ -13354,7 +13354,7 @@
       "deadlineTzEn": "China time",
       "startTime": "07:00",
       "startTimeEn": "07:00",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "nameJa": "無錫マラソン",
       "organiserJa": "無錫市人民政府／匯跑賽事",
       "venueJa": "スタート：太湖大道・隠秀路交差点。フルマラソンのフィニッシュ：無錫太湖国際博覧中心。ハーフマラソンのフィニッシュ：江南大学体育中心",
@@ -13585,7 +13585,27 @@
         "Finisher certificates: marathon entrants must submit proof of one marathon or two half marathon finishes within the 24 months before the entry deadline; half marathon entrants must submit one half marathon or two finishes of 10 km or longer. The certificate must show the race date, real name, distance (or an event name showing the distance) and finish time"
       ],
       "coreTier": 1,
-      "deadlineTimeHkt": "17:00"
+      "deadlineTimeHkt": "17:00",
+      "entryRoutes": [
+        {
+          "type": "qualifying",
+          "nameZh": "大眾高水平選手直通（僅限全馬）",
+          "nameEn": "Direct entry for high-level public runners (marathon only)",
+          "status": "open",
+          "closeDate": "2026-12-31",
+          "noteZh": "於 2024 年 12 月 31 日至 2026 年 12 月 30 日期間舉辦的世界田聯 E 級及以上標牌賽事、AIMS 認證賽事或中國田協 A 類賽事中，全馬最佳成績達男子 2:30:00 以內／女子 2:50:00 以內，或半馬最佳成績達男子 1:10:00 以內／女子 1:18:00 以內；須經專屬通道於 2026 年 12 月 31 日 17:00 預報名截止前提交成績證明，審核通過後免抽籤，繳費後直接獲得參賽資格。",
+          "noteEn": "For marathon entrants whose best result, run between 31 December 2024 and 30 December 2026 at a World Athletics Label race (Grade E or above), an AIMS-certified race or a Chinese Athletics Association Class A race, meets: marathon — men 2:30:00 or faster / women 2:50:00 or faster; or half marathon — men 1:10:00 or faster / women 1:18:00 or faster. Apply via the dedicated channel and submit result proof before pre-registration closes at 17:00 on 31 December 2026; once approved, no ballot — pay to receive the place directly."
+        },
+        {
+          "type": "qualifying",
+          "nameZh": "摯愛直通（十年忠實跑手，僅限全馬）",
+          "nameEn": "Loyal-runner direct entry (ten-year runners, marathon only)",
+          "status": "open",
+          "closeDate": "2026-12-31",
+          "noteZh": "於 2014 至 2026 年成功舉辦的十二屆無錫馬拉松中，報名十屆或以上任何比賽項目並取得參賽資格的跑手（取得名額後申請退款者除外），報名全馬可免抽籤，繳費後直接獲得參賽資格。",
+          "noteEn": "Runners who entered ten or more of the twelve Wuxi Marathon editions held from 2014 to 2026 (any event) and obtained a place — excluding runners who later refunded their place — may enter the marathon without the ballot and receive their place directly on payment."
+        }
+      ]
     },
     {
       "sourceKey": "im703-hengqin-2027",
@@ -14089,10 +14109,12 @@
         "Entries for the 2027 edition closed on 30 October 2026; the next edition usually opens in October — overseas runners should make use of the ballot exemption."
       ],
       "docsList": [
-        "保障名額：曾參加 2024、2025 或 2026 年萬金石馬拉松並達標的完賽成績證明（2026 年成績：男子 4 小時 05 分內、女子 4 小時 35 分內）"
+        "保障名額：曾參加 2024、2025 或 2026 年萬金石馬拉松並達標的完賽成績證明（2026 年成績：男子 4 小時 05 分內、女子 4 小時 35 分內）",
+        "視障組：視覺障礙類身心障礙證明、陪跑人員身分證明文件（電郵報名時一併附上）；報名者近 3 年馬拉松最佳成績證明如無可免附"
       ],
       "docsListEn": [
-        "Guaranteed-entry quota: proof of a qualifying finish at the 2024, 2025 or 2026 Wan Jin Shi Marathon (2026 standard: men under 4:05, women under 4:35)"
+        "Guaranteed-entry quota: proof of a qualifying finish at the 2024, 2025 or 2026 Wan Jin Shi Marathon (2026 standard: men under 4:05, women under 4:35)",
+        "Visually-impaired division: a disability certificate for visual impairment and the guide runner's identity document (attached to the email entry); the runner's best marathon result of the last 3 years may be omitted if there is none"
       ],
       "entryMethodEn": "All entry is by individual registration on the official website; local runners join the ballot and pay within the set period if drawn; foreign runners are ballot-exempt - registration is complete once they register and pay by credit card.",
       "eventsNoteEn": "Marathon 42.195 km (6,500 runners, aged 18+) / Challenge Run 10 km (5,500 runners, aged 15+)",
@@ -14127,6 +14149,14 @@
           "closeDate": "2026-10-30",
           "noteZh": "外國籍跑手免抽籤，完成登記並以信用卡繳費即報名成功。",
           "noteEn": "Overseas runners skip the ballot: registration is complete once the form is submitted and paid by credit card."
+        },
+        {
+          "type": "other",
+          "nameZh": "視障組電郵報名",
+          "nameEn": "Visually-impaired division — entry by email",
+          "status": "closed",
+          "noteZh": "視障組不經網上抽籤，改以電郵報名：填寫報名表（excel／ods，含報名者與陪跑人員資料），連同視覺障礙類身心障礙證明、陪跑人員身分證明文件及報名者近 3 年馬拉松最佳成績證明（如無可免附），電郵至大會信箱 wanjinshimarathon@gmail.com，主旨註明「報名者姓名－萬金石視障組報名」；大會收悉後於 2026 年 11 月 10 日前通知繳費事宜。陪跑人員免收報名費及晶片押金；視障組選手須由 1 名陪跑人員全程陪跑。",
+          "noteEn": "The visually-impaired division is entered by email, not through the online ballot: complete the entry form (Excel / ODS, covering both the runner and the guide runner) and email it to the organiser at wanjinshimarathon@gmail.com with the subject 'runner's name – Wan Jin Shi visually-impaired division entry', attaching (1) a disability certificate for visual impairment, (2) the guide runner's identity document and (3) the runner's best marathon result of the last 3 years (optional if none). The organiser notified entrants about payment by 10 November 2026. Guide runners pay no entry fee and no chip deposit; visually-impaired runners must be accompanied by one guide runner for the whole race."
         }
       ],
       "preracePack": {
@@ -14307,7 +14337,9 @@
       ],
       "startTime": "06:00（全馬）・06:20（10K 挑戰跑），台灣時間",
       "startTimeEn": "06:00 (marathon) · 06:20 (10K Challenge), Taiwan time",
-      "coreTier": 1
+      "coreTier": 1,
+      "qualifyNoteEn": "Entry ages: marathon 18 or over (born in 2009 or earlier); 10K Challenge Run 15 or over (born in 2012 or earlier). Guaranteed places are limited to runners who took part in the 2024, 2025 or 2026 Wan Jin Shi Marathon and met the standard — for 2024/2025 results, men within 4 hours and women within 4 hours 30 minutes; for 2026 results, men within 4 hours 05 minutes and women within 4 hours 35 minutes — who may be admitted directly without the ballot.",
+      "organiserEn": "New Taipei City Government"
     },
     {
       "sourceKey": "seoul-marathon-2027",
@@ -14558,8 +14590,8 @@
       "venue": "布魯克林 → 布魯克林大橋 → 時代廣場 → 中央公園",
       "organiser": "New York Road Runners (NYRR)",
       "eventsNote": "半程馬拉松",
-      "entryMethod": "抽籤制：申請期 2026 年 10 月 21 日至 11 月 11 日，11 月 18 日已抽籤；另有保證名額、慈善及國際旅行社名額",
-      "feeNote": "NYRR 會員 US$142.76；非會員 US$169.20",
+      "entryMethod": "抽籤制：申請期 2026 年 10 月 21 日至 11 月 11 日，11 月 18 日已抽籤；另有保證名額、慈善及國際旅行社名額；另設虛擬賽（2027 年 3 月 13 至 21 日），完成「保證名額級別」可獲 2028 年保證名額",
+      "feeNote": "NYRR 會員 US$142.76；非會員 US$169.20；虛擬賽「保證名額級別」：NYRR 會員 US$85／非會員 US$105",
       "entryDeadline": "2026-11-11",
       "entryOpenDate": "2026-10-21",
       "ballotOpenDate": "2026-10-21",
@@ -14583,7 +14615,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "NYRR members US$142.76; non-members US$169.20",
+      "feeNoteEn": "NYRR members US$142.76; non-members US$169.20; virtual race Guaranteed Entry Tier: NYRR members US$85 / non-members US$105",
       "guideStepsEn": [
         "Entries are by ballot: create an account on the official site or designated platform and apply within the announced application period (most charge only if you are drawn).",
         "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
@@ -14674,6 +14706,15 @@
           "type": "tour",
           "noteZh": "經主辦單位官方國際旅行社（ITO）購買半馬旅遊套票可獲保證名額，須經跑手所屬國家／地區的官方 ITO 辦理。",
           "noteEn": "Guaranteed entry is available by buying a half marathon travel package through an official NYRR International Tour Operator (ITO) in your home country."
+        },
+        {
+          "type": "other",
+          "nameZh": "虛擬賽（Virtual United Airlines NYC Half）",
+          "nameEn": "Virtual race (Virtual United Airlines NYC Half)",
+          "status": "open",
+          "openDate": "2026-12-04",
+          "noteZh": "虛擬半馬於 2027 年 3 月 13 至 21 日期間在任何地點完成，2026 年 12 月 4 日起接受報名。「保證名額級別」先到先得：NYRR 會員 US$85／非會員 US$105，完成賽事可獲 2028 年紐約半馬保證名額（非免費名額，屆時仍須繳費）、完賽獎牌及 Virtual 6 學分；已報名 2027 年實體賽者不可參加此級別。另設獎牌級別（會員 US$55／非會員 US$65）及 Love of Running 級別（會員 US$20／非會員 US$30）。",
+          "noteEn": "Run the virtual half marathon anywhere between 13 and 21 March 2027; registration opened on 4 December 2026. The Guaranteed Entry Tier is first come, first served — US$85 for NYRR members / US$105 for non-members — and finishers earn non-complimentary guaranteed entry to the 2028 United Airlines NYC Half (the 2028 entry fee still applies), a finisher medal and Virtual 6 credit; runners already entered in the 2027 in-person race may not enter this tier. Also offered: a Medal Tier (US$55 members / US$65 non-members) and a Love of Running Tier (US$20 members / US$30 non-members)."
         }
       ],
       "fee": {
@@ -14772,7 +14813,10 @@
       "docsListEn": [
         "Bib collection is in person at the expo; present photo ID and your QR code (printed or electronic)"
       ],
-      "coreTier": 1
+      "coreTier": 1,
+      "entryMethodEn": "By ballot: the application period ran from 21 October to 11 November 2026, and the ballot was drawn on 18 November; guaranteed-entry, charity and international tour operator places are also available; plus a virtual race (13–21 March 2027) whose Guaranteed Entry Tier finishers earn guaranteed entry to the 2028 race.",
+      "qualifyNoteEn": "Entrants must be aged 16 or over. In addition to the ballot, guaranteed-entry routes include the 2026 \"4 Out of 6\" programme, the 9+1 programme, deferrals from the previous edition, and time-qualifier applications from non-NYRR races (application period 21–28 October 2026), as well as charity and international tour operator places.",
+      "venueEn": "Brooklyn → Brooklyn Bridge → Times Square → Central Park"
     },
     {
       "sourceKey": "im703-geelong-2027",
@@ -15721,7 +15765,7 @@
         "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
       ],
       "entryType": "mixed",
-      "qualifyNote": "超馬組別須於 2026 年 5 月 1 日至 2027 年 3 月 7 日期間，於官方認可計時賽道完成全馬 5 小時內（較長距離按官方對照表）；半馬不設資格成績，但須於 2027 年 2 月 28 日前提交官方賽事成績作起步分組。",
+      "qualifyNote": "年齡限制（以比賽日計）：超級馬拉松參賽者須年滿 20 歲，半程馬拉松參賽者須年滿 16 歲。超馬組別須於 2026 年 5 月 1 日至 2027 年 3 月 7 日期間，於官方認可計時賽道完成全馬 5 小時內（較長距離按官方對照表）；半馬不設資格成績，但須於 2027 年 2 月 28 日前提交官方賽事成績作起步分組。",
       "lastVerified": "2026-12-22",
       "preracePack": {
         "edition": "2027",
@@ -15741,6 +15785,10 @@
               [
                 "安排",
                 "憑大會 WhatsApp 訊息內的 QR code 領取；可於該訊息選「Proxy Collection」委託他人代領（原 QR code 會失效並向代領人發出新 code），亦可一次領取多份選手包"
+              ],
+              [
+                "半馬領取安排",
+                "半馬選手包須於賽前領取：半程馬拉松於 4 月 3 日（六）06:30 起步，當日博覽會領取時段（08:30–16:00）在起步之後，半馬跑手必須於 4 月 1 日或 2 日領取選手包；超馬跑手可於 4 月 1 至 3 日領取。"
               ]
             ]
           },
@@ -15750,6 +15798,10 @@
               [
                 "起步",
                 "超馬：4 月 4 日於 Newlands Main Road 分批起步，首批 05:15，起步區 03:30 開放；終點為 UCT Rugby Fields"
+              ],
+              [
+                "起步（半馬）",
+                "4 月 3 日 06:30 於 Newlands Main Road 分批起步；終點為 UCT Rugby Fields"
               ]
             ]
           }
@@ -15769,6 +15821,10 @@
               [
                 "Arrangements",
                 "Collect with the QR code in the organiser's WhatsApp message; proxy collection is available via the 'Proxy Collection' option in that message (your original QR is deactivated and a new one is issued to your proxy); multiple packs can be collected in one visit"
+              ],
+              [
+                "Half marathon collection",
+                "Half marathon packs must be collected before race day: the half marathon starts at 06:30 on Saturday 3 April, and that day's expo collection hours (08:30–16:00) fall after the start, so half marathon runners must collect on 1 or 2 April; ultra runners may collect on any of 1–3 April."
               ]
             ]
           },
@@ -15778,6 +15834,10 @@
               [
                 "Start",
                 "Ultra: batches from 05:15 on 4 Apr on Newlands Main Road, chutes open 03:30; finish at the UCT Rugby Fields"
+              ],
+              [
+                "Start (half marathon)",
+                "Batches from 06:30 on 3 Apr on Newlands Main Road; finish at the UCT Rugby Fields"
               ]
             ]
           }
@@ -15850,7 +15910,8 @@
           "tzLabelZh": "南非時間",
           "tzLabelEn": "South Africa time",
           "ianaZone": "Africa/Johannesburg",
-          "timeHkt": "04:00"
+          "timeHkt": "04:00",
+          "dateHkt": "2026-08-17"
         },
         {
           "kind": "ballot-result",
@@ -15884,7 +15945,8 @@
       ],
       "coreTier": 1,
       "openRouteNote": "南非本地抽籤已經截止；國際跑手毋須抽籤，現可經官方旅行夥伴 Marathon Tours & Travel 報名（見報名途徑）。",
-      "openRouteNoteEn": "The South African ballot has closed; international runners never needed the ballot and can currently enter via the official travel partner Marathon Tours & Travel (see entry routes)."
+      "openRouteNoteEn": "The South African ballot has closed; international runners never needed the ballot and can currently enter via the official travel partner Marathon Tours & Travel (see entry routes).",
+      "qualifyNoteEn": "Age limits (on race day): ultra marathon entrants must be aged 20 or over, and half marathon entrants aged 16 or over. Ultra entrants must complete a marathon in under 5 hours (longer distances per the official table) on an officially timed course between 1 May 2026 and 7 March 2027. The half marathon has no qualifying standard, but an official race result must be submitted by 28 February 2027 for start-batch seeding."
     },
     {
       "sourceKey": "im703-oceanside-2027",
@@ -17969,7 +18031,7 @@
       "venue": "起點：Schiedamsedijk（伊拉斯謨橋旁）；終點：Coolsingel",
       "organiser": "Golazo Sports",
       "eventsNote": "全程馬拉松、四分一馬拉松、City Run 4.2K、兒童跑、健行 5/10/15K",
-      "entryMethod": "跑手須先於官方網站免費預先登記，取得個人報名連結後，於開售日以先到先得方式報名；2026 年 11 月 4 日主輪開售的 18,000 個名額即日售罄，大會其後於 12 月 1 日向已預先登記的跑手加售 3,500 個名額，亦已售罄；現僅可免費加入官方候補名單或經官方平台轉讓名額。",
+      "entryMethod": "跑手須先於官方網站免費預先登記，取得個人報名連結後，於開售日以先到先得方式報名；2026 年 11 月 4 日主輪開售的 18,000 個名額即日售罄，大會其後於 12 月 1 日向已預先登記的跑手加售 3,500 個名額，亦已售罄。一般名額售罄後，可免費加入官方候補名單或經官方平台轉讓名額；另快速跑手邀請及 Super Marathon Masters 專屬報名程序開放至 2027 年 3 月 1 日（見報名途徑）。",
       "feeNote": "€155（24 歲以下鹿特丹居民 €116）",
       "entryDeadline": "2026-11-04",
       "entryOpenDate": "2026-11-04",
@@ -18005,7 +18067,7 @@
         "Complete registration and payment of EUR 155 via your personal link; the marathon is now sold out.",
         "After sell-out, join the free official waiting list (offers must be accepted within 24 hours); transfers are only possible via My Dashboard on the official platform."
       ],
-      "entryMethodEn": "Runners first pre-register free on the official website to receive a personal entry link, then enter first come, first served on the sale day. The 18,000 places in the main sale on 4 November 2026 sold out the same day; a further 3,500 places released on 1 December 2026 to pre-registered runners have also sold out. Only the free official waiting list or a place transfer via the official platform remains.",
+      "entryMethodEn": "Runners first pre-register free on the official website to receive a personal entry link, then enter first come, first served on the sale day. The 18,000 places in the main sale on 4 November 2026 sold out the same day; a further 3,500 places released on 1 December 2026 to pre-registered runners have also sold out. After the general sell-out, runners may join the free official waiting list or take a place transfer via the official platform; in addition, the fast-runner invitation and the separate Super Marathon Masters registration procedure remain open until 1 March 2027 (see entry routes).",
       "eventsNoteEn": "Marathon, quarter marathon, City Run 4.2K, kids run, walks 5/10/15K",
       "fee": {
         "status": "published",
@@ -18097,14 +18159,14 @@
       "docsList": [
         "領取號碼布：須出示有效身份證明文件，文件上的資料須與已報名參加者的資料相符",
         "荷蘭全國馬拉松錦標賽：須為荷蘭公民並自 2026 年 4 月 1 日起持有田徑總會（Athletics Union）競賽牌照；須持有反興奮劑機構 Bronze 及 Silver 電子學習證書；報名時須能提供 2025 年 4 月 1 日至 2027 年 4 月 1 日期間完成的半馬或全馬成績",
-        "Super Marathon Masters：須於賽事前聯絡大會並提供過往參賽證明（申請第 10 次或以上參賽者須已完成至少 9 次鹿特丹馬拉松）",
-        "快速跑手邀請：須以電郵向大會提交個人資料及 2025 年 4 月 1 日後做出的完賽時間證明"
+        "Super Marathon Masters：毋須預先登記，經專屬表格報名（€155）；須於賽前聯絡大會並提供過往參賽證明（申請第 10 次或以上參賽者須已完成至少 9 次鹿特丹馬拉松）；完成 20 次或以上者免費（第 21 次起免費）",
+        "快速跑手邀請：男子 2:20:00 以內／女子 2:45:00 以內（2025 年 4 月 1 日後做出的成績），以電郵向大會提交個人資料及完賽時間證明，申請須於 2027 年 3 月 1 日或之前送達；免費參賽，名額有限"
       ],
       "docsListEn": [
         "Bib collection: present a valid ID document whose details match the registered entrant's details",
         "Dutch National Marathon Championships: Dutch citizenship and an Athletics Union competition licence held since 1 April 2026; Bronze and Silver anti-doping e-learning certificates; at entry you must be able to provide a half or full marathon result from between 1 April 2025 and 1 April 2027",
-        "Super Marathon Masters: contact the organiser before the race with proof of previous finishes (applicants for a 10th or later participation must have completed at least 9 Rotterdam Marathons)",
-        "Fast-runner invitation: email the organiser your personal details and proof of a finish time achieved after 1 April 2025"
+        "Super Marathon Masters: no pre-registration; register on the separate form (€155) and contact the organiser before the race with proof of previous finishes (applicants for a 10th or later participation must have completed at least 9 Rotterdam Marathons); free for runners with 20 or more finishes (free from the 21st participation)",
+        "Fast-runner invitation: men under 2:20:00 / women under 2:45:00 (time run after 1 April 2025); email the organiser your personal details and proof of finish time; applications must arrive by 1 March 2027; free entry, limited places"
       ],
       "coreTier": 1,
       "preracePack": {
@@ -18206,7 +18268,27 @@
             ]
           }
         ]
-      }
+      },
+      "entryRoutes": [
+        {
+          "type": "qualifying",
+          "nameZh": "快速跑手邀請",
+          "nameEn": "Fast-runner invitation",
+          "status": "open",
+          "closeDate": "2027-03-01",
+          "noteZh": "男子 2:20:00 以內／女子 2:45:00 以內（成績須於 2025 年 4 月 1 日後做出）；以電郵向大會提交個人資料及完賽時間證明（主旨註明 fast runners），經審核後獲專屬報名代碼，免費參賽，並可於精英跑手之後的起步區出發；名額有限、先到先得，申請須於 2027 年 3 月 1 日或之前送達大會，獲邀並非自動。",
+          "noteEn": "Men under 2:20:00 / women under 2:45:00, with the time run after 1 April 2025; email the organiser your personal details and proof of finish time (subject: 'fast runners') and, if approved, you receive a special code for a free place, starting in the wave directly behind the elite field. Places are limited and first come, first served; applications must reach the organiser by 1 March 2027 and approval is not automatic."
+        },
+        {
+          "type": "application",
+          "nameZh": "Super Marathon Masters 專屬報名",
+          "nameEn": "Super Marathon Masters (separate registration)",
+          "status": "open",
+          "closeDate": "2027-03-01",
+          "noteZh": "忠誠計劃：曾完成至少 10 次鹿特丹馬拉松（或已完成 9 次、正申請第 10 次參賽）並列入官方成績的跑手，經專屬表格報名，毋須預先登記，收費 €155；須於賽前聯絡大會並提交過往參賽證明。完成 20 次或以上者獲免費報名代碼，第 21 次起參賽免費。",
+          "noteEn": "Loyalty programme for runners with at least 10 Rotterdam Marathon finishes in the official results (or 9 finishes when entering their 10th): register on the separate form — no pre-registration needed — at €155; you must contact the organiser before the event with proof of previous finishes. Runners with 20 or more finishes receive a promo code for free entry, and from the 21st participation onwards entry is free."
+        }
+      ]
     },
     {
       "sourceKey": "im-penghu-2027",
@@ -20829,7 +20911,7 @@
       "organiser": "MAPOMA",
       "eventsNote": "全程馬拉松、半程馬拉松（2027 年取消 10K）",
       "entryMethod": "先到先得，經 RockTheSport 平台報名；一般報名至 2027 年 4 月 11 日或額滿（上限 17,000 人）",
-      "feeNote": "最後一級 €150，另加 €4 西班牙田總日證費；候補名額 €180",
+      "feeNote": "全馬收費級別：€80／€100／€120／最後一級 €150，候補名額 €180；半馬收費級別：€40／€50／€80／最後一級 €100，候補名額 €130；各組別另加 €4 西班牙田總日證費",
       "entryDeadline": "2027-04-11",
       "entryOpenDate": "2026-05-14",
       "ballotOpenDate": null,
@@ -20853,7 +20935,7 @@
       "resultsUrl": null,
       "photosUrl": null,
       "certUrl": null,
-      "feeNoteEn": "Final tier €150, plus a €4 Spanish federation day licence fee; waitlist places €180",
+      "feeNoteEn": "Marathon tiers: €80 / €100 / €120 / final tier €150, waiting list €180; half marathon tiers: €40 / €50 / €80 / final tier €100, waiting list €130; plus a €4 Spanish federation day licence fee for all distances",
       "guideStepsEn": [
         "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
         "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -20969,6 +21051,51 @@
             "fxSrv": true,
             "fxCard": true,
             "labelEn": "Waiting-list place (only once general entries sell out)"
+          },
+          {
+            "kind": "entry",
+            "labelZh": "半馬第一級（首 5,000 名或至 2026 年 5 月 31 日，已完）",
+            "labelEn": "Half marathon tier 1 (first 5,000 entries or until 31 May 2026; completed)",
+            "amount": 40,
+            "currency": "EUR",
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "半馬第二級（首 10,000 名或至 2026 年 9 月 30 日，已完）",
+            "labelEn": "Half marathon tier 2 (first 10,000 entries or until 30 Sep 2026; completed)",
+            "amount": 50,
+            "currency": "EUR",
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "半馬第三級（首 20,000 名或至 2026 年 12 月 31 日）",
+            "labelEn": "Half marathon tier 3 (first 20,000 entries or until 31 Dec 2026)",
+            "amount": 80,
+            "currency": "EUR",
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "半馬最後一級（首 30,000 名或至 2027 年 4 月 11 日）",
+            "labelEn": "Half marathon final tier (first 30,000 entries or until 11 Apr 2027)",
+            "amount": 100,
+            "currency": "EUR",
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "半馬候補名額（一般名額售罄後方開）",
+            "labelEn": "Half marathon waiting-list place (only once general entries sell out)",
+            "amount": 130,
+            "currency": "EUR",
+            "fxSrv": true,
+            "fxCard": true
           }
         ],
         "surcharges": [],
@@ -23081,9 +23208,9 @@
       "prizeNote": null,
       "certNote": null,
       "guideSteps": [
-        "海外居住跑手經官方海外報名平台 RUN Japan 報名：先於 runjapan.jp 開設帳戶，揀選仙台國際半程馬拉松（一般組 I 或 II）。",
-        "報名期為 2026 年 11 月 17 日 09:00 至 12 月 23 日 23:59（日本時間；香港時間 12 月 23 日 22:59），先到先得，額滿即止。",
-        "以信用卡或 PayPal 付款：報名費 8,000 日圓，另加平台使用費（金額於報名流程顯示）；付款後保存確認電郵。一般組 I 跑手須於 12 月 25 日前電郵提交成績證明。",
+        "海外居住跑手曾經官方海外報名平台 RUN Japan 報名：於 runjapan.jp 開設帳戶，揀選仙台國際半程馬拉松（一般組 I 或 II）；該渠道名額已額滿，平台已顯示報名截止。",
+        "報名期為 2026 年 11 月 17 日 09:00 至 12 月 23 日 23:59（日本時間；香港時間 12 月 23 日 22:59），先到先得，額滿即止；2027 年屆別報名已經截止，未能報名者請留意下一屆公布。",
+        "已報名跑手當時以信用卡或 PayPal 付款：報名費 8,000 日圓，另加平台使用費（金額於報名流程顯示）；請保存確認電郵。一般組 I 跑手須於 2026 年 12 月 25 日前電郵提交成績證明。",
         "海外跑手於 2027 年 5 月 8 日（六）10:00–17:00 於弘進ゴム Athlete Park Sendai 領取選手包；大會指南於 4 月 25 日前以電郵發送，不設郵寄。"
       ],
       "sourceUrl": "https://www.sendaihalf.com/",
@@ -23103,9 +23230,9 @@
       },
       "feeNoteEn": "Half marathon entry fee JPY 8,000 (as listed on RUN Japan, the official overseas entry platform); entries via RUN Japan also incur the platform usage fee, which is shown during the entry process — the checkout total applies. The JTB Sports Station overseas quota filled and closed on 8 December 2026; overseas entry is via RUN Japan only.",
       "guideStepsEn": [
-        "Overseas residents enter via RUN Japan, the official overseas entry platform: create an account at runjapan.jp and select the Sendai International Half Marathon (General Division I or II).",
-        "The entry period is 17 November 2026, 09:00 to 23 December 2026, 23:59 JST (22:59 HKT on 23 December), first come first served until the capacity is reached.",
-        "Pay by credit card or PayPal: entry fee JPY 8,000 plus the platform usage fee shown during entry; keep the confirmation email. General Division I entrants must email their result proof by 25 December.",
+        "Overseas residents entered via RUN Japan, the official overseas entry platform: entrants created an account at runjapan.jp and selected the Sendai International Half Marathon (General Division I or II); the quota has filled and the platform now shows entry closed.",
+        "The entry period ran from 17 November 2026, 09:00 to 23 December 2026, 23:59 JST (22:59 HKT on 23 December), first come first served until capacity was reached; entries for the 2027 edition have closed — watch for the next edition's announcement.",
+        "Entrants paid by credit card or PayPal: entry fee JPY 8,000 plus the platform usage fee shown during entry; keep the confirmation email. General Division I entrants must email their result proof by 25 December 2026.",
         "Overseas runners collect their race kit on Saturday 8 May 2027, 10:00–17:00 at Kohshin Rubber Athlete Park Sendai; the race guide is emailed by 25 April. Kits are not posted."
       ],
       "entryMethodEn": "First come, first served. Overseas residents entered via RUN Japan, the official overseas entry platform (17 November 2026, 09:00 to 23 December 2026, 23:59 JST); the quota has filled and the platform now shows entry closed. The JTB Sports Station overseas quota filled and closed on 8 December. Japan residents entered via RUNNET: the furusato-nozei (outside Sendai) allocation is full, and General Division II filled and closed on 15 December. General Division I carries a qualifying standard (see the qualifying note).",
@@ -23278,7 +23405,8 @@
         "General Division I entrants must submit result proof: a half marathon in 2:00:00 or faster or a marathon in 4:30:00 or faster (net time accepted) run between 1 December 2024 and 30 November 2026; email a copy (scan or image) of the finisher certificate or a document showing the result to the event office (sendai_half@spf-sendai.jp) by 25 December 2026. Submission is mandatory; the record need not be from a certified race. Late submission or a record that fails review results in automatic transfer to General Division II"
       ],
       "coreTier": 1,
-      "qualifyNoteEn": "Eligibility: aged 18 or over on race day (9 May 2027). General Division I requires a qualifying time run between 1 December 2024 and 30 November 2026 — half marathon 2:00:00 or faster, or marathon 4:30:00 or faster (net times accepted) — with result proof emailed to the organiser (sendai_half@spf-sendai.jp) by 25 December 2026. Overseas runners may also enter General Division I from 2027. Half marathon time limit: 2 hours 30 minutes, with checkpoints."
+      "qualifyNoteEn": "Eligibility: aged 18 or over on race day (9 May 2027). General Division I requires a qualifying time run between 1 December 2024 and 30 November 2026 — half marathon 2:00:00 or faster, or marathon 4:30:00 or faster (net times accepted) — with result proof emailed to the organiser (sendai_half@spf-sendai.jp) by 25 December 2026. Overseas runners may also enter General Division I from 2027. Half marathon time limit: 2 hours 30 minutes, with checkpoints.",
+      "venueEn": "Kohshin Rubber Athlete Park Sendai (Sendai City Athletic Field)"
     },
     {
       "sourceKey": "ultra-trail-australia-2027",
@@ -31841,7 +31969,7 @@
       "sourceUrl": "https://montblanc.utmb.world/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -31855,8 +31983,8 @@
       ],
       "entryType": "mixed",
       "entryMethodEn": "Mixed system: UTMB, CCC, OCC, MCC and ETC use a ballot — pre-registration 19 January 2027, 11:00 CET to 28 January 2027, 23:59 CET, results announced 2 February 2027 at 11:00 CET. TDS and YCC open for direct first-come, first-served registration on 21 January 2027 at 11:00 CET (local residents may enter from 18 January). The PTL is by application (applications open 17 December 2026 at 11:00 CET and close 22 December at 23:59 CET; selected teams announced 20 January 2027). Charity bibs went on sale first come, first served from 17 December 2026, 11:00 CET (300 bibs: UTMB 200 / CCC 65 / OCC 35) and are now sold out; donors must complete formal registration between 18 and 28 January 2027. All via montblanc.utmb.world / MyUTMB",
-      "qualifyNote": "UTMB／CCC／OCC 抽籤資格：須持有最近 24 個月內賺取的最少 1 粒 Running Stone，並持有合資格組別的有效 UTMB Index（UTMB：100K 或 100M；CCC：50K／100K／100M；OCC：20K／50K／100K／100M），以 2027 年 1 月 28 日 23:59（CET）預報名截止時為準。中籤者須於 2027 年 2 月 16 日 23:59（CET）前完成報名付款；候補名單 2 月 17 日起通知，獲選者須於 2 月 24 日 23:59（CET）前完成報名。MCC 抽籤只限本地跑手兼義工；ETC 抽籤不設前置要求。TDS 不設抽籤：2027 年 1 月 21 日 11:00（CET）先到先得直接報名，須持有 100K 或 100M 有效 UTMB Index。慈善號碼布 2026 年 12 月 17 日起先到先得（捐款 €2,600，另付報名費，同樣須 Index＋Running Stone）；慈善號碼布現已售罄）。",
-      "lastVerified": "2026-12-21",
+      "qualifyNote": "UTMB／CCC／OCC 抽籤資格：須持有最近 24 個月內賺取的最少 1 粒 Running Stone，並持有合資格組別的有效 UTMB Index（UTMB：100K 或 100M；CCC：50K／100K／100M；OCC：20K／50K／100K／100M），以 2027 年 1 月 28 日 23:59（CET）預報名截止時為準。中籤者須於 2027 年 2 月 16 日 23:59（CET）前完成報名付款；候補名單 2 月 17 日起通知，獲選者須於 2 月 24 日 23:59（CET）前完成報名。MCC 抽籤只限本地跑手兼義工；ETC 抽籤不設前置要求。TDS 不設抽籤：2027 年 1 月 21 日 11:00（CET）先到先得直接報名，須持有 100K 或 100M 有效 UTMB Index。PTL 採隊伍申請甄選制：每隊 2 至 3 人，不設官方排名；因賽道艱難，申請隊伍須提交檔案證明各隊員的登山經驗，經大會甄選後方可參賽。YCC（Youth Chamonix Courmayeur）只限 2007 至 2012 年出生的年輕跑手參加。慈善號碼布 2026 年 12 月 17 日起先到先得（捐款 €2,600，另付報名費，同樣須 Index＋Running Stone），現已售罄。",
+      "lastVerified": "2026-12-22",
       "entryRoutes": [
         {
           "type": "charity",
@@ -31978,7 +32106,7 @@
           "endDate": "2027-08-28"
         }
       ],
-      "qualifyNoteEn": "Ballot qualification for UTMB / CCC / OCC: at least 1 Running Stone earned in the last 24 months and a valid UTMB Index for the category (UTMB: 100K or 100M; CCC: 50K / 100K / 100M; OCC: 20K / 50K / 100K / 100M), as at the pre-registration close on 28 January 2027, 23:59 CET. Drawn runners must complete entry and payment by 16 February 2027, 23:59 CET; the waiting list is notified from 17 February, and those selected must complete entry by 24 February 2027, 23:59 CET. The MCC ballot is for local runners and volunteers only; the ETC ballot has no prerequisites. TDS has no ballot: direct first-come entry on 21 January 2027, 11:00 CET, requiring a valid 100K or 100M UTMB Index. Charity bibs went on sale first come, first served from 17 December 2026 (donation €2,600 plus the entry fee; Index and Running Stone also required) and are now sold out."
+      "qualifyNoteEn": "Ballot qualification for UTMB / CCC / OCC: at least 1 Running Stone earned in the last 24 months and a valid UTMB Index for the category (UTMB: 100K or 100M; CCC: 50K / 100K / 100M; OCC: 20K / 50K / 100K / 100M), as at the pre-registration close on 28 January 2027, 23:59 CET. Drawn runners must complete entry and payment by 16 February 2027, 23:59 CET; the waiting list is notified from 17 February, and those selected must complete entry by 24 February 2027, 23:59 CET. The MCC ballot is for local runners and volunteers only; the ETC ballot has no prerequisites. TDS has no ballot: direct first-come entry on 21 January 2027, 11:00 CET, requiring a valid 100K or 100M UTMB Index. The PTL is by team application and selection: teams of 2 to 3 athletes, with no official ranking; because the race is extremely demanding, applicant teams must submit a file proving each member's mountain experience and are selected by the organiser. The YCC (Youth Chamonix Courmayeur) is open only to young runners born between 2007 and 2012. Charity bibs went on sale first come, first served from 17 December 2026 (donation €2,600 plus the entry fee; Index and Running Stone also required) and are now sold out."
     },
     {
       "sourceKey": "im-copenhagen-2027",
@@ -38973,9 +39101,9 @@
       "venue": "臺中市清水區北淤沙區海堤（臺中區漁會第二停車場旁）",
       "organiser": "臺中市慢跑協會",
       "eventsNote": "全程馬拉松、半程馬拉松、10K、5K",
-      "entryMethod": "先到先得，經樂活報名網網上報名，額滿即止；不設現場報名，外國參加者須請台灣朋友協助繳費（不接受國外信用卡及跨國轉帳），並於會場服務台現場報到",
-      "feeNote": "42K NT$1,200／21K NT$1,050／10K NT$900／5K NT$750，另加晶片押金 NT$100（連押金合計 NT$1,300／1,150／1,000／850）；每筆訂單另收行政處理費 NT$30，物資郵寄費按人數另計",
-      "feeNoteEn": "42K NT$1,200 / 21K NT$1,050 / 10K NT$900 / 5K NT$750, plus a NT$100 chip deposit (NT$1,300 / 1,150 / 1,000 / 850 including the deposit); a NT$30 admin fee applies per order, and postage is charged by headcount",
+      "entryMethod": "先到先得，經樂活報名網網上報名，額滿即止；官方簡章的報名期間欄位未有填寫，報名期尚未正式公布，以樂活報名網活動頁公布為準；不設現場報名，外國參加者須請台灣朋友協助繳費（不接受國外信用卡及跨國轉帳），並於比賽日到會場服務台現場報到",
+      "feeNote": "42K NT$1,200／21K NT$1,050／10K NT$900／5K NT$750，另加晶片押金 NT$100（連押金合計 NT$1,300／1,150／1,000／850）；每筆訂單另收行政處理費 NT$30，即單人一筆訂單連押金及行政費合計 NT$1,330／1,180／1,030／880，物資郵寄費按人數另計。外國參加者改於比賽日到會場服務台現場報到，須按官方費用表繳付處理費（金額以官方費用表為準）。",
+      "feeNoteEn": "42K NT$1,200 / 21K NT$1,050 / 10K NT$900 / 5K NT$750, plus a NT$100 chip deposit (NT$1,300 / 1,150 / 1,000 / 850 including the deposit); a NT$30 admin fee applies per order, so a single-person order totals NT$1,330 / 1,180 / 1,030 / 880 including the deposit and admin fee, with postage charged separately by headcount. Overseas participants instead check in at the venue service desk on race day and pay a handling fee calculated per the official fee table (the amount is as shown in that table).",
       "fee": {
         "status": "published",
         "items": [
@@ -39045,7 +39173,7 @@
       "sourceUrl": "https://lohasnet.tw/Taichung_Harbor2027/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -39130,7 +39258,7 @@
       ],
       "venueEn": "Seawall at the Beiyusha area, Qingshui District, Taichung City (beside Car Park No. 2 of the Taichung District Fisheries Association)",
       "organiserEn": "Taichung City Jogging Association",
-      "entryMethodEn": "First come, first served, online entry via the Lohasnet entry site, until full; no on-site entry. Overseas entrants cannot pay by foreign credit card or cross-border transfer and must ask a friend in Taiwan to pay for them, and check in at the venue service desk on race day."
+      "entryMethodEn": "First come, first served, online entry via the Lohasnet entry site, until full; the entry-period field in the official race guide is blank and the registration period has not been formally announced — the period shown on the Lohasnet event page prevails. There is no on-site entry. Overseas entrants cannot pay by foreign credit card or cross-border transfer and must ask a friend in Taiwan to pay for them, and check in at the venue service desk on race day."
     },
     {
       "sourceKey": "gifu-seiryu-half-marathon-2027",
