@@ -9644,7 +9644,8 @@
       "deadlineTimeHkt": "16:00",
       "qualifyNote": "全馬：須於 2008 年 4 月 1 日或之前出生（高中生不可），並能於 6 小時 40 分內完賽（賽事限時 7 小時）；30K（金栗記念熊日 30K）：須於 2008 年 4 月 1 日或之前出生（高中生不可）、日本田聯註冊，並能於 2 小時內完成 30K；城下町歡樂跑：中學生或以上。",
       "qualifyNoteEn": "Marathon: born on or before 1 April 2008 (high school students may not enter) and able to finish within 6 hours 40 minutes (course limit 7 hours); 30K (Kanaguri Memorial Kumanichi 30K): born on or before 1 April 2008 (high school students may not enter), JAAF-registered, and able to finish 30K within 2 hours; the Fun Run is open to junior high school students and older.",
-      "eventsNoteEn": "Marathon (13,000 runners), Kanaguri Memorial Kumanichi 30K (150 runners, JAAF-registered runners only), Castle Town Fun Run of about 3.5K"
+      "eventsNoteEn": "Marathon (13,000 runners), Kanaguri Memorial Kumanichi 30K (150 runners, JAAF-registered runners only), Castle Town Fun Run of about 3.5K",
+      "venueEn": "Finish: Ninomaru Square, Kumamoto Castle"
     },
     {
       "sourceKey": "kitakyushu-marathon-2027",
@@ -9834,7 +9835,8 @@
       ],
       "coreTier": 1,
       "qualifyNote": "全馬及雙人接力：須於 2008 年 4 月 1 日或之前出生，並能於 5 小時 40 分內完賽（接力以二人合共計算）；20.7K：出生限期相同，並能於 2 小時 40 分內完成該距離；歡樂跑：小學生或以上，限時 45 分鐘。",
-      "qualifyNoteEn": "Marathon and pair relay: born on or before 1 April 2008 and able to finish within 5 hours 40 minutes (for the relay, as a two-person team); 20.7km: same birth-date limit, able to finish the distance within 2 hours 40 minutes; Fun Run: elementary school age or older, 45-minute limit."
+      "qualifyNoteEn": "Marathon and pair relay: born on or before 1 April 2008 and able to finish within 5 hours 40 minutes (for the relay, as a two-person team); 20.7km: same birth-date limit, able to finish the distance within 2 hours 40 minutes; Fun Run: elementary school age or older, 45-minute limit.",
+      "venueEn": "Start: City Hall; finish: International Conference Center"
     },
     {
       "sourceKey": "trihk-duathlon-1-2027",
@@ -12930,7 +12932,8 @@
         ]
       },
       "qualifyNote": "全馬限時 6 小時（以鳴槍總時間計算），沿途設 10 個關門點（暫定）；參賽者須於比賽日年滿 18 歲。",
-      "qualifyNoteEn": "The marathon time limit is 6 hours on gross (gun) time, with 10 cut-off points along the course (tentative); entrants must be aged 18 or over on race day."
+      "qualifyNoteEn": "The marathon time limit is 6 hours on gross (gun) time, with 10 cut-off points along the course (tentative); entrants must be aged 18 or over on race day.",
+      "venueEn": "Start: in front of Shizuoka City Hall; finish: east exit of JR Shimizu Station"
     },
     {
       "sourceKey": "barcelona-marathon-2027",
@@ -13263,7 +13266,7 @@
           "tzLabelZh": "意大利時間",
           "tzLabelEn": "Italy time",
           "ianaZone": "Europe/Rome",
-          "timeHkt": "06:59"
+          "timeHkt": "06:59（翌日）"
         },
         {
           "kind": "race",
@@ -13297,7 +13300,8 @@
         "Bib collection: present your confirmation letter and ID; proxy collection requires the proxy to hand over a copy of their ID, the confirmation letter and a written authorisation signed by the entrant"
       ],
       "coreTier": 1,
-      "deadlineTimeHkt": "06:59"
+      "deadlineTimeHkt": "06:59（翌日）",
+      "venueEn": "Start: Via dei Fori Imperiali; finish: Circo Massimo"
     },
     {
       "sourceKey": "wuxi-marathon-2027",
@@ -18431,7 +18435,7 @@
       "ballotCloseDate": "2026-12-20",
       "ballotResultDate": "2026-12-30",
       "entryMethodType": null,
-      "entryStatus": "open",
+      "entryStatus": "partial",
       "prizeNote": null,
       "certNote": null,
       "guideSteps": [
@@ -18443,7 +18447,7 @@
       "sourceUrl": "https://mogan.utmb.world",
       "note": "比賽地點以官方頁面為準。",
       "lastYearNote": null,
-      "verifiedAt": "2026-12-21",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -18459,7 +18463,7 @@
       "ballotResultTime": "10:00",
       "startTime": "20:00（100K，4 月 16 日）・22:00（50K，4 月 16 日）・07:00（65K，4 月 17 日）・09:00（35K，4 月 17 日）・09:00（20K，4 月 18 日）・10:00（10K，4 月 18 日）",
       "startTimeEn": "20:00 (100K, 16 Apr) · 22:00 (50K, 16 Apr) · 07:00 (65K, 17 Apr) · 09:00 (35K, 17 Apr) · 09:00 (20K, 18 Apr) · 10:00 (10K, 18 Apr)",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "nameJa": "莫干山 by UTMB",
       "organiserJa": "UTMBワールドシリーズ",
       "venueJa": "浙江省徳清・莫干山",
@@ -18483,8 +18487,9 @@
       },
       "entryMethodEn": "Mixed system: China-resident runners pre-register and pay via the domestic entry platform (per the domestic platform's published dates: 12 November to 20 December 2026; no exact closing time has been published), with draw results reported for 10:00 China time on 30 December 2026 and a supplementary window to 15 March 2027; international runners enter directly via the international link on the official registrations page — its terms and dates are not separately published, and the linked page prevails.",
       "coreTier": 1,
-      "partialNote": "國內平台預報名至 2026 年 12 月 20 日（確實時刻未公布）；國際連結條款未確認。",
-      "partialNoteEn": "Domestic-platform pre-registration runs to 20 December 2026 (exact time unpublished); international-link terms are unconfirmed."
+      "partialNote": "中國內地跑手預報名已於 2026 年 12 月 20 日截止，抽籤結果於 12 月 30 日公布，其後設補錄時段至 2027 年 3 月 15 日；國際跑手經官方報名頁的國際連結直接報名，條款及日期以該連結頁面顯示為準。",
+      "partialNoteEn": "Domestic (mainland China) pre-entry closed on 20 December 2026; ballot results are announced on 30 December, followed by a supplementary entry window until 15 March 2027. International runners enter directly via the official international link; its terms and dates are as shown on that link's page.",
+      "venueEn": "Moganshan, Deqing, Zhejiang"
     },
     {
       "sourceKey": "hkaaa-junior-age-group-3-2027",
@@ -19072,7 +19077,8 @@
       "deadlineTzEn": "Japan time",
       "deadlineTimeHkt": "22:59",
       "qualifyNote": "完賽時限 5 小時。",
-      "qualifyNoteEn": "Time limit: 5 hours."
+      "qualifyNoteEn": "Time limit: 5 hours.",
+      "venueEn": "Start: Nagano Sports Park (Yoshida, Nagano City); finish: Nagano Olympic Stadium (Shinonoi, Nagano City)"
     },
     {
       "sourceKey": "boston-marathon-2027",
@@ -21642,7 +21648,7 @@
           }
         ],
         "headline": {
-          "amount": 8000,
+          "amount": 9200,
           "currency": "THB",
           "kind": "entry"
         }
@@ -21877,7 +21883,7 @@
       "sourceUrl": "https://bmovanmarathon.ca",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -21893,7 +21899,7 @@
       "entryMethodEn": "First come, first served via Race Roster (official site); general entries for the marathon, half marathon and 8K are at capacity, with no waitlist, and bibs are non-transferable, non-refundable and may not be resold. The organiser is also running a marathon lottery for 200 additional places: it closes at 23:59 Pacific Time on 10 January 2027, winners are notified by 12 January, and unless they decline by 13:00 Pacific Time on 14 January their card is charged and the place confirmed; the lottery is marathon-only.",
       "startTime": "08:30",
       "startTimeEn": "08:30",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -22059,7 +22065,8 @@
           "ianaZone": null,
           "timeHkt": null
         }
-      ]
+      ],
+      "venueEn": "Start: Queen Elizabeth Park; finish: W. Pender Street, downtown"
     },
     {
       "sourceKey": "im703-western-sydney-2027",
@@ -22999,7 +23006,8 @@
         "Entrants under 18 must have parental consent (you must be 16 or over on race day)",
         "Elite B category only: provide qualifying result proof, achieved between 1 January 2026 and 25 April 2027 at an eligible race — women: marathon 2:52:00 / half marathon 1:21:00 / 10 km 37:00 or faster; men: marathon 2:25:00 / half marathon 1:08:30 / 10 km 31:00 or faster"
       ],
-      "coreTier": 1
+      "coreTier": 1,
+      "venueEn": "Start: Øster Allé (beside Parken Stadium)"
     },
     {
       "sourceKey": "im703-danang-2027",
@@ -27300,7 +27308,8 @@
         "Photo ID (preferably a driver's licence or passport) must be shown at Athlete Check-In"
       ],
       "qualifyNote": "最低參賽年齡（以比賽日計）：100K 及 50K 須年滿 18 歲；20K 須年滿 16 歲。",
-      "qualifyNoteEn": "Minimum age (on race day): 18 or older for the 100K and 50K; 16 or older for the 20K."
+      "qualifyNoteEn": "Minimum age (on race day): 18 or older for the 100K and 50K; 16 or older for the 20K.",
+      "venueEn": "Yamanaka Onsen, Kaga City"
     },
     {
       "sourceKey": "zugspitz-ultratrail-2027",
@@ -27972,7 +27981,7 @@
       "venue": "Chamonix",
       "organiser": "Chamonix Sports Club",
       "eventsNote": "90K、42K、23K、10K、垂直千米、Duo Étoilé 等",
-      "entryMethod": "抽籤制（2027 年抽籤已結束，結果已於 2026 年 12 月 7 日公布）；霞慕尼谷居民及「Train/Bus」名額已售罄",
+      "entryMethod": "抽籤制（2027 年抽籤已結束，結果已於 2026 年 12 月 7 日公布）；霞慕尼谷居民及「Train/Bus」名額已售罄；10K、垂直千米、Young Race 及 Mini-Cross 已於 2026 年 12 月 8 日起先到先得開放，額滿即止",
       "feeNote": "官方報名費：90K €145、42K €85、23K €52、10K €34（2027 年 3 月 31 日後 €40）、垂直千米 €38（其後 €45）、Duo Étoilé 每隊 €90、Young Race €30、Mini-Cross 免費；另須繳付強制碳抵銷費用，金額按住所至霞慕尼的來回行程及交通方式計算，官方未有公布固定金額。90K／42K／23K 抽籤已截止，10K 等組別於 12 月 8 日起先到先得開放。",
       "entryDeadline": null,
       "entryOpenDate": "2026-11-18",
@@ -28192,7 +28201,8 @@
       "ballotCloseTz": "法國時間",
       "ballotCloseTzEn": "France time",
       "ballotCloseTimeHkt": "21:00",
-      "qualifyNoteEn": " The Duo Étoilé has no ballot: after priority for 2026 teams, the 120 remaining team entries are available exclusively to Chamonix Valley residents and runners committing to travel by train or bus."
+      "qualifyNoteEn": "90K / 42K / 23K bib allocation: 10% first come, first served for Chamonix Valley residents (Servoz, Les Houches, Chamonix-Mont-Blanc, Vallorcine; opened 10:00 on 18 November 2026; travel by train, bus, on foot or by bike required); 40% first come, first served for runners committing to travel by train or bus (opened 10:00 on 20 November 2026); the remaining 50% by free ballot. The 10K, Vertical KM, Young Race and Mini-Cross have no ballot: first come, first served from 10:00 on 8 December 2026. Entry is online only, by credit card, and fees are non-refundable (unless cancellation insurance was bought at entry). The Duo Étoilé has no ballot: after priority for 2026 teams, the 120 remaining team entries are available exclusively to Chamonix Valley residents and runners committing to travel by train or bus.",
+      "entryMethodEn": "Ballot entry (the 2027 ballot has closed; results were announced on 7 December 2026); Chamonix Valley resident and Train/Bus quotas are sold out. The 10K, Vertical KM, Young Race and Mini-Cross opened first come, first served on 8 December 2026, until full."
     },
     {
       "sourceKey": "torrencial-2027",
@@ -37798,7 +37808,7 @@
       "sourceUrl": "https://www.queenstown-marathon.co.nz/entry-info/",
       "note": null,
       "lastYearNote": null,
-      "verifiedAt": "2026-12-21",
+      "verifiedAt": "2026-12-22",
       "photoCc": null,
       "resultsUrl": null,
       "photosUrl": null,
@@ -37857,7 +37867,7 @@
           }
         ]
       },
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -37906,7 +37916,8 @@
       ],
       "coreTier": 1,
       "qualifyNote": "半程馬拉松參賽者須於比賽日年滿 16 歲或以上。",
-      "qualifyNoteEn": "Half marathon entrants must be at least 16 years of age on race day."
+      "qualifyNoteEn": "Half marathon entrants must be at least 16 years of age on race day.",
+      "venueEn": "Start: Millbrook Resort; finish: Queenstown Recreation Ground"
     },
     {
       "sourceKey": "bariloche-2027",
