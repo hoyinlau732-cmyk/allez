@@ -17305,7 +17305,7 @@
    "startTime": "07:00",
    "startTimeEn": "07:00",
    "qualifyNote": "設 2027 年 IRONMAN 70.3 世界錦標賽名額分配及滾動遞補（4 月 4 日 16:00 於 Moody Gardens Visitor Center – IMAX Theater 舉行），自動取得資格者須親身出席領取名額。",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -22556,7 +22556,7 @@
    "entryMethodEn": "First come, first served via the official race page on ironman.com; entrants must hold AusTriathlon membership or buy a one-day licence; overseas athletes may enter. General registration is sold out; only IRONMAN Experiences (NIRVANA) special entries remain.",
    "startTime": "07:00",
    "startTimeEn": "07:00",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -23461,7 +23461,7 @@
    "venue": null,
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
-   "entryMethod": "2027 年報名安排官方尚未公布；公布後預計經 ironman.com 網上報名（先到先得），海外選手可報；報名不可轉讓，退款安排以官方報名頁公布為準。同場另設 SUNRISE SPRINT Viet Nam 短途賽（5 月 8 日），屬另一場賽事",
+   "entryMethod": "經 ironman.com 網上報名（先到先得），海外選手可報；個人組及接力組均接受報名；報名不可轉讓，退款安排以官方報名頁公布為準。同場另設 SUNRISE SPRINT Viet Nam 短途賽（5 月 8 日），屬另一場賽事",
    "feeNote": "70.3 報名費官方未有公布金額，報名時以官方平台顯示為準",
    "entryDeadline": null,
    "entryOpenDate": null,
@@ -23469,17 +23469,17 @@
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": null,
-   "entryStatus": "tbc",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "2027 年報名尚未開放：官方賽事頁標題仍顯示「2026 Registration Coming Soon」，開放日期以官方最新公布為準。",
-    "報名開放後，預計可經 ironman.com 賽事頁面登記個人組或接力組；2027 年費用官方未有公布，實際金額以官方報名平台顯示為準。",
+    "2027 年報名已經開放：經 ironman.com 賽事頁面報名（先到先得）；官方賽事頁標題仍顯示「2026 Registration Coming Soon」，以官方賽事列表及報名頁最新公布為準。",
+    "可經 ironman.com 賽事頁面登記個人組或接力組；2027 年費用官方未有公布，實際金額以官方報名平台顯示為準。",
     "同場另設 SUNRISE SPRINT Viet Nam 短途賽（5 月 8 日），屬另一場賽事，報名前請先確認組別。",
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im703-danang",
-   "note": "同週末舉行 IRONMAN Vietnam 全程賽。官方賽事頁標題仍顯示「2026 Registration Coming Soon」，與官方賽事列表的 2027 年資訊不一致，報名狀態以官方報名頁最新公布為準。",
+   "note": "同週末舉行 IRONMAN Vietnam 全程賽。官方賽事頁標題仍顯示「2026 Registration Coming Soon」，惟官方賽事列表已列明 2027 年報名開放，報名狀態以官方賽事列表及報名頁最新公布為準。",
    "lastYearNote": null,
    "verifiedAt": "2026-12-21",
    "photoCc": null,
@@ -23488,15 +23488,15 @@
    "certUrl": null,
    "feeNoteEn": "The official page has not published the 70.3 entry fee; the fee shown on the official entry platform at the time of entry applies",
    "guideStepsEn": [
-    "Entry for 2027 is not yet open: the official race page still shows \"2026 Registration Coming Soon\", and the opening date will follow the organiser's latest announcement.",
-    "Once entry opens, individual and relay entry is expected via the race page on ironman.com; no 2027 fee has been published, so the amount shown on the official entry platform at the time of entry applies.",
+    "Entry for 2027 is now open via the race page on ironman.com (first come, first served); the official race page header still shows \"2026 Registration Coming Soon\", so follow the official races listing and register page for the latest position.",
+    "Individual and relay entry is via the race page on ironman.com; no 2027 fee has been published, so the amount shown on the official entry platform at the time of entry applies.",
     "The same festival also hosts the separate SUNRISE SPRINT Viet Nam short race on 8 May — check you are entering the right event.",
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
-   "entryMethodEn": "2027 entry arrangements have not yet been announced; once announced, entry is expected online via ironman.com (first come, first served), open to overseas athletes; entries are non-transferable and refunds follow the official register page. The same festival also hosts the separate SUNRISE SPRINT Viet Nam short race on 8 May",
+   "entryMethodEn": "Entry is online via ironman.com (first come, first served), open to overseas athletes; individual and relay entries are open. Entries are non-transferable and refunds follow the official register page. The same festival also hosts the separate SUNRISE SPRINT Viet Nam short race on 8 May",
    "startTime": "05:45",
    "startTimeEn": "05:45",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -24947,7 +24947,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -25914,7 +25914,7 @@
    "entryType": "fcfs",
    "startTime": "07:00（全馬，東部時間）",
    "startTimeEn": "07:00 (marathon, ET)",
-   "lastVerified": "2026-12-21"
+   "lastVerified": "2026-12-23"
   },
   {
    "sourceKey": "calgary-marathon-2027",
@@ -26212,7 +26212,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "published",
     "items": [
@@ -26291,7 +26291,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21"
+   "lastVerified": "2026-12-23"
   },
   {
    "sourceKey": "zegama-aizkorri-2027",
@@ -26408,7 +26408,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -26462,7 +26462,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -26574,7 +26574,7 @@
    "entryType": "fcfs",
    "startTime": "08:00（80K，6 月 11 日，Ordino 起步）",
    "startTimeEn": "08:00 (80K, 11 Jun, starting in Ordino)",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "published",
     "items": [
@@ -26737,7 +26737,7 @@
     "sourcesLine": "資料來源：Trail of the Kings – Lake Toba by UTMB 官方網站報名資訊及賽程頁，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official Trail of the Kings – Lake Toba by UTMB entry information and event schedule pages, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -27265,7 +27265,7 @@
    "entryType": "fcfs",
    "startTime": "05:30（分齡組及接力滾動起步，菲律賓時間 GMT+8）",
    "startTimeEn": "05:30 (age-group and relay rolling start, Philippines time GMT+8)",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -27544,7 +27544,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "published",
     "items": [
@@ -27831,7 +27831,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "mixed",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "published",
     "items": [
@@ -28159,7 +28159,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -28766,7 +28766,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "published",
     "surcharges": [],
@@ -28938,7 +28938,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+   "feeNoteEn": "All-in prices in CAD (processing fees included): 100K CAD 424.86 (base 366.18 + processing 58.68), 50K CAD 294.83 (254.11 + 40.72), 25K CAD 191.84 (165.34 + 26.50), 10K CAD 122.30 (105.41 + 16.89). The organiser notes that places at these prices are limited and prices may rise at any time. UTMB Community charity bib all-in prices: 100K CAD 915.77, 50K CAD 691.87, 25K CAD 414.23, 10K CAD 279.89.",
    "guideStepsEn": [
     "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
@@ -28947,7 +28947,98 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "年齡下限：100K／50K 須滿 18 歲、25K 滿 16 歲、10K 滿 12 歲。報名費不退款、不設轉讓；可申請一次性延期至下屆，限期 2027-05-26 前電郵 whistler@service.byutmb.world。",
-   "lastVerified": "2026-12-21"
+   "lastVerified": "2026-12-23",
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "100K（連處理費全包價）",
+      "amount": 424.86,
+      "currency": "CAD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "100K (all-in price incl. processing fees)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "50K（連處理費全包價）",
+      "amount": 294.83,
+      "currency": "CAD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "50K (all-in price incl. processing fees)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "25K（連處理費全包價）",
+      "amount": 191.84,
+      "currency": "CAD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "25K (all-in price incl. processing fees)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "10K（連處理費全包價）",
+      "amount": 122.3,
+      "currency": "CAD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "10K (all-in price incl. processing fees)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "100K 慈善名額（連處理費全包價）",
+      "amount": 915.77,
+      "currency": "CAD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "100K charity bib (all-in price incl. processing fees)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "50K 慈善名額（連處理費全包價）",
+      "amount": 691.87,
+      "currency": "CAD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "50K charity bib (all-in price incl. processing fees)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "25K 慈善名額（連處理費全包價）",
+      "amount": 414.23,
+      "currency": "CAD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "25K charity bib (all-in price incl. processing fees)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "10K 慈善名額（連處理費全包價）",
+      "amount": 279.89,
+      "currency": "CAD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "10K charity bib (all-in price incl. processing fees)"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 424.86,
+     "currency": "CAD",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "western-states-100-2027",
@@ -29065,7 +29156,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
