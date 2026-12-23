@@ -4968,6 +4968,7 @@ function decisionSummaryHtml(r) {
     ? '<div class="dsum-v">' + (r.startDate ? fmtMDW(r.startDate) : '') + '</div>'
     : dlChip(r);
   var fee = cardFeeLine(r);
+  if (!fee && feeClosed(r)) fee = feeShort(r);
   var c3;
   if (fee) c3 = '<div class="dsum-v">' + esc(fee) + '</div>';
   else if (feeClosed(r)) c3 = '<div class="dsum-v">' + esc(phaseLabelTxt(r)) + '</div>';
