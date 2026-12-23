@@ -12365,6 +12365,7 @@
    "entryOpenDate": "2026-04-23",
    "ballotOpenDate": "2026-04-23",
    "ballotCloseDate": "2026-05-19",
+   "ballotCloseTime": "18:00",
    "ballotResultDate": null,
    "entryMethodType": null,
    "entryStatus": "closed",
@@ -12392,7 +12393,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "ballot",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "entryRoutes": [
     {
      "type": "charity",
@@ -12435,11 +12436,11 @@
     {
      "kind": "ballot-close",
      "date": "2026-05-19",
-     "time": null,
-     "tzLabelZh": null,
-     "tzLabelEn": null,
-     "ianaZone": null,
-     "timeHkt": null
+     "time": "18:00",
+     "tzLabelZh": "里斯本時間",
+     "tzLabelEn": "Lisbon time (WEST)",
+     "ianaZone": "Europe/Lisbon",
+     "timeHkt": "01:00（翌日）"
     },
     {
      "kind": "race",
@@ -15838,7 +15839,7 @@
    ],
    "startTime": "17:00（168K，4 月 2 日）・07:00（110K，4 月 3 日）・09:00（69K，4 月 3 日）・12:00（42K，4 月 3 日）・10:00（21K，4 月 4 日）",
    "startTimeEn": "17:00 (168K, 2 Apr) · 07:00 (110K, 3 Apr) · 09:00 (69K, 3 Apr) · 12:00 (42K, 3 Apr) · 10:00 (21K, 4 Apr)",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "nameJa": "イストリア100 by UTMB",
    "organiserJa": "UTMBワールドシリーズ",
    "venueJa": "大会本部はウマグ。各距離のスタートはラビン／ブゼト／モトブン／グロジュニャン",
@@ -18142,7 +18143,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "報名時須確認自 2025 年 1 月 1 日起已完成至少兩場公開水域游泳賽事／活動。100 公里組別同時是通往卡塔爾 T100 世界錦標賽總決賽的途徑之一。2027 年賽道及選手指南官方尚未公布。",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "nameJa": "シンガポール T100 トライアスロン",
    "organiserJa": "T100トライアスロン・ワールドツアー",
    "venueJa": "マリーナベイ（F1ピットビルディング）",
@@ -19264,7 +19265,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -20695,7 +20696,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站為北美錦標賽，設 IRONMAN 世界錦標賽（Kona）資格名額；參賽者須於比賽日年滿 18 歲，並須持有有效至比賽日的 USAT 會籍（如未持有）。",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "published",
     "items": [
@@ -20935,7 +20936,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站設 IRONMAN 70.3 世界錦標賽資格名額；於意大利作賽須持有國家三項鐵人總會牌照或 FITRI 一日牌照。",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -21034,7 +21035,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-19",
@@ -21107,8 +21108,8 @@
    "feeNoteKo": "현행 가격 (처리 수수료 포함, 정원 제한, 가격은 수시로 조정될 수 있음): 풀코스 US$176 / 하프 US$162.75 / 10K US$145.96 / 5K US$94.51 / 1마일 US$37.79",
    "eventsNoteKo": "풀코스, 하프, 10K, 5K (4월 24일); 다음 날 1마일, KiDS ROCK, Doggie Dash",
    "entryMethodKo": "선착순, Rock 'n' Roll 공식 웹사이트에서 접수",
-   "startTime": "07:00（全馬、半馬）・06:30（10K、5K），4 月 24 日，起點 6th & Demonbreun（當地時間）",
-   "startTimeEn": "07:00 (marathon, half marathon) · 06:30 (10K, 5K), 24 Apr, start at 6th & Demonbreun (local time)",
+   "startTime": "07:20（全馬、半馬，起點 8th & Broadway）・06:30（10K、5K，起點 8th & Demonbreun），4 月 24 日；1 英里於 4 月 25 日（當地時間）",
+   "startTimeEn": "07:20 (marathon, half marathon, start at 8th & Broadway) · 06:30 (10K, 5K, start at 8th & Demonbreun), 24 Apr; 1 Mile on 25 Apr (local time)",
    "fee": {
     "status": "published",
     "items": [
@@ -21713,7 +21714,7 @@
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
    "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
-   "feeNote": "個人組 US$500.50（已包處理費；價格可隨名額供應調整）",
+   "feeNote": "個人組 US$500.50／接力組 US$660（已包處理費；價格可隨名額供應調整）",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -21737,7 +21738,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Individual entry US$500.50 including processing fees (pricing may increase based on availability)",
+   "feeNoteEn": "Individual entry US$500.50 / Relay entry US$660 including processing fees (pricing may increase based on availability)",
    "guideStepsEn": [
     "Go to this race's page on ironman.com, click Register, and create an IRONMAN account or sign in to an existing one.",
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
@@ -21746,7 +21747,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站為 IRONMAN 70.3 世界錦標賽資格賽。",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "nameJa": "IRONMAN 70.3 ペルー",
    "organiserJa": "IRONMAN",
    "venueJa": "リマ",
@@ -21773,6 +21774,16 @@
       "fxSrv": true,
       "fxCard": true,
       "labelEn": "Individual"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "接力組",
+      "amount": 660,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Relay entry"
      }
     ],
     "surcharges": [],
@@ -22211,7 +22222,7 @@
    "openTime": "09:00",
    "openTimeHkt": "16:00",
    "entryMethodEn": "First come, first served via the official website (MyUTMB account); UTMB Index holders could enter from 4 August 2026, 09:00 WEST, and general entries opened 6 August 2026, 09:00 WEST (16:00 Hong Kong time); overseas runners may enter",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -22268,7 +22279,7 @@
    "entryMethodEn": "First come, first served via a RunCzech Runners ID account, with no ballot; general entries are sold out and registration is now by code only, with remaining places to be offered through charity partners (details to be announced)",
    "startTime": "08:00",
    "startTimeEn": "08:00",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "entryRoutes": [
     {
      "type": "charity",
@@ -22656,10 +22667,10 @@
    "entryMethodEn": "First come, first served via Race Roster, linked from the official site (2027 event 125449); no ballot and no qualifying standard for general entries (elite and championship divisions are by invitation)",
    "startTime": "07:00（美東時間）",
    "startTimeEn": "07:00 (Eastern Time)",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "preracePack": {
     "edition": "2027",
-    "checkedAt": "2026-12-18",
+    "checkedAt": "2026-12-23",
     "sections": [
      {
       "title": "領取選手包",
@@ -22711,13 +22722,13 @@
       "rows": [
        [
         "Start",
-        "Marathon start 06:45 on Liberty Avenue near 10th Street; finish on Boulevard of the Allies near Point State Park"
+        "Marathon start 07:00 on Liberty Avenue near 10th Street; finish on Boulevard of the Allies near Point State Park"
        ]
       ]
      }
     ],
-    "sourcesLine": "資料來源：匹茲堡馬拉松官方網站賽事資訊及官方報名平台 Race Roster，2026 年 12 月 18 日核實。",
-    "sourcesLineEn": "Source: official Pittsburgh Marathon race information and the official Race Roster entry platform, checked 18 December 2026."
+    "sourcesLine": "資料來源：匹茲堡馬拉松官方網站賽事資訊及官方報名平台 Race Roster，2026 年 12 月 23 日核實。",
+    "sourcesLineEn": "Source: official Pittsburgh Marathon race information and the official Race Roster entry platform, checked 23 December 2026."
    },
    "fee": {
     "status": "unannounced",
@@ -23017,7 +23028,7 @@
    "entryMethodEn": "First come, first served via the official entry system linked from helsinkicityrun.fi; the €82 price runs only until 12 January 2027 (a price step, not the entry deadline)",
    "startTime": "09:30",
    "startTimeEn": "09:30",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -23149,7 +23160,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; general registration is sold out, with only special entries such as the IRONMAN Xclusive Challenge remaining",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -23205,7 +23216,7 @@
    "entryType": "fcfs",
    "openTime": "12:00",
    "entryMethodEn": "First come, first served via ironman.com; entries opened at noon EST on 25 June 2026 and general registration is sold out, with only special entries remaining; entrants without USAT membership valid through race day must purchase it",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "published",
     "items": [
@@ -24231,7 +24242,7 @@
    "entryMethodEn": "First come, first served via the official website, which shows both races open for registration; entrants must be 18 or over for the 50K and 16 or over for the 25K; entries are non-refundable and non-transferable, with one deferral to the following year",
    "startTime": "08:00（50K，5 月 15 日）・08:00（25K，5 月 16 日）",
    "startTimeEn": "08:00 (50K, 15 May) · 08:00 (25K, 16 May)",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "published",
     "items": [
@@ -24421,7 +24432,7 @@
    "entryType": "fcfs",
    "openTime": "14:00",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; entries opened on 18 June 2026 at 14:00 (CET, as published by IRONMAN) and general registration is sold out",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "published",
     "items": [
@@ -24524,7 +24535,7 @@
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
    "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報；一般報名已售罄，官方特別名額仍可申請",
-   "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+   "feeNote": "個人組 US$649／接力隊長 US$605／個人組（連捐款）US$1,210（已包處理費）；一般報名已售罄，現時經官方特別名額（IRONMAN Foundation／Team IMF，籌款目標 US$2,050）報名",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -24548,7 +24559,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+   "feeNoteEn": "Individual entry US$649 / Team Captain US$605 / Individual entry incl. donation US$1,210 (processing fees included); general registration is sold out — places remain via official special entries (IRONMAN Foundation / Team IMF, fundraising goal US$2,050)",
    "guideStepsEn": [
     "Go to this race's page on ironman.com, click Register, and create an IRONMAN account or sign in to an existing one.",
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
@@ -24557,12 +24568,47 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; general registration is sold out, with official special entries still available",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
-    "status": "unannounced",
-    "items": [],
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "個人組",
+      "amount": 649,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Individual entry"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "接力隊長",
+      "amount": 605,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Team Captain"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "個人組（連捐款）",
+      "amount": 1210,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Individual entry (incl. donation)"
+     }
+    ],
     "surcharges": [],
-    "referenceItems": []
+    "headline": {
+     "amount": 649,
+     "currency": "USD",
+     "kind": "entry"
+    }
    }
   },
   {
@@ -24847,7 +24893,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; general registration is sold out",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -24955,7 +25001,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -25009,7 +25055,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-21",
+   "lastVerified": "2026-12-23",
    "fee": {
     "status": "published",
     "items": [
