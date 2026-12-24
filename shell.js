@@ -1726,7 +1726,7 @@ function latestCloseDate(r) {
   if (Array.isArray(r.entryRoutes)) for (var i = 0; i < r.entryRoutes.length; i++) { var cd = r.entryRoutes[i].closeDate; if (cd && (!lat || cd > lat)) lat = cd; }
   return lat;
 }
-function dlChip(r) {
+function dlChip(r, sumMode) {
   var p = entryPhase(r);
   if (entryWindow(r) && p === 'upcoming') return '<span class="dlchip dl-amber">' + esc(entryWindowText(r)) + '</span>';
   if (entryWindow(r) && (p === 'open' || p === 'ballot-open')) return '<span class="dlchip dl-warn">' + esc(entryWindowText(r)) + '</span>';
@@ -1736,6 +1736,17 @@ function dlChip(r) {
       var d0 = daysTo(od);
       if (d0 !== null && d0 >= 0 && d0 <= 30) return '<span class="dlchip dl-amber">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' 今日開始' : ' 開始 · 還有 ' + d0 + ' 日') + '</span>';
       return '<span class="dlchip">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + ' 開始</span>';
+    }
+    // Bridge Turn 42 (R209): a verified opening MONTH with no exact
+    // date yet (Melbourne: ballot opens February 2027, exact date not
+    // yet announced, waitlist open now) must not collapse into
+    // 開報日期：官方未公布 — the summary would contradict the same
+    // page's routes section and the organiser's announcement.
+    if (r.ballotOpenMonth) {
+      var bmP = String(r.ballotOpenMonth).split('-');
+      var bmZh = bmP.length === 2 ? (Number(bmP[0]) + '年' + Number(bmP[1]) + '月') : '';
+      var bmEn = bmP.length === 2 ? (['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(bmP[1]) - 1] + ' ' + bmP[0]) : '';
+      if (bmZh) return '<span class="dlchip dl-tbc">' + (r.entryType === 'ballot' ? (EN ? 'Ballot opens ' : '抽籤 ') : (EN ? 'Entries open ' : '報名 ')) + (EN ? bmEn : bmZh) + (hasOpenRouteNow(r) ? (EN ? ' · waitlist open' : ' · 候補名單開放') : (EN ? ' · exact date to be announced' : ' · 確實日期待公布')) + '</span>';
     }
     return '<span class="dlchip dl-tbc">開報日期：官方未公布</span>';
   }
@@ -1759,6 +1770,10 @@ function dlChip(r) {
     return '<span class="dlchip dl-tbc">截止：待核實</span>';
   }
   var dlT = r.entryDeadline ? dlTimeTxt(r) : ballotCloseTimeTxt(r);
+  // Bridge Turn 42 (R211): in the decision summary, a stored closing
+  // date with no verified time must say the time is unpublished — a
+  // bare date reads as if a known time were omitted by mistake.
+  if (sumMode && !dlT) dlT = EN ? ' (time: not yet announced)' : '（時刻：官方未公布）';
   var d = cdDaysMs(closingInstantMs(r), dlDate);
   if (p === 'partial') {
     var latP = latestCloseDate(r);
@@ -1770,7 +1785,7 @@ function dlChip(r) {
   // still open are first come, first served with no fixed date, so the
   // chip says exactly that instead of falling through to 已截止.
   if (p === 'partial' && d !== null && d < 0) return '<span class="dlchip dl-tbc">' + (EN ? 'Some categories open · until full' : '部分組別接受報名 · 額滿即止') + '</span>';
-  if (p === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + fmtMDW(dlDate) + '</span>';
+  if (p === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + fmtMDW(dlDate) + dlT + '</span>';
   if (d === 0) return '<span class="dlchip dl-warn">今日' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';
   if (d !== null && d <= 7) return '<span class="dlchip dl-warn">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + fmtMDW(dlDate) + dlT + '</span>';
   // Design build (proposal item 2): one grading everywhere — ≤7 days
@@ -4966,7 +4981,7 @@ function decisionSummaryHtml(r) {
     + (entryTypeLabel(r) ? '<div class="dsum-s">' + esc(entryTypeLabel(r)) + '</div>' : '');
   var c2 = fin
     ? '<div class="dsum-v">' + (r.startDate ? fmtMDW(r.startDate) : '') + '</div>'
-    : dlChip(r);
+    : dlChip(r, true);
   var fee = cardFeeLine(r);
   if (!fee && feeClosed(r)) fee = feeShort(r);
   var c3;
@@ -9022,8 +9037,8 @@ const EN_SUBS = [
    "return '<span class=\"dlchip\">' + (r.entryType === 'ballot' ? 'Ballot' : 'Entry') + ' opens ' + fmtMDW(od) + openTimeTxt(r) + '</span>';"],
   ["return '<span class=\"dlchip dl-tbc\">' + (p === 'ballot-open' ? '抽籤進行中' : '接受報名中') + ' · 截止日期' + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實') + '</span>';",
    "return '<span class=\"dlchip dl-tbc\">' + (p === 'ballot-open' ? 'Ballot in progress' : 'Entries open') + ' · deadline' + (r.tbcKind === 'unannounced' ? ': not yet announced' : ': verification pending') + '</span>';"],
-  ["return '<span class=\"dlchip dl-grey\">已截止 · ' + fmtMDW(dlDate) + '</span>';",
-   "return '<span class=\"dlchip dl-grey\">Closed · ' + fmtMDW(dlDate) + '</span>';"],
+  ["return '<span class=\"dlchip dl-grey\">已截止 · ' + fmtMDW(dlDate) + dlT + '</span>';",
+   "return '<span class=\"dlchip dl-grey\">Closed · ' + fmtMDW(dlDate) + dlT + '</span>';"],
   ["return '<span class=\"dlchip dl-warn\">今日' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';",
    "return '<span class=\"dlchip dl-warn\">' + dlLabel(r) + ' today · ' + fmtMDW(dlDate) + dlT + '</span>';"],
   ["'<span class=\"dlchip dl-tbc\">開報日期：官方未公布</span>'", "'<span class=\"dlchip dl-tbc\">Opening date: not yet announced</span>'"],
