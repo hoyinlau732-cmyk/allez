@@ -62,6 +62,7 @@ function build(lang, user) {
     + '<div class="fitem"><label>' + L('出生日期', 'Date of birth') + ' *</label><input id="rc-dob" type="date"></div>'
     + sel('rc-running_years', L('跑齡', 'Running years'), [['0–1 年', '0–1 年', '0–1 years'], ['2–3 年', '2–3 年', '2–3 years'], ['4 年或以上', '4 年或以上', '4 years or more']].map(function (o) { return [o[0], en ? o[2] : o[1]]; }))
     + sel('rc-first_time', L('是否首次參與 Sportiverse 跑班', 'First time joining a Sportiverse running class?'), [['是，首次參與', '是，首次參與', 'Yes, first time'], ['否，曾參與', '否，曾參與', 'No, I have joined before']].map(function (o) { return [o[0], en ? o[2] : o[1]]; }))
+    + sel('rc-past_participation', L('是否曾參與 Sportiverse 旅行團或跑班', 'Have you joined a Sportiverse tour or running class before?'), [['曾參與Sportiverse旅行團', '曾參與 Sportiverse 旅行團', 'Yes — a Sportiverse tour'], ['曾參與Sportiverse跑班', '曾參與 Sportiverse 跑班', 'Yes — a Sportiverse running class'], ['不曾參與', '不曾參與', 'Never joined']].map(function (o) { return [o[0], en ? o[2] : o[1]]; }))
     + txt('rc-target_race', L('目標海外賽事及項目', 'Target overseas race & event'), true, ' placeholder="' + L('例如：東京馬拉松 全馬', 'e.g. Tokyo Marathon, marathon') + '"')
     + '</div>'
     + '<div class="fitem" style="margin-top:14px"><label>' + L('曾參與比賽（可多選）', 'Races you have done (choose all that apply)') + ' *</label><div style="display:flex;gap:8px;flex-wrap:wrap">'
@@ -76,6 +77,7 @@ function build(lang, user) {
     + txt('rc-pb_full', L('全馬 PB', 'Marathon PB'), false, ' placeholder="3:59:59"')
     + txt('rc-goal', L('預期目標', 'Your goal'), false)
     + txt('rc-injury', L('傷患（如有）', 'Injuries (if any)'), false)
+    + txt('rc-promo_code', L('優惠碼', 'Promo code'), false)
     + '</div>'
     + '<div class="fitem" style="margin-top:14px"><label>' + L('其他查詢及期望', 'Other questions or expectations') + '</label><textarea id="rc-other" rows="3" style="width:100%"></textarea></div>'
     + '<div style="display:none" aria-hidden="true"><input type="text" id="rc-website" name="website" tabindex="-1" autocomplete="off"></div>'
