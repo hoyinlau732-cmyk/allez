@@ -3399,7 +3399,7 @@ function eligHtml(r) {
   if (docs && docs.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Documents' : '所需文件') + '</span><span>' + (EN ? 'See the documents list on this page' : '見本頁文件清單') + '</span></div>');
   var dlParts = [];
   if (r.ballotOpenDate) dlParts.push((EN ? 'Ballot ' : '抽籤 ') + fmtMDW(r.ballotOpenDate) + ballotOpenTimeTxt(r) + (r.ballotCloseDate ? ' – ' + fmtMDW(r.ballotCloseDate) + ballotCloseTimeTxt(r) : ''));
-  if (r.entryDeadline) dlParts.push((EN ? 'Deadline ' : '截止 ') + fmtMDW(r.entryDeadline) + dlTimeTxt(r));
+  if (r.entryDeadline) dlParts.push((EN ? 'Deadline ' : '截止 ') + fmtMDW(r.entryDeadline) + dlTimeTxt(r) + ((dlTimeTxt(r) || entryPhase(r) === 'closed') ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')));
   if (dlParts.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Key dates' : '關鍵日期') + '</span><span>' + dlParts.join(' · ') + '</span></div>');
   if (!isMember) items.push('<div class="elig-note" style="margin-top:6px">' + (EN ? 'Sign in and complete your profile to see each standard checked against your PB and age group. ' : '登入並填寫個人檔案，即可逐項對照你的 PB 與年齡組別是否符合。') + '<a href="/account?next=' + encodeURIComponent('/race/' + r.sourceKey) + '" style="color:var(--accent);font-weight:700">' + (EN ? 'Sign in / Register' : '登入／登記') + '</a></div>');
   return '<div class="lifecycle" id="rs-elig"><div class="lc-title">' + (EN ? 'Entry requirements' : '報名資格清單') + '</div>' + items.join('') + '</div>';
@@ -4599,7 +4599,7 @@ function myCountTxt(r) {
 function mineDlLine(r) {
   var dl = r.entryDeadline || (r.entryType === 'ballot' ? r.ballotCloseDate : null);
   var s = '';
-  if (dl && entryPhase(r) !== 'closed' && !raceFinished(r)) s = '<div class="meta">' + (EN ? 'Entries close ' : '截止：') + fmtMDW(dl) + dlTimeTxt(r) + '</div>';
+  if (dl && entryPhase(r) !== 'closed' && !raceFinished(r)) s = '<div class="meta">' + (EN ? 'Entries close ' : '截止：') + fmtMDW(dl) + dlTimeTxt(r) + (dlTimeTxt(r) ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')) + '</div>';
   if (entryLive(r) && r.sourceUrl) s += '<div class="meta"><a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener" data-outbound="' + esc(r.sourceKey) + '" style="color:var(--accent);font-weight:700">' + (EN ? 'Official entry ↗' : '官方報名 ↗') + '</a></div>';
   return s;
 }
@@ -6567,7 +6567,7 @@ function openingRow(r) {
   var done = reminderDone(r.sourceKey + ':open');
   return '<div class="cd-row"><div class="cd-bar" style="background:' + (SPORT_COLORS[r.sport] || SPORT_COLORS.other) + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
-    + '<div class="meta">' + (entryWindow(r) ? esc(entryWindowText(r)) : (EN ? 'Entries open: ' : '開報：') + fmtMDW(od) + openTimeTxt(r)) + ' · ' + days + ' · ' + entryTypeLabel(r)
+    + '<div class="meta">' + (entryWindow(r) ? esc(entryWindowText(r)) : (EN ? 'Entries open: ' : '開報：') + fmtMDW(od) + openTimeTxt(r) + (/\d{1,2}:\d{2}/.test(openTimeTxt(r)) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）'))) + ' · ' + days + ' · ' + entryTypeLabel(r)
     + (r.startDate ? ' · ' + (EN ? 'Race day ' : '比賽 ') + fmtMDW(r.startDate) : '')
     + (verifiedShown(r) ? ' · ' + (EN ? 'Verified ' : '資料核實：') + esc(fmtDateYMD(verifiedShown(r))) : '') + '</div></div>'
     + (done ? '<span class="badge b-ok">' + (EN ? 'Signed up' : '已登記') + '</span>'
@@ -9085,10 +9085,10 @@ const EN_SUBS = [
   ["'<span class=\"badge b-tbc\">待核實</span>'", "'<span class=\"badge b-tbc\">Verification pending</span>'"],
   ["function dlLabel(r) { if (r.deadlineLabelZh) return r.deadlineLabelZh; return r.entryType === 'ballot' ? '抽籤截止' : '報名截止'; }",
    "function dlLabel(r) { if (r.deadlineLabelEn || r.deadlineLabelZh) return r.deadlineLabelEn || r.deadlineLabelZh; return r.entryType === 'ballot' ? 'Ballot closes' : 'Entry closes'; }"],
-  ["return '<span class=\"dlchip dl-amber\">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' 今日開始' : ' 開始 · 還有 ' + d0 + ' 日') + '</span>';",
-   "return '<span class=\"dlchip dl-amber\">' + (r.entryType === 'ballot' ? 'Ballot' : 'Entry') + ' opens ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' today' : ' · ' + d0 + (d0 === 1 ? ' day' : ' days') + ' to go') + '</span>';"],
-  ["return '<span class=\"dlchip\">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + ' 開始</span>';",
-   "return '<span class=\"dlchip\">' + (r.entryType === 'ballot' ? 'Ballot' : 'Entry') + ' opens ' + fmtMDW(od) + openTimeTxt(r) + '</span>';"],
+  ["return '<span class=\"dlchip dl-amber\">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' 今日開始' : ' 開始 · 還有 ' + d0 + ' 日') + noOpenT + '</span>';",
+   "return '<span class=\"dlchip dl-amber\">' + (r.entryType === 'ballot' ? 'Ballot' : 'Entry') + ' opens ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' today' : ' · ' + d0 + (d0 === 1 ? ' day' : ' days') + ' to go') + noOpenT + '</span>';"],
+  ["return '<span class=\"dlchip\">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + ' 開始' + noOpenT + '</span>';",
+   "return '<span class=\"dlchip\">' + (r.entryType === 'ballot' ? 'Ballot' : 'Entry') + ' opens ' + fmtMDW(od) + openTimeTxt(r) + noOpenT + '</span>';"],
   ["return '<span class=\"dlchip dl-tbc\">' + (p === 'ballot-open' ? '抽籤進行中' : '接受報名中') + ' · 截止日期' + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實') + '</span>';",
    "return '<span class=\"dlchip dl-tbc\">' + (p === 'ballot-open' ? 'Ballot in progress' : 'Entries open') + ' · deadline' + (r.tbcKind === 'unannounced' ? ': not yet announced' : ': verification pending') + '</span>';"],
   ["return '<span class=\"dlchip dl-grey\">已截止 · ' + fmtMDW(dlDate) + dlT + '</span>';",
