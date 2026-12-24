@@ -525,6 +525,9 @@ function entryPhaseSrv(r) {
   const segMs = firstSegmentInstantMs(r);
   if (segMs !== null) {
     if (Date.now() < segMs) return 'upcoming';
+    // Bridge Turn 49 (R217, mirror of shell.js): a stored partial stays
+    // partial once its segments open.
+    if (r.entryStatus === 'partial') return 'partial';
     return r.entryType === 'ballot' ? 'ballot-open' : 'open';
   }
   const openMs = openingInstantMs(r);
