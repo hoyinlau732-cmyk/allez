@@ -8101,7 +8101,7 @@
         "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -8191,7 +8191,48 @@
       "organiserKo": "Mesa Marathon",
       "feeNoteKo": "공식 페이지에 참가비 금액이 공개되어 있지 않으며, 접수 시 공식 플랫폼에 표시되는 금액이 기준입니다.",
       "eventsNoteKo": "풀코스, 하프, 10K, 어린이 1K",
-      "entryMethodKo": "선착순, 공식 웹사이트에서 접수"
+      "entryMethodKo": "선착순, 공식 웹사이트에서 접수",
+      "fee": {
+        "status": "published",
+        "items": [
+          {
+            "kind": "entry",
+            "labelZh": "全馬",
+            "labelEn": "Marathon",
+            "amount": 189,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "半馬",
+            "labelEn": "Half marathon",
+            "amount": 169,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          },
+          {
+            "kind": "entry",
+            "labelZh": "10K",
+            "labelEn": "10K",
+            "amount": 69,
+            "currency": "USD",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
+          }
+        ],
+        "surcharges": [],
+        "headline": {
+          "amount": 189,
+          "currency": "USD",
+          "kind": "entry"
+        }
+      }
     },
     {
       "sourceKey": "tcaa-open-championships-r1-2027",
@@ -9185,7 +9226,7 @@
       "certUrl": null,
       "tbcKind": null,
       "entryType": "mixed",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "keyRace": true,
       "feeNoteEn": "Japan domestic: Kyoto City ¥18,500 / other domestic ¥19,500; overseas ¥35,000",
       "guideStepsEn": [
@@ -9790,7 +9831,7 @@
       ],
       "entryType": "mixed",
       "tbcKind": null,
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "entryRoutes": [
         {
           "type": "fcfs",
@@ -9974,7 +10015,7 @@
       ],
       "entryType": "mixed",
       "tbcKind": null,
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "entryRoutes": [
         {
           "type": "fcfs",
@@ -10483,7 +10524,7 @@
       "tbcKind": null,
       "entryType": "mixed",
       "qualifyNote": "一般組別資格：比賽日年滿 19 歲（2008 年 4 月 1 日或之前出生），並須有能力於賽事限時內完成。「市民運動員」組別僅限日本國內居住跑手，須達主辦單位按年齡組別訂定之成績標準，例如18至39歲男子3小時內、女子3小時45分內，成績須為2024年8月1日或之後於認證賽道跑出，並經資格審查。",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "keyRace": true,
       "feeNoteEn": "Japan domestic ¥16,000 / Overseas US$145 (plus an administration fee — 11% for overseas entries — and at least two charity donations per runner: US$5 per unit overseas, ¥500 per unit domestic)",
       "guideStepsEn": [
@@ -10932,7 +10973,7 @@
         "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -11189,7 +11230,7 @@
         "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "startTime": "00:00（81K）・04:00（53K）・05:00（37K）・06:45／07:00／07:15（20K 分波次）・07:30（5K）",
       "startTimeEn": "00:00 (81K) · 04:00 (53K) · 05:00 (37K) · 06:45/07:00/07:15 (20K waves) · 07:30 (5K)",
       "nameJa": "プエルト・バジャルタ・メキシコ by UTMB",
@@ -11585,7 +11626,7 @@
         "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
       ],
       "entryType": "fcfs",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
@@ -11830,7 +11871,7 @@
       "tbcKind": null,
       "entryType": "ballot",
       "qualifyNote": "一般組別資格：比賽日年滿 19 歲（2008 年 3 月 7 日或之前出生），並須有能力於 6 小時 30 分鐘內完成全馬（賽道於 16:10 關門）。半菁英組（RUN as ONE）海外組須於2024年7月至2026年6月期間，在世界田聯標籤賽事以槍聲時間跑出男子2:22:00以內或女子2:50:00以內，名額男女各25個，按成績最快者優先取錄。",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "keyRace": true,
       "feeNoteEn": "Japan domestic ¥19,800 / International runners US$230 (handling fee and tax included)",
       "guideStepsEn": [
@@ -12138,7 +12179,7 @@
       ],
       "entryType": "mixed",
       "qualifyNote": "全馬組（名額 500）須於 2010 年或之前出生，並於 2025–2027 年完成全程馬拉松，成績男子 4:00 以內／女子 4:10 以內；報名時上載成績證明並先繳費，大會審核通過方為報名成功，審核不通過將取消資格並退回八成費用（扣 NT$30 匯費）。半馬組（名額 5,500）只須於 2010 年或之前出生，不設成績要求。",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
@@ -13120,7 +13161,7 @@
       "eventsNoteEn": "Marathon 42.195 km (13,000 runners); aged 18+",
       "entryType": "fcfs",
       "tbcKind": null,
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "fee": {
         "status": "published",
         "items": [
@@ -13468,7 +13509,7 @@
       "deadlineTzEn": "Italy time",
       "entryType": "fcfs",
       "qualifyNote": "須於 2027 年年滿 20 歲；參加競賽組別須持 FIDAL 會籍、世界田聯屬會會籍（或簽署自我聲明），或持 RUNCARD／RUNCARD-EPS 連合資格的田徑醫療證書；海外居住的跑手可參加非競賽組別（只計時間，不設排名及獎項）。",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
@@ -13676,7 +13717,7 @@
       "deadlineTzEn": "China time",
       "startTime": "07:00",
       "startTimeEn": "07:00",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "nameJa": "無錫マラソン",
       "organiserJa": "無錫市人民政府／匯跑賽事",
       "venueJa": "スタート：太湖大道・隠秀路交差点。フルマラソンのフィニッシュ：無錫太湖国際博覧中心。ハーフマラソンのフィニッシュ：江南大学体育中心",
@@ -14421,7 +14462,7 @@
       "tbcKind": null,
       "entryType": "mixed",
       "qualifyNote": "參賽年齡：全馬 18 歲或以上（2009 年或以前出生）；10K 挑戰跑 15 歲或以上（2012 年或以前出生）。保障名額只限曾參加2024、2025或2026年萬金石馬拉松並達標的跑手：2024／2025 年成績男子 4 小時內、女子 4 小時 30 分內；2026 年成績男子 4 小時 05 分內、女子 4 小時 35 分內，可免抽籤直接錄取。",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "keyRace": true,
       "feeNoteEn": "Marathon NT$1,500, 10K Challenge NT$800 (plus a NT$100 chip deposit for each)",
       "guideStepsEn": [
@@ -14717,7 +14758,7 @@
       "tbcKind": null,
       "entryType": "fcfs",
       "qualifyNote": "全馬參賽者須年滿 18 歲。全馬參賽者須提交2024年1月1日至2026年11月30日期間、經認證賽事4小時59分59秒或以內（淨時間）的完賽成績，提交限期為2026年11月30日14:00（韓國時間；香港時間13:00），現已屆滿。海外跑手退費限期為2026年12月18日17:00（韓國時間；香港時間16:00），現已屆滿。",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "keyRace": true,
       "feeNoteEn": "Overseas runners: Marathon US$150, 10K US$100",
       "guideStepsEn": [
@@ -14948,7 +14989,7 @@
       ],
       "entryType": "ballot",
       "qualifyNote": "參賽者須年滿 16 歲。除抽籤外，設保證名額途徑：2026 年「4 Out of 6」計劃、9+1 計劃、上屆延期名額，以及非 NYRR 賽事成績達標申請（申請期 2026 年 10 月 21–28 日）、慈善及國際旅行社名額。",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
@@ -16090,7 +16131,7 @@
       ],
       "entryType": "mixed",
       "qualifyNote": "年齡限制（以比賽日計）：超級馬拉松參賽者須年滿 20 歲，半程馬拉松參賽者須年滿 16 歲。超馬組別須於 2026 年 5 月 1 日至 2027 年 3 月 7 日期間，於官方認可計時賽道完成全馬 5 小時內（較長距離按官方對照表）；半馬不設資格成績，但須於 2027 年 2 月 28 日前提交官方賽事成績作起步分組。",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
@@ -16500,18 +16541,18 @@
       "startDate": "2027-04-04",
       "endDate": null,
       "dateLabel": null,
-      "venue": null,
+      "venue": "起點：香榭麗舍大道；終點：福煦大道",
       "organiser": "Cadence Running United",
       "eventsNote": "全程馬拉松（第 50 屆）",
       "entryMethod": "2027年起改以抽籤分配名額：參加者於2026年9月8日至30日免費登記（可個人或以二至六人團隊參加），結果於10月1日起以電郵公佈，中籤者須於72小時內繳付€169確認；未中籤者自動進入其後輪次抽籤，另可經慈善或企業途徑參賽。",
-      "feeNote": "慈善名額另付參加費 €85 並須籌款至少 €420；公開報名費 €169，無 FFA 牌照的跑手另須購買 PPS 健康預防通行證 €5，合共 €174",
+      "feeNote": "慈善名額另付參加費 €85 並須籌款至少 €420；公開報名費 €169（FFA 牌照持有人 €160.55），無 FFA 牌照的跑手另須購買 PPS 健康預防通行證 €5，合共 €174",
       "entryDeadline": "2026-09-30",
       "entryOpenDate": "2026-09-08",
       "ballotOpenDate": "2026-09-08",
       "ballotCloseDate": "2026-09-30",
       "ballotResultDate": "2026-10-01",
       "entryMethodType": "ballot",
-      "entryStatus": "closed",
+      "entryStatus": "partial",
       "prizeNote": null,
       "certNote": null,
       "guideSteps": [
@@ -16530,7 +16571,7 @@
       "certUrl": null,
       "tbcKind": null,
       "entryType": "ballot",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "keyRace": true,
       "guideStepsEn": [
         "Register free for the ballot on the official platform between 8 and 30 September 2026 (individually or in a team of two to six).",
@@ -16579,6 +16620,16 @@
             "amount": 5,
             "currency": "EUR",
             "unit": null
+          },
+          {
+            "kind": "entry",
+            "labelZh": "全馬（FFA 牌照持有人）",
+            "labelEn": "Marathon (FFA licence holders)",
+            "amount": 160.55,
+            "currency": "EUR",
+            "unit": null,
+            "fxSrv": true,
+            "fxCard": true
           }
         ],
         "surcharges": [],
@@ -16592,29 +16643,29 @@
         {
           "kind": "entry-open",
           "date": "2026-09-08",
-          "time": null,
-          "tzLabelZh": null,
-          "tzLabelEn": null,
-          "ianaZone": null,
-          "timeHkt": null
+          "time": "14:00",
+          "tzLabelZh": "巴黎時間",
+          "tzLabelEn": "Paris time",
+          "ianaZone": "Europe/Paris",
+          "timeHkt": "20:00"
         },
         {
           "kind": "ballot-open",
           "date": "2026-09-08",
-          "time": null,
-          "tzLabelZh": null,
-          "tzLabelEn": null,
-          "ianaZone": null,
-          "timeHkt": null
+          "time": "14:00",
+          "tzLabelZh": "巴黎時間",
+          "tzLabelEn": "Paris time",
+          "ianaZone": "Europe/Paris",
+          "timeHkt": "20:00"
         },
         {
           "kind": "ballot-close",
           "date": "2026-09-30",
-          "time": null,
-          "tzLabelZh": null,
-          "tzLabelEn": null,
-          "ianaZone": null,
-          "timeHkt": null
+          "time": "23:59",
+          "tzLabelZh": "巴黎時間",
+          "tzLabelEn": "Paris time",
+          "ianaZone": "Europe/Paris",
+          "timeHkt": "05:59"
         },
         {
           "kind": "ballot-result",
@@ -16628,11 +16679,11 @@
         {
           "kind": "entry-close",
           "date": "2026-09-30",
-          "time": null,
-          "tzLabelZh": null,
-          "tzLabelEn": null,
-          "ianaZone": null,
-          "timeHkt": null
+          "time": "23:59",
+          "tzLabelZh": "巴黎時間",
+          "tzLabelEn": "Paris time",
+          "ianaZone": "Europe/Paris",
+          "timeHkt": "05:59"
         },
         {
           "kind": "race",
@@ -16722,7 +16773,20 @@
         "sourcesLine": "資料來源：巴黎馬拉松官方網站（asicsmarathondeparis.com），2026 年 12 月 21 日核實；場地、開放時間及起步時間以大會其後公布為準。",
         "sourcesLineEn": "Source: official Schneider Electric Marathon de Paris website (asicsmarathondeparis.com), checked 21 December 2026; venue, opening hours and start time to be announced by the organiser."
       },
-      "feeNoteEn": "Charity places cost an €85 participation fee plus at least €420 to raise; the public entry fee is €169, and runners without an FFA licence must also buy the PPS health prevention pass for €5, a total of €174."
+      "feeNoteEn": "Charity places cost an €85 participation fee plus at least €420 to raise; the public entry fee is €169 (FFA licence holders €160.55), and runners without an FFA licence must also buy the PPS health prevention pass for €5, a total of €174.",
+      "venueEn": "Start: Avenue des Champs-Élysées; finish: Avenue Foch",
+      "ballotOpenTime": "14:00",
+      "ballotOpenTz": "巴黎時間",
+      "ballotOpenTzEn": "Paris time",
+      "ballotOpenTimeHkt": "20:00",
+      "ballotCloseTime": "23:59",
+      "ballotCloseTz": "巴黎時間",
+      "ballotCloseTzEn": "Paris time",
+      "ballotCloseTimeHkt": "05:59",
+      "deadlineTime": "23:59",
+      "deadlineTz": "巴黎時間",
+      "deadlineTzEn": "Paris time",
+      "deadlineTimeHkt": "05:59"
     },
     {
       "sourceKey": "brighton-marathon-2027",
@@ -16853,7 +16917,7 @@
       "deadlineTzEn": "Italy time",
       "entryType": "fcfs",
       "qualifyNote": "競賽組別須持 FIDAL 牌照、世界田聯屬會牌照，或持 RUNCARD 連意大利格式的競賽醫療證書；另設非競賽「旅遊運動」組別。參賽者須於 2027 年年滿 20 歲。",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
@@ -17940,7 +18004,7 @@
       "photosUrl": null,
       "certUrl": null,
       "feeNoteEn": "30K NT$3,100 / 13K NT$2,300 / 6K NT$1,400 / 3K NT$650 (early-bird 10% off until 31 December 2026)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "guideStepsEn": [
         "Non-members go to the E-Better entry platform (bao-ming.com) and search for \"SKY HUNTER\".",
         "Choose your category — 30K Challenge / 13K Race / 6K Leisure / 3K Family — by your ability, and complete your details.",
@@ -18461,7 +18525,7 @@
       "certUrl": null,
       "tbcKind": null,
       "entryType": "fcfs",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "keyRace": true,
       "feeNoteEn": "€155 (Rotterdam residents under 24: €116)",
       "guideStepsEn": [
@@ -19437,7 +19501,7 @@
       ],
       "entryType": "fcfs",
       "tbcKind": null,
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-18",
@@ -20036,7 +20100,7 @@
       "qualifyNote": "須於比賽日年滿 18 歲，並於一般報名開始前兩年內完成 ITRA 認證賽事（須可於 ITRA 查證）：FUJI100mi — 一場 4 分或以上，或兩場 3 分或以上；KAI70k — 一場 2 分或以上；ASUMI40k — 一場 1 分或以上。一般組別超額時抽籤，另設優先名額、捐贈名額（先到先得）等途徑；SAKUYA 及 Mini 組別先到先得，報名至 2027 年 2 月 2 日。Mt.FUJI100 Mini（大會最後一日 4 月 25 日舉行）供 3 歲至小學生參加：親子組（未就學兒童＋家長）1.36 公里、小學低年級（1–3 年）1.36 公里、小學高年級（4–6 年）2.04 公里，全組別合共 200 個名額，先到先得，報名期 2026 年 11 月 2 日至 2027 年 2 月 2 日。",
       "startTime": "17:00 起分浪（FUJI100mi，4 月 23 日）・14:00（KAI70k，4 月 24 日）・12:00（ASUMI40k，4 月 24 日）",
       "startTimeEn": "From 17:00 in waves (FUJI100mi, 23 Apr) · 14:00 (KAI70k, 24 Apr) · 12:00 (ASUMI40k, 24 Apr)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "entryRoutes": [
         {
           "type": "ballot",
@@ -20280,7 +20344,7 @@
         },
         {
           "kind": "entry-close",
-          "date": "2027-02-02",
+          "date": "2027-02-28",
           "time": null,
           "tzLabelZh": "日本時間",
           "tzLabelEn": "Japan time",
@@ -20548,7 +20612,7 @@
       "tbcKind": null,
       "entryType": "ballot",
       "qualifyNote": "Good For Age僅限英國居民，達標成績須於2025年10月1日至2026年9月30日期間取得（18至39歲男子2:52以內、女子3:38以內，按年齡組遞增），名額6,000個按最快成績取錄；錦標賽組標準為全馬男子2:38以內、女子3:10以內（或半馬1:11:30／1:26:00以內），名額1,200個。",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "keyRace": true,
       "feeNoteEn": "UK local £79.99; international runners £275 (carbon offset fee included)",
       "guideStepsEn": [
@@ -21497,7 +21561,7 @@
       ],
       "entryType": "fcfs",
       "qualifyNote": "不設成績門檻；全馬及半馬參賽者均須於比賽日年滿 18 歲，並須持有西班牙田總（RFEA）牌照或於報名時購買 €4 一日牌照。起步時間官方尚未公布。",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-24",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
