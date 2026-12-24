@@ -2010,7 +2010,7 @@ function card(r) {
   // unpublished-opening-time label when no verified opening time is
   // stored (Singapore: official lists the early-bird start date only).
   var openTxt = '';
-  if (!entryWindow(r) && entryOpenDateOf(r)) { var otX = openTimeTxt(r); openTxt = fmtDateYMD(entryOpenDateOf(r)) + otX + (/\d{1,2}:\d{2}/.test(otX) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')); }
+  if (!entryWindow(r) && entryOpenDateOf(r)) { var otX = openTimeTxt(r); openTxt = fmtDateYMD(entryOpenDateOf(r)) + otX + (/\\d{1,2}:\\d{2}/.test(otX) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')); }
   // Design build (item 5): the eligibility block is rendered once
   // and is the canonical home of 報名方法 + 資格門檻 — the detail
   // field grid below stands down on both when this block exists,
@@ -6567,7 +6567,7 @@ function openingRow(r) {
   var done = reminderDone(r.sourceKey + ':open');
   return '<div class="cd-row"><div class="cd-bar" style="background:' + (SPORT_COLORS[r.sport] || SPORT_COLORS.other) + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
-    + '<div class="meta">' + (entryWindow(r) ? esc(entryWindowText(r)) : (EN ? 'Entries open: ' : '開報：') + fmtMDW(od) + openTimeTxt(r) + (/\d{1,2}:\d{2}/.test(openTimeTxt(r)) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）'))) + ' · ' + days + ' · ' + entryTypeLabel(r)
+    + '<div class="meta">' + (entryWindow(r) ? esc(entryWindowText(r)) : (EN ? 'Entries open: ' : '開報：') + fmtMDW(od) + openTimeTxt(r) + (/\\d{1,2}:\\d{2}/.test(openTimeTxt(r)) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）'))) + ' · ' + days + ' · ' + entryTypeLabel(r)
     + (r.startDate ? ' · ' + (EN ? 'Race day ' : '比賽 ') + fmtMDW(r.startDate) : '')
     + (verifiedShown(r) ? ' · ' + (EN ? 'Verified ' : '資料核實：') + esc(fmtDateYMD(verifiedShown(r))) : '') + '</div></div>'
     + (done ? '<span class="badge b-ok">' + (EN ? 'Signed up' : '已登記') + '</span>'
@@ -8398,7 +8398,7 @@ function calShowDay(key) {
       kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + movedNote(r.ballotOpenDate, boT) + (boT ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')) });
     } else if (r.entryOpenDate && calEntryOpenHkDate(r) === key) {
       var eoT = openTimeTxt(r);
-      kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + movedNote(r.entryOpenDate, eoT) + (/\d{1,2}:\d{2}/.test(eoT) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')) });
+      kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + movedNote(r.entryOpenDate, eoT) + (/\\d{1,2}:\\d{2}/.test(eoT) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')) });
     }
     if (r.ballotResultDate && calResultHkDate(r) === key) kdRows.push({ r: r, t: (EN ? 'Ballot results announced' : '公布抽籤結果') + movedNote(r.ballotResultDate, ballotResultTimeTxt(r)) });
     if (r.ballotPayDeadline === key) kdRows.push({ r: r, t: EN ? 'Payment deadline' : '繳費期限' });
