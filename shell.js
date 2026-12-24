@@ -3533,7 +3533,7 @@ function entryRoutesOf(r) {
     // Wave 18: a segmented opening replaces the main route's single
     // open time here too — the routes section must not keep quoting
     // only the marathon segment's 12:00.
-    else if (openSegmentsOf(r) && mr.openDate) mr.windowText = fmtMDW(mr.openDate) + openSegmentsTxt(r);
+    else if (openSegmentsOf(r) && mr.openDate) { var sgT = openSegmentsTxt(r); mr.windowText = fmtMDW(mr.openDate) + sgT + (/\\d{1,2}:\\d{2}/.test(sgT) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')); }
     if (partialNoteShown(r) && (r.partialNote || r.partialNoteEn)) { mr.noteZh = r.partialNote; mr.noteEn = r.partialNoteEn; }
     routes.push(mr);
   }
@@ -3561,11 +3561,14 @@ function entryRoutesOf(r) {
 }
 function routeWindowTxt(rt) {
   if (rt.windowText) return rt.windowText;
+  // Bridge Turn 46 (R214/R215 residual): a route window date with no
+  // verified time says so, like every other surface since Turn 45 —
+  // the routes section was the last place still showing bare dates.
   var parts = [];
-  if (rt.openDate) parts.push(fmtMDW(rt.openDate) + timeSuffix(rt.openTime, rt.openTz, rt.openTzEn, rt.openTimeHkt, rt.openDate));
-  if (rt.closeDate) parts.push(fmtMDW(rt.closeDate) + timeSuffix(rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt, rt.closeDate));
+  if (rt.openDate) { var oSfx = timeSuffix(rt.openTime, rt.openTz, rt.openTzEn, rt.openTimeHkt, rt.openDate); parts.push(fmtMDW(rt.openDate) + oSfx + (oSfx ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）'))); }
+  if (rt.closeDate) { var cSfx = timeSuffix(rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt, rt.closeDate); parts.push(fmtMDW(rt.closeDate) + cSfx + (cSfx ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）'))); }
   var s = parts.join(EN ? ' – ' : ' 至 ');
-  if (rt.resultDate) s += (EN ? ' · Results: ' : '；結果公布：') + fmtMDW(rt.resultDate) + timeSuffix(rt.resultTime, rt.resultTz, rt.resultTzEn, rt.resultTimeHkt, rt.resultDate);
+  if (rt.resultDate) { var rSfx = timeSuffix(rt.resultTime, rt.resultTz, rt.resultTzEn, rt.resultTimeHkt, rt.resultDate); s += (EN ? ' · Results: ' : '；結果公布：') + fmtMDW(rt.resultDate) + rSfx + (rSfx ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')); }
   return s;
 }
 function routeChip(rt) {
