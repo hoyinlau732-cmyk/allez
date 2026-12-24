@@ -1,7 +1,7 @@
 {
  "generatedAt": "2026-12-16T04:12:26.306Z",
  "sourceLastCheckedAt": "2026-12-24",
- "count": 349,
+ "count": 350,
  "races": [
   {
    "sourceKey": "honolulu-marathon-2026",
@@ -41810,6 +41810,142 @@
      "ianaZone": null,
      "timeHkt": null,
      "endDate": null
+    }
+   ]
+  },
+  {
+   "sourceKey": "wuhan-marathon-2027",
+   "nameZh": "武漢馬拉松",
+   "nameEn": "Bank of China Wuhan Marathon",
+   "region": "china",
+   "sport": "running",
+   "raceType": "road",
+   "startDate": "2027-03-21",
+   "endDate": null,
+   "dateLabel": null,
+   "venue": "起點：沿江大道三陽路口；全馬終點：青山江灘；半馬終點：書卷路",
+   "organiser": "武漢市人民政府",
+   "eventsNote": "全程馬拉松（20,000 人）及半程馬拉松（15,000 人），合共 35,000 人",
+   "entryMethod": "跑手須於報名期內經武漢馬拉松官網或官方合作 APP（中國銀行 APP、馬拉馬拉 APP、數字心動 APP）註冊並提交報名；報名人數超出名額時以抽籤分配，採「先抽籤、後繳費」模式，中籤結果預計 2027 年 1 月中旬公布，其後組委會或會按首次中籤繳費情況安排二次抽籤。",
+   "feeNote": "中國籍跑手（包括港、澳、台）：全馬及半馬均為 CNY 200；外國跑手：US$50 或 CNY 360。費用於中籤後繳交。",
+   "entryDeadline": "2026-12-25",
+   "entryOpenDate": "2026-12-14",
+   "ballotOpenDate": "2026-12-14",
+   "ballotCloseDate": "2026-12-25",
+   "ballotResultDate": null,
+   "entryMethodType": "ballot",
+   "entryStatus": "open",
+   "prizeNote": null,
+   "certNote": null,
+   "guideSteps": [
+    "於 2026 年 12 月 14 日 14:00 至 12 月 25 日 14:00（中國時間），經武漢馬拉松官網或官方合作 APP（中國銀行 APP、馬拉馬拉 APP、數字心動 APP）註冊並提交報名，先登記、後抽籤。",
+    "報名人數超出名額時以抽籤分配：中籤結果預計 2027 年 1 月中旬公布，中籤者須於指定期內繳費（中國籍含港澳台跑手 CNY 200；外國跑手 US$50 或 CNY 360）。",
+    "首次中籤繳費後，組委會或會就空缺名額安排二次抽籤，未中籤者請留意官網公布。",
+    "賽前按官方公布的時間地點領取選手包。"
+   ],
+   "sourceUrl": "https://www.wuhanmarathon.org",
+   "note": "賽事日期、起步時間、報名期、抽籤安排及費用，經三方官方來源核實：武漢市人民政府公布（2026 年 12 月 14 日）、中國銀行官方賽事頁，以及武漢馬拉松官方公布（2026 年 12 月 24 日核實）。中籤結果公布日期官方僅公布為 2027 年 1 月中旬，未有確實日期。",
+   "lastYearNote": null,
+   "verifiedAt": "2026-12-24",
+   "photoCc": null,
+   "resultsUrl": null,
+   "photosUrl": null,
+   "certUrl": null,
+   "tbcKind": null,
+   "entryType": "ballot",
+   "qualifyNote": "年齡要求：全程馬拉松須於 2007 年 1 月 1 日或之前出生（比賽日年滿 20 歲）；半程馬拉松須於 2009 年 1 月 1 日或之前出生（比賽日年滿 18 歲）；65 歲以上跑手須由監護人、法定代表人或直系親屬知悉並同意賽事規則，並於賽前領物時由其代簽參賽聲明。",
+   "lastVerified": "2026-12-24",
+   "keyRace": null,
+   "feeNoteEn": "Chinese runners (including Hong Kong, Macao and Taiwan): CNY 200 for both the marathon and the half marathon. Foreign runners: US$50 or CNY 360. Fees are payable only after a successful ballot draw.",
+   "guideStepsEn": [
+    "Register and submit your entry between 14:00 on 14 December 2026 and 14:00 on 25 December 2026 (China time) via the Wuhan Marathon official website or the official partner apps (Bank of China app, Maramara app, Shuzi Xindong app).",
+    "If entries exceed the quota, places are allocated by ballot: results are expected in mid-January 2027, and drawn runners must pay within the stated window (CNY 200 for Chinese runners including Hong Kong, Macao and Taiwan; US$50 or CNY 360 for foreign runners).",
+    "After the first payment round, the organiser may hold a second ballot for unfilled places; unsuccessful applicants should watch the official website.",
+    "Collect your race pack at the time and place the organiser announces before the race."
+   ],
+   "entryMethodEn": "Runners register and submit an entry during the registration window via the Wuhan Marathon official website or the official partner apps (Bank of China app, Maramara app, Shuzi Xindong app). If applications exceed the quota, places are allocated by ballot on a draw-first, pay-later basis; results are expected in mid-January 2027, and a second draw may follow depending on first-round payments.",
+   "eventsNoteEn": "Marathon (20,000 runners) and half marathon (15,000 runners), 35,000 in total",
+   "noteEn": "Race date, start time, registration window, ballot arrangements and fees were verified against three official sources: the Wuhan Municipal People’s Government announcement (14 December 2026), the Bank of China official event page, and the Wuhan Marathon official announcement (verified 24 December 2026). The organiser has announced ballot results only as mid-January 2027, with no exact date.",
+   "ballotOpenTime": "14:00",
+   "ballotOpenTz": "中國時間",
+   "ballotOpenTzEn": "China time",
+   "ballotOpenTimeHkt": "14:00",
+   "ballotCloseTime": "14:00",
+   "ballotCloseTz": "中國時間",
+   "ballotCloseTzEn": "China time",
+   "ballotCloseTimeHkt": "14:00",
+   "startTime": "07:30",
+   "startTimeEn": "07:30",
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "中國籍跑手（包括港、澳、台）",
+      "labelEn": "Chinese runners (incl. Hong Kong, Macao and Taiwan)",
+      "amount": 200,
+      "currency": "CNY",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true
+     },
+     {
+      "kind": "entry",
+      "labelZh": "外國跑手",
+      "labelEn": "Foreign runners",
+      "amount": 360,
+      "currency": "CNY",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 200,
+     "currency": "CNY",
+     "kind": "entry"
+    }
+   },
+   "stages": [
+    {
+     "kind": "ballot-open",
+     "date": "2026-12-14",
+     "time": "14:00",
+     "tzLabelZh": "中國時間",
+     "tzLabelEn": "China time",
+     "ianaZone": "Asia/Shanghai",
+     "timeHkt": "14:00"
+    },
+    {
+     "kind": "ballot-close",
+     "date": "2026-12-25",
+     "time": "14:00",
+     "tzLabelZh": "中國時間",
+     "tzLabelEn": "China time",
+     "ianaZone": "Asia/Shanghai",
+     "timeHkt": "14:00"
+    },
+    {
+     "kind": "entry-close",
+     "date": "2026-12-25",
+     "time": "14:00",
+     "tzLabelZh": "中國時間",
+     "tzLabelEn": "China time",
+     "ianaZone": "Asia/Shanghai",
+     "timeHkt": "14:00"
+    },
+    {
+     "kind": "race",
+     "date": "2027-03-21",
+     "time": null,
+     "tzLabelZh": null,
+     "tzLabelEn": null,
+     "ianaZone": null,
+     "timeHkt": null,
+     "endDate": null,
+     "startTimeNoteZh": "07:30",
+     "startTimeNoteEn": "07:30"
     }
    ]
   }
