@@ -1726,7 +1726,7 @@ function latestCloseDate(r) {
   if (Array.isArray(r.entryRoutes)) for (var i = 0; i < r.entryRoutes.length; i++) { var cd = r.entryRoutes[i].closeDate; if (cd && (!lat || cd > lat)) lat = cd; }
   return lat;
 }
-function dlChip(r, sumMode) {
+function dlChip(r, sumMode, bare) {
   var p = entryPhase(r);
   if (entryWindow(r) && p === 'upcoming') return '<span class="dlchip dl-amber">' + esc(entryWindowText(r)) + '</span>';
   if (entryWindow(r) && (p === 'open' || p === 'ballot-open')) return '<span class="dlchip dl-warn">' + esc(entryWindowText(r)) + '</span>';
@@ -1780,7 +1780,7 @@ function dlChip(r, sumMode) {
     if (p === 'closed') return '<span class="dlchip dl-grey">已截止</span>';
     // Open with no closing date on file: one coherent statement —
     // never an 接受報名 badge beside a bare 截止：待核實 chip.
-    if (p === 'partial') return '<span class="dlchip dl-tbc">部分組別接受報名 · 截止日期' + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實') + '</span>';
+    if (p === 'partial') return '<span class="dlchip dl-tbc">' + (bare ? '截止日期' : '部分組別接受報名 · 截止日期') + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實') + '</span>';
     if (p === 'open' || p === 'ballot-open') return '<span class="dlchip dl-tbc">' + (p === 'ballot-open' ? '抽籤進行中' : '接受報名中') + ' · 截止日期' + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實') + '</span>';
     return '<span class="dlchip dl-tbc">截止：待核實</span>';
   }
@@ -1808,14 +1808,14 @@ function dlChip(r, sumMode) {
         : (r.ballotCloseDate && latP === r.ballotCloseDate ? ballotCloseTimeTxt(r)
         : (stageTimeTxt(r, 'entry-close', latP) || stageTimeTxt(r, 'ballot-close', latP) || ''));
       if (!latT) latT = EN ? ' (time: not yet announced)' : '（時刻：官方未公布）';
-      return '<span class="dlchip dl-amber">' + (EN ? 'Some categories open · closes ' : '部分組別接受報名 · 截止 ') + fmtMDW(latP) + latT + '</span>';
+      return '<span class="dlchip dl-amber">' + (bare ? (EN ? 'Closes ' : '截止 ') : (EN ? 'Some categories open · closes ' : '部分組別接受報名 · 截止 ')) + fmtMDW(latP) + latT + '</span>';
     }
   }
   // Bridge Turn 30 (R203/R204): a partial race whose only stored closing
   // is the past ballot close must never read as fully closed — the groups
   // still open are first come, first served with no fixed date, so the
   // chip says exactly that instead of falling through to 已截止.
-  if (p === 'partial' && d !== null && d < 0) return '<span class="dlchip dl-tbc">' + (EN ? 'Some categories open · until full' : '部分組別接受報名 · 額滿即止') + '</span>';
+  if (p === 'partial' && d !== null && d < 0) return '<span class="dlchip dl-tbc">' + (bare ? (EN ? 'Until full' : '額滿即止') : (EN ? 'Some categories open · until full' : '部分組別接受報名 · 額滿即止')) + '</span>';
   if (p === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + fmtMDW(dlDate) + dlT + '</span>';
   if (d === 0) return '<span class="dlchip dl-warn">今日' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';
   if (d !== null && d <= 7) return '<span class="dlchip dl-warn">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + fmtMDW(dlDate) + dlT + '</span>';
@@ -1933,7 +1933,7 @@ function card(r) {
   badges += statusBadge(r) + restrictionBadge(r) + pkgBadge(r);
   // A closed race already says 已截止 in its badge and repeats the date
   // in the 截止 field — the deadline chip would print 已截止 a second time.
-  if (entryPhase(r) !== 'closed' && !raceFinished(r)) badges += dlChip(r);
+  if (entryPhase(r) !== 'closed' && !raceFinished(r)) badges += dlChip(r, false, true);
   var dlHtml = '';
   if (entryWindow(r)) {
     var wdleft = daysTo(entryOpenDateOf(r));
@@ -2159,7 +2159,7 @@ function cardSlim(r) {
   var key = esc(r.sourceKey);
   var lst = listState(r.sourceKey);
   var wantOn = !!(lst && lst.st === 'want'), entOn = !!(lst && lst.st === 'entered');
-  var badges = statusBadge(r) + restrictionBadge(r) + pkgBadge(r) + '<span class="badge badge-region">' + esc(REGION_ZH[r.region] || r.region || '') + '</span>' + (entryPhase(r) !== 'closed' && !raceFinished(r) ? dlChip(r) : '')
+  var badges = statusBadge(r) + restrictionBadge(r) + pkgBadge(r) + '<span class="badge badge-region">' + esc(REGION_ZH[r.region] || r.region || '') + '</span>' + (entryPhase(r) !== 'closed' && !raceFinished(r) ? dlChip(r, false, true) : '')
     + (entOn ? '<span class="badge b-ok">你已報名</span>' : (wantOn ? '<span class="badge b-tbc">想報名</span>' : ''));
   var fact1 = (r._dist && r._dist.length)
     ? r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join('・')
@@ -6490,7 +6490,7 @@ function keyRow(r) {
   return '<div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + esc(r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
     + '<div class="meta">' + esc(REGION_ZH[r.region] || r.region || '') + ' · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (verifiedShown(r) ? ' · 資料核實：' + esc(fmtDateYMD(verifiedShown(r))) : '') + '</div>'
-    + '<div style="margin-top:4px">' + statusBadge(r) + pkgBadge(r) + (entryPhase(r) !== 'closed' && !raceFinished(r) ? ' ' + dlChip(r) : '') + '</div></div>'
+    + '<div style="margin-top:4px">' + statusBadge(r) + pkgBadge(r) + (entryPhase(r) !== 'closed' && !raceFinished(r) ? ' ' + dlChip(r, false, true) : '') + '</div></div>'
     + days
     + '</div></div>';
 }
@@ -9057,8 +9057,8 @@ const SCRIPT_TAIL_JA = "\n"
 const EN_SUBS = [
   // wave 11 partial-entry badge/chip/share — before generic pairs
   [">部分組別接受報名</span>", ">Some distances open</span>"],
-  ["return '<span class=\"dlchip dl-tbc\">部分組別接受報名 · 截止日期' + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實') + '</span>';",
-   "return '<span class=\"dlchip dl-tbc\">Some distances open · deadline' + (r.tbcKind === 'unannounced' ? ': not yet announced' : ': verification pending') + '</span>';"],
+  ["return '<span class=\"dlchip dl-tbc\">' + (bare ? '截止日期' : '部分組別接受報名 · 截止日期') + (r.tbcKind === 'unannounced' ? '：官方未公布' : '：待核實') + '</span>';",
+   "return '<span class=\"dlchip dl-tbc\">' + (bare ? 'Deadline' : 'Some distances open · deadline') + (r.tbcKind === 'unannounced' ? ': not yet announced' : ': verification pending') + '</span>';"],
   ["'部分組別仍可報名'", "'Some distances are still open'"],
   // name display: English-first in EN mode
   ["r.nameZh || r.nameEn || ''", "NM(r)"],
