@@ -1734,8 +1734,20 @@ function dlChip(r, sumMode) {
     var od = entryOpenDateOf(r);
     if (od) {
       var d0 = daysTo(od);
-      if (d0 !== null && d0 >= 0 && d0 <= 30) return '<span class="dlchip dl-amber">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' 今日開始' : ' 開始 · 還有 ' + d0 + ' 日') + '</span>';
-      return '<span class="dlchip">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + ' 開始</span>';
+      // Bridge Turn 44 (follow-up to R211): in the decision summary, an
+      // opening date with no verified opening time says so — the
+      // Singapore triathlon chip listed its entry periods with no time
+      // and no note, leaving the opening moment unanswerable.
+      var noOpenT = '';
+      if (sumMode) {
+        var segsOT = openSegmentsOf(r);
+        var hasOT = false;
+        if (segsOT) { for (var oi = 0; oi < segsOT.length; oi++) if (segsOT[oi].time) { hasOT = true; break; } }
+        if (!hasOT) hasOT = !!(r.openTime || stageTimeTxt(r, 'entry-open', od) || stageTimeTxt(r, 'ballot-open', od));
+        if (!hasOT) noOpenT = EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）';
+      }
+      if (d0 !== null && d0 >= 0 && d0 <= 30) return '<span class="dlchip dl-amber">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' 今日開始' : ' 開始 · 還有 ' + d0 + ' 日') + noOpenT + '</span>';
+      return '<span class="dlchip">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + ' 開始' + noOpenT + '</span>';
     }
     // Bridge Turn 42 (R209): a verified opening MONTH with no exact
     // date yet (Melbourne: ballot opens February 2027, exact date not
@@ -1778,7 +1790,19 @@ function dlChip(r, sumMode) {
   if (p === 'partial') {
     var latP = latestCloseDate(r);
     var dlp = latP ? daysTo(latP) : null;
-    if (latP && dlp !== null && dlp >= 0) return '<span class="dlchip dl-amber">' + (EN ? 'Some categories open · closes ' : '部分組別接受報名 · 截止 ') + fmtMDW(latP) + '</span>';
+    if (latP && dlp !== null && dlp >= 0) {
+      // Bridge Turn 44 (R213): this branch dropped the verified closing
+      // time — the Vietnam summary showed the date alone while the same
+      // page's detail field carried 23:59 local / 00:59 HKT. Attach the
+      // time that belongs to the latest close, whichever field stores
+      // it; in the summary, a latest close with no verified time says
+      // so, matching the R211 treatment.
+      var latT = (r.entryDeadline && latP === r.entryDeadline) ? dlT
+        : (r.ballotCloseDate && latP === r.ballotCloseDate ? ballotCloseTimeTxt(r)
+        : (stageTimeTxt(r, 'entry-close', latP) || stageTimeTxt(r, 'ballot-close', latP) || ''));
+      if (sumMode && !latT) latT = EN ? ' (time: not yet announced)' : '（時刻：官方未公布）';
+      return '<span class="dlchip dl-amber">' + (EN ? 'Some categories open · closes ' : '部分組別接受報名 · 截止 ') + fmtMDW(latP) + latT + '</span>';
+    }
   }
   // Bridge Turn 30 (R203/R204): a partial race whose only stored closing
   // is the past ballot close must never read as fully closed — the groups
