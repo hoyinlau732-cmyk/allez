@@ -1738,8 +1738,11 @@ function dlChip(r, sumMode) {
       // opening date with no verified opening time says so — the
       // Singapore triathlon chip listed its entry periods with no time
       // and no note, leaving the opening moment unanswerable.
+      // Bridge Turn 45 (R214): the same label now applies on EVERY
+      // surface, not only the summary — Doom found the deadlines page
+      // and calendar still showed Singapore's opening as a bare date.
       var noOpenT = '';
-      if (sumMode) {
+      {
         var segsOT = openSegmentsOf(r);
         var hasOT = false;
         if (segsOT) { for (var oi = 0; oi < segsOT.length; oi++) if (segsOT[oi].time) { hasOT = true; break; } }
@@ -1785,7 +1788,11 @@ function dlChip(r, sumMode) {
   // Bridge Turn 42 (R211): in the decision summary, a stored closing
   // date with no verified time must say the time is unpublished — a
   // bare date reads as if a known time were omitted by mistake.
-  if (sumMode && !dlT) dlT = EN ? ' (time: not yet announced)' : '（時刻：官方未公布）';
+  // Bridge Turn 45 (R215): extended beyond the summary — cards, the
+  // deadlines page and calendar rows carry the same label for any
+  // race that is not already closed (a closed race's bare date is a
+  // historical fact, not an action the reader must time).
+  if (!dlT && (sumMode || p !== 'closed')) dlT = EN ? ' (time: not yet announced)' : '（時刻：官方未公布）';
   var d = cdDaysMs(closingInstantMs(r), dlDate);
   if (p === 'partial') {
     var latP = latestCloseDate(r);
@@ -1800,7 +1807,7 @@ function dlChip(r, sumMode) {
       var latT = (r.entryDeadline && latP === r.entryDeadline) ? dlT
         : (r.ballotCloseDate && latP === r.ballotCloseDate ? ballotCloseTimeTxt(r)
         : (stageTimeTxt(r, 'entry-close', latP) || stageTimeTxt(r, 'ballot-close', latP) || ''));
-      if (sumMode && !latT) latT = EN ? ' (time: not yet announced)' : '（時刻：官方未公布）';
+      if (!latT) latT = EN ? ' (time: not yet announced)' : '（時刻：官方未公布）';
       return '<span class="dlchip dl-amber">' + (EN ? 'Some categories open · closes ' : '部分組別接受報名 · 截止 ') + fmtMDW(latP) + latT + '</span>';
     }
   }
@@ -1940,7 +1947,7 @@ function card(r) {
     if (entryPhase(r) === 'partial') {
       var latC = latestCloseDate(r);
       var dlc = latC ? daysTo(latC) : null;
-      if (latC && latC > r.entryDeadline && dlc !== null && dlc >= 0) dlHtml = '<span class="urgent">' + fmtMDW(latC) + (EN ? ' (categories still open' : '（部分組別') + (dlc === 0 ? (EN ? ' · closes today)' : ' · 今日截止）') : (EN ? ' · ' + dlc + ' days left)' : ' · 還有 ' + dlc + ' 日）')) + '</span>';
+      if (latC && latC > r.entryDeadline && dlc !== null && dlc >= 0) { var latTX = (latC === r.entryDeadline) ? dlTimeTxt(r) : (stageTimeTxt(r, 'entry-close', latC) || stageTimeTxt(r, 'ballot-close', latC) || (r.ballotCloseDate && latC === r.ballotCloseDate ? ballotCloseTimeTxt(r) : '')); dlHtml = '<span class="urgent">' + fmtMDW(latC) + (EN ? ' (categories still open' : '（部分組別') + (dlc === 0 ? (EN ? ' · closes today)' : ' · 今日截止）') : (EN ? ' · ' + dlc + ' days left)' : ' · 還有 ' + dlc + ' 日）')) + '</span>' + (latTX || (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')); }
     }
     if (!dlHtml) {
     var cls = (dleft !== null && dleft >= 0 && dleft <= 14 && r.entryStatus !== 'closed') ? ' class="urgent"' : '';
@@ -1951,7 +1958,12 @@ function card(r) {
     // stage times) — gating on r.deadlineTime alone dropped the time
     // for races that store it only on the ballot fields (Gold Coast).
     var dltX = dlTimeTxt(r);
+    // Bridge Turn 45 (R215): the detail 截止 field itself carries the
+    // unpublished-time label when no verified closing time is stored
+    // (Kenting: official publishes the date only) — previously only
+    // the decision summary said so.
     if (dltX) dlHtml += dltX;
+    else if (entryPhase(r) !== 'closed') dlHtml += EN ? ' (time: not yet announced)' : '（時刻：官方未公布）';
     }
   }
   var guide = '';
@@ -1994,7 +2006,11 @@ function card(r) {
     + '</div>';
   var ballotTxt = '';
   if (r.ballotOpenDate) ballotTxt = fmtDateYMD(r.ballotOpenDate) + ballotOpenTimeTxt(r) + (r.ballotCloseDate ? ' 至 ' + fmtDateYMD(r.ballotCloseDate) + ballotCloseTimeTxt(r) : '') + (r.ballotResultDate ? '；結果公布：' + fmtDateYMD(r.ballotResultDate) + ballotResultTimeTxt(r) : '');
-  var openTxt = entryWindow(r) ? '' : (entryOpenDateOf(r) ? fmtDateYMD(entryOpenDateOf(r)) + openTimeTxt(r) : '');
+  // Bridge Turn 45 (R214): the detail 開報 field carries the
+  // unpublished-opening-time label when no verified opening time is
+  // stored (Singapore: official lists the early-bird start date only).
+  var openTxt = '';
+  if (!entryWindow(r) && entryOpenDateOf(r)) { var otX = openTimeTxt(r); openTxt = fmtDateYMD(entryOpenDateOf(r)) + otX + (/\d{1,2}:\d{2}/.test(otX) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')); }
   // Design build (item 5): the eligibility block is rendered once
   // and is the canonical home of 報名方法 + 資格門檻 — the detail
   // field grid below stands down on both when this block exists,
@@ -6172,12 +6188,19 @@ function cdRow(r) {
   // Stored official times ride beside the countdown date too (wave 10):
   // the same per-stage time text the list and detail renderers use, so
   // /deadlines and the home strip never show a bare date where the
-  // catalogue carries a verified time. Date-only races stay date-only.
+  // catalogue carries a verified time.
+  // Bridge Turn 45 (R214/R215): a date-only key date now says so here
+  // too — Doom found Singapore's opening and Kenting's deadline on
+  // /deadlines and home as bare dates with no unpublished-time label,
+  // while the official pages publish dates only.
   var timeTxt = '';
   if (!entryWindow(r)) {
     if (a.kind === 'ballot') timeTxt = ballotCloseTimeTxt(r);
     else if (a.kind === 'deadline') timeTxt = dlTimeTxt(r);
     else timeTxt = (r.ballotOpenDate && a.date === r.ballotOpenDate) ? ballotOpenTimeTxt(r) : openTimeTxt(r);
+    if (!timeTxt) timeTxt = a.kind === 'open'
+      ? (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')
+      : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）');
   }
   var done = reminderDone(marker);
   var det = done ? remDetailGet(marker) : '';
@@ -7066,6 +7089,7 @@ function wireRunningClass() {
     if (!rcVal('rc-dob')) missing.push(EN ? 'date of birth' : '出生日期');
     if (!rcVal('rc-running_years')) missing.push(EN ? 'running years' : '跑齡');
     if (!rcVal('rc-first_time')) missing.push(EN ? 'first-time question' : '是否首次參與');
+    if (!rcVal('rc-past_participation')) missing.push(EN ? 'Sportiverse tour/class history' : '是否曾參與 Sportiverse 旅行團或跑班');
     if (!rcVal('rc-target_race')) missing.push(EN ? 'target overseas race' : '目標海外賽事及項目');
     if (!exp.length) missing.push(EN ? 'races you have done' : '曾參與比賽');
     if (missing.length) {
@@ -7082,6 +7106,7 @@ function wireRunningClass() {
       dob: rcVal('rc-dob'),
       running_years: rcVal('rc-running_years'),
       first_time: rcVal('rc-first_time'),
+      past_participation: rcVal('rc-past_participation'),
       target_race: rcVal('rc-target_race'),
       race_experience: exp.join('、'),
       pb_5k: rcVal('rc-pb_5k'),
@@ -7090,6 +7115,7 @@ function wireRunningClass() {
       pb_full: rcVal('rc-pb_full'),
       goal: rcVal('rc-goal'),
       injury: rcVal('rc-injury'),
+      promo_code: rcVal('rc-promo_code'),
       other: rcVal('rc-other'),
       source: 'ALLEZ',
       website: rcVal('rc-website')
@@ -8366,13 +8392,17 @@ function calShowDay(key) {
     if (entryWindow(r)) {
       if (calOpenHkDate(r) === key) kdRows.push({ r: r, t: entryWindowText(r) + movedNote(entryOpenDateOf(r), '') });
     } else if (r.ballotOpenDate && calBallotOpenHkDate(r) === key) {
-      kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + movedNote(r.ballotOpenDate, ballotOpenTimeTxt(r)) });
+      // Bridge Turn 45 (R214): a calendar opening row with no verified
+      // opening time says so, same as every other surface.
+      var boT = ballotOpenTimeTxt(r);
+      kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + movedNote(r.ballotOpenDate, boT) + (boT ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')) });
     } else if (r.entryOpenDate && calEntryOpenHkDate(r) === key) {
-      kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + movedNote(r.entryOpenDate, openTimeTxt(r)) });
+      var eoT = openTimeTxt(r);
+      kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + movedNote(r.entryOpenDate, eoT) + (/\d{1,2}:\d{2}/.test(eoT) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')) });
     }
     if (r.ballotResultDate && calResultHkDate(r) === key) kdRows.push({ r: r, t: (EN ? 'Ballot results announced' : '公布抽籤結果') + movedNote(r.ballotResultDate, ballotResultTimeTxt(r)) });
     if (r.ballotPayDeadline === key) kdRows.push({ r: r, t: EN ? 'Payment deadline' : '繳費期限' });
-    if (Array.isArray(r.entryRoutes)) for (var rci2 = 0; rci2 < r.entryRoutes.length; rci2++) { var rc2 = r.entryRoutes[rci2]; if (rc2 && rc2.closeDate && rc2.closeDate !== r.entryDeadline && routeStatusOf(rc2) === 'open' && calRouteCloseHkDate(rc2) === key) kdRows.push({ r: r, t: (EN ? (rc2.nameEn || rc2.nameZh || 'Route') : (rc2.nameZh || rc2.nameEn || '途徑')) + (EN ? ' closes' : '截止') + (rc2.closeTime ? timeSuffix(rc2.closeTime, rc2.closeTz, rc2.closeTzEn, rc2.closeTimeHkt, rc2.closeDate) : '') + movedNote(rc2.closeDate, '') }); }
+    if (Array.isArray(r.entryRoutes)) for (var rci2 = 0; rci2 < r.entryRoutes.length; rci2++) { var rc2 = r.entryRoutes[rci2]; if (rc2 && rc2.closeDate && rc2.closeDate !== r.entryDeadline && routeStatusOf(rc2) === 'open' && calRouteCloseHkDate(rc2) === key) kdRows.push({ r: r, t: (EN ? (rc2.nameEn || rc2.nameZh || 'Route') : (rc2.nameZh || rc2.nameEn || '途徑')) + (EN ? ' closes' : '截止') + (rc2.closeTime ? timeSuffix(rc2.closeTime, rc2.closeTz, rc2.closeTzEn, rc2.closeTimeHkt, rc2.closeDate) : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')) + movedNote(rc2.closeDate, '') }); }
   });
   var p = key.split('-');
   var head = EN ? (Number(p[1]) + '/' + Number(p[2])) : (Number(p[1]) + '月' + Number(p[2]) + '日');
