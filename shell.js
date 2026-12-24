@@ -5024,7 +5024,7 @@ function decisionSummaryHtml(r) {
     + (entryTypeLabel(r) ? '<div class="dsum-s">' + esc(entryTypeLabel(r)) + '</div>' : '');
   var c2 = fin
     ? '<div class="dsum-v">' + (r.startDate ? fmtMDW(r.startDate) : '') + '</div>'
-    : dlChip(r, true);
+    : dlChip(r, true, true);
   var fee = cardFeeLine(r);
   if (!fee && feeClosed(r)) fee = feeShort(r);
   var c3;
