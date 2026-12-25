@@ -677,6 +677,7 @@ const PAGES_EN_SUBS = [
   ["<span class=\"cal-mk\">框＝想報</span>", "<span class=\"cal-mk\">Outline = want to enter</span>"],
   ["<span class=\"cal-mk\">黃框＝適合你</span>", "<span class=\"cal-mk\">Yellow outline = suits you</span>"],
   ["<span class=\"cal-mk\"><i class=\"cal-dot dl\"></i>截止</span><span class=\"cal-mk\"><i class=\"cal-dot op\"></i>開報</span><span class=\"cal-mk\"><i class=\"cal-dot rs\"></i>公布結果</span><span class=\"cal-mk\"><i class=\"cal-dot py\"></i>繳費</span><span class=\"cal-mk\"><i class=\"cal-dot rc\"></i>比賽日</span>", "<span class=\"cal-mk\"><i class=\"cal-dot dl\"></i>Deadline</span><span class=\"cal-mk\"><i class=\"cal-dot op\"></i>Entries open</span><span class=\"cal-mk\"><i class=\"cal-dot rs\"></i>Results announced</span><span class=\"cal-mk\"><i class=\"cal-dot py\"></i>Payment due</span><span class=\"cal-mk\"><i class=\"cal-dot rc\"></i>Race day</span>"],
+  ["<span class=\"cal-mk\"><i class=\"cal-dot dl\"></i>截止</span><span class=\"cal-mk\"><i class=\"cal-dot op\"></i>開報</span><span class=\"cal-mk\"><i class=\"cal-dot rc\"></i>比賽日</span>", "<span class=\"cal-mk\"><i class=\"cal-dot dl\"></i>Deadline</span><span class=\"cal-mk\"><i class=\"cal-dot op\"></i>Entries open</span><span class=\"cal-mk\"><i class=\"cal-dot rc\"></i>Race day</span>"],
   // match CTA + PB gap
   ["你的賽事日曆 →", "Your race calendar →"],
   ["<h2>你差多少</h2>", "<h2>Your gap</h2>"],
