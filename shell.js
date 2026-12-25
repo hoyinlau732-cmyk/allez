@@ -1977,8 +1977,16 @@ function card(r) {
       if (latC && latC > r.entryDeadline && dlc !== null && dlc >= 0) { var latTX = (latC === r.entryDeadline) ? dlTimeTxt(r) : (stageTimeTxt(r, 'entry-close', latC) || stageTimeTxt(r, 'ballot-close', latC) || (r.ballotCloseDate && latC === r.ballotCloseDate ? ballotCloseTimeTxt(r) : '')); dlHtml = '<span class="urgent">' + fmtMDW(latC) + (EN ? ' (categories still open' : '（部分組別') + (dlc === 0 ? (EN ? ' · closes today)' : ' · 今日截止）') : (EN ? ' · ' + dlc + ' days left)' : ' · 還有 ' + dlc + ' 日）')) + '</span>' + (latTX || (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')); }
     }
     if (!dlHtml) {
+    // Bridge Turn 55 (R222 residual): the dlChip fix covered the chip
+    // and the decision summary, but this detail 截止 field still paired
+    // a future nominal date with a closed race (Seville / Rome). Same
+    // rule here: closed early with a future stored date states the
+    // closure (and the still-open route), never the future date.
+    var closedEarly = entryPhase(r) === 'closed' && dleft !== null && dleft > 0;
     var cls = (dleft !== null && dleft >= 0 && dleft <= 14 && r.entryStatus !== 'closed') ? ' class="urgent"' : '';
-    dlHtml = '<span' + cls + '>' + fmtMDW(r.entryDeadline) + (dleft !== null && dleft >= 0 && r.entryStatus !== 'closed' ? (dleft === 0 ? '（今日截止）' : '（還有 ' + dleft + ' 日）') : '') + '</span>';
+    dlHtml = closedEarly
+      ? '<span>' + (EN ? 'Closed' : '已截止') + (hasOpenAltRoute(r) ? ' · ' + openAltQualifier(r) : '') + '</span>'
+      : '<span' + cls + '>' + fmtMDW(r.entryDeadline) + (dleft !== null && dleft >= 0 && r.entryStatus !== 'closed' ? (dleft === 0 ? '（今日截止）' : '（還有 ' + dleft + ' 日）') : '') + '</span>';
     // Official deadline time + timezone (+ Hong Kong conversion),
     // where the organiser publishes one and it is stored. Bridge
     // Turn 30 (R205): use dlTimeTxt's own fallbacks (ballot-close /
@@ -1989,7 +1997,8 @@ function card(r) {
     // unpublished-time label when no verified closing time is stored
     // (Kenting: official publishes the date only) — previously only
     // the decision summary said so.
-    if (dltX) dlHtml += dltX;
+    if (closedEarly) { /* closure already stated; no date/time suffix */ }
+    else if (dltX) dlHtml += dltX;
     else if (entryPhase(r) !== 'closed') dlHtml += EN ? ' (time: not yet announced)' : '（時刻：官方未公布）';
     }
   }
@@ -3426,7 +3435,7 @@ function eligHtml(r) {
   if (docs && docs.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Documents' : '所需文件') + '</span><span>' + (EN ? 'See the documents list on this page' : '見本頁文件清單') + '</span></div>');
   var dlParts = [];
   if (r.ballotOpenDate) dlParts.push((EN ? 'Ballot ' : '抽籤 ') + fmtMDW(r.ballotOpenDate) + ballotOpenTimeTxt(r) + (r.ballotCloseDate ? ' – ' + fmtMDW(r.ballotCloseDate) + ballotCloseTimeTxt(r) : ''));
-  if (r.entryDeadline) dlParts.push((EN ? 'Deadline ' : '截止 ') + fmtMDW(r.entryDeadline) + dlTimeTxt(r) + ((dlTimeTxt(r) || entryPhase(r) === 'closed') ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')));
+  if (r.entryDeadline) { var edLeft = daysTo(r.entryDeadline); if (entryPhase(r) === 'closed' && edLeft !== null && edLeft > 0) dlParts.push((EN ? 'Entries closed' : '報名已截止') + (hasOpenAltRoute(r) ? ' · ' + openAltQualifier(r) : '')); else dlParts.push((EN ? 'Deadline ' : '截止 ') + fmtMDW(r.entryDeadline) + dlTimeTxt(r) + ((dlTimeTxt(r) || entryPhase(r) === 'closed') ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）'))); }
   if (dlParts.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Key dates' : '關鍵日期') + '</span><span>' + dlParts.join(' · ') + '</span></div>');
   if (!isMember) items.push('<div class="elig-note" style="margin-top:6px">' + (EN ? 'Sign in and complete your profile to see each standard checked against your PB and age group. ' : '登入並填寫個人檔案，即可逐項對照你的 PB 與年齡組別是否符合。') + '<a href="/account?next=' + encodeURIComponent('/race/' + r.sourceKey) + '" style="color:var(--accent);font-weight:700">' + (EN ? 'Sign in / Register' : '登入／登記') + '</a></div>');
   return '<div class="lifecycle" id="rs-elig"><div class="lc-title">' + (EN ? 'Entry requirements' : '報名資格清單') + '</div>' + items.join('') + '</div>';
@@ -3588,12 +3597,17 @@ function entryRoutesOf(r) {
 }
 function routeWindowTxt(rt) {
   if (rt.windowText) return rt.windowText;
+  // Bridge Turn 55 (R222 residual): a route already closed whose stored
+  // closing date is still in the future (closed early, sold out) must
+  // not print that future date as its window end — the row head already
+  // chips it 已截止， and the date read as a live deadline (Seville /
+  // Rome general-entry rows). A past closing date stays as history.
   // Bridge Turn 46 (R214/R215 residual): a route window date with no
   // verified time says so, like every other surface since Turn 45 —
   // the routes section was the last place still showing bare dates.
   var parts = [];
   if (rt.openDate) { var oSfx = timeSuffix(rt.openTime, rt.openTz, rt.openTzEn, rt.openTimeHkt, rt.openDate); parts.push(fmtMDW(rt.openDate) + oSfx + (oSfx ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）'))); }
-  if (rt.closeDate) { var cSfx = timeSuffix(rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt, rt.closeDate); parts.push(fmtMDW(rt.closeDate) + cSfx + (cSfx ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）'))); }
+  if (rt.closeDate) { var cSfx = timeSuffix(rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt, rt.closeDate); var cdLeft = daysTo(rt.closeDate); if ((rt._st === 'closed' || rt._st === 'soldout') && cdLeft !== null && cdLeft > 0) { parts.push(EN ? 'Closed' : '已截止'); } else { parts.push(fmtMDW(rt.closeDate) + cSfx + (cSfx ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）'))); } }
   var s = parts.join(EN ? ' – ' : ' 至 ');
   if (rt.resultDate) { var rSfx = timeSuffix(rt.resultTime, rt.resultTz, rt.resultTzEn, rt.resultTimeHkt, rt.resultDate); s += (EN ? ' · Results: ' : '；結果公布：') + fmtMDW(rt.resultDate) + rSfx + (rSfx ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')); }
   return s;
@@ -4446,7 +4460,7 @@ function cmp2Render() {
     + rowOf(EN ? 'Distances' : '距離', function (r) { if (r._dist && r._dist.length) return r._dist.map(function (b) { return DIST_LABEL[b] || b; }).join(EN ? ', ' : '、'); var ev = (KO && r.eventsNoteKo) ? r.eventsNoteKo : ((JA && r.eventsNoteJa) ? r.eventsNoteJa : ((EN && r.eventsNoteEn) ? r.eventsNoteEn : r.eventsNote)); return ev ? esc(ev) : (EN ? 'To be confirmed' : '待確認'); })
     + rowOf(EN ? 'Entry status' : '報名狀態', function (r) { return statusBadge(r); })
     + rowOf(EN ? 'Entry method' : '報名方式', function (r) { return esc(entryTypeLabel(r)); })
-    + rowOf(EN ? 'Deadline' : '截止', function (r) { if (entryWindow(r)) return esc(entryWindowText(r)); var d = dlOf(r); if (!d) return EN ? 'To be announced' : '待公布'; var t = fmtMDW(d); if (r.deadlineTime) t += dlTimeTxt(r); return t; })
+    + rowOf(EN ? 'Deadline' : '截止', function (r) { if (entryWindow(r)) return esc(entryWindowText(r)); var d = dlOf(r); if (!d) return EN ? 'To be announced' : '待公布'; var dLeft2 = daysTo(d); if (entryPhase(r) === 'closed' && dLeft2 !== null && dLeft2 > 0) return (EN ? 'Closed' : '已截止') + (hasOpenAltRoute(r) ? ' · ' + openAltQualifier(r) : ''); var t = fmtMDW(d); if (r.deadlineTime) t += dlTimeTxt(r); return t; })
     + rowOf(EN ? 'Fee' : '費用', feeOf)
     + '</table></div>';
 }
