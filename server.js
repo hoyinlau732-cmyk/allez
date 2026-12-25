@@ -2550,6 +2550,7 @@ const LLMS_TXT = `# ALLEZ
 - url：該賽事在 ALLEZ 的頁面，引用時請連結此頁。The race's ALLEZ page — link here when citing.
 - phase（記錄內）：open 一般報名開放中；ballot-open 抽籤申請開放中；partial 部分項目已滿、其餘仍可報名；upcoming 尚未開放；closed 已截止；unannounced 報名詳情待公佈；unchecked 資料待確認。Entry phase of the record.
 - entryDeadline / ballotCloseDate：報名截止／抽籤申請截止日期；deadlineTime 為截止時間（當地時間，時區見 deadlineTzEn），deadlineTimeHkt 為香港時間；ballotCloseTimeHkt 為抽籤截止的香港時間。未有公佈的欄位不會出現，不會估算。Entry / ballot closing dates; deadlineTime is local time (zone in deadlineTzEn), deadlineTimeHkt and ballotCloseTimeHkt are Hong Kong time. Unpublished fields are omitted, never guessed.
+- entryClosedEarly：true 表示一般報名已喺原定截止日之前額滿截止；呢類賽事唔會回傳 entryDeadline 同 entry-close 階段，唔好將原定日期當做仍可報名嘅截止；仍開放嘅候補等途徑照列喺 entryRoutes。true means general entry closed (sold out) before its originally announced deadline; entryDeadline and the entry-close stage are omitted for such races, and any route still open (such as a waiting list) stays listed in entryRoutes.
 - fee.headline：官方公佈的一般報名費代表金額（amount 連 currency）。fee.status 為 unannounced 表示費用待公佈；沒有 fee 欄位表示未有費用資料。The published headline entry fee; unannounced means fees are not yet published, and no fee field means no fee data yet.
 - fee.items / fee.surcharges：主辦單位公佈的各組別費用組成（每項含 kind、labelZh、amount、currency）及附加費；引用個別組別價格時請用此欄，勿只引 headline。The full published fee composition: every category price (kind, labelZh, amount, currency) plus surcharges. Quote category prices from here, not from the headline alone.
 - docsList：報名所需文件（主辦單位公布的要求，如證件、成績證明、醫療證明）；docsListEn 為英文版。Documents required for entry as published by the organiser; docsListEn is the English version.
@@ -2618,10 +2619,19 @@ function agentRace(r, phase) {
   if (r.noteEn) o.noteEn = r.noteEn;
   if (r.entryType) o.entryType = r.entryType;
   o.phase = phase;
-  if (r.entryDeadline) o.entryDeadline = r.entryDeadline;
-  if (r.deadlineTime) o.deadlineTime = r.deadlineTime;
-  if (r.deadlineTzEn) o.deadlineTzEn = r.deadlineTzEn;
-  if (r.deadlineTimeHkt) o.deadlineTimeHkt = r.deadlineTimeHkt;
+  // Bridge turn 56 (R222 residual, API layer): a race that closed early
+  // (sold out) while its stored entryDeadline is still in the future must
+  // not export that future date as a live deadline — the pages already
+  // suppress it (shell.js dlChip / detail rows say only 已截止 plus any
+  // open alternative route). Mirror that here: omit entryDeadline, its
+  // time fields and the entry-close stage, and flag entryClosedEarly so
+  // agents can tell the closure was early rather than date-expired.
+  const earlyClosed = phase === 'closed' && !!r.entryDeadline && r.entryDeadline > hkToday();
+  if (earlyClosed) o.entryClosedEarly = true;
+  if (r.entryDeadline && !earlyClosed) o.entryDeadline = r.entryDeadline;
+  if (r.deadlineTime && !earlyClosed) o.deadlineTime = r.deadlineTime;
+  if (r.deadlineTzEn && !earlyClosed) o.deadlineTzEn = r.deadlineTzEn;
+  if (r.deadlineTimeHkt && !earlyClosed) o.deadlineTimeHkt = r.deadlineTimeHkt;
   if (r.ballotOpenDate) o.ballotOpenDate = r.ballotOpenDate;
   if (r.ballotOpenTimeHkt) o.ballotOpenTimeHkt = r.ballotOpenTimeHkt;
   if (r.ballotCloseDate) o.ballotCloseDate = r.ballotCloseDate;
@@ -2651,7 +2661,7 @@ function agentRace(r, phase) {
       if (Object.keys(h).length) o.fee.headline = h;
     }
   }
-  if (Array.isArray(r.stages) && r.stages.length) o.stages = r.stages;
+  if (Array.isArray(r.stages) && r.stages.length) o.stages = earlyClosed ? r.stages.filter(s => !(s && s.kind === 'entry-close' && s.date === r.entryDeadline)) : r.stages;
   if (r.qualifyNote) o.qualifyNote = r.qualifyNote;
   if (r.qualifyNoteEn) o.qualifyNoteEn = r.qualifyNoteEn;
   if (Array.isArray(r.docsList) && r.docsList.length) o.docsList = r.docsList;
