@@ -1813,7 +1813,12 @@ function dlChip(r, sumMode, bare) {
         : (r.ballotCloseDate && latP === r.ballotCloseDate ? ballotCloseTimeTxt(r)
         : (stageTimeTxt(r, 'entry-close', latP) || stageTimeTxt(r, 'ballot-close', latP) || ''));
       if (!latT) latT = EN ? ' (time: not yet announced)' : '（時刻：官方未公布）';
-      return '<span class="dlchip dl-amber">' + (bare ? (EN ? 'Closes ' : '截止 ') : (EN ? 'Some categories open · closes ' : '部分組別接受報名 · 截止 ')) + fmtMDW(latP) + latT + '</span>';
+      // Cross-check 2026-12-25: when the latest close shown for a partial
+      // ballot race IS the ballot close, name it — a bare 截止 beside a
+      // 部分組別接受報名 badge read as if the open routes closed that day
+      // (NYC: charity open now, ballot closes 24 Feb).
+      var latBallot = (r.entryType === 'ballot' && r.ballotCloseDate && latP === r.ballotCloseDate);
+      return '<span class="dlchip dl-amber">' + (bare ? (latBallot ? (EN ? 'Ballot closes ' : '抽籤截止 ') : (EN ? 'Closes ' : '截止 ')) : (latBallot ? (EN ? 'Some categories open · ballot closes ' : '部分組別接受報名 · 抽籤截止 ') : (EN ? 'Some categories open · closes ' : '部分組別接受報名 · 截止 '))) + fmtMDW(latP) + latT + '</span>';
     }
   }
   // Bridge Turn 30 (R203/R204): a partial race whose only stored closing
@@ -6443,7 +6448,7 @@ function renderCountdown() {
     }
   }
   var sub = document.getElementById('cd-sub');
-  if (sub && closings.length && !sub.getAttribute('data-counted')) { sub.setAttribute('data-counted', '1'); var soonN = closings.filter(function (r) { var d = cdDays(r, cdAction(r)); return d !== null && d <= 90; }).length; sub.textContent += (EN ? ' (' + soonN + ' races closing within 90 days)' : '（' + soonN + ' 場於 90 日內截止）'); }
+  if (sub && closings.length && !sub.getAttribute('data-counted')) { sub.setAttribute('data-counted', '1'); var seenN = {}; var soonN = 0; (typeof items !== 'undefined' && items ? items : []).forEach(function (it) { var d = cdDaysMs(it.ms, it.date); if (d === null || d < 0 || d > 90) return; if (!seenN[it.r.sourceKey]) { seenN[it.r.sourceKey] = 1; soonN++; } }); if (!soonN) soonN = closings.filter(function (r) { var d2 = cdDays(r, cdAction(r)); return d2 !== null && d2 <= 90; }).length; sub.textContent += (EN ? ' (' + soonN + ' races closing within 90 days · races with several category or route deadlines are listed row by row)' : '（' + soonN + ' 場於 90 日內截止 · 個別賽事有多個組別或途徑截止，分行列出）'); }
   // Home strip is headed 即將截止 (closing soon): openings never
   // appear in it (wave 4) — closings only, up to six, urgency order.
   // Wave 14: pure deadline order with NO cross-module dedupe — the
@@ -6471,7 +6476,10 @@ function renderCountdown() {
 function keyStage(r) {
   var cands = [];
   var od = entryOpenDateOf(r);
-  if (od) cands.push({ d: od, zh: '日後開報', zh0: '開報', en: 'days to opening', en0: 'Opening' });
+  // Cross-check 2026-12-25: for a ballot race the opening this counts to
+  // is the ballot opening — name it, so a partial race (some routes open
+  // now) never shows an unlabelled 開報 countdown beside its open badge.
+  if (od) { if (r.entryType === 'ballot') cands.push({ d: od, zh: '日後抽籤開報', zh0: '抽籤開報', en: 'days to ballot opening', en0: 'Ballot opening' }); else cands.push({ d: od, zh: '日後開報', zh0: '開報', en: 'days to opening', en0: 'Opening' }); }
   // Wave D (19 Dec critique): the entry-deadline candidate is pushed
   // BEFORE the ballot-close candidate so a same-day tie resolves to
   // the entry deadline's label. A mixed race (Gold Coast) whose
