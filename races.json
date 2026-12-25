@@ -12819,18 +12819,18 @@
    "ballotCloseDate": "2026-09-24",
    "ballotResultDate": null,
    "entryMethodType": "ballot",
-   "entryStatus": "open",
+   "entryStatus": "partial",
    "prizeNote": "總排名第一名獎金 ¥15,000,000（其後名次由大會另定）；設總排名前 8 名及年齡組別前 3 名獎項；完賽者獲完賽獎品（2026 年為 Baccarat 玻璃杯，2027 年款式賽前公布）。",
    "certNote": null,
    "guideSteps": [
     "前往名古屋女子馬拉松官網，按「Entry」內的 Overseas Entry（海外居民／英文報名）。",
     "海外組別採先到先得，分兩階段：早鳥（8 月 11 日至 24 日）JPY 24,000；常規（8 月 25 日至 12 月 25 日）JPY 25,000；另加行政費。",
     "無須等候抽籤 — 付款完成即報名成功；但海外名額只有 3,500 個，額滿會提早截止。",
-    "報名期至 2026 年 12 月 25 日；報名前再到官網確認名額狀況。",
+    "海外組別報名期已於 2026 年 12 月 25 日結束；符合達標資格的跑手可經精英組別報名，截止 2027 年 2 月 1 日 23:59（日本時間）。",
     "此賽事只限女性跑手；男士可留意同日舉行的 Nagoya City Marathon（半馬等組別）官方公布。"
    ],
    "sourceUrl": "https://womens-marathon.nagoya/entry/",
-   "note": "日本春季大賽之中，呢場係 2026 年 12 月中仍然接受海外報名嘅一場。",
+   "note": "海外及一般組別報名已截止；符合達標資格的精英組別報名開放至 2027 年 2 月 1 日。",
    "lastYearNote": null,
    "verifiedAt": "2026-12-23",
    "photoCc": null,
@@ -12847,14 +12847,14 @@
    "entryType": "mixed",
    "qualifyNote": "一般組別資格：比賽日年滿 19 歲的女性跑手（海外組別以先到先得方式報名，毋須抽籤）；賽事限時 7 小時。精英組別須為2026年度日本陸連註冊選手，並於2025年3月1日或之後在認證賽事跑出指定成績，例如全馬3小時00分00秒以內或半馬1小時20分00秒以內。",
    "qualifyNoteEn": "General category: women runners aged 19 or over on race day (the overseas category is first come, first served, with no ballot); the race time limit is 7 hours. The elite category is for runners registered with the Japan Association of Athletics Federations for 2026 who have run a specified qualifying time at a certified race on or after 1 March 2025, e.g. a marathon in 3:00:00 or faster or a half marathon in 1:20:00 or faster.",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-26",
    "keyRace": true,
    "feeNoteEn": "Overseas early ¥24,000 (11–24 Aug) / Overseas regular ¥25,000 (25 Aug – 25 Dec) / Elite ¥19,000 (1 Dec 2026 – 1 Feb 2027) / General (ballot) ¥19,000 (ballot closed on 24 Sep); an administrative fee also applies — see the JTB entry page for the amount",
    "guideStepsEn": [
     "Go to the Nagoya Women's Marathon official site and choose Overseas Entry under \"Entry\" (for overseas residents / English entry).",
     "The overseas category is first come, first served in two phases: early entry (11–24 August) JPY 24,000; regular entry (25 August – 25 December) JPY 25,000; an administration fee also applies.",
     "No ballot to wait for — payment completes your entry; but there are only 3,500 overseas places and entry closes early once they fill.",
-    "The entry period ends on 25 December 2026; check the place availability on the official site again before entering.",
+    "The overseas entry period ended on 25 December 2026; runners who meet the qualifying standards can still enter through the elite category until 23:59 (Japan time) on 1 February 2027.",
     "This race is for women only; men can watch for the official announcements of the Nagoya City Marathon (half marathon and other categories) held the same day."
    ],
    "docsList": [
@@ -13137,7 +13137,26 @@
     "sourcesLineEn": "Source: official Nagoya Women's Marathon website — 2027 event outline and FAQ, checked 19 December 2026."
    },
    "coreTier": 1,
-   "noteEn": "Among Japan's big spring races, this was one still accepting overseas entries in mid-December 2026."
+   "noteEn": "Overseas and general entry have closed; elite entry for runners who meet the qualifying standards remains open until 1 February 2027.",
+   "entryRoutes": [
+    {
+     "type": "qualifying",
+     "nameZh": "精英組別",
+     "nameEn": "Elite entry",
+     "openDate": "2026-12-01",
+     "openTime": "12:00",
+     "openTz": "日本時間",
+     "openTzEn": "Japan time",
+     "openTimeHkt": "11:00",
+     "closeDate": "2027-02-01",
+     "closeTime": "23:59",
+     "closeTz": "日本時間",
+     "closeTzEn": "Japan time",
+     "closeTimeHkt": "22:59",
+     "noteZh": "精英組別須為 2026 年度日本陸連註冊選手，並於 2025 年 3 月 1 日或之後在認證賽事跑出指定成績（例如全馬 3:00:00 以內或半馬 1:20:00 以內）；報名期為 2026 年 12 月 1 日 12:00 至 2027 年 2 月 1 日 23:59（日本時間），費用 ¥19,000。",
+     "noteEn": "The elite category is for runners registered with the Japan Association of Athletics Federations for 2026 who have run a specified qualifying time at a certified race on or after 1 March 2025 (e.g. a marathon in 3:00:00 or faster, or a half marathon in 1:20:00 or faster); entry runs from 12:00 on 1 December 2026 to 23:59 on 1 February 2027 (Japan time), fee ¥19,000."
+    }
+   ]
   },
   {
    "sourceKey": "shizuoka-marathon-2027",
