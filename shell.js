@@ -1370,6 +1370,7 @@ function entryPhase(r) {
     if (ecSt && ecSt.date && (!lat || ecSt.date > lat)) lat = ecSt.date;
     if (bcSt && bcSt.date && (!lat || bcSt.date > lat)) lat = bcSt.date;
     if (Array.isArray(r.entryRoutes)) for (var ri = 0; ri < r.entryRoutes.length; ri++) { var cd0 = r.entryRoutes[ri].closeDate; if (cd0 && (!lat || cd0 > lat)) lat = cd0; }
+    if (Array.isArray(r.stages)) for (var si = 0; si < r.stages.length; si++) { var sc0 = r.stages[si]; if (sc0 && sc0.kind === 'route-close' && sc0.date && (!lat || sc0.date > lat)) lat = sc0.date; }
     if (lat && daysToDate(lat) !== null && daysToDate(lat) >= 0) effDl = lat;
   }
   var closeMs = closingInstantMs(r);
@@ -1379,9 +1380,9 @@ function entryPhase(r) {
   // so the ballot-close instant must not stamp the whole race closed.
   // The R70 latest-closing measure (effDl) decides instead.
   if (r.entryStatus === 'partial') {
-    if (!hasOpenRouteNow(r) && effDl && daysToDate(effDl) !== null && daysToDate(effDl) < 0) return 'closed';
+    if (!anyRouteOpenNow(r) && effDl && daysToDate(effDl) !== null && daysToDate(effDl) < 0) return 'closed';
   }
-  else if (closeMs !== null) { if (Date.now() > closeMs) return 'closed'; }
+  else if (closeMs !== null) { if (Date.now() > closeMs) return anyRouteOpenNow(r) ? 'partial' : 'closed'; }
   else if (effDl && daysToDate(effDl) !== null && daysToDate(effDl) < 0) return 'closed';
   // "Open" is a claim a runner acts on: it is only shown when the record
   // carries a verified entry window (a deadline or ballot dates) or a
@@ -1525,6 +1526,26 @@ function openAltQualifier(r) {
 function hasOpenRouteNow(r) {
   return Array.isArray(r.entryRoutes) && r.entryRoutes.some(function (rt) { return rt && routeStatusOf(rt) === 'open'; });
 }
+/* Bridge Turn 57 (R225): a route window stored only as paired
+   route-open / route-close stages (Nagoya's elite/qualifying entry,
+   open 2026-12-01 to 2027-02-01) is a live route too — the phase
+   engine used to read entryRoutes only, so once the headline
+   entry-close passed, the whole race flipped to closed and buried
+   the still-open qualifying route. */
+function stageRouteOpenNow(r) {
+  if (!Array.isArray(r.stages)) return false;
+  var opens = {}, closes = {};
+  r.stages.forEach(function (s) { if (!s || !s.routeType) return; if (s.kind === 'route-open') opens[s.routeType] = s; else if (s.kind === 'route-close') closes[s.routeType] = s; });
+  for (var tp in closes) {
+    var o = opens[tp], c = closes[tp]; if (!o || !c) continue;
+    var oms = stageInstantMs(o.date, o.time, o.tzLabelZh, o.tzLabelEn, o.timeHkt);
+    var cms = stageInstantMs(c.date, c.time, c.tzLabelZh, c.tzLabelEn, c.timeHkt);
+    if (oms !== null && cms !== null) { if (Date.now() >= oms && Date.now() <= cms) return true; continue; }
+    if (daysToDate(o.date) !== null && daysToDate(o.date) <= 0 && daysToDate(c.date) !== null && daysToDate(c.date) >= 0) return true;
+  }
+  return false;
+}
+function anyRouteOpenNow(r) { return hasOpenRouteNow(r) || stageRouteOpenNow(r); }
 function statusBadge(r) {
   if (raceFinished(r)) return '<span class="badge b-closed">' + (EN ? 'Finished' : '已完賽') + '</span>';
   var p = entryPhase(r);
@@ -1654,6 +1675,14 @@ function stageTimeTxt(r, kind, dateStr) {
   if (dateStr && s.date && String(s.date).slice(0, 10) !== String(dateStr).slice(0, 10)) return '';
   return timeSuffix(s.time, s.tzLabelZh, s.tzLabelEn, s.timeHkt, s.date);
 }
+/* Bridge Turn 57 (R225): the verified closing time of a route stored
+   as an entryRoutes item, for surfaces whose effective deadline is
+   that route's close (Nagoya elite, 2027-02-01 23:59 JST). */
+function routeCloseTimeTxt(r, date) {
+  if (!Array.isArray(r.entryRoutes)) return '';
+  for (var i = 0; i < r.entryRoutes.length; i++) { var rt = r.entryRoutes[i]; if (rt && rt.closeDate && String(rt.closeDate).slice(0, 10) === String(date).slice(0, 10)) { var t = timeSuffix(rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt, rt.closeDate); if (t) return t; } }
+  return '';
+}
 function dlTimeTxt(r) { var t = timeSuffix(r.deadlineTime, r.deadlineTz, r.deadlineTzEn, r.deadlineTimeHkt, r.entryDeadline); if (t) return t; t = stageTimeTxt(r, 'entry-close', r.entryDeadline); if (t) return t; /* Bridge Turn 18 (R123 residual): when the headline entry deadline IS the ballot close (Gold Coast: entryDeadline = ballotCloseDate, time stored only on the ballot fields), the verified ballot closing time rides along — cards previously showed the date with no time while the deadlines page showed it. */ if (r.ballotCloseDate && r.entryDeadline && String(r.ballotCloseDate).slice(0, 10) === String(r.entryDeadline).slice(0, 10)) { t = timeSuffix(r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt, r.ballotCloseDate); if (t) return t; return stageTimeTxt(r, 'ballot-close', r.entryDeadline); } return ''; }
 /* Wave 18: segmented openings. Some organisers open categories at
    DIFFERENT times on the same day (Amsterdam 2027: half marathon
@@ -1740,6 +1769,7 @@ function latestCloseDate(r) {
   if (ecSt && ecSt.date && (!lat || ecSt.date > lat)) lat = ecSt.date;
   if (bcSt && bcSt.date && (!lat || bcSt.date > lat)) lat = bcSt.date;
   if (Array.isArray(r.entryRoutes)) for (var i = 0; i < r.entryRoutes.length; i++) { var cd = r.entryRoutes[i].closeDate; if (cd && (!lat || cd > lat)) lat = cd; }
+  if (Array.isArray(r.stages)) for (var j = 0; j < r.stages.length; j++) { var rc = r.stages[j]; if (rc && rc.kind === 'route-close' && rc.date && (!lat || rc.date > lat)) lat = rc.date; }
   return lat;
 }
 function dlChip(r, sumMode, bare) {
@@ -1822,7 +1852,7 @@ function dlChip(r, sumMode, bare) {
       // so, matching the R211 treatment.
       var latT = (r.entryDeadline && latP === r.entryDeadline) ? dlT
         : (r.ballotCloseDate && latP === r.ballotCloseDate ? ballotCloseTimeTxt(r)
-        : (stageTimeTxt(r, 'entry-close', latP) || stageTimeTxt(r, 'ballot-close', latP) || ''));
+        : (stageTimeTxt(r, 'entry-close', latP) || stageTimeTxt(r, 'ballot-close', latP) || stageTimeTxt(r, 'route-close', latP) || routeCloseTimeTxt(r, latP) || ''));
       if (!latT) latT = EN ? ' (time: not yet announced)' : '（時刻：官方未公布）';
       // Cross-check 2026-12-25: when the latest close shown for a partial
       // ballot race IS the ballot close, name it — a bare 截止 beside a
@@ -1974,7 +2004,7 @@ function card(r) {
     if (entryPhase(r) === 'partial') {
       var latC = latestCloseDate(r);
       var dlc = latC ? daysTo(latC) : null;
-      if (latC && latC > r.entryDeadline && dlc !== null && dlc >= 0) { var latTX = (latC === r.entryDeadline) ? dlTimeTxt(r) : (stageTimeTxt(r, 'entry-close', latC) || stageTimeTxt(r, 'ballot-close', latC) || (r.ballotCloseDate && latC === r.ballotCloseDate ? ballotCloseTimeTxt(r) : '')); dlHtml = '<span class="urgent">' + fmtMDW(latC) + (EN ? ' (categories still open' : '（部分組別') + (dlc === 0 ? (EN ? ' · closes today)' : ' · 今日截止）') : (EN ? ' · ' + dlc + ' days left)' : ' · 還有 ' + dlc + ' 日）')) + '</span>' + (latTX || (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')); }
+      if (latC && latC > r.entryDeadline && dlc !== null && dlc >= 0) { var latTX = (latC === r.entryDeadline) ? dlTimeTxt(r) : (stageTimeTxt(r, 'entry-close', latC) || stageTimeTxt(r, 'ballot-close', latC) || stageTimeTxt(r, 'route-close', latC) || routeCloseTimeTxt(r, latC) || (r.ballotCloseDate && latC === r.ballotCloseDate ? ballotCloseTimeTxt(r) : '')); dlHtml = '<span class="urgent">' + fmtMDW(latC) + (EN ? ' (categories still open' : '（部分組別') + (dlc === 0 ? (EN ? ' · closes today)' : ' · 今日截止）') : (EN ? ' · ' + dlc + ' days left)' : ' · 還有 ' + dlc + ' 日）')) + '</span>' + (latTX || (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')); }
     }
     if (!dlHtml) {
     // Bridge Turn 55 (R222 residual): the dlChip fix covered the chip
@@ -3572,6 +3602,26 @@ function entryRoutesOf(r) {
     else if (openSegmentsOf(r) && mr.openDate) { var sgT = openSegmentsTxt(r); mr.windowText = fmtMDW(mr.openDate) + sgT + (/\\d{1,2}:\\d{2}/.test(sgT) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')); }
     if (partialNoteShown(r) && (r.partialNote || r.partialNoteEn)) { mr.noteZh = r.partialNote; mr.noteEn = r.partialNoteEn; }
     routes.push(mr);
+  }
+  // Bridge Turn 57 (R225): a route window stored only as paired
+  // route-open / route-close stages never surfaced as a route at
+  // all (Nagoya elite/qualifying). Derive it here, deduped by route
+  // type against stored entryRoutes and the routes derived above —
+  // races that already carry the route as an entryRoutes item
+  // (Dublin, NYC) are untouched.
+  if (Array.isArray(r.stages)) {
+    var stageTypes = {};
+    r.stages.forEach(function (s) { if (s && s.routeType && (s.kind === 'route-open' || s.kind === 'route-close')) { stageTypes[s.routeType] = stageTypes[s.routeType] || {}; stageTypes[s.routeType][s.kind] = s; } });
+    Object.keys(stageTypes).forEach(function (tp) {
+      var pair = stageTypes[tp];
+      if (!pair['route-open'] || !pair['route-close'] || hasType(tp)) return;
+      for (var di = 0; di < routes.length; di++) if (routes[di].type === tp) return;
+      var os = pair['route-open'], cs = pair['route-close'];
+      routes.push({ type: tp, derived: true,
+        labelZh: cs.labelZh || os.labelZh || null, labelEn: cs.labelEn || os.labelEn || null,
+        openDate: os.date, openTime: os.time, openTz: os.tzLabelZh, openTzEn: os.tzLabelEn, openTimeHkt: os.timeHkt,
+        closeDate: cs.date, closeTime: cs.time, closeTz: cs.tzLabelZh, closeTzEn: cs.tzLabelEn, closeTimeHkt: cs.timeHkt });
+    });
   }
   var pkg = r.travelPackage || null;
   if ((pkg || r.hasPkg) && !hasType('package')) {
