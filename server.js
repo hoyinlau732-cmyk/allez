@@ -469,6 +469,41 @@ function hasOpenRouteSrv(r) {
     return rt.status === 'open' || !!rt.openDate || !!rt.closeDate;
   });
 }
+/* Bridge Turn 57 (R225, mirror of shell.js stageRouteOpenNow): a
+   route window stored only as paired route-open / route-close
+   stages (Nagoya's elite/qualifying entry) is a live route too. */
+function stageRouteOpenNowSrv(r) {
+  if (!Array.isArray(r.stages)) return false;
+  const opens = {}, closes = {};
+  for (const s of r.stages) { if (!s || !s.routeType) continue; if (s.kind === 'route-open') opens[s.routeType] = s; else if (s.kind === 'route-close') closes[s.routeType] = s; }
+  const today = hkToday();
+  for (const tp of Object.keys(closes)) {
+    const o = opens[tp], c = closes[tp]; if (!o || !c) continue;
+    const oms = stageInstantMs(o.date, o.time, o.tzLabelZh, o.tzLabelEn, o.timeHkt);
+    const cms = stageInstantMs(c.date, c.time, c.tzLabelZh, c.tzLabelEn, c.timeHkt);
+    if (oms !== null && cms !== null) { if (Date.now() >= oms && Date.now() <= cms) return true; continue; }
+    if (o.date <= today && c.date >= today) return true;
+  }
+  return false;
+}
+function anyRouteOpenSrv(r) { return hasOpenRouteSrv(r) || stageRouteOpenNowSrv(r); }
+/* Bridge Turn 57 (R225): routes stored only as paired stage windows,
+   in entryRoutes shape, for the agentRace projection. */
+function derivedStageRoutesSrv(r) {
+  if (!Array.isArray(r.stages)) return [];
+  const have = new Set((Array.isArray(r.entryRoutes) ? r.entryRoutes : []).map(x => x && x.type).filter(Boolean));
+  const pairs = {};
+  for (const s of r.stages) { if (!s || !s.routeType || (s.kind !== 'route-open' && s.kind !== 'route-close')) continue; (pairs[s.routeType] = pairs[s.routeType] || {})[s.kind] = s; }
+  const out = [];
+  for (const tp of Object.keys(pairs)) {
+    const o = pairs[tp]['route-open'], c = pairs[tp]['route-close'];
+    if (!o || !c || have.has(tp)) continue;
+    out.push({ type: tp, nameZh: c.labelZh || o.labelZh || null, nameEn: c.labelEn || o.labelEn || null,
+      openDate: o.date, openTime: o.time || null, openTzEn: o.tzLabelEn || null, openTimeHkt: o.timeHkt || null,
+      closeDate: c.date, closeTime: c.time || null, closeTzEn: c.tzLabelEn || null, closeTimeHkt: c.timeHkt || null });
+  }
+  return out;
+}
 function entryPhaseSrv(r) {
   const w = entryWindowSrv(r);
   if (w) {
@@ -488,6 +523,7 @@ function entryPhaseSrv(r) {
     if (ecSt && ecSt.date && (!lat || ecSt.date > lat)) lat = ecSt.date;
     if (bcSt && bcSt.date && (!lat || bcSt.date > lat)) lat = bcSt.date;
     if (Array.isArray(r.entryRoutes)) for (const rt of r.entryRoutes) { if (rt.closeDate && (!lat || rt.closeDate > lat)) lat = rt.closeDate; }
+    if (Array.isArray(r.stages)) for (const sc of r.stages) { if (sc && sc.kind === 'route-close' && sc.date && (!lat || sc.date > lat)) lat = sc.date; }
     if (lat && lat >= hkToday()) effDl = lat;
   }
   // Wave 13: a stage carrying a verified time flips at that moment,
@@ -505,9 +541,9 @@ function entryPhaseSrv(r) {
   // when every verified closing on the record has passed and no
   // stored route is open now.
   if (r.entryStatus === 'partial') {
-    if (!hasOpenRouteSrv(r) && effDl && effDl < hkToday()) return 'closed';
+    if (!anyRouteOpenSrv(r) && effDl && effDl < hkToday()) return 'closed';
   }
-  else if (closeMs !== null) { if (Date.now() > closeMs) return 'closed'; }
+  else if (closeMs !== null) { if (Date.now() > closeMs) return anyRouteOpenSrv(r) ? 'partial' : 'closed'; }
   else if (effDl && effDl < hkToday()) return 'closed';
   const od = entryOpenDateSrv(r);
   if (od && od > hkToday()) {
@@ -2643,6 +2679,10 @@ function agentRace(r, phase) {
   if (r.feeNote) o.feeNote = r.feeNote;
   if (r.feeNoteEn) o.feeNoteEn = r.feeNoteEn;
   if (Array.isArray(r.entryRoutes) && r.entryRoutes.length) o.entryRoutes = r.entryRoutes;
+  // Bridge Turn 57 (R225): surface routes stored only as paired stage
+  // windows (e.g. Nagoya elite/qualifying) in the projection too.
+  const derivedRoutes = derivedStageRoutesSrv(r);
+  if (derivedRoutes.length) o.entryRoutes = (o.entryRoutes || []).concat(derivedRoutes);
   if (r.openRouteNote) o.openRouteNote = r.openRouteNote;
   if (r.openRouteNoteEn) o.openRouteNoteEn = r.openRouteNoteEn;
   if (r.fee && r.fee.status) {
