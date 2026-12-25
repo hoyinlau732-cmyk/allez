@@ -9784,7 +9784,15 @@
         "Applying for a faster start corral: declare a certified personal best at entry; it must equal or better the corral time and be from an officially certified marathon or half marathon within the last 2 years"
       ],
       "coreTier": 1,
-      "deadlineTimeHkt": "06:59（翌日）"
+      "deadlineTimeHkt": "06:59（翌日）",
+      "entryRoutes": [
+        {
+          "type": "waitlist",
+          "status": "open",
+          "noteZh": "名額售罄後開放，承接取消保障釋出的名額；候補費用 €97.10",
+          "noteEn": "Opens once the 20,000 bibs sell out, for places released through the cancellation guarantee; waiting-list price €97.10"
+        }
+      ]
     },
     {
       "sourceKey": "kumamoto-castle-marathon-2027",
@@ -41599,7 +41607,7 @@
       "eventsNoteEn": "Marathon and racing wheelchair marathon; a standalone fitness run (健康跑) is held the day before, on 4 December",
       "entryType": "ballot",
       "qualifyNote": "參賽者須於比賽日年滿 20 歲（2026 年賽事規程）。大眾名額以抽籤分配；2026 年另設成績直通名額，2027 年直通安排尚未公布。",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-25",
       "fee": {
         "status": "unannounced",
         "items": [],
@@ -41683,7 +41691,10 @@
           "startTimeNoteEn": null
         }
       ],
-      "coreTier": 1
+      "coreTier": 1,
+      "venueEn": "Start: Bund Bull Square; finish: Xujiahui Sports Park",
+      "organiserEn": "Shanghai Municipal Sports Bureau",
+      "qualifyNoteEn": "Entrants must be aged 20 or over on race day (per the 2026 race regulations). General places are allocated by ballot; a qualifying-entry route was also offered in 2026, and the 2027 arrangements have not yet been announced."
     },
     {
       "sourceKey": "shenzhen-marathon-2027",
