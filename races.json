@@ -425,7 +425,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "noteEn": "The 2027 race date and entry arrangements have not yet been announced."
     },
     {
       "sourceKey": "mt-fuji-international-marathon-2026",
@@ -669,7 +670,8 @@
             ]
           }
         ]
-      }
+      },
+      "noteEn": "The 2027 race date and entry arrangements have not yet been announced."
     },
     {
       "sourceKey": "taipei-marathon-2026",
@@ -958,7 +960,8 @@
         "sourcesLineEn": "Source: official Taipei Marathon website, 2026 race regulations; Chinese Taipei Road Running Association event page; Taipei Metro press release — checked 19 December 2026."
       },
       "coreTier": 1,
-      "deadlineTimeHkt": "17:00"
+      "deadlineTimeHkt": "17:00",
+      "noteEn": "The Taipei Marathon is held every December and is one of Taiwan's largest road races, with prize money among the highest in the region. The 2027 edition is still to be announced by the organiser."
     },
     {
       "sourceKey": "taipei-marathon-2027",
@@ -1588,7 +1591,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "noteEn": "A mass-participation brand run: timed 21K and 10K races, plus a 3 km family category with no results pressure."
     },
     {
       "sourceKey": "hkfa-premier-youth-league-2026-27",
@@ -1952,7 +1956,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "noteEn": "A charity run listed on the HKAAA calendar; the venue and entry deadline are as announced by UNICEF."
     },
     {
       "sourceKey": "hkgsa-open-water-series-3-2027",
@@ -2279,7 +2284,8 @@
       "deadlineTimeHkt": "00:59（翌日）",
       "eventsNoteEn": "100K LANGBIANG (101K), 50K ELEPHANT (54.3K), 20K PINHATT (22.2K), 10K TUYEN LAM (10.9K); the 100K, 50K and 20K have closed and the 10K remains open. The official UTMB World Series events list also shows a 5K XUANHUONG (10 January 2027, Lam Vien Square) marked as registrations open, but the event's own entry-information page lists only the 100K/50K/20K/10K, with no published 5K fee or exact 5K closing date — to be confirmed.",
       "partialNote": "100K、50K、20K 已截止（名額已滿）；10K 仍接受報名至 2026 年 12 月 25 日 23:59（越南時間 GMT+7；香港時間 12 月 26 日 00:59）或額滿即止。",
-      "partialNoteEn": "The 100K, 50K and 20K have closed (full); the 10K remains open until 23:59 on 25 December 2026 (Vietnam time, GMT+7; 00:59 Hong Kong time on 26 December) or until full."
+      "partialNoteEn": "The 100K, 50K and 20K have closed (full); the 10K remains open until 23:59 on 25 December 2026 (Vietnam time, GMT+7; 00:59 Hong Kong time on 26 December) or until full.",
+      "noteEn": "The official course pages show the 100K, 50K and 20K are full, while the 10K stays open for entry until 25 December. Official sources disagree on the 5K category — see the category notes."
     },
     {
       "sourceKey": "hkaaa-preseason-trial-2027",
@@ -2431,7 +2437,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "noteEn": "The regulations and entry form were published on the HKAAA website on 8 December 2026; the entry deadline is as stated in the regulations."
     },
     {
       "sourceKey": "kaohsiung-marathon-2027",
@@ -2742,7 +2749,8 @@
       "deadlineTimeHkt": "23:59",
       "qualifyNote": "全馬及半馬參賽者須年滿 18 歲，且於 2009 年或之前出生（依世界田聯規例）。一般參賽者報名時須填寫近兩年內一項參考賽事成績，大會用作編排起步分區。休閒組（5K）為非競賽組別，不設年齡或性別分組；7 歲以下兒童（2020 年或之後出生）只可參加休閒組，並須由家人或監護人陪同。",
       "qualifyNoteEn": "Marathon and half marathon entrants must be at least 18 years old and born in 2009 or earlier (under World Athletics regulations). General participants must enter a reference race result from within the past two years when registering; the organiser uses it to assign start zones. The Fun Run (5K) is non-competitive, with no age or gender divisions; children under 7 (born in 2020 or later) may take part only in the Fun Run and must be accompanied by a family member or guardian.",
-      "venueEn": "Marathon and half marathon (10 Jan): start on Shidai Boulevard, finish at Kaohsiung National Stadium; Fun Run (9 Jan): start and finish both at Kaohsiung National Stadium"
+      "venueEn": "Marathon and half marathon (10 Jan): start on Shidai Boulevard, finish at Kaohsiung National Stadium; Fun Run (9 Jan): start and finish both at Kaohsiung National Stadium",
+      "noteEn": "The leisure category is held the day before the main race (9 January) — an easy run for the whole family."
     },
     {
       "sourceKey": "disney-world-marathon-2027",
@@ -3494,7 +3502,8 @@
       ],
       "coreTier": 1,
       "qualifyNote": "參賽年齡（以比賽日計）：全馬 18 歲或以上；半馬 16 歲或以上；10K 12 歲或以上；5K 不設年齡限制。",
-      "qualifyNoteEn": "Minimum age on race day: marathon 18 or over; half marathon 16 or over; 10K 12 or over; 5K no age restriction."
+      "qualifyNoteEn": "Minimum age on race day: marathon 18 or over; half marathon 16 or over; 10K 12 or over; 5K no age restriction.",
+      "noteEn": "This is the classic Bangkok Marathon, a different event from the Amazing Thailand Marathon Bangkok."
     },
     {
       "sourceKey": "cebu-marathon-2027",
@@ -6030,7 +6039,8 @@
       ],
       "lastVerified": "2026-12-17",
       "tbcKind": "unannounced",
-      "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
+      "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)",
+      "noteEn": "The HKAAA calendar lists the organiser details as to be confirmed."
     },
     {
       "sourceKey": "buriram-marathon-2027",
@@ -6772,7 +6782,8 @@
           "currency": "HKD",
           "kind": "entry"
         }
-      }
+      },
+      "noteEn": "Organised by Friends of Caritas; co-organised by the Chong Gene Hang College Athletics Club. An HKAAA-sanctioned race."
     },
     {
       "sourceKey": "miami-marathon-2027",
@@ -7112,7 +7123,8 @@
         ],
         "sourcesLine": "資料來源：IRONMAN 官方網站 IRONMAN 70.3 Nelson Mandela Bay 賽程頁，2026 年 12 月 22 日核實。",
         "sourcesLineEn": "Source: official IRONMAN 70.3 Nelson Mandela Bay schedule page on ironman.com, checked 22 December 2026."
-      }
+      },
+      "noteEn": "New: the African Championship stop on 31 January 2027; entries are now open."
     },
     {
       "sourceKey": "lcsd-district-swimming-2027",
@@ -7792,7 +7804,8 @@
       ],
       "lastVerified": "2026-12-17",
       "tbcKind": "unannounced",
-      "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)"
+      "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)",
+      "noteEn": "A badge assessment day, not a competitive race."
     },
     {
       "sourceKey": "tarawera-ultra-2027",
@@ -8350,7 +8363,8 @@
           "startTimeNoteEn": null
         }
       ],
-      "entryMethodEn": "Entry by online form or email form (except relays). The original deadline of 19 December 2026 has passed; the organiser then announced that only a few places remain and entry will close soon. No new deadline has been announced; entry closes when full."
+      "entryMethodEn": "Entry by online form or email form (except relays). The original deadline of 19 December 2026 has passed; the organiser then announced that only a few places remain and entry will close soon. No new deadline has been announced; entry closes when full.",
+      "noteEn": "Open and U20/U18 results are recognised by the HKAAA for Hong Kong rankings; competition hours 08:30–20:00."
     },
     {
       "sourceKey": "im703-amdavad-2027",
@@ -8691,7 +8705,8 @@
           "startTimeNoteZh": "09:30（5K）・10:45（10K）",
           "startTimeNoteEn": "09:30 (5K) · 10:45 (10K)"
         }
-      ]
+      ],
+      "noteEn": "Update: a STREETATHON Sprint Series race on 14 February 2027; the official entry page confirms entries are open. The official page does not state the venue or the entry deadline, so both are left blank."
     },
     {
       "sourceKey": "austin-marathon-2027",
@@ -9184,7 +9199,8 @@
       "organiserKo": "홍콩 베테랑 육상회 (AVOHK)",
       "venueKo": "사이쿵 컨트리 파크",
       "eventsNoteKo": "풀코스 마라톤 (06:00 출발), 하프 마라톤 (07:00 출발); 2027년 코스가 개정됨",
-      "entryMethodKo": "주최 기관인 홍콩 베테랑 육상회 (AVOHK)가 공지하는 채널을 통해 접수 (자세한 내용은 HKAAA 일정표에 공지되지 않음)"
+      "entryMethodKo": "주최 기관인 홍콩 베테랑 육상회 (AVOHK)가 공지하는 채널을 통해 접수 (자세한 내용은 HKAAA 일정표에 공지되지 않음)",
+      "noteEn": "An AIMS-certified race."
     },
     {
       "sourceKey": "kyoto-marathon-2027",
@@ -9453,7 +9469,8 @@
       "deadlineTzEn": "Japan time",
       "deadlineTimeHkt": "16:00",
       "qualifyNote": "須於 2008 年 4 月 1 日之前出生，並能於 6 小時內完成全程馬拉松。",
-      "qualifyNoteEn": "Runners must have been born before 1 April 2008 and be able to complete the marathon within 6 hours."
+      "qualifyNoteEn": "Runners must have been born before 1 April 2008 and be able to complete the marathon within 6 hours.",
+      "noteEn": "Overseas entry for 2027 closed on 30 September 2026; the official site marks entry as ended."
     },
     {
       "sourceKey": "lcsd-kwun-tong-athletics-2027",
@@ -9582,7 +9599,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "noteEn": "District age-group meets are among the few official athletics competitions individuals can enter directly — a good first taste for newcomers. Entry dates are as announced on SmartPLAY and in the district regulations."
     },
     {
       "sourceKey": "seville-marathon-2027",
@@ -10714,7 +10732,8 @@
       "deadlineTime": "17:00",
       "deadlineTz": "日本時間",
       "deadlineTzEn": "Japan time",
-      "deadlineTimeHkt": "16:00"
+      "deadlineTimeHkt": "16:00",
+      "noteEn": "General entry for the 2027 edition closed on 28 August 2026; if you want to run the next edition, watch JTB Sports Station early."
     },
     {
       "sourceKey": "daegu-marathon-2027",
@@ -11190,7 +11209,8 @@
         "Children have a TriKids category with shorter distances, suitable for a family introduction."
       ],
       "lastVerified": "2026-12-17",
-      "tbcKind": "unannounced"
+      "tbcKind": "unannounced",
+      "noteEn": "The Triathlon Association also runs grassroots development programmes (fun days and beginner classes) — a good way to try the sport before racing."
     },
     {
       "sourceKey": "puerto-vallarta-utmb-2027",
@@ -11586,7 +11606,8 @@
           "currency": "HKD",
           "kind": "entry"
         }
-      }
+      },
+      "noteEn": "This event was formerly part of the Easy Sports Games; since 1 September 2026 it sits under the Sports Experience Programme, and the 2027 edition is formally the WA Kids' Athletics Competition, organised by the HKAAA, funded by the LCSD and co-organised by the Education Bureau. Entry is by school teams only."
     },
     {
       "sourceKey": "im-nz-2027",
@@ -11723,7 +11744,8 @@
           "currency": "NZD",
           "kind": "entry"
         }
-      }
+      },
+      "noteEn": "IRONMAN 70.3 New Zealand is held on the same day."
     },
     {
       "sourceKey": "hyrox-hanoi-2027",
@@ -12088,7 +12110,8 @@
         "Packet pick-up is in person only and requires presentation of photo ID; proxy pick-up is not accepted and there is no race-day pick-up (4–6 March 2027, Tokyo Big Sight)",
         "Semi-elite (RUN as ONE) overseas entrants must submit qualifying result proof at entry; domestic Japanese semi-elite entrants must additionally register their details in the JAAF entry system to confirm official result eligibility"
       ],
-      "coreTier": 1
+      "coreTier": 1,
+      "noteEn": "The general-entry ballot for 2027 closed in August 2026; the next edition's entry period is as announced officially."
     },
     {
       "sourceKey": "los-angeles-marathon-2027",
@@ -12138,7 +12161,8 @@
       "entryType": "fcfs",
       "lastVerified": "2026-12-25",
       "startTime": "07:00（全場；職業輪椅組 06:30、職業及精英女子組 06:40 先行）",
-      "startTimeEn": "07:00 (full field; pro wheelchair 06:30, pro/elite women 06:40)"
+      "startTimeEn": "07:00 (full field; pro wheelchair 06:30, pro/elite women 06:40)",
+      "noteEn": "General entry and the marathon charity / Team TMF places have all sold out; for the marathon only the Team TMF waiting list remains (Team TMF places for the charity half marathon and the LA 5K do not include the marathon)."
     },
     {
       "sourceKey": "taipei-expressway-marathon-2027",
@@ -12823,7 +12847,7 @@
       "entryType": "mixed",
       "qualifyNote": "一般組別資格：比賽日年滿 19 歲的女性跑手（海外組別以先到先得方式報名，毋須抽籤）；賽事限時 7 小時。精英組別須為2026年度日本陸連註冊選手，並於2025年3月1日或之後在認證賽事跑出指定成績，例如全馬3小時00分00秒以內或半馬1小時20分00秒以內。",
       "qualifyNoteEn": "General category: women runners aged 19 or over on race day (the overseas category is first come, first served, with no ballot); the race time limit is 7 hours. The elite category is for runners registered with the Japan Association of Athletics Federations for 2026 who have run a specified qualifying time at a certified race on or after 1 March 2025, e.g. a marathon in 3:00:00 or faster or a half marathon in 1:20:00 or faster.",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-25",
       "keyRace": true,
       "feeNoteEn": "Overseas early ¥24,000 (11–24 Aug) / Overseas regular ¥25,000 (25 Aug – 25 Dec) / Elite ¥19,000 (1 Dec 2026 – 1 Feb 2027) / General (ballot) ¥19,000 (ballot closed on 24 Sep); an administrative fee also applies — see the JTB entry page for the amount",
       "guideStepsEn": [
@@ -13112,7 +13136,8 @@
         "sourcesLine": "資料來源：名古屋女子馬拉松官方網站 2027 年大會概要及常見問題，2026 年 12 月 19 日核實。",
         "sourcesLineEn": "Source: official Nagoya Women's Marathon website — 2027 event outline and FAQ, checked 19 December 2026."
       },
-      "coreTier": 1
+      "coreTier": 1,
+      "noteEn": "Among Japan's big spring races, this was one still accepting overseas entries in mid-December 2026."
     },
     {
       "sourceKey": "shizuoka-marathon-2027",
@@ -13290,7 +13315,8 @@
       },
       "qualifyNote": "全馬限時 6 小時（以鳴槍總時間計算），沿途設 10 個關門點（暫定）；參賽者須於比賽日年滿 18 歲。",
       "qualifyNoteEn": "The marathon time limit is 6 hours on gross (gun) time, with 10 cut-off points along the course (tentative); entrants must be aged 18 or over on race day.",
-      "venueEn": "Start: in front of Shizuoka City Hall; finish: east exit of JR Shimizu Station"
+      "venueEn": "Start: in front of Shizuoka City Hall; finish: east exit of JR Shimizu Station",
+      "noteEn": "Marathon places filled on 2 October 2026, the day after entry opened; the Run Japan page marks entry for the 2027 edition as closed."
     },
     {
       "sourceKey": "barcelona-marathon-2027",
@@ -13465,7 +13491,8 @@
         "Changing your start corral: upload an official race result proof (proof of time) on the entry management page"
       ],
       "coreTier": 1,
-      "entryType": "fcfs"
+      "entryType": "fcfs",
+      "noteEn": "All 37,000 places sold out in early November 2026; the organiser runs an official place-transfer scheme until 16 February 2027 — see the official site for details."
     },
     {
       "sourceKey": "rome-marathon-2027",
@@ -13517,7 +13544,7 @@
       "deadlineTzEn": "Italy time",
       "entryType": "fcfs",
       "qualifyNote": "須於 2027 年年滿 20 歲；參加競賽組別須持 FIDAL 會籍、世界田聯屬會會籍（或簽署自我聲明），或持 RUNCARD／RUNCARD-EPS 連合資格的田徑醫療證書；海外居住的跑手可參加非競賽組別（只計時間，不設排名及獎項）。",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "preracePack": {
         "edition": "2027",
         "checkedAt": "2026-12-17",
@@ -14152,7 +14179,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "noteEn": "The first edition of this race."
     },
     {
       "sourceKey": "trihk-duathlon-2-2027",
@@ -14378,7 +14406,8 @@
       ],
       "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)",
       "lastVerified": "2026-12-17",
-      "tbcKind": "unannounced"
+      "tbcKind": "unannounced",
+      "noteEn": "The HKAAA calendar lists the organiser details as to be confirmed."
     },
     {
       "sourceKey": "im703-doha-2027",
@@ -14427,7 +14456,8 @@
       ],
       "entryType": "fcfs",
       "qualifyNote": "須於比賽日年滿 18 歲；賽事設 IRONMAN 70.3 世界錦標賽資格名額。",
-      "lastVerified": "2026-12-23"
+      "lastVerified": "2026-12-23",
+      "noteEn": "New first edition: Doha, 20 March 2027; the main race has sold out. The race weekend runs 18–20 March, with the main race on 20 March at Old Doha Port and IRONKIDS on 19 March."
     },
     {
       "sourceKey": "wan-jin-shi-marathon-2027",
@@ -14710,7 +14740,8 @@
       "startTimeEn": "06:00 (marathon) · 06:20 (10K Challenge), Taiwan time",
       "coreTier": 1,
       "qualifyNoteEn": "Entry ages: marathon 18 or over (born in 2009 or earlier); 10K Challenge Run 15 or over (born in 2012 or earlier). Guaranteed places are limited to runners who took part in the 2024, 2025 or 2026 Wan Jin Shi Marathon and met the standard — for 2024/2025 results, men within 4 hours and women within 4 hours 30 minutes; for 2026 results, men within 4 hours 05 minutes and women within 4 hours 35 minutes — who may be admitted directly without the ballot.",
-      "organiserEn": "New Taipei City Government"
+      "organiserEn": "New Taipei City Government",
+      "noteEn": "A World Athletics Gold Label race; the 2027 course is rerouted via Huanjin Road, avoiding the former 'McDonald's slope' section."
     },
     {
       "sourceKey": "seoul-marathon-2027",
@@ -14948,7 +14979,8 @@
       "coreTier": 1,
       "venueEn": "Marathon: Gwanghwamun Square; 10K: Jamsil Sports Complex area",
       "partialNote": "全馬已截止：海外跑手須於 2026 年 11 月 30 日 14:00（韓國時間）前提交合資格成績，未有提交成績的新報名會被取消，現時無法新增全馬報名。10K 海外報名仍開放：無須成績，主辦單位公布開放至 2026 年 12 月底，惟官方報名網站並無刊出確實截止日期及時間，先到先得，額滿即止。",
-      "partialNoteEn": "The marathon has closed to new overseas entrants: a qualifying record had to be submitted by 14:00 KST on 30 November 2026, and new marathon entries without one will be cancelled. Overseas 10K entry remains open: no qualifying record is required, the organisers have announced entry stays open until the end of December 2026, but no exact closing date or time is published on the official entry site; first come, first served until sold out."
+      "partialNoteEn": "The marathon has closed to new overseas entrants: a qualifying record had to be submitted by 14:00 KST on 30 November 2026, and new marathon entries without one will be cancelled. Overseas 10K entry remains open: no qualifying record is required, the organisers have announced entry stays open until the end of December 2026, but no exact closing date or time is published on the official entry site; first come, first served until sold out.",
+      "noteEn": "The 97th Dong-A Marathon; the official notice lists the race on 21 March 2027, with the assembly venue and time marked as tentative."
     },
     {
       "sourceKey": "nyc-half-2027",
@@ -15293,7 +15325,8 @@
         ],
         "sourcesLine": "資料來源：IRONMAN 官方網站 IRONMAN 70.3 Geelong 賽程頁，2026 年 12 月 17 日核實；最終安排以賽前約一個月公布的選手指南為準。",
         "sourcesLineEn": "Source: official IRONMAN 70.3 Geelong schedule page on ironman.com, checked 17 December 2026; final arrangements follow the athlete guide published about a month before race day."
-      }
+      },
+      "noteEn": "Geelong, 21 March 2027, part of the 2027 IRONMAN Pro Series; the official race listing showed Registration Sold Out (verified 19 December 2026)."
     },
     {
       "sourceKey": "im703-ha-long-bay-2027",
@@ -15468,7 +15501,8 @@
           "currency": "USD",
           "kind": "entry"
         }
-      }
+      },
+      "noteEn": "Update: a first edition, announced on 2 November 2026, to be held on 21 March 2027 in Ha Long Bay, northern Vietnam; entries are open."
     },
     {
       "sourceKey": "metasprint-triathlon-2027",
@@ -18039,7 +18073,8 @@
       "deadlineTz": "台北時間",
       "deadlineTzEn": "Taipei time",
       "deadlineTimeHkt": "23:59",
-      "entryType": "fcfs"
+      "entryType": "fcfs",
+      "noteEn": "The course is in the Beitou hills right beside Taipei city — easy transport, and a good first trail race in Taiwan."
     },
     {
       "sourceKey": "hiroshima-utmb-2027",
@@ -18283,7 +18318,8 @@
           "noteZh": "三個組別均已額滿，現可登記候補名單；有名額釋出時主辦方會按順序聯絡。候補截止日期官方未公布。",
           "noteEn": "All three categories are full; the waiting list is open and the organiser contacts runners in order as places are released. No waiting-list closing date has been announced."
         }
-      ]
+      ],
+      "noteEn": "A new UTMB World Series stop for 2027 — the first Hiroshima edition, starting and finishing around the Peace Line in central Hiroshima; all three categories are full."
     },
     {
       "sourceKey": "singapore-t100-2027",
@@ -18830,7 +18866,8 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "noteEn": "IRONKIDS takes place the day before (10 April)."
     },
     {
       "sourceKey": "hyrox-nagoya-2027",
@@ -19035,7 +19072,8 @@
           "noteZh": "中國內地跑手經國內平台預報名並付款參加抽籤，已於 2026 年 12 月 20 日截止；抽籤結果於 12 月 30 日 10:00（中國時間）公布，其後設補錄時段至 2027 年 3 月 15 日。非中國內地跑手請用國際跑手直接報名途徑。",
           "noteEn": "China-resident runners pre-registered and paid on the domestic platform for the ballot, which closed on 20 December 2026; results are announced on 30 December at 10:00 (China time), followed by a supplementary window until 15 March 2027. Runners outside China should use the direct international entry route."
         }
-      ]
+      ],
+      "noteEn": "The race venue is as shown on the official page."
     },
     {
       "sourceKey": "hkaaa-junior-age-group-3-2027",
@@ -19085,7 +19123,8 @@
       ],
       "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)",
       "lastVerified": "2026-12-17",
-      "tbcKind": "unannounced"
+      "tbcKind": "unannounced",
+      "noteEn": "The HKAAA calendar lists the organiser details as to be confirmed."
     },
     {
       "sourceKey": "vienna-marathon-2027",
@@ -19406,7 +19445,8 @@
           "startTimeNoteZh": "08:00",
           "startTimeNoteEn": "08:00"
         }
-      ]
+      ],
+      "noteEn": "Update: a STREETATHON Sprint Series race on 18 April 2027; the official entry page confirms entries are open. The official page does not state the venue or the entry deadline, so both are left blank."
     },
     {
       "sourceKey": "im703-valencia-2027",
@@ -19460,7 +19500,8 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "noteEn": "An IRONMAN Pro Series stop."
     },
     {
       "sourceKey": "nagano-marathon-2027",
@@ -19861,7 +19902,8 @@
       },
       "coreTier": 1,
       "feeNoteEn": "US$270 (charged only once an athlete is accepted)",
-      "qualifyNoteEn": "Entrants must be 18 or older on race day and run the qualifying standard for their age group at a certified marathon (net/chip time; age on race day; men / women and non-binary: 18–34 2:55:00 / 3:25:00, 35–39 3:00:00 / 3:30:00, 40–44 3:05:00 / 3:35:00, 45–49 3:15:00 / 3:45:00, 50–54 3:20:00 / 3:50:00, 55–59 3:30:00 / 4:00:00, 60–64 3:50:00 / 4:20:00, 65–69 4:05:00 / 4:35:00, 70–74 4:20:00 / 4:50:00, 75–79 4:35:00 / 5:05:00, 80 and over 4:50:00 / 5:20:00). For 2027 the acceptance cut-off was 5 minutes 17 seconds under the standard, so meeting the standard does not guarantee entry; qualifiers who miss the cut-off are automatically entered into the Boston Qualifier Selection, under which approximately 1,000 are randomly selected. Downhill index: a qualifying time from a course with a net downhill of 1,500–2,999 feet has 5 minutes added; 3,000–5,999 feet adds 10 minutes; courses with a net downhill of 6,000 feet or more are not accepted."
+      "qualifyNoteEn": "Entrants must be 18 or older on race day and run the qualifying standard for their age group at a certified marathon (net/chip time; age on race day; men / women and non-binary: 18–34 2:55:00 / 3:25:00, 35–39 3:00:00 / 3:30:00, 40–44 3:05:00 / 3:35:00, 45–49 3:15:00 / 3:45:00, 50–54 3:20:00 / 3:50:00, 55–59 3:30:00 / 4:00:00, 60–64 3:50:00 / 4:20:00, 65–69 4:05:00 / 4:35:00, 70–74 4:20:00 / 4:50:00, 75–79 4:35:00 / 5:05:00, 80 and over 4:50:00 / 5:20:00). For 2027 the acceptance cut-off was 5 minutes 17 seconds under the standard, so meeting the standard does not guarantee entry; qualifiers who miss the cut-off are automatically entered into the Boston Qualifier Selection, under which approximately 1,000 are randomly selected. Downhill index: a qualifying time from a course with a net downhill of 1,500–2,999 feet has 5 minutes added; 3,000–5,999 feet adds 10 minutes; courses with a net downhill of 6,000 feet or more are not accepted.",
+      "noteEn": "The 131st edition; the actual 2027 acceptance line was 5 minutes 17 seconds faster than the qualifying standard, with about 1,000 additional Boston Qualifier draw places."
     },
     {
       "sourceKey": "hyrox-ottawa-2027",
@@ -20364,7 +20406,8 @@
       ],
       "qualifyNoteEn": "Runners must be 18 or older on race day and, within the two years before general entry opens, have completed ITRA-certified races verifiable on ITRA: FUJI100mi — one race of 4 points or more, or two races of 3 points or more; KAI70k — one race of 2 points or more; ASUMI40k — one race of 1 point or more. General categories are balloted if oversubscribed; priority places and donation places (first come, first served) are also available. SAKUYA and Mini are first come, first served, with entry open to 28 February 2027. Mt.FUJI100 Mini (held on the final day, 25 April) is for children aged 3 to primary-school age: parent-and-child (pre-school child + parent) 1.36 km, lower primary (grades 1–3) 1.36 km, upper primary (grades 4–6) 2.04 km; 200 places across all categories, first come first served, entry from 2 November 2026 to 28 February 2027.",
       "venueEn": "Mt Fuji foothills: start at Fujiyama Kodomo-no-Kuni (Fuji City, Shizuoka); finish at Fuji Hokuroku Park (Fujiyoshida, Yamanashi)",
-      "entryMethodEn": "General categories enter via the Run Japan platform, with a ballot if oversubscribed (12:00 on 2 November 2026 to 23:59 on 15 November 2026, Japan time; results announced 1 December), and runners must meet the ITRA qualification requirements; priority places and donation places are also offered."
+      "entryMethodEn": "General categories enter via the Run Japan platform, with a ballot if oversubscribed (12:00 on 2 November 2026 to 23:59 on 15 November 2026, Japan time; results announced 1 December), and runners must meet the ITRA qualification requirements; priority places and donation places are also offered.",
+      "noteEn": "Formerly the UTMF (Ultra-Trail Mt. Fuji), Japan's most iconic 100-mile trail race."
     },
     {
       "sourceKey": "grand-raid-ventoux-2027",
@@ -20906,7 +20949,8 @@
           "currency": "USD",
           "kind": "entry"
         }
-      }
+      },
+      "noteEn": "The North American Championship."
     },
     {
       "sourceKey": "challenge-taiwan-2027",
@@ -24571,7 +24615,8 @@
       "organiserEn": "Hong Kong, China Association of Athletics Affiliates (HKAAA)",
       "entryMethodEn": "Entries are submitted through affiliated clubs or schools (an HKAAA registered athlete number is required); the 2027 Competition 4 regulations have not been published, so the above follows previous editions and the HKAAA announcement prevails",
       "lastVerified": "2026-12-18",
-      "tbcKind": "unannounced"
+      "tbcKind": "unannounced",
+      "noteEn": "The HKAAA 2027 calendar provisionally lists 15–16 May; organiser details are to be confirmed, and the regulations and entry have not yet been published."
     },
     {
       "sourceKey": "im-lanzarote-2027",
@@ -24798,7 +24843,8 @@
           "currency": "USD",
           "kind": "entry"
         }
-      }
+      },
+      "noteEn": "This is the regular stop — not to be confused with the 70.3 World Championship in the same city in August."
     },
     {
       "sourceKey": "hyrox-bengaluru-2027",
@@ -25033,7 +25079,8 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "noteEn": "From 2027, a member of the Abbott World Marathon Majors."
     },
     {
       "sourceKey": "im703-aix-2027",
@@ -25088,7 +25135,8 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "noteEn": "Every athlete racing in France must hold an FFTri licence (an annual licence or a Licence Experience); the organiser states there are no exceptions. Holders of a designated national annual licence can claim a Licence Experience free of charge."
     },
     {
       "sourceKey": "im703-kraichgau-2027",
@@ -26353,7 +26401,8 @@
       "deadlineTime": "23:59",
       "deadlineTz": "太平洋時間",
       "deadlineTzEn": "Pacific Time",
-      "deadlineTimeHkt": "14:59"
+      "deadlineTimeHkt": "14:59",
+      "noteEn": "New to the UTMB World Series in 2027 — the series' first stop in the southern United States; the course is named River to Clouds, and entries are now open."
     },
     {
       "sourceKey": "mozart-100-2027",
@@ -26603,7 +26652,8 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "noteEn": "The European Championship."
     },
     {
       "sourceKey": "im703-bolton-2027",
@@ -27404,7 +27454,8 @@
           "currency": "AUD",
           "kind": "entry"
         }
-      }
+      },
+      "noteEn": "IRONMAN 70.3 Cairns is held on the same day."
     },
     {
       "sourceKey": "im703-davao-2027",
@@ -27685,7 +27736,8 @@
       ],
       "coreTier": 1,
       "qualifyNote": "參賽者須於比賽日年滿 18 歲。",
-      "qualifyNoteEn": "Athletes must be 18 years of age on race day."
+      "qualifyNoteEn": "Athletes must be 18 years of age on race day.",
+      "noteEn": "The official page shows both 'entry open' and 'sold out' wording; the entry page governs."
     },
     {
       "sourceKey": "im703-eagleman-2027",
@@ -29351,7 +29403,8 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "noteEn": "The European Championship."
     },
     {
       "sourceKey": "stubai-2027",
@@ -29839,7 +29892,8 @@
           "timeHkt": null,
           "endDate": null
         }
-      ]
+      ],
+      "noteEn": "For 2027 the marathon and half marathon switch to a ballot for the first time, replacing first-come-first-served; ballot applications are under way."
     },
     {
       "sourceKey": "granfondo-kazakhstan-2027",
@@ -30679,7 +30733,8 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "noteEn": "The European Championship / an IRONMAN Pro Series stop."
     },
     {
       "sourceKey": "im703-swansea-2027",
@@ -33049,7 +33104,8 @@
           "currency": "EUR",
           "kind": "entry"
         }
-      }
+      },
+      "noteEn": "The French stop requires an FFTri licence or a day pass — see the race page."
     },
     {
       "sourceKey": "im703-world-championship-2027",
@@ -33329,7 +33385,8 @@
       "deadlineTime": "10:00",
       "deadlineTz": "澳洲東部夏令時間",
       "deadlineTzEn": "Australian Eastern Daylight Time",
-      "deadlineTimeHkt": "07:00"
+      "deadlineTimeHkt": "07:00",
+      "noteEn": "The official 2027 ballot page is marked now closed; successful applicants were notified on 3 November 2026."
     },
     {
       "sourceKey": "im703-duisburg-2027",
@@ -33463,7 +33520,8 @@
           "startTimeNoteZh": null,
           "startTimeNoteEn": null
         }
-      ]
+      ],
+      "noteEn": "The 15th edition."
     },
     {
       "sourceKey": "malaysia-ultra-trail-2027",
@@ -33916,7 +33974,8 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "noteEn": "The full-distance IRONMAN Wisconsin is held in the same city the next day (12 September)."
     },
     {
       "sourceKey": "great-north-run-2027",
@@ -34115,7 +34174,8 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "noteEn": "IRONMAN 70.3 Nice is held on the same day."
     },
     {
       "sourceKey": "im-south-hokkaido-2027",
@@ -35587,7 +35647,8 @@
           }
         ]
       },
-      "coreTier": 1
+      "coreTier": 1,
+      "noteEn": "The race title sponsor changes from BMW to Generali."
     },
     {
       "sourceKey": "warsaw-marathon-2027",
@@ -36932,7 +36993,8 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "noteEn": "Held together with IRONMAN Australia."
     },
     {
       "sourceKey": "im703-cascais-2027",
@@ -38078,7 +38140,8 @@
         "items": [],
         "surcharges": [],
         "referenceItems": []
-      }
+      },
+      "noteEn": "The Greek stop requires buying a day pass — see the race page."
     },
     {
       "sourceKey": "auckland-marathon-2027",
@@ -38383,7 +38446,8 @@
           "startTimeNoteEn": null
         }
       ],
-      "coreTier": 1
+      "coreTier": 1,
+      "noteEn": "Overseas runners can enter via the ballot or an approved international tour operator."
     },
     {
       "sourceKey": "im703-melbourne-2027",
@@ -41292,7 +41356,8 @@
       "entryMethodEn": "Enter online on the official website and pay by credit or debit card; first come, first served until full (2026 arrangements).",
       "eventsNoteEn": "Marathon, half marathon, 10K and more",
       "fee": null,
-      "coreTier": 1
+      "coreTier": 1,
+      "noteEn": "Formerly the Standard Chartered Singapore Marathon; the organiser has announced the 2027 race for the first weekend of December, with entry opening in 2027 and interest registration now available on the official site. The exact race date has not yet been announced."
     },
     {
       "sourceKey": "melbourne-marathon-2027",
