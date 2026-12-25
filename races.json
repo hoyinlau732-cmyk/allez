@@ -40103,7 +40103,7 @@
       "venue": "起點：鳥取砂丘綠洲廣場一帶；終點：山田運動公園陸上競技場（Yamata Sports Park）",
       "organiser": "鳥取馬拉松實行委員會",
       "eventsNote": "全程馬拉松",
-      "entryMethod": null,
+      "entryMethod": "先到先得，名額 4,200 人。日本國內跑手經 RUNNET 報名（2026 年 10 月 14 日至 12 月 11 日），國內名額已於 12 月 9 日額滿，大會提早結束國內受付；海外跑手經 RUN JAPAN／JTB Sports Station 報名（至 12 月 11 日 23:59，日本時間）。本屆報名已全部截止。",
       "feeNote": "國內報名 ¥13,000（包保險，另加手續費）；海外報名 ¥20,000",
       "entryDeadline": "2026-12-11",
       "entryOpenDate": "2026-10-14",
@@ -40184,7 +40184,8 @@
           "currency": "JPY",
           "kind": "entry"
         }
-      }
+      },
+      "entryMethodEn": "First come, first served (capacity 4,200). Runners in Japan entered via RUNNET (14 October – 11 December 2026); domestic entry closed early on 9 December once the field filled. Overseas runners entered via RUN JAPAN / JTB Sports Station until 11 December 2026, 23:59 Japan time. Entry for this edition is now closed."
     },
     {
       "sourceKey": "gaomei-wetland-marathon-2027",
