@@ -1508,6 +1508,17 @@ function openRouteHtml(r) {
 function hasOpenAltRoute(r) {
   return Array.isArray(r.entryRoutes) && r.entryRoutes.some(function (rt) { return rt && rt.status === 'open'; });
 }
+/* Bridge Turn 54 (R222): when the open alternative route is the
+   waiting list itself, name it — a generic 其他途徑仍開放 beside
+   已截止 left runners unable to tell the waitlist was still open
+   (Seville / Rome: general entry sold out, waitlist open). */
+function hasOpenWaitlist(r) {
+  return Array.isArray(r.entryRoutes) && r.entryRoutes.some(function (rt) { return rt && rt.type === 'waitlist' && rt.status === 'open'; });
+}
+function openAltQualifier(r) {
+  if (hasOpenWaitlist(r)) return EN ? 'Waitlist open' : '候補名單開放';
+  return EN ? 'Other routes open' : '其他途徑仍開放';
+}
 /* Bridge Turn 13 (R118): a route counts as open NOW only when its
    own stored window says so today (routeStatusOf is time-aware) —
    a future or closed route must not flip the headline phase. */
@@ -1517,7 +1528,7 @@ function hasOpenRouteNow(r) {
 function statusBadge(r) {
   if (raceFinished(r)) return '<span class="badge b-closed">' + (EN ? 'Finished' : '已完賽') + '</span>';
   var p = entryPhase(r);
-  if (p === 'closed') return '<span class="badge b-closed">已截止</span>' + (hasOpenAltRoute(r) ? '<span class="badge b-tbc">' + (EN ? 'Other routes open' : '其他途徑仍開放') + '</span>' : '');
+  if (p === 'closed') return '<span class="badge b-closed">已截止</span>' + (hasOpenAltRoute(r) ? '<span class="badge b-tbc">' + openAltQualifier(r) + '</span>' : '');
   if (p === 'ballot-open') return '<span class="badge b-open">抽籤中</span>';
   if (p === 'open') return '<span class="badge b-open">接受報名</span>';
   if (p === 'partial') return '<span class="badge b-tbc">部分組別接受報名</span>';
@@ -1532,7 +1543,7 @@ function statusBadge(r) {
 function phaseLabelTxt(r) {
   if (raceFinished(r)) return EN ? 'Finished' : '已完賽';
   var p = entryPhase(r);
-  if (p === 'closed') return (EN ? 'Entry closed' : '報名已截止') + (hasOpenAltRoute(r) ? (EN ? ' (other routes open)' : '（其他途徑仍開放）') : '');
+  if (p === 'closed') return (EN ? 'Entry closed' : '報名已截止') + (hasOpenAltRoute(r) ? (EN ? ' (' + openAltQualifier(r).toLowerCase() + ')' : '（' + openAltQualifier(r) + '）') : '');
   if (p === 'ballot-open') return EN ? 'Ballot open' : '抽籤進行中';
   if (p === 'open') return EN ? 'Entries open' : '接受報名中';
   if (p === 'partial') return EN ? 'Some categories open' : '部分組別接受報名';
@@ -1826,6 +1837,12 @@ function dlChip(r, sumMode, bare) {
   // still open are first come, first served with no fixed date, so the
   // chip says exactly that instead of falling through to 已截止.
   if (p === 'partial' && d !== null && d < 0) return '<span class="dlchip dl-tbc">' + (bare ? (EN ? 'Until full' : '額滿即止') : (EN ? 'Some categories open · until full' : '部分組別接受報名 · 額滿即止')) + '</span>';
+  // Bridge Turn 54 (R222): a race closed EARLY (sold out) whose stored
+  // closing date is still in the future must not pair 已截止 with that
+  // future date — it read as if the date were the (passed) deadline
+  // while the same page said the waitlist was open (Seville / Rome).
+  // The chip states the closure and the still-open route, no date.
+  if (p === 'closed' && d !== null && d > 0) return '<span class="dlchip dl-grey">已截止' + (hasOpenAltRoute(r) ? (EN ? ' · ' + openAltQualifier(r).toLowerCase() : ' · ' + openAltQualifier(r)) : '') + '</span>';
   if (p === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + fmtMDW(dlDate) + dlT + '</span>';
   if (d === 0) return '<span class="dlchip dl-warn">今日' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';
   if (d !== null && d <= 7) return '<span class="dlchip dl-warn">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + fmtMDW(dlDate) + dlT + '</span>';
@@ -4365,7 +4382,7 @@ function cmpSectionHtml(listKeys) {
   function reqCell(r) {
     if (QUAL_STD[r.sourceKey]) return esc((EN ? QUAL_STD[r.sourceKey].en : QUAL_STD[r.sourceKey].zh) + (EN ? ' qualifying standard applies' : '設達標門檻'));
     if (ELIG_FLAT[r.sourceKey]) return esc(EN ? ELIG_FLAT[r.sourceKey].en : ELIG_FLAT[r.sourceKey].zh);
-    if (r.qualifyNote) return esc((KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : r.qualifyNote));
+    if (r.qualifyNote) return esc((KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : ((EN && r.qualifyNoteEn) ? r.qualifyNoteEn : r.qualifyNote)));
     var docs = EN ? (r.docsListEn || r.docsList) : r.docsList;
     if (docs && docs.length) return EN ? 'Documents required — see the race page' : '需備文件（見賽事頁）';
     return EN ? 'No verified requirement on record' : '未有已核實資格要求記錄';
