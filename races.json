@@ -22789,7 +22789,7 @@
    "entryMethodEn": "First come, first served via the official race page on ironman.com; entrants must hold AusTriathlon membership or buy a one-day licence; overseas athletes may enter. General registration is sold out; only IRONMAN Experiences (NIRVANA) special entries remain.",
    "startTime": "07:00",
    "startTimeEn": "07:00",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -23261,7 +23261,7 @@
    "entryMethodEn": "First come, first served via the official entry system linked from helsinkicityrun.fi; the €82 price runs only until 12 January 2027 (a price step, not the entry deadline)",
    "startTime": "09:30",
    "startTimeEn": "09:30",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -23393,7 +23393,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; general registration is sold out, with only special entries such as the IRONMAN Xclusive Challenge remaining",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -23449,7 +23449,7 @@
    "entryType": "fcfs",
    "openTime": "12:00",
    "entryMethodEn": "First come, first served via ironman.com; entries opened at noon EST on 25 June 2026 and general registration is sold out, with only special entries remaining; entrants without USAT membership valid through race day must purchase it",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "published",
     "items": [
@@ -24666,7 +24666,7 @@
    "entryType": "fcfs",
    "openTime": "14:00",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; entries opened on 18 June 2026 at 14:00 (CET, as published by IRONMAN) and general registration is sold out",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "published",
     "items": [
@@ -24765,7 +24765,7 @@
    "startDate": "2027-05-16",
    "endDate": null,
    "dateLabel": null,
-   "venue": null,
+   "venue": "Chattanooga, TN, United States",
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
    "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報；一般報名已售罄，官方特別名額仍可申請",
@@ -24802,7 +24802,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; general registration is sold out, with official special entries still available",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "published",
     "items": [
@@ -25129,7 +25129,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; general registration is sold out",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -25151,7 +25151,7 @@
    "venue": null,
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
-   "entryMethod": "一般報名已售罄；ironman.com 顯示尚有特別名額 (Special entries)",
+   "entryMethod": "一般報名已售罄",
    "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
    "entryDeadline": null,
    "entryOpenDate": null,
@@ -25184,7 +25184,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -25202,7 +25202,7 @@
    "startDate": "2027-05-23",
    "endDate": null,
    "dateLabel": null,
-   "venue": null,
+   "venue": "St. Pölten",
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
    "entryMethod": "ironman.com 顯示報名已售罄 (Registration Sold Out)",
@@ -25238,7 +25238,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -25292,7 +25292,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "published",
     "items": [
@@ -26529,7 +26529,38 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-23"
+   "lastVerified": "2026-12-25",
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "個人組",
+      "amount": 624.65,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Individual entry"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "接力隊長",
+      "amount": 624.65,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Team Captain"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 624.65,
+     "currency": "USD",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "zegama-aizkorri-2027",
@@ -26631,7 +26662,7 @@
     "賽前按 Athlete Guide 安排親身 check-in、放車（bike check-in）及領取選手包，不設郵寄。"
    ],
    "sourceUrl": "https://www.ironman.com/races/im-hamburg",
-   "note": "歐洲錦標賽。",
+   "note": null,
    "lastYearNote": null,
    "verifiedAt": "2026-12-21",
    "photoCc": null,
@@ -26646,14 +26677,14 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "unannounced",
     "items": [],
     "surcharges": [],
     "referenceItems": []
    },
-   "noteEn": "The European Championship."
+   "noteEn": null
   },
   {
    "sourceKey": "im703-bolton-2027",
@@ -26701,7 +26732,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -26976,7 +27007,7 @@
     "sourcesLine": "資料來源：Trail of the Kings – Lake Toba by UTMB 官方網站報名資訊及賽程頁，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official Trail of the Kings – Lake Toba by UTMB entry information and event schedule pages, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -27505,7 +27536,7 @@
    "entryType": "fcfs",
    "startTime": "05:30（分齡組及接力滾動起步，菲律賓時間 GMT+8）",
    "startTimeEn": "05:30 (age-group and relay rolling start, Philippines time GMT+8)",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -27785,7 +27816,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "published",
     "items": [
@@ -28400,7 +28431,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -29397,7 +29428,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -32087,7 +32118,7 @@
    ],
    "entryMethodEn": "First come, first served via MyUTMB; UTMB Index holders had priority entry from 22 September 2026 14:00 CEST, general entry from 24 September 2026 14:00; closes 21 July 2027 00:00 CEST or when full, no waiting list; the 100 Miles requires a UTMB Index in the 100K/100M category and the Endurance Trail one in the 50K/100K/100M category",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "published",
     "items": [
@@ -39311,7 +39342,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -41475,7 +41506,7 @@
    "certUrl": null,
    "entryType": "fcfs",
    "qualifyNote": "不設達標成績要求，任何國籍均可報名；費用按居住地類別分級，香港跑手屬國際跑手類別。",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "tbcKind": null,
    "keyRace": true,
    "entryMethodEn": "Enter online on the official website by residency category (Hawaii / US mainland and Canada / international), first come, first served, no ballot or qualifying time; online entry for the 2027 race opened on 14 Dec 2026.",
@@ -41878,7 +41909,7 @@
    "entryMethodEn": "First come, first served, entered via MyUTMB / the UTMB official platform. The 2027 dates and entry arrangements have not been announced yet; the 2026 edition was held from 27 November to 6 December and entered via the UTMB platform until full.",
    "eventsNoteEn": "The Asia Major of the UTMB World Series. The 2026 edition offered: CHIANG DAO 160 (167K), ELEPHANT 100 (94K), PAGODA 50 (57K), HMONG 50 (60K), SUTHEP 20 (28K), INTHANON 20 (20K) and CHEDI 20 (17K)",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-25",
    "tbcKind": "unannounced",
    "fee": {
     "status": "unannounced",
