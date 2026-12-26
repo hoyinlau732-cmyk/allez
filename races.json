@@ -5182,7 +5182,7 @@
     "Collect your bib at the official expo before race day; bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -6432,7 +6432,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -6950,7 +6950,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "mixed",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -7136,7 +7136,7 @@
     "Check the Athlete Guide before the race"
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "tbcKind": "unannounced",
    "nameJa": "IRONMAN 70.3 ネルソン・マンデラ・ベイ アフリカ選手権",
    "organiserJa": "IRONMANグループ／ISUZU",
@@ -7476,7 +7476,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "tbcKind": "unannounced",
    "startTime": null,
    "startTimeEn": null,
@@ -7617,7 +7617,7 @@
    "entryType": "mixed",
    "tbcKind": null,
    "qualifyNote": "組別 1 至 3 須日本田聯註冊，並於認證賽道跑出達標成績（組別 1：2 小時 30 分內；組別 2：2 小時 55 分內；組別 3：2 小時 59 分 59 秒內）；組別 4 須全馬 3 小時 30 分內，超額時抽籤。香港跑手（非日本田聯註冊）只可報組別 4。",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "deadlineLabelZh": "組別 2–4 登記截止（香港跑手適用組別 4；組別 1 至 12 月 7 日）",
    "deadlineLabelEn": "Categories 2–4 entry deadline (Category 4 is the route for Hong Kong runners; Category 1 runs to 7 Dec)",
    "fee": {
@@ -7698,8 +7698,8 @@
      "tzLabelEn": "Japan time",
      "timeHkt": null,
      "ianaZone": "Asia/Tokyo",
-     "labelZh": "二次募集（組別 2–4）—官方 11 月 4 日公布結束",
-     "labelEn": "Second recruitment (Categories 2-4) — announced closed on 4 Nov"
+     "labelZh": "二次募集（組別 2–4）：2026 年 11 月 4 日至 11 月 10 日（先到先得，約 50 個名額）",
+     "labelEn": "Second recruitment (Categories 2–4): 4–10 November 2026 (first come, first served, around 50 places)"
     },
     {
      "kind": "race",
@@ -7973,7 +7973,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "TMiler 組別設資格要求，資格核查於 2027 年 1 月 3 日截止，詳情以官方 TMiler 賽事頁公布為準；其餘組別不設資格要求。UTMB Index 持有人可於 2026 年 4 月 14 日起優先報名，一般報名 4 月 16 日開始。最低年齡（以比賽日計）：TMiler、T102、T50 為 18 歲；T21 為 16 歲；T14 為 14 歲。官方未有公布一般報名截止日期，名額售罄即止。",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -8878,7 +8878,7 @@
    "entryType": "fcfs",
    "qualifyNote": "精英組（Elite Field）設成績門檻，須於 2027 年 2 月 14 日前三年內取得：男子全馬 2:29／半馬 1:09、女子全馬 2:55／半馬 1:18；申請至 2026 年 12 月 31 日。一般組別不設成績要求。",
    "qualifyNoteEn": "The Elite Field has qualifying standards: a result achieved within three years before 14 February 2027 — men: marathon 2:29 / half marathon 1:09; women: marathon 2:55 / half marathon 1:18. Applications close on 31 December 2026. The general categories have no qualifying standard.",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -9162,7 +9162,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "startTime": "07:05（Challenge Wānaka 100）・08:00（Aquabike）",
    "startTimeEn": "07:05 (Challenge Wānaka 100) · 08:00 (Aquabike)",
    "nameJa": "チャレンジ・ワナカ",
@@ -9361,7 +9361,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "mixed",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "keyRace": true,
    "feeNoteEn": "Japan domestic: Kyoto City ¥18,500 / other domestic ¥19,500; overseas ¥35,000",
    "guideStepsEn": [
@@ -9979,7 +9979,7 @@
    ],
    "entryType": "mixed",
    "tbcKind": null,
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "entryRoutes": [
     {
      "type": "fcfs",
@@ -10163,7 +10163,7 @@
    ],
    "entryType": "mixed",
    "tbcKind": null,
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "entryRoutes": [
     {
      "type": "fcfs",
@@ -10672,7 +10672,7 @@
    "tbcKind": null,
    "entryType": "mixed",
    "qualifyNote": "一般組別資格：比賽日年滿 19 歲（2008 年 4 月 1 日或之前出生），並須有能力於賽事限時內完成。「市民運動員」組別僅限日本國內居住跑手，須達主辦單位按年齡組別訂定之成績標準，例如18至39歲男子3小時內、女子3小時45分內，成績須為2024年8月1日或之後於認證賽道跑出，並經資格審查。",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "keyRace": true,
    "feeNoteEn": "Japan domestic ¥16,000 / Overseas US$145 (plus an administration fee — 11% for overseas entries — and at least two charity donations per runner: US$5 per unit overseas, ¥500 per unit domestic)",
    "guideStepsEn": [
@@ -11122,7 +11122,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -11777,7 +11777,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -12023,7 +12023,7 @@
    "tbcKind": null,
    "entryType": "ballot",
    "qualifyNote": "一般組別資格：比賽日年滿 19 歲（2008 年 3 月 7 日或之前出生），並須有能力於 6 小時 30 分鐘內完成全馬（賽道於 16:10 關門）。半菁英組（RUN as ONE）海外組須於2024年7月至2026年6月期間，在世界田聯標籤賽事以槍聲時間跑出男子2:22:00以內或女子2:50:00以內，名額男女各25個，按成績最快者優先取錄。",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "keyRace": true,
    "feeNoteEn": "Japan domestic ¥19,800 / International runners US$230 (handling fee and tax included)",
    "guideStepsEn": [
@@ -12333,7 +12333,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "全馬組（名額 500）須於 2010 年或之前出生，並於 2025–2027 年完成全程馬拉松，成績男子 4:00 以內／女子 4:10 以內；報名時上載成績證明並先繳費，大會審核通過方為報名成功，審核不通過將取消資格並退回八成費用（扣 NT$30 匯費）。半馬組（名額 5,500）只須於 2010 年或之前出生，不設成績要求。",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -12692,7 +12692,7 @@
    "sourceUrl": "https://aims-worldrunning.org/articles/3025-registration-ballot-for-edp-lisbon-half-marathon-open.html",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-17",
+   "verifiedAt": "2026-12-26",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -12705,7 +12705,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "ballot",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-26",
    "entryRoutes": [
     {
      "type": "charity",
@@ -13335,7 +13335,7 @@
    "eventsNoteEn": "Marathon 42.195 km (13,000 runners); aged 18+",
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "fee": {
     "status": "published",
     "items": [
