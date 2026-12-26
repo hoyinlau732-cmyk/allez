@@ -308,7 +308,7 @@ const HUB_CD = `  <section class="sec" id="sec-hub-cd">
 `;
 const HUB_KEY = `  <section class="sec" id="sec-hub-key">
     <div class="sec-head"><h2>重點海外賽事</h2><span class="line"></span><a class="btn btn-line" href="/races?mode=all" style="text-decoration:none">全部 →</a></div>
-    <p class="sec-sub">香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；已核實的賽事會在卡上標示核實日期。</p>
+    <p class="sec-sub">香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；已核實的賽事會在卡上標示核實日期。已截止的重點賽事收在下方，附下屆抽籤時間與開報提醒登記。</p>
     <div class="cd-list" id="hub-key-list"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>
 `;
@@ -414,7 +414,7 @@ const PAGES_EN_SUBS = [
   ["熱門海外賽事的抽籤、開報與截止日期。", "Ballots, opening dates and deadlines for top overseas races."],
   ["海外賽事 →", "Overseas races →"],
   ["<h2>重點海外賽事</h2>", "<h2>Key overseas races</h2>"],
-  ["香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；已核實的賽事會在卡上標示核實日期。", "The overseas marathons Hong Kong runners enter most — ballot, opening and deadline dates at a glance; verified races show their last-verified date on the card."],
+  ["香港跑手最常參加的海外馬拉松 — 抽籤、開報與截止日期一覽；已核實的賽事會在卡上標示核實日期。已截止的重點賽事收在下方，附下屆抽籤時間與開報提醒登記。", "The overseas marathons Hong Kong runners enter most — ballot, opening and deadline dates at a glance; verified races show their last-verified date on the card. Closed key races sit in a folded section below, with next-edition ballot timing and a reminder signup."],
   ["<h2>海外賽事</h2>", "<h2>Overseas races</h2>"],
   ["按月份、目的地與距離篩選。", "Filter by month, destination and distance."],
   ["<label>月份</label>", "<label>Month</label>"],
