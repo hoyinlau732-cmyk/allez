@@ -5173,9 +5173,19 @@ function thinBandHtml(r) {
   if (!parts.venue) miss.push(EN ? 'venue' : '比賽地點');
   if (!parts.method) miss.push(EN ? 'how to enter' : '報名方法');
   if (!miss.length) return '';
-  return '<div class="dsum-band"><span>' + (EN
-    ? 'Details for this race are still being compiled — ' + miss.join(', ') + ' not yet announced by the organiser or still to be verified. They will be added as soon as they are published.'
-    : '這場的資料仍在整理——' + miss.join('、') + '官方未公布或尚待核實，公布後即補上。') + '</span>'
+  // Cross-check fix (2026-12-26): the old wording called the whole page
+  // "still being compiled" and lumped "not yet announced" together with
+  // "still to be verified" — on a fully verified page missing only an
+  // item the organiser has not published (Marine Corps Marathon: entry
+  // closes on sell-out, no closing date exists) that misleads. State
+  // which case applies: a verified page lists only what the organiser
+  // has not announced; an unverified page says so plainly.
+  var bandTxt = verifiedShown(r)
+    ? (EN ? 'Not yet announced by the organiser: ' + miss.join(', ') + '. Everything else on this page has been verified.'
+      : '以下資料官方尚未公布：' + miss.join('、') + '。本頁其餘資料已經核實。')
+    : (EN ? 'Details for this race are still being compiled — ' + miss.join(', ') + ' still to be verified. They will be added once checked.'
+      : '這場的資料仍在整理——' + miss.join('、') + '尚待核實，核實後即補上。');
+  return '<div class="dsum-band"><span>' + bandTxt + '</span>'
     + (notifyPhase(r) ? notifyBtnHtml(r.sourceKey) : '') + '</div>';
 }
 function decisionSummaryHtml(r) {
@@ -6499,6 +6509,21 @@ function cdRouteActions(r) {
   }
   return out;
 }
+/* Cross-check fix (2026-12-26): a route row describes the ROUTE, not
+   the race headline. When the headline phase is closed (general entry
+   shut) but the stored route on the row is itself still open, the
+   race-level badge pair （已截止 + 其他途徑仍開放）contradicted the
+   row's own countdown — Rotterdam's fast-runner and Masters rows
+   showed 已截止 beside "65 days left". Mirror the detail page's
+   per-route chip for that case; all other phases keep the race badge. */
+function cdRouteBadge(r, rt) {
+  if (entryPhase(r) === 'closed') {
+    var lbl = rt && rt.type === 'waitlist' ? (EN ? 'Waiting list open' : '候補名單開放')
+      : (rt && rt.type === 'ballot' ? (EN ? 'Ballot open' : '抽籤中') : (EN ? 'Entries open' : '接受報名'));
+    return '<span class="badge b-open">' + lbl + '</span>';
+  }
+  return statusBadge(r);
+}
 function cdRowRoute(r, ra) {
   var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
   var d = cdDaysMs(ra.ms, ra.date);
@@ -6526,7 +6551,7 @@ function cdRowRoute(r, ra) {
     timeTxt = EN ? ' (time: not yet announced)' : '（時刻：官方未公布）';
   }
   return '<div class="cd-wrap"><div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
-    + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + esc(rname) + (EN ? ' closes ' : '截止 ') + fmtMDW(ra.date) + esc(timeTxt) + ' · ' + (EN ? 'Race day ' : '比賽日 ') + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div><div style="margin-top:4px">' + statusBadge(r) + '</div></div>'
+    + '<div><div class="nm"><a href="/race/' + key + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div><div class="meta">' + esc(REGION_ZH[r.region] || '') + ' · ' + esc(SPORT_ZH[r.sport] || '') + ' · ' + esc(rname) + (EN ? ' closes ' : '截止 ') + fmtMDW(ra.date) + esc(timeTxt) + ' · ' + (EN ? 'Race day ' : '比賽日 ') + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r)) + '</div><div style="margin-top:4px">' + cdRouteBadge(r, ra.route) + '</div></div>'
     + (d === 0
       ? '<div class="cd-days"><div class="n fd" style="color:var(--warn-text)">' + (EN ? 'Today' : '今日') + '</div><div class="u">' + (EN ? 'deadline' : '截止') + '</div></div>'
       : '<div class="cd-days"><div class="n fd" style="color:' + (d <= 14 ? 'var(--warn-text)' : 'inherit') + '">' + d + '</div><div class="u">' + (EN ? 'days left' : '日後截止') + '</div></div>')
@@ -6705,12 +6730,63 @@ function featuredOverseasList() {
 function hubKeyKeys(excl) {
   return featuredOverseasList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; }).slice(0, 8).map(function (r) { return r.sourceKey; });
 }
+/* Home two-tier (2026-12-26, decided): the key-overseas module no
+   longer mixes enterable races with closed majors in one flat list.
+   Tier 1 (top): races a runner can still act on — entries open,
+   ballot open, partly open, or opening soon — in the module's
+   standing order. Tier 2 (folded below): closed / unannounced
+   majors, each row leading with its NEXT edition — the stored
+   next-ballot timing where one is on file, an honest 官方未公布
+   where it is not — plus the next-edition reminder signup, instead
+   of a bare closed card. The full catalogue and search are
+   untouched. The same split is exposed to agents as homeTier in
+   the API projection (server.js agentRace). */
+function homeTierOf(r) {
+  var p = entryPhase(r);
+  return (p === 'open' || p === 'ballot-open' || p === 'partial' || p === 'upcoming') ? 1 : 2;
+}
+function nextEditionLine(r) {
+  // Stored next-edition timing only: a published ballot-open month
+  // for the next edition. Anything else is honestly unannounced —
+  // never reconstructed from this edition's window.
+  if (r.ballotOpenMonth) {
+    var p = String(r.ballotOpenMonth).split('-');
+    if (p.length === 2 && p[0] && p[1]) {
+      return EN ? 'Next ballot: ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(p[1]) - 1] + ' ' + p[0]
+        : '下屆抽籤：' + p[0] + ' 年 ' + Number(p[1]) + ' 月';
+    }
+  }
+  return EN ? 'Next edition ballot / entry dates: not yet announced' : '下屆抽籤／開報日期：官方未公布';
+}
+function keyRowNext(r) {
+  var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
+  return '<div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
+    + '<div><div class="nm"><a href="/race/' + esc(r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
+    + '<div class="meta">' + esc(REGION_ZH[r.region] || r.region || '') + ' · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (verifiedShown(r) ? ' · 資料核實：' + esc(fmtDateYMD(verifiedShown(r))) : '') + '</div>'
+    + '<div class="meta" style="margin-top:2px">' + nextEditionLine(r) + '</div>'
+    + '<div style="margin-top:4px">' + statusBadge(r) + pkgBadge(r) + '</div></div>'
+    + (notifyPhase(r) ? notifyBtnHtml(r.sourceKey) : '')
+    + '</div>'
+    + (notifyPhase(r) ? notifySlotHtml(r.sourceKey) : '')
+    + '</div>';
+}
 function renderKeyRaces() {
   var el = document.getElementById('hub-key-list');
   if (!el) return;
   var excl = hubPersonalKeys();
   var list = featuredOverseasList().filter(function (r) { return excl.indexOf(r.sourceKey) < 0; });
-  el.innerHTML = list.length ? list.slice(0, 8).map(keyRow).join('') : '<div class="empty">暫時未有重點賽事資料。</div>';
+  var t1 = list.filter(function (r) { return homeTierOf(r) === 1; });
+  var t2 = list.filter(function (r) { return homeTierOf(r) === 2; });
+  var html = '';
+  if (t1.length) html += t1.slice(0, 8).map(keyRow).join('');
+  if (t2.length) {
+    html += '<button type="button" class="btn btn-line" id="hub-key-t2-toggle" style="margin-top:12px">' + (EN ? 'Closed key races — next edition (' + t2.length + ') ▾' : '已截止重點賽事 · 下屆再戰（' + t2.length + '）▾') + '</button>'
+      + '<div id="hub-key-t2" style="display:none;margin-top:10px">' + t2.map(keyRowNext).join('') + '</div>';
+  }
+  el.innerHTML = html || '<div class="empty">暫時未有重點賽事資料。</div>';
+  var tg = document.getElementById('hub-key-t2-toggle');
+  if (tg) tg.onclick = function () { var b = document.getElementById('hub-key-t2'); if (b) b.style.display = b.style.display === 'none' ? '' : 'none'; };
+  bindNotifyButtons();
 }
 
 /* ---------- entry openings board (/openings) ---------- */
