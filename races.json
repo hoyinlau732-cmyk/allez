@@ -43,7 +43,7 @@
    "certUrl": "https://www.honolulumarathon.org/results/",
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-27",
    "keyRace": true,
    "feeNoteEn": "Online entry: Hawaii / US / Canada residents US$255; international runners US$320 (late entry on site at the expo: marathon US$460)",
    "guideStepsEn": [
@@ -1027,7 +1027,7 @@
    "organiser": "Jog&Joy",
    "eventsNote": "全程馬拉松、半程馬拉松、10K、3K 微笑跑、3K 兒童跑",
    "entryMethod": "於官方網站連結的報名平台（jogandjoy.run）以護照資料網上報名及付款，先到先得，不設抽籤或達標要求，報名費不設退款。",
-   "feeNote": "海外常規價：全馬 THB 1,500；半馬 THB 1,200；10K THB 700；3K THB 600／500",
+   "feeNote": "海外常規價：全馬 THB 1,500；半馬 THB 1,200；10K THB 700；3K THB 600／500；延遲價（11 月 1–20 日）：全馬 THB 2,000；半馬 THB 1,500；10K THB 800；3K THB 700／600；慈善價（12 月 1–10 日）：全馬 THB 2,500；半馬 THB 2,000；10K THB 1,000；3K THB 800／700",
    "entryDeadline": "2026-12-10",
    "entryOpenDate": "2026-06-16",
    "ballotOpenDate": null,
@@ -1053,9 +1053,9 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-27",
    "keyRace": true,
-   "feeNoteEn": "Overseas regular prices: Marathon THB 1,500; Half marathon THB 1,200; 10K THB 700; 3K THB 600/500",
+   "feeNoteEn": "Overseas regular prices: Marathon THB 1,500; Half marathon THB 1,200; 10K THB 700; 3K THB 600/500. Delayed tier (1–20 Nov): Marathon THB 2,000; Half THB 1,500; 10K THB 800; 3K THB 700/600. Charity tier (1–10 Dec): Marathon THB 2,500; Half THB 2,000; 10K THB 1,000; 3K THB 800/700",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -1095,7 +1095,168 @@
      "startTimeNoteZh": null,
      "startTimeNoteEn": null
     }
-   ]
+   ],
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "全馬（常規價）",
+      "amount": 1500,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Marathon (regular)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "半馬（常規價）",
+      "amount": 1200,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Half marathon (regular)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "10K（常規價）",
+      "amount": 700,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "10K (regular)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "3K 微笑跑（常規價）",
+      "amount": 600,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "3K Smile Run (regular)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "3K 兒童跑（常規價）",
+      "amount": 500,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "3K Kids Run (regular)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "全馬（延遲價）",
+      "amount": 2000,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Marathon (delayed tier)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "半馬（延遲價）",
+      "amount": 1500,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Half marathon (delayed tier)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "10K（延遲價）",
+      "amount": 800,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "10K (delayed tier)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "3K 微笑跑（延遲價）",
+      "amount": 700,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "3K Smile Run (delayed tier)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "3K 兒童跑（延遲價）",
+      "amount": 600,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "3K Kids Run (delayed tier)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "全馬（慈善價）",
+      "amount": 2500,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Marathon (charity tier)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "半馬（慈善價）",
+      "amount": 2000,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Half marathon (charity tier)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "10K（慈善價）",
+      "amount": 1000,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "10K (charity tier)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "3K 微笑跑（慈善價）",
+      "amount": 800,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "3K Smile Run (charity tier)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "3K 兒童跑（慈善價）",
+      "amount": 700,
+      "currency": "THB",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "3K Kids Run (charity tier)"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 1500,
+     "currency": "THB",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "kolkata-25k-2026",
@@ -8524,7 +8685,7 @@
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
    "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
-   "feeNote": "個人組 INR 46,200／41,580；接力隊長 INR 59,950／53,955（已包 18% GST 及處理費）",
+   "feeNote": "個人組 INR 46,200（男子）／41,580（女子）；接力隊長 INR 59,950（男子及混合隊）／53,955（女子隊）（已包 18% GST 及處理費）",
    "entryDeadline": null,
    "entryOpenDate": "2026-10-14",
    "ballotOpenDate": null,
@@ -8548,7 +8709,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Individual INR 46,200 / 41,580; relay team captain INR 59,950 / 53,955 (18% GST and processing fee included)",
+   "feeNoteEn": "Individual INR 46,200 (Men) / 41,580 (Women); relay team captain INR 59,950 (Men & Mixed) / 53,955 (Women) (18% GST and processing fee included)",
    "guideStepsEn": [
     "Go to this race's page on ironman.com, click Register, and create an IRONMAN account or sign in to an existing one.",
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
@@ -8556,7 +8717,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "startTime": "07:00",
    "startTimeEn": "07:00",
    "nameJa": "IRONMAN 70.3 アーメダバード",
@@ -8665,43 +8826,43 @@
     "items": [
      {
       "kind": "entry",
-      "labelZh": "個人組（級別一）",
+      "labelZh": "個人組（男子）",
       "amount": 46200,
       "currency": "INR",
       "unit": null,
       "fxSrv": true,
       "fxCard": true,
-      "labelEn": "Individual (Tier 1)"
+      "labelEn": "Individual (Men)"
      },
      {
       "kind": "entry",
-      "labelZh": "個人組（級別二）",
+      "labelZh": "個人組（女子）",
       "amount": 41580,
       "currency": "INR",
       "unit": null,
       "fxSrv": true,
       "fxCard": true,
-      "labelEn": "Individual (Tier 2)"
+      "labelEn": "Individual (Women)"
      },
      {
       "kind": "entry",
-      "labelZh": "接力隊長（級別一）",
+      "labelZh": "接力隊長（男子及混合隊）",
       "amount": 59950,
       "currency": "INR",
       "unit": null,
       "fxSrv": true,
       "fxCard": true,
-      "labelEn": "Relay team captain (Tier 1)"
+      "labelEn": "Relay team captain (Men & Mixed)"
      },
      {
       "kind": "entry",
-      "labelZh": "接力隊長（級別二）",
+      "labelZh": "接力隊長（女子隊）",
       "amount": 53955,
       "currency": "INR",
       "unit": null,
       "fxSrv": true,
       "fxCard": true,
-      "labelEn": "Relay team captain (Tier 2)"
+      "labelEn": "Relay team captain (Women)"
      }
     ],
     "surcharges": [],
@@ -12536,7 +12697,7 @@
    "organiser": "IRONMAN",
    "eventsNote": "70.3 個人／接力；同日 5150 Chennai",
    "entryMethod": "先到先得，經 ironman.com 網上報名；海外選手可報",
-   "feeNote": "個人組 INR 42,900／38,610；接力隊長 INR 56,650／50,985（已包 18% GST 及處理費）",
+   "feeNote": "個人組 INR 42,900（男子）／38,610（女子）；接力隊長 INR 56,650（男子及混合隊）／50,985（女子隊）（已包 18% GST 及處理費）",
    "entryDeadline": null,
    "entryOpenDate": "2026-12-07",
    "ballotOpenDate": null,
@@ -12560,7 +12721,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Individual INR 42,900 / 38,610; relay team captain INR 56,650 / 50,985 (18% GST and processing fee included)",
+   "feeNoteEn": "Individual INR 42,900 (Men) / 38,610 (Women); relay team captain INR 56,650 (Men & Mixed) / 50,985 (Women) (18% GST and processing fee included)",
    "guideStepsEn": [
     "Go to this race's page on ironman.com, click Register, and create an IRONMAN account or sign in to an existing one.",
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
@@ -12568,7 +12729,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "startTime": "07:00",
    "startTimeEn": "07:00",
    "nameJa": "IRONMAN 70.3 チェンナイ",
@@ -12640,43 +12801,43 @@
     "items": [
      {
       "kind": "entry",
-      "labelZh": "個人組（級別一）",
+      "labelZh": "個人組（男子）",
       "amount": 42900,
       "currency": "INR",
       "unit": null,
       "fxSrv": true,
       "fxCard": true,
-      "labelEn": "Individual (Tier 1)"
+      "labelEn": "Individual (Men)"
      },
      {
       "kind": "entry",
-      "labelZh": "個人組（級別二）",
+      "labelZh": "個人組（女子）",
       "amount": 38610,
       "currency": "INR",
       "unit": null,
       "fxSrv": true,
       "fxCard": true,
-      "labelEn": "Individual (Tier 2)"
+      "labelEn": "Individual (Women)"
      },
      {
       "kind": "entry",
-      "labelZh": "接力隊長（級別一）",
+      "labelZh": "接力隊長（男子及混合隊）",
       "amount": 56650,
       "currency": "INR",
       "unit": null,
       "fxSrv": true,
       "fxCard": true,
-      "labelEn": "Relay team captain (Tier 1)"
+      "labelEn": "Relay team captain (Men & Mixed)"
      },
      {
       "kind": "entry",
-      "labelZh": "接力隊長（級別二）",
+      "labelZh": "接力隊長（女子隊）",
       "amount": 50985,
       "currency": "INR",
       "unit": null,
       "fxSrv": true,
       "fxCard": true,
-      "labelEn": "Relay team captain (Tier 2)"
+      "labelEn": "Relay team captain (Women)"
      }
     ],
     "surcharges": [],
@@ -15553,7 +15714,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "須於比賽日年滿 18 歲；賽事設 IRONMAN 70.3 世界錦標賽資格名額。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -15724,7 +15885,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -16038,7 +16199,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "長距離組別須持有效 UTMB Index；參賽前須於 MyUTMB 上載醫療證書及榮譽聲明。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "published",
     "items": [
@@ -16213,7 +16374,7 @@
    ],
    "startTime": "17:00（168K，4 月 2 日）・07:00（110K，4 月 3 日）・09:00（69K，4 月 3 日）・12:00（42K，4 月 3 日）・10:00（21K，4 月 4 日）",
    "startTimeEn": "17:00 (168K, 2 Apr) · 07:00 (110K, 3 Apr) · 09:00 (69K, 3 Apr) · 12:00 (42K, 3 Apr) · 10:00 (21K, 4 Apr)",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "nameJa": "イストリア100 by UTMB",
    "organiserJa": "UTMBワールドシリーズ",
    "venueJa": "大会本部はウマグ。各距離のスタートはラビン／ブゼト／モトブン／グロジュニャン",
@@ -16576,7 +16737,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "published",
     "items": [
@@ -16663,7 +16824,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -17503,7 +17664,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "tbcKind": "unannounced",
    "fee": {
     "status": "unannounced",
@@ -17850,7 +18011,7 @@
    "qualifyNote": "110K 組別須持有有效 UTMB Index（100K 或 100M 組別）；部分距離亦設 UTMB Index 組別要求，詳情以官方報名條件為準。一般報名 2026 年 6 月 19 日 10:00（加那利群島時間）開始，此前設 2026 年參加者優先時段（6 月 8–12 日）及 UTMB Index 持有人時段（6 月 17 日起）。",
    "startTime": "20:30（垂直夜跑，4 月 8 日）・23:00（110K，4 月 9 日）・08:00（68K，4 月 9 日）・06:00（82K，4 月 10 日）・08:30（47K 及 47K 接力，4 月 10 日）・17:30（24K，4 月 10 日）",
    "startTimeEn": "20:30 (Vertical, 8 Apr) · 23:00 (110K, 9 Apr) · 08:00 (68K, 9 Apr) · 06:00 (82K, 10 Apr) · 08:30 (47K & 47K Relay, 10 Apr) · 17:30 (24K, 10 Apr)",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -18548,7 +18709,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "報名時須確認自 2025 年 1 月 1 日起已完成至少兩場公開水域游泳賽事／活動。100 公里組別同時是通往卡塔爾 T100 世界錦標賽總決賽的途徑之一。2027 年賽道及選手指南官方尚未公布。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "nameJa": "シンガポール T100 トライアスロン",
    "organiserJa": "T100トライアスロン・ワールドツアー",
    "venueJa": "マリーナベイ（F1ピットビルディング）",
@@ -24595,7 +24756,7 @@
    "entryMethodEn": "First come, first served via utmb.world (MyUTMB account); overseas runners may enter; the 100M carries a UTMB Index requirement (see the qualifying note)",
    "startTime": "14:00（100M，5 月 14 日，Llanberis）",
    "startTimeEn": "14:00 (100M, 14 May, Llanberis)",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -30703,7 +30864,7 @@
    ],
    "entryType": "fcfs",
    "tbcKind": "verified",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -31287,7 +31448,7 @@
    "entryMethodEn": "First come, first served via mrww.utmb.world with a MyUTMB account: runners with a valid UTMB Index entered first, 18 Aug 2026 11:00 CEST to 20 Aug 2026 11:00 CEST, then entry opened to all runners until places fill; no waiting list",
    "entryType": "fcfs",
    "eventsNoteEn": "Les Sentiers des Valdôtains 120 km (8,200 m D+), Monte Rosa Trail 82 km (6,300 m D+), Walserwaeg Trail 43 km (3,100 m D+), Gressoney Lys Trail 35 km (1,800 m D+), Regina Margherita Trail 15 km (650 m D+), Junior Walser Trail 9 km (600 m D+), plus Becca Pink 4 km",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -31583,7 +31744,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -39728,7 +39889,7 @@
    ],
    "startTime": "08:30",
    "startTimeEn": "08:30",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-27",
    "nameJa": "フィレンツェマラソン",
    "organiserJa": "フィレンツェマラソン",
    "venueJa": "スタート・フィニッシュ：ドゥオーモ広場",
