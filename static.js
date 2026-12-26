@@ -22,10 +22,10 @@ function about(lang) {
   const en = lang === 'en';
   const inner = en
     ? '<p style="' + P + '">ALLEZ is a race calendar and entry-information platform: race dates, entry methods, ballots and deadlines in one place, for everyday runners racing in Hong Kong and overseas.</p>'
-      + '<p style="' + PM + '">Coverage focuses on running, athletics, trail running and triathlon, across Hong Kong, Asia and the rest of the world. Information comes from organisers&rsquo; official announcements; races we have checked show their last-verified date, and the rest are marked as pending verification — see <a href="/trust" style="color:var(--accent);font-weight:700">how we check our data</a>.</p>'
+      + '<p style="' + PM + '">Coverage focuses on running, athletics, trail running and triathlon, across Hong Kong, Asia and the rest of the world, and also lists the HYROX Hong Kong fitness race. Information comes from organisers&rsquo; official announcements; races we have checked show their last-verified date, and the rest are marked as pending verification — see <a href="/trust" style="color:var(--accent);font-weight:700">how we check our data</a>.</p>'
       + '<p style="' + PM + '">ALLEZ is operated by the ALLEZ team. Contact us by email: ' + MAIL + ', or on Instagram: ' + IG + '.</p>'
     : '<p style="' + P + '">ALLEZ 是比賽日曆與報名資訊平台，集中各場賽事的日期、報名方法、抽籤與截止日期，供在香港與海外參賽的市民跑手查閱。</p>'
-      + '<p style="' + PM + '">收錄範圍以跑步、田徑、越野跑與三項鐵人為主，涵蓋香港、亞洲與世界各地的賽事。資料來自主辦單位的官方公布；已核實的賽事會標明最後核實日期，其餘會標示為待核實 — 詳見<a href="/trust" style="color:var(--accent);font-weight:700">我們如何核實資料</a>。</p>'
+      + '<p style="' + PM + '">收錄範圍以跑步、田徑、越野跑與三項鐵人為主，涵蓋香港、亞洲與世界各地的賽事，另收錄 HYROX 香港站。資料來自主辦單位的官方公布；已核實的賽事會標明最後核實日期，其餘會標示為待核實 — 詳見<a href="/trust" style="color:var(--accent);font-weight:700">我們如何核實資料</a>。</p>'
       + '<p style="' + PM + '">ALLEZ 由 ALLEZ 團隊營運。聯絡我們：電郵 ' + MAIL + '，或 Instagram ' + IG + '。</p>';
   return wrap(lang, en ? 'About ALLEZ' : '關於 ALLEZ', en ? 'About ALLEZ' : '關於 ALLEZ', inner, '/about', en ? 'About ALLEZ: a race calendar and entry-information platform for runners, built from official organiser announcements.' : '關於 ALLEZ：一個為跑手而設的比賽日曆與報名資訊平台，資料來自各賽事主辦單位的官方公布。');
 }
