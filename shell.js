@@ -8660,6 +8660,16 @@ function calShowDay(key) {
     if (!localDate || String(localDate).slice(0, 10) === key) return '';
     return (EN ? ' · local ' : ' · 當地 ') + fmtMDW(localDate) + (timeTxt || '');
   }
+  // Bridge Turn 66 (R233): a key-date row must PRINT its verified time.
+  // movedNote only carries the time when the Hong Kong date differs
+  // from the local date; on a same-date conversion (Detroit opens
+  // 00:00 ET = 13:00 HK the same day) the time text was dropped
+  // entirely and the calendar row read as a bare opening date.
+  function kdTime(localDate, timeTxt) {
+    if (!timeTxt) return '';
+    if (localDate && String(localDate).slice(0, 10) !== key) return movedNote(localDate, timeTxt);
+    return timeTxt;
+  }
   RACES.forEach(function (r) {
     if (!calSportMatch(r)) return;
     if (entryWindow(r)) {
@@ -8668,12 +8678,12 @@ function calShowDay(key) {
       // Bridge Turn 45 (R214): a calendar opening row with no verified
       // opening time says so, same as every other surface.
       var boT = ballotOpenTimeTxt(r);
-      kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + movedNote(r.ballotOpenDate, boT) + (boT ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')) });
+      kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + kdTime(r.ballotOpenDate, boT) + (boT ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')) });
     } else if (r.entryOpenDate && calEntryOpenHkDate(r) === key) {
       var eoT = openTimeTxt(r);
-      kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + movedNote(r.entryOpenDate, eoT) + (/\\d{1,2}:\\d{2}/.test(eoT) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')) });
+      kdRows.push({ r: r, t: (EN ? 'Entries open' : '開報') + kdTime(r.entryOpenDate, eoT) + (/\\d{1,2}:\\d{2}/.test(eoT) ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）')) });
     }
-    if (r.ballotResultDate && calResultHkDate(r) === key) kdRows.push({ r: r, t: (EN ? 'Ballot results announced' : '公布抽籤結果') + movedNote(r.ballotResultDate, ballotResultTimeTxt(r)) });
+    if (r.ballotResultDate && calResultHkDate(r) === key) kdRows.push({ r: r, t: (EN ? 'Ballot results announced' : '公布抽籤結果') + kdTime(r.ballotResultDate, ballotResultTimeTxt(r)) });
     if (r.ballotPayDeadline === key) kdRows.push({ r: r, t: EN ? 'Payment deadline' : '繳費期限' });
     if (Array.isArray(r.entryRoutes)) for (var rci2 = 0; rci2 < r.entryRoutes.length; rci2++) { var rc2 = r.entryRoutes[rci2]; if (rc2 && rc2.closeDate && rc2.closeDate !== r.entryDeadline && routeStatusOf(rc2) === 'open' && calRouteCloseHkDate(rc2) === key && !(entryPhase(r) !== 'closed' && !entryWindow(r) && calEffectiveDlHkDate(r) === key)) kdRows.push({ r: r, t: (EN ? (rc2.nameEn || rc2.nameZh || 'Route') : (rc2.nameZh || rc2.nameEn || '途徑')) + (EN ? ' closes' : '截止') + (rc2.closeTime ? timeSuffix(rc2.closeTime, rc2.closeTz, rc2.closeTzEn, rc2.closeTimeHkt, rc2.closeDate) : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')) + movedNote(rc2.closeDate, '') }); }
   });
