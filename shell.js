@@ -1247,6 +1247,23 @@ function closingInstantMs(r) {
   if (r.ballotCloseDate) return stageInstantMs(r.ballotCloseDate, r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt);
   return null;
 }
+/* Bridge Turn 58 (R227): the verified closing instant for ONE
+   specific closing date on the record (headline deadline, ballot
+   close, a close stage, or a route close), or null when that date
+   carries no verified time. Relative labels (今日截止 / days left)
+   are date-granular — a close at 23:59 Vietnam time is 00:59 HKT
+   the next day, so on that Hong Kong date the day-count still reads
+   0 for hours after the instant has passed. Surfaces that print a
+   relative label must check this instant first. */
+function closeMsForDate(r, date) {
+  if (!r || !date) return null;
+  var d = String(date).slice(0, 10);
+  if (r.entryDeadline && String(r.entryDeadline).slice(0, 10) === d) { var m0 = closingInstantMs(r); if (m0 !== null) return m0; }
+  if (r.ballotCloseDate && String(r.ballotCloseDate).slice(0, 10) === d) { var mb = stageInstantMs(r.ballotCloseDate, r.ballotCloseTime, r.ballotCloseTz, r.ballotCloseTzEn, r.ballotCloseTimeHkt); if (mb !== null) return mb; }
+  if (Array.isArray(r.stages)) for (var i = 0; i < r.stages.length; i++) { var s = r.stages[i]; if (s && (s.kind === 'entry-close' || s.kind === 'ballot-close' || s.kind === 'route-close') && s.date && String(s.date).slice(0, 10) === d) { var ms1 = stageInstantMs(s.date, s.time, s.tzLabelZh, s.tzLabelEn, s.timeHkt); if (ms1 !== null) return ms1; } }
+  if (Array.isArray(r.entryRoutes)) for (var j = 0; j < r.entryRoutes.length; j++) { var rt = r.entryRoutes[j]; if (rt && rt.closeDate && String(rt.closeDate).slice(0, 10) === d) { var ms2 = stageInstantMs(rt.closeDate, rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt); if (ms2 !== null) return ms2; } }
+  return null;
+}
 function openingInstantMs(r) {
   var boS = stageOf(r, 'ballot-open'), eoS = stageOf(r, 'entry-open');
   if (boS) return stageInstantMs(boS.date, boS.time, boS.tzLabelZh, boS.tzLabelEn, boS.timeHkt);
@@ -1843,7 +1860,13 @@ function dlChip(r, sumMode, bare) {
   if (p === 'partial') {
     var latP = latestCloseDate(r);
     var dlp = latP ? daysTo(latP) : null;
-    if (latP && dlp !== null && dlp >= 0) {
+    // Bridge Turn 59 (R227): a partial race whose latest verified
+    // closing instant has already passed must not keep a relative
+    // label (closes today / days left) — the instant wins over the
+    // Hong-Kong-date day count, same rule as the detail field.
+    var latMsP = latP ? closeMsForDate(r, latP) : null;
+    var latPastP = latMsP !== null && Date.now() > latMsP;
+    if (latP && dlp !== null && dlp >= 0 && !latPastP) {
       // Bridge Turn 44 (R213): this branch dropped the verified closing
       // time — the Vietnam summary showed the date alone while the same
       // page's detail field carried 23:59 local / 00:59 HKT. Attach the
@@ -1862,6 +1885,7 @@ function dlChip(r, sumMode, bare) {
       return '<span class="dlchip dl-amber">' + (bare ? (latBallot ? (EN ? 'Ballot closes ' : '抽籤截止 ') : (EN ? 'Closes ' : '截止 ')) : (latBallot ? (EN ? 'Some categories open · ballot closes ' : '部分組別接受報名 · 抽籤截止 ') : (EN ? 'Some categories open · closes ' : '部分組別接受報名 · 截止 '))) + fmtMDW(latP) + latT + '</span>';
     }
   }
+  if (p === 'partial' && typeof latPastP !== 'undefined' && latPastP) { var anyOpen59 = entryRoutesOf(r).some(function (rt59) { return routeStatusOf(rt59) === 'open'; }); if (!anyOpen59) return '<span class="dlchip dl-grey">已截止 · ' + fmtMDW(latP) + '</span>'; }
   // Bridge Turn 30 (R203/R204): a partial race whose only stored closing
   // is the past ballot close must never read as fully closed — the groups
   // still open are first come, first served with no fixed date, so the
@@ -1872,9 +1896,9 @@ function dlChip(r, sumMode, bare) {
   // future date — it read as if the date were the (passed) deadline
   // while the same page said the waitlist was open (Seville / Rome).
   // The chip states the closure and the still-open route, no date.
-  if (p === 'closed' && d !== null && d > 0) return '<span class="dlchip dl-grey">已截止' + (hasOpenAltRoute(r) ? (EN ? ' · ' + openAltQualifier(r).toLowerCase() : ' · ' + openAltQualifier(r)) : '') + '</span>';
+  if (p === 'closed' && d !== null && d > 0) return '<span class="dlchip dl-grey">' + (EN ? 'Closed' : '已截止') + (hasOpenAltRoute(r) ? (EN ? ' · ' + openAltQualifier(r).toLowerCase() : ' · ' + openAltQualifier(r)) : '') + '</span>';
   if (p === 'closed' || (d !== null && d < 0)) return '<span class="dlchip dl-grey">已截止 · ' + fmtMDW(dlDate) + dlT + '</span>';
-  if (d === 0) return '<span class="dlchip dl-warn">今日' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>';
+  if (d === 0) { var cim0 = closingInstantMs(r); if (cim0 !== null && Date.now() > cim0) return '<span class="dlchip dl-grey">已截止 · ' + fmtMDW(dlDate) + dlT + '</span>'; return '<span class="dlchip dl-warn">今日' + dlLabel(r) + ' · ' + fmtMDW(dlDate) + dlT + '</span>'; }
   if (d !== null && d <= 7) return '<span class="dlchip dl-warn">' + dlLabel(r) + '：還有 ' + d + ' 日 · ' + fmtMDW(dlDate) + dlT + '</span>';
   // Design build (proposal item 2): one grading everywhere — ≤7 days
   // red, ≤30 days amber WITH the day count, beyond that neutral. The
@@ -2004,7 +2028,12 @@ function card(r) {
     if (entryPhase(r) === 'partial') {
       var latC = latestCloseDate(r);
       var dlc = latC ? daysTo(latC) : null;
-      if (latC && latC > r.entryDeadline && dlc !== null && dlc >= 0) { var latTX = (latC === r.entryDeadline) ? dlTimeTxt(r) : (stageTimeTxt(r, 'entry-close', latC) || stageTimeTxt(r, 'ballot-close', latC) || stageTimeTxt(r, 'route-close', latC) || routeCloseTimeTxt(r, latC) || (r.ballotCloseDate && latC === r.ballotCloseDate ? ballotCloseTimeTxt(r) : '')); dlHtml = '<span class="urgent">' + fmtMDW(latC) + (EN ? ' (categories still open' : '（部分組別') + (dlc === 0 ? (EN ? ' · closes today)' : ' · 今日截止）') : (EN ? ' · ' + dlc + ' days left)' : ' · 還有 ' + dlc + ' 日）')) + '</span>' + (latTX || (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')); }
+      // Bridge Turn 58 (R227): a latest close whose verified instant
+      // has already passed must not be labelled 今日截止 / days left
+      // either — fall through to the headline-deadline rendering.
+      var latMs = latC ? closeMsForDate(r, latC) : null;
+      var latPast = latMs !== null && Date.now() > latMs;
+      if (latC && latC > r.entryDeadline && dlc !== null && dlc >= 0 && !latPast) { var latTX = (latC === r.entryDeadline) ? dlTimeTxt(r) : (stageTimeTxt(r, 'entry-close', latC) || stageTimeTxt(r, 'ballot-close', latC) || stageTimeTxt(r, 'route-close', latC) || routeCloseTimeTxt(r, latC) || (r.ballotCloseDate && latC === r.ballotCloseDate ? ballotCloseTimeTxt(r) : '')); dlHtml = '<span class="urgent">' + fmtMDW(latC) + (EN ? ' (categories still open' : '（部分組別') + (dlc === 0 ? (EN ? ' · closes today)' : ' · 今日截止）') : (EN ? ' · ' + dlc + ' days left)' : ' · 還有 ' + dlc + ' 日）')) + '</span>' + (latTX || (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')); }
     }
     if (!dlHtml) {
     // Bridge Turn 55 (R222 residual): the dlChip fix covered the chip
@@ -2013,10 +2042,18 @@ function card(r) {
     // rule here: closed early with a future stored date states the
     // closure (and the still-open route), never the future date.
     var closedEarly = entryPhase(r) === 'closed' && dleft !== null && dleft > 0;
-    var cls = (dleft !== null && dleft >= 0 && dleft <= 14 && r.entryStatus !== 'closed') ? ' class="urgent"' : '';
+    // Bridge Turn 58 (R227): the day-count is Hong-Kong-date granular
+    // (cdDaysMs), so a verified closing instant that fell earlier
+    // today (Vietnam 23:59 = 00:59 HKT next day, checked at 01:06)
+    // still counted 0 and printed 今日截止 beside a 已截止 badge.
+    // The instant wins: once it has passed, the relative label is
+    // replaced by the closed marker, matching the badge.
+    var cmsD = closingInstantMs(r);
+    var pastClose = cmsD !== null && Date.now() > cmsD;
+    var cls = (dleft !== null && dleft >= 0 && dleft <= 14 && r.entryStatus !== 'closed' && !pastClose) ? ' class="urgent"' : '';
     dlHtml = closedEarly
       ? '<span>' + (EN ? 'Closed' : '已截止') + (hasOpenAltRoute(r) ? ' · ' + openAltQualifier(r) : '') + '</span>'
-      : '<span' + cls + '>' + fmtMDW(r.entryDeadline) + (dleft !== null && dleft >= 0 && r.entryStatus !== 'closed' ? (dleft === 0 ? '（今日截止）' : '（還有 ' + dleft + ' 日）') : '') + '</span>';
+      : '<span' + cls + '>' + fmtMDW(r.entryDeadline) + (pastClose ? (entryPhase(r) === 'closed' ? (EN ? ' (entries closed)' : '（已截止）') : '') : (dleft !== null && dleft >= 0 && r.entryStatus !== 'closed' ? (dleft === 0 ? '（今日截止）' : '（還有 ' + dleft + ' 日）') : '')) + '</span>';
     // Official deadline time + timezone (+ Hong Kong conversion),
     // where the organiser publishes one and it is stored. Bridge
     // Turn 30 (R205): use dlTimeTxt's own fallbacks (ballot-close /
@@ -3466,6 +3503,13 @@ function eligHtml(r) {
   var dlParts = [];
   if (r.ballotOpenDate) dlParts.push((EN ? 'Ballot ' : '抽籤 ') + fmtMDW(r.ballotOpenDate) + ballotOpenTimeTxt(r) + (r.ballotCloseDate ? ' – ' + fmtMDW(r.ballotCloseDate) + ballotCloseTimeTxt(r) : ''));
   if (r.entryDeadline) { var edLeft = daysTo(r.entryDeadline); if (entryPhase(r) === 'closed' && edLeft !== null && edLeft > 0) dlParts.push((EN ? 'Entries closed' : '報名已截止') + (hasOpenAltRoute(r) ? ' · ' + openAltQualifier(r) : '')); else dlParts.push((EN ? 'Deadline ' : '截止 ') + fmtMDW(r.entryDeadline) + dlTimeTxt(r) + ((dlTimeTxt(r) || entryPhase(r) === 'closed') ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）'))); }
+  // Bridge Turn 59 (R225): the key-dates list only read the ballot
+  // window and the headline deadline, so an open route closing later
+  // (Nagoya elite, 1 Feb) never appeared. Append each still-open
+  // route's own close, deduped by date.
+  var seen59 = {};
+  var orts59 = entryRoutesOf(r);
+  for (var oi59 = 0; oi59 < orts59.length; oi59++) { var ort59 = orts59[oi59]; if (ort59 && ort59.closeDate && routeStatusOf(ort59) === 'open' && String(ort59.closeDate).slice(0, 10) !== String(r.entryDeadline || '').slice(0, 10) && String(ort59.closeDate).slice(0, 10) !== String(r.ballotCloseDate || '').slice(0, 10) && !seen59[String(ort59.closeDate).slice(0, 10)]) { seen59[String(ort59.closeDate).slice(0, 10)] = 1; dlParts.push(((EN ? (ort59.nameEn || ort59.nameZh || 'Route') : (ort59.nameZh || ort59.nameEn || '途徑')) + (EN ? ' closes ' : '截止 ') + fmtMDW(ort59.closeDate) + routeCloseTimeTxt(r, ort59.closeDate))); } }
   if (dlParts.length) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Key dates' : '關鍵日期') + '</span><span>' + dlParts.join(' · ') + '</span></div>');
   if (!isMember) items.push('<div class="elig-note" style="margin-top:6px">' + (EN ? 'Sign in and complete your profile to see each standard checked against your PB and age group. ' : '登入並填寫個人檔案，即可逐項對照你的 PB 與年齡組別是否符合。') + '<a href="/account?next=' + encodeURIComponent('/race/' + r.sourceKey) + '" style="color:var(--accent);font-weight:700">' + (EN ? 'Sign in / Register' : '登入／登記') + '</a></div>');
   return '<div class="lifecycle" id="rs-elig"><div class="lc-title">' + (EN ? 'Entry requirements' : '報名資格清單') + '</div>' + items.join('') + '</div>';
@@ -5068,6 +5112,31 @@ function dsumQualLine(r) {
   var qn = (EN && r.qualifyNoteEn) ? r.qualifyNoteEn : (r.qualifyNote || '');
   if (qn) {
     var s = String(qn);
+    // Bridge Turn 59 (R225): on a partial race the first sentence of
+    // the stored note usually describes the CLOSED main route, while
+    // the only route a reader can still enter is a later sentence
+    // (Nagoya: general first, elite second). When an open route
+    // exists, start the summary at that route's sentence.
+    if (entryPhase(r) === 'partial') {
+      var KW59 = { qualifying: ['精英', 'elite', 'Elite', '達標', 'qualifying', 'Qualifying'], elite: ['精英', 'elite', 'Elite'], waitlist: ['候補', 'waitlist', 'Waitlist', 'waiting list'], charity: ['慈善', 'charity', 'Charity'], member: ['會員', 'member', 'Member'], package: ['套票', 'package', 'Package'], ballot: ['抽籤', 'ballot', 'Ballot'], fcfs: ['先到先得', 'first come', 'First come'] };
+      var rts59 = entryRoutesOf(r);
+      for (var ri59 = 0; ri59 < rts59.length; ri59++) {
+        var rt59 = rts59[ri59];
+        if (!rt59 || routeStatusOf(rt59) !== 'open') continue;
+        var kws59 = KW59[rt59.type] || [];
+        var nm59 = EN ? (rt59.nameEn || '') : (rt59.nameZh || '');
+        if (nm59) kws59 = kws59.concat([nm59]);
+        var hit59 = -1;
+        for (var ki59 = 0; ki59 < kws59.length; ki59++) { var ix59 = s.indexOf(kws59[ki59]); if (ix59 >= 0) { hit59 = ix59; break; } }
+        if (hit59 > 0) {
+          var st59 = 0;
+          var seps59 = ['。', '；', '; ', '. '];
+          for (var si59 = 0; si59 < seps59.length; si59++) { var li59 = s.lastIndexOf(seps59[si59], hit59); if (li59 >= 0 && li59 + seps59[si59].length > st59) st59 = li59 + seps59[si59].length; }
+          if (st59 > 0 && st59 < s.length) s = s.slice(st59);
+        }
+        break;
+      }
+    }
     var cut = s.search(/[。；]/);
     if (cut > 0) s = s.slice(0, cut + 1);
     if (s.length > 64) s = s.slice(0, 64) + '…';
@@ -8349,6 +8418,24 @@ function calDlHkDate(r) {
   }
   return calKeyHkDate(d, cands);
 }
+// Bridge Turn 59 (R230): a partial race's deadline chip displays the
+// LATEST close (dlChip partial branch), so the calendar must place
+// the deadline on that same date — Nagoya sat on 25 Dec in the grid
+// while its own row text said "closes 1 Feb". Placement date must
+// equal displayed date, system-wide.
+function calEffectiveDlHkDate(r) {
+  if (entryPhase(r) === 'partial') {
+    var latE = latestCloseDate(r);
+    if (latE && r.entryDeadline && String(latE).slice(0, 10) > String(r.entryDeadline).slice(0, 10)) {
+      if (Array.isArray(r.entryRoutes)) for (var ei = 0; ei < r.entryRoutes.length; ei++) { var erc = r.entryRoutes[ei]; if (erc && erc.closeDate && String(erc.closeDate).slice(0, 10) === String(latE).slice(0, 10)) return calRouteCloseHkDate(erc); }
+      var ecands = [[latE, null, null, null, null]];
+      var esc1 = calStageCand(r, 'route-close', latE); if (esc1) ecands.push(esc1);
+      var esc2 = calStageCand(r, 'entry-close', latE); if (esc2) ecands.push(esc2);
+      return calKeyHkDate(latE, ecands);
+    }
+  }
+  return calDlHkDate(r);
+}
 function calOpenHkDate(r) {
   var w = entryWindow(r);
   if (!w) return entryOpenDateOf(r);
@@ -8438,13 +8525,13 @@ function renderCalendar() {
     // R125: every item is placed by its Hong Kong date (helpers
     // above); an item with no computable time keeps its local date.
     if (r.startDate) { var rd = calRaceHkDate(r); (byDay[rd] = byDay[rd] || []).push(r); }
-    if (r.entryDeadline && entryPhase(r) !== 'closed' && !entryWindow(r)) { var dd = calDlHkDate(r); (dlDay[dd] = dlDay[dd] || []).push(r); }
+    if (r.entryDeadline && entryPhase(r) !== 'closed' && !entryWindow(r)) { var dd = calEffectiveDlHkDate(r); (dlDay[dd] = dlDay[dd] || []).push(r); }
     if (entryWindow(r)) kdPush(calOpenHkDate(r), 'op', r); else { kdPush(calBallotOpenHkDate(r), 'op', r); kdPush(calEntryOpenHkDate(r), 'op', r); }
     kdPush(calResultHkDate(r), 'rs', r); kdPush(r.ballotPayDeadline, 'py', r);
     // Bridge Turn 12 (R89): an open route's own close date is a key
     // date too (UTMB PTL applications close 22 Dec) — mark it as a
     // deadline day unless the race-level deadline already marks it.
-    if (Array.isArray(r.entryRoutes)) for (var rci = 0; rci < r.entryRoutes.length; rci++) { var rc = r.entryRoutes[rci]; if (rc && rc.closeDate && rc.closeDate !== r.entryDeadline && routeStatusOf(rc) === 'open') kdPush(calRouteCloseHkDate(rc), 'dl', r); }
+    if (Array.isArray(r.entryRoutes)) for (var rci = 0; rci < r.entryRoutes.length; rci++) { var rc = r.entryRoutes[rci]; if (rc && rc.closeDate && rc.closeDate !== r.entryDeadline && routeStatusOf(rc) === 'open' && calRouteCloseHkDate(rc) !== calEffectiveDlHkDate(r)) kdPush(calRouteCloseHkDate(rc), 'dl', r); }
   });
   var list = loadList();
   var h = '';
@@ -8482,7 +8569,7 @@ function calShowDay(key) {
   var box = document.getElementById('cal-day');
   if (!box) return;
   var rs = RACES.filter(function (r) { return calSportMatch(r) && calRaceHkDate(r) === key; });
-  var dls = RACES.filter(function (r) { return calSportMatch(r) && r.entryDeadline && calDlHkDate(r) === key && entryPhase(r) !== 'closed' && !entryWindow(r) && calRaceHkDate(r) !== key; });
+  var dls = RACES.filter(function (r) { return calSportMatch(r) && r.entryDeadline && calEffectiveDlHkDate(r) === key && entryPhase(r) !== 'closed' && !entryWindow(r) && calRaceHkDate(r) !== key; });
   var kdRows = [];
   // R125: a row whose item moved cells under the Hong Kong-date rule
   // keeps its organiser-local date (and time) in the row text.
@@ -8505,7 +8592,7 @@ function calShowDay(key) {
     }
     if (r.ballotResultDate && calResultHkDate(r) === key) kdRows.push({ r: r, t: (EN ? 'Ballot results announced' : '公布抽籤結果') + movedNote(r.ballotResultDate, ballotResultTimeTxt(r)) });
     if (r.ballotPayDeadline === key) kdRows.push({ r: r, t: EN ? 'Payment deadline' : '繳費期限' });
-    if (Array.isArray(r.entryRoutes)) for (var rci2 = 0; rci2 < r.entryRoutes.length; rci2++) { var rc2 = r.entryRoutes[rci2]; if (rc2 && rc2.closeDate && rc2.closeDate !== r.entryDeadline && routeStatusOf(rc2) === 'open' && calRouteCloseHkDate(rc2) === key) kdRows.push({ r: r, t: (EN ? (rc2.nameEn || rc2.nameZh || 'Route') : (rc2.nameZh || rc2.nameEn || '途徑')) + (EN ? ' closes' : '截止') + (rc2.closeTime ? timeSuffix(rc2.closeTime, rc2.closeTz, rc2.closeTzEn, rc2.closeTimeHkt, rc2.closeDate) : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')) + movedNote(rc2.closeDate, '') }); }
+    if (Array.isArray(r.entryRoutes)) for (var rci2 = 0; rci2 < r.entryRoutes.length; rci2++) { var rc2 = r.entryRoutes[rci2]; if (rc2 && rc2.closeDate && rc2.closeDate !== r.entryDeadline && routeStatusOf(rc2) === 'open' && calRouteCloseHkDate(rc2) === key && !(entryPhase(r) !== 'closed' && !entryWindow(r) && calEffectiveDlHkDate(r) === key)) kdRows.push({ r: r, t: (EN ? (rc2.nameEn || rc2.nameZh || 'Route') : (rc2.nameZh || rc2.nameEn || '途徑')) + (EN ? ' closes' : '截止') + (rc2.closeTime ? timeSuffix(rc2.closeTime, rc2.closeTz, rc2.closeTzEn, rc2.closeTimeHkt, rc2.closeDate) : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')) + movedNote(rc2.closeDate, '') }); }
   });
   var p = key.split('-');
   var head = EN ? (Number(p[1]) + '/' + Number(p[2])) : (Number(p[1]) + '月' + Number(p[2]) + '日');
@@ -8516,7 +8603,7 @@ function calShowDay(key) {
   rows += dls.map(function (r) {
     // R125: a deadline that moved cells under the Hong Kong-date
     // rule keeps its organiser-local date and time in the row.
-    var dlMoved = calDlHkDate(r) !== String(r.entryDeadline).slice(0, 10);
+    var dlMoved = calEffectiveDlHkDate(r) !== String(r.entryDeadline).slice(0, 10);
     var dlMeta = dlMoved
       ? (EN ? 'Entry deadline ' : '報名截止 ') + fmtMDW(r.entryDeadline) + dlTimeTxt(r) + (EN ? ' · race ' : ' · 比賽 ') + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r))
       : (EN ? 'Entry deadline · race ' : '報名截止日 · 比賽 ') + (r.startDate ? fmtMDW(r.startDate) : dateTbc(r));
