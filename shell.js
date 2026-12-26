@@ -1648,6 +1648,13 @@ function timeSuffix(time, tz, tzEn, hkt, dateStr) {
     var instD = stageInstantMs(dateStr, time, tz, tzEn, null);
     if (instD !== null) { var derived = hkTimeOfMs(instD); if (derived) hkt = derived; }
   }
+  // Bridge Turn 67 (R234): a Hong Kong-local time IS the Hong Kong
+  // time — a stored conversion for it (TCAA entry-close 12:00 Hong
+  // Kong time with timeHkt 12:00; SCHKM stages likewise) must not
+  // render a second time in the same bracket, which read
+  // "12:00（香港時間；香港時間 12:00）" on /deadlines. Suppress the
+  // conversion whenever the local zone is Hong Kong, system-wide.
+  if (tz === '香港時間' || tzEn === 'Hong Kong time') hkt = null;
   // Bridge Turn 13 (R120): a stored Hong Kong conversion can carry a
   // Chinese next-day suffix (00:59（翌日）) — on the English page it
   // renders in English, never as leaked Chinese.
@@ -6543,7 +6550,9 @@ function cdRowRoute(r, ra) {
     // 23:59 CET = 23 Dec 06:59 in Hong Kong), name the Hong Kong date
     // too — a bare "Hong Kong 06:59" reads as the morning of the
     // local date, a day early.
-    var hkPart = ra.route.closeTimeHkt || '';
+    // Bridge Turn 67 (R234): a Hong Kong-local route close needs no
+    // Hong Kong conversion in the same bracket (see timeSuffix).
+    var hkPart = (ra.route.closeTz === '香港時間' || ra.route.closeTzEn === 'Hong Kong time') ? '' : (ra.route.closeTimeHkt || '');
     if (hkPart) {
       var cms2 = stageInstantMs(ra.route.closeDate, ra.route.closeTime, ra.route.closeTz, ra.route.closeTzEn, ra.route.closeTimeHkt);
       var hd2 = cms2 !== null ? hkDateOfMs(cms2) : null;
