@@ -15182,7 +15182,7 @@
    ],
    "entryType": "ballot",
    "qualifyNote": "參賽者須年滿 16 歲。除抽籤外，設保證名額途徑：2026 年「4 Out of 6」計劃、9+1 計劃、上屆延期名額，以及非 NYRR 賽事成績達標申請（申請期 2026 年 10 月 21–28 日）、慈善及國際旅行社名額。",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -17077,7 +17077,8 @@
    "venueEn": "Start: Corso Sempione; finish: Piazza del Duomo",
    "organiser": "RCS Sports & Events",
    "eventsNote": "全程馬拉松、接力馬拉松、慈善計劃",
-   "entryMethod": "先到先得，經 njuko 平台報名，至 2027 年 3 月 31 日 23:59；海外競賽跑手要 RUNCARD／醫療證明，或報旅遊運動組別", "entryMethodEn": "First come, first served via the njuko platform, until 31 March 2027, 23:59; overseas competitive runners need a RUNCARD / medical certificate, or enter the tourist-sport category",
+   "entryMethod": "先到先得，經 njuko 平台報名，至 2027 年 3 月 31 日 23:59；海外競賽跑手要 RUNCARD／醫療證明，或報旅遊運動組別",
+   "entryMethodEn": "First come, first served via the njuko platform, until 31 March 2027, 23:59; overseas competitive runners need a RUNCARD / medical certificate, or enter the tourist-sport category",
    "feeNote": "€109＋€5 服務費（至 2026 年 12 月 31 日；其後價格官方未有公布）",
    "entryDeadline": "2027-03-31",
    "entryOpenDate": null,
@@ -17685,7 +17686,7 @@
    "startTime": "07:00",
    "startTimeEn": "07:00",
    "qualifyNote": "設 2027 年 IRONMAN 70.3 世界錦標賽名額分配及滾動遞補（4 月 4 日 16:00 於 Moody Gardens Visitor Center – IMAX Theater 舉行），自動取得資格者須親身出席領取名額。",
-   "lastVerified": "2026-12-23",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -23700,7 +23701,7 @@
    "entryMethodEn": "A ballot was used for the first time (free registration from 13 May to 3 June 2026, groups of up to three, drawn runners to complete registration and payment within 48 hours; now closed); charity places and guaranteed entries via official tour operators are also offered",
    "startTime": "09:30",
    "startTimeEn": "09:30",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -24465,7 +24466,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via the official UTMB entry platform (MyUTMB account); the 158K, 108K, 47K, 29K and 18K races are full, with only the youth Trail des Ecuyers 10.5K still open",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -25150,7 +25151,7 @@
    ],
    "entryType": "mixed",
    "entryMethodEn": "Mixed entry: the general ballot ran from 10 to 24 June 2026 (results notified on 26 June, with drawn runners charged the same day) and is closed; the Candidacy Club (10–18 June, first come, first served) and international tour operator and charity entries (from 26 June, first come, first served, with no closing date published) are separate routes; two-thirds of entries are reserved for African participants; all entries are non-transferable",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "entryRoutes": [
     {
      "type": "tour",
@@ -25540,7 +25541,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "fee": {
     "status": "published",
     "items": [
@@ -25857,7 +25858,7 @@
     "sourcesLine": "資料來源：Edinburgh Marathon Festival 官方網站及官方 FAQ，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official Edinburgh Marathon Festival website and FAQ, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "entryRoutes": [
     {
      "type": "charity",
@@ -26364,7 +26365,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "stages": [
     {
      "kind": "entry-open",
@@ -26562,7 +26563,7 @@
     "sourcesLine": "資料來源：Ultra Trail Chattanooga by UTMB 官方網站、報名頁及賽程頁，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official Ultra Trail Chattanooga by UTMB website, registration and schedule pages, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "deadlineTime": "23:59",
    "deadlineTz": "太平洋時間",
    "deadlineTzEn": "Pacific Time",
@@ -27655,7 +27656,7 @@
     "sourcesLine": "資料來源：IRONMAN 官方網站 Cairns 賽事頁及 2027 年賽程頁，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official IRONMAN Cairns race page and 2027 event schedule, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "fee": {
     "status": "published",
     "items": [
@@ -28514,7 +28515,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -29551,7 +29552,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "資格賽要求：須於 2025-11-03 至 2026-11-08 資格期內，在官方資格賽名單上一場 100K 或以上賽事中於該賽時限內完賽，成績須可於網上查核；比賽日須滿 18 歲。抽籤票數按累積落選年數倍增：2^(n-1)（第 1 年 1 張、第 2 年 2 張、第 3 年 4 張……2027 上限 10 年／512 張）。2027 共 369 個正選名額（約 110 個為自動名額，259 個經抽籤），另抽 75 人候補名單。",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "fee": {
     "status": "published",
     "items": [
@@ -29890,7 +29891,7 @@
    },
    "tbcKind": null,
    "entryType": "mixed",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "keyRace": true,
    "feeNoteEn": "Marathon AUD 275 (payable after a successful ballot)",
    "guideStepsEn": [
@@ -30214,7 +30215,7 @@
    ],
    "entryType": "mixed",
    "tbcKind": "verified",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "fee": {
     "status": "published",
     "items": [
@@ -30950,7 +30951,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com, online entry with debit/credit card payment, capacity limited; no ballot and no waiting list. General registration for 2027 is sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -31006,7 +31007,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com; 2027 general entry is sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -31064,7 +31065,7 @@
    "eventsNoteEn": "E250 UNESCO Trail 261 km (18,000 m D+, starts 14 July), E101 101 km (6,700 m D+), E51 51 km (3,100 m D+), E35 35 km (2,500 m D+), E16 16 km (950 m D+), Trail Surprise 15 km (800 m D+), plus a Kids Race; main race day 17 July",
    "qualifyNote": "E101 抽籤須持有效 UTMB Index（任何組別）；E250 須持 UTMB Index 100K 組別，或於 2024 年 1 月 1 日起完成過 100 公里賽事",
    "qualifyNoteEn": "E101 lottery requires a valid UTMB Index (any category); E250 requires a UTMB Index in the 100K category or a finished 100 km run since 1 January 2024",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "stages": [
     {
      "kind": "entry-open",
