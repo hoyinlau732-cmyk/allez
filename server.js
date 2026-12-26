@@ -94,7 +94,11 @@ const byKey = new Map(RACES.map(r => [r.sourceKey, r]));
 // feeds every public surface: the JSON payloads, sitemap, ICS export,
 // assistant/match/compare/checklist retrieval and detail pages.
 const VISIBLE_SPORTS = new Set(['running', 'athletics', 'triathlon']);
-const PUBLIC_RACES = RACES.filter(r => VISIBLE_SPORTS.has(r.sport));
+// Per-race exception (2026-12-26): a shelved-sport race carrying
+// cataloguePublic: true is public on its own. Used for HYROX Hong
+// Kong — the one HYROX stop the catalogue lists publicly; every other
+// shelved-sport entry stays hidden exactly as before.
+const PUBLIC_RACES = RACES.filter(r => VISIBLE_SPORTS.has(r.sport) || r.cataloguePublic === true);
 const publicByKey = new Map(PUBLIC_RACES.map(r => [r.sourceKey, r]));
 
 // --- race payload variants, built once at boot (races.json is static
@@ -2524,8 +2528,8 @@ const OPENAPI_SPEC = require('./openapi');
 // listed. No race counts, no availability promises.
 const LLMS_TXT = `# ALLEZ
 
-> ALLEZ 是一個賽事日曆網站，整理世界各地跑步、田徑及三項鐵人賽事的比賽日期、報名截止時間、報名方法與費用。資料來自各賽事主辦單位的官方頁面，並經核實後刊出；網站目前為 Beta 版，資料持續核實更新中。
-> ALLEZ is a race calendar for running, athletics and triathlon events worldwide: race dates, entry deadlines, how to enter, and entry fees. Information comes from each organiser's official pages and is verified before publication. The site is in Beta; data is verified and updated continuously.
+> ALLEZ 是一個賽事日曆網站，整理世界各地跑步、田徑及三項鐵人賽事的比賽日期、報名截止時間、報名方法與費用，另收錄 HYROX 香港站。資料來自各賽事主辦單位的官方頁面，並經核實後刊出；網站目前為 Beta 版，資料持續核實更新中。
+> ALLEZ is a race calendar for running, athletics and triathlon events worldwide — plus the HYROX Hong Kong race: race dates, entry deadlines, how to enter, and entry fees. Information comes from each organiser's official pages and is verified before publication. The site is in Beta; data is verified and updated continuously.
 
 ## 主要頁面 Key pages
 
@@ -2567,6 +2571,7 @@ const LLMS_TXT = `# ALLEZ
 - keyRace=1：重點海外賽事。Key overseas races.
 - hasPkg=1：設有連酒店套票的賽事。Races with a hotel package.
 - coreTier=1：核心賽事——本站資源集中的 80 場核心層（深層指南與覆核優先處理）；記錄內的 coreTier 欄位標示同一層別。Core-tier races: the 80-race core layer where this site concentrates its deep guides and re-verification; the coreTier field in each record marks the same tier.
+- homeTier=1|2：首頁「重點海外賽事」模組的兩層制層別（見下文 homeTier 欄位說明）；只適用於該模組的賽事，其餘賽事沒有此欄位。The homepage key-overseas module tier (see the homeTier field note below); only races in that module carry the field.
 - deadlineWithinDays=N：報名或抽籤將於 N 日內截止（以香港日期計，不包括已截止）。Entry or ballot closing within N days (Hong Kong date, excluding closed races).
 - startAfter=YYYY-MM-DD / startBefore=YYYY-MM-DD：比賽日期範圍（包括該日）。Race-date range, inclusive.
 - q=關鍵字：在中英文賽事名稱及別名中搜尋。Substring search over Chinese and English race names and aliases.
@@ -2595,6 +2600,7 @@ const LLMS_TXT = `# ALLEZ
 - qualifyNote：參賽資格說明（達標時間、年齡下限等主辦單位公布的要求）；qualifyNoteEn 為英文版。Eligibility requirements as published by the organiser (qualifying times, age limits); qualifyNoteEn is the English version.
 - hasPkg / keyRace：true 分別表示設有連酒店套票／屬重點海外賽事。true marks a hotel package / a key overseas race.
 - coreTier：1 表示屬核心賽事層（見上文 coreTier=1 參數）。1 marks a core-tier race (see the coreTier=1 parameter above).
+- homeTier：首頁「重點海外賽事」模組的層別。1＝仍可行動（報名開放／抽籤開放／部分組別開放／即將開報），在首頁置頂顯示；2＝已截止或報名詳情未公布的重點大賽，在首頁摺疊顯示，附下屆抽籤時間（主辦未公布的場次沒有可引用的下屆日期）與下屆開報提醒登記。不在該模組、或已完賽的賽事沒有此欄位。The homepage key-overseas tier: 1 = still actionable (entries open, ballot open, partly open, or opening soon), shown on top; 2 = closed or unannounced majors, shown folded with next-edition ballot timing and a next-edition reminder signup. Races outside the module, or already finished, omit the field.
 - lastVerified：該賽事資料最後核實日期。引用截止時間或費用前，請留意此日期；網站為 Beta 版，資料持續更新，報名或付款前請再到主辦單位官方頁面（sourceUrl）確認。Date the record was last verified. Check it before quoting a deadline or fee; the site is in Beta and data keeps updating, so confirm on the organiser's official page (sourceUrl) before entering or paying.
 
 每場賽事的詳情頁（https://allez.hk/race/<key>）附有 schema.org SportsEvent 結構化資料（JSON-LD）。Each race detail page also carries schema.org SportsEvent structured data (JSON-LD).
@@ -2614,9 +2620,9 @@ const LLMS_TXT = `# ALLEZ
 // a 400 JSON error naming the parameter and the accepted values;
 // numeric limits are clamped; unknown parameters are ignored and
 // echoed back as ignoredParams so a mistyped name is visible.
-const RACE_QUERY_PARAMS = ['region', 'sport', 'raceType', 'phase', 'entryType', 'keyRace', 'hasPkg', 'coreTier', 'deadlineWithinDays', 'startAfter', 'startBefore', 'q', 'limit'];
+const RACE_QUERY_PARAMS = ['region', 'sport', 'raceType', 'phase', 'entryType', 'keyRace', 'hasPkg', 'coreTier', 'homeTier', 'deadlineWithinDays', 'startAfter', 'startBefore', 'q', 'limit'];
 const RACE_QUERY_ENUMS = {
-  sport: ['running', 'athletics', 'triathlon'],
+  sport: ['running', 'athletics', 'triathlon', 'hyrox'],
   raceType: ['road', 'trail', 'track', 'other'],
   entryType: ['ballot', 'fcfs', 'qualifying', 'mixed'],
   // 'open' is the agent-facing group (entry currently possible:
@@ -2631,6 +2637,23 @@ const RACE_QUERY_REGIONS = Array.from(new Set(PUBLIC_RACES.map(r => r.region).fi
 // preracePack), stages and qualifyNote ride along so an assistant
 // answering from a filtered query sees the same facts as the race
 // page (agent-readability extension, 2026-12-19).
+/* Home two-tier (2026-12-26, decided): the homepage key-overseas
+   module's split, mirrored for agents. The module is built from the
+   editorial featured-15 (shell.js FEATURED15), Hong Kong's own
+   flagship excluded (it has its own hub presence). homeTier 1 =
+   still actionable (entries open / ballot open / partly open /
+   opening soon), shown on top; homeTier 2 = closed or unannounced
+   majors, shown folded with next-edition timing and a reminder
+   signup. Races outside the module, or already finished, carry no
+   homeTier. */
+const HOME_FEATURED15_SRV = ['schkm-2027', 'taipei-marathon-2026', 'xiamen-marathon-2027', 'kyoto-marathon-2027', 'osaka-marathon-2027', 'tokyo-marathon-2027', 'wan-jin-shi-marathon-2027', 'seoul-marathon-2027', 'boston-marathon-2027', 'london-marathon-2027', 'gold-coast-marathon-2027', 'berlin-marathon-2027', 'chicago-marathon-2027', 'nyc-marathon-2027', 'valencia-marathon-2027'];
+function homeTierSrv(r, phase) {
+  if (HOME_FEATURED15_SRV.indexOf(r.sourceKey) < 0) return 0;
+  if (r.region === 'hong_kong') return 0;
+  const d = r.endDate || r.startDate;
+  if (d && d < hkToday()) return 0;
+  return (phase === 'open' || phase === 'ballot-open' || phase === 'partial' || phase === 'upcoming') ? 1 : 2;
+}
 function agentRace(r, phase) {
   const o = {
     key: r.sourceKey,
@@ -2711,6 +2734,8 @@ function agentRace(r, phase) {
   if (r.preracePack) o.preracePack = r.preracePack;
   o.hasPkg = hasLivePackageSrv(r);
   o.keyRace = !!r.keyRace;
+  const homeTier = homeTierSrv(r, phase);
+  if (homeTier) o.homeTier = homeTier;
   if (r.coreTier) o.coreTier = r.coreTier;
   if (r.lastVerified) o.lastVerified = r.lastVerified;
   if (r.sourceUrl) o.sourceUrl = r.sourceUrl;
@@ -2737,6 +2762,12 @@ function raceQueryResponse(sp) {
     if (v === '1' || v === 'true') filters[p] = true;
     else if (v === '0' || v === 'false') filters[p] = false;
     else return bad(p, raw, ['1', '0']);
+  }
+  if (sp.has('homeTier')) {
+    const raw = sp.get('homeTier');
+    const v = String(raw).trim();
+    if (v === '1' || v === '2') filters.homeTier = Number(v);
+    else return bad('homeTier', raw, ['1', '2']);
   }
   if (sp.has('deadlineWithinDays')) {
     const raw = sp.get('deadlineWithinDays');
@@ -2791,6 +2822,7 @@ function raceQueryResponse(sp) {
       if (!hay.includes(qLower)) continue;
     }
     const phase = entryPhaseSrv(r);
+    if (filters.homeTier !== undefined && homeTierSrv(r, phase) !== filters.homeTier) continue;
     if (filters.phase) {
       const ok = filters.phase === 'open'
         ? (phase === 'open' || phase === 'ballot-open' || phase === 'partial')
