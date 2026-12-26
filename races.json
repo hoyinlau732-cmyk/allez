@@ -2075,15 +2075,15 @@
    "venue": "Asiaworld-Expo, 1 Airport Expo Blvd, Chek Lap Kok, Hong Kong",
    "organiser": "HYROX / AIA",
    "eventsNote": "8 x 1km跑步加8個健身站；設Open/Pro單人、Doubles/Doubles Pro雙人、Relay接力及Adaptive組別",
-   "entryMethod": "官網先到先得購票，設Buy Tickets連結；外地參加者可報名",
-   "feeNote": "官方賽事頁未有列明票價，購票時顯示；慈善票需籌款最少HK$3,000（單人）／HK$6,000（雙人）",
+   "entryMethod": "於 HYROX 官方售票平台先到先得購票，按組別及比賽日購買；售罄組別不時有少量名額重新放出，以官方售票頁為準",
+   "feeNote": "單人組 HK$1,080；雙人組每人 HK$1,025；接力組每人 HK$780；觀眾票每人每日 HK$200（未包手續費及 Flex 附加選項）。慈善票需籌款最少 HK$3,000（單人）／HK$6,000（雙人）",
    "entryDeadline": null,
-   "entryOpenDate": null,
+   "entryOpenDate": "2026-08-27",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": "first_come",
-   "entryStatus": "open",
+   "entryStatus": "partial",
    "prizeNote": "官方未有公佈獎金；設年齡組別頒獎及Pro組別世錦賽資格名額",
    "certNote": null,
    "guideSteps": [
@@ -2097,14 +2097,15 @@
     "比賽日攜帶身份證登記"
    ],
    "sourceUrl": "https://hyrox.com/event/hyrox-hong-kong/",
-   "note": "狀態變更：原儲存為closed，官網賽事頁現顯示Buy Tickets，即重新有票／仍在售票；賽期為1月7至10日共4日，非單日。",
+   "note": "賽事為期四日，各組別分日進行；個人出發時間於賽前約三日於官網公布，不設更改。",
    "deep": {
     "cert": null,
     "elevation": null,
     "weather": null,
     "qualify": "參賽未有成績門檻（購票參賽）；Pro 組別部分年齡組別設有世界錦標賽資格名額（官方賽事頁）",
     "sources": [
-     "https://hyrox.com/event/hyrox-hong-kong/"
+     "https://hyrox.com/event/hyrox-hong-kong/",
+     "https://hk.hyrox.com/event/hyrox-hong-kong-season-26-27-s7u9ly/6a855f44bd29d818c44e9c95"
     ]
    },
    "lastYearNote": null,
@@ -2122,6 +2123,90 @@
     "Pay and confirm",
     "Check your start time about 3 days before the race",
     "Bring your ID card to register on race day"
+   ],
+   "cataloguePublic": true,
+   "entryType": "fcfs",
+   "tbcKind": "unannounced",
+   "lastVerified": "2026-12-26",
+   "venueEn": "AsiaWorld-Expo, 1 Airport Expo Blvd, Chek Lap Kok, Hong Kong",
+   "organiserEn": "HYROX / AIA",
+   "eventsNoteEn": "8 x 1km runs alternating with 8 workout stations; Singles Open/Pro, Doubles/Doubles Pro, Relay and Adaptive categories",
+   "entryMethodEn": "First-come, first-served tickets on the official HYROX ticket shop — choose your category and race day. Sold-out categories occasionally release a small number of places again; check the official ticket page.",
+   "feeNoteEn": "Singles HK$1,080; Doubles HK$1,025 per person; Relay HK$780 per person; spectator tickets HK$200 per person per day (before booking fees and Flex add-ons). Charity tickets require minimum fundraising of HK$3,000 (singles) / HK$6,000 (doubles).",
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "單人組（Open／Pro）",
+      "amount": 1080,
+      "currency": "HKD",
+      "unit": null,
+      "labelEn": "Singles (Open / Pro)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "雙人組（每人）",
+      "amount": 1025,
+      "currency": "HKD",
+      "unit": "per-person",
+      "labelEn": "Doubles (per person)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "接力組（每人）",
+      "amount": 780,
+      "currency": "HKD",
+      "unit": "per-person",
+      "labelEn": "Relay (per person)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "觀眾票（每人每日）",
+      "amount": 200,
+      "currency": "HKD",
+      "unit": "per-person",
+      "labelEn": "Spectator ticket (per person, per day)"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 1080,
+     "currency": "HKD",
+     "kind": "entry"
+    }
+   },
+   "stages": [
+    {
+     "kind": "entry-open",
+     "date": "2026-08-27",
+     "time": null,
+     "tzLabelZh": null,
+     "tzLabelEn": null,
+     "ianaZone": null,
+     "timeHkt": null
+    },
+    {
+     "kind": "race",
+     "date": "2027-01-07",
+     "time": null,
+     "tzLabelZh": null,
+     "tzLabelEn": null,
+     "ianaZone": null,
+     "timeHkt": null,
+     "endDate": "2027-01-10",
+     "startTimeNoteZh": null,
+     "startTimeNoteEn": null
+    }
+   ],
+   "partialNote": "大部分組別已售罄；截至 2026 年 12 月 26 日，官方售票頁仍有餘額的組別包括女子公開單人（1 月 7 日）、女子 Pro 單人（1 月 8 日）及男子、女子接力（1 月 9 日），觀眾票四日均有售。",
+   "partialNoteEn": "Most categories are sold out. As of 26 Dec 2026 the official ticket shop still had places in Women’s Open Singles (7 Jan), Women’s Pro Singles (8 Jan) and the Men’s and Women’s Relays (9 Jan); spectator tickets were on sale for all four days.",
+   "noteEn": "The event runs over four days, with categories split across the days. Individual start times are published on the official site about three days before the race and cannot be changed.",
+   "docsList": [
+    "比賽日登記須出示身份證明文件正本，不設代領"
+   ],
+   "docsListEn": [
+    "Photo ID is required for check-in; collecting on behalf of others is not allowed"
    ]
   },
   {
@@ -2316,8 +2401,8 @@
    },
    "deadlineTimeHkt": "00:59（翌日）",
    "eventsNoteEn": "100K LANGBIANG (101K), 50K ELEPHANT (54.3K), 20K PINHATT (22.2K), 10K TUYEN LAM (10.9K); the 100K, 50K and 20K have closed and the 10K has also closed. The official UTMB World Series events list also shows a 5K XUANHUONG (10 January 2027, Lam Vien Square) marked as registrations open, but the event's own entry-information page lists only the 100K/50K/20K/10K, with no published 5K fee or exact 5K closing date — to be confirmed.",
-   "partialNote": null,
-   "partialNoteEn": null,
+   "partialNote": "100K、50K、20K 已截止（名額已滿）；10K 仍接受報名至 2026 年 12 月 25 日 23:59（越南時間 GMT+7；香港時間 12 月 26 日 00:59）或額滿即止。",
+   "partialNoteEn": "The 100K, 50K and 20K have closed (full); the 10K remains open until 23:59 on 25 December 2026 (Vietnam time, GMT+7; 00:59 Hong Kong time on 26 December) or until full.",
    "noteEn": "The official course pages show the 100K, 50K and 20K are full; 10K entry also closed at 23:59 on 25 December 2026 (Vietnam time, GMT+7; 00:59 Hong Kong time on 26 December), so entries for every category in this edition have now closed. Official sources disagree on the 5K category — see the category notes."
   },
   {
@@ -12882,8 +12967,8 @@
    },
    "tbcKind": null,
    "entryType": "mixed",
-   "qualifyNote": "一般組別資格：比賽日年滿 19 歲的女性跑手（海外組別以先到先得方式報名，毋須抽籤）；賽事限時 7 小時。精英組別須為2026年度日本陸連註冊選手，並於2025年3月1日或之後在認證賽事跑出指定成績：全馬3小時00分00秒以內、30公里2小時02分00秒以內、半馬1小時20分00秒以內、20公里（20,000米）1小時15分00秒以內或10公里（10,000米）35分00秒以內（任一達標即可）。",
-   "qualifyNoteEn": "General category: women runners aged 19 or over on race day (the overseas category is first come, first served, with no ballot); the race time limit is 7 hours. The elite category is for runners registered with the Japan Association of Athletics Federations for 2026 who have run a specified qualifying time at a certified race on or after 1 March 2025: a marathon in 3:00:00 or faster, a 30km in 2:02:00 or faster, a half marathon in 1:20:00 or faster, a 20km (20,000m) in 1:15:00 or faster, or a 10km (10,000m) in 35:00 or faster (any one standard suffices).",
+   "qualifyNote": "一般組別資格：比賽日年滿 19 歲的女性跑手（海外組別以先到先得方式報名，毋須抽籤）；賽事限時 7 小時。精英組別須為2026年度日本陸連註冊選手，並於2025年3月1日或之後在認證賽事跑出指定成績，例如全馬3小時00分00秒以內或半馬1小時20分00秒以內。",
+   "qualifyNoteEn": "General category: women runners aged 19 or over on race day (the overseas category is first come, first served, with no ballot); the race time limit is 7 hours. The elite category is for runners registered with the Japan Association of Athletics Federations for 2026 who have run a specified qualifying time at a certified race on or after 1 March 2025, e.g. a marathon in 3:00:00 or faster or a half marathon in 1:20:00 or faster.",
    "lastVerified": "2026-12-26",
    "keyRace": true,
    "feeNoteEn": "Overseas early ¥24,000 (11–24 Aug) / Overseas regular ¥25,000 (25 Aug – 25 Dec) / Elite ¥19,000 (1 Dec 2026 – 1 Feb 2027) / General (ballot) ¥19,000 (ballot closed on 24 Sep); an administrative fee also applies — see the JTB entry page for the amount",
@@ -12970,7 +13055,7 @@
     ],
     "surcharges": [],
     "headline": {
-     "amount": 19000,
+     "amount": 25000,
      "currency": "JPY",
      "kind": "entry"
     }
@@ -13190,8 +13275,8 @@
      "closeTz": "日本時間",
      "closeTzEn": "Japan time",
      "closeTimeHkt": "22:59",
-     "noteZh": "精英組別須為 2026 年度日本陸連註冊選手，並於 2025 年 3 月 1 日或之後在認證賽事跑出指定成績（達標成績：全馬 3:00:00 以內、30公里 2:02:00 以內、半馬 1:20:00 以內、20公里 1:15:00 以內或10公里 35:00 以內，任一達標即可）；報名期為 2026 年 12 月 1 日 12:00 至 2027 年 2 月 1 日 23:59（日本時間），費用 ¥19,000。",
-     "noteEn": "The elite category is for runners registered with the Japan Association of Athletics Federations for 2026 who have run a specified qualifying time at a certified race on or after 1 March 2025 (qualifying standards: a marathon in 3:00:00 or faster, a 30km in 2:02:00 or faster, a half marathon in 1:20:00 or faster, a 20km in 1:15:00 or faster, or a 10km in 35:00 or faster — any one suffices); entry runs from 12:00 on 1 December 2026 to 23:59 on 1 February 2027 (Japan time), fee ¥19,000."
+     "noteZh": "精英組別須為 2026 年度日本陸連註冊選手，並於 2025 年 3 月 1 日或之後在認證賽事跑出指定成績（例如全馬 3:00:00 以內或半馬 1:20:00 以內）；報名期為 2026 年 12 月 1 日 12:00 至 2027 年 2 月 1 日 23:59（日本時間），費用 ¥19,000。",
+     "noteEn": "The elite category is for runners registered with the Japan Association of Athletics Federations for 2026 who have run a specified qualifying time at a certified race on or after 1 March 2025 (e.g. a marathon in 3:00:00 or faster, or a half marathon in 1:20:00 or faster); entry runs from 12:00 on 1 December 2026 to 23:59 on 1 February 2027 (Japan time), fee ¥19,000."
     }
    ]
   },
@@ -34104,13 +34189,13 @@
    "venue": "紐卡素市中心 → South Shields（全球最大半馬）",
    "organiser": "The Great Run Company",
    "eventsNote": "半程馬拉松（63,000 人）",
-   "entryMethod": "抽籤制：第一輪抽籤於 2026 年 9 月 7 日開放、9 月 20 日 23:59（英國時間）截止、9 月 21 日抽籤，費用 £70 只於中籤時收取；第二輪抽籤於 2027 年 1 月 4 日 08:00 至 1 月 10 日 12:00（英國時間）舉行，1 月 12 日抽籤，結果於 1 月 13 日 17:00 前以電郵通知；另設慈善名額。",
-   "feeNote": "£70（中籤先收費）",
+   "entryMethod": "抽籤制（經官方平台 Let's Do This 申請，申請時填寫付款資料，只於中籤時扣款）：第一輪抽籤已完——2026 年 9 月 7 日開放、9 月 20 日 23:59（英國時間）截止、9 月 21 日抽籤。第二輪（最後一輪）抽籤於 2027 年 1 月 4 日 08:00 至 1 月 10 日 12:00（英國時間）開放，約 1 月 12 日抽籤，結果於 1 月 13 日 17:00 前以電郵通知；另設慈善名額。",
+   "feeNote": "報名費 £70，另加平台處理費 £3.50，中籤實際收費合共 £73.50（只於中籤時收取）；加購 iTAB 個人化獎牌配件合共 £81.90",
    "entryDeadline": null,
    "entryOpenDate": null,
-   "ballotOpenDate": "2026-09-07",
-   "ballotCloseDate": "2026-09-20",
-   "ballotResultDate": "2026-09-21",
+   "ballotOpenDate": "2027-01-04",
+   "ballotCloseDate": "2027-01-10",
+   "ballotResultDate": "2027-01-13",
    "entryMethodType": null,
    "entryStatus": "tbc",
    "prizeNote": null,
@@ -34129,7 +34214,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "£70 (charged only if selected in the ballot)",
+   "feeNoteEn": "Entry fee £70 plus a £3.50 booking/processing fee — £73.50 in total, charged only if you are drawn; £81.90 with the optional iTAB medal insert.",
    "guideStepsEn": [
     "Entries are by ballot: create an account on the official site or designated platform and apply within the announced application period (most charge only if you are drawn).",
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
@@ -34140,14 +34225,14 @@
    "deadlineTime": null,
    "deadlineTz": "英國時間",
    "deadlineTzEn": "UK time",
-   "lastVerified": "2026-12-24",
-   "entryMethodEn": "Ballot entry: the first ballot opened on 7 September 2026, closed at 23:59 (UK time) on 20 September 2026 and was drawn on 21 September 2026; the £70 fee is charged only if selected. A second ballot runs from 08:00 on 4 January 2027 to 12:00 on 10 January 2027 (UK time), with the draw expected on or around 12 January 2027 and results emailed by 17:00 on 13 January 2027. Charity places are also available.",
+   "lastVerified": "2026-12-26",
+   "entryMethodEn": "Ballot entry via Let's Do This, the official booking platform (card details are taken when you apply and you are charged only if drawn). The first ballot is completed: it opened on 7 September 2026, closed at 23:59 (UK time) on 20 September 2026 and was drawn on 21 September 2026. The second and final ballot runs from 08:00 on 4 January 2027 to 12:00 on 10 January 2027 (UK time), with the draw expected on or around 12 January 2027 and results emailed by 17:00 on 13 January 2027. Charity places are also available.",
    "deadlineTimeHkt": null,
-   "ballotOpenTime": null,
+   "ballotOpenTime": "08:00",
    "ballotOpenTz": "英國時間",
    "ballotOpenTzEn": "UK time",
-   "ballotOpenTimeHkt": null,
-   "ballotResultTime": null,
+   "ballotOpenTimeHkt": "16:00",
+   "ballotResultTime": "17:00",
    "ballotResultTz": "英國時間",
    "ballotResultTzEn": "UK time",
    "nameJa": "グレートノースラン",
@@ -34183,9 +34268,26 @@
       "labelEn": "Half marathon"
      }
     ],
-    "surcharges": [],
+    "surcharges": [
+     {
+      "kind": "processing",
+      "labelZh": "平台處理費",
+      "labelEn": "Booking/processing fee",
+      "amount": 3.5,
+      "currency": "GBP",
+      "unit": null
+     },
+     {
+      "kind": "optional",
+      "labelZh": "iTAB 個人化獎牌配件（可選）",
+      "labelEn": "iTAB personalised medal insert (optional)",
+      "amount": 8.4,
+      "currency": "GBP",
+      "unit": null
+     }
+    ],
     "headline": {
-     "amount": 70,
+     "amount": 73.5,
      "currency": "GBP",
      "kind": "entry"
     }
@@ -34193,12 +34295,50 @@
    "stages": [
     {
      "kind": "ballot-open",
+     "date": "2026-09-07",
+     "time": null,
+     "tzLabelZh": "英國時間",
+     "tzLabelEn": "UK time",
+     "ianaZone": "Europe/London",
+     "timeHkt": null,
+     "reference": true,
+     "labelZh": "第一輪抽籤開始（已完）",
+     "labelEn": "First ballot opens (completed)"
+    },
+    {
+     "kind": "ballot-close",
+     "date": "2026-09-20",
+     "time": "23:59",
+     "tzLabelZh": "英國時間",
+     "tzLabelEn": "UK time",
+     "ianaZone": "Europe/London",
+     "timeHkt": "06:59",
+     "reference": true,
+     "labelZh": "第一輪抽籤截止（已完）",
+     "labelEn": "First ballot closes (completed)"
+    },
+    {
+     "kind": "ballot-result",
+     "date": "2026-09-21",
+     "time": null,
+     "tzLabelZh": "英國時間",
+     "tzLabelEn": "UK time",
+     "ianaZone": "Europe/London",
+     "timeHkt": null,
+     "reference": true,
+     "labelZh": "第一輪抽籤結果（已完）",
+     "labelEn": "First ballot results (completed)"
+    },
+    {
+     "kind": "ballot-open",
      "date": "2027-01-04",
      "time": "08:00",
      "tzLabelZh": "英國時間",
      "tzLabelEn": "UK time",
      "ianaZone": "Europe/London",
-     "timeHkt": "16:00"
+     "timeHkt": "16:00",
+     "labelZh": "第二輪抽籤開始",
+     "labelEn": "Second ballot opens"
     },
     {
      "kind": "ballot-close",
@@ -34207,7 +34347,9 @@
      "tzLabelZh": "英國時間",
      "tzLabelEn": "UK time",
      "ianaZone": "Europe/London",
-     "timeHkt": "20:00"
+     "timeHkt": "20:00",
+     "labelZh": "第二輪抽籤截止",
+     "labelEn": "Second ballot closes"
     },
     {
      "kind": "ballot-result",
@@ -34216,7 +34358,9 @@
      "tzLabelZh": "英國時間",
      "tzLabelEn": "UK time",
      "ianaZone": "Europe/London",
-     "timeHkt": "01:00"
+     "timeHkt": "01:00",
+     "labelZh": "第二輪結果公布",
+     "labelEn": "Second ballot results announced"
     },
     {
      "kind": "race",
@@ -34231,9 +34375,12 @@
      "startTimeNoteEn": null
     }
    ],
-   "ballotCloseTime": null,
-   "ballotCloseTimeHkt": null,
-   "tbcKind": null
+   "ballotCloseTime": "12:00",
+   "ballotCloseTimeHkt": "20:00",
+   "tbcKind": "upcoming",
+   "ballotCloseTz": "英國時間",
+   "ballotCloseTzEn": "UK time",
+   "ballotResultTimeHkt": "01:00"
   },
   {
    "sourceKey": "im-france-2027",
