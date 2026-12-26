@@ -10443,7 +10443,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "一般組別不設成績門檻，但須符合資格文件要求：2027 年 FIDAL 屬會會員，或持 Runcard（20 歲以上）連有效田徑醫療證書，或 Runcard-EPS；海外跑手可憑所屬國家田徑總會會籍連自我聲明參加競賽組，或參加非競賽旅遊組別。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -10899,7 +10899,7 @@
    "eventsNote": "全程馬拉松、10K、5K 健康跑",
    "entryMethod": "經官網「Foreigner Registration」先到先得，分三輪接受申請；第三輪（最後一輪）已於 2026 年 12 月 22 日結束申請，繳費期至 12 月 24 日 23:59（韓國時間）屆滿，大會未有公布第四輪，一般報名已經截止。官網報名與套票為不同渠道：套票名額由 Holication 售賣，不受官網輪次時間限制。",
    "feeNote": "全馬 KRW 90,000；10K KRW 60,000；5K 健康跑 KRW 30,000",
-   "entryDeadline": "2026-12-24",
+   "entryDeadline": "2026-12-22",
    "entryOpenDate": "2026-10-12",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
@@ -10930,7 +10930,7 @@
     "soldOut": false
    },
    "feeNoteEn": "Marathon KRW 90,000; 10K KRW 60,000; 5K health run KRW 30,000",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-26",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Round 3 has two separate steps: first submit your application on the official site on 22 December 2026, 10:00–18:00 Korea time (09:00–17:00 Hong Kong time). No payment is taken at this stage.",
@@ -11277,7 +11277,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-26",
    "fee": {
     "status": "published",
     "items": [
@@ -11595,7 +11595,7 @@
    "entryType": "mixed",
    "qualifyNote": "100K 組別須持有有效 UTMB Index（至少 50K 級別）；50K 組別須持有有效 UTMB Index（至少 20K 級別）；25K 及 10K 不設 Index 要求。所有跑手須先開設 MyUTMB 帳戶。",
    "qualifyNoteEn": "100K: a valid UTMB Index of at least the 50K category is required; 50K: a valid UTMB Index of at least the 20K category; 25K and 10K: no Index requirement. All runners must first open a MyUTMB account.",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-26",
    "startTime": "04:00（100K）・05:30（50K）・06:00（25K）・07:00（10K）",
    "startTimeEn": "04:00 (100K) · 05:30 (50K) · 06:00 (25K) · 07:00 (10K)",
    "nameJa": "エクストレイル墾丁 by UTMB",
@@ -12308,7 +12308,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-26",
    "startTime": "07:00（全場；職業輪椅組 06:30、職業及精英女子組 06:40 先行）",
    "startTimeEn": "07:00 (full field; pro wheelchair 06:30, pro/elite women 06:40)",
    "noteEn": "General entry and the marathon charity / Team TMF places have all sold out; for the marathon only the Team TMF waiting list remains (Team TMF places for the charity half marathon and the LA 5K do not include the marathon)."
@@ -14225,7 +14225,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "須於比賽日年滿 18 歲；賽事設 2027 年 IRONMAN 70.3 世界錦標賽資格名額。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-26",
    "nameJa": "IRONMAN 70.3 珠海・横琴",
    "organiserJa": "IRONMAN",
    "venueJa": "珠海・横琴",
@@ -14309,7 +14309,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "須於比賽日年滿 18 歲；賽事設 IRONMAN 70.3 世界錦標賽資格名額，接力隊伍不設資格名額。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-26",
    "nameJa": "IRONMAN 70.3 ラオアグ",
    "organiserJa": "IRONMAN",
    "venueJa": "フィリピン・北イロコス州ラオアグ市",
@@ -14629,7 +14629,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "須於比賽日年滿 18 歲；賽事設 IRONMAN 70.3 世界錦標賽資格名額。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-26",
    "noteEn": "New first edition: Doha, 20 March 2027; the main race has sold out. The race weekend runs 18–20 March, with the main race on 20 March at Old Doha Port and IRONKIDS on 19 March."
   },
   {
@@ -15445,7 +15445,7 @@
     "Pay and confirm"
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-26",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -36988,7 +36988,7 @@
    ],
    "entryMethodEn": "First come, first served via the official site with a MyUTMB account: priority entry for UTMB Index holders opened 1 Dec 2026, general entry followed on 3 Dec 2026 subject to availability; the inaugural edition sold out on the first day — charity bibs follow in early 2027 (details to be announced)",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -38005,7 +38005,7 @@
    "certUrl": null,
    "tbcKind": "upcoming",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "keyRace": true,
    "feeNoteEn": "Marathon €150 (race top included); half marathon €45 (sold out); 7.5K €25 (still open); no separate transaction fee has been published by the organiser — the checkout total on the official entry page applies.",
    "guideStepsEn": [
@@ -39366,7 +39366,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-26",
    "fee": {
     "status": "published",
     "items": [
