@@ -3630,15 +3630,22 @@ function entryRoutesOf(r) {
   if (r.entryType === 'fcfs' || r.entryType === 'qualifying') mainKind = r.entryType;
   else if (r.entryType === 'mixed') {
     if (hasBallot && r.entryDeadline && r.entryDeadline !== r.ballotCloseDate) {
-      if (!hasType('fcfs')) routes.push({ type: 'fcfs', derived: true, labelZh: r.deadlineLabelZh || '海外報名截止', labelEn: r.deadlineLabelEn || 'Overseas entry deadline',
-        openDate: r.entryOpenDate, openTime: r.openTime, openTz: r.openTz, openTzEn: r.openTzEn, openTimeHkt: r.openTimeHkt,
-        closeDate: r.entryDeadline, closeTime: r.deadlineTime, closeTz: r.deadlineTz, closeTzEn: r.deadlineTzEn, closeTimeHkt: r.deadlineTimeHkt });
+      if (!hasType('fcfs')) { var eoS3 = stageOf(r, 'entry-open'), ecS3 = stageOf(r, 'entry-close'); routes.push({ type: 'fcfs', derived: true, labelZh: r.deadlineLabelZh || '海外報名截止', labelEn: r.deadlineLabelEn || 'Overseas entry deadline',
+        openDate: r.entryOpenDate, openTime: r.openTime || (eoS3 && eoS3.date === r.entryOpenDate ? eoS3.time : null), openTz: r.openTz || (eoS3 && eoS3.date === r.entryOpenDate ? eoS3.tzLabelZh : null), openTzEn: r.openTzEn || (eoS3 && eoS3.date === r.entryOpenDate ? eoS3.tzLabelEn : null), openTimeHkt: r.openTimeHkt || (eoS3 && eoS3.date === r.entryOpenDate ? eoS3.timeHkt : null),
+        closeDate: r.entryDeadline, closeTime: r.deadlineTime || (ecS3 && ecS3.date === r.entryDeadline ? ecS3.time : null), closeTz: r.deadlineTz || (ecS3 && ecS3.date === r.entryDeadline ? ecS3.tzLabelZh : null), closeTzEn: r.deadlineTzEn || (ecS3 && ecS3.date === r.entryDeadline ? ecS3.tzLabelEn : null), closeTimeHkt: r.deadlineTimeHkt || (ecS3 && ecS3.date === r.entryDeadline ? ecS3.timeHkt : null) }); }
     } else if (!hasBallot) { var ps0 = routePhaseStatus(r); if (ps0 !== 'unannounced' && ps0 !== 'unchecked') mainKind = 'fcfs'; }
   } else if (!r.entryType && entryMethodKind(r) === 'fcfs') { var ps1 = routePhaseStatus(r); if (ps1 !== 'unannounced' && ps1 !== 'unchecked') mainKind = 'fcfs'; }
   if (mainKind && !hasType(mainKind)) {
+    // Bridge Turn 60 (R231): the main route must fall back to the
+    // entry-open / entry-close stages for its window times, like the
+    // ballot derivation above (R137). Records that store the verified
+    // opening time only on the stage (Detroit 00:00 ET, Seoul, Boston…)
+    // otherwise rendered 開報時刻：官方未公布 on the route row while
+    // every other surface quoted the verified time.
+    var eoS2 = stageOf(r, 'entry-open'), ecS2 = stageOf(r, 'entry-close');
     var mr = { type: mainKind, derived: true, main: true, phaseStatus: routePhaseStatus(r),
-      openDate: r.entryOpenDate, openTime: r.openTime, openTz: r.openTz, openTzEn: r.openTzEn, openTimeHkt: r.openTimeHkt,
-      closeDate: r.entryDeadline, closeTime: r.deadlineTime, closeTz: r.deadlineTz, closeTzEn: r.deadlineTzEn, closeTimeHkt: r.deadlineTimeHkt };
+      openDate: r.entryOpenDate, openTime: r.openTime || (eoS2 && eoS2.date === r.entryOpenDate ? eoS2.time : null), openTz: r.openTz || (eoS2 && eoS2.date === r.entryOpenDate ? eoS2.tzLabelZh : null), openTzEn: r.openTzEn || (eoS2 && eoS2.date === r.entryOpenDate ? eoS2.tzLabelEn : null), openTimeHkt: r.openTimeHkt || (eoS2 && eoS2.date === r.entryOpenDate ? eoS2.timeHkt : null),
+      closeDate: r.entryDeadline, closeTime: r.deadlineTime || (ecS2 && ecS2.date === r.entryDeadline ? ecS2.time : null), closeTz: r.deadlineTz || (ecS2 && ecS2.date === r.entryDeadline ? ecS2.tzLabelZh : null), closeTzEn: r.deadlineTzEn || (ecS2 && ecS2.date === r.entryDeadline ? ecS2.tzLabelEn : null), closeTimeHkt: r.deadlineTimeHkt || (ecS2 && ecS2.date === r.entryDeadline ? ecS2.timeHkt : null) };
     if (entryWindow(r)) mr.windowText = entryWindowText(r);
     // Wave 18: a segmented opening replaces the main route's single
     // open time here too — the routes section must not keep quoting
