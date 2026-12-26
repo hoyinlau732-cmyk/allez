@@ -12,7 +12,7 @@ module.exports = {
   info: {
     title: 'ALLEZ Race Data API',
     version: '1.0.0',
-    description: 'ALLEZ 是一個賽事日曆網站，整理世界各地跑步、田徑及三項鐵人賽事的比賽日期、報名截止時間、報名方法與費用。資料來自各賽事主辦單位的官方頁面，並經核實後刊出；網站目前為 Beta 版，資料持續核實更新中。引用截止時間或費用前，請留意每場賽事的 lastVerified（最後核實日期），並在報名或付款前再到主辦單位官方頁面（sourceUrl）確認。\n\nALLEZ is a race calendar for running, athletics and triathlon events worldwide: race dates, entry deadlines, how to enter, and entry fees. Information comes from each organiser\'s official pages and is verified before publication. The site is in Beta; data is verified and updated continuously. Before quoting a deadline or fee, check the race\'s lastVerified date, and confirm on the organiser\'s official page (sourceUrl) before entering or paying.',
+    description: 'ALLEZ 是一個賽事日曆網站，整理世界各地跑步、田徑及三項鐵人賽事的比賽日期、報名截止時間、報名方法與費用，另收錄 HYROX 香港站。資料來自各賽事主辦單位的官方頁面，並經核實後刊出；網站目前為 Beta 版，資料持續核實更新中。引用截止時間或費用前，請留意每場賽事的 lastVerified（最後核實日期），並在報名或付款前再到主辦單位官方頁面（sourceUrl）確認。\n\nALLEZ is a race calendar for running, athletics and triathlon events worldwide — plus the HYROX Hong Kong race: race dates, entry deadlines, how to enter, and entry fees. Information comes from each organiser\'s official pages and is verified before publication. The site is in Beta; data is verified and updated continuously. Before quoting a deadline or fee, check the race\'s lastVerified date, and confirm on the organiser\'s official page (sourceUrl) before entering or paying.',
     contact: { name: 'ALLEZ', url: 'https://allez.hk/about' }
   },
   servers: [{ url: 'https://allez.hk', description: 'ALLEZ production site' }],
@@ -30,7 +30,7 @@ module.exports = {
         operationId: 'queryRaces',
         parameters: [
           { name: 'region', in: 'query', required: false, description: 'Region code as stored in the catalogue. 地區代碼。', schema: { type: 'string', enum: ['andorra', 'argentina', 'australia', 'austria', 'brazil', 'canada', 'chile', 'china', 'croatia', 'czechia', 'denmark', 'ecuador', 'finland', 'france', 'germany', 'greece', 'hong_kong', 'iceland', 'india', 'indonesia', 'ireland', 'italy', 'japan', 'korea', 'latvia', 'malaysia', 'mexico', 'netherlands', 'new_zealand', 'norway', 'oman', 'panama', 'peru', 'philippines', 'poland', 'portugal', 'qatar', 'romania', 'singapore', 'slovenia', 'south_africa', 'spain', 'sweden', 'switzerland', 'taiwan', 'thailand', 'turkey', 'uae', 'uk', 'usa', 'vietnam'] }, example: 'japan' },
-          { name: 'sport', in: 'query', required: false, description: 'Sport. 項目類別。', schema: { type: 'string', enum: ['running', 'athletics', 'triathlon'] } },
+          { name: 'sport', in: 'query', required: false, description: 'Sport. 項目類別。', schema: { type: 'string', enum: ['running', 'athletics', 'triathlon', 'hyrox'] } },
           { name: 'raceType', in: 'query', required: false, description: 'Race type. 賽事類型。', schema: { type: 'string', enum: ['road', 'trail', 'track', 'other'] } },
           { name: 'phase', in: 'query', required: false, description: 'Entry phase. open is the agent-facing group (entry currently possible: open + ballot-open + partial); the other values are exact phases. 報名狀態。', schema: { type: 'string', enum: ['open', 'ballot-open', 'partial', 'upcoming', 'closed', 'unannounced', 'unchecked'] } },
           { name: 'entryType', in: 'query', required: false, description: 'How entry is allocated. 報名方式。', schema: { type: 'string', enum: ['ballot', 'fcfs', 'qualifying', 'mixed'] } },
@@ -172,7 +172,7 @@ module.exports = {
           nameZh: { type: 'string', description: 'Race name (Traditional Chinese).' },
           nameEn: { type: 'string', description: 'Race name (English).' },
           region: { type: 'string', description: 'Region code as stored.', example: 'spain' },
-          sport: { type: 'string', enum: ['running', 'athletics', 'triathlon'] },
+          sport: { type: 'string', enum: ['running', 'athletics', 'triathlon', 'hyrox'] },
           raceType: { type: 'string', enum: ['road', 'trail', 'track', 'other'] },
           startDate: { type: 'string', format: 'date', description: 'Race date.' },
           venue: { type: 'string', description: 'Venue / start-finish description as published.' },
