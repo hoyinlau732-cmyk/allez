@@ -775,6 +775,14 @@ function fxLine(r) {
     var foundS = [];
     (r.fee.items || []).forEach(function (it) { if (it.fxCard) foundS.push({ code: it.currency, amt: it.fxCardAmt !== undefined ? it.fxCardAmt : it.amount, lbl: EN ? (it.labelEn || it.labelZh || '') : (it.labelZh || '') }); });
     if (!foundS.length) return '';
+    // Cross-check 2026-12-27: when the stored headline is the verified
+    // actual charge (entry fee + mandatory processing fee — Great
+    // North Run £73.50 = £70 + £3.50), the card conversion must use
+    // that headline: converting the lone entry item alone (£70 →
+    // HK$708) understated the real charge beside the summary's
+    // headline-based figure (HK$744). Single flagged item, same
+    // currency only; multi-item ladders keep per-item figures.
+    if (foundS.length === 1 && r.fee.headline && r.fee.headline.currency === foundS[0].code && r.fee.headline.amount && r.fee.headline.amount !== foundS[0].amt) foundS[0].amt = r.fee.headline.amount;
     // Wave E (critique fix, 2026-12-19): with three or more priced
     // items the old rule converted only the first and left the figure
     // unlabelled — on Daegu the lone HK$ figure silently covered just
@@ -6695,8 +6703,15 @@ function keyRow(r) {
   var col = SPORT_COLORS[r.sport] || SPORT_COLORS.other;
   var st = keyStage(r);
   var days = '';
-  if (st && st.n === 0) days = '<div class="cd-days"><div class="n fd">' + (EN ? 'Today' : '今日') + '</div><div class="u">' + (EN ? st.en0 : st.zh0) + '</div></div>';
-  else if (st) days = '<div class="cd-days"><div class="n fd">' + st.n + '</div><div class="u">' + (EN ? st.en : st.zh) + '</div></div>';
+  // Cross-check 2026-12-27: the countdown names its stage, but when the
+  // stage it counts to is not the closing date the row's chip already
+  // shows (NYC: chip shows ballot close 24 Feb while the countdown
+  // counts to the 3 Feb ballot opening), the reader cannot tell which
+  // date the number belongs to. Print the counted-to date under the
+  // unit whenever it differs from that chip date.
+  var stDate = (st && st.d !== r.entryDeadline && st.d !== r.ballotCloseDate && st.d !== r.startDate) ? '<div class="u">' + fmtMD(st.d) + '</div>' : '';
+  if (st && st.n === 0) days = '<div class="cd-days"><div class="n fd">' + (EN ? 'Today' : '今日') + '</div><div class="u">' + (EN ? st.en0 : st.zh0) + '</div>' + stDate + '</div>';
+  else if (st) days = '<div class="cd-days"><div class="n fd">' + st.n + '</div><div class="u">' + (EN ? st.en : st.zh) + '</div>' + stDate + '</div>';
   return '<div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + esc(r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
     + '<div class="meta">' + esc(REGION_ZH[r.region] || r.region || '') + ' · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (verifiedShown(r) ? ' · 資料核實：' + esc(fmtDateYMD(verifiedShown(r))) : '') + '</div>'
@@ -8644,9 +8659,13 @@ function renderCalendar() {
     if (rs.length > 2) chips += '<span class="cal-more">+' + (rs.length - 2) + '</span>';
     var kd = kdDay[key] || {};
     var marks = '';
-    if (dls.length) marks += '<span class="cal-mk"><i class="cal-dot dl"></i>' + dls.length + '</span>';
+    // Bridge Turn 68 (R235): race-level deadlines and route-level
+    // closes are the same category (red 截止) — the cell used to print
+    // them as two separate red counts (e.g. ●4 ●1), which reads as
+    // two different categories. One merged red count per cell.
+    var dlCount = dls.length + (kd.dl ? kd.dl.length : 0);
+    if (dlCount) marks += '<span class="cal-mk"><i class="cal-dot dl"></i>' + dlCount + '</span>';
     if (kd.op) marks += '<span class="cal-mk"><i class="cal-dot op"></i>' + kd.op.length + '</span>';
-    if (kd.dl) marks += '<span class="cal-mk"><i class="cal-dot dl"></i>' + kd.dl.length + '</span>';
     if (kd.rs) marks += '<span class="cal-mk"><i class="cal-dot rs"></i>' + kd.rs.length + '</span>';
     if (kd.py) marks += '<span class="cal-mk"><i class="cal-dot py"></i>' + kd.py.length + '</span>';
     if (rs.length) marks += '<span class="cal-mk"><i class="cal-dot rc"></i>' + rs.length + '</span>';
@@ -8694,7 +8713,7 @@ function calShowDay(key) {
     }
     if (r.ballotResultDate && calResultHkDate(r) === key) kdRows.push({ r: r, t: (EN ? 'Ballot results announced' : '公布抽籤結果') + kdTime(r.ballotResultDate, ballotResultTimeTxt(r)) });
     if (r.ballotPayDeadline === key) kdRows.push({ r: r, t: EN ? 'Payment deadline' : '繳費期限' });
-    if (Array.isArray(r.entryRoutes)) for (var rci2 = 0; rci2 < r.entryRoutes.length; rci2++) { var rc2 = r.entryRoutes[rci2]; if (rc2 && rc2.closeDate && rc2.closeDate !== r.entryDeadline && routeStatusOf(rc2) === 'open' && calRouteCloseHkDate(rc2) === key && !(entryPhase(r) !== 'closed' && !entryWindow(r) && calEffectiveDlHkDate(r) === key)) kdRows.push({ r: r, t: (EN ? (rc2.nameEn || rc2.nameZh || 'Route') : (rc2.nameZh || rc2.nameEn || '途徑')) + (EN ? ' closes' : '截止') + (rc2.closeTime ? timeSuffix(rc2.closeTime, rc2.closeTz, rc2.closeTzEn, rc2.closeTimeHkt, rc2.closeDate) : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')) + movedNote(rc2.closeDate, '') }); }
+    if (Array.isArray(r.entryRoutes)) for (var rci2 = 0; rci2 < r.entryRoutes.length; rci2++) { var rc2 = r.entryRoutes[rci2]; if (rc2 && rc2.closeDate && rc2.closeDate !== r.entryDeadline && routeStatusOf(rc2) === 'open' && calRouteCloseHkDate(rc2) === key && !(entryPhase(r) !== 'closed' && !entryWindow(r) && calEffectiveDlHkDate(r) === key)) { var rcD = daysTo(calRouteCloseHkDate(rc2)); var rcChip = ''; if (rcD !== null && rcD >= 0) rcChip = '<span class="dlchip ' + (rcD <= 7 ? 'dl-warn' : (rcD <= 30 ? 'dl-amber' : 'dl-grey')) + '">' + (EN ? 'Closes' : '截止') + (rcD === 0 ? (EN ? ' today' : '：今日') : (EN ? ' · ' + rcD + (rcD === 1 ? ' day' : ' days') + ' left' : '：還有 ' + rcD + ' 日')) + '</span>'; kdRows.push({ r: r, t: (EN ? (rc2.nameEn || rc2.nameZh || 'Route') : (rc2.nameZh || rc2.nameEn || '途徑')) + (EN ? ' closes' : '截止') + (rc2.closeTime ? timeSuffix(rc2.closeTime, rc2.closeTz, rc2.closeTzEn, rc2.closeTimeHkt, rc2.closeDate) : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')) + movedNote(rc2.closeDate, ''), chip: rcChip }); } }
   });
   var p = key.split('-');
   var head = EN ? (Number(p[1]) + '/' + Number(p[2])) : (Number(p[1]) + '月' + Number(p[2]) + '日');
@@ -8712,7 +8731,13 @@ function calShowDay(key) {
     return '<a class="first-row" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(r)) + '</div><div class="meta">' + dlMeta + '</div></div>' + dlChip(r) + '</a>';
   }).join('');
   rows += kdRows.map(function (k) {
-    return '<a class="first-row" href="/race/' + encodeURIComponent(k.r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(k.r)) + '</div><div class="meta">' + k.t + (k.r.startDate ? (EN ? ' · race ' : ' · 比賽 ') + fmtMDW(k.r.startDate) : '') + '</div></div>' + statusBadge(k.r) + '</a>';
+    // Bridge Turn 68 (R235): a route-close row must read as a
+    // deadline — it carries its own countdown chip (same treatment
+    // as the deadlines page), not the race-level status badge,
+    // which beside a 截止 row read as an opening signal (Austin
+    // Elite Field showed 接受報名 next to its 31 Dec close while
+    // /deadlines counted the same close down as a deadline).
+    return '<a class="first-row" href="/race/' + encodeURIComponent(k.r.sourceKey) + '" style="text-decoration:none;color:inherit"><div><div class="nm">' + esc(dispName(k.r)) + '</div><div class="meta">' + k.t + (k.r.startDate ? (EN ? ' · race ' : ' · 比賽 ') + fmtMDW(k.r.startDate) : '') + '</div></div>' + (k.chip || statusBadge(k.r)) + '</a>';
   }).join('');
   box.innerHTML = '<div class="mine-gt">' + head + '</div>' + rows;
   calFocusDay(box);
