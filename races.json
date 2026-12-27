@@ -36796,7 +36796,7 @@
    "organiser": "Maratona Clube de Portugal",
    "eventsNote": "全馬（10 月 9 日）；半馬及 8K 於 10 月 10 日",
    "entryMethod": "先到先得，經主辦單位官方網上報名表報名並付款；報名嚴格個人制、不可轉讓，費用不退",
-   "feeNote": null,
+   "feeNote": "全馬 €70 起（2026 年賽事收費：首 2,000 名 €70、第 2,001–5,000 名 €95、第 5,001 名起 €130，另加 €4 交易費；供參考）",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -36815,12 +36815,12 @@
    "sourceUrl": "https://running-portugal.com/lisbon/marathon/en/info.html",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-25",
+   "verifiedAt": "2026-12-27",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": null,
+   "feeNoteEn": "Marathon from €70 (2026 entry fees, for reference: €70 for the first 2,000 entries, €95 for entries 2,001–5,000, €130 from entry 5,001, plus a €4 transaction fee)",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -36850,7 +36850,45 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-25"
+   "lastVerified": "2026-12-27",
+   "fee": {
+    "status": "unannounced",
+    "items": [],
+    "surcharges": [],
+    "referenceItems": [
+     {
+      "kind": "entry",
+      "labelZh": "2026 年：首 2,000 名",
+      "amount": 70,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "2026: first 2,000 entries"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "2026 年：第 2,001–5,000 名",
+      "amount": 95,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "2026: entries 2,001–5,000"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "2026 年：第 5,001 名起",
+      "amount": 130,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "2026: entries from 5,001"
+     }
+    ]
+   },
+   "tbcKind": "unannounced"
   },
   {
    "sourceKey": "chicago-marathon-2027",
