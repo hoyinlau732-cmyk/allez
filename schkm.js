@@ -28,7 +28,41 @@ const CHECKED = DATA.sourceLastCheckedAt ? String(DATA.sourceLastCheckedAt).slic
 let COURSE = null;
 try { COURSE = JSON.parse(fs.readFileSync(path.join(__dirname, 'course-schkm.json'), 'utf8')); } catch (e) { COURSE = null; }
 
-function courseSection() {
+
+// --- EN translations for the course section (R236, 2026-12-27): our own
+// copy translated; no new facts. Keyed by the stored Chinese strings so a
+// missing entry falls back visibly instead of silently staying Chinese.
+const SEG_EN = {
+  '市區起步：彌敦道 → 亞皆老街': ['City start: Nathan Road → Argyle Street', 'Flat city streets, crowded at the start — no need to surge; save your legs for the bridges and tunnels later.'],
+  '上橋引道：連翔道 → 西九龍公路': ['Bridge approach: Lin Cheung Road → West Kowloon Highway', 'Leaving the city streets, the course climbs onto the expressway approach ramps.'],
+  '西九龍公路：深水埗 → 美孚': ['West Kowloon Highway: Sham Shui Po → Mei Foo', 'An elevated stretch along the West Kowloon Highway towards the Tsing Sha Highway — still early-race distance; hold your rhythm.'],
+  '昂船洲大橋及引道': ['Stonecutters Bridge and approach', 'The first big bridge of the course; the climb onto it is the main uphill of the first half — build the effort gradually rather than racing others.'],
+  '青沙公路（青衣東）': ['Tsing Sha Highway (Tsing Yi East)', 'A short stretch of the Tsing Sha Highway on Tsing Yi East, just before the Nam Wan Tunnel.'],
+  '南灣隧道': ['Nam Wan Tunnel', 'A short tunnel; after it, the course climbs onto the Tsing Yi West Viaduct.'],
+  '青衣西高架・青馬大橋折返': ['Tsing Yi West Viaduct · Tsing Ma Bridge turnaround', 'Out of the tunnel, the course heads north along the Tsing Yi West Viaduct — the most noticeable climb of the first half. It turns around at the Tsing Yi North-West Interchange, with the Tsing Ma Bridge in view, but does not cross it.'],
+  '青沙公路回程 → 青朗公路入口': ['Tsing Sha Highway (return) → Tsing Long Highway entrance', 'After the turnaround, the stretch leaving Tsing Yi towards the Ting Kau Bridge.'],
+  '汀九橋來回・汀九折返': ['Ting Kau Bridge out-and-back · Ting Kau turnaround', 'Across the Ting Kau Bridge to the Ting Kau turnaround and back the same way — bridge deck in both directions, one of the higher stretches of the course; just hold your rhythm.'],
+  '長青公路（青衣東南）': ['Cheung Ching Highway (Tsing Yi South-East)', 'Along the Cheung Ching Highway after the Ting Kau Bridge, just before the Cheung Tsing Tunnel.'],
+  '長青隧道': ['Cheung Tsing Tunnel', 'Through the Cheung Tsing Tunnel; on exit the course joins the Tsing Kwai Highway back towards Mei Foo.'],
+  '出隧道後：青葵公路 → 美孚': ['After the tunnel: Tsing Kwai Highway → Mei Foo', 'South along the Tsing Kwai Highway after the Cheung Tsing Tunnel, back towards Mei Foo and West Kowloon, ready to rejoin the return expressway.'],
+  '西九龍公路回程': ['West Kowloon Highway (return)', 'Flat, straight expressway — settle your breathing and get ready for the Western Harbour Crossing.'],
+  '西隧收費廣場／入口': ['Western Harbour Crossing toll plaza / entrance', 'The toll plaza and approach road before the Western Harbour Crossing; the descent starts inside the tunnel.'],
+  '西區海底隧道': ['Western Harbour Crossing', 'The Western Harbour Crossing is the deepest stretch of the course; its lowest point is below sea level, published by the organiser at about −30 m.'],
+  '西隧出口上斜': ['Climb out of the Western Harbour Crossing', 'The most famous tough stretch of the course: from the organiser-published lowest point inside the tunnel (about −30 m) you climb all the way back to street level, then up the Connaught Road West flyover after exiting. Save something for this — do not empty the tank inside the tunnel.'],
+  '中環 → 灣仔海旁': ['Central → Wan Chai waterfront', 'Flat waterfront roads around Lung Wo Road and Convention Avenue, with the crowds starting to build.'],
+  '最後 1.5 公里：駱克道 → 維園': ['Final 1.5 km: Lockhart Road → Victoria Park', 'Lockhart Road, Hennessy Road, Yee Wo Street and Sugar Street into Victoria Park — flat and straight, all the way to the finish.']
+};
+const SPAN_EN = {
+  '昂船洲大橋': 'Stonecutters Bridge',
+  '南灣隧道': 'Nam Wan Tunnel',
+  '汀九橋（去程）': 'Ting Kau Bridge (outbound)',
+  '汀九橋（回程）': 'Ting Kau Bridge (return)',
+  '長青隧道': 'Cheung Tsing Tunnel',
+  '西區海底隧道': 'Western Harbour Crossing'
+};
+
+function courseSection(lang) {
+  const EN = lang === 'en';
   if (!COURSE || !COURSE.elevation || !Array.isArray(COURSE.elevation.profile)) return '';
   const E = COURSE.elevation;
   const prof = E.profile;
@@ -48,7 +82,7 @@ function courseSection() {
   const Y = ele => padT + ((yMax - ele) / (yMax - yMin)) * plotH;
   let svg = '';
   // bridge / tunnel spans (terrain data cannot read them — shaded, labelled)
-  const shortName = n => n.replace('西區海底隧道', '西隧');
+  const shortName = n => EN ? (SPAN_EN[n] || n) : n.replace('西區海底隧道', '西隧');
   (COURSE.spans || []).forEach(s => {
     svg += '<rect x="' + X(s.kmFrom).toFixed(1) + '" y="' + padT + '" width="' + Math.max(2, X(s.kmTo) - X(s.kmFrom)).toFixed(1) + '" height="' + plotH + '" fill="var(--warn)" opacity="0.13"/>';
     svg += '<text x="' + ((X(s.kmFrom) + X(s.kmTo)) / 2).toFixed(1) + '" y="' + (padT - 5) + '" font-size="10" fill="var(--warn-text)" text-anchor="middle">' + esc(shortName(s.name)) + '</text>';
@@ -63,7 +97,7 @@ function courseSection() {
     svg += '<line x1="' + X(k).toFixed(1) + '" y1="' + padT + '" x2="' + X(k).toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="var(--border)" stroke-width="0.5" opacity="0.6"/>';
     svg += '<text x="' + X(k).toFixed(1) + '" y="' + (H - 8) + '" font-size="10" fill="var(--dim)" text-anchor="middle">' + k + '</text>';
   }
-  svg += '<text x="' + X(totalKm).toFixed(1) + '" y="' + (H - 8) + '" font-size="10" fill="var(--dim)" text-anchor="end">42.2 公里</text>';
+  svg += '<text x="' + X(totalKm).toFixed(1) + '" y="' + (H - 8) + '" font-size="10" fill="var(--dim)" text-anchor="end">' + (EN ? '42.2 km' : '42.2 公里') + '</text>';
   // profile area + line
   const pts = prof.map(p => X(p.km).toFixed(1) + ',' + Y(p.ele).toFixed(1)).join(' ');
   svg += '<polygon points="' + X(0).toFixed(1) + ',' + Y(yMin).toFixed(1) + ' ' + pts + ' ' + X(totalKm).toFixed(1) + ',' + Y(yMin).toFixed(1) + '" fill="var(--brand-tint)"/>';
@@ -71,44 +105,50 @@ function courseSection() {
   // highest point marker (terrain estimate)
   if (E.max) {
     svg += '<circle cx="' + X(E.max.km).toFixed(1) + '" cy="' + Y(E.max.eleM).toFixed(1) + '" r="3.2" fill="var(--brand)"/>';
-    svg += '<text x="' + X(E.max.km).toFixed(1) + '" y="' + (Y(E.max.eleM) - 7).toFixed(1) + '" font-size="10.5" font-weight="700" fill="var(--brand-text)" text-anchor="middle">最高點 ≈ ' + Math.round(E.max.eleM) + ' 米</text>';
+    svg += '<text x="' + X(E.max.km).toFixed(1) + '" y="' + (Y(E.max.eleM) - 7).toFixed(1) + '" font-size="10.5" font-weight="700" fill="var(--brand-text)" text-anchor="middle">' + (EN ? 'Highest point ≈ ' : '最高點 ≈ ') + Math.round(E.max.eleM) + (EN ? ' m' : ' 米') + '</text>';
   }
   if (whcSpan) {
     const wx = (X(whcSpan.kmFrom) + X(whcSpan.kmTo)) / 2;
     svg += '<line x1="' + X(whcSpan.kmFrom).toFixed(1) + '" y1="' + Y(-30).toFixed(1) + '" x2="' + X(whcSpan.kmTo).toFixed(1) + '" y2="' + Y(-30).toFixed(1) + '" stroke="var(--warn-text)" stroke-width="1.2" stroke-dasharray="4 3"/>';
     svg += '<circle cx="' + wx.toFixed(1) + '" cy="' + Y(-30).toFixed(1) + '" r="3.2" fill="var(--warn-text)"/>';
-    svg += '<text x="' + wx.toFixed(1) + '" y="' + (Y(-30) + 14).toFixed(1) + '" font-size="10.5" font-weight="700" fill="var(--warn-text)" text-anchor="middle">西隧路面最低點（大會公布）≈ −30 米</text>';
+    svg += '<text x="' + wx.toFixed(1) + '" y="' + (Y(-30) + 14).toFixed(1) + '" font-size="10.5" font-weight="700" fill="var(--warn-text)" text-anchor="middle">' + (EN ? 'Western Harbour Crossing road surface lowest point (organiser-published) ≈ −30 m' : '西隧路面最低點（大會公布）≈ −30 米') + '</text>';
   }
-  const chart = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="渣馬全馬賽道高低剖面圖">' + svg + '</svg>';
+  const chart = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img" ' + (EN ? 'aria-label="SCHKM full marathon course elevation profile"' : 'aria-label="渣馬全馬賽道高低剖面圖"') + '>' + svg + '</svg>';
 
   const fmtSigned = v => (v > 0 ? '+' : '') + v;
   const segRows = (COURSE.segments || []).map(s => {
+    const tr = EN ? SEG_EN[s.name] : null;
+    const segName = tr ? tr[0] : s.name;
+    const segNote = tr ? tr[1] : (s.note || '');
     const stats = (s.elevationChangeM == null)
       ? ''
-      : '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">高低差 ' + fmtSigned(s.elevationChangeM) + ' 米 · 平均斜度 ' + fmtSigned(s.avgGradientPct) + '% · 最斜一段約 ' + s.maxGradientPct + '%</div>';
+      : '<div style="font-size:var(--fs-2);color:var(--dim);margin-top:2px">' + (EN
+        ? 'Elevation change ' + fmtSigned(s.elevationChangeM) + ' m · Average gradient ' + fmtSigned(s.avgGradientPct) + '% · Steepest stretch about ' + s.maxGradientPct + '%'
+        : '高低差 ' + fmtSigned(s.elevationChangeM) + ' 米 · 平均斜度 ' + fmtSigned(s.avgGradientPct) + '% · 最斜一段約 ' + s.maxGradientPct + '%') + '</div>';
     return '<div style="padding:10px 0;border-top:1px solid var(--border)">'
-      + '<div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><span class="dchip">約 ' + s.kmFrom + '–' + s.kmTo + ' 公里</span><strong style="font-size:var(--fs-3)">' + esc(s.name) + '</strong></div>'
+      + '<div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><span class="dchip">' + (EN ? 'About ' : '約 ') + s.kmFrom + '–' + s.kmTo + (EN ? ' km' : ' 公里') + '</span><strong style="font-size:var(--fs-3)">' + esc(segName) + '</strong></div>'
       + stats
-      + '<div style="font-size:var(--fs-2);margin-top:2px">' + esc(s.note || '') + '</div></div>';
+      + '<div style="font-size:var(--fs-2);margin-top:2px">' + esc(segNote) + '</div></div>';
   }).join('');
 
   return `
   <section class="sec" id="sec-schkm-course">
-    <div class="sec-head"><h2>賽道分析</h2><span class="line"></span></div>
-    <p class="sec-sub">全馬賽道高低剖面與分段拆解 — 哪一段上坡、哪一段是橋與隧道。</p>
+    <div class="sec-head"><h2>${EN ? 'Course analysis' : '賽道分析'}</h2><span class="line"></span></div>
+    <p class="sec-sub">${EN ? 'The full marathon course in elevation profile and in sections — where it climbs, and where the bridges and tunnels are.' : '全馬賽道高低剖面與分段拆解 — 哪一段上坡、哪一段是橋與隧道。'}</p>
     <div class="panel">
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-        <span class="dchip">總爬升 ≈ ${E.totalAscentM} 米</span>
-        <span class="dchip">總下降 ≈ ${E.totalDescentM} 米</span>
-        <span class="dchip">橙色段 = 橋／隧道</span>
+        <span class="dchip">${EN ? 'Total ascent' : '總爬升'} ≈ ${E.totalAscentM} ${EN ? 'm' : '米'}</span>
+        <span class="dchip">${EN ? 'Total descent' : '總下降'} ≈ ${E.totalDescentM} ${EN ? 'm' : '米'}</span>
+        <span class="dchip">${EN ? 'Orange spans = bridges / tunnels' : '橙色段 = 橋／隧道'}</span>
       </div>
       ${chart}
       ${segRows}
-      <p class="srcline">路線：2026 年版（運輸署官方通告）；高低：開放地形數據估算，橋隧路面未能由地形數據量度 — 西隧最低點以大會公布約 −30 米標示。</p>
+      <p class="srcline">${EN ? 'Route: 2026 edition (official Transport Department notice); elevation: estimated from open terrain data — bridge and tunnel road surfaces cannot be measured from terrain data, so the Western Harbour Crossing lowest point is marked with the organiser-published figure of about −30 m.' : '路線：2026 年版（運輸署官方通告）；高低：開放地形數據估算，橋隧路面未能由地形數據量度 — 西隧最低點以大會公布約 −30 米標示。'}</p>
     </div>
   </section>`;
 }
-const COURSE_SECTION = courseSection();
+const COURSE_SECTION = courseSection('zh');
+const COURSE_SECTION_EN = courseSection('en');
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function fmtYMD(iso) {
@@ -133,7 +173,7 @@ const BODY = `
     <p class="sec-sub">日期、費用、報名方法與逐步教學，都在這張卡內。</p>
     <div class="grid" id="schkm-card"><p style="color:var(--dim);font-size:13.5px">載入中…</p></div>
   </section>
-${COURSE_SECTION}
+<!--COURSE_SECTION-->
   <section class="sec" id="sec-schkm-calc">
     <div class="sec-head"><h2>挑戰組・差多少</h2><span class="line"></span></div>
     <p class="sec-sub">挑戰組按年齡組別設定達標時間，須在大會指定期間內、於認可賽事以淨時間（Net Time）做到才算。輸入你的 PB，選擇距離、組別與年齡組別，即知差多少。</p>
@@ -216,8 +256,10 @@ function buildSchkm(lang) {
   if (_schkmCache[lang]) return _schkmCache[lang];
   let body = BODY;
   let title = 'ALLEZ — 渣打香港馬拉松 2027 專頁';
+  body = body.split('<!--COURSE_SECTION-->').join(lang === 'en' ? COURSE_SECTION_EN : COURSE_SECTION);
   if (lang === 'en') {
     title = 'ALLEZ — Standard Chartered Hong Kong Marathon 2027';
+    if (R.organiserEn) body = body.split('（' + esc(R.organiser) + '）').join('（' + esc(R.organiserEn) + '）');
     body = body.split(shell.CALC_PANEL).join(shell.calcPanel('en'));
     body = body.split('<p class="sec-sub">' + introLine + '</p>').join('<p class="sec-sub">Sunday, 17 January 2027 · Nathan Road, Tsim Sha Tsui start · Victoria Park finish</p>');
     body = body.split('2027 屆公眾抽籤已於 ' + dlLine + ' 截止。登記電郵提醒，我們會在下屆報名截止前約一星期及前一日發出提醒。').join('The 2027 public ballot has closed. Register for email reminders and we will remind you 7 days and 1 day before the next edition\'s entry deadline.');
