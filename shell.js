@@ -2011,7 +2011,7 @@ function card(r) {
   } else {
     db = '<div class="datebox tbc" style="background:' + hexA(col, 0.13) + ';color:' + col + '">賽期<br>' + dateTbc(r) + '</div>';
   }
-  var dateTxt = r.dateLabel || (r.startDate ? fmtMDW(r.startDate) + (r.endDate && r.endDate !== r.startDate ? (EN ? ' – ' : ' 至 ') + fmtMDW(r.endDate) : '') : '日期：' + dateTbc(r));
+  var dateTxt = (EN && r.dateLabelEn) || r.dateLabel || (r.startDate ? fmtMDW(r.startDate) + (r.endDate && r.endDate !== r.startDate ? (EN ? ' – ' : ' 至 ') + fmtMDW(r.endDate) : '') : '日期：' + dateTbc(r));
   var dd = daysToDate(r.startDate);
   if (r.startDate && dd !== null && dd > 0) dateTxt += ' <span class="fromnow">· ' + dd + ' 日後</span>';
   else if (r.startDate && dd === 0) dateTxt += ' <span class="fromnow">· 今日</span>';
