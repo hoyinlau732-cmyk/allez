@@ -32187,7 +32187,7 @@
    "entryType": "fcfs",
    "startTime": "07:05",
    "startTimeEn": "07:05",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -35044,7 +35044,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -35149,7 +35149,7 @@
    ],
    "entryMethodEn": "First come, first served, online at snowbasin.utmb.world. Online registration closes Sunday 12 September 2027 at 11:59 pm PT or when sold out; after that, onsite entry at the BASECAMP expo only for distances not sold out. No race-day registration.",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "stages": [
     {
      "kind": "entry-close",
@@ -35242,7 +35242,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "published",
     "items": [
@@ -35416,7 +35416,7 @@
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
    "startTime": "09:00",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "published",
     "items": [
@@ -35569,7 +35569,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com; the official race page shows 'Registration Sold Out' for 2027",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -35624,7 +35624,7 @@
    ],
    "entryMethodEn": "First come, first served via the registration platform linked from the organiser's site; pricing is dynamic and shown at checkout",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25"
+   "lastVerified": "2026-12-27"
   },
   {
    "sourceKey": "grindstone-2027",
@@ -36250,7 +36250,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "nameKo": "바르샤바 마라톤",
    "organiserKo": "Fundacja Maraton Warszawski",
    "venueKo": "출발·결승점은 미정 (2026년: 문화과학궁전 옆 Świętokrzyska 거리)",
@@ -36695,7 +36695,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -37930,7 +37930,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "published",
     "items": [
@@ -38698,7 +38698,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -38801,7 +38801,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25"
+   "lastVerified": "2026-12-27"
   },
   {
    "sourceKey": "nyc-marathon-2027",
