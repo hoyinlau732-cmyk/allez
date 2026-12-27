@@ -439,6 +439,7 @@
    "startDate": "2026-12-13",
    "endDate": null,
    "dateLabel": "2026 年 12 月 12–13 日（全馬 12 月 13 日）",
+   "dateLabelEn": "12-13 Dec 2026 (marathon on 13 Dec)",
    "venue": "河口湖船津濱（河口湖–西湖環湖賽道）",
    "organiser": "Mt. Fuji International Marathon Committee",
    "eventsNote": "全程馬拉松、河口湖環湖 17K、慈善歡樂跑 10.5K；前一日 Fuji View Run 4K/8K",
@@ -469,7 +470,7 @@
    "certUrl": "https://runnet.jp/record/race.do?raceId=392477",
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "keyRace": true,
    "feeNoteEn": "Overseas general entry: marathon ¥25,000; Around Kawaguchiko 17K ¥18,000; Charity Fun Run 10.5K ¥10,000 (all shown TAX+, commission fee charged separately; overseas general entry is sold out in all categories)",
    "guideStepsEn": [
@@ -1802,6 +1803,7 @@
    "startDate": "2027-01-01",
    "endDate": null,
    "dateLabel": "2026-27 賽季進行中（2026 年下半年展開，賽事持續至 2027 年）",
+   "dateLabelEn": "2026-27 season in progress (kicked off in the second half of 2026, running into 2027)",
    "venue": "賽馬會香港足球總會足球訓練中心等球場",
    "organiser": "中國香港足球總會",
    "eventsNote": "U14／U16／U18 三個組別，每組最多 14 隊；2026-27 賽季進行中，賽事持續至 2027 年",
@@ -1876,6 +1878,7 @@
    "startDate": "2027-01-01",
    "endDate": null,
    "dateLabel": "2027 年賽季（確實賽期未公布）",
+   "dateLabelEn": "2027 season (exact dates not yet announced)",
    "venue": "康文署轄下室內體育館（以排總公布為準）",
    "organiser": "中國香港排球總會",
    "eventsNote": "甲一組／甲二組／乙組／丙組及丙組資格賽；丙組資格賽開放俾排總屬會球隊及本地社團、公司、學校或私人機構球隊",
@@ -1974,6 +1977,7 @@
    "startDate": "2027-01-01",
    "endDate": null,
    "dateLabel": "2027 年 1 月至 10 月（各項目確實日期以康文署公布為準）",
+   "dateLabelEn": "Jan-Oct 2027 (exact dates for each event as announced by the LCSD)",
    "venue": null,
    "organiser": "康樂及文化事務署",
    "eventsNote": "共11個比賽項目：田徑、羽毛球、籃球、長跑、五人足球、桌球、乒乓球、網球、保齡球、排球及十一人足球；分甲組（僱用300名或以上員工機構及政府部門）及乙組（300名以下）。賽期為2027年1月至10月，官方只公布月份、未公布全屆確實首尾日期，上列startDate為該期間首月之標示。",
@@ -3560,7 +3564,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-27",
    "keyRace": true,
    "feeNoteEn": "International runners: Marathon US$75; Half marathon US$55; 10K US$35; 5K US$25 (VAT not included)",
    "guideStepsEn": [
@@ -5829,7 +5833,7 @@
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-27",
    "tbcKind": "unannounced"
   },
   {
@@ -7420,6 +7424,7 @@
    "startDate": "2027-02-01",
    "endDate": null,
    "dateLabel": "各區日期不同（以 SmartPLAY 及各區章程公布為準）",
+   "dateLabelEn": "Dates vary by district (see SmartPLAY and each district prospectus)",
    "venue": null,
    "organiser": "康樂及文化事務署",
    "eventsNote": "各區設兒童／青少年／成人分齡組別游泳項目（項目及組別以該區章程公布為準）",
@@ -7466,6 +7471,7 @@
    "startDate": "2027-02-01",
    "endDate": null,
    "dateLabel": "2027 年賽季（各站日期以單車總會網站公布為準）",
+   "dateLabelEn": "2027 season (round dates as announced on the Cycling Association website)",
    "venue": null,
    "organiser": "中國香港單車總會有限公司",
    "eventsNote": "公路賽、繞圈賽、場地賽（香港單車館）、山地車賽等，設公開組及分齡組別（以各站章程為準）",
@@ -11481,6 +11487,7 @@
    "startDate": "2027-03-01",
    "endDate": null,
    "dateLabel": "2027 年賽季（各站日期以鐵人會網站公布為準）",
+   "dateLabelEn": "2027 season (round dates as announced on the Triathlon Association website)",
    "venue": null,
    "organiser": "中國香港三項鐵人總會",
    "eventsNote": "分齡組三項鐵人賽（挑戰組：1.5 公里游泳＋40 公里單車＋10 公里跑；另設半奧運、體驗及小鐵人距離）、水陸兩項鐵人聯賽（游泳＋跑步）、陸上兩項鐵人聯賽（跑步＋單車）",
@@ -17212,7 +17219,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -19189,7 +19196,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站為 2027 年 IRONMAN 世界錦標賽（Kona）資格賽。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "nameJa": "IRONMAN 澎湖",
    "organiserJa": "IRONMAN",
    "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
@@ -19835,7 +19842,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -20491,7 +20498,7 @@
    "qualifyNote": "須於比賽日年滿 18 歲，並於一般報名開始前兩年內完成 ITRA 認證賽事（須可於 ITRA 查證）：FUJI100mi — 一場 4 分或以上，或兩場 3 分或以上；KAI70k — 一場 2 分或以上；ASUMI40k — 一場 1 分或以上。一般組別超額時抽籤，另設優先名額、捐贈名額（先到先得）等途徑；SAKUYA 及 Mini 組別先到先得，報名至 2027 年 2 月 28 日。Mt.FUJI100 Mini（大會最後一日 4 月 25 日舉行）供 3 歲至小學生參加：親子組（未就學兒童＋家長）1.36 公里、小學低年級（1–3 年）1.36 公里、小學高年級（4–6 年）2.04 公里，全組別合共 200 個名額，先到先得，報名期 2026 年 11 月 2 日至 2027 年 2 月 28 日。",
    "startTime": "17:00 起分浪（FUJI100mi，4 月 23 日）・14:00（KAI70k，4 月 24 日）・12:00（ASUMI40k，4 月 24 日）",
    "startTimeEn": "From 17:00 in waves (FUJI100mi, 23 Apr) · 14:00 (KAI70k, 24 Apr) · 12:00 (ASUMI40k, 24 Apr)",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "entryRoutes": [
     {
      "type": "ballot",
@@ -20973,6 +20980,7 @@
    "startDate": "2027-04-24",
    "endDate": "2027-04-25",
    "dateLabel": "2027 年 4 月 24 及 25 日（分兩日舉行）",
+   "dateLabelEn": "24 and 25 Apr 2027 (held over two days)",
    "venue": "起點：Greenwich／Blackheath；終點：The Mall",
    "organiser": "London Marathon Events",
    "eventsNote": "全程馬拉松；2027 年破例分兩日舉行（4 月 24 及 25 日），抽籤參加者由大會分配日子，兩日合共約 100,000 名跑手",
@@ -21005,7 +21013,7 @@
    "entryType": "ballot",
    "qualifyNote": "Good For Age僅限英國居民，達標成績須於2025年10月1日至2026年9月30日期間取得（18至39歲男子2:52以內、女子3:38以內，按年齡組遞增），名額6,000個按最快成績取錄；錦標賽組標準為全馬男子2:38以內、女子3:10以內（或半馬1:11:30／1:26:00以內），名額1,200個。",
    "qualifyNoteEn": "Good For Age is limited to UK residents; qualifying times must be achieved between 1 October 2025 and 30 September 2026 (men aged 18–39 in 2:52 or under, women in 3:38 or under, increasing by age group), with 6,000 places allocated to the fastest times. Championship standards are a marathon in 2:38 or under for men / 3:10 or under for women (or a half marathon in 1:11:30 / 1:26:00 or under), with 1,200 places.",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "keyRace": true,
    "feeNoteEn": "UK local £79.99; international runners £275 (carbon offset fee included)",
    "guideStepsEn": [
@@ -21270,7 +21278,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站為北美錦標賽，設 IRONMAN 世界錦標賽（Kona）資格名額；參賽者須於比賽日年滿 18 歲，並須持有有效至比賽日的 USAT 會籍（如未持有）。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "published",
     "items": [
@@ -21512,7 +21520,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站設 IRONMAN 70.3 世界錦標賽資格名額；於意大利作賽須持有國家三項鐵人總會牌照或 FITRI 一日牌照。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -21611,7 +21619,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-19",
@@ -22325,7 +22333,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站為 IRONMAN 70.3 世界錦標賽資格賽。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "nameJa": "IRONMAN 70.3 ペルー",
    "organiserJa": "IRONMAN",
    "venueJa": "リマ",
@@ -22422,7 +22430,7 @@
    "deadlineTzEn": "Singapore time",
    "entryType": "qualifying",
    "qualifyNote": "設官方參賽標準（Entry Standards），報名必須申報個人最佳成績（SB）及取得該成績的賽事，未有申報 SB 的報名不獲接納。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "nameJa": "シンガポールオープン陸上競技選手権大会",
    "organiserJa": "シンガポール陸上競技連盟",
    "venueJa": "ナショナルスタジアムとHome of Athletics",
@@ -22858,7 +22866,7 @@
    "entryMethodEn": "First come, first served via a RunCzech Runners ID account, with no ballot; general entries are sold out and registration is now by code only, with remaining places to be offered through charity partners (details to be announced)",
    "startTime": "08:00",
    "startTimeEn": "08:00",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "entryRoutes": [
     {
      "type": "charity",
@@ -22917,7 +22925,7 @@
    "entryMethodEn": "First come, first served via Race Roster (official site); general entries for the marathon, half marathon and 8K are at capacity, with no waitlist, and bibs are non-transferable, non-refundable and may not be resold. The organiser is also running a marathon lottery for 200 additional places: it closes at 23:59 Pacific Time on 10 January 2027, winners are notified by 12 January, and unless they decline by 13:00 Pacific Time on 14 January their card is charged and the place confirmed; the lottery is marathon-only.",
    "startTime": "08:30",
    "startTimeEn": "08:30",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -23135,7 +23143,7 @@
    "entryMethodEn": "First come, first served via the official race page on ironman.com; entrants must hold AusTriathlon membership or buy a one-day licence; overseas athletes may enter. General registration is sold out; only IRONMAN Experiences (NIRVANA) special entries remain.",
    "startTime": "07:00",
    "startTimeEn": "07:00",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -23246,7 +23254,7 @@
    "entryMethodEn": "First come, first served via Race Roster, linked from the official site (2027 event 125449); no ballot and no qualifying standard for general entries (elite and championship divisions are by invitation)",
    "startTime": "07:00（美東時間）",
    "startTimeEn": "07:00 (Eastern Time)",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-23",
@@ -23607,7 +23615,7 @@
    "entryMethodEn": "First come, first served via the official entry system linked from helsinkicityrun.fi; the €82 price runs only until 12 January 2027 (a price step, not the entry deadline)",
    "startTime": "09:30",
    "startTimeEn": "09:30",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -23739,7 +23747,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; general registration is sold out, with only special entries such as the IRONMAN Xclusive Challenge remaining",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -23795,7 +23803,7 @@
    "entryType": "fcfs",
    "openTime": "12:00",
    "entryMethodEn": "First come, first served via ironman.com; entries opened at noon EST on 25 June 2026 and general registration is sold out, with only special entries remaining; entrants without USAT membership valid through race day must purchase it",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "published",
     "items": [
@@ -24075,7 +24083,7 @@
    "entryMethodEn": "Entry is online via ironman.com (first come, first served), open to overseas athletes; individual and relay entries are open. Entries are non-transferable and refunds follow the official register page. The same festival also hosts the separate SUNRISE SPRINT Viet Nam short race on 8 May",
    "startTime": "05:45",
    "startTimeEn": "05:45",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -24273,7 +24281,7 @@
    "qualifyNote": "參賽資格：比賽日（2027 年 5 月 9 日）年滿 18 歲或以上。一般組 I 須於 2024 年 12 月 1 日至 2026 年 11 月 30 日期間達到達標成績：半馬 2:00:00 以內或全馬 4:30:00 以內（淨時間可接受），並須於 2026 年 12 月 25 日前將成績證明電郵至大會（sendai_half@spf-sendai.jp）。海外跑手 2027 年起亦可報一般組 I。半馬限時 2 小時 30 分（設分段關門時間）。",
    "startTime": "10:05",
    "startTimeEn": "10:05",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -24487,7 +24495,7 @@
    "entryMethodEn": "First come, first served via utmb.world (MyUTMB account); UTMB Index priority entries opened 15 September 2026, 11:00 AEST and general entries 17 September 2026, 11:00 AEST; general entries for all distances are sold out, with only charity bibs remaining (UTA100 / UTA50 / UTA22) via the official charity page",
    "startTime": "13:00（UTA11，5 月 13 日）・05:00（UTAMiler，5 月 14 日）・06:40（UTA22，5 月 14 日）・05:00（UTA100，5 月 15 日）・05:05（UTA50，5 月 15 日）",
    "startTimeEn": "13:00 (UTA11, 13 May) · 05:00 (UTAMiler, 14 May) · 06:40 (UTA22, 14 May) · 05:00 (UTA100, 15 May) · 05:05 (UTA50, 15 May)",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -25012,7 +25020,7 @@
    "entryType": "fcfs",
    "openTime": "14:00",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; entries opened on 18 June 2026 at 14:00 (CET, as published by IRONMAN) and general registration is sold out",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "published",
     "items": [
@@ -25148,7 +25156,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; general registration is sold out, with official special entries still available",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "published",
     "items": [
@@ -25475,7 +25483,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; general registration is sold out",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -27050,7 +27058,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -27105,7 +27113,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -27910,7 +27918,7 @@
    "entryType": "fcfs",
    "startTime": "05:30（分齡組及接力滾動起步，菲律賓時間 GMT+8）",
    "startTimeEn": "05:30 (age-group and relay rolling start, Philippines time GMT+8)",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -28190,7 +28198,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "published",
     "items": [
@@ -29803,7 +29811,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -33843,7 +33851,7 @@
    "entryMethodEn": "First come, first served via ironman.com; 2027 entry is sold out (the official race page shows 'Registration Sold Out', with a Notify Me sign-up on the page)",
    "entryType": "fcfs",
    "eventsNoteEn": "IRONMAN 70.3: 1.9 km swim / 90 km bike / 21.1 km run (individual and relay teams)",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -34682,7 +34690,7 @@
    ],
    "entryMethodEn": "General registration is sold out; entries were via ironman.com, and any special entries are as shown on the official registration page",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -35502,7 +35510,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com; general registration for 2027 is sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -36616,7 +36624,7 @@
    ],
    "entryMethodEn": "General registration is sold out (the official race page shows 'Registration Sold Out') with only a 'Notify Me' sign-up on the page; entries were first come, first served via ironman.com",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -36766,7 +36774,7 @@
    "entryMethodEn": "Qualification only: earn an age-group slot at an IRONMAN qualifying race, then claim it in person at the post-race awards/rolldown ceremony with photo ID and payment by Visa/Mastercard; no public entry",
    "entryType": "qualifying",
    "qualifyNote": "資格制，不設公開報名：須於全球 IRONMAN 資格賽成為年齡組最快完賽者之一——每組冠軍自動取得名額（Automatic Qualifying Slot，可 roll-down 至第 2／3 名），其餘名額經 Performance Pool 按 Kona Standard（過去 5 屆雙性別 Kona 賽事各年齡組前 20% 成績平均）計算年齡調整時間排名分配；得名額者須親身出席賽後頒獎及 roll-down 儀式領取名額，出示附相片身份證明並即場以 Visa／Mastercard 付款。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -37560,7 +37568,7 @@
    ],
    "entryMethodEn": "First come, first served, online via ironman.com; general entry for 2027 is sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -37615,7 +37623,7 @@
    ],
    "entryMethodEn": "First come, first served, online via ironman.com; the official page shows 'Registration Opening Soon'; overseas athletes may enter",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -40029,6 +40037,7 @@
    "startDate": null,
    "endDate": null,
    "dateLabel": "2026 年球季（進行中）",
+   "dateLabelEn": "2026 season (in progress)",
    "venue": "全港多個體育館（賽程見官網）",
    "organiser": "中國香港籃球總會",
    "eventsNote": "男子組 72 隊、女子組 24 隊參賽（籃總公布）",
@@ -40072,6 +40081,7 @@
    "startDate": null,
    "endDate": null,
    "dateLabel": "第 28 季：2026 年 5 月開季",
+   "dateLabelEn": "Season 28: kicked off in May 2026",
    "venue": "康文署九龍區室內體育館",
    "organiser": "Sportsart Club HK",
    "eventsNote": "目標 14 隊，分兩組單循環，每隊最少 7 場；每隊註冊球員上限 15 人；逢星期一至五 20:00–23:00",
@@ -40146,6 +40156,7 @@
    "startDate": null,
    "endDate": null,
    "dateLabel": "第 24 屆：2026 年 7 月開賽",
+   "dateLabelEn": "Season 24: kicked off in Jul 2026",
    "venue": "屯門、元朗區體育館（天瑞、友愛、良田、大興體育館）",
    "organiser": "TYL（JD Sports）",
    "eventsNote": "第 24 屆現正進行季後賽",
@@ -40187,6 +40198,7 @@
    "startDate": null,
    "endDate": null,
    "dateLabel": "Season 3：2026 年 12 月開季",
+   "dateLabelEn": "Season 3: kicks off in Dec 2026",
    "venue": "港島區康文署室內籃球場",
    "organiser": "ALL-IN 籃球聯賽（AIBL）",
    "eventsNote": "逢星期一至五晚舉行；每隊 10 場以上賽事（大會公布）",
@@ -40255,6 +40267,7 @@
    "startDate": null,
    "endDate": null,
    "dateLabel": "2026 年 9 月至 2027 年 6 月",
+   "dateLabelEn": "Sep 2026 to Jun 2027",
    "venue": null,
    "organiser": "中國香港足球總會",
    "eventsNote": "設甲、乙、丙組；每隊參賽名單最多 25 人；男子球員須於 2011 年 12 月 31 日或之前出生",
@@ -40336,6 +40349,7 @@
    "startDate": null,
    "endDate": null,
    "dateLabel": "2026-27 球季（進行中）",
+   "dateLabelEn": "2026-27 season (in progress)",
    "venue": null,
    "organiser": "FIRSTONE LEAGUE",
    "eventsNote": "公開組別：平日夜晚 58 隊、星期日早上（40 歲以上）20 隊、星期六早上 16 隊（大會官網公布）",
@@ -40377,6 +40391,7 @@
    "startDate": null,
    "endDate": null,
    "dateLabel": "每年 9 月開季",
+   "dateLabelEn": "Kicks off every September",
    "venue": null,
    "organiser": "Yau Yee Football League",
    "eventsNote": "新球隊加入最低組別（第 4 組別）",
@@ -40422,6 +40437,7 @@
    "startDate": null,
    "endDate": null,
    "dateLabel": "2026 年 12 月開季",
+   "dateLabelEn": "Kicks off in Dec 2026",
    "venue": "北區硬地五人足球場",
    "organiser": "祥華之友",
    "eventsNote": "10 隊，每隊上限 14 人；逢星期五 19:00–23:00；15 歲或以上、非足總註冊球員可參加",
@@ -40463,6 +40479,7 @@
    "startDate": null,
    "endDate": null,
    "dateLabel": "2026-2027 年度",
+   "dateLabelEn": "2026-2027 season",
    "venue": null,
    "organiser": "中國香港手球總會",
    "eventsNote": "公開賽，現正接受報名",
@@ -40517,6 +40534,7 @@
    "startDate": null,
    "endDate": null,
    "dateLabel": "2026 年",
+   "dateLabelEn": "2026",
    "venue": null,
    "organiser": "中國香港手球總會",
    "eventsNote": "公開賽；各組別抽籤結果已於總會網站公布",
@@ -40569,6 +40587,7 @@
    "startDate": null,
    "endDate": null,
    "dateLabel": "2026-2027 年度",
+   "dateLabelEn": "2026-2027 season",
    "venue": null,
    "organiser": "中國香港手球總會",
    "eventsNote": "沙灘手球聯賽",
@@ -40792,7 +40811,7 @@
    "venue": "臺中市清水區北淤沙區海堤（臺中區漁會第二停車場旁）",
    "organiser": "臺中市慢跑協會",
    "eventsNote": "全程馬拉松、半程馬拉松、10K、5K",
-   "entryMethod": "先到先得，經樂活報名網網上報名，額滿即止；官方簡章的報名期間欄位未有填寫，報名期尚未正式公布，以樂活報名網活動頁公布為準；不設現場報名，外國參加者須請台灣朋友協助繳費（不接受國外信用卡及跨國轉帳），並於比賽日到會場服務台現場報到",
+   "entryMethod": "先到先得，經樂活報名網網上報名，額滿即止；報名期為 2026 年 10 月 1 日 11:00 至 12 月 31 日 23:59（台灣時間，香港時間相同），額滿提前截止；不設現場報名，外國參加者須請台灣朋友協助繳費（不接受國外信用卡及跨國轉帳），並於比賽日到會場服務台現場報到",
    "feeNote": "42K NT$1,200／21K NT$1,050／10K NT$900／5K NT$750，另加晶片押金 NT$100（連押金合計 NT$1,300／1,150／1,000／850）；每筆訂單另收行政處理費 NT$30，即單人一筆訂單連押金及行政費合計 NT$1,330／1,180／1,030／880，物資郵寄費按人數另計。外國參加者改於比賽日到會場服務台現場報到，須按官方費用表繳付處理費（金額以官方費用表為準）。",
    "feeNoteEn": "42K NT$1,200 / 21K NT$1,050 / 10K NT$900 / 5K NT$750, plus a NT$100 chip deposit (NT$1,300 / 1,150 / 1,000 / 850 including the deposit); a NT$30 admin fee applies per order, so a single-person order totals NT$1,330 / 1,180 / 1,030 / 880 including the deposit and admin fee, with postage charged separately by headcount. Overseas participants instead check in at the venue service desk on race day and pay a handling fee calculated per the official fee table (the amount is as shown in that table).",
    "fee": {
@@ -40846,13 +40865,13 @@
      "kind": "entry"
     }
    },
-   "entryDeadline": null,
-   "entryOpenDate": null,
+   "entryDeadline": "2026-12-31",
+   "entryOpenDate": "2026-10-01",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": "first_come",
-   "entryStatus": "tbc",
+   "entryStatus": "open",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -40915,7 +40934,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 19 日核實。",
     "sourcesLineEn": "Source: official race website, checked 19 December 2026."
    },
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-27",
    "stages": [
     {
      "kind": "race",
@@ -40949,7 +40968,11 @@
    ],
    "venueEn": "Seawall at the Beiyusha area, Qingshui District, Taichung City (beside Car Park No. 2 of the Taichung District Fisheries Association)",
    "organiserEn": "Taichung City Jogging Association",
-   "entryMethodEn": "First come, first served, online entry via the Lohasnet entry site, until full; the entry-period field in the official race guide is blank and the registration period has not been formally announced — the period shown on the Lohasnet event page prevails. There is no on-site entry. Overseas entrants cannot pay by foreign credit card or cross-border transfer and must ask a friend in Taiwan to pay for them, and check in at the venue service desk on race day."
+   "entryMethodEn": "First come, first served, online entry via the Lohasnet entry site, until full; entries run from 1 October 2026 at 11:00 to 31 December 2026 at 23:59 (Taiwan time, the same as Hong Kong time), closing earlier if full. There is no on-site entry. Overseas entrants cannot pay by foreign credit card or cross-border transfer and must ask a friend in Taiwan to pay for them, and check in at the venue service desk on race day.",
+   "openTime": "11:00",
+   "openTimeHkt": "11:00",
+   "deadlineTime": "23:59",
+   "deadlineTimeHkt": "23:59"
   },
   {
    "sourceKey": "gifu-seiryu-half-marathon-2027",
@@ -41109,7 +41132,7 @@
    },
    "eventsNoteEn": "Marathon, half marathon, 8.5K",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "stages": [
     {
      "kind": "entry-close",
@@ -41824,7 +41847,7 @@
    "certUrl": null,
    "entryType": "fcfs",
    "qualifyNote": null,
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "tbcKind": "unannounced",
    "keyRace": true,
    "feeNoteEn": "Japan domestic ¥17,600 (2027 race fee); the overseas fee is to be announced by the organiser (2026 overseas fee ¥22,000, for reference)",
@@ -41946,6 +41969,7 @@
    "startDate": "2027-10-17",
    "endDate": null,
    "dateLabel": "2027 年 10 月 16–17 日（馬拉松節）",
+   "dateLabelEn": "16-17 Oct 2027 (marathon festival)",
    "venue": "澳洲墨爾本",
    "organiser": null,
    "eventsNote": "全程馬拉松、半程馬拉松等（馬拉松節）",
@@ -41977,7 +42001,7 @@
    "entryType": "ballot",
    "qualifyNote": "賽事設成績達標途徑，跑手可於指定資格期內以合資格賽事成績申請馬拉松或半馬拉松參賽資格，另設慈善、旅行套票及Spartan等保證名額途徑。",
    "qualifyNoteEn": "The event has a time-qualifier route: runners may apply for marathon or half marathon entry with a result from an eligible race within the specified qualification period; guaranteed-entry routes via charity, travel packages and Spartan are also available.",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-27",
    "tbcKind": "upcoming",
    "keyRace": true,
    "entryMethodEn": "The main marathon and half marathon places are allocated by official ballot; ballot registration is free with payment card details held, charged automatically if drawn; the 2027 ballot opens in Feb 2027, exact dates not yet announced - the official waiting list can be joined now.",
@@ -42053,7 +42077,7 @@
    "certUrl": null,
    "entryType": "fcfs",
    "qualifyNote": "不設達標成績要求，任何國籍均可報名；費用按居住地類別分級，香港跑手屬國際跑手類別。",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-27",
    "tbcKind": null,
    "keyRace": true,
    "entryMethodEn": "Enter online on the official website by residency category (Hawaii / US mainland and Canada / international), first come, first served, no ballot or qualifying time; online entry for the 2027 race opened on 14 Dec 2026.",
