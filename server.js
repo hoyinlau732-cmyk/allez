@@ -3309,14 +3309,21 @@ function fxEstimate(r) {
     if (!r.feeNote || r.region === 'hong_kong') return '';
     if (r.fee.status !== 'published') return '';
     const seenS = {}, partsS = [];
-    for (const it of (r.fee.items || [])) {
-      if (!it.fxSrv) continue;
-      const hkdS = it.amount * FX_SRV[it.currency];
+    const flaggedS = (r.fee.items || []).filter((it) => it.fxSrv);
+    // Cross-check 2026-12-27: mirror of the client fxLine rule — when
+    // the stored headline is the verified actual charge (entry fee +
+    // mandatory processing fee — Great North Run £73.50 = £70 + £3.50),
+    // a single flagged item converts at the headline, not the bare
+    // entry item (£70 ≈ HK$708 understated the real charge).
+    const useHeadlineS = flaggedS.length === 1 && r.fee.headline && r.fee.headline.currency === flaggedS[0].currency && r.fee.headline.amount && r.fee.headline.amount !== flaggedS[0].amount;
+    for (const it of flaggedS) {
+      const amtS = useHeadlineS ? r.fee.headline.amount : it.amount;
+      const hkdS = amtS * FX_SRV[it.currency];
       if (!(hkdS > 0)) continue;
       const vS = hkdS >= 1000 ? Math.round(hkdS / 10) * 10 : Math.round(hkdS);
-      const kS = it.currency + ':' + it.amount;
+      const kS = it.currency + ':' + amtS;
       if (seenS[kS]) continue; seenS[kS] = 1;
-      partsS.push(fxPair(it.currency, it.amount, vS));
+      partsS.push(fxPair(it.currency, amtS, vS));
     }
     return partsS.length ? partsS.slice(0, 8).join(' / ') + '（港幣估算）' : '';
   }
