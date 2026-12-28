@@ -5351,7 +5351,7 @@
     "Collect your bib at the official expo before race day; bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -7119,7 +7119,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "mixed",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -7253,7 +7253,9 @@
      "currency": "USD",
      "kind": "entry"
     }
-   }
+   },
+   "startTime": "06:00",
+   "startTimeEn": "06:00"
   },
   {
    "sourceKey": "im703-nelson-mandela-bay-2027",
@@ -7305,7 +7307,7 @@
     "Check the Athlete Guide before the race"
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "tbcKind": "unannounced",
    "nameJa": "IRONMAN 70.3 ネルソン・マンデラ・ベイ アフリカ選手権",
    "organiserJa": "IRONMANグループ／ISUZU",
@@ -7412,7 +7414,13 @@
     "sourcesLine": "資料來源：IRONMAN 官方網站 IRONMAN 70.3 Nelson Mandela Bay 賽程頁，2026 年 12 月 22 日核實。",
     "sourcesLineEn": "Source: official IRONMAN 70.3 Nelson Mandela Bay schedule page on ironman.com, checked 22 December 2026."
    },
-   "noteEn": "New: the African Championship stop on 31 January 2027; entries are now open."
+   "noteEn": "New: the African Championship stop on 31 January 2027; entries are now open.",
+   "fee": {
+    "status": "unannounced",
+    "items": [],
+    "surcharges": [],
+    "referenceItems": []
+   }
   },
   {
    "sourceKey": "lcsd-district-swimming-2027",
@@ -9354,7 +9362,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "startTime": "07:05（Challenge Wānaka 100）・08:00（Aquabike）",
    "startTimeEn": "07:05 (Challenge Wānaka 100) · 08:00 (Aquabike)",
    "nameJa": "チャレンジ・ワナカ",
@@ -9959,7 +9967,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -11606,7 +11614,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "fee": {
     "status": "published",
     "items": [
@@ -14595,7 +14603,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "須於比賽日年滿 18 歲；賽事設 2027 年 IRONMAN 70.3 世界錦標賽資格名額。",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "nameJa": "IRONMAN 70.3 珠海・横琴",
    "organiserJa": "IRONMAN",
    "venueJa": "珠海・横琴",
@@ -15573,7 +15581,7 @@
    ],
    "entryType": "ballot",
    "qualifyNote": "參賽者須年滿 16 歲。除抽籤外，設保證名額途徑：2026 年「4 Out of 6」計劃、9+1 計劃、上屆延期名額，以及非 NYRR 賽事成績達標申請（申請期 2026 年 10 月 21–28 日）、慈善及國際旅行社名額。",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -15746,11 +15754,11 @@
     {
      "kind": "race",
      "date": "2027-03-21",
-     "time": null,
-     "tzLabelZh": null,
-     "tzLabelEn": null,
-     "ianaZone": null,
-     "timeHkt": null,
+     "time": "07:00",
+     "tzLabelZh": "美國東部時間",
+     "tzLabelEn": "Eastern Time",
+     "ianaZone": "America/New_York",
+     "timeHkt": "19:00",
      "endDate": null,
      "startTimeNoteZh": null,
      "startTimeNoteEn": null
@@ -15765,7 +15773,9 @@
    "coreTier": 1,
    "entryMethodEn": "By ballot: the application period ran from 21 October to 11 November 2026, and the ballot was drawn on 18 November; guaranteed-entry, charity and international tour operator places are also available; plus a virtual race (13–21 March 2027) whose Guaranteed Entry Tier finishers earn guaranteed entry to the 2028 race.",
    "qualifyNoteEn": "Entrants must be aged 16 or over. In addition to the ballot, guaranteed-entry routes include the 2026 \"4 Out of 6\" programme, the 9+1 programme, deferrals from the previous edition, and time-qualifier applications from non-NYRR races (application period 21–28 October 2026), as well as charity and international tour operator places.",
-   "venueEn": "Brooklyn → Brooklyn Bridge → Times Square → Central Park"
+   "venueEn": "Brooklyn → Brooklyn Bridge → Times Square → Central Park",
+   "startTime": "07:00",
+   "startTimeEn": "07:00"
   },
   {
    "sourceKey": "im703-geelong-2027",
@@ -16718,7 +16728,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "年齡限制（以比賽日計）：超級馬拉松參賽者須年滿 20 歲，半程馬拉松參賽者須年滿 16 歲。超馬組別須於 2026 年 5 月 1 日至 2027 年 3 月 7 日期間，於官方認可計時賽道完成全馬 5 小時內（較長距離按官方對照表）；半馬不設資格成績，但須於 2027 年 2 月 28 日前提交官方賽事成績作起步分組。",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -16898,7 +16908,9 @@
    "coreTier": 1,
    "openRouteNote": "南非本地抽籤已經截止；國際跑手毋須抽籤，現可經官方旅行夥伴 Marathon Tours & Travel 報名（見報名途徑）。",
    "openRouteNoteEn": "The South African ballot has closed; international runners never needed the ballot and can currently enter via the official travel partner Marathon Tours & Travel (see entry routes).",
-   "qualifyNoteEn": "Age limits (on race day): ultra marathon entrants must be aged 20 or over, and half marathon entrants aged 16 or over. Ultra entrants must complete a marathon in under 5 hours (longer distances per the official table) on an officially timed course between 1 May 2026 and 7 March 2027. The half marathon has no qualifying standard, but an official race result must be submitted by 28 February 2027 for start-batch seeding."
+   "qualifyNoteEn": "Age limits (on race day): ultra marathon entrants must be aged 20 or over, and half marathon entrants aged 16 or over. Ultra entrants must complete a marathon in under 5 hours (longer distances per the official table) on an officially timed course between 1 May 2026 and 7 March 2027. The half marathon has no qualifying standard, but an official race result must be submitted by 28 February 2027 for start-batch seeding.",
+   "startTime": "05:15（超馬，4 月 4 日）・06:30（半馬，4 月 3 日）",
+   "startTimeEn": "05:15 (Ultra, 4 April) · 06:30 (Half, 3 April)"
   },
   {
    "sourceKey": "im703-oceanside-2027",
@@ -17158,7 +17170,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "ballot",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "keyRace": true,
    "guideStepsEn": [
     "Register free for the ballot on the official platform between 8 and 30 September 2026 (individually or in a team of two to six).",
@@ -17507,7 +17519,7 @@
    "entryType": "fcfs",
    "qualifyNote": "競賽組別須持 FIDAL 牌照、世界田聯屬會牌照，或持 RUNCARD 連意大利格式的競賽醫療證書；另設非競賽「旅遊運動」組別。參賽者須於 2027 年年滿 20 歲。",
    "qualifyNoteEn": "Competitive categories require a FIDAL licence, a World Athletics member-federation licence, or a RUNCARD together with an Italian-format competitive medical certificate; a non-competitive “tourist-sport” category is also available. Entrants must turn 20 in 2027.",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -17618,11 +17630,11 @@
     {
      "kind": "race",
      "date": "2027-04-04",
-     "time": null,
-     "tzLabelZh": null,
-     "tzLabelEn": null,
-     "ianaZone": null,
-     "timeHkt": null,
+     "time": "08:15",
+     "tzLabelZh": "意大利時間",
+     "tzLabelEn": "Italy time",
+     "ianaZone": "Europe/Rome",
+     "timeHkt": "14:15",
      "endDate": null,
      "startTimeNoteZh": null,
      "startTimeNoteEn": null
@@ -17645,7 +17657,9 @@
     "Sport-tourism (non-competitive) category (foreign citizens living abroad only): accept the liability waiver and health declaration on the entry form"
    ],
    "coreTier": 1,
-   "deadlineTimeHkt": "05:59（翌日）"
+   "deadlineTimeHkt": "05:59（翌日）",
+   "startTime": "08:15",
+   "startTimeEn": "08:15"
   },
   {
    "sourceKey": "berlin-half-marathon-2027",
@@ -17696,7 +17710,7 @@
     "Collect your race material in person at the HALF MARATHON EXPO with your start card and photo ID: no proxy collection, nothing is posted, and there is no race-day collection."
    ],
    "entryType": "mixed",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -17929,7 +17943,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "須於比賽日年滿 16 歲；須於星期六登記時間結束前完成現場登記，否則不能參賽。",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -18026,7 +18040,9 @@
      "currency": "USD",
      "kind": "entry"
     }
-   }
+   },
+   "startTime": "06:20",
+   "startTimeEn": "06:20"
   },
   {
    "sourceKey": "im703-texas-2027",
@@ -18077,7 +18093,7 @@
    "startTime": "07:00",
    "startTimeEn": "07:00",
    "qualifyNote": "設 2027 年 IRONMAN 70.3 世界錦標賽名額分配及滾動遞補（4 月 4 日 16:00 於 Moody Gardens Visitor Center – IMAX Theater 舉行），自動取得資格者須親身出席領取名額。",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -18377,8 +18393,8 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "qualifyNote": "100K 於 18 小時內完賽可取得 Western States Endurance Run 2028 抽籤參賽資格（以 WSER 官方資格賽名單為準）；100K／50K／21K 完賽可獲 UTMB Index 及 Running Stones（3／2／1）。",
-   "lastVerified": "2026-12-26",
+   "qualifyNote": "100K 於 20 小時內完賽可取得 Western States Endurance Run 2028 抽籤參賽資格（以 WSER 官方資格賽名單為準）；100K／50K／21K 完賽可獲 UTMB Index 及 Running Stones（3／2／1）。",
+   "lastVerified": "2026-12-28",
    "nameJa": "デザート・ラッツ by UTMB",
    "organiserJa": "UTMBワールドシリーズ",
    "venueJa": "アメリカ・コロラド州フルータ",
@@ -18595,7 +18611,7 @@
    "photosUrl": null,
    "certUrl": null,
    "feeNoteEn": "30K NT$3,100 / 13K NT$2,300 / 6K NT$1,400 / 3K NT$650 (early-bird 10% off until 31 December 2026)",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "guideStepsEn": [
     "Non-members go to the E-Better entry platform (bao-ming.com) and search for \"SKY HUNTER\".",
     "Choose your category — 30K Challenge / 13K Race / 6K Leisure / 3K Family — by your ability, and complete your details.",
@@ -18604,8 +18620,8 @@
    ],
    "entryMethodEn": "Online entry via the E-Better platform; TTRA paid members may enter via the association website (NT$400 discount)",
    "eventsNoteEn": "11 Apr trail races: 30K Challenge (approx. 1,750 m ascent) / 13K Race / 6K Leisure / 3K Family; orienteering and an 8-person relay also on 10 Apr",
-   "startTime": "07:00（30K）",
-   "startTimeEn": "07:00 (30K)",
+   "startTime": "07:00（30K）・08:00（13K）・08:30（6K）・08:45（3K）",
+   "startTimeEn": "07:00 (30K) · 08:00 (13K) · 08:30 (6K) · 08:45 (3K)",
    "nameJa": "SKY HUNTER 奇岩連峰トレイルチャレンジ 2027",
    "organiserJa": "中華民国トレイルランニング協会（TTRA）",
    "venueJa": "台北・北投：陽明交通大学陽明キャンパス、奇岩山／軍艦岩周辺",
@@ -18623,7 +18639,58 @@
    "deadlineTzEn": "Taipei time",
    "deadlineTimeHkt": "23:59",
    "entryType": "fcfs",
-   "noteEn": "The course is in the Beitou hills right beside Taipei city — easy transport, and a good first trail race in Taiwan."
+   "noteEn": "The course is in the Beitou hills right beside Taipei city — easy transport, and a good first trail race in Taiwan.",
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "30K",
+      "amount": 3100,
+      "currency": "TWD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "30K"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "13K",
+      "amount": 2300,
+      "currency": "TWD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "13K"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "6K",
+      "amount": 1400,
+      "currency": "TWD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "6K"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "3K",
+      "amount": 650,
+      "currency": "TWD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "3K"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 3100,
+     "currency": "TWD",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "hiroshima-utmb-2027",
@@ -37759,7 +37826,7 @@
    ],
    "entryMethodEn": "First come, first served, online via ironman.com; overseas athletes may enter",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-28",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -39286,7 +39353,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-28",
    "fee": {
     "status": "unannounced",
     "items": [],
