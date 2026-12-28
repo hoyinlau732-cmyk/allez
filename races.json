@@ -18742,7 +18742,7 @@
    "qualifyNoteEn": "All categories: entrants must be 18 or older on 10 April 2027. The top three men and women in the 100K earn direct entry to the UTMB Finals CCC (at their own expense), and the top three in the 50K to the OCC. General entry opened on 20 August 2026 (UTMB Index holders had priority entry from 18 August).",
    "startTime": "05:00（100K，4 月 10 日）・08:00（50K，4 月 10 日）・08:00（25K，4 月 11 日）",
    "startTimeEn": "05:00 (100K, 10 Apr) · 08:00 (50K, 10 Apr) · 08:00 (25K, 11 Apr)",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "stages": [
     {
      "kind": "entry-open",
@@ -19186,7 +19186,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "keyRace": true,
    "feeNoteEn": "€155 (Rotterdam residents under 24: €116)",
    "guideStepsEn": [
@@ -19280,8 +19280,8 @@
      "ianaZone": null,
      "timeHkt": null,
      "endDate": null,
-     "startTimeNoteZh": null,
-     "startTimeNoteEn": null
+     "startTimeNoteZh": "09:30",
+     "startTimeNoteEn": "09:30"
     }
    ],
    "docsList": [
@@ -19416,7 +19416,9 @@
      "noteZh": "忠誠計劃：曾完成至少 10 次鹿特丹馬拉松（或已完成 9 次、正申請第 10 次參賽）並列入官方成績的跑手，經專屬表格報名，毋須預先登記，收費 €155；須於賽前聯絡大會並提交過往參賽證明。完成 20 次或以上者獲免費報名代碼，第 21 次起參賽免費。",
      "noteEn": "Loyalty programme for runners with at least 10 Rotterdam Marathon finishes in the official results (or 9 finishes when entering their 10th): register on the separate form — no pre-registration needed — at €155; you must contact the organiser before the event with proof of previous finishes. Runners with 20 or more finishes receive a promo code for free entry, and from the 21st participation onwards entry is free."
     }
-   ]
+   ],
+   "startTime": "09:30",
+   "startTimeEn": "09:30"
   },
   {
    "sourceKey": "im-penghu-2027",
@@ -19792,7 +19794,7 @@
    "entryMethodEn": "First come, first served via the official events platform; the marathon, half marathon and relay sold out in September 2026, with a free waiting list open until 7 March 2027; the 10K and 5K are still open for entries",
    "startTime": "09:00",
    "startTimeEn": "09:00",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "eventsNoteEn": "Marathon (sold out; free waiting list open until 7 March 2027), Half Marathon (sold out; waiting list open), Relay (sold out; waiting list open), 10K (entries open), 5K (entries open)",
    "partialNote": "10K・5K 開放；全馬・半馬・接力候補",
    "partialNoteEn": "10K & 5K open; marathon, half marathon & relay waiting list only",
@@ -19855,7 +19857,48 @@
      "startTimeNoteZh": "09:00",
      "startTimeNoteEn": "09:00"
     }
-   ]
+   ],
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "全馬",
+      "amount": 155,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Marathon"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "10K",
+      "amount": 55,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "10K"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "5K",
+      "amount": 40,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "5K"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 155,
+     "currency": "EUR",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "trihk-aquathlon-1-2027",
@@ -20167,7 +20210,7 @@
    ],
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -20325,7 +20368,7 @@
    "tbcKind": null,
    "entryType": "qualifying",
    "qualifyNote": "參賽者於比賽日須年滿 18 歲，並須於認證全馬賽事跑出所屬年齡組別的達標時間（以淨時間計；按比賽日年齡分組，男子／女子及非二元性別：18至34歲 2:55:00／3:25:00、35至39歲 3:00:00／3:30:00、40至44歲 3:05:00／3:35:00、45至49歲 3:15:00／3:45:00、50至54歲 3:20:00／3:50:00、55至59歲 3:30:00／4:00:00、60至64歲 3:50:00／4:20:00、65至69歲 4:05:00／4:35:00、70至74歲 4:20:00／4:50:00、75至79歲 4:35:00／5:05:00、80歲或以上 4:50:00／5:20:00）。2027年實際取錄門檻為較達標時間快5分17秒，達標本身不保證獲取錄；未達取錄門檻的達標者會自動進入 Boston Qualifier Selection，由主辦機構隨機抽出約1,000人取錄。淨落差調整：達標成績如來自淨落差1,500至2,999呎的賽道，成績須加5分鐘計；3,000至5,999呎加10分鐘；6,000呎或以上之賽道成績不獲接納。",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "keyRace": true,
    "guideStepsEn": [
     "This race has no public entry: you must first meet the time standard or earn a place at an officially recognised qualifying race.",
@@ -21073,9 +21116,9 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "50K 抽籤只限持有有效 UTMB Index 的跑手（另設 Vaucluse／Drôme 居民配額）；直接報名組別不設 Index 要求，Index 持有人可優先報名。參賽者須於 2007 年或之前出生。報名確認時須於 MyUTMB 輸入 PPS（Pass Prévention Santé）編號或法國田總（FFA）牌照號碼（須於賽前至少三個月完成）。",
-   "startTime": "23:59（100M，4 月 23 日）・06:30（50K，4 月 25 日）",
-   "startTimeEn": "23:59 (100M, 23 Apr) · 06:30 (50K, 25 Apr)",
-   "lastVerified": "2026-12-26",
+   "startTime": "23:59（100M，4 月 23 日）・06:30（100K，4 月 24 日）・08:30（20K，4 月 24 日）・06:30（50K，4 月 25 日）",
+   "startTimeEn": "23:59 (100M, 23 Apr) · 06:30 (100K, 24 Apr) · 08:30 (20K, 24 Apr) · 06:30 (50K, 25 Apr)",
+   "lastVerified": "2026-12-28",
    "fee": {
     "status": "published",
     "items": [
@@ -22074,7 +22117,7 @@
    "entryType": "fcfs",
    "startTime": "08:30 起分區起步（全馬）",
    "startTimeEn": "From 08:30 in start blocks (marathon)",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -22235,7 +22278,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "不設成績門檻；全馬及半馬參賽者均須於比賽日年滿 18 歲，並須持有西班牙田總（RFEA）牌照或於報名時購買 €4 一日牌照。起步時間官方尚未公布。",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -22479,7 +22522,7 @@
    "qualifyNote": "抽籤不設成績門檻（須年滿 16 歲）；Boston 2 Big Sur 途徑須為 2027 年波士頓馬拉松的正式參賽者。此賽事不設獎金。",
    "startTime": "06:45（全馬，太平洋夏令時間 PDT）",
    "startTimeEn": "06:45 (marathon, Pacific Daylight Time, PDT)",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "entryRoutes": [
     {
      "type": "charity",
@@ -23642,7 +23685,7 @@
    "entryMethodEn": "First come, first served via Race Roster, linked from the official site (2027 event 107466); no ballot and no qualifying times",
    "startTime": "06:30",
    "startTimeEn": "06:30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "fee": {
     "status": "published",
     "items": [
@@ -24160,7 +24203,7 @@
    "entryMethodEn": "A ballot was used for the first time (free registration from 13 May to 3 June 2026, groups of up to three, drawn runners to complete registration and payment within 48 hours; now closed); charity places and guaranteed entries via official tour operators are also offered",
    "startTime": "09:30",
    "startTimeEn": "09:30",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -24925,7 +24968,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via the official UTMB entry platform (MyUTMB account); the 158K, 108K, 47K, 29K and 18K races are full, with only the youth Trail des Ecuyers 10.5K still open",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -25610,7 +25653,7 @@
    ],
    "entryType": "mixed",
    "entryMethodEn": "Mixed entry: the general ballot ran from 10 to 24 June 2026 (results notified on 26 June, with drawn runners charged the same day) and is closed; the Candidacy Club (10–18 June, first come, first served) and international tour operator and charity entries (from 26 June, first come, first served, with no closing date published) are separate routes; two-thirds of entries are reserved for African participants; all entries are non-transferable",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "entryRoutes": [
     {
      "type": "tour",
@@ -26000,7 +26043,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "fee": {
     "status": "published",
     "items": [
@@ -26150,7 +26193,7 @@
      }
     ]
    },
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "fee": {
     "status": "published",
     "items": [
@@ -26317,7 +26360,7 @@
     "sourcesLine": "資料來源：Edinburgh Marathon Festival 官方網站及官方 FAQ，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official Edinburgh Marathon Festival website and FAQ, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "entryRoutes": [
     {
      "type": "charity",
@@ -26464,7 +26507,7 @@
     "sourcesLine": "資料來源：Triathlon Singapore 官方網站賽事、費用、賽事資訊及 FAQ 頁面，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official Triathlon Singapore race, fees, race-info and FAQ pages, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "fee": {
     "status": "published",
     "items": [
@@ -26824,7 +26867,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-28",
    "stages": [
     {
      "kind": "entry-open",
