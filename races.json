@@ -14303,7 +14303,7 @@
    "deadlineTzEn": "China time",
    "startTime": "07:00",
    "startTimeEn": "07:00",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "nameJa": "無錫マラソン",
    "organiserJa": "無錫市人民政府／匯跑賽事",
    "venueJa": "スタート：太湖大道・隠秀路交差点。フルマラソンのフィニッシュ：無錫太湖国際博覧中心。ハーフマラソンのフィニッシュ：江南大学体育中心",
@@ -14502,6 +14502,17 @@
      "timeHkt": null
     },
     {
+     "kind": "payment-deadline",
+     "date": "2027-01-17",
+     "time": "17:00",
+     "tzLabelZh": "中國時間",
+     "tzLabelEn": "China time",
+     "ianaZone": "Asia/Shanghai",
+     "timeHkt": "17:00",
+     "labelZh": "中籤繳費限期",
+     "labelEn": "Ballot payment deadline"
+    },
+    {
      "kind": "entry-close",
      "date": "2026-12-31",
      "time": "17:00",
@@ -14543,7 +14554,11 @@
      "status": "open",
      "closeDate": "2026-12-31",
      "noteZh": "於 2024 年 12 月 31 日至 2026 年 12 月 30 日期間舉辦的世界田聯 E 級及以上標牌賽事、AIMS 認證賽事或中國田協 A 類賽事中，全馬最佳成績達男子 2:30:00 以內／女子 2:50:00 以內，或半馬最佳成績達男子 1:10:00 以內／女子 1:18:00 以內；須經專屬通道於 2026 年 12 月 31 日 17:00 預報名截止前提交成績證明，審核通過後免抽籤，繳費後直接獲得參賽資格。",
-     "noteEn": "For marathon entrants whose best result, run between 31 December 2024 and 30 December 2026 at a World Athletics Label race (Grade E or above), an AIMS-certified race or a Chinese Athletics Association Class A race, meets: marathon — men 2:30:00 or faster / women 2:50:00 or faster; or half marathon — men 1:10:00 or faster / women 1:18:00 or faster. Apply via the dedicated channel and submit result proof before pre-registration closes at 17:00 on 31 December 2026; once approved, no ballot — pay to receive the place directly."
+     "noteEn": "For marathon entrants whose best result, run between 31 December 2024 and 30 December 2026 at a World Athletics Label race (Grade E or above), an AIMS-certified race or a Chinese Athletics Association Class A race, meets: marathon — men 2:30:00 or faster / women 2:50:00 or faster; or half marathon — men 1:10:00 or faster / women 1:18:00 or faster. Apply via the dedicated channel and submit result proof before pre-registration closes at 17:00 on 31 December 2026; once approved, no ballot — pay to receive the place directly.",
+     "closeTime": "17:00",
+     "closeTz": "中國時間",
+     "closeTzEn": "China time",
+     "closeTimeHkt": "17:00"
     },
     {
      "type": "qualifying",
@@ -14552,9 +14567,15 @@
      "status": "open",
      "closeDate": "2026-12-31",
      "noteZh": "於 2014 至 2026 年成功舉辦的十二屆無錫馬拉松中，報名十屆或以上任何比賽項目並取得參賽資格的跑手（取得名額後申請退款者除外），報名全馬可免抽籤，繳費後直接獲得參賽資格。",
-     "noteEn": "Runners who entered ten or more of the twelve Wuxi Marathon editions held from 2014 to 2026 (any event) and obtained a place — excluding runners who later refunded their place — may enter the marathon without the ballot and receive their place directly on payment."
+     "noteEn": "Runners who entered ten or more of the twelve Wuxi Marathon editions held from 2014 to 2026 (any event) and obtained a place — excluding runners who later refunded their place — may enter the marathon without the ballot and receive their place directly on payment.",
+     "closeTime": "17:00",
+     "closeTz": "中國時間",
+     "closeTzEn": "China time",
+     "closeTimeHkt": "17:00"
     }
-   ]
+   ],
+   "qualifyNote": "全程馬拉松：參賽者須年滿 20 歲；半程馬拉松：參賽者須年滿 18 歲。",
+   "qualifyNoteEn": "Marathon entrants must be aged 20 or over; half marathon entrants must be aged 18 or over."
   },
   {
    "sourceKey": "im703-hengqin-2027",
