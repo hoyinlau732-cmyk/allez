@@ -37682,7 +37682,7 @@
    "venue": "起點：Fort Street and 3rd Street, Detroit；終點：Woodward at Congress（Campus Martius 旁）",
    "organiser": "Motiv Sports（Detroit Free Press Marathon presented by MSU Federal Credit Union）",
    "eventsNote": "比賽週末 10 月 15–17 日：全馬、國際半馬、Motor City 半馬、接力、5K、1 英里、兒童賽",
-   "entryMethod": "先到先得，經官網報名（報名連結於 2027 年 1 月 1 日正式開放時公布）；官方 FAQ：所有賽事於每年 1 月 1 日 12:01 美東時間開放報名。賽道進入加拿大 Windsor，所有參加者須持有效、未過期的 WHTI 合規旅遊證件方可完成報名",
+   "entryMethod": "先到先得，經官網報名（報名連結於 2027 年 1 月 1 日正式開放時公布）；官方 FAQ：所有賽事於每年 1 月 1 日 00:01 美東時間開放報名。賽道進入加拿大 Windsor，所有參加者須持有效、未過期的 WHTI 合規旅遊證件方可完成報名",
    "feeNote": "全馬 US$165（1 月 1 日–2 月 28 日）起，分級至 US$195（7 月 1 日–9 月 9 日）；國際半馬 US$155–185；接力每隊 US$475–550；5K US$60–70；所有費用另加處理費",
    "entryDeadline": "2027-09-09",
    "entryOpenDate": "2027-01-01",
@@ -37694,7 +37694,7 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "2027 年 1 月 1 日 00:00 美東時間起，經官網連結先到先得報名；報名時須提供預計完賽配速以編配起步分區。",
+    "2027 年 1 月 1 日 00:01 美東時間起，經官網連結先到先得報名；報名時須提供預計完賽配速以編配起步分區。",
     "報名時必須持有有效、未過期的 WHTI 合規旅遊證件（例如護照）——沒有合規證件不能完成報名程序。",
     "全馬、國際半馬及接力第一棒選手比賽全程須隨身攜帶 WHTI 合規身份證明，因為賽道會過境美加邊界。",
     "比賽日全馬 07:00 起步（分批起步，每 3 分鐘一波），起點 Fort Street and 3rd Street；分區 06:15 開放、06:55 關閉；限時 6 小時 30 分，終點 14:00 關閉。"
@@ -37709,7 +37709,7 @@
    "certUrl": null,
    "feeNoteEn": "Marathon from US$165 (1 Jan – 28 Feb), tiered up to US$195 (1 Jul – 9 Sep); International Half Marathon US$155–185; Marathon Relay US$475–550 per team; 5K US$60–70; all fees plus a processing fee",
    "guideStepsEn": [
-    "Entries open at 12:00 a.m. ET on 1 January 2027, first come, first served via the official site; give your predicted finish pace for corral assignment.",
+    "Entries open at 12:01 a.m. ET on 1 January 2027, first come, first served via the official site; give your predicted finish pace for corral assignment.",
     "You must hold a valid, unexpired WHTI-compliant travel document (e.g. a passport) to complete registration.",
     "Marathon, International Half and Relay Leg 1 runners must carry their WHTI-compliant ID throughout the race, as the course crosses the US–Canada border.",
     "Race day: the marathon starts at 07:00 in waves every 3 minutes from Fort Street and 3rd Street; corrals open 06:15 and close 06:55; 6h30 limit, finish closes 14:00."
@@ -37822,7 +37822,7 @@
     {
      "kind": "entry-open",
      "date": "2027-01-01",
-     "time": "12:01",
+     "time": "00:01",
      "tzLabelZh": "美東時間",
      "tzLabelEn": "Eastern Time",
      "ianaZone": "America/New_York",
