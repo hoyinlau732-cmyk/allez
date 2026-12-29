@@ -21591,7 +21591,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站為北美錦標賽，設 IRONMAN 世界錦標賽（Kona）資格名額；參賽者須於比賽日年滿 18 歲，並須持有有效至比賽日的 USAT 會籍（如未持有）。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -23179,7 +23179,7 @@
    "entryMethodEn": "First come, first served via a RunCzech Runners ID account, with no ballot; general entries are sold out and registration is now by code only, with remaining places to be offered through charity partners (details to be announced)",
    "startTime": "08:00",
    "startTimeEn": "08:00",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "entryRoutes": [
     {
      "type": "charity",
@@ -23187,7 +23187,48 @@
      "noteZh": "一般報名已售罄，餘下名額將經慈善夥伴提供，詳情待公布。",
      "noteEn": "General entries are sold out; remaining places will be offered through charity partners, details to be announced."
     }
-   ]
+   ],
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "全馬（首 1,500 名）",
+      "amount": 70,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Marathon (first 1,500 entries)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "全馬（第 1,501–4,000 名）",
+      "amount": 95,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Marathon (entries 1,501–4,000)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "全馬（第 4,001 名起）",
+      "amount": 120,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Marathon (from entry 4,001)"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 70,
+     "currency": "EUR",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "vancouver-marathon-2027",
@@ -23456,7 +23497,7 @@
    "entryMethodEn": "First come, first served via the official race page on ironman.com; entrants must hold AusTriathlon membership or buy a one-day licence; overseas athletes may enter. General registration is sold out; only IRONMAN Experiences (NIRVANA) special entries remain.",
    "startTime": "07:00",
    "startTimeEn": "07:00",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -23567,7 +23608,7 @@
    "entryMethodEn": "First come, first served via Race Roster, linked from the official site (2027 event 125449); no ballot and no qualifying standard for general entries (elite and championship divisions are by invitation)",
    "startTime": "07:00（美東時間）",
    "startTimeEn": "07:00 (Eastern Time)",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-23",
@@ -23928,7 +23969,7 @@
    "entryMethodEn": "First come, first served via the official entry system linked from helsinkicityrun.fi; the €82 price runs only until 12 January 2027 (a price step, not the entry deadline)",
    "startTime": "09:30",
    "startTimeEn": "09:30",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -24060,7 +24101,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; general registration is sold out, with only special entries such as the IRONMAN Xclusive Challenge remaining",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -24116,7 +24157,7 @@
    "entryType": "fcfs",
    "openTime": "12:00",
    "entryMethodEn": "First come, first served via ironman.com; entries opened at noon EST on 25 June 2026 and general registration is sold out, with only special entries remaining; entrants without USAT membership valid through race day must purchase it",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -24396,7 +24437,7 @@
    "entryMethodEn": "Entry is online via ironman.com (first come, first served), open to overseas athletes; individual and relay entries are open. Entries are non-transferable and refunds follow the official register page. The same festival also hosts the separate SUNRISE SPRINT Viet Nam short race on 8 May",
    "startTime": "05:45",
    "startTimeEn": "05:45",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -24594,7 +24635,7 @@
    "qualifyNote": "參賽資格：比賽日（2027 年 5 月 9 日）年滿 18 歲或以上。一般組 I 須於 2024 年 12 月 1 日至 2026 年 11 月 30 日期間達到達標成績：半馬 2:00:00 以內或全馬 4:30:00 以內（淨時間可接受），並須於 2026 年 12 月 25 日前將成績證明電郵至大會（sendai_half@spf-sendai.jp）。海外跑手 2027 年起亦可報一般組 I。半馬限時 2 小時 30 分（設分段關門時間）。",
    "startTime": "10:05",
    "startTimeEn": "10:05",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -24808,7 +24849,7 @@
    "entryMethodEn": "First come, first served via utmb.world (MyUTMB account); UTMB Index priority entries opened 15 September 2026, 11:00 AEST and general entries 17 September 2026, 11:00 AEST; general entries for all distances are sold out, with only charity bibs remaining (UTA100 / UTA50 / UTA22) via the official charity page",
    "startTime": "13:00（UTA11，5 月 13 日）・05:00（UTAMiler，5 月 14 日）・06:40（UTA22，5 月 14 日）・05:00（UTA100，5 月 15 日）・05:05（UTA50，5 月 15 日）",
    "startTimeEn": "13:00 (UTA11, 13 May) · 05:00 (UTAMiler, 14 May) · 06:40 (UTA22, 14 May) · 05:00 (UTA100, 15 May) · 05:05 (UTA50, 15 May)",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -25142,7 +25183,7 @@
    "entryMethodEn": "First come, first served via the official website, which shows both races open for registration; entrants must be 18 or over for the 50K and 16 or over for the 25K; entries are non-refundable and non-transferable, with one deferral to the following year",
    "startTime": "08:00（50K，5 月 15 日）・08:00（25K，5 月 16 日）",
    "startTimeEn": "08:00 (50K, 15 May) · 08:00 (25K, 16 May)",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -25469,7 +25510,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; general registration is sold out, with official special entries still available",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -25796,7 +25837,7 @@
    ],
    "entryType": "fcfs",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; general registration is sold out",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -25851,7 +25892,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -25905,7 +25946,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -25959,7 +26000,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
