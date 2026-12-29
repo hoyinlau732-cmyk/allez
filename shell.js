@@ -668,7 +668,12 @@ const CSS = `  /* ---------- design tokens (Refactoring UI system, 2026-12-14) -
   .cal-cell.empty { background: transparent; border: none; cursor: default; min-height: 0; }
   .cal-cell.today { border-color: var(--accent); border-width: 2px; }
   .cal-cell.today .cal-dnum { color: var(--accent); }
-  .cal-cell.today .cal-dnum::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+  /* Bridge R239: today is marked by the accent border + accent day
+     number ONLY. The old ::after dot was a 7px circle in brand red
+     (#d92323) — pixel-identical to the legend's red deadline dot —
+     so on a day whose deadline had passed (TCAA, 29 Dec 12:00) the
+     cell showed a bare red dot with no count while its detail read
+     "no races or key dates". No dot may imitate a category dot. */
   .cal-dnum { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 4px; }
   .cal-dl { background: var(--warn-strong); color: #fff; border-radius: 50%; width: 14px; height: 14px; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; }
   .cal-marks { display: flex; gap: 6px; margin-top: 3px; flex-wrap: wrap; }
