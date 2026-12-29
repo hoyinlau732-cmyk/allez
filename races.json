@@ -43798,7 +43798,7 @@
    "organiser": "揚州市人民政府",
    "organiserEn": "Yangzhou Municipal People's Government",
    "eventsNote": "半程馬拉松（21.0975 公里），名額 23,000 人；2027 年與世界田聯路跑錦標賽合併舉辦，大眾跑手與世錦賽精英運動員同場同賽道",
-   "entryMethod": "抽籤制：2026 年 12 月 28 日 10:00 至 2027 年 1 月 6 日 18:00（中國時間）經官網、官方微信公眾號及官方合作 App（中國銀行 App、MARAMARA、數字心動、我的揚州）報名；2027 年 1 月 19 日 10:00 抽籤，中籤者須於 1 月 19 日至 1 月 24 日 18:00 前繳費確認；退賽釋出的名額於 2 月 28 日 10:00 二次抽籤，二次中籤者須於 2 月 28 日至 3 月 3 日 18:00 前繳費",
+   "entryMethod": "抽籤制：2026 年 12 月 28 日 10:00 至 2027 年 1 月 6 日 18:00（中國時間）經官網、官方微信公眾號、官方合作 App（中國銀行 App、MARAMARA、數字心動、我的揚州）及官方合作微信小程序「運動揚州」報名；2027 年 1 月 19 日 10:00 抽籤，中籤者須於 1 月 19 日至 1 月 24 日 18:00 前繳費確認；退賽釋出的名額於 2 月 28 日 10:00 二次抽籤，二次中籤者須於 2 月 28 日至 3 月 3 日 18:00 前繳費",
    "feeNote": "2027 年報名費以官方報名須知及報名平台顯示為準；2026 年賽事報名費為 CNY 180／人（供參考）",
    "entryDeadline": "2027-01-06",
    "entryOpenDate": "2026-12-28",
@@ -43810,7 +43810,7 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "於 2026 年 12 月 28 日 10:00 至 2027 年 1 月 6 日 18:00（中國時間）期間，經官網、官方微信公眾號「揚州半程馬拉松」或官方合作 App 提交抽籤報名，此階段無須繳費。",
+    "於 2026 年 12 月 28 日 10:00 至 2027 年 1 月 6 日 18:00（中國時間）期間，經官網、官方微信公眾號「揚州半程馬拉松」、官方合作 App 或官方合作微信小程序「運動揚州」提交抽籤報名，此階段無須繳費。",
     "報名前細閱官網公布的競賽規程及報名須知，確認參賽資格、成績要求及退賽安排。",
     "2027 年 1 月 19 日 10:00 抽籤；中籤者須於 1 月 19 日至 1 月 24 日 18:00 前繳費確認，逾期視作放棄名額。",
     "退賽釋出的名額於 2027 年 2 月 28 日 10:00 二次抽籤，二次中籤者須於 2 月 28 日至 3 月 3 日 18:00 前繳費。",
@@ -43826,13 +43826,13 @@
    "certUrl": null,
    "feeNoteEn": "The 2027 entry fee is as stated in the official registration guidelines and shown on the entry platform; the 2026 entry fee was CNY 180 per person (for reference).",
    "guideStepsEn": [
-    "Submit your ballot entry between 10:00 on 28 December 2026 and 18:00 on 6 January 2027 (China time) via the official website, the official WeChat account 'Yangzhou Half Marathon' or an official partner app; no payment is taken at this stage.",
+    "Submit your ballot entry between 10:00 on 28 December 2026 and 18:00 on 6 January 2027 (China time) via the official website, the official WeChat account 'Yangzhou Half Marathon', an official partner app or the official partner WeChat mini programme 'Sporty City of Yangzhou'; no payment is taken at this stage.",
     "Read the Competition Regulations and Registration Guidelines published on the official website before entering, and check the eligibility requirements, qualifying standards and withdrawal arrangements.",
     "The draw takes place at 10:00 on 19 January 2027; drawn runners must pay between 19 January and 18:00 on 24 January to confirm their place, or the place is forfeited.",
     "Places released by withdrawals go into a second draw at 10:00 on 28 February 2027; second-draw winners must pay by 18:00 on 3 March.",
     "From 10:00 on 18 March 2027 you can look up your race number and download the collection slip; race packs are collected at the Yangzhou Marathon Carnival on 25-27 March."
    ],
-   "entryMethodEn": "Ballot entry: register from 10:00 on 28 December 2026 to 18:00 on 6 January 2027 (China time) via the official website, the official WeChat account or official partner apps (Bank of China App, MARAMARA, Shuzixindong and My Yangzhou). The draw takes place at 10:00 on 19 January 2027; drawn runners must pay between 19 January and 18:00 on 24 January to confirm. Places released by withdrawals go to a second draw at 10:00 on 28 February, with payment by 18:00 on 3 March.",
+   "entryMethodEn": "Ballot entry: register from 10:00 on 28 December 2026 to 18:00 on 6 January 2027 (China time) via the official website, the official WeChat account, official partner apps (Bank of China App, MARAMARA, Shuzixindong and My Yangzhou) or the official partner WeChat mini programme 'Sporty City of Yangzhou'. The draw takes place at 10:00 on 19 January 2027; drawn runners must pay between 19 January and 18:00 on 24 January to confirm. Places released by withdrawals go to a second draw at 10:00 on 28 February, with payment by 18:00 on 3 March.",
    "eventsNoteEn": "Half marathon (21.0975 km), 23,000 places; in 2027 the race is combined with the World Athletics Road Running Championships, with mass runners sharing the course with the championship elite field",
    "entryType": "ballot",
    "deadlineTime": "18:00",
@@ -43915,7 +43915,27 @@
    "deadlineTimeHkt": "18:00",
    "noteEn": "The 2027 edition is combined with the World Athletics Road Running Championships under the official name '2027 Bank of China World Athletics Road Running Championships & Yangzhou Half Marathon', title-sponsored by Bank of China. The mass race uses the classic Yangzhou Jianzhen Half Marathon course; the race holds World Athletics Platinum Label status. Verified against the World Athletics announcement, the organiser's official release and the Chinese Athletics Association 2027 race calendar on 29 December 2026; the 2027 entry fee will be added once confirmed on the official entry platform.",
    "tbcKind": null,
-   "keyRace": false
+   "keyRace": false,
+   "entryRoutes": [
+    {
+     "type": "other",
+     "nameZh": "官方合作微信小程序「運動揚州」",
+     "nameEn": "Official partner WeChat mini programme 'Sporty City of Yangzhou'",
+     "status": "open",
+     "openDate": "2026-12-28",
+     "openTime": "10:00",
+     "openTz": "中國時間",
+     "openTzEn": "China time",
+     "openTimeHkt": "10:00",
+     "closeDate": "2027-01-06",
+     "closeTime": "18:00",
+     "closeTz": "中國時間",
+     "closeTzEn": "China time",
+     "closeTimeHkt": "18:00",
+     "noteZh": "官方合作微信小程序，與官網、官方微信公眾號及官方合作 App 同步開放抽籤報名，2027 年 1 月 6 日 18:00（中國時間）截止。",
+     "noteEn": "Official partner WeChat mini programme; ballot entry runs in sync with the official website, the official WeChat account and the official partner apps, closing at 18:00 on 6 January 2027 (China time)."
+    }
+   ]
   }
  ]
 }
