@@ -43,7 +43,7 @@
    "certUrl": "https://www.honolulumarathon.org/results/",
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "keyRace": true,
    "feeNoteEn": "Online entry: Hawaii / US / Canada residents US$255; international runners US$320 (late entry on site at the expo: marathon US$460)",
    "guideStepsEn": [
@@ -59,13 +59,13 @@
     "items": [
      {
       "kind": "entry",
-      "labelZh": "加拿大居民",
+      "labelZh": "夏威夷／美國／加拿大居民",
       "amount": 255,
       "currency": "USD",
       "unit": null,
       "fxSrv": true,
       "fxCard": true,
-      "labelEn": "Canadian residents"
+      "labelEn": "Hawaii / US / Canada residents"
      },
      {
       "kind": "entry",
@@ -144,7 +144,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "精英挑戰組設完賽時限（cut-off，並非報名成績門檻）：全馬男子公開／馬來西亞組 3:45、男子元老組 4:00、女子公開／馬來西亞組 4:15、女子元老組 4:30；半馬相應為 1:40／1:50／2:00／2:10。一般組別完賽時限為全馬 7 小時、半馬 3 小時 30 分、10K 1 小時 30 分，一般組別不設成績門檻。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2026",
     "checkedAt": "2026-12-18",
@@ -333,7 +333,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "keyRace": true,
    "feeNoteEn": "International runners: Marathon JPY 18,000; 10K JPY 9,000; two-person relay JPY 33,000; mini JPY 3,500",
    "guideStepsEn": [
@@ -470,7 +470,7 @@
    "certUrl": "https://runnet.jp/record/race.do?raceId=392477",
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "keyRace": true,
    "feeNoteEn": "Overseas general entry: marathon ¥25,000; Around Kawaguchiko 17K ¥18,000; Charity Fun Run 10.5K ¥10,000 (all shown TAX+, commission fee charged separately; overseas general entry is sold out in all categories)",
    "guideStepsEn": [
@@ -724,7 +724,7 @@
    "entryType": "mixed",
    "qualifyNote": "參賽者須為 2008 年或之前出生；未滿 18 歲者不得報名參賽全馬及半馬。成績達標跑手可免抽籤優先報名，須於2025至2026年AIMS認證或世界田聯標籤賽事達標，例如18至39歲全馬男子3小時10分內、女子4小時00分內，並按年齡組別遞增寬限。",
    "qualifyNoteEn": "Entrants must have been born in or before 2008; runners under 18 may not enter the marathon or half marathon. Runners who meet the qualifying standards may enter directly without the ballot, with a qualifying time achieved in 2025–2026 at an AIMS-certified or World Athletics label race — for example, men aged 18–39 in 3:10 or under and women in 4:00 or under for the marathon, with allowances increasing by age group.",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "keyRace": true,
    "feeNoteEn": "Marathon NT$2,200 (Gold Label limited category NT$9,999) / half marathon NT$1,600; optional water-repellent clothing bag NT$299, purchasable at bib collection or on race day",
    "guideStepsEn": [
@@ -1054,7 +1054,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "keyRace": true,
    "feeNoteEn": "Overseas regular prices: Marathon THB 1,500; Half marathon THB 1,200; 10K THB 700; 3K THB 600/500. Delayed tier (1–20 Nov): Marathon THB 2,000; Half THB 1,500; 10K THB 800; 3K THB 700/600. Charity tier (1–10 Dec): Marathon THB 2,500; Half THB 2,000; 10K THB 1,000; 3K THB 800/700",
    "guideStepsEn": [
@@ -1306,7 +1306,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "25K 組別只接受持成績證書的報名（慈善名額除外）：須於 2024 年 12 月 1 日或之後的認證實體賽事取得晶片時間 — 全馬 7:00:00 以內、25K 4:11:00 以內、半馬 3:30:00 以內或 10K 1:22:00 以內。公開 10K 組別不設此要求。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2026",
     "checkedAt": "2026-12-18",
@@ -1532,7 +1532,7 @@
    "entryType": "ballot",
    "qualifyNote": "申請人須於比賽年度年滿 20 歲，並於報名截止前 24 個月內完成一次全程馬拉松或兩次半程馬拉松（不接受虛擬／線上賽事成績）。",
    "qualifyNoteEn": "Applicants must turn 20 in the race year and, within the 24 months before the entry deadline, have completed one full marathon or two half marathons (virtual / online race results are not accepted).",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "ballotOpenTime": "10:00",
    "ballotOpenTz": "中國時間",
    "ballotOpenTzEn": "China time",
@@ -2903,7 +2903,7 @@
    "eventsNoteEn": "10 Jan: marathon / half marathon; 9 Jan: Fun Run (5K) and Pet Run Carnival",
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -3085,7 +3085,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -3314,7 +3314,7 @@
    "tbcKind": null,
    "entryType": "ballot",
    "qualifyNote": "一般資格：須於 2007 年 1 月 1 日前出生（比賽日年滿 20 歲），並符合中國田徑協會馬拉松參賽經驗要求；65 歲或以上跑手須提交本人及家屬簽署的聲明。成績直通：賽事設10,000個成績直通名額，按年齡組別設直通成績線，例如20至29歲男子2小時50分08秒、女子3小時15分13秒，達標者仍須於預報名期內報名並按排名錄取。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "keyRace": true,
    "feeNoteEn": "Mainland China / Hong Kong, Macao and Taiwan runners CNY 200; foreign runners US$80",
    "guideStepsEn": [
@@ -4189,7 +4189,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "tbcKind": "unannounced",
    "preracePack": {
     "edition": "2027",
@@ -16418,7 +16418,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "長距離組別須持有效 UTMB Index；參賽前須於 MyUTMB 上載醫療證書及榮譽聲明。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -16593,7 +16593,7 @@
    ],
    "startTime": "17:00（168K，4 月 2 日）・07:00（110K，4 月 3 日）・09:00（69K，4 月 3 日）・12:00（42K，4 月 3 日）・10:00（21K，4 月 4 日）",
    "startTimeEn": "17:00 (168K, 2 Apr) · 07:00 (110K, 3 Apr) · 09:00 (69K, 3 Apr) · 12:00 (42K, 3 Apr) · 10:00 (21K, 4 Apr)",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "nameJa": "イストリア100 by UTMB",
    "organiserJa": "UTMBワールドシリーズ",
    "venueJa": "大会本部はウマグ。各距離のスタートはラビン／ブゼト／モトブン／グロジュニャン",
@@ -33087,7 +33087,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
