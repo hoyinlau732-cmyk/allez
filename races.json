@@ -3564,7 +3564,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "keyRace": true,
    "feeNoteEn": "International runners: Marathon US$75; Half marathon US$55; 10K US$35; 5K US$25 (VAT not included)",
    "guideStepsEn": [
@@ -3838,7 +3838,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -3980,7 +3980,7 @@
    "eventsNoteEn": "Marathon, half marathon, 12K, 3K fun run (26,500 runners in total)",
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -5833,7 +5833,7 @@
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "tbcKind": "unannounced"
   },
   {
@@ -16958,7 +16958,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -17045,7 +17045,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -17433,7 +17433,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -17887,7 +17887,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "tbcKind": "unannounced",
    "fee": {
     "status": "unannounced",
@@ -18236,7 +18236,7 @@
    "qualifyNote": "110K 組別須持有有效 UTMB Index（100K 或 100M 組別）；部分距離亦設 UTMB Index 組別要求，詳情以官方報名條件為準。一般報名 2026 年 6 月 19 日 10:00（加那利群島時間）開始，此前設 2026 年參加者優先時段（6 月 8–12 日）及 UTMB Index 持有人時段（6 月 17 日起）。",
    "startTime": "20:30（垂直夜跑，4 月 8 日）・23:00（110K，4 月 9 日）・08:00（68K，4 月 9 日）・06:00（82K，4 月 10 日）・08:30（47K 及 47K 接力，4 月 10 日）・17:30（24K，4 月 10 日）",
    "startTimeEn": "20:30 (Vertical, 8 Apr) · 23:00 (110K, 9 Apr) · 08:00 (68K, 9 Apr) · 06:00 (82K, 10 Apr) · 08:30 (47K & 47K Relay, 10 Apr) · 17:30 (24K, 10 Apr)",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -19467,7 +19467,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站為 2027 年 IRONMAN 世界錦標賽（Kona）資格賽。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "nameJa": "IRONMAN 澎湖",
    "organiserJa": "IRONMAN",
    "feeNoteJa": "参加費は公式ページに掲載されていません。エントリー時に公式プラットフォームに表示される金額が適用されます。",
@@ -20155,7 +20155,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -20811,7 +20811,7 @@
    "qualifyNote": "須於比賽日年滿 18 歲，並於一般報名開始前兩年內完成 ITRA 認證賽事（須可於 ITRA 查證）：FUJI100mi — 一場 4 分或以上，或兩場 3 分或以上；KAI70k — 一場 2 分或以上；ASUMI40k — 一場 1 分或以上。一般組別超額時抽籤，另設優先名額、捐贈名額（先到先得）等途徑；SAKUYA 及 Mini 組別先到先得，報名至 2027 年 2 月 28 日。Mt.FUJI100 Mini（大會最後一日 4 月 25 日舉行）供 3 歲至小學生參加：親子組（未就學兒童＋家長）1.36 公里、小學低年級（1–3 年）1.36 公里、小學高年級（4–6 年）2.04 公里，全組別合共 200 個名額，先到先得，報名期 2026 年 11 月 2 日至 2027 年 2 月 28 日。",
    "startTime": "17:00 起分浪（FUJI100mi，4 月 23 日）・14:00（KAI70k，4 月 24 日）・12:00（ASUMI40k，4 月 24 日）",
    "startTimeEn": "From 17:00 in waves (FUJI100mi, 23 Apr) · 14:00 (KAI70k, 24 Apr) · 12:00 (ASUMI40k, 24 Apr)",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "entryRoutes": [
     {
      "type": "ballot",
@@ -21326,7 +21326,7 @@
    "entryType": "ballot",
    "qualifyNote": "Good For Age僅限英國居民，達標成績須於2025年10月1日至2026年9月30日期間取得（18至39歲男子2:52以內、女子3:38以內，按年齡組遞增），名額6,000個按最快成績取錄；錦標賽組標準為全馬男子2:38以內、女子3:10以內（或半馬1:11:30／1:26:00以內），名額1,200個。",
    "qualifyNoteEn": "Good For Age is limited to UK residents; qualifying times must be achieved between 1 October 2025 and 30 September 2026 (men aged 18–39 in 2:52 or under, women in 3:38 or under, increasing by age group), with 6,000 places allocated to the fastest times. Championship standards are a marathon in 2:38 or under for men / 3:10 or under for women (or a half marathon in 1:11:30 / 1:26:00 or under), with 1,200 places.",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "keyRace": true,
    "feeNoteEn": "UK local £79.99; international runners £275 (carbon offset fee included)",
    "guideStepsEn": [
@@ -21833,7 +21833,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站設 IRONMAN 70.3 世界錦標賽資格名額；於意大利作賽須持有國家三項鐵人總會牌照或 FITRI 一日牌照。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -21900,7 +21900,7 @@
    "organiser": "IRONMAN (Rock 'n' Roll Running Series)",
    "eventsNote": "全馬、半馬、10K、5K（4 月 24 日）；翌日 1 英里、KiDS ROCK 及 Doggie Dash",
    "entryMethod": "先到先得，經 Rock 'n' Roll 官方網站報名",
-   "feeNote": "現行價格（已包處理費，名額有限，價格可隨時調整）：全馬 US$176／半馬 US$162.75／10K US$145.96／5K US$94.51／1 英里 US$37.79",
+   "feeNote": "現行價格（已包處理費，名額有限，價格可隨時調整）：全馬 US$192.50／半馬 US$173.25／10K US$157.50／5K US$105.01／1 英里 US$37.79",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -21924,7 +21924,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Current prices (processing fees included; limited spots at this price, may increase at any time): Marathon US$176 / Half Marathon US$162.75 / 10K US$145.96 / 5K US$94.51 / 1 Mile US$37.79",
+   "feeNoteEn": "Current prices (processing fees included; limited spots at this price, may increase at any time): Marathon US$192.50 / Half Marathon US$173.25 / 10K US$157.50 / 5K US$105.01 / 1 Mile US$37.79",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -21932,7 +21932,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-19",
@@ -22013,7 +22013,7 @@
      {
       "kind": "entry",
       "labelZh": "全馬（連處理費）",
-      "amount": 176,
+      "amount": 192.5,
       "currency": "USD",
       "unit": null,
       "fxSrv": true,
@@ -22023,7 +22023,7 @@
      {
       "kind": "entry",
       "labelZh": "半馬（連處理費）",
-      "amount": 162.75,
+      "amount": 173.25,
       "currency": "USD",
       "unit": null,
       "fxSrv": true,
@@ -22033,7 +22033,7 @@
      {
       "kind": "entry",
       "labelZh": "10K（連處理費）",
-      "amount": 145.96,
+      "amount": 157.5,
       "currency": "USD",
       "unit": null,
       "fxSrv": true,
@@ -22043,7 +22043,7 @@
      {
       "kind": "entry",
       "labelZh": "5K（連處理費）",
-      "amount": 94.51,
+      "amount": 105.01,
       "currency": "USD",
       "unit": null,
       "fxSrv": true,
@@ -22063,7 +22063,7 @@
     ],
     "surcharges": [],
     "headline": {
-     "amount": 176,
+     "amount": 192.5,
      "currency": "USD",
      "kind": "entry"
     }
@@ -22646,7 +22646,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站為 IRONMAN 70.3 世界錦標賽資格賽。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "nameJa": "IRONMAN 70.3 ペルー",
    "organiserJa": "IRONMAN",
    "venueJa": "リマ",
@@ -22743,7 +22743,7 @@
    "deadlineTzEn": "Singapore time",
    "entryType": "qualifying",
    "qualifyNote": "設官方參賽標準（Entry Standards），報名必須申報個人最佳成績（SB）及取得該成績的賽事，未有申報 SB 的報名不獲接納。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "nameJa": "シンガポールオープン陸上競技選手権大会",
    "organiserJa": "シンガポール陸上競技連盟",
    "venueJa": "ナショナルスタジアムとHome of Athletics",
@@ -42928,7 +42928,7 @@
    "entryType": "ballot",
    "qualifyNote": "參賽者須年滿 20 歲，並須於報名截止前 24 個月內完成一次全程馬拉松或兩次半程馬拉松（以中國田協 A 類賽事成績為準）；符合大眾精英成績標準者可爭取直通名額（以上為 2026 年安排，2027 年細則尚未公布）。",
    "qualifyNoteEn": "Entrants must be 20 or older and, within the 24 months before the entry deadline, have completed one full marathon or two half marathons (based on China Athletics Association Class A race results); runners meeting the mass-elite time standards may compete for direct-entry places (the above reflects the 2026 arrangements; 2027 details have not yet been published).",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-29",
    "tbcKind": "unannounced",
    "fee": {
     "status": "unannounced",
