@@ -11744,7 +11744,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-24",
+   "lastVerified": "2026-12-29",
    "startTime": "00:00（81K）・04:00（53K）・05:00（37K）・06:45／07:00／07:15（20K 分波次）・07:30（5K）",
    "startTimeEn": "00:00 (81K) · 04:00 (53K) · 05:00 (37K) · 06:45/07:00/07:15 (20K waves) · 07:30 (5K)",
    "nameJa": "プエルト・バジャルタ・メキシコ by UTMB",
@@ -19588,7 +19588,7 @@
    "ballotResultTime": "10:00",
    "startTime": "20:00（100K，4 月 16 日）・22:00（50K，4 月 16 日）・07:00（65K，4 月 17 日）・09:00（35K，4 月 17 日）・09:00（20K，4 月 18 日）・10:00（10K，4 月 18 日）",
    "startTimeEn": "20:00 (100K, 16 Apr) · 22:00 (50K, 16 Apr) · 07:00 (65K, 17 Apr) · 09:00 (35K, 17 Apr) · 09:00 (20K, 18 Apr) · 10:00 (10K, 18 Apr)",
-   "lastVerified": "2026-12-25",
+   "lastVerified": "2026-12-29",
    "nameJa": "莫干山 by UTMB",
    "organiserJa": "UTMBワールドシリーズ",
    "venueJa": "浙江省徳清・莫干山",
@@ -20834,8 +20834,8 @@
      "status": "open",
      "openDate": "2026-11-02",
      "closeDate": "2027-02-28",
-     "feeZh": "SAKUYA 9k JPY 5,500／SAKUYA U-20 6k JPY 3,300",
-     "feeEn": "SAKUYA 9k JPY 5,500 / SAKUYA U-20 6k JPY 3,300",
+     "feeZh": "SAKUYA 8.6K JPY 5,500／SAKUYA U-20 5.7K JPY 3,300",
+     "feeEn": "SAKUYA 8.6K JPY 5,500 / SAKUYA U-20 5.7K JPY 3,300",
      "noteZh": "先到先得，兩組別合共 300 個名額，報名至 2027 年 2 月 28 日。",
      "noteEn": "First come, first served; 300 places across both categories, entry open until 28 February 2027."
     },
@@ -25118,7 +25118,7 @@
    "entryMethodEn": "First come, first served via utmb.world (MyUTMB account); overseas runners may enter; the 100M carries a UTMB Index requirement (see the qualifying note)",
    "startTime": "14:00（100M，5 月 14 日，Llanberis）",
    "startTimeEn": "14:00 (100M, 14 May, Llanberis)",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -25374,7 +25374,7 @@
    "entryType": "fcfs",
    "openTime": "14:00",
    "entryMethodEn": "First come, first served via ironman.com; overseas athletes may enter; entries opened on 18 June 2026 at 14:00 (CET, as published by IRONMAN) and general registration is sold out",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -26861,7 +26861,28 @@
    "entryType": "fcfs",
    "startTime": "07:00（全馬，東部時間）",
    "startTimeEn": "07:00 (marathon, ET)",
-   "lastVerified": "2026-12-27"
+   "lastVerified": "2026-12-29",
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "全馬（現價）",
+      "amount": 202.5,
+      "currency": "CAD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Marathon (current price)"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 202.5,
+     "currency": "CAD",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "calgary-marathon-2027",
@@ -27201,7 +27222,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -27280,7 +27301,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -27359,7 +27380,7 @@
     "If you are not drawn, look for official charity places or packages from authorised international travel agencies; fees and terms are as officially announced."
    ],
    "entryType": "ballot",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "ballotOpenTime": "12:00",
    "ballotOpenTz": "當地時間",
    "ballotOpenTzEn": "local time",
@@ -27453,7 +27474,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -27508,7 +27529,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -27620,7 +27641,7 @@
    "entryType": "fcfs",
    "startTime": "08:00（80K，6 月 11 日，Ordino 起步）",
    "startTimeEn": "08:00 (80K, 11 Jun, starting in Ordino)",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -28313,7 +28334,7 @@
    "entryType": "fcfs",
    "startTime": "05:30（分齡組及接力滾動起步，菲律賓時間 GMT+8）",
    "startTimeEn": "05:30 (age-group and relay rolling start, Philippines time GMT+8)",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -28512,7 +28533,7 @@
     "sourcesLine": "資料來源：IRONMAN 官方網站 Goseong 賽事頁、報名頁及賽程頁，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official IRONMAN Goseong race, registration and schedule pages, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -28593,7 +28614,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -28695,7 +28716,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -28860,7 +28881,7 @@
    "certNote": null,
    "guideSteps": [
     "先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；部分長距離組別要求有效的 UTMB Index。",
-    "前往賽事官方頁面選擇距離組別，於報名期內網上報名，先到先得，額滿即止。",
+    "2027 年改行抽籤制：抽籤申請期為 2026 年 10 月 5 日至 12 日，結果於 10 月 14 日在 MyUTMB 公布，候補名單於 10 月 21 日再抽選，其後由 10 月 27 日起公開發售餘額；現時只餘 ZUT100 仍可報名。",
     "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
     "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
    ],
@@ -28875,12 +28896,12 @@
    "feeNoteEn": "ZUT100 €386; the other six distances are sold out (the official page does not list prices for those distances)",
    "guideStepsEn": [
     "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
-    "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
+    "For 2027 the race uses a lottery: applications ran from 5 to 12 October 2026, results were announced in MyUTMB on 14 October, the waiting list was drawn again on 21 October, and remaining places went on general sale from 27 October; only the ZUT100 can still be entered.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "mixed",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "items": [
@@ -28938,7 +28959,7 @@
      "tzLabelEn": null,
      "ianaZone": null,
      "timeHkt": null,
-     "endDate": "2027-06-20",
+     "endDate": "2027-06-19",
      "startTimeNoteZh": null,
      "startTimeNoteEn": null
     }
@@ -29209,7 +29230,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -29540,7 +29561,7 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "90K、42K、23K 抽籤已於 2026 年 11 月 30 日 14:00（法國時間）截止，結果已以電郵通知；中籤者須已於 12 月 7 日 14:00 前完成付款，逾期名額取消。",
+    "90K、42K、23K 抽籤已於 2026 年 11 月 30 日 14:00（法國時間）截止，結果於 12 月 7 日 14:00（法國時間）公布；中籤者須已於 12 月 21 日 14:00 前完成付款，逾期名額取消。",
     "10K、垂直千米、Young Race 及 Mini-Cross 已於 2026 年 12 月 8 日 10:00（法國時間）起先到先得開放，額滿即止；其中 10K 及垂直千米各有 10% 名額留予霞慕尼谷居民、40% 留予承諾乘火車或巴士者，報名時須選擇前往霞慕尼的交通方式。",
     "Duo Étoilé 只限霞慕尼谷居民及承諾乘火車或巴士者（見資格說明），一般跑手未能報名。",
     "報名只限網上以信用卡付款，費用不設退款（除非報名時已購買取消保險）；報名時須上載住址證明以計算強制碳抵銷費用。"
@@ -29555,14 +29576,14 @@
    "certUrl": null,
    "feeNoteEn": "Official entry fees: 90K €145, 42K €85, 23K €52, 10K €34 (€40 after 31 Mar 2027), Vertical KM €38 (then €45), Duo Étoilé €90 per team, Young Race €30, Mini-Cross free; a mandatory carbon-offset payment also applies; the amount is calculated from your round trip between your primary residence and Chamonix and your mode of transport — the organiser publishes no fixed figure. The 90K/42K/23K ballot has closed; the 10K and other races opened first-come-first-served on 8 December.",
    "guideStepsEn": [
-    "The 90K, 42K and 23K lottery closed on 30 November 2026 at 14:00 (France time); results were emailed and drawn runners had to complete payment by 7 December at 14:00 or lose their place.",
+    "The 90K, 42K and 23K lottery closed on 30 November 2026 at 14:00 (France time); results were announced on 7 December at 14:00 (France time) and drawn runners had to complete payment by 21 December at 14:00 or lose their place.",
     "The 10K, Vertical KM, Young Race and Mini-Cross opened first come, first served on 8 December 2026 at 10:00 (France time) until full; for the 10K and Vertical KM, 10% of bibs are reserved for Chamonix Valley residents and 40% for runners committing to travel by train or bus, and you must select your mode of travel to Chamonix when registering.",
     "The Duo Étoilé is restricted to Chamonix Valley residents and runners committing to travel by train or bus (see the qualifying note); general runners cannot enter it.",
     "Registration is online only, by credit card, and non-refundable (unless cancellation insurance was bought at registration); proof of address must be uploaded at registration for the mandatory carbon-offset calculation."
    ],
    "entryType": "mixed",
    "qualifyNote": "90K／42K／23K 名額分配：霞慕尼谷居民（Servoz、Les Houches、Chamonix-Mont-Blanc、Vallorcine）10% 先到先得（2026-11-18 10:00 開，須以火車／巴士／步行／單車前往）；承諾乘火車或巴士者 40% 先到先得（2026-11-20 10:00 開）；其餘 50% 免費抽籤。10K、垂直千米、Young Race、Mini-Cross 不設抽籤，2026-12-08 10:00 起先到先得。報名只限網上、信用卡付款，報名費不設退款（除非報名時購買取消保險）。Duo Étoilé 不設抽籤：2026 年參賽隊伍優先後餘下的 120 個隊伍名額，只限霞慕尼谷居民及承諾乘火車或巴士前往的跑手。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -29723,11 +29744,11 @@
     {
      "kind": "ballot-result",
      "date": "2026-12-07",
-     "time": null,
-     "tzLabelZh": null,
-     "tzLabelEn": null,
-     "ianaZone": null,
-     "timeHkt": null
+     "time": "14:00",
+     "tzLabelZh": "法國時間",
+     "tzLabelEn": "France time",
+     "ianaZone": "Europe/Paris",
+     "timeHkt": "21:00"
     },
     {
      "kind": "race",
@@ -29743,7 +29764,7 @@
     },
     {
      "kind": "payment-deadline",
-     "date": "2026-12-07",
+     "date": "2026-12-21",
      "time": "14:00",
      "timeHkt": "21:00",
      "labelZh": "中籤者付款限期",
@@ -29817,7 +29838,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "published",
     "surcharges": [],
@@ -30207,7 +30228,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -30931,7 +30952,7 @@
    ],
    "entryType": "fcfs",
    "tbcKind": "verified",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -31025,7 +31046,7 @@
    ],
    "entryType": "mixed",
    "tbcKind": "verified",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -32154,7 +32175,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -35131,7 +35152,7 @@
    ],
    "entryMethodEn": "General registration is sold out; entries were via ironman.com, and any special entries are as shown on the official registration page",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -35951,7 +35972,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com; general registration for 2027 is sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -37108,7 +37129,7 @@
    ],
    "entryMethodEn": "General registration is sold out (the official race page shows 'Registration Sold Out') with only a 'Notify Me' sign-up on the page; entries were first come, first served via ironman.com",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -37258,7 +37279,7 @@
    "entryMethodEn": "Qualification only: earn an age-group slot at an IRONMAN qualifying race, then claim it in person at the post-race awards/rolldown ceremony with photo ID and payment by Visa/Mastercard; no public entry",
    "entryType": "qualifying",
    "qualifyNote": "資格制，不設公開報名：須於全球 IRONMAN 資格賽成為年齡組最快完賽者之一——每組冠軍自動取得名額（Automatic Qualifying Slot，可 roll-down 至第 2／3 名），其餘名額經 Performance Pool 按 Kona Standard（過去 5 屆雙性別 Kona 賽事各年齡組前 20% 成績平均）計算年齡調整時間排名分配；得名額者須親身出席賽後頒獎及 roll-down 儀式領取名額，出示附相片身份證明並即場以 Visa／Mastercard 付款。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -38086,7 +38107,7 @@
    ],
    "entryMethodEn": "First come, first served, online via ironman.com; general entry for 2027 is sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -40426,7 +40447,7 @@
    ],
    "startTime": "08:30",
    "startTimeEn": "08:30",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "nameJa": "フィレンツェマラソン",
    "organiserJa": "フィレンツェマラソン",
    "venueJa": "スタート・フィニッシュ：ドゥオーモ広場",
@@ -41463,7 +41484,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 19 日核實。",
     "sourcesLineEn": "Source: official race website, checked 19 December 2026."
    },
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "stages": [
     {
      "kind": "race",
@@ -41661,7 +41682,7 @@
    },
    "eventsNoteEn": "Marathon, half marathon, 8.5K",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "stages": [
     {
      "kind": "entry-close",
@@ -42273,7 +42294,7 @@
    "certUrl": null,
    "entryType": "mixed",
    "qualifyNote": "2026 年全馬資格（供參考）：2008 年 4 月 1 日或之前出生（高中生除外），並須有能力於 6 小時 45 分內完成全程；日本陸連登錄跑手須於 2026 年度完成登錄。2027 年資格以官方公布為準。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "tbcKind": "unannounced",
    "keyRace": true,
    "feeNoteEn": "Japan domestic ¥16,000 / Overseas ¥30,000 (2026 race fees, for reference)",
@@ -42355,7 +42376,7 @@
    "organiser": null,
    "eventsNote": "全程馬拉松",
    "entryMethod": "2027 年賽事日期已公布：2027 年 8 月 29 日（星期日）舉行。一般報名採先到先得，大會公布預計於 2027 年 3 月下旬開始，詳細概要於 2027 年 2 月中旬公布；海外跑手的報名途徑及名額官方尚未公布（2026 年安排：海外跑手經 Run Japan 或官方指定旅行社報名，海外名額 500 個）。",
-   "feeNote": "日本國內 ¥17,600（2027 年賽事收費）；海外收費待大會公布（2026 年海外收費 ¥22,000，供參考）",
+   "feeNote": "2027 年收費待大會公布（2026 年收費：日本國內 ¥16,500、海外 ¥22,000，供參考）",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -42376,43 +42397,17 @@
    "certUrl": null,
    "entryType": "fcfs",
    "qualifyNote": null,
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "tbcKind": "unannounced",
    "keyRace": true,
-   "feeNoteEn": "Japan domestic ¥17,600 (2027 race fee); the overseas fee is to be announced by the organiser (2026 overseas fee ¥22,000, for reference)",
+   "feeNoteEn": "2027 fees are to be announced by the organiser (2026 fees, for reference: entrants in Japan ¥16,500, overseas ¥22,000)",
    "entryMethodEn": "The 2027 race date has been announced: Sunday 29 August 2027. General entry is first come, first served; the organiser expects entries to open in late March 2027, with the full outline to be published in mid-February 2027. Entry routes and places for overseas runners have not yet been announced for 2027 (2026 arrangements: overseas runners entered via Run Japan or designated official travel agencies, 500 overseas places).",
    "eventsNoteEn": "Marathon",
    "fee": {
-    "status": "published",
-    "items": [
-     {
-      "kind": "entry",
-      "labelZh": "全馬：日本國內",
-      "amount": 17600,
-      "currency": "JPY",
-      "unit": null,
-      "fxSrv": true,
-      "fxCard": true,
-      "labelEn": "Marathon: entrants in Japan (domestic)"
-     }
-    ],
+    "status": "unannounced",
+    "items": [],
     "surcharges": [],
-    "headline": {
-     "amount": 17600,
-     "currency": "JPY",
-     "kind": "entry"
-    },
     "referenceItems": [
-     {
-      "kind": "entry",
-      "labelZh": "2026 年：海外",
-      "amount": 22000,
-      "currency": "JPY",
-      "unit": null,
-      "fxSrv": true,
-      "fxCard": true,
-      "labelEn": "2026: Overseas"
-     },
      {
       "kind": "entry",
       "labelZh": "2026 年：日本國內",
@@ -42422,6 +42417,16 @@
       "fxSrv": true,
       "fxCard": true,
       "labelEn": "2026: Entrants in Japan (domestic)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "2026 年：海外",
+      "amount": 22000,
+      "currency": "JPY",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "2026: Overseas"
      }
     ]
    },
@@ -42632,7 +42637,7 @@
    "certUrl": null,
    "entryType": "fcfs",
    "qualifyNote": "不設達標成績要求，任何國籍均可報名；費用按居住地類別分級，香港跑手屬國際跑手類別。",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "tbcKind": null,
    "keyRace": true,
    "entryMethodEn": "Enter online on the official website by residency category (Hawaii / US mainland and Canada / international), first come, first served, no ballot or qualifying time; online entry for the 2027 race opened on 14 Dec 2026.",
@@ -43650,7 +43655,7 @@
    "certUrl": null,
    "entryType": "mixed",
    "qualifyNote": null,
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-29",
    "tbcKind": null,
    "keyRace": false,
    "feeNoteEn": "Domestic entry ¥12,900 (plus a ¥774 handling fee); overseas entry ¥20,000 (handling fee extra).",
@@ -43734,7 +43739,49 @@
      "startTimeNoteZh": null,
      "startTimeNoteEn": null
     }
-   ]
+   ],
+   "preracePack": {
+    "edition": "2027",
+    "checkedAt": "2026-12-29",
+    "sections": [
+     {
+      "title": "領取選手包",
+      "rows": [
+       [
+        "方式",
+        "號碼布不設郵寄，須親身換領，不設代領"
+       ],
+       [
+        "地點及時間",
+        "城山公園：2027 年 2 月 6 日（星期六）13:00–18:00；比賽日 2 月 7 日 07:30–09:00"
+       ],
+       [
+        "所需文件",
+        "出示大會於 1 月中旬以電郵寄出的換領 QR Code 及附相片身份證明文件"
+       ]
+      ]
+     }
+    ],
+    "sectionsEn": [
+     {
+      "title": "Race pack collection",
+      "rows": [
+       [
+        "How",
+        "Bib numbers are not posted; collection is in person only and proxies are not accepted"
+       ],
+       [
+        "Venue & times",
+        "Shiroyama Park: Saturday 6 February 2027, 13:00–18:00; race morning 7 February, 07:30–09:00"
+       ],
+       [
+        "What to bring",
+        "The exchange QR code emailed by the organiser in mid-January and photo ID"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "sourceKey": "yangzhou-half-marathon-2027",
