@@ -41361,7 +41361,7 @@
    "venue": "臺中市清水區北淤沙區海堤（臺中區漁會第二停車場旁）",
    "organiser": "臺中市慢跑協會",
    "eventsNote": "全程馬拉松、半程馬拉松、10K、5K",
-   "entryMethod": "先到先得，經樂活報名網網上報名，額滿即止；報名期為 2026 年 10 月 1 日 11:00 至 12 月 31 日 23:59（台灣時間，香港時間相同），額滿提前截止；不設現場報名，外國參加者須請台灣朋友協助繳費（不接受國外信用卡及跨國轉帳），並於比賽日到會場服務台現場報到",
+   "entryMethod": "先到先得，經樂活報名網網上報名，額滿即止；報名期為 2026 年 10 月 1 日 11:00 至 12 月 31 日 23:59（台灣時間，香港時間相同；截止時刻以樂活報名網平台系統顯示為準，官方簡章未有列明），額滿提前截止；不設現場報名，外國參加者須請台灣朋友協助繳費（不接受國外信用卡及跨國轉帳），並於比賽日到會場服務台現場報到",
    "feeNote": "42K NT$1,200／21K NT$1,050／10K NT$900／5K NT$750，另加晶片押金 NT$100（連押金合計 NT$1,300／1,150／1,000／850）；每筆訂單另收行政處理費 NT$30，即單人一筆訂單連押金及行政費合計 NT$1,330／1,180／1,030／880，物資郵寄費按人數另計。外國參加者改於比賽日到會場服務台現場報到，須按官方費用表繳付處理費（金額以官方費用表為準）。",
    "feeNoteEn": "42K NT$1,200 / 21K NT$1,050 / 10K NT$900 / 5K NT$750, plus a NT$100 chip deposit (NT$1,300 / 1,150 / 1,000 / 850 including the deposit); a NT$30 admin fee applies per order, so a single-person order totals NT$1,330 / 1,180 / 1,030 / 880 including the deposit and admin fee, with postage charged separately by headcount. Overseas participants instead check in at the venue service desk on race day and pay a handling fee calculated per the official fee table (the amount is as shown in that table).",
    "fee": {
@@ -41484,7 +41484,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 19 日核實。",
     "sourcesLineEn": "Source: official race website, checked 19 December 2026."
    },
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-30",
    "stages": [
     {
      "kind": "race",
@@ -41518,7 +41518,7 @@
    ],
    "venueEn": "Seawall at the Beiyusha area, Qingshui District, Taichung City (beside Car Park No. 2 of the Taichung District Fisheries Association)",
    "organiserEn": "Taichung City Jogging Association",
-   "entryMethodEn": "First come, first served, online entry via the Lohasnet entry site, until full; entries run from 1 October 2026 at 11:00 to 31 December 2026 at 23:59 (Taiwan time, the same as Hong Kong time), closing earlier if full. There is no on-site entry. Overseas entrants cannot pay by foreign credit card or cross-border transfer and must ask a friend in Taiwan to pay for them, and check in at the venue service desk on race day.",
+   "entryMethodEn": "First come, first served, online entry via the Lohasnet entry site, until full; entries run from 1 October 2026 at 11:00 to 31 December 2026 at 23:59 (Taiwan time, the same as Hong Kong time; the closing time follows the Lohasnet platform system, as the official race guide does not state it), closing earlier if full. There is no on-site entry. Overseas entrants cannot pay by foreign credit card or cross-border transfer and must ask a friend in Taiwan to pay for them, and check in at the venue service desk on race day.",
    "openTime": "11:00",
    "openTimeHkt": "11:00",
    "deadlineTime": "23:59",
