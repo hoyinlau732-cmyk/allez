@@ -237,7 +237,9 @@
    "high_school": "清風",
    "pb_5000m": "13:36.73",
    "pb_10000m": "28:10.02",
-   "pb_half_marathon": "1:02:23"
+   "pb_half_marathon": "1:02:23",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 1,
@@ -254,7 +256,9 @@
    "high_school": "世羅",
    "pb_5000m": "13:45.61",
    "pb_10000m": "28:43.26",
-   "pb_half_marathon": "1:02:08"
+   "pb_half_marathon": "1:02:08",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 1,
@@ -271,7 +275,9 @@
    "high_school": "中部大一",
    "pb_5000m": "13:34.05",
    "pb_10000m": "28:21.65",
-   "pb_half_marathon": "1:02:04"
+   "pb_half_marathon": "1:02:04",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 1,
@@ -288,7 +294,9 @@
    "high_school": "出水中央",
    "pb_5000m": "13:34.20",
    "pb_10000m": "27:51.51",
-   "pb_half_marathon": "1:03:18"
+   "pb_half_marathon": "1:03:18",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 1,
@@ -305,7 +313,9 @@
    "high_school": "佐久長聖",
    "pb_5000m": "13:50.96",
    "pb_10000m": "28:39.12",
-   "pb_half_marathon": "1:03:13"
+   "pb_half_marathon": "1:03:13",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 1,
@@ -322,7 +332,9 @@
    "high_school": "八千代松陰",
    "pb_5000m": "13:31.99",
    "pb_10000m": "27:57.76",
-   "pb_half_marathon": "1:01:30"
+   "pb_half_marathon": "1:01:30",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 1,
@@ -339,7 +351,9 @@
    "high_school": "玉野光南",
    "pb_5000m": "13:42.18",
    "pb_10000m": "28:04.33",
-   "pb_half_marathon": "1:02:22"
+   "pb_half_marathon": "1:02:22",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 1,
@@ -356,7 +370,9 @@
    "high_school": "小林",
    "pb_5000m": "13:39.10",
    "pb_10000m": "27:55.93",
-   "pb_half_marathon": "1:01:57"
+   "pb_half_marathon": "1:01:57",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 1,
@@ -373,7 +389,9 @@
    "high_school": "清風",
    "pb_5000m": "13:43.82",
    "pb_10000m": "29:03.64",
-   "pb_half_marathon": "1:03:15"
+   "pb_half_marathon": "1:03:15",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 1,
@@ -390,7 +408,9 @@
    "high_school": "佐久長聖",
    "pb_5000m": "13:47.76",
    "pb_10000m": null,
-   "pb_half_marathon": "1:02:15"
+   "pb_half_marathon": "1:02:15",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 1,
@@ -407,7 +427,9 @@
    "high_school": "和歌山北",
    "pb_5000m": "13:49.68",
    "pb_10000m": "28:20.82",
-   "pb_half_marathon": "1:02:27"
+   "pb_half_marathon": "1:02:27",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 1,
@@ -424,7 +446,9 @@
    "high_school": "九州学院",
    "pb_5000m": "13:47.73",
    "pb_10000m": "28:06.23",
-   "pb_half_marathon": "1:01:23"
+   "pb_half_marathon": "1:01:23",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 1,
@@ -441,7 +465,9 @@
    "high_school": "鹿児島城西",
    "pb_5000m": "13:52.05",
    "pb_10000m": "28:34.07",
-   "pb_half_marathon": "1:04:30"
+   "pb_half_marathon": "1:04:30",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 1,
@@ -458,7 +484,9 @@
    "high_school": "東北",
    "pb_5000m": "13:52.52",
    "pb_10000m": "28:36.55",
-   "pb_half_marathon": "1:03:07"
+   "pb_half_marathon": "1:03:07",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 1,
@@ -475,7 +503,9 @@
    "high_school": "大牟田",
    "pb_5000m": "13:49.55",
    "pb_10000m": "28:34.56",
-   "pb_half_marathon": "1:04:09"
+   "pb_half_marathon": "1:04:09",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 1,
@@ -492,7 +522,9 @@
    "high_school": "盛岡大附属",
    "pb_5000m": "13:50.55",
    "pb_10000m": "28:16.24",
-   "pb_half_marathon": "1:02:50"
+   "pb_half_marathon": "1:02:50",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 2,
@@ -509,7 +541,9 @@
    "high_school": "仙台育英",
    "pb_5000m": "13:47.46",
    "pb_10000m": "28:30.39",
-   "pb_half_marathon": "1:03:16"
+   "pb_half_marathon": "1:03:16",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 2,
@@ -526,7 +560,9 @@
    "high_school": "八千代松陰",
    "pb_5000m": "13:58.56",
    "pb_10000m": "28:42.68",
-   "pb_half_marathon": "1:00:48"
+   "pb_half_marathon": "1:00:48",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 2,
@@ -543,7 +579,9 @@
    "high_school": "藤沢翔陵",
    "pb_5000m": "13:35.30",
    "pb_10000m": "28:24.68",
-   "pb_half_marathon": "1:00:33"
+   "pb_half_marathon": "1:00:33",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 2,
@@ -560,7 +598,9 @@
    "high_school": "浜松工業",
    "pb_5000m": "13:28.47",
    "pb_10000m": "27:36.64",
-   "pb_half_marathon": "1:00:51"
+   "pb_half_marathon": "1:00:51",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 2,
@@ -577,7 +617,9 @@
    "high_school": "埼玉栄",
    "pb_5000m": "13:57.72",
    "pb_10000m": "29:04.52",
-   "pb_half_marathon": "1:02:01"
+   "pb_half_marathon": "1:02:01",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 2,
@@ -594,7 +636,9 @@
    "high_school": "鹿島学園",
    "pb_5000m": "13:47.17",
    "pb_10000m": "28:47.08",
-   "pb_half_marathon": "1:01:12"
+   "pb_half_marathon": "1:01:12",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 2,
@@ -611,7 +655,9 @@
    "high_school": "國學院久我山",
    "pb_5000m": "13:51.98",
    "pb_10000m": "28:23.35",
-   "pb_half_marathon": "1:01:51"
+   "pb_half_marathon": "1:01:51",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 2,
@@ -628,7 +674,9 @@
    "high_school": "市立船橋",
    "pb_5000m": "14:25.61",
    "pb_10000m": "29:22.63",
-   "pb_half_marathon": "1:00:45"
+   "pb_half_marathon": "1:00:45",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 2,
@@ -645,7 +693,9 @@
    "high_school": "東京実業",
    "pb_5000m": "13:57.11",
    "pb_10000m": "28:35.45",
-   "pb_half_marathon": "1:01:46"
+   "pb_half_marathon": "1:01:46",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 2,
@@ -662,7 +712,9 @@
    "high_school": "北海道栄",
    "pb_5000m": "13:46.50",
    "pb_10000m": "28:32.24",
-   "pb_half_marathon": "1:03:13"
+   "pb_half_marathon": "1:03:13",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 2,
@@ -679,7 +731,9 @@
    "high_school": "高知工業",
    "pb_5000m": "13:45.29",
    "pb_10000m": "27:57.71",
-   "pb_half_marathon": "1:00:53"
+   "pb_half_marathon": "1:00:53",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 2,
@@ -696,7 +750,9 @@
    "high_school": "大牟田",
    "pb_5000m": "14:09.88",
    "pb_10000m": "28:47.16",
-   "pb_half_marathon": "1:01:29"
+   "pb_half_marathon": "1:01:29",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 2,
@@ -713,7 +769,9 @@
    "high_school": "浜松日体",
    "pb_5000m": "13:59.39",
    "pb_10000m": "28:51.80",
-   "pb_half_marathon": "1:01:16"
+   "pb_half_marathon": "1:01:16",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 2,
@@ -730,7 +788,9 @@
    "high_school": "水城",
    "pb_5000m": "13:46.57",
    "pb_10000m": "28:50.38",
-   "pb_half_marathon": "1:01:16"
+   "pb_half_marathon": "1:01:16",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 2,
@@ -747,7 +807,9 @@
    "high_school": "中越",
    "pb_5000m": "14:01.44",
    "pb_10000m": "28:53.52",
-   "pb_half_marathon": "1:01:35"
+   "pb_half_marathon": "1:01:35",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 2,
@@ -764,7 +826,9 @@
    "high_school": "一関学院",
    "pb_5000m": "13:57.10",
    "pb_10000m": null,
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 3,
@@ -781,7 +845,9 @@
    "high_school": "小豆島中央",
    "pb_5000m": "13:57.80",
    "pb_10000m": "29:32.69",
-   "pb_half_marathon": "1:03:08"
+   "pb_half_marathon": "1:03:08",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 3,
@@ -798,7 +864,9 @@
    "high_school": "春日部東",
    "pb_5000m": "14:18.39",
    "pb_10000m": "28:57.33",
-   "pb_half_marathon": "1:02:17"
+   "pb_half_marathon": "1:02:17",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 3,
@@ -815,7 +883,9 @@
    "high_school": "市立橘",
    "pb_5000m": "14:09.50",
    "pb_10000m": "28:45.40",
-   "pb_half_marathon": "1:03:18"
+   "pb_half_marathon": "1:03:18",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 3,
@@ -832,7 +902,9 @@
    "high_school": "藤枝明誠",
    "pb_5000m": "14:08.00",
    "pb_10000m": "29:00.29",
-   "pb_half_marathon": "1:02:17"
+   "pb_half_marathon": "1:02:17",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 3,
@@ -849,7 +921,9 @@
    "high_school": "佐久長聖",
    "pb_5000m": "13:22.99",
    "pb_10000m": "28:08.02",
-   "pb_half_marathon": "1:02:25"
+   "pb_half_marathon": "1:02:25",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 3,
@@ -866,7 +940,9 @@
    "high_school": "小林",
    "pb_5000m": "13:34.44",
    "pb_10000m": "28:29.80",
-   "pb_half_marathon": "1:02:48"
+   "pb_half_marathon": "1:02:48",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 3,
@@ -883,7 +959,9 @@
    "high_school": "前橋育英",
    "pb_5000m": "13:56.04",
    "pb_10000m": "29:03.33",
-   "pb_half_marathon": "1:02:38"
+   "pb_half_marathon": "1:02:38",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 3,
@@ -900,7 +978,9 @@
    "high_school": "大牟田",
    "pb_5000m": "13:56.25",
    "pb_10000m": "29:31.96",
-   "pb_half_marathon": "1:08:09"
+   "pb_half_marathon": "1:08:09",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 3,
@@ -917,7 +997,9 @@
    "high_school": "出水中央",
    "pb_5000m": "13:57.45",
    "pb_10000m": "28:13.67",
-   "pb_half_marathon": "1:00:56"
+   "pb_half_marathon": "1:00:56",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 3,
@@ -934,7 +1016,9 @@
    "high_school": "佐久長聖",
    "pb_5000m": "13:43.03",
    "pb_10000m": "30:19.81",
-   "pb_half_marathon": "1:02:25"
+   "pb_half_marathon": "1:02:25",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 3,
@@ -951,7 +1035,9 @@
    "high_school": "洛北",
    "pb_5000m": "14:02.45",
    "pb_10000m": "30:01.79",
-   "pb_half_marathon": "1:02:52"
+   "pb_half_marathon": "1:02:52",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 3,
@@ -968,7 +1054,9 @@
    "high_school": "八千代松陰",
    "pb_5000m": "13:34.52",
    "pb_10000m": "28:19.16",
-   "pb_half_marathon": "1:00:46"
+   "pb_half_marathon": "1:00:46",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 3,
@@ -985,7 +1073,9 @@
    "high_school": "洛南",
    "pb_5000m": "13:38.67",
    "pb_10000m": "29:09.25",
-   "pb_half_marathon": "1:02:50"
+   "pb_half_marathon": "1:02:50",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 3,
@@ -1002,7 +1092,9 @@
    "high_school": "米子松蔭",
    "pb_5000m": "13:53.07",
    "pb_10000m": "28:50.40",
-   "pb_half_marathon": "1:01:40"
+   "pb_half_marathon": "1:01:40",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 3,
@@ -1019,7 +1111,9 @@
    "high_school": "出水中央",
    "pb_5000m": "13:53.05",
    "pb_10000m": "28:23.90",
-   "pb_half_marathon": "1:04:08"
+   "pb_half_marathon": "1:04:08",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 3,
@@ -1036,7 +1130,9 @@
    "high_school": "名古屋大谷",
    "pb_5000m": "14:07.52",
    "pb_10000m": "29:09.98",
-   "pb_half_marathon": "1:03:44"
+   "pb_half_marathon": "1:03:44",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 4,
@@ -1053,7 +1149,9 @@
    "high_school": "八千代松陰",
    "pb_5000m": "13:38.67",
    "pb_10000m": "28:31.87",
-   "pb_half_marathon": "1:00:06"
+   "pb_half_marathon": "1:00:06",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 4,
@@ -1070,7 +1168,9 @@
    "high_school": "早稲田実業",
    "pb_5000m": "14:09.87",
    "pb_10000m": "28:59.94",
-   "pb_half_marathon": "1:01:54"
+   "pb_half_marathon": "1:01:54",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 4,
@@ -1087,7 +1187,9 @@
    "high_school": "学法石川",
    "pb_5000m": "13:50.40",
    "pb_10000m": "29:39.35",
-   "pb_half_marathon": "1:04:22"
+   "pb_half_marathon": "1:04:22",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 4,
@@ -1104,7 +1206,9 @@
    "high_school": "高知追手前",
    "pb_5000m": "14:40.85",
    "pb_10000m": "30:26.79",
-   "pb_half_marathon": "1:03:50"
+   "pb_half_marathon": "1:03:50",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 4,
@@ -1121,7 +1225,9 @@
    "high_school": "東農大二",
    "pb_5000m": "14:04.97",
    "pb_10000m": "29:20.39",
-   "pb_half_marathon": "1:01:57"
+   "pb_half_marathon": "1:01:57",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 4,
@@ -1138,7 +1244,9 @@
    "high_school": "佐久長聖",
    "pb_5000m": "13:17.19",
    "pb_10000m": "27:59.47",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 4,
@@ -1155,7 +1263,9 @@
    "high_school": "早稲田実業",
    "pb_5000m": "13:37.61",
    "pb_10000m": "28:13.07",
-   "pb_half_marathon": "1:02:26"
+   "pb_half_marathon": "1:02:26",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 4,
@@ -1172,7 +1282,9 @@
    "high_school": "八千代松陰",
    "pb_5000m": "13:20.64",
    "pb_10000m": "30:40.21",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 4,
@@ -1189,7 +1301,9 @@
    "high_school": "洛北",
    "pb_5000m": "14:26.60",
    "pb_10000m": "29:45.30",
-   "pb_half_marathon": "1:03:02"
+   "pb_half_marathon": "1:03:02",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 4,
@@ -1206,7 +1320,9 @@
    "high_school": "須磨学園",
    "pb_5000m": "14:08.70",
    "pb_10000m": "29:15.33",
-   "pb_half_marathon": "1:02:28"
+   "pb_half_marathon": "1:02:28",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 4,
@@ -1223,7 +1339,9 @@
    "high_school": "早稲田実業",
    "pb_5000m": "14:05.40",
    "pb_10000m": "31:38.73",
-   "pb_half_marathon": "1:03:40"
+   "pb_half_marathon": "1:03:40",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 4,
@@ -1240,7 +1358,9 @@
    "high_school": "八千代松陰",
    "pb_5000m": "14:12.92",
    "pb_10000m": "28:50.87",
-   "pb_half_marathon": "1:05:02"
+   "pb_half_marathon": "1:05:02",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 4,
@@ -1257,7 +1377,9 @@
    "high_school": "西脇工業",
    "pb_5000m": "13:35.33",
    "pb_10000m": null,
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 4,
@@ -1274,7 +1396,9 @@
    "high_school": "鳥取城北",
    "pb_5000m": "13:32.61",
    "pb_10000m": null,
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 4,
@@ -1291,7 +1415,9 @@
    "high_school": "学法石川",
    "pb_5000m": "13:20.35",
    "pb_10000m": null,
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 4,
@@ -1308,7 +1434,9 @@
    "high_school": "草津東",
    "pb_5000m": "14:29.39",
    "pb_10000m": "30:20.59",
-   "pb_half_marathon": "1:03:13"
+   "pb_half_marathon": "1:03:13",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 5,
@@ -1325,7 +1453,9 @@
    "high_school": "東海大札幌",
    "pb_5000m": "13:52.95",
    "pb_10000m": "28:50.77",
-   "pb_half_marathon": "1:06:36"
+   "pb_half_marathon": "1:06:36",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 5,
@@ -1342,7 +1472,9 @@
    "high_school": "仙台育英",
    "pb_5000m": "13:40.96",
    "pb_10000m": "28:38.27",
-   "pb_half_marathon": "1:02:04"
+   "pb_half_marathon": "1:02:04",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 5,
@@ -1359,7 +1491,9 @@
    "high_school": "洛南",
    "pb_5000m": "13:43.77",
    "pb_10000m": "28:15.98",
-   "pb_half_marathon": "1:01:00"
+   "pb_half_marathon": "1:01:00",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 5,
@@ -1376,7 +1510,9 @@
    "high_school": "西脇工業",
    "pb_5000m": "13:28.68",
    "pb_10000m": "27:40.50",
-   "pb_half_marathon": "1:02:01"
+   "pb_half_marathon": "1:02:01",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 5,
@@ -1393,7 +1529,9 @@
    "high_school": "埼玉栄",
    "pb_5000m": "13:32.77",
    "pb_10000m": "27:45.05",
-   "pb_half_marathon": "1:02:45"
+   "pb_half_marathon": "1:02:45",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 5,
@@ -1410,7 +1548,9 @@
    "high_school": "山形南",
    "pb_5000m": "14:15.50",
    "pb_10000m": "30:12.04",
-   "pb_half_marathon": "1:02:15"
+   "pb_half_marathon": "1:02:15",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 5,
@@ -1427,7 +1567,9 @@
    "high_school": "洛南",
    "pb_5000m": "13:19.44",
    "pb_10000m": "27:37.06",
-   "pb_half_marathon": "1:01:11"
+   "pb_half_marathon": "1:01:11",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 5,
@@ -1444,7 +1586,9 @@
    "high_school": "埼玉栄",
    "pb_5000m": "13:34.57",
    "pb_10000m": "28:10.82",
-   "pb_half_marathon": "1:00:40"
+   "pb_half_marathon": "1:00:40",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 5,
@@ -1461,7 +1605,9 @@
    "high_school": "西条農業(広島)",
    "pb_5000m": "14:10.91",
    "pb_10000m": "28:28.11",
-   "pb_half_marathon": "1:01:57"
+   "pb_half_marathon": "1:01:57",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 5,
@@ -1478,7 +1624,9 @@
    "high_school": "洛南",
    "pb_5000m": "13:48.65",
    "pb_10000m": "28:06.90",
-   "pb_half_marathon": "1:01:38"
+   "pb_half_marathon": "1:01:38",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 5,
@@ -1495,7 +1643,9 @@
    "high_school": "東農大二",
    "pb_5000m": "14:08.73",
    "pb_10000m": "29:18.45",
-   "pb_half_marathon": "1:01:59"
+   "pb_half_marathon": "1:01:59",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 5,
@@ -1512,7 +1662,9 @@
    "high_school": "須磨学園",
    "pb_5000m": "14:05.18",
    "pb_10000m": "28:45.22",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 5,
@@ -1529,7 +1681,9 @@
    "high_school": "佐久長聖",
    "pb_5000m": "13:26.23",
    "pb_10000m": "27:53.85",
-   "pb_half_marathon": "1:01:32"
+   "pb_half_marathon": "1:01:32",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 5,
@@ -1546,7 +1700,9 @@
    "high_school": "洛南",
    "pb_5000m": "13:28.66",
    "pb_10000m": "27:44.45",
-   "pb_half_marathon": "1:01:11"
+   "pb_half_marathon": "1:01:11",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 5,
@@ -1563,7 +1719,9 @@
    "high_school": "学法石川",
    "pb_5000m": "13:21.99",
    "pb_10000m": "28:37.19",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 5,
@@ -1580,7 +1738,9 @@
    "high_school": "学法石川",
    "pb_5000m": "13:59.76",
    "pb_10000m": "29:03.14",
-   "pb_half_marathon": "1:02:24"
+   "pb_half_marathon": "1:02:24",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 6,
@@ -1597,7 +1757,9 @@
    "high_school": "智辯奈良カレッジ",
    "pb_5000m": "13:49.34",
    "pb_10000m": "28:21.72",
-   "pb_half_marathon": "1:02:28"
+   "pb_half_marathon": "1:02:28",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 6,
@@ -1614,7 +1776,9 @@
    "high_school": "秋田工業",
    "pb_5000m": "14:24.39",
    "pb_10000m": null,
-   "pb_half_marathon": "1:01:07"
+   "pb_half_marathon": "1:01:07",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 6,
@@ -1631,7 +1795,9 @@
    "high_school": "埼玉栄",
    "pb_5000m": "13:41.99",
    "pb_10000m": "29:24.72",
-   "pb_half_marathon": "1:02:38"
+   "pb_half_marathon": "1:02:38",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 6,
@@ -1648,7 +1814,9 @@
    "high_school": "田村",
    "pb_5000m": "14:07.65",
    "pb_10000m": "29:04.64",
-   "pb_half_marathon": "1:02:11"
+   "pb_half_marathon": "1:02:11",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 6,
@@ -1665,7 +1833,9 @@
    "high_school": "世羅",
    "pb_5000m": "14:00.88",
    "pb_10000m": "29:13.89",
-   "pb_half_marathon": "1:01:46"
+   "pb_half_marathon": "1:01:46",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 6,
@@ -1682,7 +1852,9 @@
    "high_school": "滋賀学園",
    "pb_5000m": "13:52.85",
    "pb_10000m": "28:42.95",
-   "pb_half_marathon": "1:01:45"
+   "pb_half_marathon": "1:01:45",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 6,
@@ -1699,7 +1871,9 @@
    "high_school": "倉敷",
    "pb_5000m": "13:29.78",
    "pb_10000m": "28:07.63",
-   "pb_half_marathon": "1:00:13"
+   "pb_half_marathon": "1:00:13",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 6,
@@ -1716,7 +1890,9 @@
    "high_school": "帝京安積",
    "pb_5000m": "13:49.71",
    "pb_10000m": "28:34.14",
-   "pb_half_marathon": "1:00:57"
+   "pb_half_marathon": "1:00:57",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 6,
@@ -1733,7 +1909,9 @@
    "high_school": "八千代松陰",
    "pb_5000m": "14:14.83",
    "pb_10000m": null,
-   "pb_half_marathon": "1:02:26"
+   "pb_half_marathon": "1:02:26",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 6,
@@ -1750,7 +1928,9 @@
    "high_school": "市立船橋",
    "pb_5000m": "13:53.20",
    "pb_10000m": "28:13.10",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 6,
@@ -1767,7 +1947,9 @@
    "high_school": "鎮西学院",
    "pb_5000m": "13:49.16",
    "pb_10000m": "28:22.98",
-   "pb_half_marathon": "1:02:08"
+   "pb_half_marathon": "1:02:08",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 6,
@@ -1784,7 +1966,9 @@
    "high_school": "駒澤大学",
    "pb_5000m": "13:47.09",
    "pb_10000m": null,
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 6,
@@ -1801,7 +1985,9 @@
    "high_school": "鳥栖工業",
    "pb_5000m": "13:48.83",
    "pb_10000m": "28:58.46",
-   "pb_half_marathon": "1:01:25"
+   "pb_half_marathon": "1:01:25",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 6,
@@ -1818,7 +2004,9 @@
    "high_school": "市立橘",
    "pb_5000m": "14:00.44",
    "pb_10000m": null,
-   "pb_half_marathon": "1:03:54"
+   "pb_half_marathon": "1:03:54",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 6,
@@ -1835,7 +2023,9 @@
    "high_school": "仙台育英",
    "pb_5000m": "13:46.10",
    "pb_10000m": null,
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 6,
@@ -1852,7 +2042,9 @@
    "high_school": "世羅",
    "pb_5000m": "13:39.13",
    "pb_10000m": "28:36.66",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 7,
@@ -1869,7 +2061,9 @@
    "high_school": "西脇工業",
    "pb_5000m": "14:08.27",
    "pb_10000m": "28:52.91",
-   "pb_half_marathon": "1:03:36"
+   "pb_half_marathon": "1:03:36",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 7,
@@ -1886,7 +2080,9 @@
    "high_school": "相洋",
    "pb_5000m": "14:14.03",
    "pb_10000m": "29:31.84",
-   "pb_half_marathon": "1:01:59"
+   "pb_half_marathon": "1:01:59",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 7,
@@ -1903,7 +2099,9 @@
    "high_school": "滋賀学園",
    "pb_5000m": "13:22.46",
    "pb_10000m": "28:05.07",
-   "pb_half_marathon": "1:06:14"
+   "pb_half_marathon": "1:06:14",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 7,
@@ -1920,7 +2118,9 @@
    "high_school": "藤蔭",
    "pb_5000m": "14:05.72",
    "pb_10000m": "28:40.21",
-   "pb_half_marathon": "1:01:24"
+   "pb_half_marathon": "1:01:24",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 7,
@@ -1937,7 +2137,9 @@
    "high_school": "上伊那農業",
    "pb_5000m": "13:53.69",
    "pb_10000m": "29:05.15",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 7,
@@ -1954,7 +2156,9 @@
    "high_school": "鹿島学園",
    "pb_5000m": "13:52.39",
    "pb_10000m": "28:53.24",
-   "pb_half_marathon": "1:03:04"
+   "pb_half_marathon": "1:03:04",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 7,
@@ -1971,7 +2175,9 @@
    "high_school": "帝京安積",
    "pb_5000m": "13:56.23",
    "pb_10000m": "28:34.97",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 7,
@@ -1988,7 +2194,9 @@
    "high_school": "四国学大香川西",
    "pb_5000m": "13:56.13",
    "pb_10000m": "28:40.49",
-   "pb_half_marathon": "1:02:39"
+   "pb_half_marathon": "1:02:39",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 7,
@@ -2005,7 +2213,9 @@
    "high_school": "御殿場西",
    "pb_5000m": "14:07.54",
    "pb_10000m": "29:06.29",
-   "pb_half_marathon": "1:02:57"
+   "pb_half_marathon": "1:02:57",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 7,
@@ -2022,7 +2232,9 @@
    "high_school": "帝京長岡",
    "pb_5000m": "14:02.74",
    "pb_10000m": "29:11.12",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 7,
@@ -2039,7 +2251,9 @@
    "high_school": "京都外大西",
    "pb_5000m": "14:07.23",
    "pb_10000m": "28:59.99",
-   "pb_half_marathon": "1:04:44"
+   "pb_half_marathon": "1:04:44",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 7,
@@ -2056,7 +2270,9 @@
    "high_school": "鳥取城北",
    "pb_5000m": "14:08.48",
    "pb_10000m": "29:18.96",
-   "pb_half_marathon": "1:03:16"
+   "pb_half_marathon": "1:03:16",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 7,
@@ -2073,7 +2289,9 @@
    "high_school": "作新学院",
    "pb_5000m": "14:20.18",
    "pb_10000m": "29:44.21",
-   "pb_half_marathon": "1:03:36"
+   "pb_half_marathon": "1:03:36",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 7,
@@ -2090,7 +2308,9 @@
    "high_school": "京都外大西",
    "pb_5000m": "14:13.98",
    "pb_10000m": "29:26.96",
-   "pb_half_marathon": "1:04:23"
+   "pb_half_marathon": "1:04:23",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 7,
@@ -2107,7 +2327,9 @@
    "high_school": "小林",
    "pb_5000m": "14:19.84",
    "pb_10000m": "29:34.90",
-   "pb_half_marathon": "1:03:40"
+   "pb_half_marathon": "1:03:40",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 7,
@@ -2124,7 +2346,9 @@
    "high_school": "トゥルウェット(ケニア)",
    "pb_5000m": "13:52.88",
    "pb_10000m": null,
-   "pb_half_marathon": "1:01:15"
+   "pb_half_marathon": "1:01:15",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 8,
@@ -2141,7 +2365,9 @@
    "high_school": "中京",
    "pb_5000m": "13:42.97",
    "pb_10000m": "28:29.47",
-   "pb_half_marathon": "1:01:16"
+   "pb_half_marathon": "1:01:16",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 8,
@@ -2158,7 +2384,9 @@
    "high_school": "佐久長聖",
    "pb_5000m": "13:28.80",
    "pb_10000m": "27:44.33",
-   "pb_half_marathon": "1:02:21"
+   "pb_half_marathon": "1:02:21",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 8,
@@ -2175,7 +2403,9 @@
    "high_school": "利府",
    "pb_5000m": "13:51.82",
    "pb_10000m": "28:27.44",
-   "pb_half_marathon": "1:01:35"
+   "pb_half_marathon": "1:01:35",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 8,
@@ -2192,7 +2422,9 @@
    "high_school": "ミクユニ(ケニア)",
    "pb_5000m": "13:26.70",
    "pb_10000m": "27:34.32",
-   "pb_half_marathon": "1:00:38"
+   "pb_half_marathon": "1:00:38",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 8,
@@ -2209,7 +2441,9 @@
    "high_school": "樟南",
    "pb_5000m": "14:24.10",
    "pb_10000m": "29:33.16",
-   "pb_half_marathon": "1:02:49"
+   "pb_half_marathon": "1:02:49",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 8,
@@ -2226,7 +2460,9 @@
    "high_school": "出水中央",
    "pb_5000m": "14:06.30",
    "pb_10000m": "28:49.65",
-   "pb_half_marathon": "1:03:18"
+   "pb_half_marathon": "1:03:18",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 8,
@@ -2243,7 +2479,9 @@
    "high_school": "小林",
    "pb_5000m": "14:17.84",
    "pb_10000m": "28:51.86",
-   "pb_half_marathon": "1:01:43"
+   "pb_half_marathon": "1:01:43",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 8,
@@ -2260,7 +2498,9 @@
    "high_school": "学法石川",
    "pb_5000m": "13:38.62",
    "pb_10000m": "28:47.36",
-   "pb_half_marathon": "1:02:30"
+   "pb_half_marathon": "1:02:30",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 8,
@@ -2277,7 +2517,9 @@
    "high_school": "京都外大西",
    "pb_5000m": "14:04.49",
    "pb_10000m": "28:55.78",
-   "pb_half_marathon": "1:02:04"
+   "pb_half_marathon": "1:02:04",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 8,
@@ -2294,7 +2536,9 @@
    "high_school": "九州学院",
    "pb_5000m": "14:12.47",
    "pb_10000m": "29:07.45",
-   "pb_half_marathon": "1:04:15"
+   "pb_half_marathon": "1:04:15",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 8,
@@ -2311,7 +2555,9 @@
    "high_school": "大牟田",
    "pb_5000m": "13:56.72",
    "pb_10000m": "28:32.51",
-   "pb_half_marathon": "1:00:29"
+   "pb_half_marathon": "1:00:29",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 8,
@@ -2328,7 +2574,9 @@
    "high_school": "鎮西学院",
    "pb_5000m": "14:00.46",
    "pb_10000m": "29:17.80",
-   "pb_half_marathon": "1:03:53"
+   "pb_half_marathon": "1:03:53",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 8,
@@ -2345,7 +2593,9 @@
    "high_school": "仙台育英",
    "pb_5000m": "13:46.97",
    "pb_10000m": "28:47.94",
-   "pb_half_marathon": "1:04:13"
+   "pb_half_marathon": "1:04:13",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 8,
@@ -2362,7 +2612,9 @@
    "high_school": "関西創価",
    "pb_5000m": "13:55.56",
    "pb_10000m": "29:06.47",
-   "pb_half_marathon": "1:03:22"
+   "pb_half_marathon": "1:03:22",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 8,
@@ -2379,7 +2631,9 @@
    "high_school": "学法石川",
    "pb_5000m": "13:56.96",
    "pb_10000m": "28:52.77",
-   "pb_half_marathon": "1:02:58"
+   "pb_half_marathon": "1:02:58",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 8,
@@ -2396,7 +2650,9 @@
    "high_school": "鳥取城北",
    "pb_5000m": "13:39.46",
    "pb_10000m": "28:59.56",
-   "pb_half_marathon": "1:01:49"
+   "pb_half_marathon": "1:01:49",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 9,
@@ -2413,7 +2669,9 @@
    "high_school": "洛南",
    "pb_5000m": "14:08.42",
    "pb_10000m": "28:46.73",
-   "pb_half_marathon": "1:00:54"
+   "pb_half_marathon": "1:00:54",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 9,
@@ -2430,7 +2688,9 @@
    "high_school": "四日市工業",
    "pb_5000m": "14:16.58",
    "pb_10000m": "28:58.73",
-   "pb_half_marathon": "1:02:41"
+   "pb_half_marathon": "1:02:41",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 9,
@@ -2447,7 +2707,9 @@
    "high_school": "慶誠",
    "pb_5000m": "13:26.92",
    "pb_10000m": "27:30.33",
-   "pb_half_marathon": "1:01:43"
+   "pb_half_marathon": "1:01:43",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 9,
@@ -2464,7 +2726,9 @@
    "high_school": "鳥栖工業",
    "pb_5000m": "13:52.08",
    "pb_10000m": "28:50.08",
-   "pb_half_marathon": "1:02:18"
+   "pb_half_marathon": "1:02:18",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 9,
@@ -2481,7 +2745,9 @@
    "high_school": "國學院久我山",
    "pb_5000m": "14:13.18",
    "pb_10000m": "29:21.30",
-   "pb_half_marathon": "1:02:12"
+   "pb_half_marathon": "1:02:12",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 9,
@@ -2498,7 +2764,9 @@
    "high_school": "大阪",
    "pb_5000m": "13:50.41",
    "pb_10000m": "28:48.14",
-   "pb_half_marathon": "1:01:21"
+   "pb_half_marathon": "1:01:21",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 9,
@@ -2515,7 +2783,9 @@
    "high_school": "北海道栄",
    "pb_5000m": "14:16.21",
    "pb_10000m": "28:37.73",
-   "pb_half_marathon": "1:01:48"
+   "pb_half_marathon": "1:01:48",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 9,
@@ -2532,7 +2802,9 @@
    "high_school": "樹徳",
    "pb_5000m": "13:56.63",
    "pb_10000m": "28:13.96",
-   "pb_half_marathon": "1:02:36"
+   "pb_half_marathon": "1:02:36",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 9,
@@ -2549,7 +2821,9 @@
    "high_school": "盛岡大附属",
    "pb_5000m": "14:28.32",
    "pb_10000m": "29:13.56",
-   "pb_half_marathon": "1:02:10"
+   "pb_half_marathon": "1:02:10",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 9,
@@ -2566,7 +2840,9 @@
    "high_school": "東海大山形",
    "pb_5000m": "14:13.84",
    "pb_10000m": "29:02.81",
-   "pb_half_marathon": "1:03:06"
+   "pb_half_marathon": "1:03:06",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 9,
@@ -2583,7 +2859,9 @@
    "high_school": "大分東明",
    "pb_5000m": "13:52.51",
    "pb_10000m": "28:48.18",
-   "pb_half_marathon": "1:02:33"
+   "pb_half_marathon": "1:02:33",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 9,
@@ -2600,7 +2878,9 @@
    "high_school": "古川学園",
    "pb_5000m": "14:33.53",
    "pb_10000m": "29:22.84",
-   "pb_half_marathon": "1:02:44"
+   "pb_half_marathon": "1:02:44",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 9,
@@ -2617,7 +2897,9 @@
    "high_school": "小林",
    "pb_5000m": "14:35.53",
    "pb_10000m": "29:15.59",
-   "pb_half_marathon": "1:02:41"
+   "pb_half_marathon": "1:02:41",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 9,
@@ -2634,7 +2916,9 @@
    "high_school": "県立西京",
    "pb_5000m": "14:28.44",
    "pb_10000m": "29:49.72",
-   "pb_half_marathon": "1:02:13"
+   "pb_half_marathon": "1:02:13",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 9,
@@ -2651,7 +2935,9 @@
    "high_school": "佐久長聖",
    "pb_5000m": "14:06.19",
    "pb_10000m": "29:29.42",
-   "pb_half_marathon": "1:02:07"
+   "pb_half_marathon": "1:02:07",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 9,
@@ -2668,7 +2954,9 @@
    "high_school": "市立船橋",
    "pb_5000m": "13:50.39",
    "pb_10000m": "28:19.95",
-   "pb_half_marathon": "1:00:27"
+   "pb_half_marathon": "1:00:27",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 10,
@@ -2685,7 +2973,9 @@
    "high_school": "岡崎城西",
    "pb_5000m": "14:00.61",
    "pb_10000m": "28:47.19",
-   "pb_half_marathon": "1:02:41"
+   "pb_half_marathon": "1:02:41",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 10,
@@ -2702,7 +2992,9 @@
    "high_school": "イリギタティ(ケニア)",
    "pb_5000m": "13:16.29",
    "pb_10000m": "27:20.05",
-   "pb_half_marathon": "0:59:49"
+   "pb_half_marathon": "0:59:49",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 10,
@@ -2719,7 +3011,9 @@
    "high_school": "宮崎日大",
    "pb_5000m": "14:08.25",
    "pb_10000m": "28:37.99",
-   "pb_half_marathon": "1:01:58"
+   "pb_half_marathon": "1:01:58",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 10,
@@ -2736,7 +3030,9 @@
    "high_school": "佐野日大",
    "pb_5000m": "14:08.33",
    "pb_10000m": "28:40.07",
-   "pb_half_marathon": "1:00:54"
+   "pb_half_marathon": "1:00:54",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 10,
@@ -2753,7 +3049,9 @@
    "high_school": "佐野日大",
    "pb_5000m": "13:59.36",
    "pb_10000m": "28:46.60",
-   "pb_half_marathon": "1:02:17"
+   "pb_half_marathon": "1:02:17",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 10,
@@ -2770,7 +3068,9 @@
    "high_school": "佐野日大",
    "pb_5000m": "14:04.23",
    "pb_10000m": "28:59.47",
-   "pb_half_marathon": "1:01:26"
+   "pb_half_marathon": "1:01:26",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 10,
@@ -2787,7 +3087,9 @@
    "high_school": "中越",
    "pb_5000m": "13:59.60",
    "pb_10000m": "28:23.92",
-   "pb_half_marathon": "1:02:31"
+   "pb_half_marathon": "1:02:31",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 10,
@@ -2804,7 +3106,9 @@
    "high_school": "学法石川",
    "pb_5000m": "14:24.83",
    "pb_10000m": "28:35.32",
-   "pb_half_marathon": "1:02:52"
+   "pb_half_marathon": "1:02:52",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 10,
@@ -2821,7 +3125,9 @@
    "high_school": "帝京安積",
    "pb_5000m": "14:16.12",
    "pb_10000m": "29:37.42",
-   "pb_half_marathon": "1:04:10"
+   "pb_half_marathon": "1:04:10",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 10,
@@ -2838,7 +3144,9 @@
    "high_school": "大牟田",
    "pb_5000m": "14:28.61",
    "pb_10000m": "29:21.15",
-   "pb_half_marathon": "1:02:04"
+   "pb_half_marathon": "1:02:04",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 10,
@@ -2855,7 +3163,9 @@
    "high_school": "宮崎日大",
    "pb_5000m": "13:51.58",
    "pb_10000m": "28:45.16",
-   "pb_half_marathon": "1:01:43"
+   "pb_half_marathon": "1:01:43",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 10,
@@ -2872,7 +3182,9 @@
    "high_school": "宮崎日大",
    "pb_5000m": "14:37.60",
    "pb_10000m": "30:44.78",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 10,
@@ -2889,7 +3201,9 @@
    "high_school": "開志国際",
    "pb_5000m": "14:36.28",
    "pb_10000m": "30:06.15",
-   "pb_half_marathon": "1:04:51"
+   "pb_half_marathon": "1:04:51",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 10,
@@ -2906,7 +3220,9 @@
    "high_school": "倉敷",
    "pb_5000m": "13:44.74",
    "pb_10000m": "28:19.18",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 10,
@@ -2923,7 +3239,9 @@
    "high_school": "八千代松陰",
    "pb_5000m": "14:19.30",
    "pb_10000m": "29:27.11",
-   "pb_half_marathon": "1:05:15"
+   "pb_half_marathon": "1:05:15",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 10,
@@ -2940,7 +3258,9 @@
    "high_school": "西脇工業",
    "pb_5000m": "14:36.63",
    "pb_10000m": "30:21.97",
-   "pb_half_marathon": "1:02:49"
+   "pb_half_marathon": "1:02:49",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 11,
@@ -2957,7 +3277,9 @@
    "high_school": "学法石川",
    "pb_5000m": "14:16.61",
    "pb_10000m": "29:06.96",
-   "pb_half_marathon": "1:02:31"
+   "pb_half_marathon": "1:02:31",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 11,
@@ -2974,7 +3296,9 @@
    "high_school": "伊賀白鳳",
    "pb_5000m": "14:09.26",
    "pb_10000m": "28:35.80",
-   "pb_half_marathon": "1:02:57"
+   "pb_half_marathon": "1:02:57",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 11,
@@ -2991,7 +3315,9 @@
    "high_school": "仙台育英",
    "pb_5000m": "14:20.62",
    "pb_10000m": "29:13.25",
-   "pb_half_marathon": "1:02:49"
+   "pb_half_marathon": "1:02:49",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 11,
@@ -3008,7 +3334,9 @@
    "high_school": "西武台千葉",
    "pb_5000m": "14:08.72",
    "pb_10000m": "28:56.97",
-   "pb_half_marathon": "1:01:42"
+   "pb_half_marathon": "1:01:42",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 11,
@@ -3025,7 +3353,9 @@
    "high_school": "巨摩",
    "pb_5000m": "13:57.80",
    "pb_10000m": "28:53.14",
-   "pb_half_marathon": "1:02:46"
+   "pb_half_marathon": "1:02:46",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 11,
@@ -3042,7 +3372,9 @@
    "high_school": "小林",
    "pb_5000m": "14:04.83",
    "pb_10000m": "29:33.54",
-   "pb_half_marathon": "1:03:43"
+   "pb_half_marathon": "1:03:43",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 11,
@@ -3059,7 +3391,9 @@
    "high_school": "埼玉栄",
    "pb_5000m": "13:44.59",
    "pb_10000m": "28:21.09",
-   "pb_half_marathon": "1:01:44"
+   "pb_half_marathon": "1:01:44",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 11,
@@ -3076,7 +3410,9 @@
    "high_school": "東洋大牛久",
    "pb_5000m": "13:56.76",
    "pb_10000m": "28:53.82",
-   "pb_half_marathon": "1:01:05"
+   "pb_half_marathon": "1:01:05",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 11,
@@ -3093,7 +3429,9 @@
    "high_school": "拓大一",
    "pb_5000m": "14:04.07",
    "pb_10000m": "28:30.65",
-   "pb_half_marathon": "1:02:48"
+   "pb_half_marathon": "1:02:48",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 11,
@@ -3110,7 +3448,9 @@
    "high_school": "浜松日体",
    "pb_5000m": "14:29.99",
    "pb_10000m": "29:16.69",
-   "pb_half_marathon": "1:03:00"
+   "pb_half_marathon": "1:03:00",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 11,
@@ -3127,7 +3467,9 @@
    "high_school": "藤枝明誠",
    "pb_5000m": "14:29.81",
    "pb_10000m": "30:08.80",
-   "pb_half_marathon": "1:02:57"
+   "pb_half_marathon": "1:02:57",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 11,
@@ -3144,7 +3486,9 @@
    "high_school": "学法石川",
    "pb_5000m": "14:05.54",
    "pb_10000m": "29:08.12",
-   "pb_half_marathon": "1:03:49"
+   "pb_half_marathon": "1:03:49",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 11,
@@ -3161,7 +3505,9 @@
    "high_school": "学法石川",
    "pb_5000m": "14:13.98",
    "pb_10000m": "29:34.52",
-   "pb_half_marathon": "1:04:04"
+   "pb_half_marathon": "1:04:04",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 11,
@@ -3178,7 +3524,9 @@
    "high_school": "福岡一",
    "pb_5000m": "14:19.35",
    "pb_10000m": "29:24.57",
-   "pb_half_marathon": "1:04:06"
+   "pb_half_marathon": "1:04:06",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 11,
@@ -3195,7 +3543,9 @@
    "high_school": "札幌山の手",
    "pb_5000m": "13:51.83",
    "pb_10000m": "28:54.39",
-   "pb_half_marathon": "1:09:56"
+   "pb_half_marathon": "1:09:56",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 11,
@@ -3212,7 +3562,9 @@
    "high_school": "富山商業",
    "pb_5000m": "14:30.12",
    "pb_10000m": "31:39.99",
-   "pb_half_marathon": "1:04:10"
+   "pb_half_marathon": "1:04:10",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 12,
@@ -3229,7 +3581,9 @@
    "high_school": "巨摩",
    "pb_5000m": "13:52.84",
    "pb_10000m": "28:38.31",
-   "pb_half_marathon": "1:01:43"
+   "pb_half_marathon": "1:01:43",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 12,
@@ -3246,7 +3600,9 @@
    "high_school": "船橋芝山",
    "pb_5000m": "13:54.96",
    "pb_10000m": "28:47.11",
-   "pb_half_marathon": "1:02:43"
+   "pb_half_marathon": "1:02:43",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 12,
@@ -3263,7 +3619,9 @@
    "high_school": "東農大三",
    "pb_5000m": "13:56.72",
    "pb_10000m": "28:55.85",
-   "pb_half_marathon": "1:02:46"
+   "pb_half_marathon": "1:02:46",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 12,
@@ -3280,7 +3638,9 @@
    "high_school": "中越",
    "pb_5000m": "14:09.23",
    "pb_10000m": "29:36.75",
-   "pb_half_marathon": "1:02:35"
+   "pb_half_marathon": "1:02:35",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 12,
@@ -3297,7 +3657,9 @@
    "high_school": "鹿児島商業",
    "pb_5000m": "14:04.75",
    "pb_10000m": "29:14.22",
-   "pb_half_marathon": "1:02:26"
+   "pb_half_marathon": "1:02:26",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 12,
@@ -3314,7 +3676,9 @@
    "high_school": "神港学園",
    "pb_5000m": "13:52.54",
    "pb_10000m": "28:36.82",
-   "pb_half_marathon": "1:03:28"
+   "pb_half_marathon": "1:03:28",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 12,
@@ -3331,7 +3695,9 @@
    "high_school": "中越",
    "pb_5000m": "14:23.58",
    "pb_10000m": "29:27.10",
-   "pb_half_marathon": "1:02:11"
+   "pb_half_marathon": "1:02:11",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 12,
@@ -3348,7 +3714,9 @@
    "high_school": "水城",
    "pb_5000m": "14:30.94",
    "pb_10000m": "29:14.26",
-   "pb_half_marathon": "1:02:24"
+   "pb_half_marathon": "1:02:24",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 12,
@@ -3365,7 +3733,9 @@
    "high_school": "伊賀白鳳",
    "pb_5000m": "14:23.22",
    "pb_10000m": "29:40.06",
-   "pb_half_marathon": "1:01:39"
+   "pb_half_marathon": "1:01:39",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 12,
@@ -3382,7 +3752,9 @@
    "high_school": "我孫子",
    "pb_5000m": "14:14.09",
    "pb_10000m": "28:40.18",
-   "pb_half_marathon": "1:03:13"
+   "pb_half_marathon": "1:03:13",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 12,
@@ -3399,7 +3771,9 @@
    "high_school": "西武学園文理",
    "pb_5000m": "14:24.48",
    "pb_10000m": "29:20.37",
-   "pb_half_marathon": "1:03:30"
+   "pb_half_marathon": "1:03:30",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 12,
@@ -3416,7 +3790,9 @@
    "high_school": "天童",
    "pb_5000m": "14:48.09",
    "pb_10000m": "29:16.78",
-   "pb_half_marathon": "1:02:30"
+   "pb_half_marathon": "1:02:30",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 12,
@@ -3433,7 +3809,9 @@
    "high_school": "神戸商業",
    "pb_5000m": "14:23.05",
    "pb_10000m": "29:50.25",
-   "pb_half_marathon": "1:03:08"
+   "pb_half_marathon": "1:03:08",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 12,
@@ -3450,7 +3828,9 @@
    "high_school": "川内商工",
    "pb_5000m": "14:19.25",
    "pb_10000m": "30:00.85",
-   "pb_half_marathon": "1:02:49"
+   "pb_half_marathon": "1:02:49",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 12,
@@ -3467,7 +3847,9 @@
    "high_school": "中越",
    "pb_5000m": "14:19.45",
    "pb_10000m": "30:11.62",
-   "pb_half_marathon": "1:02:54"
+   "pb_half_marathon": "1:02:54",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 12,
@@ -3484,7 +3866,9 @@
    "high_school": "拓大紅陵",
    "pb_5000m": "14:33.08",
    "pb_10000m": "29:53.74",
-   "pb_half_marathon": "1:02:50"
+   "pb_half_marathon": "1:02:50",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 13,
@@ -3501,7 +3885,9 @@
    "high_school": "東海大相模",
    "pb_5000m": "13:53.31",
    "pb_10000m": "29:07.73",
-   "pb_half_marathon": "1:03:04"
+   "pb_half_marathon": "1:03:04",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 13,
@@ -3518,7 +3904,9 @@
    "high_school": "藤枝明誠",
    "pb_5000m": "14:13.95",
    "pb_10000m": "29:51.86",
-   "pb_half_marathon": "1:03:12"
+   "pb_half_marathon": "1:03:12",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 13,
@@ -3535,7 +3923,9 @@
    "high_school": "九州学院",
    "pb_5000m": "13:34.17",
    "pb_10000m": "27:46.43",
-   "pb_half_marathon": "1:02:19"
+   "pb_half_marathon": "1:02:19",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 13,
@@ -3552,7 +3942,9 @@
    "high_school": "韮山",
    "pb_5000m": "14:37.13",
    "pb_10000m": "29:48.14",
-   "pb_half_marathon": "1:02:58"
+   "pb_half_marathon": "1:02:58",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 13,
@@ -3569,7 +3961,9 @@
    "high_school": "倉敷",
    "pb_5000m": "13:39.08",
    "pb_10000m": "28:21.62",
-   "pb_half_marathon": "1:01:45"
+   "pb_half_marathon": "1:01:45",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 13,
@@ -3586,7 +3980,9 @@
    "high_school": "厚木東",
    "pb_5000m": "13:41.33",
    "pb_10000m": "28:53.35",
-   "pb_half_marathon": "1:03:13"
+   "pb_half_marathon": "1:03:13",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 13,
@@ -3603,7 +3999,9 @@
    "high_school": "九州学院",
    "pb_5000m": "14:07.04",
    "pb_10000m": "29:18.61",
-   "pb_half_marathon": "1:04:33"
+   "pb_half_marathon": "1:04:33",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 13,
@@ -3620,7 +4018,9 @@
    "high_school": "豊川",
    "pb_5000m": "13:54.65",
    "pb_10000m": "29:04.46",
-   "pb_half_marathon": "1:03:17"
+   "pb_half_marathon": "1:03:17",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 13,
@@ -3637,7 +4037,9 @@
    "high_school": "清峰",
    "pb_5000m": "13:39.31",
    "pb_10000m": "28:19.39",
-   "pb_half_marathon": "1:02:25"
+   "pb_half_marathon": "1:02:25",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 13,
@@ -3654,7 +4056,9 @@
    "high_school": "拓大一",
    "pb_5000m": "13:52.41",
    "pb_10000m": "28:57.47",
-   "pb_half_marathon": "1:02:48"
+   "pb_half_marathon": "1:02:48",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 13,
@@ -3671,7 +4075,9 @@
    "high_school": "九州学院",
    "pb_5000m": "14:03.03",
    "pb_10000m": "29:12.82",
-   "pb_half_marathon": "1:04:11"
+   "pb_half_marathon": "1:04:11",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 13,
@@ -3688,7 +4094,9 @@
    "high_school": "佐久長聖",
    "pb_5000m": "14:08.16",
    "pb_10000m": "29:11.25",
-   "pb_half_marathon": "1:04:00"
+   "pb_half_marathon": "1:04:00",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 13,
@@ -3705,7 +4113,9 @@
    "high_school": "佐久長聖",
    "pb_5000m": "13:56.47",
    "pb_10000m": "28:47.55",
-   "pb_half_marathon": "1:03:23"
+   "pb_half_marathon": "1:03:23",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 13,
@@ -3722,7 +4132,9 @@
    "high_school": "豊川",
    "pb_5000m": "14:27.37",
    "pb_10000m": "29:37.18",
-   "pb_half_marathon": "1:03:22"
+   "pb_half_marathon": "1:03:22",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 13,
@@ -3739,7 +4151,9 @@
    "high_school": "東海大相模",
    "pb_5000m": "13:45.97",
    "pb_10000m": null,
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 13,
@@ -3756,7 +4170,9 @@
    "high_school": "西脇工業",
    "pb_5000m": "14:34.38",
    "pb_10000m": "29:39.95",
-   "pb_half_marathon": "1:04:33"
+   "pb_half_marathon": "1:04:33",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 14,
@@ -3773,7 +4189,9 @@
    "high_school": "敦賀気比",
    "pb_5000m": "13:51.66",
    "pb_10000m": "28:44.27",
-   "pb_half_marathon": "1:01:41"
+   "pb_half_marathon": "1:01:41",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 14,
@@ -3790,7 +4208,9 @@
    "high_school": "コザ",
    "pb_5000m": "14:17.48",
    "pb_10000m": "29:29.31",
-   "pb_half_marathon": "1:02:14"
+   "pb_half_marathon": "1:02:14",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 14,
@@ -3807,7 +4227,9 @@
    "high_school": "東京",
    "pb_5000m": "14:24.54",
    "pb_10000m": "29:39.63",
-   "pb_half_marathon": "1:02:35"
+   "pb_half_marathon": "1:02:35",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 14,
@@ -3824,7 +4246,9 @@
    "high_school": "松山商業",
    "pb_5000m": "13:51.19",
    "pb_10000m": "28:42.29",
-   "pb_half_marathon": "1:01:56"
+   "pb_half_marathon": "1:01:56",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 14,
@@ -3841,7 +4265,9 @@
    "high_school": "中部大一",
    "pb_5000m": "14:17.58",
    "pb_10000m": "29:04.98",
-   "pb_half_marathon": "1:02:05"
+   "pb_half_marathon": "1:02:05",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 14,
@@ -3858,7 +4284,9 @@
    "high_school": "三浦学苑",
    "pb_5000m": "14:27.63",
    "pb_10000m": "29:07.30",
-   "pb_half_marathon": "1:03:16"
+   "pb_half_marathon": "1:03:16",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 14,
@@ -3875,7 +4303,9 @@
    "high_school": "今治北",
    "pb_5000m": "14:07.30",
    "pb_10000m": "29:30.94",
-   "pb_half_marathon": "1:03:12"
+   "pb_half_marathon": "1:03:12",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 14,
@@ -3892,7 +4322,9 @@
    "high_school": "東京",
    "pb_5000m": "14:09.67",
    "pb_10000m": "29:20.15",
-   "pb_half_marathon": "1:02:48"
+   "pb_half_marathon": "1:02:48",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 14,
@@ -3909,7 +4341,9 @@
    "high_school": "比叡山",
    "pb_5000m": "14:13.82",
    "pb_10000m": "29:07.98",
-   "pb_half_marathon": "1:03:04"
+   "pb_half_marathon": "1:03:04",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 14,
@@ -3926,7 +4360,9 @@
    "high_school": "玉名",
    "pb_5000m": "14:19.05",
    "pb_10000m": "28:38.29",
-   "pb_half_marathon": "1:02:56"
+   "pb_half_marathon": "1:02:56",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 14,
@@ -3943,7 +4379,9 @@
    "high_school": "専大玉名",
    "pb_5000m": "13:31.54",
    "pb_10000m": "27:52.97",
-   "pb_half_marathon": "1:01:14"
+   "pb_half_marathon": "1:01:14",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 14,
@@ -3960,7 +4398,9 @@
    "high_school": "いわき秀英",
    "pb_5000m": "14:24.50",
    "pb_10000m": "29:26.61",
-   "pb_half_marathon": "1:02:20"
+   "pb_half_marathon": "1:02:20",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 14,
@@ -3977,7 +4417,9 @@
    "high_school": "三浦学苑",
    "pb_5000m": "13:48.22",
    "pb_10000m": "28:15.52",
-   "pb_half_marathon": "1:02:41"
+   "pb_half_marathon": "1:02:41",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 14,
@@ -3994,7 +4436,9 @@
    "high_school": "浜松日体",
    "pb_5000m": "14:21.74",
    "pb_10000m": "29:53.14",
-   "pb_half_marathon": "1:04:17"
+   "pb_half_marathon": "1:04:17",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 14,
@@ -4011,7 +4455,9 @@
    "high_school": "札幌山の手",
    "pb_5000m": "13:33.78",
    "pb_10000m": "28:05.46",
-   "pb_half_marathon": "1:02:49"
+   "pb_half_marathon": "1:02:49",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 14,
@@ -4028,7 +4474,9 @@
    "high_school": "美方",
    "pb_5000m": "14:30.59",
    "pb_10000m": "29:54.90",
-   "pb_half_marathon": "1:02:47"
+   "pb_half_marathon": "1:02:47",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 15,
@@ -4045,7 +4493,9 @@
    "high_school": "倉敷",
    "pb_5000m": "14:14.73",
    "pb_10000m": "29:09.75",
-   "pb_half_marathon": "1:03:12"
+   "pb_half_marathon": "1:03:12",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 15,
@@ -4062,7 +4512,9 @@
    "high_school": "県立岐阜商業",
    "pb_5000m": "14:14.95",
    "pb_10000m": "28:42.81",
-   "pb_half_marathon": "1:01:47"
+   "pb_half_marathon": "1:01:47",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 15,
@@ -4079,7 +4531,9 @@
    "high_school": "報徳学園",
    "pb_5000m": "13:46.71",
    "pb_10000m": "27:21.52",
-   "pb_half_marathon": "1:01:42"
+   "pb_half_marathon": "1:01:42",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 15,
@@ -4096,7 +4550,9 @@
    "high_school": "鎌倉学園",
    "pb_5000m": "14:29.22",
    "pb_10000m": "29:34.51",
-   "pb_half_marathon": "1:04:06"
+   "pb_half_marathon": "1:04:06",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 15,
@@ -4113,7 +4569,9 @@
    "high_school": "倉敷",
    "pb_5000m": "14:24.86",
    "pb_10000m": "29:25.62",
-   "pb_half_marathon": "1:03:28"
+   "pb_half_marathon": "1:03:28",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 15,
@@ -4130,7 +4588,9 @@
    "high_school": "京都外大西",
    "pb_5000m": "14:20.01",
    "pb_10000m": "29:32.22",
-   "pb_half_marathon": "1:03:49"
+   "pb_half_marathon": "1:03:49",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 15,
@@ -4147,7 +4607,9 @@
    "high_school": "学法石川",
    "pb_5000m": "14:22.09",
    "pb_10000m": "29:20.08",
-   "pb_half_marathon": "1:03:13"
+   "pb_half_marathon": "1:03:13",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 15,
@@ -4164,7 +4626,9 @@
    "high_school": "埼玉栄",
    "pb_5000m": "14:18.67",
    "pb_10000m": "29:24.41",
-   "pb_half_marathon": "1:03:03"
+   "pb_half_marathon": "1:03:03",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 15,
@@ -4181,7 +4645,9 @@
    "high_school": "上田西",
    "pb_5000m": "14:14.80",
    "pb_10000m": "29:52.88",
-   "pb_half_marathon": "1:04:18"
+   "pb_half_marathon": "1:04:18",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 15,
@@ -4198,7 +4664,9 @@
    "high_school": "東京実業",
    "pb_5000m": "14:22.47",
    "pb_10000m": "29:53.99",
-   "pb_half_marathon": "1:04:19"
+   "pb_half_marathon": "1:04:19",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 15,
@@ -4215,7 +4683,9 @@
    "high_school": "水戸葵陵",
    "pb_5000m": "14:11.59",
    "pb_10000m": "28:50.80",
-   "pb_half_marathon": "1:03:45"
+   "pb_half_marathon": "1:03:45",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 15,
@@ -4232,7 +4702,9 @@
    "high_school": "県立岐阜商業",
    "pb_5000m": "14:29.46",
    "pb_10000m": "29:54.73",
-   "pb_half_marathon": "1:05:15"
+   "pb_half_marathon": "1:05:15",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 15,
@@ -4249,7 +4721,9 @@
    "high_school": "東農大二",
    "pb_5000m": "14:49.82",
    "pb_10000m": "30:45.71",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 15,
@@ -4266,7 +4740,9 @@
    "high_school": "大牟田",
    "pb_5000m": "14:13.56",
    "pb_10000m": "29:41.05",
-   "pb_half_marathon": "1:03:45"
+   "pb_half_marathon": "1:03:45",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 15,
@@ -4283,7 +4759,9 @@
    "high_school": "鳥栖工業",
    "pb_5000m": "14:04.53",
    "pb_10000m": "29:13.66",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 15,
@@ -4300,7 +4778,9 @@
    "high_school": "西武台千葉",
    "pb_5000m": "14:32.46",
    "pb_10000m": "29:33.36",
-   "pb_half_marathon": "1:03:54"
+   "pb_half_marathon": "1:03:54",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 16,
@@ -4317,7 +4797,9 @@
    "high_school": "九産大九州",
    "pb_5000m": "13:54.90",
    "pb_10000m": "28:26.10",
-   "pb_half_marathon": "1:03:10"
+   "pb_half_marathon": "1:03:10",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 16,
@@ -4334,7 +4816,9 @@
    "high_school": "西武台千葉",
    "pb_5000m": "14:29.38",
    "pb_10000m": "29:26.44",
-   "pb_half_marathon": "1:03:08"
+   "pb_half_marathon": "1:03:08",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 16,
@@ -4351,7 +4835,9 @@
    "high_school": "玉野光南",
    "pb_5000m": "14:11.03",
    "pb_10000m": "29:47.82",
-   "pb_half_marathon": "1:05:09"
+   "pb_half_marathon": "1:05:09",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 16,
@@ -4368,7 +4854,9 @@
    "high_school": "利府",
    "pb_5000m": "14:26.33",
    "pb_10000m": "29:30.90",
-   "pb_half_marathon": "1:04:17"
+   "pb_half_marathon": "1:04:17",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 16,
@@ -4385,7 +4873,9 @@
    "high_school": "私立愛知",
    "pb_5000m": "14:09.77",
    "pb_10000m": "29:28.91",
-   "pb_half_marathon": "1:02:19"
+   "pb_half_marathon": "1:02:19",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 16,
@@ -4402,7 +4892,9 @@
    "high_school": "カプカテット(ケニア)",
    "pb_5000m": "13:19.08",
    "pb_10000m": "27:41.81",
-   "pb_half_marathon": "1:00:16"
+   "pb_half_marathon": "1:00:16",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 16,
@@ -4419,7 +4911,9 @@
    "high_school": "山梨学院",
    "pb_5000m": "14:20.42",
    "pb_10000m": "28:46.62",
-   "pb_half_marathon": "1:01:35"
+   "pb_half_marathon": "1:01:35",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 16,
@@ -4436,7 +4930,9 @@
    "high_school": "中部大一",
    "pb_5000m": "14:20.58",
    "pb_10000m": "28:53.14",
-   "pb_half_marathon": "1:02:09"
+   "pb_half_marathon": "1:02:09",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 16,
@@ -4453,7 +4949,9 @@
    "high_school": "秋田工業",
    "pb_5000m": "14:05.82",
    "pb_10000m": "28:48.39",
-   "pb_half_marathon": "1:04:18"
+   "pb_half_marathon": "1:04:18",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 16,
@@ -4470,7 +4968,9 @@
    "high_school": "倉吉東",
    "pb_5000m": "14:18.57",
    "pb_10000m": "29:27.40",
-   "pb_half_marathon": "1:04:09"
+   "pb_half_marathon": "1:04:09",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 16,
@@ -4487,7 +4987,9 @@
    "high_school": "九里学園",
    "pb_5000m": "14:02.48",
    "pb_10000m": "28:23.34",
-   "pb_half_marathon": "1:02:52"
+   "pb_half_marathon": "1:02:52",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 16,
@@ -4504,7 +5006,9 @@
    "high_school": "指宿商業",
    "pb_5000m": "14:29.33",
    "pb_10000m": "29:22.53",
-   "pb_half_marathon": "1:03:06"
+   "pb_half_marathon": "1:03:06",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 16,
@@ -4521,7 +5025,9 @@
    "high_school": "関西創価",
    "pb_5000m": "14:38.14",
    "pb_10000m": "30:07.24",
-   "pb_half_marathon": "1:04:01"
+   "pb_half_marathon": "1:04:01",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 16,
@@ -4538,7 +5044,9 @@
    "high_school": "世羅",
    "pb_5000m": "14:44.47",
    "pb_10000m": null,
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 16,
@@ -4555,7 +5063,9 @@
    "high_school": "キロメ(ケニア)",
    "pb_5000m": "13:57.94",
    "pb_10000m": "28:32.92",
-   "pb_half_marathon": "1:02:51"
+   "pb_half_marathon": "1:02:51",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 16,
@@ -4572,7 +5082,9 @@
    "high_school": "秋田工業",
    "pb_5000m": "14:29.3",
    "pb_10000m": "29:40.61",
-   "pb_half_marathon": "1:04:26"
+   "pb_half_marathon": "1:04:26",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 17,
@@ -4589,7 +5101,9 @@
    "high_school": "酒田南",
    "pb_5000m": "14:04.02",
    "pb_10000m": "29:12.52",
-   "pb_half_marathon": "1:01:41"
+   "pb_half_marathon": "1:01:41",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 17,
@@ -4606,7 +5120,9 @@
    "high_school": "東海大札幌",
    "pb_5000m": "14:01.55",
    "pb_10000m": "29:23.98",
-   "pb_half_marathon": "1:03:35"
+   "pb_half_marathon": "1:03:35",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 17,
@@ -4623,7 +5139,9 @@
    "high_school": "東海大札幌",
    "pb_5000m": "14:10.38",
    "pb_10000m": "28:50.30",
-   "pb_half_marathon": "1:02:34"
+   "pb_half_marathon": "1:02:34",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 17,
@@ -4640,7 +5158,9 @@
    "high_school": "弘前実業",
    "pb_5000m": "14:08.79",
    "pb_10000m": "28:19.82",
-   "pb_half_marathon": "1:00:53"
+   "pb_half_marathon": "1:00:53",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 17,
@@ -4657,7 +5177,9 @@
    "high_school": "宮崎日大",
    "pb_5000m": "14:23.14",
    "pb_10000m": "29:40.95",
-   "pb_half_marathon": "1:03:43"
+   "pb_half_marathon": "1:03:43",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 17,
@@ -4674,7 +5196,9 @@
    "high_school": "仙台育英",
    "pb_5000m": "13:35.78",
    "pb_10000m": "28:31.28",
-   "pb_half_marathon": "1:00:48"
+   "pb_half_marathon": "1:00:48",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 17,
@@ -4691,7 +5215,9 @@
    "high_school": "慶誠",
    "pb_5000m": "14:24.11",
    "pb_10000m": "28:56.45",
-   "pb_half_marathon": "1:02:46"
+   "pb_half_marathon": "1:02:46",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 17,
@@ -4708,7 +5234,9 @@
    "high_school": "埼玉栄",
    "pb_5000m": "13:55.23",
    "pb_10000m": "28:29.46",
-   "pb_half_marathon": "1:02:24"
+   "pb_half_marathon": "1:02:24",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 17,
@@ -4725,7 +5253,9 @@
    "high_school": "大牟田",
    "pb_5000m": "14:15.09",
    "pb_10000m": "29:46.71",
-   "pb_half_marathon": "1:02:35"
+   "pb_half_marathon": "1:02:35",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 17,
@@ -4742,7 +5272,9 @@
    "high_school": "坂戸西",
    "pb_5000m": "14:09.45",
    "pb_10000m": "28:21.50",
-   "pb_half_marathon": "1:01:42"
+   "pb_half_marathon": "1:01:42",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 17,
@@ -4759,7 +5291,9 @@
    "high_school": "西脇工業",
    "pb_5000m": "13:49.67",
    "pb_10000m": "28:37.31",
-   "pb_half_marathon": "1:03:36"
+   "pb_half_marathon": "1:03:36",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 17,
@@ -4776,7 +5310,9 @@
    "high_school": "科技高豊田",
    "pb_5000m": "14:06.53",
    "pb_10000m": "28:51.33",
-   "pb_half_marathon": "1:02:17"
+   "pb_half_marathon": "1:02:17",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 17,
@@ -4793,7 +5329,9 @@
    "high_school": "水城",
    "pb_5000m": "13:51.22",
    "pb_10000m": "29:06.76",
-   "pb_half_marathon": "1:03:52"
+   "pb_half_marathon": "1:03:52",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 17,
@@ -4810,7 +5348,9 @@
    "high_school": "仙台育英",
    "pb_5000m": "13:54.99",
    "pb_10000m": "28:33.40",
-   "pb_half_marathon": "1:04:14"
+   "pb_half_marathon": "1:04:14",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 17,
@@ -4827,7 +5367,9 @@
    "high_school": "日本文理",
    "pb_5000m": "14:40.05",
    "pb_10000m": "29:13.30",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 17,
@@ -4844,7 +5386,9 @@
    "high_school": "仙台育英",
    "pb_5000m": "13:51.30",
    "pb_10000m": "28:33.79",
-   "pb_half_marathon": "1:04:05"
+   "pb_half_marathon": "1:04:05",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 18,
@@ -4861,7 +5405,9 @@
    "high_school": "私立愛知",
    "pb_5000m": "13:58.14",
    "pb_10000m": "29:18.00",
-   "pb_half_marathon": "1:03:35"
+   "pb_half_marathon": "1:03:35",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 18,
@@ -4878,7 +5424,9 @@
    "high_school": "西脇工業",
    "pb_5000m": "13:58.13",
    "pb_10000m": "28:51.98",
-   "pb_half_marathon": "1:02:16"
+   "pb_half_marathon": "1:02:16",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 18,
@@ -4895,7 +5443,9 @@
    "high_school": "豊川工科",
    "pb_5000m": "14:13.13",
    "pb_10000m": "28:51.22",
-   "pb_half_marathon": "1:01:41"
+   "pb_half_marathon": "1:01:41",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 18,
@@ -4912,7 +5462,9 @@
    "high_school": "県立西京",
    "pb_5000m": "14:02.30",
    "pb_10000m": "28:46.61",
-   "pb_half_marathon": "1:02:52"
+   "pb_half_marathon": "1:02:52",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 18,
@@ -4929,7 +5481,9 @@
    "high_school": "日高(和歌山)",
    "pb_5000m": "14:23.27",
    "pb_10000m": "28:53.12",
-   "pb_half_marathon": "1:02:40"
+   "pb_half_marathon": "1:02:40",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 18,
@@ -4946,7 +5500,9 @@
    "high_school": "敦賀気比",
    "pb_5000m": "14:24.85",
    "pb_10000m": "30:00.44",
-   "pb_half_marathon": "1:03:30"
+   "pb_half_marathon": "1:03:30",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 18,
@@ -4963,7 +5519,9 @@
    "high_school": "西脇工業",
    "pb_5000m": "13:51.21",
    "pb_10000m": "28:43.93",
-   "pb_half_marathon": "1:02:35"
+   "pb_half_marathon": "1:02:35",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 18,
@@ -4980,7 +5538,9 @@
    "high_school": "鳥栖工業",
    "pb_5000m": "14:09.75",
    "pb_10000m": "29:34.91",
-   "pb_half_marathon": "1:04:33"
+   "pb_half_marathon": "1:04:33",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 18,
@@ -4997,7 +5557,9 @@
    "high_school": "水城",
    "pb_5000m": "14:35.62",
    "pb_10000m": "29:53.56",
-   "pb_half_marathon": "1:04:00"
+   "pb_half_marathon": "1:04:00",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 18,
@@ -5014,7 +5576,9 @@
    "high_school": "倉敷",
    "pb_5000m": "14:06.56",
    "pb_10000m": "29:22.01",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 18,
@@ -5031,7 +5595,9 @@
    "high_school": "学法石川",
    "pb_5000m": "14:23.85",
    "pb_10000m": "29:03.35",
-   "pb_half_marathon": "1:04:18"
+   "pb_half_marathon": "1:04:18",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 18,
@@ -5048,7 +5614,9 @@
    "high_school": "私立愛知",
    "pb_5000m": "14:30.90",
    "pb_10000m": null,
-   "pb_half_marathon": "1:04:15"
+   "pb_half_marathon": "1:04:15",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 18,
@@ -5065,7 +5633,9 @@
    "high_school": "大分東明",
    "pb_5000m": "14:23.54",
    "pb_10000m": null,
-   "pb_half_marathon": "1:04:18"
+   "pb_half_marathon": "1:04:18",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 18,
@@ -5082,7 +5652,9 @@
    "high_school": "西脇工業",
    "pb_5000m": "14:04.20",
    "pb_10000m": "29:06.32",
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 18,
@@ -5099,7 +5671,9 @@
    "high_school": "豊田大谷",
    "pb_5000m": "14:07.45",
    "pb_10000m": "29:26.68",
-   "pb_half_marathon": "1:03:54"
+   "pb_half_marathon": "1:03:54",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 18,
@@ -5116,7 +5690,9 @@
    "high_school": "つるぎ",
    "pb_5000m": "14:23.77",
    "pb_10000m": "29:41.07",
-   "pb_half_marathon": "1:06:04"
+   "pb_half_marathon": "1:06:04",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 19,
@@ -5133,7 +5709,9 @@
    "high_school": "盛岡大附属",
    "pb_5000m": "14:20.26",
    "pb_10000m": "29:13.14",
-   "pb_half_marathon": "1:03:05"
+   "pb_half_marathon": "1:03:05",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 19,
@@ -5150,7 +5728,9 @@
    "high_school": "白石(佐賀)",
    "pb_5000m": "14:19.72",
    "pb_10000m": "29:16.85",
-   "pb_half_marathon": "1:04:30"
+   "pb_half_marathon": "1:04:30",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 19,
@@ -5167,7 +5747,9 @@
    "high_school": "埼玉栄",
    "pb_5000m": "14:15.16",
    "pb_10000m": "29:09.64",
-   "pb_half_marathon": "1:03:41"
+   "pb_half_marathon": "1:03:41",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 19,
@@ -5184,7 +5766,9 @@
    "high_school": "白鷗大足利",
    "pb_5000m": "14:09.33",
    "pb_10000m": "29:14.81",
-   "pb_half_marathon": "1:03:49"
+   "pb_half_marathon": "1:03:49",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 19,
@@ -5201,7 +5785,9 @@
    "high_school": "那須拓陽",
    "pb_5000m": "14:28.19",
    "pb_10000m": "29:38.61",
-   "pb_half_marathon": "1:04:31"
+   "pb_half_marathon": "1:04:31",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 19,
@@ -5218,7 +5804,9 @@
    "high_school": "十日町",
    "pb_5000m": "14:08.81",
    "pb_10000m": "28:37.62",
-   "pb_half_marathon": "1:03:12"
+   "pb_half_marathon": "1:03:12",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 19,
@@ -5235,7 +5823,9 @@
    "high_school": "鳥取城北",
    "pb_5000m": "14:34.49",
    "pb_10000m": "29:37.11",
-   "pb_half_marathon": "1:04:14"
+   "pb_half_marathon": "1:04:14",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 19,
@@ -5252,7 +5842,9 @@
    "high_school": "荏田",
    "pb_5000m": "14:20.82",
    "pb_10000m": "29:00.30",
-   "pb_half_marathon": "1:04:21"
+   "pb_half_marathon": "1:04:21",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 19,
@@ -5269,7 +5861,9 @@
    "high_school": "大牟田",
    "pb_5000m": "14:05.32",
    "pb_10000m": "29:05.65",
-   "pb_half_marathon": "1:03:53"
+   "pb_half_marathon": "1:03:53",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 19,
@@ -5286,7 +5880,9 @@
    "high_school": "酒田南",
    "pb_5000m": "14:20.86",
    "pb_10000m": "29:42.46",
-   "pb_half_marathon": "1:03:52"
+   "pb_half_marathon": "1:03:52",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 19,
@@ -5303,7 +5899,9 @@
    "high_school": "高川学園",
    "pb_5000m": "14:32.99",
    "pb_10000m": "28:53.66",
-   "pb_half_marathon": "1:04:00"
+   "pb_half_marathon": "1:04:00",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 19,
@@ -5320,7 +5918,9 @@
    "high_school": "小豆島中央",
    "pb_5000m": "14:04.13",
    "pb_10000m": "28:24.86",
-   "pb_half_marathon": "1:02:52"
+   "pb_half_marathon": "1:02:52",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 19,
@@ -5337,7 +5937,9 @@
    "high_school": "文星芸大附属",
    "pb_5000m": "14:14.47",
    "pb_10000m": "28:34.55",
-   "pb_half_marathon": "1:03:01"
+   "pb_half_marathon": "1:03:01",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 19,
@@ -5354,7 +5956,9 @@
    "high_school": "洛北",
    "pb_5000m": "14:27.13",
    "pb_10000m": "29:17.42",
-   "pb_half_marathon": "1:03:57"
+   "pb_half_marathon": "1:03:57",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 19,
@@ -5371,7 +5975,9 @@
    "high_school": "中越",
    "pb_5000m": "14:27.78",
    "pb_10000m": "29:06.57",
-   "pb_half_marathon": "1:05:27"
+   "pb_half_marathon": "1:05:27",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 19,
@@ -5388,7 +5994,9 @@
    "high_school": "豊橋南",
    "pb_5000m": "14:32.18",
    "pb_10000m": null,
-   "pb_half_marathon": null
+   "pb_half_marathon": null,
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 20,
@@ -5405,7 +6013,9 @@
    "high_school": "県立西京",
    "pb_5000m": "14:18.65",
    "pb_10000m": "29:16.81",
-   "pb_half_marathon": "1:02:59"
+   "pb_half_marathon": "1:02:59",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 20,
@@ -5422,7 +6032,9 @@
    "high_school": "滋賀学園",
    "pb_5000m": "14:10.56",
    "pb_10000m": "28:47.27",
-   "pb_half_marathon": "1:02:13"
+   "pb_half_marathon": "1:02:13",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 20,
@@ -5439,7 +6051,9 @@
    "high_school": "札幌山の手",
    "pb_5000m": "14:18.25",
    "pb_10000m": "28:57.02",
-   "pb_half_marathon": "1:01:52"
+   "pb_half_marathon": "1:01:52",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 20,
@@ -5456,7 +6070,9 @@
    "high_school": "京産大附属",
    "pb_5000m": "13:46.87",
    "pb_10000m": "28:07.39",
-   "pb_half_marathon": "1:01:32"
+   "pb_half_marathon": "1:01:32",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 20,
@@ -5473,7 +6089,9 @@
    "high_school": "川西緑台",
    "pb_5000m": "14:40.15",
    "pb_10000m": "28:46.94",
-   "pb_half_marathon": "1:02:56"
+   "pb_half_marathon": "1:02:56",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 20,
@@ -5490,7 +6108,9 @@
    "high_school": "國學院久我山",
    "pb_5000m": "14:01.26",
    "pb_10000m": "28:56.85",
-   "pb_half_marathon": "1:02:17"
+   "pb_half_marathon": "1:02:17",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 20,
@@ -5507,7 +6127,9 @@
    "high_school": "関西大北陽",
    "pb_5000m": "14:03.98",
    "pb_10000m": "28:52.35",
-   "pb_half_marathon": "1:03:48"
+   "pb_half_marathon": "1:03:48",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 20,
@@ -5524,7 +6146,9 @@
    "high_school": "自由ケ丘",
    "pb_5000m": "13:53.77",
    "pb_10000m": "28:37.14",
-   "pb_half_marathon": "1:02:46"
+   "pb_half_marathon": "1:02:46",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 20,
@@ -5541,7 +6165,9 @@
    "high_school": "富岡(群馬)",
    "pb_5000m": "14:18.51",
    "pb_10000m": "29:09.16",
-   "pb_half_marathon": "1:04:39"
+   "pb_half_marathon": "1:04:39",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 20,
@@ -5558,7 +6184,9 @@
    "high_school": "八千代松陰",
    "pb_5000m": "14:13.47",
    "pb_10000m": "29:18.18",
-   "pb_half_marathon": "1:02:46"
+   "pb_half_marathon": "1:02:46",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 20,
@@ -5575,7 +6203,9 @@
    "high_school": "専大松戸",
    "pb_5000m": "14:24.76",
    "pb_10000m": "29:23.21",
-   "pb_half_marathon": "1:02:31"
+   "pb_half_marathon": "1:02:31",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 20,
@@ -5592,7 +6222,9 @@
    "high_school": "名経大高蔵",
    "pb_5000m": "14:08.93",
    "pb_10000m": "29:27.83",
-   "pb_half_marathon": "1:03:54"
+   "pb_half_marathon": "1:03:54",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 20,
@@ -5609,7 +6241,9 @@
    "high_school": "樹徳",
    "pb_5000m": "14:26.13",
    "pb_10000m": null,
-   "pb_half_marathon": "1:02:46"
+   "pb_half_marathon": "1:02:46",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 20,
@@ -5626,7 +6260,9 @@
    "high_school": "市立西宮",
    "pb_5000m": "14:42.53",
    "pb_10000m": "29:59.42",
-   "pb_half_marathon": "1:04:56"
+   "pb_half_marathon": "1:04:56",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 20,
@@ -5643,7 +6279,9 @@
    "high_school": "須磨学園",
    "pb_5000m": "14:46.48",
    "pb_10000m": "29:50.61",
-   "pb_half_marathon": "1:04:04"
+   "pb_half_marathon": "1:04:04",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 20,
@@ -5660,7 +6298,9 @@
    "high_school": "酒田南",
    "pb_5000m": "14:29.57",
    "pb_10000m": "29:21.56",
-   "pb_half_marathon": "1:03:14"
+   "pb_half_marathon": "1:03:14",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 21,
@@ -5677,7 +6317,9 @@
    "high_school": "都立武蔵",
    "pb_5000m": "13:57.53",
    "pb_10000m": "29:01.75",
-   "pb_half_marathon": "1:02:58"
+   "pb_half_marathon": "1:02:58",
+   "section": 8,
+   "reserve": false
   },
   {
    "team_no": 21,
@@ -5694,7 +6336,9 @@
    "high_school": "札幌山の手",
    "pb_5000m": "13:59.82",
    "pb_10000m": "29:06.25",
-   "pb_half_marathon": "1:03:50"
+   "pb_half_marathon": "1:03:50",
+   "section": 10,
+   "reserve": false
   },
   {
    "team_no": 21,
@@ -5711,7 +6355,9 @@
    "high_school": "小郡",
    "pb_5000m": "14:15.35",
    "pb_10000m": "29:10.75",
-   "pb_half_marathon": "1:02:25"
+   "pb_half_marathon": "1:02:25",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 21,
@@ -5728,7 +6374,9 @@
    "high_school": "興國",
    "pb_5000m": "13:51.55",
    "pb_10000m": "28:29.30",
-   "pb_half_marathon": "1:01:46"
+   "pb_half_marathon": "1:01:46",
+   "section": 2,
+   "reserve": false
   },
   {
    "team_no": 21,
@@ -5745,7 +6393,9 @@
    "high_school": "松山(埼玉)",
    "pb_5000m": "14:16.99",
    "pb_10000m": "29:26.67",
-   "pb_half_marathon": "1:03:13"
+   "pb_half_marathon": "1:03:13",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 21,
@@ -5762,7 +6412,9 @@
    "high_school": "立正大立正",
    "pb_5000m": "14:14.46",
    "pb_10000m": "29:25.02",
-   "pb_half_marathon": "1:03:49"
+   "pb_half_marathon": "1:03:49",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 21,
@@ -5779,7 +6431,9 @@
    "high_school": "宮崎日大",
    "pb_5000m": "14:08.83",
    "pb_10000m": "28:43.81",
-   "pb_half_marathon": "1:01:44"
+   "pb_half_marathon": "1:01:44",
+   "section": 9,
+   "reserve": false
   },
   {
    "team_no": 21,
@@ -5796,7 +6450,9 @@
    "high_school": "樹徳",
    "pb_5000m": "14:08.41",
    "pb_10000m": "28:51.17",
-   "pb_half_marathon": "1:03:34"
+   "pb_half_marathon": "1:03:34",
+   "section": 6,
+   "reserve": false
   },
   {
    "team_no": 21,
@@ -5813,7 +6469,9 @@
    "high_school": "水城",
    "pb_5000m": "13:46.25",
    "pb_10000m": "28:17.70",
-   "pb_half_marathon": "1:03:08"
+   "pb_half_marathon": "1:03:08",
+   "section": 7,
+   "reserve": false
   },
   {
    "team_no": 21,
@@ -5830,7 +6488,9 @@
    "high_school": "鎮西学院",
    "pb_5000m": "14:37.47",
    "pb_10000m": "29:14.54",
-   "pb_half_marathon": "1:03:06"
+   "pb_half_marathon": "1:03:06",
+   "section": 5,
+   "reserve": false
   },
   {
    "team_no": 21,
@@ -5847,7 +6507,9 @@
    "high_school": "山梨学院",
    "pb_5000m": "13:51.29",
    "pb_10000m": "28:31.57",
-   "pb_half_marathon": "1:02:48"
+   "pb_half_marathon": "1:02:48",
+   "section": 3,
+   "reserve": false
   },
   {
    "team_no": 21,
@@ -5864,7 +6526,9 @@
    "high_school": "西武台千葉",
    "pb_5000m": "13:48.59",
    "pb_10000m": "28:20.91",
-   "pb_half_marathon": "1:02:14"
+   "pb_half_marathon": "1:02:14",
+   "section": 1,
+   "reserve": false
   },
   {
    "team_no": 21,
@@ -5881,7 +6545,9 @@
    "high_school": "浜松工業",
    "pb_5000m": "14:24.59",
    "pb_10000m": "28:58.44",
-   "pb_half_marathon": "1:04:12"
+   "pb_half_marathon": "1:04:12",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 21,
@@ -5898,7 +6564,9 @@
    "high_school": "時習館",
    "pb_5000m": "13:50.66",
    "pb_10000m": "28:58.11",
-   "pb_half_marathon": "1:02:57"
+   "pb_half_marathon": "1:02:57",
+   "section": 4,
+   "reserve": false
   },
   {
    "team_no": 21,
@@ -5915,7 +6583,9 @@
    "high_school": "花咲徳栄",
    "pb_5000m": "14:11.97",
    "pb_10000m": "29:12.73",
-   "pb_half_marathon": "1:02:25"
+   "pb_half_marathon": "1:02:25",
+   "section": null,
+   "reserve": true
   },
   {
    "team_no": 21,
@@ -5932,7 +6602,13 @@
    "high_school": "中京",
    "pb_5000m": "14:31.91",
    "pb_10000m": "29:32.47",
-   "pb_half_marathon": "1:04:17"
+   "pb_half_marathon": "1:04:17",
+   "section": null,
+   "reserve": true
   }
- ]
+ ],
+ "section_entry_published": "2026-12-29",
+ "section_source": "関東学生陸上競技連盟公式区間エントリーPDF（箱根駅伝公式サイト掲載）",
+ "section_source_url": "https://www.hakone-ekiden.jp/_assets/2026/f8a5a98b78db92fe154636973fd652312e88aae9.pdf",
+ "section_cross_checked_against": "スポーツ報知・4years.（朝日新聞）2026-12-29 報道；PDF内の10000m公認最高記録と既存エントリーデータ318件照合・不一致0件"
 }
