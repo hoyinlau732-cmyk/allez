@@ -88,7 +88,11 @@ function teamStats(team) {
   const avg = top10.length ? top10.reduce((a, r) => a + toSec(r.pb_10000m), 0) / top10.length : null;
   const no10 = rs.filter(r => !r.pb_10000m)
     .sort((a, b) => (toSec(a.pb_5000m) || 1e9) - (toSec(b.pb_5000m) || 1e9));
-  return { team, runners: rs, ordered: with10.concat(no10), with10, avg, fastest: with10[0] || null };
+  const starters = rs.filter(r => r.section).sort((a, b) => a.section - b.section);
+  const reserves = rs.filter(r => r.reserve);
+  const rest = with10.concat(no10).filter(r => !r.section && !r.reserve);
+  const ordered = starters.length ? starters.concat(reserves, rest) : with10.concat(no10);
+  return { team, runners: rs, ordered, with10, avg, fastest: with10[0] || null };
 }
 
 // Per-team runner-list fragments, served lazily by /api/hakone/team so
@@ -99,11 +103,13 @@ function teamRowsHtml(s, lang) {
   const en = lang === 'en';
   return s.ordered.map(r => {
     const cap = r.captain ? ' <span class="dchip">' + (en ? 'Captain' : '主將') + '</span>' : '';
+    const sec = r.section ? ' <span class="dchip">' + (en ? 'Leg ' + r.section : '第 ' + r.section + ' 區') + '</span>'
+      : (r.reserve ? ' <span class="dchip">' + (en ? 'Reserve' : '補欠') + '</span>' : '');
     const uni = (r.university && r.university !== s.team.team)
       ? '<span style="font-size:var(--fs-1);color:var(--dim)">（' + esc(tcName(r.university)) + '）</span>' : '';
     const nm = en ? (r.name_english || r.name_kanji) : r.name_kanji;
     return '<div style="display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--border)">'
-      + '<div style="flex:1;min-width:0"><strong style="font-size:var(--fs-2)">' + esc(nm) + '</strong>' + cap + uni
+      + '<div style="flex:1;min-width:0"><strong style="font-size:var(--fs-2)">' + esc(nm) + '</strong>' + cap + sec + uni
       + '<span style="font-size:var(--fs-1);color:var(--dim)"> · ' + (en ? 'Year ' + esc(r.grade) : esc(r.grade) + ' 年生') + '</span></div>'
       + '<div style="font-size:var(--fs-2);white-space:nowrap">10000m <strong>' + esc(r.pb_10000m || '—') + '</strong></div>'
       + '<div style="font-size:var(--fs-2);white-space:nowrap;color:var(--dim)">' + (en ? 'Half marathon ' : '半馬 ') + esc(r.pb_half_marathon || '—') + '</div>'
@@ -113,8 +119,8 @@ function teamRowsHtml(s, lang) {
 function capLineHtml(s, lang) {
   const en = lang === 'en';
   const list = en
-    ? '16 entered runners, sorted by 10,000m PB (those without a 10,000m mark are listed last).'
-    : '報名名單 16 人，按 10000m 成績排序（未有 10000m 紀錄者排在最後）。';
+    ? 'Leg assignments as published on 29 December 2026: starters (legs 1–10) first, then the 6 reserves.'
+    : '區間名單（2026 年 12 月 29 日公布）：正選第 1 至 10 區在前，其後為 6 名補欠。';
   return '<p style="font-size:var(--fs-2);color:var(--dim);margin:0 0 4px">'
     + (s.team.captain ? (en ? 'Captain: ' : '主將：') + esc(s.team.captain) + ' · ' : '') + list + '</p>';
 }
@@ -216,7 +222,7 @@ function buildBody() {
 
   <section class="sec" id="sec-hakone-teams">
     <div class="sec-head"><h2>各隊名單</h2><span class="line"></span></div>
-    <p class="sec-sub">21 隊、每隊 16 名報名跑手，連學年、10000 米與半馬個人最佳成績。點開一隊即可看到全隊名單；哪 10 人正選跑哪個區間，大會將於 12 月 29 日公布。</p>
+    <p class="sec-sub">21 隊、每隊 16 名報名跑手，連學年、10000 米與半馬個人最佳成績。點開一隊即可看到全隊名單。區間名單已於 12 月 29 日公布：每隊 10 名正選（第 1 至 10 區）及 6 名補欠，比賽日可按大會規則更換正選。</p>
     <noscript><p class="srcline">各隊名單需要啟用 JavaScript 才能載入。</p></noscript>
     ${teamBlocks}
     <p class="srcline">名單來源：関東学生陸上競技連盟官方公布（2026-12-10）。</p>
@@ -254,7 +260,7 @@ const EN_SUMMARY = `
     <div class="sec-head"><h2>Hakone Ekiden 2027 — the 103rd running</h2><span class="line"></span></div>
     <p class="sec-sub">2–3 January 2027 · 21 university teams · 10 legs, about 217 km between Tokyo and Hakone</p>
     <div class="panel">
-      <p style="font-size:var(--fs-3);margin:0">Day 1 runs from Otemachi, Tokyo to Lake Ashi, Hakone (legs 1–5); day 2 returns (legs 6–10), and the fastest total time over the two days wins. Below: the team strength table — the average of each team's ten fastest 10,000m PBs, counting at most one foreign student per team, the official convention — and the full 16-runner entry list of every team, with PBs. Leg assignments are announced on 29 December.</p>
+      <p style="font-size:var(--fs-3);margin:0">Day 1 runs from Otemachi, Tokyo to Lake Ashi, Hakone (legs 1–5); day 2 returns (legs 6–10), and the fastest total time over the two days wins. Below: the team strength table — the average of each team's ten fastest 10,000m PBs, counting at most one foreign student per team, the official convention — and the full 16-runner entry list of every team, with PBs and the leg assignments published on 29 December (10 starters and 6 reserves per team).</p>
     </div>
   </section>`;
 const HAKONE_EN_SUBS = [
@@ -266,11 +272,11 @@ const HAKONE_EN_SUBS = [
   ['上位 10 人平均', 'Top-10 average'],
   [' <span class="dchip">主將</span>', ' <span class="dchip">Captain</span>'],
   ['主將：', 'Captain: '],
-  ['報名名單 16 人，按 10000m 成績排序（未有 10000m 紀錄者排在最後）。', '16 entered runners, sorted by 10,000m PB (those without a 10,000m mark are listed last).'],
+  ['區間名單（2026 年 12 月 29 日公布）：正選第 1 至 10 區在前，其後為 6 名補欠。', 'Leg assignments as published on 29 December 2026: starters (legs 1–10) first, then the 6 reserves.'],
   ['<h2>各隊名單</h2>', '<h2>Team entry lists</h2>'],
-  ['21 隊、每隊 16 名報名跑手，連學年、10000 米與半馬個人最佳成績。點開一隊即可看到全隊名單；哪 10 人正選跑哪個區間，大會將於 12 月 29 日公布。',
-   '21 teams, 16 entered runners each, with year of study and 10,000m / half-marathon PBs. Open a team to see its full list; the 10 leg assignments will be announced on 29 December.'],
-  ['名單來源：関東学生陸上競技連盟官方公布（2026-12-10）。', 'Entry lists: official announcement by the Kanto Inter-University Athletic Union (10 December 2026).'],
+  ['21 隊、每隊 16 名報名跑手，連學年、10000 米與半馬個人最佳成績。點開一隊即可看到全隊名單。區間名單已於 12 月 29 日公布：每隊 10 名正選（第 1 至 10 區）及 6 名補欠，比賽日可按大會規則更換正選。',
+   '21 teams, 16 entered runners each, with year of study and 10,000m / half-marathon PBs. Open a team to see its full list. Leg assignments were published on 29 December: 10 starters (legs 1–10) and 6 reserves per team; starters may still be changed on race day under the official rules.'],
+  ['名單來源：関東学生陸上競技連盟官方公布（2026-12-10）；區間名單同由該連盟於 2026-12-29 公布。', 'Entry lists: official announcement by the Kanto Inter-University Athletic Union (10 December 2026); leg assignments published by the same federation on 29 December 2026.'],
   ['<h2>其他大賽</h2>', '<h2>More big races</h2>'],
   ['渣打香港馬拉松 2027 專頁', 'Standard Chartered Hong Kong Marathon 2027'],
   ['2027 年 1 月 17 日比賽 — 挑戰組達標差多少、參賽後感、下屆提醒。', 'Race day 17 January 2027 — Challenge Group gap calculator, runner reviews, next-edition reminders.'],
