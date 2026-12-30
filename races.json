@@ -2429,7 +2429,7 @@
    "deadlineTz": "越南時間",
    "deadlineTzEn": "Vietnam time",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -4430,7 +4430,7 @@
     "sourcesLineEn": "Source: official FAQ of the Doha Marathon by Ooredoo, checked 16 December 2026."
    },
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "published",
     "items": [
@@ -5265,7 +5265,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -5327,6 +5327,57 @@
     ],
     "sourcesLine": "資料來源：Chevron Houston Marathon 官方網站，2026 年 12 月 17 日核實。",
     "sourcesLineEn": "Source: official Chevron Houston Marathon website, checked 17 December 2026."
+   },
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "全馬（分級 1）",
+      "labelEn": "Marathon (tier 1)",
+      "amount": 160,
+      "currency": "USD",
+      "unit": null
+     },
+     {
+      "kind": "entry",
+      "labelZh": "全馬（分級 2）",
+      "labelEn": "Marathon (tier 2)",
+      "amount": 170,
+      "currency": "USD",
+      "unit": null
+     },
+     {
+      "kind": "entry",
+      "labelZh": "全馬（分級 3）",
+      "labelEn": "Marathon (tier 3)",
+      "amount": 180,
+      "currency": "USD",
+      "unit": null
+     },
+     {
+      "kind": "entry",
+      "labelZh": "全馬（分級 4）",
+      "labelEn": "Marathon (tier 4)",
+      "amount": 195,
+      "currency": "USD",
+      "unit": null
+     },
+     {
+      "kind": "entry",
+      "labelZh": "全馬（分級 5）",
+      "labelEn": "Marathon (tier 5)",
+      "amount": 210,
+      "currency": "USD",
+      "unit": null
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 160,
+     "currency": "USD",
+     "kind": "entry"
+    }
    }
   },
   {
@@ -6715,7 +6766,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -7233,7 +7284,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "mixed",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -8266,7 +8317,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "TMiler 組別設資格要求，資格核查於 2027 年 1 月 3 日截止，詳情以官方 TMiler 賽事頁公布為準；其餘組別不設資格要求。UTMB Index 持有人可於 2026 年 4 月 14 日起優先報名，一般報名 4 月 16 日開始。最低年齡（以比賽日計）：TMiler、T102、T50 為 18 歲；T21 為 16 歲；T14 為 14 歲。官方未有公布一般報名截止日期，名額售罄即止。",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -8526,7 +8577,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -9476,7 +9527,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "startTime": "07:05（Challenge Wānaka 100）・08:00（Aquabike）",
    "startTimeEn": "07:05 (Challenge Wānaka 100) · 08:00 (Aquabike)",
    "nameJa": "チャレンジ・ワナカ",
@@ -10315,7 +10366,7 @@
    ],
    "entryType": "mixed",
    "tbcKind": null,
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "entryRoutes": [
     {
      "type": "fcfs",
@@ -10436,11 +10487,11 @@
    "startTimeEn": "09:00",
    "coreTier": 1,
    "docsList": [
-    "領取號碼布前須預先登記面部照片及身分證明文件：大會以人臉識別系統核對身分，登記方法於抽籤後通知中籤跑手；具體接受的身分證明文件種類官方未有列明",
+    "領取號碼布前須預先登記面部照片及身分證明文件：大會以人臉識別系統核對身分；領取選手包時（花畑廣場，2027 年 2 月 19 日 12:00–20:00／2 月 20 日 10:00–20:00 日本時間，只限本人領取，不設代領及比賽日領取）須出示附相片身分證明（海外參加者為護照）及參加票（參加票以電郵／Run Japan 報名紀錄送達，不設郵寄）",
     "與伴跑者一同參賽的跑手，須於受付時提交伴走登録用紙，並出示障礙者手帳等證明殘疾的官方文件"
    ],
    "docsListEn": [
-    "Before bib collection you must register a face photograph and an identity document in advance: the organiser verifies identity by facial recognition, and registration instructions are sent to successful entrants after the ballot. The official pages do not specify which identity documents are accepted.",
+    "Before bib collection you must register a face photograph and an identity document in advance: the organiser verifies identity by facial recognition. At race-pack collection (Hanabata Plaza, 19 Feb 2027 12:00–20:00 / 20 Feb 10:00–20:00 JST, in person only — no proxy collection and no race-day pick-up) present photo ID (a passport for overseas entrants) and your entry certificate (sent by email / via your Run Japan entry history, not by post).",
     "Runners racing with a guide runner must submit the guide-runner registration form at check-in and show official proof of disability, such as a disability handbook."
    ],
    "deadlineTime": "17:00",
@@ -10770,7 +10821,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "一般組別不設成績門檻，但須符合資格文件要求：2027 年 FIDAL 屬會會員，或持 Runcard（20 歲以上）連有效田徑醫療證書，或 Runcard-EPS；海外跑手可憑所屬國家田徑總會會籍連自我聲明參加競賽組，或參加非競賽旅遊組別。",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -11526,7 +11577,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -11806,7 +11857,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "published",
     "items": [
@@ -12580,7 +12631,7 @@
    "entryType": "ballot",
    "qualifyNote": "一般組別資格：比賽日年滿 19 歲（2008 年 3 月 7 日或之前出生），並須有能力於 6 小時 30 分鐘內完成全馬（賽道於 16:10 關門）。半菁英組（RUN as ONE）海外組須於2024年7月至2026年6月期間，在世界田聯標籤賽事以槍聲時間跑出男子2:22:00以內或女子2:50:00以內，名額男女各25個，按成績最快者優先取錄。",
    "qualifyNoteEn": "General category: entrants must be 19 or older on race day (born on or before 7 March 2008) and able to complete the marathon within 6 hours 30 minutes (the course closes at 16:10). The semi-elite (RUN as ONE) overseas category requires a gun time of 2:22:00 or under for men or 2:50:00 or under for women at a World Athletics label race between July 2024 and June 2026; 25 places each for men and women, allocated to the fastest qualifying times.",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "keyRace": true,
    "feeNoteEn": "Japan domestic ¥19,800 / International runners US$230 (handling fee and tax included)",
    "guideStepsEn": [
@@ -12838,7 +12889,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "startTime": "07:00（全場；職業輪椅組 06:30、職業及精英女子組 06:40 先行）",
    "startTimeEn": "07:00 (full field; pro wheelchair 06:30, pro/elite women 06:40)",
    "noteEn": "General entry and the marathon charity / Team TMF places have all sold out; for the marathon only the Team TMF waiting list remains (Team TMF places for the charity half marathon and the LA 5K do not include the marathon)."
@@ -13274,7 +13325,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "ballot",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "entryRoutes": [
     {
      "type": "charity",
@@ -14842,7 +14893,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "須於比賽日年滿 18 歲；賽事設 2027 年 IRONMAN 70.3 世界錦標賽資格名額。",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "nameJa": "IRONMAN 70.3 珠海・横琴",
    "organiserJa": "IRONMAN",
    "venueJa": "珠海・横琴",
@@ -31696,7 +31747,7 @@
    "entryMethodEn": "First come, first served via piut.utmb.world with a MyUTMB account, payment by credit card; runners with a valid UTMB Index had priority entry from 1 Dec 2026, 14:00 CET, general entry opened 3 Dec 2026, 14:00 CET and is now open",
    "entryType": "fcfs",
    "eventsNoteEn": "Six distances: PIUT 100 (100 km, 6,300 m D+), PIUT 85 (85 km, 5,200 m D+), PIUT 50 (50 km, 3,100 m D+), PIUT 30 (30 km), PIUT 20 (20 km, 1,300 m D+), PIUT TEN (10 km); plus a Kids Run",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "published",
     "items": [
@@ -33234,7 +33285,7 @@
    ],
    "entryMethodEn": "First come, first served via MyUTMB; UTMB Index holders had priority entry from 22 September 2026 14:00 CEST, general entry from 24 September 2026 14:00; closes 21 July 2027 00:00 CEST or when full, no waiting list; the 100 Miles requires a UTMB Index in the 100K/100M category and the Endurance Trail one in the 50K/100K/100M category",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "published",
     "items": [
@@ -36611,7 +36662,7 @@
    "entryMethodEn": "First come, first served, online via paraty.utmb.world / MyUTMB: early access for runners with a valid UTMB Index from 26 Oct 2026 at 10:00 Brasília time (UTC-3); general registration from 28 Oct 2026 at 10:00 Brasília time. PTR 100 requires a valid UTMB Index in the 50K category, PTR 55 in the 20K category. Start times (Brasília time): PTR 100 Sep 24 19:00, PTR 55 Sep 25 05:00, PTR 25 06:00, PTR 34 07:00, PTR 17 15:00, NIGHT 10 19:00, RUN 7 Sep 26 07:00",
    "entryType": "fcfs",
    "qualifyNote": "PTR 100 (101 km) requires a valid UTMB Index in the 50K category and PTR 55 (53 km) requires a valid UTMB Index in the 20K category, valid at registration; PTR 34, PTR 25, PTR 17, NIGHT 10 and RUN 7 require no UTMB Index. UTMB Index holders had early access 26–27 Oct 2026 from 10:00 Brasília time (UTC-3) before general registration.",
-   "lastVerified": "2026-12-27",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "published",
     "items": [
