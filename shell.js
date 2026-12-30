@@ -758,6 +758,28 @@ function feeClosed(r) {
   return (typeof entryPhase === 'function') && entryPhase(r) === 'closed';
 }
 function feeClosedMark(r) {
+  // Bridge R241 (2026-12-30): when the stored headline IS the price of
+  // a route that is still open (Seville: general entry sold out, the
+  // headline now carries the open waiting-list price €97.10), the fee
+  // figure is a live offer via that route, not a sold-out history
+  // price — mark it with the open route, never （售罄）. Only fires
+  // when the headline amount equals an open route's own fee item, so
+  // races whose headline is a genuinely closed price (Rome €129 vs
+  // its €149 waitlist item) keep the sold-out mark.
+  if (r && r.fee && r.fee.headline && r.fee.items) {
+    var openTypes = {};
+    (typeof entryRoutesOf === 'function' ? entryRoutesOf(r) : (r.entryRoutes || [])).forEach(function (rt) { if (rt && rt.status === 'open') openTypes[rt.type] = true; });
+    var routeLbl = { waitlist: EN ? ' (waiting list open)' : '（候補名單開放）', charity: EN ? ' (charity places open)' : '（慈善名額開放）', tour: EN ? ' (tour places open)' : '（旅行社名額開放）', qualifying: EN ? ' (qualifying entry open)' : '（達標途徑開放）', fcfs: EN ? ' (entries open)' : '（接受報名）', ballot: EN ? ' (ballot open)' : '（抽籤開放）', other: EN ? ' (other routes open)' : '（其他途徑開放）' };
+    var matched = null;
+    (r.fee.items || []).forEach(function (it) {
+      if (!it || it.amount !== r.fee.headline.amount || it.currency !== r.fee.headline.currency) return;
+      var lbl = String((EN ? it.labelEn : it.labelZh) || '');
+      if (/候補|waiting list/i.test(lbl) && openTypes.waitlist) matched = routeLbl.waitlist;
+      else if (/慈善|charity/i.test(lbl) && openTypes.charity) matched = routeLbl.charity;
+      else if (/旅行社|tour/i.test(lbl) && openTypes.tour) matched = routeLbl.tour;
+    });
+    if (matched) return matched;
+  }
   var t = String((r && r.feeNote) || '') + ' ' + String((r && r.entryMethod) || '');
   if (/售罄|額滿|名額已滿|sold out/i.test(t)) return EN ? ' (sold out)' : '（售罄）';
   if (typeof raceFinished === 'function' && raceFinished(r)) return EN ? ' (race finished)' : '（已完賽）';
