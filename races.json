@@ -14095,7 +14095,7 @@
    "eventsNote": "全程馬拉松",
    "entryMethod": "先到先得，經 RockTheSport 平台報名；37,000 個名額已於 2026 年 11 月初售罄。官方候補名單現已開放：登記後，大會按名單次序通知獲配名額的人士，獲通知者須於 48 小時內付款確認，逾期名額會自動轉給下一位。另設官方名額轉讓安排（見指南）。",
    "feeNote": "分級按號碼布段：€70（第 1–1,000 號）／€80（第 1,001–6,000 號）／€90（第 6,001–16,000 號）／€100（第 16,001–37,000 號）；名額轉讓退款為已付價格減 €20；候補名單名額價格官方未有公布（獲配名額時按大會通知的金額付款）",
-   "entryDeadline": null,
+   "entryDeadline": "2027-03-07",
    "entryOpenDate": "2026-04-30",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
@@ -14112,7 +14112,7 @@
    "sourceUrl": "https://zurichmaratobarcelona.es/en/2026/04/30/registrations-open-for-thezurich-marato-de-barcelona-2027/",
    "note": "全數 37,000 個名額已於 2026 年 11 月初售罄；主辦單位設官方名額轉讓安排：更改持有人最後日期為 2027 年 2 月 15 日，2 月 16 日起不再接受，詳情見官網。",
    "lastYearNote": null,
-   "verifiedAt": "2026-12-28",
+   "verifiedAt": "2026-12-30",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -14230,6 +14230,15 @@
      "timeHkt": null
     },
     {
+     "kind": "entry-close",
+     "date": "2027-03-07",
+     "time": null,
+     "tzLabelZh": null,
+     "tzLabelEn": null,
+     "ianaZone": null,
+     "timeHkt": null
+    },
+    {
      "kind": "race",
      "date": "2027-03-14",
      "time": "08:30",
@@ -14256,7 +14265,15 @@
    "entryType": "fcfs",
    "noteEn": "All 37,000 places sold out in early November 2026; the organiser runs an official place-transfer scheme: the last day for a change of holder is 15 February 2027, and no changes are accepted from 16 February — see the official site for details.",
    "qualifyNote": "參賽者須於比賽日（2027 年 3 月 14 日）年滿 18 歲；未成年人士不可參賽（包括以嬰兒車等輔助載具同行）。",
-   "qualifyNoteEn": "Entrants must be 18 or over on race day (14 March 2027); minors may not take part, including in strollers or other assisted devices."
+   "qualifyNoteEn": "Entrants must be 18 or over on race day (14 March 2027); minors may not take part, including in strollers or other assisted devices.",
+   "entryRoutes": [
+    {
+     "type": "waitlist",
+     "status": "open",
+     "noteZh": "一般報名售罄後開放：大會按名單次序通知獲配名額的人士，獲通知者須於 48 小時內付款確認，逾期名額自動轉給下一位。候補名額價格官方未有公布（獲配名額時按大會通知的金額付款）。官方未有公布候補名單本身的截止日期；一般報名按官方規例於 37,000 個名額額滿或 2027 年 3 月 7 日截止（以較早者為準；截止時刻：官方未公布），名額已於 2026 年 11 月初售罄。",
+     "noteEn": "Open after general entry sold out: the organiser notifies people in list order as places become available, and anyone offered a place has 48 hours to pay and confirm it, after which the place passes to the next person. No waiting-list price is published (you pay the amount stated in the organiser’s notification). The organiser has not published a closing date for the waiting list itself; under the official regulations, general registration closes when the 37,000 places are taken or on 7 March 2027, whichever comes first (no closing time published), and all places sold out in early November 2026."
+    }
+   ]
   },
   {
    "sourceKey": "rome-marathon-2027",
