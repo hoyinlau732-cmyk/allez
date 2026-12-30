@@ -40712,7 +40712,7 @@
    "organiser": "City of Philadelphia",
    "eventsNote": "全程馬拉松；前一日（11 月 20 日）半馬及 8K",
    "entryMethod": "先到先得，經 Haku 平台報名；2026 年 11 月底已開放（現為全年最低價時段）；無須達標成績，但須維持每英里 16 分鐘配速",
-   "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+   "feeNote": "官方報名平台 Haku 現價（連手續費）：全馬 US$180.07、半馬 US$143.06、8K US$58.46；主辦單位指現時屬全年最低價時段，往後或會調升，報名時以平台顯示為準。",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -40731,12 +40731,12 @@
    "sourceUrl": "https://www.philadelphiamarathon.com",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-25",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+   "feeNoteEn": "Current prices on the official Haku entry platform (fees included): marathon US$180.07, half marathon US$143.06, 8K US$58.46. The organiser describes the current period as the lowest rate of the year; prices may rise later, and the platform price at the time of entry applies.",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -40763,12 +40763,47 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-31",
    "fee": {
-    "status": "unannounced",
-    "items": [],
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "全程馬拉松",
+      "amount": 180.07,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Marathon"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "半程馬拉松",
+      "amount": 143.06,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Half marathon"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "8K",
+      "amount": 58.46,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "8K"
+     }
+    ],
     "surcharges": [],
-    "referenceItems": []
+    "headline": {
+     "amount": 180.07,
+     "currency": "USD",
+     "kind": "entry"
+    }
    }
   },
   {
