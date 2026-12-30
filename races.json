@@ -10983,8 +10983,8 @@
    "venue": "大阪府廳前起步 → 大阪城公園終點",
    "organiser": "大阪馬拉松組織委員會",
    "eventsNote": "全程馬拉松 42.195 公里（31,970 人）；另設 720〈Naniwa〉7.2 公里歡樂跑（2,000 人）",
-   "entryMethod": "一般組別經官方網站報名，名額超出時抽籤；海外居住跑手須經JTB Sports Station以英文報名，報名期與一般組別相同（2026年7月28日至8月28日），同樣參加抽籤。",
-   "feeNote": "日本國內 ¥16,000／海外個人 US$145／海外團體每人 US$150（另加行政費：海外 11%；每名跑手另須慈善捐款至少 2 份，海外每份 US$5、國內每份 ¥500）",
+   "entryMethod": "一般組別經官方網站報名，名額超出時抽籤；海外居住跑手須經JTB Sports Station以英文報名，報名期與一般組別相同（2026年7月28日至8月28日），同樣參加抽籤。720〈Naniwa〉歡樂跑同於 7 月 28 日至 8 月 28 日接受報名並抽籤（輪椅組至 9 月 14 日）。精英組與一般組別分開申請：大會安排約於 2026 年 12 月至 2027 年 1 月接受申請，非日本田聯註冊跑手須於 2026 年 12 月 31 日或之前按官方精英頁指示以電郵向大會申請。",
+   "feeNote": "全馬：日本國內 ¥16,000／海外個人 US$145／海外團體每人 US$150。720〈Naniwa〉歡樂跑（7.2 公里）：日本國內 ¥5,000／海外 US$50；720 輪椅組（720 米）：日本國內 ¥1,000（不設海外組別）。各組別另加行政費（海外 11%）；每名跑手另須慈善捐款至少 2 份（海外每份 US$5、國內每份 ¥500）",
    "entryDeadline": "2026-08-28",
    "entryOpenDate": "2026-07-28",
    "ballotOpenDate": "2026-07-28",
@@ -11023,11 +11023,11 @@
    },
    "tbcKind": null,
    "entryType": "mixed",
-   "qualifyNote": "一般組別資格：比賽日年滿 19 歲（2008 年 4 月 1 日或之前出生），並須有能力於賽事限時內完成。「市民運動員」組別僅限日本國內居住跑手，須達主辦單位按年齡組別訂定之成績標準，例如18至39歲男子3小時內、女子3小時45分內，成績須為2024年8月1日或之後於認證賽道跑出，並經資格審查。",
-   "qualifyNoteEn": "General category: entrants must be 19 or older on race day (born on or before 1 April 2008) and able to finish within the race time limit. The “Citizen Athlete” category is limited to runners residing in Japan and requires a qualifying time set by the organiser for each age group — for example, men aged 18–39 in under 3:00 and women in under 3:45 — achieved on a certified course on or after 1 August 2024 and subject to qualification review.",
-   "lastVerified": "2026-12-28",
+   "qualifyNote": "一般組別資格：比賽日年滿 19 歲（2008 年 4 月 1 日或之前出生），並須有能力於賽事限時內完成。720〈Naniwa〉歡樂跑組別須於 2011 年 4 月 1 日或之前出生；720 輪椅組須於 2014 年 4 月 1 日或之前出生並持身體障礙者手帳。精英組須達官方成績標準（男子全馬 2:26:30 以內／半馬 1:07:00 以內／30 公里 1:38:30 以內／10,000 米 30:00 以內；女子全馬 3:00:00 以內／半馬 1:20:00 以內／30 公里 2:02:00 以內／10,000 米 35:00 以內；成績須於 2024 年 12 月 1 日或之後在認可賽事做出）並經大會審查。「市民運動員」組別僅限日本國內居住跑手，須達主辦單位按年齡組別訂定之成績標準，例如18至39歲男子3小時內、女子3小時45分內，成績須為2024年8月1日或之後於認證賽道跑出，並經資格審查。",
+   "qualifyNoteEn": "General category: entrants must be 19 or older on race day (born on or before 1 April 2008) and able to finish within the race time limit. The 720〈Naniwa〉 fun run requires runners born on or before 1 April 2011; the 720 wheelchair race requires entrants born on or before 1 April 2014 who hold a Physical Disability Certificate. Elite entry requires the organiser’s standards (men: marathon 2:26:30 or faster / half marathon 1:07:00 / 30 km 1:38:30 / 10,000 m 30:00; women: marathon 3:00:00 / half marathon 1:20:00 / 30 km 2:02:00 / 10,000 m 35:00), run at a recognised competition on or after 1 December 2024, and is subject to organiser review. The “Citizen Athlete” category is limited to runners residing in Japan and requires a qualifying time set by the organiser for each age group — for example, men aged 18–39 in under 3:00 and women in under 3:45 — achieved on a certified course on or after 1 August 2024 and subject to qualification review.",
+   "lastVerified": "2026-12-30",
    "keyRace": true,
-   "feeNoteEn": "Japan domestic ¥16,000 / overseas individual US$145 / overseas group US$150 per person (plus an administration fee — 11% for overseas entries — and at least two charity donations per runner: US$5 per unit overseas, ¥500 per unit domestic)",
+   "feeNoteEn": "Marathon: Japan domestic ¥16,000 / overseas individual US$145 / overseas group US$150 per person. 720〈Naniwa〉 fun run (7.2 km): Japan domestic ¥5,000 / overseas US$50; 720 wheelchair race (720 m): Japan domestic ¥1,000 (no overseas category). An administration fee also applies (11% for overseas entries), and each runner must make at least two charity donations (US$5 per unit overseas, ¥500 per unit domestic)",
    "guideStepsEn": [
     "First, get the channel right: residents of Japan enter via RUNNET; overseas runners must use the officially designated JTB Sports Station (the English site at jtbsports.jp) — do not enter the RUNNET domestic flow.",
     "Create your account and complete your profile on JTB Sports Station first, then choose the General Runner (Individual) category; groups of 2–7 choose the Group category (note: JAAF-registered runners cannot enter as a Group).",
@@ -11046,7 +11046,7 @@
    "docsListEn": [
     "Citizen Athlete category: proof of a result run on or after 1 August 2024 on a certified course, subject to the organiser qualification review"
    ],
-   "entryMethodEn": "General categories enter via the official website, with a ballot if oversubscribed; runners living overseas must enter in English via JTB Sports Station, in the same entry period as general categories (28 Jul - 28 Aug 2026), and also join the ballot.",
+   "entryMethodEn": "General categories enter via the official website, with a ballot if oversubscribed; runners living overseas must enter in English via JTB Sports Station, in the same entry period as general categories (28 Jul - 28 Aug 2026), and also join the ballot. The 720 Naniwa fun run entered over the same 28 July to 28 August window with its own ballot (wheelchairs to 14 September). Elite entry is separate from general entry: the organiser accepts elite applications from around December 2026 to January 2027, and athletes not registered with the JAAF must apply to the organiser by email, following the official elite page, by 31 December 2026.",
    "eventsNoteEn": "Marathon 42.195 km (31,970 runners); plus the 720 (Naniwa) 7.2 km fun run (2,000 runners)",
    "nameJa": "大阪マラソン 2027",
    "organiserJa": "大阪マラソン組織委員会",
@@ -11078,6 +11078,14 @@
      "status": "closed",
      "noteZh": "先到先得 1,000 個名額，2026 年 7 月 28 日 10:00 至 10 月 19 日 17:00（日本時間）；海外跑手須付報名費 US$145、慈善捐款至少 US$475 及兩筆 US$5 慈善捐款，合共 US$630，另按付款金額加收 11% 行政費（US$69.30），實際總額 US$699.30。",
      "noteEn": "First come, first served, 1,000 places, 28 July 10:00 to 19 October 17:00 (Japan time); overseas runners pay the US$145 entry fee, a charity donation of at least US$475 and two US$5 charity donations — US$630 in total — plus an administration fee of 11% of the amount of payment (US$69.30), making US$699.30 in all."
+    },
+    {
+     "type": "qualifying",
+     "nameZh": "精英組",
+     "nameEn": "Elite runners",
+     "status": "open",
+     "noteZh": "與一般組別分開申請：大會安排約於 2026 年 12 月至 2027 年 1 月接受申請；非日本田聯註冊跑手須於 2026 年 12 月 31 日或之前按官方精英頁指示以電郵向大會申請。須達官方成績標準（見資格說明）並經審查。",
+     "noteEn": "Separate from general entry: the organiser accepts elite applications from around December 2026 to January 2027; athletes not registered with the JAAF must apply to the organiser by email, following the official elite page, by 31 December 2026. The organiser’s qualifying standards (see eligibility) and review apply."
     }
    ],
    "preracePack": {
@@ -11190,6 +11198,36 @@
       "fxSrv": true,
       "fxCard": true,
       "labelEn": "Overseas group (per person)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "720〈Naniwa〉歡樂跑：日本國內",
+      "amount": 5000,
+      "currency": "JPY",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "720 Naniwa fun run: entrants in Japan"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "720〈Naniwa〉歡樂跑：海外",
+      "amount": 50,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "720 Naniwa fun run: overseas"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "720 輪椅組（日本國內）",
+      "amount": 1000,
+      "currency": "JPY",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "720 wheelchair race (entrants in Japan)"
      }
     ],
     "surcharges": [
@@ -11438,7 +11476,9 @@
    "payNote": "第三輪繳費期為 2026 年 12 月 23 日 00:00 至 24 日 23:59（韓國時間；香港時間 12 月 24 日 22:59 截止），繳費後不可取消或退款。",
    "payNoteEn": "Round 3 payment runs from 00:00 on 23 December to 23:59 on 24 December 2026 (Korea time; Hong Kong deadline 22:59 on 24 December); no cancellation or refund after payment.",
    "partialNote": "官網第三輪（最後一輪）申請已於 2026 年 12 月 22 日 18:00（韓國時間）截止；已申請者可於 12 月 23 日 00:00 至 24 日 23:59（韓國時間）繳費。Holication 套票名額仍在售。",
-   "partialNoteEn": "Round 3 (final round) applications on the official site closed at 18:00 on 22 December 2026 (Korea time); applicants pay between 00:00 on 23 December and 23:59 on 24 December (Korea time). Holication package places remain on sale."
+   "partialNoteEn": "Round 3 (final round) applications on the official site closed at 18:00 on 22 December 2026 (Korea time); applicants pay between 00:00 on 23 December and 23:59 on 24 December (Korea time). Holication package places remain on sale.",
+   "qualifyNote": "全程馬拉松參賽者須於申請當日年滿 18 歲；10K 及 5K 健康跑不設年齡限制。不設成績達標要求。",
+   "qualifyNoteEn": "Marathon entrants must be 18 or over on the day they apply; the 10K and the 5K health run have no age limit. There is no qualifying-time requirement."
   },
   {
    "sourceKey": "metasprint-duathlon-2027",
@@ -13822,7 +13862,7 @@
    "venue": "靜岡市役所前起步 → JR 清水站東口終點",
    "organiser": "靜岡馬拉松大會",
    "eventsNote": "全程馬拉松 42.195 公里（13,000 人）；18 歲以上",
-   "entryMethod": "Run Japan 平台網上報名：海外跑手先到先得",
+   "entryMethod": "Run Japan 平台網上報名：海外跑手先到先得。名額已於 2026 年 10 月 2 日額滿，11 月 12 日只是原定截止日；官方出走權轉讓服務「ゆずれ～る」亦已於 2026 年 11 月 14 日結束，現時再無官方報名途徑。",
    "feeNote": "全馬：日本國內 ¥16,000／海外 ¥23,000",
    "entryDeadline": "2026-11-12",
    "entryOpenDate": "2026-10-01",
@@ -13837,10 +13877,10 @@
     "日本不少地方賽事使用 Run Japan 平台：先前往 runjapan.jp 免費開設帳戶。",
     "搜尋「Shizuoka Marathon」賽事頁，選擇組別填表報名 — 海外組別先到先得。",
     "網上付款（JPY 23,000）後收到確認，方算完成報名。",
-    "2027 年屆別報名期為 2026 年 10 月 1 日至 11 月 12 日，已經截止；下一屆可留意同一個平台。"
+    "2027 年屆別原定報名期為 2026 年 10 月 1 日至 11 月 12 日，但名額於 10 月 2 日已額滿；官方轉讓服務「ゆずれ～る」亦已於 11 月 14 日結束。下一屆可留意同一個平台。"
    ],
    "sourceUrl": "https://runjapan.jp/entry/runtes/smp/competitiondetail.do?raceId=E339090&div=1",
-   "note": "全馬名額於 2026 年 10 月 2 日（開報翌日）額滿；Run Japan 頁面已標示 2027 年屆別報名結束。",
+   "note": "全馬名額於 2026 年 10 月 2 日（開報翌日）額滿；Run Japan 頁面已標示 2027 年屆別報名結束；官方轉讓服務「ゆずれ～る」已於 2026 年 11 月 14 日結束。",
    "lastYearNote": null,
    "verifiedAt": "2026-12-28",
    "photoCc": null,
@@ -13858,13 +13898,13 @@
     "Many Japanese local races use the Run Japan platform: create a free account at runjapan.jp first.",
     "Search for the \"Shizuoka Marathon\" race page, choose your category and complete the entry form — the overseas category is first come, first served.",
     "Pay online (JPY 23,000); your entry is complete once the confirmation arrives.",
-    "The 2027 entry period ran from 1 October to 12 November 2026 and has closed; watch the same platform for the next edition."
+    "The 2027 entry period was scheduled for 1 October to 12 November 2026, but places filled on 2 October; the official Yuzureru transfer service also ended on 14 November 2026. Watch the same platform for the next edition."
    ],
-   "entryMethodEn": "Online entry via the Run Japan platform: overseas runners first come, first served",
+   "entryMethodEn": "Online entry via the Run Japan platform: overseas runners first come, first served. Places filled on 2 October 2026, so 12 November was only the originally scheduled closing date; the official Yuzureru entry-transfer service also ended on 14 November 2026, and no official entry route remains open.",
    "eventsNoteEn": "Marathon 42.195 km (13,000 runners); aged 18+",
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "published",
     "items": [
@@ -13983,10 +14023,10 @@
      }
     ]
    },
-   "qualifyNote": "全馬限時 6 小時（以鳴槍總時間計算），沿途設 10 個關門點（暫定）；參賽者須於比賽日年滿 18 歲。",
-   "qualifyNoteEn": "The marathon time limit is 6 hours on gross (gun) time, with 10 cut-off points along the course (tentative); entrants must be aged 18 or over on race day.",
+   "qualifyNote": "全馬限時 6 小時（以鳴槍總時間計算），沿途設 10 個關門點（暫定）；參賽者須於 2008 年 4 月 1 日或之前出生（官方要項原文寫法）。",
+   "qualifyNoteEn": "The marathon time limit is 6 hours on gross (gun) time, with 10 cut-off points along the course (tentative); entrants must have been born on or before 1 April 2008 (the wording of the official race guidelines).",
    "venueEn": "Start: in front of Shizuoka City Hall; finish: east exit of JR Shimizu Station",
-   "noteEn": "Marathon places filled on 2 October 2026, the day after entry opened; the Run Japan page marks entry for the 2027 edition as closed."
+   "noteEn": "Marathon places filled on 2 October 2026, the day after entry opened; the Run Japan page marks entry for the 2027 edition as closed, and the official Yuzureru transfer service ended on 14 November 2026."
   },
   {
    "sourceKey": "barcelona-marathon-2027",
@@ -14003,7 +14043,7 @@
    "organiser": "RPM Sports",
    "eventsNote": "全程馬拉松",
    "entryMethod": "先到先得，經 RockTheSport 平台報名；37,000 個名額已於 2026 年 11 月初售罄。官方候補名單現已開放：登記後，大會按名單次序通知獲配名額的人士，獲通知者須於 48 小時內付款確認，逾期名額會自動轉給下一位。另設官方名額轉讓安排（見指南）。",
-   "feeNote": "分級按號碼布段：€70（第 1–1,000 號）／€80（第 1,001–6,000 號）／€90（第 6,001–16,000 號）／€100（第 16,001–37,000 號）；名額轉讓退款為已付價格減 €20",
+   "feeNote": "分級按號碼布段：€70（第 1–1,000 號）／€80（第 1,001–6,000 號）／€90（第 6,001–16,000 號）／€100（第 16,001–37,000 號）；名額轉讓退款為已付價格減 €20；候補名單名額價格官方未有公布（獲配名額時按大會通知的金額付款）",
    "entryDeadline": null,
    "entryOpenDate": "2026-04-30",
    "ballotOpenDate": null,
@@ -14019,14 +14059,14 @@
     "賽前於 Expo Sports 領取號碼布：可親身領取，亦可由第三者代領（出示報名證明及身份證明文件的數碼副本／照片）；比賽日不設領取。"
    ],
    "sourceUrl": "https://zurichmaratobarcelona.es/en/2026/04/30/registrations-open-for-thezurich-marato-de-barcelona-2027/",
-   "note": "全數 37,000 個名額已於 2026 年 11 月初售罄；主辦單位設官方名額轉讓安排，至 2027 年 2 月 16 日止，詳情見官網。",
+   "note": "全數 37,000 個名額已於 2026 年 11 月初售罄；主辦單位設官方名額轉讓安排：更改持有人最後日期為 2027 年 2 月 15 日，2 月 16 日起不再接受，詳情見官網。",
    "lastYearNote": null,
    "verifiedAt": "2026-12-28",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Tiered by bib number: €70 (bibs 1–1,000) / €80 (1,001–6,000) / €90 (6,001–16,000) / €100 (16,001–37,000) Holder-change refunds are the price paid minus €20.",
+   "feeNoteEn": "Tiered by bib number: €70 (bibs 1–1,000) / €80 (1,001–6,000) / €90 (6,001–16,000) / €100 (16,001–37,000) Holder-change refunds are the price paid minus €20. The organiser does not publish a separate waiting-list price; anyone offered a place pays the amount stated in the organiser’s notification.",
    "lastVerified": "2026-12-30",
    "guideStepsEn": [
     "All 37,000 places for the 2027 edition sold out in early November 2026 and general entry has closed. You can join the official waiting list: the organiser notifies people in order as places become available, and an offered place must be paid for within 48 hours.",
@@ -14163,7 +14203,9 @@
    ],
    "coreTier": 1,
    "entryType": "fcfs",
-   "noteEn": "All 37,000 places sold out in early November 2026; the organiser runs an official place-transfer scheme until 16 February 2027 — see the official site for details."
+   "noteEn": "All 37,000 places sold out in early November 2026; the organiser runs an official place-transfer scheme: the last day for a change of holder is 15 February 2027, and no changes are accepted from 16 February — see the official site for details.",
+   "qualifyNote": "參賽者須於比賽日（2027 年 3 月 14 日）年滿 18 歲；未成年人士不可參賽（包括以嬰兒車等輔助載具同行）。",
+   "qualifyNoteEn": "Entrants must be 18 or over on race day (14 March 2027); minors may not take part, including in strollers or other assisted devices."
   },
   {
    "sourceKey": "rome-marathon-2027",
@@ -14178,7 +14220,7 @@
    "venue": "起點：Via dei Fori Imperiali；終點：Circo Massimo",
    "organiser": "Infront Italy",
    "eventsNote": "全程馬拉松、馬拉松接力；前一日 5K 歡樂跑",
-   "entryMethod": "一般報名已額滿（主辦公布共 50,000 人報名）；候補名單已開放，經官方／ENDU 登記，名額釋出時按登記次序通知付款；非意大利居民參加競賽組要 RUNCARD＋醫療證明，或報非競賽組",
+   "entryMethod": "一般報名已額滿（主辦公布共 50,000 人報名）；候補名單已開放至 2027 年 2 月 14 日，經官方／ENDU 登記，名額釋出時按登記次序以電郵發出代碼，憑代碼可按 €149 候補價報名，代碼有效 48 小時；非意大利居民參加競賽組要 RUNCARD＋醫療證明，或報非競賽組",
    "feeNote": "分級 €99／€109／€119／€129（現行 €129，一般報名已額滿）；候補名額 €149；另加手續費，金額官方未有列明",
    "entryDeadline": "2027-03-07",
    "entryOpenDate": null,
@@ -14191,7 +14233,7 @@
    "certNote": null,
    "guideSteps": [
     "一般報名已額滿：現時可經官方網站／ENDU 登記候補名單，名額釋出時按登記次序獲通知付款。",
-    "候補登記免費；獲配名額後按大會電郵通知於限期內付款，付款後請保存確認電郵。",
+    "候補登記免費，名單開放至 2027 年 2 月 14 日；獲配名額後，大會以電郵發出代碼，憑代碼可按 €149 候補價報名，代碼有效 48 小時，逾期失效；付款後請保存確認電郵。",
     "海外跑手報名競賽組別，須持世界田聯屬會會籍（或簽署大會自我聲明表格），或申辦 RUNCARD 並提交合資格的田徑醫療證明；只求完賽、不計名次者可報非競賽組別（只限海外居住的外國公民，報名時接受免責聲明即可）。付款後請保存確認電郵。",
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
    ],
@@ -14206,7 +14248,7 @@
    "feeNoteEn": "Tiered €99 / €109 / €119 / €129 (current tier €129; general entry sold out); waiting-list place €149; plus a handling fee whose amount the organiser does not publish",
    "guideStepsEn": [
     "General entry has sold out: you can now join the waiting list via the official site / ENDU; when a place frees up, runners are invited to pay in registration order.",
-    "Joining the waiting list is free; if you are offered a place, pay within the window stated in the organiser's email and keep the confirmation email.",
+    "Joining the waiting list is free and the list stays open until 14 February 2027; if you are offered a place, the organiser emails a code giving access to the €149 waiting-list entry fee, valid for 48 hours. Pay within that window and keep the confirmation email.",
     "Overseas runners entering the competitive category need membership of a World Athletics federation (or the organiser's signed self-declaration form), or a RUNCARD with a valid competitive athletics medical certificate. If you only want to finish, the non-competitive category (foreign citizens living abroad only) needs just the disclaimer at entry — no rankings. Keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
@@ -14215,7 +14257,7 @@
    "deadlineTzEn": "Italy time",
    "entryType": "fcfs",
    "qualifyNote": "須於 2027 年年滿 20 歲；參加競賽組別須持 FIDAL 會籍、世界田聯屬會會籍（或簽署自我聲明），或持 RUNCARD／RUNCARD-EPS 連合資格的田徑醫療證書；海外居住的跑手可參加非競賽組別（只計時間，不設排名及獎項）。",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -14397,13 +14439,14 @@
    "coreTier": 1,
    "deadlineTimeHkt": "06:59（翌日）",
    "venueEn": "Start: Via dei Fori Imperiali; finish: Circo Massimo",
-   "entryMethodEn": "General entry has sold out (the organiser announced 50,000 entries); the waiting list is open — register via the official site / ENDU and you will be invited to pay in registration order when a place frees up; non-Italian residents entering the competitive race need a RUNCARD + medical certificate, or the non-competitive category",
+   "entryMethodEn": "General entry has sold out (the organiser announced 50,000 entries); the waiting list is open until 14 February 2027 — register via the official site / ENDU and, when a place frees up, the next runner in registration order receives an email code giving access to the €149 waiting-list entry fee, valid for 48 hours; non-Italian residents entering the competitive race need a RUNCARD + medical certificate, or the non-competitive category",
    "entryRoutes": [
     {
      "type": "waitlist",
      "status": "open",
-     "noteZh": "登記免費；大會每週以電郵更新候補位置，名額釋出時按登記次序通知付款。",
-     "noteEn": "Joining is free; the organiser emails a weekly update of your position, and places are offered in order as they free up."
+     "noteZh": "登記免費；候補名單開放至 2027 年 2 月 14 日；大會每週以電郵更新候補位置，名額釋出時按登記次序以電郵發出代碼，憑代碼可按 €149 候補價報名，代碼有效 48 小時。",
+     "noteEn": "Joining is free and the list stays open until 14 February 2027; the organiser emails a weekly update of your position, and when a place frees up the next runner receives an email code giving access to the €149 waiting-list entry fee, valid for 48 hours.",
+     "closeDate": "2027-02-14"
     }
    ],
    "noteEn": "General entry for the marathon has sold out; the marathon relay and the previous day's 5K fun run are separate events — see the official site for their entry arrangements.",
