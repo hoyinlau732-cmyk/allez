@@ -14272,7 +14272,7 @@
    "organiser": "Infront Italy",
    "eventsNote": "全程馬拉松、馬拉松接力；前一日 5K 歡樂跑",
    "entryMethod": "一般報名已額滿（主辦公布共 50,000 人報名）；候補名單已開放至 2027 年 2 月 14 日，經官方／ENDU 登記，名額釋出時按登記次序以電郵發出代碼，憑代碼可按 €149 候補價報名，代碼有效 48 小時；非意大利居民參加競賽組要 RUNCARD＋醫療證明，或報非競賽組",
-   "feeNote": "分級 €99／€109／€119／€129（現行 €129，一般報名已額滿）；候補名額 €149；另加手續費，金額官方未有列明",
+   "feeNote": "分級 €99／€109／€119／€129（一般報名已額滿）；現時仍可報的候補名額 €149；另加手續費，金額官方未有列明",
    "entryDeadline": "2027-03-07",
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -14291,12 +14291,12 @@
    "sourceUrl": "https://www.runromethemarathon.com/en/home-2025-en-2/faq-maratona/",
    "note": "全馬一般報名已額滿；同週末的馬拉松接力及前一日 5K 歡樂跑為獨立賽事，報名安排以官方公布為準。",
    "lastYearNote": null,
-   "verifiedAt": "2026-12-28",
+   "verifiedAt": "2026-12-30",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Tiered €99 / €109 / €119 / €129 (current tier €129; general entry sold out); waiting-list place €149; plus a handling fee whose amount the organiser does not publish",
+   "feeNoteEn": "Tiered €99 / €109 / €119 / €129 (general entry sold out); the still-bookable waiting-list place is €149; plus a handling fee whose amount the organiser does not publish",
    "guideStepsEn": [
     "General entry has sold out: you can now join the waiting list via the official site / ENDU; when a place frees up, runners are invited to pay in registration order.",
     "Joining the waiting list is free and the list stays open until 14 February 2027; if you are offered a place, the organiser emails a code giving access to the €149 waiting-list entry fee, valid for 48 hours. Pay within that window and keep the confirmation email.",
@@ -14441,7 +14441,7 @@
     ],
     "surcharges": [],
     "headline": {
-     "amount": 129,
+     "amount": 149,
      "currency": "EUR",
      "kind": "entry"
     }
@@ -15837,15 +15837,15 @@
    "venue": "布魯克林 → 布魯克林大橋 → 時代廣場 → 中央公園",
    "organiser": "New York Road Runners (NYRR)",
    "eventsNote": "半程馬拉松",
-   "entryMethod": "抽籤制：申請期 2026 年 10 月 21 日至 11 月 11 日，11 月 18 日已抽籤；另有保證名額、慈善及國際旅行社名額；另設虛擬賽（2027 年 3 月 13 至 21 日），完成「保證名額級別」可獲 2028 年保證名額",
-   "feeNote": "NYRR 會員 US$142.76；非會員 US$169.20；虛擬賽「保證名額級別」：NYRR 會員 US$85／非會員 US$105",
+   "entryMethod": "抽籤制：申請期 2026 年 10 月 21 日至 11 月 11 日，11 月 18 日已抽籤；另有保證名額途徑（已截止）、官方慈善夥伴名額（Team for Kids 已滿額，其他夥伴仍開放）及國際旅行社保證名額（仍開放）；另設虛擬賽（2027 年 3 月 13 至 21 日，現正接受報名），完成「保證名額級別」可獲 2028 年保證名額",
+   "feeNote": "NYRR 會員 US$142.76；非會員 US$169.20；虛擬賽保證名額級別：NYRR 會員 US$85／非會員 US$105；虛擬賽獎牌級別：會員 US$55／非會員 US$65；虛擬賽 Love of Running 級別：會員 US$20／非會員 US$30",
    "entryDeadline": "2026-11-11",
    "entryOpenDate": "2026-10-21",
    "ballotOpenDate": "2026-10-21",
    "ballotCloseDate": "2026-11-11",
    "ballotResultDate": "2026-11-18",
    "entryMethodType": null,
-   "entryStatus": "closed",
+   "entryStatus": "partial",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -15857,12 +15857,12 @@
    "sourceUrl": "https://www.nyrr.org/races-and-events/2027/2027-united-airlines-nyc-half",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-22",
+   "verifiedAt": "2026-12-30",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "NYRR members US$142.76; non-members US$169.20; virtual race Guaranteed Entry Tier: NYRR members US$85 / non-members US$105",
+   "feeNoteEn": "NYRR members US$142.76; non-members US$169.20; Virtual Guaranteed Entry Tier: US$85 members / US$105 non-members; Virtual Medal Tier: US$55 / US$65; Virtual Love of Running Tier: US$20 / US$30",
    "guideStepsEn": [
     "Entries are by ballot: create an account on the official site or designated platform and apply within the announced application period (most charge only if you are drawn).",
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
@@ -15871,7 +15871,7 @@
    ],
    "entryType": "ballot",
    "qualifyNote": "參賽者須年滿 16 歲。除抽籤外，設保證名額途徑：2026 年「4 Out of 6」計劃、9+1 計劃、上屆延期名額，以及非 NYRR 賽事成績達標申請（申請期 2026 年 10 月 21–28 日）、慈善及國際旅行社名額。",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -15945,14 +15945,15 @@
     },
     {
      "type": "charity",
-     "noteZh": "官方慈善名額主要經 Team for Kids 提供，2027 年屆別已經滿額；其他官方慈善夥伴名額以 NYRR 公布為準。",
-     "noteEn": "The main official charity route, Team for Kids, is at capacity for 2027; any other official charity partner places are as announced by NYRR.",
-     "status": "closed"
+     "noteZh": "官方慈善名額經各官方慈善夥伴提供：Team for Kids 及 Team for Climate 已經滿額；其他官方慈善夥伴仍接受申請，籌款要求及截止日由各夥伴自訂（例如 Robin Hood 意向表須於 2026 年 12 月 31 日或之前提交）。",
+     "noteEn": "Official charity places are offered through NYRR’s official charity partners: Team for Kids and Team for Climate are at capacity, while other official charity partners are still accepting applications, each with its own fundraising requirement and deadline (for example, Robin Hood’s interest form was due by 31 December 2026).",
+     "status": "open"
     },
     {
      "type": "tour",
      "noteZh": "經主辦單位官方國際旅行社（ITO）購買半馬旅遊套票可獲保證名額，須經跑手所屬國家／地區的官方 ITO 辦理。",
-     "noteEn": "Guaranteed entry is available by buying a half marathon travel package through an official NYRR International Tour Operator (ITO) in your home country."
+     "noteEn": "Guaranteed entry is available by buying a half marathon travel package through an official NYRR International Tour Operator (ITO) in your home country.",
+     "status": "open"
     },
     {
      "type": "other",
@@ -15986,6 +15987,54 @@
       "fxSrv": true,
       "fxCard": true,
       "labelEn": "Non-members"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "虛擬賽保證名額級別（NYRR 會員）",
+      "labelEn": "Virtual race – Guaranteed Entry Tier (NYRR member)",
+      "amount": 85,
+      "currency": "USD",
+      "unit": null
+     },
+     {
+      "kind": "entry",
+      "labelZh": "虛擬賽保證名額級別（非會員）",
+      "labelEn": "Virtual race – Guaranteed Entry Tier (non-member)",
+      "amount": 105,
+      "currency": "USD",
+      "unit": null
+     },
+     {
+      "kind": "entry",
+      "labelZh": "虛擬賽獎牌級別（NYRR 會員）",
+      "labelEn": "Virtual race – Medal Tier (NYRR member)",
+      "amount": 55,
+      "currency": "USD",
+      "unit": null
+     },
+     {
+      "kind": "entry",
+      "labelZh": "虛擬賽獎牌級別（非會員）",
+      "labelEn": "Virtual race – Medal Tier (non-member)",
+      "amount": 65,
+      "currency": "USD",
+      "unit": null
+     },
+     {
+      "kind": "entry",
+      "labelZh": "虛擬賽 Love of Running 級別（NYRR 會員）",
+      "labelEn": "Virtual race – Love of Running Tier (NYRR member)",
+      "amount": 20,
+      "currency": "USD",
+      "unit": null
+     },
+     {
+      "kind": "entry",
+      "labelZh": "虛擬賽 Love of Running 級別（非會員）",
+      "labelEn": "Virtual race – Love of Running Tier (non-member)",
+      "amount": 30,
+      "currency": "USD",
+      "unit": null
      }
     ],
     "surcharges": [],
@@ -16061,7 +16110,7 @@
     "Bib collection is in person at the expo; present photo ID and your QR code (printed or electronic)"
    ],
    "coreTier": 1,
-   "entryMethodEn": "By ballot: the application period ran from 21 October to 11 November 2026, and the ballot was drawn on 18 November; guaranteed-entry, charity and international tour operator places are also available; plus a virtual race (13–21 March 2027) whose Guaranteed Entry Tier finishers earn guaranteed entry to the 2028 race.",
+   "entryMethodEn": "Entry is by drawing: applications ran 21 October to 11 November 2026 and the drawing was held on 18 November. Other routes: guaranteed-entry routes (now closed), official charity partner places (Team for Kids is at capacity; other partners remain open) and International Tour Operator guaranteed places (still open). A virtual race (13–21 March 2027) is also open for registration; finishing its Guaranteed Entry Tier earns guaranteed entry to the 2028 race.",
    "qualifyNoteEn": "Entrants must be aged 16 or over. In addition to the ballot, guaranteed-entry routes include the 2026 \"4 Out of 6\" programme, the 9+1 programme, deferrals from the previous edition, and time-qualifier applications from non-NYRR races (application period 21–28 October 2026), as well as charity and international tour operator places.",
    "venueEn": "Brooklyn → Brooklyn Bridge → Times Square → Central Park",
    "startTime": "07:00",
@@ -17966,7 +18015,7 @@
    "organiser": "SCC Events",
    "eventsNote": "半程馬拉松、輪滑、輪椅、手搖車（SuperHalfs 系列）",
    "entryMethod": "跑步組採抽籤制：2026 年 4 月 2 日至 5 月 28 日申請，抽籤結果於 2026 年 6 月 16 日以電郵公布；中籤者同日由服務供應商 Adyen 扣取報名費，未中籤不會扣款。輪椅／手搖車及滾軸溜冰組別不經抽籤，採先到先得直接報名至 2027 年 3 月 11 日（額滿即止）。另有慈善及旅行社保證名額。計時已包在報名費內（號碼布背面的即棄晶片），不另收晶片租用費。官方未有公布抽籤申請的確實時間。",
-   "feeNote": "跑步 €89（抽籤已截止）；輪椅／手搖車 €73（報名至 2027 年 3 月 11 日）",
+   "feeNote": "跑步 €89（抽籤已截止）；輪椅／手搖車 €73、滾軸溜冰 €66／€73（報名至 2027 年 3 月 11 日）；慈善名額收費由各慈善夥伴自訂，官方未有公布統一金額",
    "entryDeadline": "2027-03-11",
    "entryOpenDate": "2026-04-02",
    "ballotOpenDate": "2026-04-02",
@@ -17987,12 +18036,12 @@
    "sourceUrl": "https://www.generali-berliner-halbmarathon.de/en/registration/run",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-17",
+   "verifiedAt": "2026-12-30",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Running €89 (ballot closed); wheelchair / handcycle €73 (entries until 11 March 2027)",
+   "feeNoteEn": "Running €89 (ballot closed); wheelchair / handcycle €73 and inline skating €66 / €73 (entry until 11 March 2027); charity place fees are set by each charity partner and no single amount is published by the organiser",
    "guideStepsEn": [
     "Running entries are by ballot: applications ran from 2 April to 28 May 2026, with results emailed on 16 June 2026; drawn runners were charged the €89 entry fee by the payment provider Adyen on the day, and unsuccessful applicants were not charged.",
     "Wheelchair / handcycle and inline skating entries are direct, without a ballot, until 11 March 2027 (or until the participant limit is reached).",
@@ -18063,18 +18112,20 @@
      "status": "open",
      "openDate": "2026-04-02",
      "closeDate": "2027-03-11",
-     "noteZh": "不經抽籤，直接報名至 2027 年 3 月 11 日（額滿即止）。",
-     "noteEn": "Direct entry without a ballot, until 11 March 2027 (or until the participant limit is reached)."
+     "noteZh": "只限輪椅／手搖車及滾軸溜冰組別，不經抽籤，直接報名至 2027 年 3 月 11 日（額滿即止）；一般跑步組不設先到先得報名，抽籤已經截止。",
+     "noteEn": "Wheelchair / handcycle and inline skating categories only: direct entry without a ballot, until 11 March 2027 (or until the participant limit is reached). There is no first-come-first-served entry for the general running category; its ballot has closed."
     },
     {
      "type": "charity",
-     "noteZh": "另有慈善保證名額。",
-     "noteEn": "Guaranteed charity places are also offered."
+     "noteZh": "慈善保證名額仍可經官方慈善夥伴申請（個別夥伴或已滿額）；收費及籌款要求由各慈善夥伴自訂，主辦單位未有公布統一金額或截止日期。",
+     "noteEn": "Guaranteed charity places can still be applied for through the official charity partners (individual partners may already be full); fees and fundraising requirements are set by each charity partner, and the organiser publishes no single amount or closing date.",
+     "status": "open"
     },
     {
      "type": "tour",
-     "noteZh": "另有旅行社保證名額。",
-     "noteEn": "Guaranteed tour operator places are also offered."
+     "noteZh": "經主辦單位官方旅行社購買套票可獲保證名額；是否售罄按各旅行社而定，主辦單位未有公布統一截止日期。",
+     "noteEn": "Guaranteed entry is available by buying a package through an official tour operator; availability varies by operator and the organiser publishes no single closing date.",
+     "status": "open"
     }
    ],
    "fee": {
@@ -18105,6 +18156,22 @@
       "labelZh": "衣物袋（可選）",
       "labelEn": "Clothing bag (optional)",
       "amount": 5,
+      "currency": "EUR",
+      "unit": null
+     },
+     {
+      "kind": "entry",
+      "labelZh": "滾軸溜冰 Level I",
+      "labelEn": "Inline skating Level I",
+      "amount": 66,
+      "currency": "EUR",
+      "unit": null
+     },
+     {
+      "kind": "entry",
+      "labelZh": "滾軸溜冰 Level II",
+      "labelEn": "Inline skating Level II",
+      "amount": 73,
       "currency": "EUR",
       "unit": null
      }
