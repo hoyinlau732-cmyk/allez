@@ -43,7 +43,7 @@
    "certUrl": "https://www.honolulumarathon.org/results/",
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-30",
    "keyRace": true,
    "feeNoteEn": "Online entry: Hawaii / US / Canada residents US$255; international runners US$320 (late entry on site at the expo: marathon US$460)",
    "guideStepsEn": [
@@ -117,7 +117,7 @@
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
-   "entryMethodType": null,
+   "entryMethodType": "first_come",
    "entryStatus": "closed",
    "prizeNote": null,
    "certNote": null,
@@ -144,7 +144,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "精英挑戰組設完賽時限（cut-off，並非報名成績門檻）：全馬男子公開／馬來西亞組 3:45、男子元老組 4:00、女子公開／馬來西亞組 4:15、女子元老組 4:30；半馬相應為 1:40／1:50／2:00／2:10。一般組別完賽時限為全馬 7 小時、半馬 3 小時 30 分、10K 1 小時 30 分，一般組別不設成績門檻。",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2026",
     "checkedAt": "2026-12-18",
@@ -333,7 +333,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-30",
    "keyRace": true,
    "feeNoteEn": "International runners: Marathon JPY 18,000; 10K JPY 9,000; two-person relay JPY 33,000; mini JPY 3,500",
    "guideStepsEn": [
@@ -470,7 +470,7 @@
    "certUrl": "https://runnet.jp/record/race.do?raceId=392477",
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-30",
    "keyRace": true,
    "feeNoteEn": "Overseas general entry: marathon ¥25,000; Around Kawaguchiko 17K ¥18,000; Charity Fun Run 10.5K ¥10,000 (all shown TAX+, commission fee charged separately; overseas general entry is sold out in all categories)",
    "guideStepsEn": [
@@ -1002,7 +1002,7 @@
    "tbcKind": "unannounced",
    "entryType": null,
    "qualifyNote": null,
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-30",
    "feeNoteEn": null,
    "guideStepsEn": null,
    "entryMethodEn": null,
@@ -5426,7 +5426,7 @@
     "Collect your bib at the official expo before race day; bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -9113,7 +9113,7 @@
     "Arrive on race day at your start time"
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-30",
    "startTime": "09:30（5K）・10:45（10K）",
    "startTimeEn": "09:30 (5K) · 10:45 (10K)",
    "deadlineTime": "23:59",
@@ -15297,7 +15297,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "須於比賽日年滿 18 歲；賽事設 IRONMAN 70.3 世界錦標賽資格名額。",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "noteEn": "New first edition: Doha, 20 March 2027; the main race has sold out. The race weekend runs 18–20 March, with the main race on 20 March at Old Doha Port and IRONKIDS on 19 March."
   },
   {
@@ -15341,7 +15341,7 @@
    "tbcKind": null,
    "entryType": "mixed",
    "qualifyNote": "參賽年齡：全馬 18 歲或以上（2009 年或以前出生）；10K 挑戰跑 15 歲或以上（2012 年或以前出生）。保障名額只限曾參加2024、2025或2026年萬金石馬拉松並達標的跑手：2024／2025 年成績男子 4 小時內、女子 4 小時 30 分內；2026 年成績男子 4 小時 05 分內、女子 4 小時 35 分內，可免抽籤直接錄取。",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "keyRace": true,
    "feeNoteEn": "Marathon NT$1,500, 10K Challenge NT$800 (plus a NT$100 chip deposit for each)",
    "guideStepsEn": [
@@ -17067,7 +17067,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "年齡限制（以比賽日計）：超級馬拉松參賽者須年滿 20 歲，半程馬拉松參賽者須年滿 16 歲。超馬組別須於 2026 年 5 月 1 日至 2027 年 3 月 7 日期間，於官方認可計時賽道完成全馬 5 小時內（較長距離按官方對照表）；半馬不設資格成績，但須於 2027 年 2 月 28 日前提交官方賽事成績作起步分組。",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -17509,7 +17509,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "ballot",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "keyRace": true,
    "guideStepsEn": [
     "Register free for the ballot on the official platform between 8 and 30 September 2026 (individually or in a team of two to six).",
@@ -17858,7 +17858,7 @@
    "entryType": "fcfs",
    "qualifyNote": "競賽組別須持 FIDAL 牌照、世界田聯屬會牌照，或持 RUNCARD 連意大利格式的競賽醫療證書；另設非競賽「旅遊運動」組別。參賽者須於 2027 年年滿 20 歲。",
    "qualifyNoteEn": "Competitive categories require a FIDAL licence, a World Athletics member-federation licence, or a RUNCARD together with an Italian-format competitive medical certificate; a non-competitive “tourist-sport” category is also available. Entrants must turn 20 in 2027.",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -18968,7 +18968,7 @@
    "photosUrl": null,
    "certUrl": null,
    "feeNoteEn": "30K NT$3,100 / 13K NT$2,300 / 6K NT$1,400 / 3K NT$650 (early-bird 10% off until 31 December 2026)",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "guideStepsEn": [
     "Non-members go to the E-Better entry platform (bao-ming.com) and search for \"SKY HUNTER\".",
     "Choose your category — 30K Challenge / 13K Race / 6K Leisure / 3K Family — by your ability, and complete your details.",
@@ -19099,7 +19099,7 @@
    "qualifyNoteEn": "All categories: entrants must be 18 or older on 10 April 2027. The top three men and women in the 100K earn direct entry to the UTMB Finals CCC (at their own expense), and the top three in the 50K to the OCC. General entry opened on 20 August 2026 (UTMB Index holders had priority entry from 18 August).",
    "startTime": "05:00（100K，4 月 10 日）・08:00（50K，4 月 10 日）・08:00（25K，4 月 11 日）",
    "startTimeEn": "05:00 (100K, 10 Apr) · 08:00 (50K, 10 Apr) · 08:00 (25K, 11 Apr)",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "stages": [
     {
      "kind": "entry-open",
@@ -19543,7 +19543,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "keyRace": true,
    "feeNoteEn": "€155 (Rotterdam residents under 24: €116)",
    "guideStepsEn": [
@@ -20151,7 +20151,7 @@
    "entryMethodEn": "First come, first served via the official events platform; the marathon, half marathon and relay sold out in September 2026, with a free waiting list open until 7 March 2027; the 10K and 5K are still open for entries",
    "startTime": "09:00",
    "startTimeEn": "09:00",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "eventsNoteEn": "Marathon (sold out; free waiting list open until 7 March 2027), Half Marathon (sold out; waiting list open), Relay (sold out; waiting list open), 10K (entries open), 5K (entries open)",
    "partialNote": "10K・5K 開放；全馬・半馬・接力候補",
    "partialNoteEn": "10K & 5K open; marathon, half marathon & relay waiting list only",
@@ -20375,7 +20375,7 @@
    ],
    "startTime": "08:00",
    "startTimeEn": "08:00",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-30",
    "nameJa": "STREETATHON インクルージョンラン",
    "organiserJa": "STREETATHON",
    "venueJa": "中環・龍和道（スタート・フィニッシュ）",
@@ -20568,7 +20568,7 @@
    ],
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -22636,7 +22636,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "不設成績門檻；全馬及半馬參賽者均須於比賽日年滿 18 歲，並須持有西班牙田總（RFEA）牌照或於報名時購買 €4 一日牌照。起步時間官方尚未公布。",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -23198,7 +23198,7 @@
    "entryMethodEn": "First come, first served via the official RunningConnect entry platform (a linked MyUTMB account is required); UTMB Index holders had a priority window from 21 October 2026, 10:00 Thailand time, and general entries opened 23 October 2026, 10:00 Thailand time (11:00 Hong Kong time); overseas runners may enter",
    "startTime": "16:00（100M，4 月 30 日）・04:00（100K，5 月 1 日）・06:00（50K，5 月 1 日）・05:00（MIST 20K，5 月 2 日）・07:00（FLOWER 20K，5 月 2 日）・18:30（SAT NIGHT RUN，5 月 1 日），泰國時間",
    "startTimeEn": "16:00 (100M, 30 Apr) · 04:00 (100K, 1 May) · 06:00 (50K, 1 May) · 05:00 (MIST 20K, 2 May) · 07:00 (FLOWER 20K, 2 May) · 18:30 (SAT NIGHT RUN, 1 May), Thailand time",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "published",
     "items": [
@@ -23442,8 +23442,8 @@
    "dateLabel": null,
    "venue": "Seia, Serra da Estrela",
    "organiser": "UTMB World Series",
-   "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
-   "entryMethod": "先到先得，經官方網站（MyUTMB 帳戶）網上報名；UTMB Index 持有人 2026 年 8 月 4 日 09:00（葡萄牙西部時間）起優先報名，一般報名 8 月 6 日 09:00（葡萄牙西部時間；香港時間 16:00）起；100K 組別已額滿，其餘組別仍接受報名；海外跑手可報",
+   "eventsNote": "100M 158 公里／6,700 米爬升（4 月 30 日，Guarda 起步）、100K 103 公里／4,400 米爬升（5 月 1 日，Guarda 起步）、50K 52 公里／3,000 米爬升（4 月 30 日，Loriga 起步）、20K 22 公里／1,000 米爬升（5 月 2 日，São Romão 起步），各組終點均為 Seia",
+   "entryMethod": "先到先得，經官方網站（MyUTMB 帳戶）網上報名；UTMB Index 持有人 2026 年 8 月 4 日 09:00（葡萄牙西部時間）起優先報名，一般報名 8 月 6 日 09:00（葡萄牙西部時間；香港時間 16:00）起；50K 組別已額滿；100M、100K、20K 組別仍接受報名；海外跑手可報",
    "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
    "entryDeadline": null,
    "entryOpenDate": "2026-08-06",
@@ -23478,14 +23478,15 @@
    "entryType": "fcfs",
    "openTime": "09:00",
    "openTimeHkt": "16:00",
-   "entryMethodEn": "First come, first served via the official website (MyUTMB account); UTMB Index holders could enter from 4 August 2026, 09:00 WEST, and general entries opened 6 August 2026, 09:00 WEST (16:00 Hong Kong time); the 100K is full and the other distances remain open; overseas runners may enter",
-   "lastVerified": "2026-12-28",
+   "entryMethodEn": "First come, first served via the official website (MyUTMB account); UTMB Index holders could enter from 4 August 2026, 09:00 WEST, and general entries opened 6 August 2026, 09:00 WEST (16:00 Hong Kong time); the 50K is full; the 100M, 100K and 20K remain open; overseas runners may enter",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "unannounced",
     "items": [],
     "surcharges": [],
     "referenceItems": []
-   }
+   },
+   "eventsNoteEn": "100M 158 km / 6,700 m ascent (30 Apr, start in Guarda), 100K 103 km / 4,400 m (1 May, start in Guarda), 50K 52 km / 3,000 m (30 Apr, start in Loriga), 20K 22 km / 1,000 m (2 May, start in São Romão); all categories finish in Seia"
   },
   {
    "sourceKey": "prague-marathon-2027",
@@ -26409,7 +26410,7 @@
    "venue": "George, Western Cape, South Africa（起終點：Outeniqua Stadium 一帶）",
    "organiser": "UTMB World Series",
    "eventsNote": "MUT Miler 168K、MUT 100 100K、MUT 60 58K、MUT Marathon 43K、MUT Challenge 25K、MUT Lite 11.9K",
-   "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名；UTMB Index 持有人有 48 小時優先時段；MUT Marathon 已額滿，其餘距離仍接受報名；海外跑手可報",
+   "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名；UTMB Index 持有人有 48 小時優先時段；MUT Challenge 已額滿，其餘距離仍接受報名；海外跑手可報",
    "feeNote": "官方報名頁分級收費（南非蘭特）：現行級別（至 2027 年 2 月 25 日）MUT Lite R468.03、MUT Challenge R1,282.25、MUT Marathon R2,676.06、MUT 60 R4,459.67、MUT 100 R6,076.59、MUT Miler R7,303.70；2027 年 2 月 26 日起為最後級別（Lite R534.70、Marathon R2,842.75、60 R4,627.65、100 R6,244.56、Miler R7,470.39）",
    "entryDeadline": "2027-05-15",
    "entryOpenDate": "2026-07-23",
@@ -26442,7 +26443,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "published",
     "items": [
@@ -26504,15 +26505,16 @@
      "kind": "entry"
     }
    },
-   "partialNote": "MUT Marathon 已額滿，其餘距離仍接受報名",
-   "partialNoteEn": "The MUT Marathon is full; all other distances remain open",
+   "partialNote": "MUT Challenge 已額滿，其餘距離仍接受報名",
+   "partialNoteEn": "The MUT Challenge is full; all other distances remain open",
    "deadlineTime": "23:59",
    "deadlineTz": "南非時間",
    "deadlineTzEn": "South Africa time",
    "deadlineTimeHkt": "05:59",
    "eventsNoteEn": "MUT Miler 168K, MUT 100 100K, MUT 60 58K, MUT Marathon 43K, MUT Challenge 25K, MUT Lite 11.9K",
    "startTime": "12:00（MUT Miler，5 月 28 日）・05:00（MUT 100，5 月 29 日）・06:30（MUT 60，5 月 29 日）・08:00（MUT Marathon，5 月 29 日）・08:00（MUT Challenge，5 月 30 日）・09:00（MUT Lite，5 月 30 日），南非時間",
-   "startTimeEn": "12:00 (MUT Miler, 28 May) · 05:00 (MUT 100, 29 May) · 06:30 (MUT 60, 29 May) · 08:00 (MUT Marathon, 29 May) · 08:00 (MUT Challenge, 30 May) · 09:00 (MUT Lite, 30 May), South Africa time"
+   "startTimeEn": "12:00 (MUT Miler, 28 May) · 05:00 (MUT 100, 29 May) · 06:30 (MUT 60, 29 May) · 08:00 (MUT Marathon, 29 May) · 08:00 (MUT Challenge, 30 May) · 09:00 (MUT Lite, 30 May), South Africa time",
+   "entryMethodEn": null
   },
   {
    "sourceKey": "stockholm-marathon-2027",
@@ -26592,7 +26594,7 @@
      }
     ]
    },
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "published",
     "items": [
@@ -26815,10 +26817,10 @@
    "venueEn": "Angsana Green, East Coast Park",
    "organiser": "Triathlon Singapore",
    "eventsNote": "標準（1.5/40/10）、Sprint（750米/18K/5K）、Super Sprint（250米/12K/2K）、兒童組、接力；全國錦標賽",
-   "entryMethod": "先到先得，經 triathlon.sg 報名；早鳥 2026 年 12 月 27 日至 2027 年 1 月 10 日、常規至 3 月 31 日、後期至 4 月 18 日；外國人可報年齡組",
-   "feeNote": "標準距離 SGD 178.50（早鳥）／210／240（後期）；Sprint SGD 119／140／160；Super Sprint SGD 68／80／90；標準接力每隊 SGD 238／280／320；Sprint 接力每隊 SGD 170／200／230；兒童組 SGD 59.50／70／80；Fun Kids Tri-Out SGD 42.50／50／50",
-   "entryDeadline": "2027-04-18",
-   "entryOpenDate": "2026-12-27",
+   "entryMethod": "先到先得，經 triathlon.sg 報名；早鳥 2027 年 1 月 1 日至 1 月 31 日、常規 2 月 1 日至 4 月 18 日、後期 4 月 19 日至 4 月 30 日；外國人可報年齡組",
+   "feeNote": "標準距離 SGD 195（早鳥）／229／262（後期）；Sprint SGD 130／153／175；Super Sprint SGD 75／88／99；標準接力每隊 SGD 260／306／349；Sprint 接力每隊 SGD 186／218／251；兒童組 SGD 65／77／88；Fun Kids Tri-Out SGD 47／55／55（全部連稅）",
+   "entryDeadline": "2027-04-30",
+   "entryOpenDate": "2027-01-01",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
@@ -26827,7 +26829,7 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "此賽事採先到先得制：經 triathlon.sg 報名，選擇距離組別並填寫個人資料；早鳥期為 2026 年 12 月 27 日至 2027 年 1 月 10 日，常規期至 3 月 31 日，後期至 4 月 18 日 23:59（新加坡時間，與香港時間相同）。",
+    "此賽事採先到先得制：經 triathlon.sg 報名，選擇距離組別並填寫個人資料；早鳥期為 2027 年 1 月 1 日至 1 月 31 日，常規期 2 月 1 日至 4 月 18 日，後期 4 月 19 日至 4 月 30 日 23:59（新加坡時間，與香港時間相同）。",
     "以信用卡於網上付款；熱門賽事名額可能很快售罄，建議於開賣前先開設帳戶並登入。",
     "海外跑手一般可以直接報名，付款後請保存確認電郵。",
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
@@ -26840,9 +26842,9 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Standard distance SGD 178.50 (early bird) / 210 / 240 (late); Sprint SGD 119 / 140 / 160; Super Sprint SGD 68 / 80 / 90; Standard relay SGD 238 / 280 / 320 per team; Sprint relay SGD 170 / 200 / 230 per team; Kids SGD 59.50 / 70 / 80; Fun Kids Tri-Out SGD 42.50 / 50 / 50",
+   "feeNoteEn": "Standard distance SGD 195 (early bird) / 229 / 262 (late); Sprint SGD 130 / 153 / 175; Super Sprint SGD 75 / 88 / 99; Standard relay SGD 260 / 306 / 349 per team; Sprint relay SGD 186 / 218 / 251 per team; Kids SGD 65 / 77 / 88; Fun Kids Tri-Out SGD 47 / 55 / 55 (all fees include GST)",
    "guideStepsEn": [
-    "Entries are first come, first served via triathlon.sg: choose your distance category and fill in your details. Early bird runs from 27 December 2026 to 10 January 2027, the regular period to 31 March, and late entry to 18 April at 23:59 Singapore time (the same as Hong Kong time).",
+    "Entries are first come, first served via triathlon.sg: choose your distance category and fill in your details. Early bird runs from 1 to 31 January 2027, the regular period from 1 February to 18 April, and late entry from 19 to 30 April at 23:59 Singapore time (the same as Hong Kong time).",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
@@ -26906,14 +26908,14 @@
     "sourcesLine": "資料來源：Triathlon Singapore 官方網站賽事、費用、賽事資訊及 FAQ 頁面，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official Triathlon Singapore race, fees, race-info and FAQ pages, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "published",
     "items": [
      {
       "kind": "entry",
       "labelZh": "標準距離（早鳥）",
-      "amount": 178.5,
+      "amount": 195,
       "currency": "SGD",
       "unit": null,
       "fxSrv": true,
@@ -26923,7 +26925,7 @@
      {
       "kind": "entry",
       "labelZh": "標準距離（常規）",
-      "amount": 210,
+      "amount": 229,
       "currency": "SGD",
       "unit": null,
       "labelEn": "Standard distance (regular)"
@@ -26931,7 +26933,7 @@
      {
       "kind": "entry",
       "labelZh": "標準距離（後期）",
-      "amount": 240,
+      "amount": 262,
       "currency": "SGD",
       "unit": null,
       "labelEn": "Standard distance (late)"
@@ -26939,7 +26941,7 @@
      {
       "kind": "entry",
       "labelZh": "Sprint（早鳥）",
-      "amount": 119,
+      "amount": 130,
       "currency": "SGD",
       "unit": null,
       "labelEn": "Sprint (early bird)"
@@ -26947,7 +26949,7 @@
      {
       "kind": "entry",
       "labelZh": "Sprint（常規）",
-      "amount": 140,
+      "amount": 153,
       "currency": "SGD",
       "unit": null,
       "labelEn": "Sprint (regular)"
@@ -26955,7 +26957,7 @@
      {
       "kind": "entry",
       "labelZh": "Sprint（後期）",
-      "amount": 160,
+      "amount": 175,
       "currency": "SGD",
       "unit": null,
       "labelEn": "Sprint (late)"
@@ -26963,7 +26965,7 @@
      {
       "kind": "entry",
       "labelZh": "Super Sprint（早鳥）",
-      "amount": 68,
+      "amount": 75,
       "currency": "SGD",
       "unit": null,
       "labelEn": "Super Sprint (early bird)"
@@ -26971,7 +26973,7 @@
      {
       "kind": "entry",
       "labelZh": "Super Sprint（常規）",
-      "amount": 80,
+      "amount": 88,
       "currency": "SGD",
       "unit": null,
       "labelEn": "Super Sprint (regular)"
@@ -26979,7 +26981,7 @@
      {
       "kind": "entry",
       "labelZh": "Super Sprint（後期）",
-      "amount": 90,
+      "amount": 99,
       "currency": "SGD",
       "unit": null,
       "labelEn": "Super Sprint (late)"
@@ -26987,7 +26989,7 @@
      {
       "kind": "entry",
       "labelZh": "標準接力（每隊，早鳥）",
-      "amount": 238,
+      "amount": 260,
       "currency": "SGD",
       "unit": null,
       "labelEn": "Standard relay (per team, early bird)"
@@ -26995,7 +26997,7 @@
      {
       "kind": "entry",
       "labelZh": "Sprint 接力（每隊，早鳥）",
-      "amount": 170,
+      "amount": 186,
       "currency": "SGD",
       "unit": null,
       "labelEn": "Sprint relay (per team, early bird)"
@@ -27003,7 +27005,7 @@
      {
       "kind": "entry",
       "labelZh": "兒童組（早鳥）",
-      "amount": 59.5,
+      "amount": 65,
       "currency": "SGD",
       "unit": null,
       "labelEn": "Kids category (early bird)"
@@ -27011,7 +27013,7 @@
      {
       "kind": "entry",
       "labelZh": "Fun Kids Tri-Out（早鳥）",
-      "amount": 42.5,
+      "amount": 47,
       "currency": "SGD",
       "unit": null,
       "labelEn": "Fun Kids Tri-Out (early bird)"
@@ -27020,7 +27022,7 @@
       "kind": "entry",
       "labelZh": "標準接力（每隊，常規）",
       "labelEn": "Standard relay (per team, regular)",
-      "amount": 280,
+      "amount": 306,
       "currency": "SGD",
       "unit": null
      },
@@ -27028,7 +27030,7 @@
       "kind": "entry",
       "labelZh": "標準接力（每隊，後期）",
       "labelEn": "Standard relay (per team, late)",
-      "amount": 320,
+      "amount": 349,
       "currency": "SGD",
       "unit": null
      },
@@ -27036,7 +27038,7 @@
       "kind": "entry",
       "labelZh": "Sprint 接力（每隊，常規）",
       "labelEn": "Sprint relay (per team, regular)",
-      "amount": 200,
+      "amount": 218,
       "currency": "SGD",
       "unit": null
      },
@@ -27044,7 +27046,7 @@
       "kind": "entry",
       "labelZh": "Sprint 接力（每隊，後期）",
       "labelEn": "Sprint relay (per team, late)",
-      "amount": 230,
+      "amount": 251,
       "currency": "SGD",
       "unit": null
      },
@@ -27052,7 +27054,7 @@
       "kind": "entry",
       "labelZh": "兒童組（常規）",
       "labelEn": "Kids category (regular)",
-      "amount": 70,
+      "amount": 77,
       "currency": "SGD",
       "unit": null
      },
@@ -27060,7 +27062,7 @@
       "kind": "entry",
       "labelZh": "兒童組（後期）",
       "labelEn": "Kids category (late)",
-      "amount": 80,
+      "amount": 88,
       "currency": "SGD",
       "unit": null
      },
@@ -27068,7 +27070,7 @@
       "kind": "entry",
       "labelZh": "Fun Kids Tri-Out（常規）",
       "labelEn": "Fun Kids Tri-Out (regular)",
-      "amount": 50,
+      "amount": 55,
       "currency": "SGD",
       "unit": null
      },
@@ -27076,7 +27078,7 @@
       "kind": "entry",
       "labelZh": "Fun Kids Tri-Out（後期）",
       "labelEn": "Fun Kids Tri-Out (late)",
-      "amount": 50,
+      "amount": 55,
       "currency": "SGD",
       "unit": null
      },
@@ -27084,7 +27086,7 @@
       "kind": "entry",
       "labelZh": "Super Sprint 少年組（早鳥）",
       "labelEn": "Super Sprint Youth (early bird)",
-      "amount": 68,
+      "amount": 75,
       "currency": "SGD",
       "unit": null
      },
@@ -27092,7 +27094,7 @@
       "kind": "entry",
       "labelZh": "Super Sprint 少年組（常規）",
       "labelEn": "Super Sprint Youth (regular)",
-      "amount": 80,
+      "amount": 88,
       "currency": "SGD",
       "unit": null
      },
@@ -27100,14 +27102,14 @@
       "kind": "entry",
       "labelZh": "Super Sprint 少年組（後期）",
       "labelEn": "Super Sprint Youth (late)",
-      "amount": 90,
+      "amount": 99,
       "currency": "SGD",
       "unit": null
      }
     ],
     "surcharges": [],
     "headline": {
-     "amount": 178.5,
+     "amount": 195,
      "currency": "SGD",
      "kind": "entry"
     }
@@ -27126,40 +27128,40 @@
    "stages": [
     {
      "kind": "entry-open",
-     "date": "2026-12-27",
+     "date": "2027-01-01",
      "time": null,
      "tzLabelZh": "新加坡時間",
      "tzLabelEn": "Singapore time",
      "ianaZone": "Asia/Singapore",
      "timeHkt": null,
-     "labelZh": "早鳥期開始（12 月 27 日至 1 月 10 日）",
-     "labelEn": "Early bird opens (27 Dec – 10 Jan)"
+     "labelZh": "早鳥期開始（1 月 1 日至 31 日）",
+     "labelEn": "Early bird opens (1–31 Jan)"
     },
     {
      "kind": "entry-open-segment",
-     "date": "2027-01-11",
+     "date": "2027-02-01",
      "time": null,
      "tzLabelZh": "新加坡時間",
      "tzLabelEn": "Singapore time",
      "ianaZone": "Asia/Singapore",
      "timeHkt": null,
-     "labelZh": "常規期開始（1 月 11 日至 3 月 31 日）",
-     "labelEn": "Regular period opens (11 Jan – 31 Mar)"
+     "labelZh": "常規期開始（2 月 1 日至 4 月 18 日）",
+     "labelEn": "Regular period opens (1 Feb – 18 Apr)"
     },
     {
      "kind": "entry-open-segment",
-     "date": "2027-04-01",
+     "date": "2027-04-19",
      "time": null,
      "tzLabelZh": "新加坡時間",
      "tzLabelEn": "Singapore time",
      "ianaZone": "Asia/Singapore",
      "timeHkt": null,
-     "labelZh": "後期開始（4 月 1 日至 18 日）",
-     "labelEn": "Late period opens (1–18 Apr)"
+     "labelZh": "後期開始（4 月 19 日至 30 日）",
+     "labelEn": "Late period opens (19–30 Apr)"
     },
     {
      "kind": "entry-close",
-     "date": "2027-04-18",
+     "date": "2027-04-30",
      "time": "23:59",
      "tzLabelZh": "新加坡時間",
      "tzLabelEn": "Singapore time",
@@ -28302,7 +28304,7 @@
    "qualifyNote": "須於 2026 年 6 月 15 日至 2027 年 5 月 3 日期間完成一場官方計時 42.2K 賽事並跑進 5 小時內；達標資料須於 2027 年 5 月 3 日 16:30（SAST；香港時間 22:30）前提交。參賽者須年滿 20 歲（以達標賽當日計）。",
    "startTime": "05:00（南非時間 SAST）",
    "startTimeEn": "05:00 (SAST)",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "entryRoutes": [
     {
      "type": "waitlist",
@@ -29781,7 +29783,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "mixed",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -30587,7 +30589,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "資格賽要求：須於 2025-11-03 至 2026-11-08 資格期內，在官方資格賽名單上一場 100K 或以上賽事中於該賽時限內完賽，成績須可於網上查核；比賽日須滿 18 歲。抽籤票數按累積落選年數倍增：2^(n-1)（第 1 年 1 張、第 2 年 2 張、第 3 年 4 張……2027 上限 10 年／512 張）。2027 共 369 個正選名額（約 110 個為自動名額，259 個經抽籤），另抽 75 人候補名單。",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "published",
     "items": [
@@ -31986,7 +31988,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com, online entry with debit/credit card payment, capacity limited; no ballot and no waiting list. General registration for 2027 is sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -32042,7 +32044,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com; 2027 general entry is sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -32378,7 +32380,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -32928,7 +32930,7 @@
    "entryMethodEn": "First come, first served via ironman.com; general registration for 2027 is sold out, with special entries (e.g. IRONMAN Foundation) still available",
    "entryType": "fcfs",
    "openTime": "12:00 EST",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "published",
     "items": [
@@ -33116,7 +33118,7 @@
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
    "entryMethod": "先到先得，經 ironman.com 網上報名；2027 年一般報名已售罄，尚有特別名額",
-   "feeNote": "官方頁面未有公布報名費金額，報名時以官方平台顯示為準。",
+   "feeNote": "一般組別報名已售罄，官方報名頁已不再顯示一般報名費金額；現時仍有特別名額，費用以官方報名頁顯示為準。",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -33140,7 +33142,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "The official page has not published the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+   "feeNoteEn": "General registration is sold out and the official registration page no longer displays a general entry price; special entries remain available, at the prices shown on the official registration page.",
    "guideStepsEn": [
     "Go to this race's page on ironman.com, click Register, and create an IRONMAN account or sign in to an existing one.",
     "Choose the individual or relay category and fill in your details and emergency contact; some European races require a triathlon federation licence or a day licence — see the race page.",
@@ -33149,7 +33151,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com; general registration for 2027 is sold out, with special entries still available",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2026-12-30",
    "fee": {
     "status": "unannounced",
     "items": [],
