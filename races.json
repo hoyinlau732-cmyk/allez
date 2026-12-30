@@ -5939,9 +5939,9 @@
    "region": "taiwan",
    "sport": "running",
    "raceType": "road",
-   "startDate": "2027-01-17",
+   "startDate": null,
    "endDate": null,
-   "dateLabel": null,
+   "dateLabel": "待確認",
    "venue": "起點：臺南都會公園（奇美博物館一帶）",
    "organiser": "臺灣國際馬拉松交流協會",
    "eventsNote": "全程馬拉松、半程馬拉松、10K、3K",
@@ -5963,9 +5963,9 @@
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
    ],
    "sourceUrl": "https://irunner.biji.co",
-   "note": null,
+   "note": "比賽日期官方尚未落實，日期一欄列「待確認」：本站早前按 AIMS 目錄所列日期未經主辦單位確認，不作準，待主辦正式公布後更新。",
    "lastYearNote": null,
-   "verifiedAt": "2026-12-24",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -5977,8 +5977,10 @@
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
-   "lastVerified": "2026-12-29",
-   "tbcKind": "unannounced"
+   "lastVerified": "2026-12-31",
+   "tbcKind": "unannounced",
+   "dateLabelEn": "To be confirmed",
+   "noteEn": "The race date has not been confirmed by the organiser and is shown as to be confirmed: the date previously listed here came from the AIMS calendar only and was never confirmed by the organiser. This page will be updated once the organiser publishes the date."
   },
   {
    "sourceKey": "hyrox-manchester-2027",
