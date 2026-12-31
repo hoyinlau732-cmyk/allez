@@ -37342,7 +37342,7 @@
    "venue": "起點：Straße des 17. Juni（近勃蘭登堡門）",
    "organiser": "SCC Events",
    "eventsNote": "全程馬拉松；前一日（9 月 25 日）設 GENERALI 5K 及輪滑賽",
-   "entryMethod": "參加者須以個人SCC EVENTS帳戶於2026年10月1日至11月12日登記抽籤，可選個人、二至三人團隊或快速跑手組別，費用€215僅於中籤後收取；未中籤者可經官方慈善機構或旅行社取得保證名額。",
+   "entryMethod": "參加者須以個人SCC EVENTS帳戶於2026年10月1日至11月12日登記抽籤，可選個人、二至三人團隊或快速跑手組別，費用€215僅於中籤後收取；未中籤者可經官方慈善機構或旅行社取得保證名額。賽事完賽時限為 6 小時 15 分鐘。",
    "feeNote": "€215（中籤先扣款）",
    "entryDeadline": "2026-11-12",
    "entryOpenDate": "2026-10-01",
@@ -37362,16 +37362,16 @@
    "sourceUrl": "https://www.generali-berlin-marathon.com/en/registration/run",
    "note": "賽事冠名由 BMW 改為 Generali。",
    "lastYearNote": null,
-   "verifiedAt": "2026-12-22",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
    "tbcKind": null,
    "entryType": "ballot",
-   "qualifyNote": "一般參賽資格：2009 年或之前出生。快速跑手組須提交2025或2026年在AIMS認證、USATF名錄或世界馬拉松大滿貫年齡組排名賽事跑出的全馬成績（1983至2009年出生：男子2:45、女子3:10；1968至1982年出生：2:55／3:30；1967年或以前：3:25／4:20），惟達標並不保證獲得名額。",
-   "qualifyNoteEn": "General eligibility: born in or before 2009. The fast-runner category requires a marathon result from 2025 or 2026 at an AIMS-certified race, a USATF-listed race or a World Marathon Majors age-group ranking race (born 1983–2009: men 2:45, women 3:10; born 1968–1982: 2:55 / 3:30; born 1967 or earlier: 3:25 / 4:20); meeting the standard does not guarantee a place.",
-   "lastVerified": "2026-12-29",
+   "qualifyNote": "一般參賽資格：2009 年或之前出生；完賽時限為 6 小時 15 分鐘。快速跑手組須提交2025或2026年在AIMS認證、USATF名錄或世界馬拉松大滿貫年齡組排名賽事跑出的全馬成績（1983至2009年出生：男子2:45、女子3:10；1968至1982年出生：2:55／3:30；1967年或以前：3:25／4:20），惟達標並不保證獲得名額。",
+   "qualifyNoteEn": "General eligibility: born in or before 2009; the time limit is 6 hours 15 minutes. The fast-runner category requires a marathon result from 2025 or 2026 at an AIMS-certified race, a USATF-listed race or a World Marathon Majors age-group ranking race (born 1983–2009: men 2:45, women 3:10; born 1968–1982: 2:55 / 3:30; born 1967 or earlier: 3:25 / 4:20); meeting the standard does not guarantee a place.",
+   "lastVerified": "2026-12-31",
    "keyRace": true,
    "feeNoteEn": "€215 (charged only if selected in the ballot)",
    "guideStepsEn": [
@@ -37388,10 +37388,10 @@
     "A personal SCC EVENTS account (used for the lottery and fast-runner registration)",
     "Fast runners: an official results certificate or official results link from a 2025 or 2026 certified race (AIMS-certified, USATF-listed or AbbottWMM Age Group World Rankings)"
    ],
-   "entryMethodEn": "Entrants registered for the ballot with an individual SCC EVENTS account from 1 Oct to 12 Nov 2026, choosing individual, team of two to three, or fast-runner categories; the EUR 215 fee is charged only if drawn; unsuccessful entrants may obtain a guaranteed place via official charities or travel agencies.",
+   "entryMethodEn": "Entrants registered for the ballot with an individual SCC EVENTS account from 1 Oct to 12 Nov 2026, choosing individual, team of two to three, or fast-runner categories; the EUR 215 fee is charged only if drawn; unsuccessful entrants may obtain a guaranteed place via official charities or travel agencies. The course time limit is 6 hours 15 minutes.",
    "eventsNoteEn": "Marathon; the day before (25 Sep) features the GENERALI 5K and inline skating",
-   "openRouteNote": "抽籤已截止；經官方慈善夥伴（Realbuzz、The Human Safety Net）可取得保證名額，官方旅行社亦有套票名額。",
-   "openRouteNoteEn": "The ballot has closed. Guaranteed places remain available through the official charity partners (Realbuzz and The Human Safety Net), and official tour operators also offer packages with entry.",
+   "openRouteNote": "抽籤已截止；經官方慈善夥伴（Realbuzz、The Human Safety Net）可取得保證名額，官方旅行社亦有套票名額；Jubilee Club（十次完賽）登記至 2026 年 12 月 31 日。",
+   "openRouteNoteEn": "The ballot has closed. Guaranteed places remain available through the official charity partners (Realbuzz and The Human Safety Net), official tour operators also offer packages with entry, and Jubilee Club (ten-time finishers) registration runs until 31 December 2026.",
    "nameJa": "ベルリンマラソン",
    "organiserJa": "SCCイベンツ",
    "feeNoteJa": "€215（当選した場合のみ請求）",
@@ -37410,14 +37410,14 @@
     {
      "type": "charity",
      "status": "open",
-     "noteZh": "經官方慈善夥伴（Realbuzz、The Human Safety Net）可取得保證名額。籌款最低金額由各慈善機構自訂，主辦單位並無公布劃一金額。",
-     "noteEn": "Guaranteed places are available through the official charity partners (Realbuzz, The Human Safety Net). Fundraising minimums are set by each charity; the organiser publishes no single figure."
+     "noteZh": "經官方慈善夥伴（Realbuzz、The Human Safety Net）可取得保證名額。籌款最低金額及報名截止日期由各慈善機構自訂，主辦單位並無公布劃一金額或日期。",
+     "noteEn": "Guaranteed places are available through the official charity partners (Realbuzz, The Human Safety Net). Fundraising minimums and entry deadlines are set by each charity; the organiser publishes no single figure or date."
     },
     {
      "type": "tour",
      "status": "open",
-     "noteZh": "官方旅行社亦有套票名額。",
-     "noteEn": "Official tour operators also offer package places."
+     "noteZh": "官方旅行社亦有套票名額；套票價格及申請截止日期由各旅行社自訂，主辦單位未有公布。",
+     "noteEn": "Official tour operators also offer package places; package prices and application deadlines are set by each operator and are not published by the organiser."
     },
     {
      "type": "qualifying",
@@ -37426,6 +37426,16 @@
      "status": "closed",
      "noteZh": "須提交 2025 或 2026 年認證賽事的全馬成績（按出生年份分組，例如 1983 至 2009 年出生：男子 2:45、女子 3:10）；達標不保證獲得名額。",
      "noteEn": "Requires a marathon result from a certified race in 2025 or 2026 (by birth-year group, e.g. born 1983–2009: men 2:45, women 3:10); meeting the standard does not guarantee a place."
+    },
+    {
+     "type": "member",
+     "nameZh": "Jubilee Club（十次完賽）",
+     "nameEn": "Jubilee Club (ten-time finishers)",
+     "status": "open",
+     "closeDate": "2026-12-31",
+     "noteZh": "曾完成柏林馬拉松至少 10 次的跑手可經 Jubilee Club 取得保證名額；2027 年賽事的登記期與抽籤同期開始，至 2026 年 12 月 31 日止。",
+     "noteEn": "Runners who have completed the Berlin Marathon at least 10 times can claim a guaranteed place via the Jubilee Club; registration for the 2027 race opened alongside the ballot and ends on 31 December 2026.",
+     "url": "https://www.generali-berlin-marathon.com/en/registration/jubilee"
     }
    ],
    "fee": {
@@ -38343,7 +38353,7 @@
    "organiser": "Chicago Event Management",
    "eventsNote": "全程馬拉松（第 49 屆）",
    "entryMethod": "參加者於2026年10月8日至29日在官方網站申請，合資格者經時間達標、Legacy或系列賽等途徑取得保證名額，其餘進入非保證抽籤，結果於12月8日以電郵通知：保證名額申請者須於11月10日23:59（美國中部時間；香港時間11月11日13:59）前繳費及完成登記，抽籤中籤者須於12月15日23:59（美國中部時間；香港時間12月16日13:59）前繳費及完成登記，逾期即喪失名額；現時只餘慈善及官方旅行社名額（旅行社申請至2027年8月10日）。",
-   "feeNote": "US$250（美國居民）／US$260（非美國居民）；所有報名費另加處理費，金額以官方報名系統顯示為準",
+   "feeNote": "US$250（美國居民）／US$260（非美國居民）；慈善名額報名費 US$325（美國居民）／US$335（非美國居民），每名慈善參加者須至少籌款 US$2,500（各慈善機構可訂更高要求）；所有報名費另加處理費，金額以官方報名系統顯示為準",
    "entryDeadline": "2026-10-29",
    "entryOpenDate": "2026-10-08",
    "ballotOpenDate": "2026-10-08",
@@ -38362,7 +38372,7 @@
    "sourceUrl": "https://www.chicagomarathon.com/apply/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-24",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -38371,9 +38381,9 @@
    "entryType": "mixed",
    "qualifyNote": "參賽者於比賽日須年滿 16 歲，並須有能力於 6 小時 30 分 59 秒內完成全馬。時間達標組按比賽日年齡分組（16至34歲男子2:50:00、女子3:20:00，隨年齡組遞增至80歲以上4:50:00／5:20:00），成績須於2025年1月1日至2026年10月29日在USATF、世界田聯或同等機構認證賽道取得；另設過去十年完成芝加哥馬拉松五次或以上的Legacy Finisher保證名額。",
    "qualifyNoteEn": "Entrants must be 16 or older on race day and able to complete the marathon within 6 hours 30 minutes 59 seconds. Time-qualifier standards are set by age on race day (men aged 16–34 in 2:50:00, women in 3:20:00, rising by age group to 4:50:00 / 5:20:00 for ages 80+), with results achieved between 1 January 2025 and 29 October 2026 on a course certified by USATF, World Athletics or an equivalent body; a Legacy Finisher guaranteed-entry route also exists for runners who have finished the Chicago Marathon five or more times in the past ten years.",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "keyRace": true,
-   "feeNoteEn": "US$250 (US residents) / US$260 (non-US residents); a processing fee applies to all entry fees, at the amount shown in the official entry system",
+   "feeNoteEn": "US$250 (US residents) / US$260 (non-US residents); charity entry costs US$325 (US residents) / US$335 (non-US residents), and each charity participant must raise at least US$2,500 (individual charities may set higher requirements); a processing fee applies to all entry fees, at the amount shown in the official entry system",
    "guideStepsEn": [
     "Entries are by ballot: create an account on the official site or designated platform and apply within the announced application period (most charge only if you are drawn).",
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
@@ -38453,6 +38463,26 @@
       "fxSrv": true,
       "fxCard": true,
       "labelEn": "Marathon (non-US residents)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "全馬（慈善名額，美國居民）",
+      "amount": 325,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": false,
+      "labelEn": "Marathon (charity entry, US residents)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "全馬（慈善名額，非美國居民）",
+      "amount": 335,
+      "currency": "USD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": false,
+      "labelEn": "Marathon (charity entry, non-US residents)"
      }
     ],
     "surcharges": [],
@@ -39621,8 +39651,8 @@
    "venue": "起終點：奧林匹克體育場",
    "organiser": "Le Champion",
    "eventsNote": "全程馬拉松、半程馬拉松、7.5K、兒童跑；比賽週末為 10 月 30–31 日",
-   "entryMethod": "一般報名於 2026 年 12 月 19 日（星期六）分段開放（中歐時間）：半馬 10:00、全馬 12:00、7.5K 與兒童跑 14:00，經官方網站報名，先到先得，不設抽籤，額滿即止。主辦機構 Le Champion 會員可於 12 月 14 日至 18 日優先報名，名額有限。 半程馬拉松已售罄；全馬奧林匹克體育場 A 區名額已售罄（只設候補名單），全馬 B 區（Stadionweg）仍接受報名；7.5K 仍接受報名。",
-   "feeNote": "全馬 €150（含賽事上衣）；半程馬拉松 €45（已售罄）；7.5K €25（仍接受報名）；官方收費表未列其他收費，結帳金額以官方報名頁為準",
+   "entryMethod": "一般報名於 2026 年 12 月 19 日（星期六）分段開放（中歐時間）：半馬 10:00、全馬 12:00、7.5K 與兒童跑 14:00，經官方網站報名，先到先得，不設抽籤，額滿即止。主辦機構 Le Champion 會員可於 12 月 14 日至 18 日優先報名，名額有限。全馬（32,000 個名額）及半程馬拉松（15,000 個名額）一般名額已全部售罄；現時仍可報名的只有 10 月 30 日（星期六）的 7.5K、兒童跑及 Heroes Run。另可經 KWF 荷蘭癌症協會慈善途徑取得全馬、半馬或 7.5K 名額（見報名途徑）。",
+   "feeNote": "全馬 €150（已售罄）；半程馬拉松 €45（已售罄）；7.5K €25（仍接受報名）；KWF 慈善名額達標後號碼布免費（須籌款至少 €750）；官方收費表未列其他收費，結帳金額以官方報名頁為準",
    "entryDeadline": "2027-10-18",
    "entryOpenDate": "2026-12-19",
    "ballotOpenDate": null,
@@ -39641,23 +39671,23 @@
    "sourceUrl": "https://www.tcsamsterdammarathon.eu",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-22",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
    "tbcKind": "upcoming",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "keyRace": true,
-   "feeNoteEn": "Marathon €150 (race top included); half marathon €45 (sold out); 7.5K €25 (still open); no separate transaction fee has been published by the organiser — the checkout total on the official entry page applies.",
+   "feeNoteEn": "Marathon €150 (sold out); half marathon €45 (sold out); 7.5K €25 (still open); KWF charity places carry a free bib once the €750 fundraising minimum is met; no separate transaction fee has been published by the organiser — the checkout total on the official entry page applies.",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
-   "entryMethodEn": "General entry opens in phases on Saturday 19 Dec 2026 (CET): half marathon 10:00, marathon 12:00, 7.5K and kids runs 14:00, on the official website — first come, first served, no ballot, until full. Le Champion members may enter with priority from 14 to 18 Dec, places limited. The half marathon has sold out; marathon Start Area A (Olympic Stadium) has sold out (waitlist only), while marathon Start Area B (Stadionweg) remains open; the 7.5K also remains open.",
+   "entryMethodEn": "General entry opened in phases on Saturday 19 Dec 2026 (CET): half marathon 10:00, marathon 12:00, 7.5K and kids runs 14:00, on the official website — first come, first served, no ballot, until full. Le Champion members could enter with priority from 14 to 18 Dec, places limited. General places for the marathon (32,000 bibs) and the half marathon (15,000 bibs) have now completely sold out; the only distances still open are the Saturday 30 October events — the 7.5K, Kids Run and Heroes Run. Marathon, half marathon and 7.5K places also remain available through the KWF Dutch Cancer Society charity route (see entry routes).",
    "eventsNoteEn": "Marathon, half marathon, 7.5K, kids run; race weekend 30-31 Oct",
    "openTime": "12:00",
    "openTz": "中歐時間",
@@ -39717,6 +39747,16 @@
      "url": "https://www.tcsamsterdammarathon.eu",
      "status": null,
      "soldOut": false
+    },
+    {
+     "type": "charity",
+     "nameZh": "KWF 荷蘭癌症協會慈善名額（Run Against Cancer）",
+     "nameEn": "KWF Dutch Cancer Society charity entry (Run Against Cancer)",
+     "status": "open",
+     "closeDate": "2027-10-08",
+     "noteZh": "經 KWF 報名全馬、半馬或 7.5K：須於 2027 年 10 月 8 日或之前籌得至少 €750，號碼布免費並獲保證（一般名額售罄後，KWF 名額仍保留至 10 月 8 日）；達標後須於 2027 年 10 月 13 日或之前啟用號碼布，逾期失效。",
+     "noteEn": "Enter the marathon, half marathon or 7.5K via KWF: raise at least €750 by 8 October 2027 and your bib is free and guaranteed (KWF bibs stay reserved until 8 October even though general entry has sold out); once you reach the target you must activate your bib by 13 October 2027 or it lapses.",
+     "url": "https://acties.kwf.nl/event/tcs-amsterdam-marathon-2027/home"
     }
    ],
    "fee": {
@@ -39755,7 +39795,7 @@
     ],
     "surcharges": [],
     "headline": {
-     "amount": 150,
+     "amount": 25,
      "currency": "EUR",
      "kind": "entry"
     }
@@ -43078,14 +43118,14 @@
    "sourceUrl": "https://www.kanazawa-marathon.jp/outline/english.html",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
    "entryType": "mixed",
-   "qualifyNote": null,
-   "lastVerified": "2026-12-30",
+   "qualifyNote": "2027 年參賽資格官方尚未公布。2026 年海外報名指引供參考：參賽者須於 2008 年 4 月 1 日之前出生（官方英文原文為 “born before April 1st, 2008”），並須為海外居住者；不接受輪椅參賽。",
+   "lastVerified": "2026-12-31",
    "tbcKind": "unannounced",
    "keyRace": true,
    "feeNoteEn": "¥14,000 (2026 race fee, for reference)",
@@ -43108,7 +43148,8 @@
      }
     ]
    },
-   "coreTier": 1
+   "coreTier": 1,
+   "qualifyNoteEn": "Eligibility for 2027 has not yet been announced by the organiser. For reference, the 2026 overseas-entry guideline required entrants to be born before April 1st, 2008 (the organiser’s English wording) and to reside outside Japan; wheelchairs are not permitted."
   },
   {
    "sourceKey": "kobe-marathon-2027",
@@ -43526,15 +43567,15 @@
    "sourceUrl": "https://melbournemarathon.com.au/ballot-information/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-25",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
    "entryType": "ballot",
-   "qualifyNote": "賽事設成績達標途徑，跑手可於指定資格期內以合資格賽事成績申請馬拉松或半馬拉松參賽資格，另設慈善、旅行套票及Spartan等保證名額途徑。",
-   "qualifyNoteEn": "The event has a time-qualifier route: runners may apply for marathon or half marathon entry with a result from an eligible race within the specified qualification period; guaranteed-entry routes via charity, travel packages and Spartan are also available.",
-   "lastVerified": "2026-12-30",
+   "qualifyNote": "全馬參賽者須於比賽日年滿 18 歲。賽事設成績達標途徑，跑手可於指定資格期內以合資格賽事成績申請馬拉松或半馬拉松參賽資格；2027 年資格期及申請日期容後公布。另設慈善、旅行套票、聯盟賽事、企業隊伍及 Spartan 等保證名額途徑。",
+   "qualifyNoteEn": "Marathon entrants must be 18 years or older on race day. The event has a time-qualifier route: runners may apply for marathon or half marathon entry with a result from an eligible race within the specified qualification period; the 2027 qualifying window and application dates are coming soon. Guaranteed-entry routes via charity, travel packages, affiliate events, corporate teams and Spartans are also available.",
+   "lastVerified": "2026-12-31",
    "tbcKind": "upcoming",
    "keyRace": true,
    "entryMethodEn": "The main marathon and half marathon places are allocated by official ballot; ballot registration is free with payment card details held, charged automatically if drawn; the 2027 ballot opens in Feb 2027, exact dates not yet announced - the official waiting list can be joined now.",
@@ -43548,13 +43589,55 @@
     },
     {
      "type": "charity",
-     "noteZh": "另設慈善、旅行套票及 Spartan 等保證名額途徑。",
-     "noteEn": "Guaranteed places are also offered through charity, travel package and Spartan routes."
+     "noteZh": "經官方慈善夥伴報名並達到該機構的籌款要求，可取得保證名額（視乎名額供應）。",
+     "noteEn": "Enter through an official charity partner and reach that charity’s fundraising target to receive a guaranteed place, subject to availability."
     },
     {
      "type": "qualifying",
-     "noteZh": "另設成績達標途徑，可於指定資格期內以合資格賽事成績申請。",
-     "noteEn": "A time-qualifier route is also offered: apply with a result from an eligible race within the qualifying period."
+     "noteZh": "另設成績達標途徑，可於指定資格期內以合資格賽事成績申請；2027 年資格期及申請日期容後公布。",
+     "noteEn": "A time-qualifier route is also offered: apply with a result from an eligible race within the qualifying period; the 2027 qualifying window and application dates are coming soon."
+    },
+    {
+     "type": "tour",
+     "nameZh": "官方旅行套票",
+     "nameEn": "Official travel packages",
+     "noteZh": "經官方旅行夥伴訂購套票可取得保證名額，套票包括住宿及賽事週末支援；本地及國際套票均有供應。",
+     "noteEn": "Book through an official travel partner for a guaranteed place, with accommodation and race-weekend support; domestic and international packages are available."
+    },
+    {
+     "type": "other",
+     "nameZh": "聯盟賽事途徑",
+     "nameEn": "Affiliate events",
+     "noteZh": "參加指定 MARI 聯盟賽事（Great Ocean Road Running Festival、Bondi to Manly Ultra）有機會取得名額，名額有限。",
+     "noteEn": "Take part in selected MARI affiliate events (the Great Ocean Road Running Festival and the Bondi to Manly Ultra) for a chance at a place; places are limited."
+    },
+    {
+     "type": "other",
+     "nameZh": "企業隊伍",
+     "nameEn": "Corporate teams",
+     "noteZh": "企業隊伍可取得保證名額及團隊待遇；2027 年申請即將開放。",
+     "noteEn": "Corporate teams receive guaranteed entries and team benefits; 2027 applications are opening soon."
+    },
+    {
+     "type": "other",
+     "nameZh": "Spartan 會員",
+     "nameEn": "Spartans",
+     "noteZh": "合資格的 Spartan 會員（曾多次完成本賽事的跑手）續享保證名額。",
+     "noteEn": "Eligible Spartans (long-standing repeat finishers of this event) continue to receive guaranteed access."
+    },
+    {
+     "type": "other",
+     "nameZh": "Club 42",
+     "nameEn": "Club 42",
+     "noteZh": "Club 42 只限 42 名跑手。官方途徑頁標示「SOLD OUT | Stay Tuned for 2027」，而 Club 42 專頁現正接受 2027 年意向登記；2027 年費用容後公布。",
+     "noteEn": "Club 42 is limited to 42 runners. The official entry-avenues page heads it “SOLD OUT | Stay Tuned for 2027”, while the dedicated Club 42 page is now accepting expressions of interest for 2027; 2027 entry fees are to be announced."
+    },
+    {
+     "type": "other",
+     "nameZh": "義工計劃",
+     "nameEn": "Volunteer programme",
+     "noteZh": "成功完成義工服務的義工可優先報名 2027 年賽事任何組別。",
+     "noteEn": "Successful volunteers gain priority access to the 2027 festival at any distance."
     }
    ],
    "fee": {
