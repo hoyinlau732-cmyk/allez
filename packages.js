@@ -151,6 +151,20 @@ function pkgStatusHtml(r, en, notOpen) {
     + ' <a href="/race/' + encodeURIComponent(r.sourceKey) + '" style="color:var(--accent);font-weight:700">' + (en ? 'Details →' : '詳情 →') + '</a></div>';
 }
 
+// Review bridge R296 (2027-01-01): the card's booking button must
+// agree with the card's own entry-status line (pkgStatusHtml above).
+// A race that has finished, or whose entries have closed on the
+// stored record, keeps its card for reference but renders the
+// Holication button disabled — the race page's package section
+// follows the same rule via entryPhaseSrv (server.js).
+function pkgEntriesClosed(r) {
+  const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  if (r.startDate && r.startDate < today) return true;
+  if (r.entryStatus === 'closed' || r.entryStatus === 'soldout') return true;
+  if (r.entryStatus === 'open' && r.entryDeadline && r.entryDeadline < today) return true;
+  return false;
+}
+
 function card(r, en) {
   const tp = r.travelPackage;
   const name = en ? (r.nameEn || r.nameZh || '') : (r.nameZh || r.nameEn || '');
@@ -170,6 +184,8 @@ function card(r, en) {
     + '<a class="btn btn-red" href="/race/' + encodeURIComponent(r.sourceKey) + '" style="text-decoration:none">' + (en ? 'Race & package details →' : '賽事同套票詳情 →') + '</a>'
     + (tp.soldOut
       ? '<span class="btn btn-line" aria-disabled="true" style="opacity:.5;pointer-events:none">' + (en ? 'Sold out — Holication' : '已售罄 — Holication') + '</span>'
+      : pkgEntriesClosed(r)
+      ? '<span class="btn btn-line" aria-disabled="true" style="opacity:.5;pointer-events:none">' + (en ? 'Entries closed — Holication' : '報名已截止 — Holication') + '</span>'
       : '<a class="btn btn-line" href="' + esc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — Holication ↗' : '報名套票 — Holication ↗') + '</a>')
     + '</div></div>';
 }
