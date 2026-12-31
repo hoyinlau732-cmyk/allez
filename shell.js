@@ -744,7 +744,7 @@ function setListState(key, st, tag) {
 }
 
 /* ---------- FX estimates (rates checked 2026-12-13, exchangerate-api.com) ---------- */
-var FX = { USD: 7.83, EUR: 8.45, GBP: 10.12, AUD: 5.11, NZD: 4.22, CAD: 5.45, CHF: 9.08, JPY: 0.0485, KRW: 0.00591, TWD: 0.237, SGD: 6.04, THB: 0.231, CNY: 1.17, MYR: 1.88, PHP: 0.122, VND: 0.0003, IDR: 0.000425, INR: 0.087, QAR: 2.15, AED: 2.13, DKK: 1.13, SEK: 0.75, NOK: 0.77, ISK: 0.063 };
+var FX = { USD: 7.83, EUR: 8.45, GBP: 10.12, AUD: 5.11, NZD: 4.22, CAD: 5.45, CHF: 9.08, JPY: 0.0485, KRW: 0.00591, TWD: 0.237, SGD: 6.04, THB: 0.231, CNY: 1.17, MYR: 1.88, PHP: 0.122, VND: 0.0003, IDR: 0.000425, INR: 0.087, QAR: 2.15, AED: 2.13, DKK: 1.13, SEK: 0.75, NOK: 0.77, ISK: 0.063, ZAR: 0.44, BRL: 1.38, PLN: 1.87 };
 /* Wave 18: a closed / sold-out / finished race's fee is history, not
    an offer. Rendering a live-looking HKD conversion beside it (Prague,
    sold out, still converting €70 to "HK$592") reads as buyable. For
@@ -1502,7 +1502,12 @@ function verifiedDateOf(r) { var v = r.lastVerified || r.verifiedAt; return v ? 
 function keyFieldsVerified(r) {
   if (!verifiedDateOf(r) || r.tbcKind === 'unchecked') return false;
   var hasEntryDate = !!(r.entryDeadline || r.ballotOpenDate || r.ballotCloseDate || r.entryOpenDate);
-  var feeKnown = !!(r.feeNote && !/未有公布|未公布|尚未公布/.test(r.feeNote));
+  // Bridge Turn 87 (R269/R275): a structured published fee is known even
+  // when the note also records an unpublished sub-item, and a fee the
+  // organiser has not published — stated as such on the page — is a
+  // verified state, not an unknown (Lau, 2026-12-30: honestly stating
+  // officially-unpublished passes that item).
+  var feeKnown = !!((r.fee && r.fee.status === 'published' && r.fee.headline) || (r.fee && r.fee.status === 'unannounced') || (r.feeNote && !/未有公布|未公布|尚未公布/.test(r.feeNote)));
   // Wave 8 (D, checker class ii): a race shown as OPEN with neither a
   // fee nor a closing date on file gives a runner nothing to act on —
   // its record does not carry the verified-date claim either, however
