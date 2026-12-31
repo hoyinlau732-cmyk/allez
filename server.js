@@ -2474,6 +2474,19 @@ function packageSection(r, lang) {
       + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. This package is sold out.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。這個套票已經售罄。') + '</p>'
       + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="badge b-closed">' + (en ? 'Package sold out' : '套票已售罄') + '</span>' + trainingBtn(en) + '</div>' + partnerNote(en) + '</div></section>';
   }
+  // Review bridge R296 (2027-01-01): when this edition's entries have
+  // closed, the package section must close with them — the routes list
+  // on this same page already follows the race phase for the package
+  // route (R100 principle), but this section only handled sold-out /
+  // not-yet-open / unannounced, so a closed race (Gaomei, closed
+  // 2026-12-31 23:59) still rendered a live booking button at the foot
+  // of its own page. No CTA, a closed badge, same shape as sold-out.
+  const phasePkgEarly = entryPhaseSrv(r);
+  if (phasePkgEarly === 'closed') {
+    return '<section class="sec" id="sec-package"><div class="sec-head"><h2>' + (en ? 'Race travel package' : '海外賽事套票') + '</h2><span class="line"></span></div>'
+      + '<p class="sec-sub">' + (en ? 'Overseas race package (race entry + hotel) — provided by Holication, a licensed travel agency. Entries for this edition have closed, so package entries have closed too.' : '海外賽事套票（含參賽名額＋酒店）— 由持牌旅行社 Holication 提供。本屆賽事報名已經截止，套票報名亦已截止。') + '</p>'
+      + '<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="badge b-closed">' + (en ? 'Package entries closed' : '套票報名已截止') + '</span>' + trainingBtn(en) + '</div>' + partnerNote(en) + '</div></section>';
+  }
   const btn = '<a class="btn btn-red" href="' + svgEsc(tp.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + (en ? 'Entry package — ' + provider + ' ↗' : '報名套票 — ' + provider + ' ↗') + '</a>';
   // Review bridge R9 (2026-12-20): when the race's own entry has not
   // opened yet (e.g. Daegu's next window is still to come), the
