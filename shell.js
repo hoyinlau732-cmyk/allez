@@ -768,7 +768,7 @@ function feeClosedMark(r) {
   // its €149 waitlist item) keep the sold-out mark.
   if (r && r.fee && r.fee.headline && r.fee.items) {
     var openTypes = {};
-    (typeof entryRoutesOf === 'function' ? entryRoutesOf(r) : (r.entryRoutes || [])).forEach(function (rt) { if (rt && rt.status === 'open') openTypes[rt.type] = true; });
+    (typeof entryRoutesOf === 'function' ? entryRoutesOf(r) : (r.entryRoutes || [])).forEach(function (rt) { if (rt && (typeof routeStatusOf === 'function' ? routeStatusOf(rt) === 'open' : rt.status === 'open')) openTypes[rt.type] = true; });
     var routeLbl = { waitlist: EN ? ' (waiting list open)' : '（候補名單開放）', charity: EN ? ' (charity places open)' : '（慈善名額開放）', tour: EN ? ' (tour places open)' : '（旅行社名額開放）', qualifying: EN ? ' (qualifying entry open)' : '（達標途徑開放）', fcfs: EN ? ' (entries open)' : '（接受報名）', ballot: EN ? ' (ballot open)' : '（抽籤開放）', other: EN ? ' (other routes open)' : '（其他途徑開放）' };
     var matched = null;
     (r.fee.items || []).forEach(function (it) {
@@ -1565,14 +1565,19 @@ function openRouteHtml(r) {
    badge carries that qualifier so the headline never contradicts the
    entry-routes section below it. entryStatus itself is unchanged. */
 function hasOpenAltRoute(r) {
-  return Array.isArray(r.entryRoutes) && r.entryRoutes.some(function (rt) { return rt && rt.status === 'open'; });
+  /* Bridge R283 (2026-12-31): time-aware, same rule as hasOpenRouteNow
+     (R118) — a stored route whose own close instant has passed is NOT
+     open, however its stored status reads. The raw-status version left
+     Wuxi's summary/badge saying 其他途徑仍開放 after every route had
+     closed at 2026-12-31 17:00, contradicting the per-route chips. */
+  return Array.isArray(r.entryRoutes) && r.entryRoutes.some(function (rt) { return rt && routeStatusOf(rt) === 'open'; });
 }
 /* Bridge Turn 54 (R222): when the open alternative route is the
    waiting list itself, name it — a generic 其他途徑仍開放 beside
    已截止 left runners unable to tell the waitlist was still open
    (Seville / Rome: general entry sold out, waitlist open). */
 function hasOpenWaitlist(r) {
-  return Array.isArray(r.entryRoutes) && r.entryRoutes.some(function (rt) { return rt && rt.type === 'waitlist' && rt.status === 'open'; });
+  return Array.isArray(r.entryRoutes) && r.entryRoutes.some(function (rt) { return rt && rt.type === 'waitlist' && routeStatusOf(rt) === 'open'; });
 }
 function openAltQualifier(r) {
   if (hasOpenWaitlist(r)) return EN ? 'Waitlist open' : '候補名單開放';
