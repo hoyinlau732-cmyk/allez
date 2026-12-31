@@ -61,6 +61,7 @@ const HERO = `<header class="hero">
       <a class="chip" href="/deadlines" style="text-decoration:none">即將截止</a>
       <a class="chip" href="/deadlines#sec-openings" style="text-decoration:none">即將開報</a>
     </div>
+    <p style="margin-top:12px;font-size:13px;opacity:.75;max-width:640px">每場賽事的報名日期與費用均對照主辦單位官方公布核實，卡上標示最後核實日期。</p>
   </div>
 </header>`;
 const SEC_MINE = `  <section class="sec" id="sec-mine" style="display:none">
@@ -304,6 +305,7 @@ const HUB_MATCH = `  <section class="sec" id="sec-hub-match">
 const HUB_CD = `  <section class="sec" id="sec-hub-cd">
     <div class="sec-head"><h2>即將截止</h2><span class="line"></span><a class="btn btn-line" href="/deadlines" style="text-decoration:none">全部 →</a></div>
     <div class="cd-list hub-cd" id="hub-cd-list"></div>
+    <p class="p-note" style="margin-top:8px">未開報數到開報日、抽籤中數到抽籤截止、接受報名數到報名截止。標示日期為主辦單位當地日期，倒數日數按香港日期計算；時間只列官方公布了的，官方只公布日期的賽事不會估時間。</p>
   </section>
 `;
 const HUB_KEY = `  <section class="sec" id="sec-hub-key">
@@ -385,6 +387,7 @@ const PAGES_EN_SUBS = [
   // hero
   ["跑步・田徑・越野・三鐵", "Running · Athletics · Trail · Triathlon"],
   ["為在香港與海外參賽的市民跑手，整理各場賽事的報名、抽籤與截止日期。", "Entry, ballot and deadline information for everyday runners racing in Hong Kong and overseas."],
+  ["每場賽事的報名日期與費用均對照主辦單位官方公布核實，卡上標示最後核實日期。", "Entry dates and fees are checked against official organiser announcements; every card shows its last-verified date."],
   ["瀏覽全部賽事 →", "Browse all races →"],
   ["搜尋賽事、城市、主辦", "Search races, cities, organisers"],
   ["aria-label=\"搜尋賽事\"", "aria-label=\"Search races\""],
