@@ -3290,7 +3290,7 @@ function statusLabelForAi(r) {
 // HKD estimate for the assistant context, mirroring the card's fxLine
 // (same rates, amounts kept in fee-note order) so answers quote the
 // same conversion the visitor sees on the card.
-const FX_SRV = { USD: 7.83, EUR: 8.45, GBP: 10.12, AUD: 5.11, NZD: 4.22, CAD: 5.45, CHF: 9.08, JPY: 0.0485, KRW: 0.00591, TWD: 0.237, SGD: 6.04, THB: 0.231, CNY: 1.17, MYR: 1.88, PHP: 0.122, VND: 0.0003, IDR: 0.000425, INR: 0.087, QAR: 2.15, AED: 2.13, DKK: 1.13, SEK: 0.75, NOK: 0.77, ISK: 0.063 };
+const FX_SRV = { USD: 7.83, EUR: 8.45, GBP: 10.12, AUD: 5.11, NZD: 4.22, CAD: 5.45, CHF: 9.08, JPY: 0.0485, KRW: 0.00591, TWD: 0.237, SGD: 6.04, THB: 0.231, CNY: 1.17, MYR: 1.88, PHP: 0.122, VND: 0.0003, IDR: 0.000425, INR: 0.087, QAR: 2.15, AED: 2.13, DKK: 1.13, SEK: 0.75, NOK: 0.77, ISK: 0.063, ZAR: 0.44, BRL: 1.38, PLN: 1.87 };
 // Display symbol per currency for PAIRED conversions (fix 2026-12-19,
 // live AI-answer test Q10): fxEstimate used to list bare HK$ figures
 // in fee-note order, and the model spliced one race's Aquabike
