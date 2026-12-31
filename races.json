@@ -34394,7 +34394,7 @@
    "entryType": "mixed",
    "entryMethodEn": "Mixed system: UTMB, CCC, OCC, MCC and ETC use a ballot — pre-registration 19 January 2027, 11:00 CET to 28 January 2027, 23:59 CET, results announced 2 February 2027 at 11:00 CET. TDS and YCC open for direct first-come, first-served registration on 21 January 2027 at 11:00 CET (local residents may enter from 18 January). The PTL is by application (applications open 17 December 2026 at 11:00 CET and close 22 December at 23:59 CET; selected teams announced 20 January 2027). Charity bibs went on sale first come, first served from 17 December 2026, 11:00 CET (300 bibs: UTMB 200 / CCC 65 / OCC 35) and are now sold out; donors must complete formal registration between 18 and 28 January 2027. All via montblanc.utmb.world / MyUTMB",
    "qualifyNote": "UTMB／CCC／OCC 抽籤資格：須持有最近 24 個月內賺取的最少 1 粒 Running Stone，並持有合資格組別的有效 UTMB Index（UTMB：100K 或 100M；CCC：50K／100K／100M；OCC：20K／50K／100K／100M），以 2027 年 1 月 28 日 23:59（CET）預報名截止時為準。中籤者須於 2027 年 2 月 16 日 23:59（CET）前完成報名付款；候補名單 2 月 17 日起通知，獲選者須於 2 月 24 日 23:59（CET）前完成報名。MCC 抽籤只限本地跑手兼義工；ETC 抽籤不設前置要求。TDS 不設抽籤：2027 年 1 月 21 日 11:00（CET）先到先得直接報名，須持有 100K 或 100M 有效 UTMB Index。PTL 採隊伍申請甄選制：每隊 2 至 3 人，不設官方排名；因賽道艱難，申請隊伍須提交檔案證明各隊員的登山經驗，經大會甄選後方可參賽。YCC（Youth Chamonix Courmayeur）只限 2007 至 2012 年出生的年輕跑手參加。慈善號碼布 2026 年 12 月 17 日起先到先得（捐款 €2,600，另付報名費，同樣須 Index＋Running Stone），現已售罄。",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2026-12-31",
    "entryRoutes": [
     {
      "type": "charity",
@@ -34411,7 +34411,7 @@
      "type": "application",
      "nameZh": "PTL 隊伍申請",
      "nameEn": "PTL team applications",
-     "status": "open",
+     "status": "closed",
      "openDate": "2026-12-17",
      "openTime": "11:00",
      "openTz": "中歐時間",
@@ -34762,7 +34762,7 @@
    "entryType": "ballot",
    "qualifyNote": "一般組別資格：比賽日年滿 18 歲。高表現計劃（High Performance Program）設1,200個名額，須提交2025年7月1日後在世界田聯認證賽道取得的成績（18至34歲男子2:45:00、女子及非二元3:18:00，按年齡組遞增），按最快成績取錄，未獲選者自動進入抽籤。",
    "qualifyNoteEn": "General category: entrants must be 18 or older on race day. The High Performance Program has 1,200 places and requires a result achieved after 1 July 2025 on a World Athletics certified course (men aged 18–34 in 2:45:00, women and non-binary entrants in 3:18:00, increasing by age group), allocated to the fastest times; those not selected are automatically entered into the ballot.",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "keyRace": true,
    "feeNoteEn": "Australia / New Zealand AUD 285 / International AUD 340 (plus a mandatory carbon levy)",
    "guideStepsEn": [
@@ -34786,6 +34786,8 @@
     {
      "type": "charity",
      "status": "open",
+     "feeZh": "費用及籌款要求由各官方慈善機構公布",
+     "feeEn": "Fees and fundraising requirements are as published by each official charity",
      "noteZh": "現時可經官方慈善機構取得保證名額；慈善跑手須於 2027 年 7 月 15 日 23:59（澳洲東部標準時間；香港時間 21:59）或之前完成籌款及報名程序（官方參加者協議）；價格及個別要求以官方慈善機構公布為準。",
      "noteEn": "Guaranteed places are currently available through official charity organisations; charity runners must complete their fundraising and registration by 23:59 AEST on 15 July 2027 (21:59 Hong Kong time), per the official participant agreement; prices and individual requirements are as published by each charity.",
      "closeDate": "2027-07-15"
@@ -34793,6 +34795,8 @@
     {
      "type": "tour",
      "status": "open",
+     "feeZh": "價格由各官方旅遊夥伴公布",
+     "feeEn": "Prices are as published by each official travel partner",
      "noteZh": "官方旅遊夥伴亦有套票名額；經國際旅遊夥伴（ITP）報名的參加者須於 2027 年 6 月 30 日 23:59（澳洲東部標準時間；香港時間 21:59）或之前完成報名（官方參加者協議），ITP 不可代參加者報名；價格以各旅遊夥伴公布為準。",
      "noteEn": "Official travel partners also offer package places; clients of an International Travel Partner (ITP) must register by 23:59 AEST on 30 June 2027 (21:59 Hong Kong time), per the official participant agreement, and ITPs cannot register on a participant's behalf; prices are as published by each partner.",
      "closeDate": "2027-06-30"
@@ -43144,8 +43148,8 @@
    "photosUrl": null,
    "certUrl": null,
    "entryType": "fcfs",
-   "qualifyNote": null,
-   "lastVerified": "2026-12-29",
+   "qualifyNote": "2027 年參賽資格官方尚未公布，將於 2027 年 2 月中旬公布的賽事概要中列明。（2026 年資格供參考：比賽日年滿 19 歲、高中生除外，並須能於 6 小時內完成全程馬拉松。）",
+   "lastVerified": "2026-12-31",
    "tbcKind": "unannounced",
    "keyRace": true,
    "feeNoteEn": "2027 fees are to be announced by the organiser (2026 fees, for reference: entrants in Japan ¥16,500, overseas ¥22,000)",
@@ -43194,7 +43198,8 @@
      "startTimeNoteZh": "分兩波起跑：08:30 及 08:45",
      "startTimeNoteEn": "Two wave starts: 08:30 and 08:45"
     }
-   ]
+   ],
+   "qualifyNoteEn": "Eligibility for 2027 has not yet been announced by the organiser; it will be set out in the race outline due in mid-February 2027. (2026 eligibility, for reference: aged 19 or over on race day, high-school students excluded, and able to complete the full marathon within 6 hours.)"
   },
   {
    "sourceKey": "singapore-marathon-2027",
