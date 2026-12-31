@@ -1318,7 +1318,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "25K 組別只接受持成績證書的報名（慈善名額除外）：須於 2024 年 12 月 1 日或之後的認證實體賽事取得晶片時間 — 全馬 7:00:00 以內、25K 4:11:00 以內、半馬 3:30:00 以內或 10K 1:22:00 以內。公開 10K 組別不設此要求。",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2026",
     "checkedAt": "2026-12-18",
@@ -3598,7 +3598,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "keyRace": true,
    "feeNoteEn": "International runners: Marathon US$75; Half marathon US$55; 10K US$35; 5K US$25 (VAT not included)",
    "guideStepsEn": [
@@ -16475,7 +16475,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -16789,7 +16789,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "長距離組別須持有效 UTMB Index；參賽前須於 MyUTMB 上載醫療證書及榮譽聲明。",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "fee": {
     "status": "published",
     "items": [
@@ -16964,7 +16964,7 @@
    ],
    "startTime": "17:00（168K，4 月 2 日）・07:00（110K，4 月 3 日）・09:00（69K，4 月 3 日）・12:00（42K，4 月 3 日）・10:00（21K，4 月 4 日）",
    "startTimeEn": "17:00 (168K, 2 Apr) · 07:00 (110K, 3 Apr) · 09:00 (69K, 3 Apr) · 12:00 (42K, 3 Apr) · 10:00 (21K, 4 Apr)",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "nameJa": "イストリア100 by UTMB",
    "organiserJa": "UTMBワールドシリーズ",
    "venueJa": "大会本部はウマグ。各距離のスタートはラビン／ブゼト／モトブン／グロジュニャン",
@@ -17004,7 +17004,38 @@
    "qualifyNote": "報名不設 UTMB Index 或履歷要求；168K／110K／69K／42K 須年滿 18 歲，21K 須年滿 16 歲。報名至 2027 年 1 月 31 日止，官方未有公布確實截止時間。",
    "qualifyNoteEn": "No UTMB Index or resume requirements to sign up. Entrants must be at least 18 years old for the 168K, 110K, 69K and 42K, and at least 16 for the 21K. Entries close on 31 January 2027 at the latest; the organiser has not published an exact closing time.",
    "venueEn": "Race centre in Umag; each distance starts separately in Labin / Buzet / Motovun / Grožnjan",
-   "entryMethodEn": "First come, first served, via istria.utmb.world; the 69K, 42K and 21K are sold out and only last entries remain for the 168K and 110K; until full or 31 January 2027 (the organiser has not published an exact closing time)"
+   "entryMethodEn": "First come, first served, via istria.utmb.world; the 69K, 42K and 21K are sold out and only last entries remain for the 168K and 110K; until full or 31 January 2027 (the organiser has not published an exact closing time)",
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "168K",
+      "amount": 320.63,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "168K"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "110K",
+      "amount": 270,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "110K"
+     }
+    ],
+    "surcharges": [],
+    "headline": {
+     "amount": 320.63,
+     "currency": "EUR",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "hyrox-houston-2027",
@@ -17458,7 +17489,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "fee": {
     "status": "published",
     "items": [
@@ -18430,7 +18461,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "tbcKind": "unannounced",
    "fee": {
     "status": "unannounced",
@@ -18779,7 +18810,7 @@
    "qualifyNote": "110K 組別須持有有效 UTMB Index（100K 或 100M 組別）；部分距離亦設 UTMB Index 組別要求，詳情以官方報名條件為準。一般報名 2026 年 6 月 19 日 10:00（加那利群島時間）開始，此前設 2026 年參加者優先時段（6 月 8–12 日）及 UTMB Index 持有人時段（6 月 17 日起）。",
    "startTime": "20:30（垂直夜跑，4 月 8 日）・23:00（110K，4 月 9 日）・08:00（68K，4 月 9 日）・06:00（82K，4 月 10 日）・08:30（47K 及 47K 接力，4 月 10 日）・17:30（24K，4 月 10 日）",
    "startTimeEn": "20:30 (Vertical, 8 Apr) · 23:00 (110K, 9 Apr) · 08:00 (68K, 9 Apr) · 06:00 (82K, 10 Apr) · 08:30 (47K & 47K Relay, 10 Apr) · 17:30 (24K, 10 Apr)",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -18888,7 +18919,196 @@
      "startTimeNoteEn": "20:30 (Vertical, 8 Apr) · 23:00 (110K, 9 Apr) · 08:00 (68K, 9 Apr) · 06:00 (82K, 10 Apr) · 08:30 (47K & 47K Relay, 10 Apr) · 17:30 (24K, 10 Apr)"
     }
    ],
-   "entryMethodEn": "First come, first served via utmb.world (MyUTMB account); overseas runners may enter. The 110K, 82K, 68K, 47K, 24K and 47K Relay categories are full; only the Vertical Night Challenge remains open (official site, late Nov 2026)"
+   "entryMethodEn": "First come, first served via utmb.world (MyUTMB account); overseas runners may enter. The 110K, 82K, 68K, 47K, 24K and 47K Relay categories are full; only the Vertical Night Challenge remains open (official site, late Nov 2026)",
+   "fee": {
+    "status": "published",
+    "items": [
+     {
+      "kind": "entry",
+      "labelZh": "110K（第一級）",
+      "amount": 195,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "110K (tier 1)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "110K（第二級）",
+      "amount": 215,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "110K (tier 2)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "110K（第三級）",
+      "amount": 235,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "110K (tier 3)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "82K（第一級）",
+      "amount": 150,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "82K (tier 1)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "82K（第二級）",
+      "amount": 170,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "82K (tier 2)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "82K（第三級）",
+      "amount": 190,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "82K (tier 3)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "68K（第一級）",
+      "amount": 110,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "68K (tier 1)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "68K（第二級）",
+      "amount": 125,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "68K (tier 2)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "68K（第三級）",
+      "amount": 140,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "68K (tier 3)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "47K（第一級）",
+      "amount": 70,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "47K (tier 1)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "47K（第二級）",
+      "amount": 90,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "47K (tier 2)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "47K（第三級）",
+      "amount": 110,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "47K (tier 3)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "24K（第一級）",
+      "amount": 55,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "24K (tier 1)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "24K（第二級）",
+      "amount": 70,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "24K (tier 2)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "24K（第三級）",
+      "amount": 85,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "24K (tier 3)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "47K 接力",
+      "amount": 110,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "47K Relay"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "垂直賽",
+      "amount": 30,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Vertical"
+     }
+    ],
+    "surcharges": [
+     {
+      "kind": "admin-fee-percent",
+      "percent": 8,
+      "included": false,
+      "labelZh": "銀行／行政費 8%（結帳時收取）",
+      "labelEn": "Banking/admin fee 8% (charged at checkout)"
+     }
+    ],
+    "headline": {
+     "amount": 195,
+     "currency": "EUR",
+     "kind": "entry"
+    }
+   }
   },
   {
    "sourceKey": "desert-rats-2027",
@@ -20705,7 +20925,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -22149,7 +22369,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "此站為北美錦標賽，設 IRONMAN 世界錦標賽（Kona）資格名額；參賽者須於比賽日年滿 18 歲，並須持有有效至比賽日的 USAT 會籍（如未持有）。",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "fee": {
     "status": "published",
     "items": [
