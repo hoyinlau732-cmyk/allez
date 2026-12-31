@@ -1208,6 +1208,7 @@ var STAGE_TZ_ZONES = {
   '韓國時間': 'Asia/Seoul', 'Korea time': 'Asia/Seoul',
   '越南時間': 'Asia/Ho_Chi_Minh', 'Vietnam time': 'Asia/Ho_Chi_Minh',
   '泰國時間': 'Asia/Bangkok', 'Thailand time': 'Asia/Bangkok',
+  '印度時間': 'Asia/Kolkata', 'India time': 'Asia/Kolkata', 'India time (IST)': 'Asia/Kolkata',
   '意大利時間': 'Europe/Rome', 'Italy time': 'Europe/Rome',
   '西班牙時間': 'Europe/Madrid', 'Spain time': 'Europe/Madrid',
   '中歐時間': 'Europe/Amsterdam', 'Central European Time': 'Europe/Amsterdam',
