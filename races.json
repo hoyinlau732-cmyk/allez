@@ -24994,7 +24994,7 @@
    "venue": null,
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
-   "entryMethod": "經 ironman.com 網上報名（先到先得），海外選手可報；個人組及接力組均接受報名；報名不可轉讓，退款安排以官方報名頁公布為準。同場另設 SUNRISE SPRINT Viet Nam 短途賽（5 月 8 日），屬另一場賽事",
+   "entryMethod": "經 ironman.com 網上報名（先到先得），海外選手可報；個人組及接力組均接受報名；報名不可轉讓，退款安排以官方報名頁公布為準。同場另設 SUNRISE SPRINT Viet Nam 短途賽（5 月 8 日），屬另一場賽事；報名截止日期官方未有公布",
    "feeNote": "70.3 報名費官方未有公布金額，報名時以官方平台顯示為準",
    "entryDeadline": null,
    "entryOpenDate": null,
@@ -25014,7 +25014,7 @@
    "sourceUrl": "https://www.ironman.com/races/im703-danang",
    "note": "同週末舉行 IRONMAN Vietnam 全程賽。官方賽事頁標題仍顯示「2026 Registration Coming Soon」，惟官方賽事列表已列明 2027 年報名開放，報名狀態以官方賽事列表及報名頁最新公布為準。",
    "lastYearNote": null,
-   "verifiedAt": "2026-12-21",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -25026,10 +25026,10 @@
     "The same festival also hosts the separate SUNRISE SPRINT Viet Nam short race on 8 May — check you are entering the right event.",
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
-   "entryMethodEn": "Entry is online via ironman.com (first come, first served), open to overseas athletes; individual and relay entries are open. Entries are non-transferable and refunds follow the official register page. The same festival also hosts the separate SUNRISE SPRINT Viet Nam short race on 8 May",
+   "entryMethodEn": "Entry is online via ironman.com (first come, first served), open to overseas athletes; individual and relay entries are open. Entries are non-transferable and refunds follow the official register page. The same festival also hosts the separate SUNRISE SPRINT Viet Nam short race on 8 May; no entry deadline has been published by the organiser",
    "startTime": "05:45",
    "startTimeEn": "05:45",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -25108,7 +25108,9 @@
     "At Athlete Check-In, bring your registration email with QR code"
    ],
    "coreTier": 1,
-   "noteEn": "The same weekend also hosts the full-distance IRONMAN Vietnam. The official race page headline still reads \"2026 Registration Coming Soon\", which conflicts with the 2027 information in the official race listing; the official register page prevails for entry status."
+   "noteEn": "The same weekend also hosts the full-distance IRONMAN Vietnam. The official race page headline still reads \"2026 Registration Coming Soon\", which conflicts with the 2027 information in the official race listing; the official register page prevails for entry status.",
+   "qualifyNote": "參賽年齡資格官方未有公布：官方賽事頁、賽事週資訊頁及同場 SUNRISE SPRINT 頁均未有列明 70.3 的年齡要求，報名前請以官方報名平台顯示為準。",
+   "qualifyNoteEn": "Age eligibility has not been published by the organiser: neither the official race page, the race-week information page nor the SUNRISE SPRINT page states an age requirement for the 70.3; check the official entry platform when entering."
   },
   {
    "sourceKey": "trihk-age-group-triathlon-2027",
@@ -25180,7 +25182,7 @@
    "organiser": "Sendai International Half Marathon Committee",
    "eventsNote": "半程馬拉松（一般組 I／II、輪椅組）",
    "entryMethod": "先到先得。海外居住跑手經官方海外報名平台 RUN Japan 報名（2026 年 11 月 17 日 09:00 至 12 月 23 日 23:59，日本時間），名額已額滿，平台已顯示報名截止；JTB Sports Station 海外名額已於 12 月 8 日額滿關閉；日本居民經 RUNNET 報名：故鄉納稅（仙台市外）名額已額滿，一般組 II 已於 12 月 15 日額滿截止。一般組 I 設達標要求（見資格說明）。",
-   "feeNote": "半馬報名費 8,000 日圓（官方海外報名平台 RUN Japan 列明）；經 RUN Japan 報名另須繳付平台使用費，金額於報名流程中顯示，總額以結帳頁為準。JTB Sports Station 海外名額已於 2026 年 12 月 8 日額滿關閉，海外報名只經 RUN Japan。",
+   "feeNote": "半馬報名費 8,000 日圓（官方海外報名平台 RUN Japan 列明）；經 RUN Japan 報名另須繳付平台使用費，金額於報名流程中顯示，總額以結帳頁為準。JTB Sports Station 海外名額已於 2026 年 12 月 8 日額滿關閉，海外報名只經 RUN Japan。輪椅組報名費 7,000 日圓（名額 100 名，限時 1 小時 30 分）。",
    "entryDeadline": "2026-12-23",
    "entryOpenDate": "2026-11-17",
    "ballotOpenDate": null,
@@ -25198,7 +25200,7 @@
    "sourceUrl": "https://www.sendaihalf.com/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-25",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -25210,7 +25212,7 @@
     "contentsZh": "半馬參賽名額＋2 晚酒店",
     "contentsEn": "Half marathon entry + 2 nights' hotel"
    },
-   "feeNoteEn": "Half marathon entry fee JPY 8,000 (as listed on RUN Japan, the official overseas entry platform); entries via RUN Japan also incur the platform usage fee, which is shown during the entry process — the checkout total applies. The JTB Sports Station overseas quota filled and closed on 8 December 2026; overseas entry is via RUN Japan only.",
+   "feeNoteEn": "Half marathon entry fee JPY 8,000 (as listed on RUN Japan, the official overseas entry platform); entries via RUN Japan also incur the platform usage fee, which is shown during the entry process — the checkout total applies. The JTB Sports Station overseas quota filled and closed on 8 December 2026; overseas entry is via RUN Japan only. Wheelchair division entry fee JPY 7,000 (capacity 100, time limit 1 hour 30 minutes).",
    "guideStepsEn": [
     "Overseas residents entered via RUN Japan, the official overseas entry platform: entrants created an account at runjapan.jp and selected the Sendai International Half Marathon (General Division I or II); the quota has filled and the platform now shows entry closed.",
     "The entry period ran from 17 November 2026, 09:00 to 23 December 2026, 23:59 JST (22:59 HKT on 23 December), first come first served until capacity was reached; entries for the 2027 edition have closed — watch for the next edition's announcement.",
@@ -25224,10 +25226,10 @@
    "openTimeHkt": "08:00",
    "deadlineTime": "23:59",
    "deadlineTimeHkt": "22:59",
-   "qualifyNote": "參賽資格：比賽日（2027 年 5 月 9 日）年滿 18 歲或以上。一般組 I 須於 2024 年 12 月 1 日至 2026 年 11 月 30 日期間達到達標成績：半馬 2:00:00 以內或全馬 4:30:00 以內（淨時間可接受），並須於 2026 年 12 月 25 日前將成績證明電郵至大會（sendai_half@spf-sendai.jp）。海外跑手 2027 年起亦可報一般組 I。半馬限時 2 小時 30 分（設分段關門時間）。",
+   "qualifyNote": "參賽資格：比賽日（2027 年 5 月 9 日）年滿 18 歲或以上。一般組 I 須於 2024 年 12 月 1 日至 2026 年 11 月 30 日期間達到達標成績：半馬 2:00:00 以內或全馬 4:30:00 以內（淨時間可接受），並須於 2026 年 12 月 25 日前將成績證明電郵至大會（sendai_half@spf-sendai.jp）。海外跑手 2027 年起亦可報一般組 I。半馬限時 2 小時 30 分（設分段關門時間）。輪椅組：比賽日年滿 16 歲或以上，須持身體障害者手帳或同等資格，並須於過往賽事以競賽輪椅達到大會設定成績（例如 5 公里 21 分 30 秒以內、10 公里 43 分以內、半馬 1 小時 30 分以內或全馬 3 小時以內；未達標者不受理）。輪椅組限時 1 小時 30 分，09:45 起步。",
    "startTime": "10:05",
    "startTimeEn": "10:05",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -25371,6 +25373,14 @@
       "fxSrv": true,
       "fxCard": true,
       "labelEn": "Half marathon"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "輪椅組",
+      "amount": 7000,
+      "currency": "JPY",
+      "unit": null,
+      "labelEn": "Wheelchair division"
      }
     ],
     "surcharges": [],
@@ -25387,7 +25397,7 @@
     "General Division I entrants must submit result proof: a half marathon in 2:00:00 or faster or a marathon in 4:30:00 or faster (net time accepted) run between 1 December 2024 and 30 November 2026; email a copy (scan or image) of the finisher certificate or a document showing the result to the event office (sendai_half@spf-sendai.jp) by 25 December 2026. Submission is mandatory; the record need not be from a certified race. Late submission or a record that fails review results in automatic transfer to General Division II"
    ],
    "coreTier": 1,
-   "qualifyNoteEn": "Eligibility: aged 18 or over on race day (9 May 2027). General Division I requires a qualifying time run between 1 December 2024 and 30 November 2026 — half marathon 2:00:00 or faster, or marathon 4:30:00 or faster (net times accepted) — with result proof emailed to the organiser (sendai_half@spf-sendai.jp) by 25 December 2026. Overseas runners may also enter General Division I from 2027. Half marathon time limit: 2 hours 30 minutes, with checkpoints.",
+   "qualifyNoteEn": "Eligibility: aged 18 or over on race day (9 May 2027). General Division I requires a qualifying time run between 1 December 2024 and 30 November 2026 — half marathon 2:00:00 or faster, or marathon 4:30:00 or faster (net times accepted) — with result proof emailed to the organiser (sendai_half@spf-sendai.jp) by 25 December 2026. Overseas runners may also enter General Division I from 2027. Half marathon time limit: 2 hours 30 minutes, with checkpoints. Wheelchair division: aged 16 or over on race day, holding a physical disability certificate or equivalent, and having met one of the organiser’s racing-wheelchair qualifying standards in a previous race (e.g. 5 km in 21:30, 10 km in 43:00, half marathon in 1:30:00 or marathon in 3:00:00; entries not meeting a standard are not accepted). Wheelchair time limit 1 hour 30 minutes, starting at 09:45.",
    "venueEn": "Kohshin Rubber Athlete Park Sendai (Sendai City Athletic Field)"
   },
   {
@@ -25423,7 +25433,7 @@
    "sourceUrl": "https://uta.utmb.world/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-25",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -25441,7 +25451,7 @@
    "entryMethodEn": "First come, first served via utmb.world (MyUTMB account); UTMB Index priority entries opened 15 September 2026, 11:00 AEST and general entries 17 September 2026, 11:00 AEST; general entries for all distances are sold out, with only charity bibs remaining (UTA100 / UTA50 / UTA22) via the official charity page",
    "startTime": "13:00（UTA11，5 月 13 日）・05:00（UTAMiler，5 月 14 日）・06:40（UTA22，5 月 14 日）・05:00（UTA100，5 月 15 日）・05:05（UTA50，5 月 15 日）",
    "startTimeEn": "13:00 (UTA11, 13 May) · 05:00 (UTAMiler, 14 May) · 06:40 (UTA22, 14 May) · 05:00 (UTA100, 15 May) · 05:05 (UTA50, 15 May)",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -25553,7 +25563,19 @@
     "Photo ID: to be shown at race pack collection (Race Check-In)",
     "Mandatory gear check certificate: UTA100 and UTAMiler runners who complete their gear check early at an approved partner store must show the certificate at race pack collection (gear can also be checked on site at check-in)"
    ],
-   "coreTier": 1
+   "coreTier": 1,
+   "entryRoutes": [
+    {
+     "type": "charity",
+     "status": "open",
+     "nameZh": "慈善名額（Charity Bib）",
+     "nameEn": "Charity Bib",
+     "noteZh": "一般報名已額滿，慈善名額仍可申請：適用於 UTA100、UTA50 及 UTA22，須經官方慈善頁向其中一間官方慈善機構申請，達到該機構訂定的最低籌款要求後，由該機構自行揀選（達到要求亦不保證獲取名額）。慈善名額截止日期及統一最低籌款額官方未有公布——截止及金額由各慈善機構訂定，申請前須向該機構確認。",
+     "noteEn": "General entries are sold out; charity bibs are still available for UTA100, UTA50 and UTA22. Apply via the official charity page to one of the official charities, meet that charity’s minimum fundraising requirement, and be selected by the charity (meeting the requirement does not guarantee a bib). No charity deadline or single fundraising minimum is published by the organiser — deadlines and amounts are set by each charity; confirm with the charity before applying."
+    }
+   ],
+   "openRouteNote": "一般報名已額滿；慈善名額（UTA100／UTA50／UTA22）仍可經官方慈善頁申請，截止日期及最低籌款額由各慈善機構訂定，官方未有公布統一日期或金額。",
+   "openRouteNoteEn": "General entries are sold out. Charity bibs (UTA100 / UTA50 / UTA22) are still available via the official charity page; deadlines and fundraising minimums are set by each charity, with no common date or figure published by the organiser."
   },
   {
    "sourceKey": "alsace-grand-est-2027",
@@ -27051,10 +27073,10 @@
    "venueEn": "Angsana Green, East Coast Park",
    "organiser": "Triathlon Singapore",
    "eventsNote": "標準（1.5/40/10）、Sprint（750米/18K/5K）、Super Sprint（250米/12K/2K）、兒童組、接力；全國錦標賽",
-   "entryMethod": "先到先得，經 triathlon.sg 報名；早鳥 2027 年 1 月 1 日至 1 月 31 日、常規 2 月 1 日至 4 月 18 日、後期 4 月 19 日至 4 月 30 日；外國人可報年齡組",
+   "entryMethod": "官方網站已顯示報名開放（2026 年 12 月 31 日核實）；先到先得，經 triathlon.sg 報名；早鳥 2027 年 1 月 1 日至 1 月 31 日、常規 2 月 1 日至 4 月 18 日、後期 4 月 19 日至 4 月 30 日；外國人可報年齡組",
    "feeNote": "標準距離 SGD 195（早鳥）／229／262（後期）；Sprint SGD 130／153／175；Super Sprint SGD 75／88／99；標準接力每隊 SGD 260／306／349；Sprint 接力每隊 SGD 186／218／251；兒童組 SGD 65／77／88；Fun Kids Tri-Out SGD 47／55／55（全部連稅）",
    "entryDeadline": "2027-04-30",
-   "entryOpenDate": "2027-01-01",
+   "entryOpenDate": "2026-12-31",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
    "ballotResultDate": null,
@@ -27063,7 +27085,7 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "此賽事採先到先得制：經 triathlon.sg 報名，選擇距離組別並填寫個人資料；早鳥期為 2027 年 1 月 1 日至 1 月 31 日，常規期 2 月 1 日至 4 月 18 日，後期 4 月 19 日至 4 月 30 日 23:59（新加坡時間，與香港時間相同）。",
+    "官方網站已顯示報名開放：經 triathlon.sg 報名（先到先得），選擇距離組別並填寫個人資料；早鳥期為 2027 年 1 月 1 日至 1 月 31 日，常規期 2 月 1 日至 4 月 18 日，後期 4 月 19 日至 4 月 30 日 23:59（新加坡時間，與香港時間相同）。",
     "以信用卡於網上付款；熱門賽事名額可能很快售罄，建議於開賣前先開設帳戶並登入。",
     "海外跑手一般可以直接報名，付款後請保存確認電郵。",
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
@@ -27071,14 +27093,14 @@
    "sourceUrl": "https://www.triathlon.sg/races/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-25",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
    "feeNoteEn": "Standard distance SGD 195 (early bird) / 229 / 262 (late); Sprint SGD 130 / 153 / 175; Super Sprint SGD 75 / 88 / 99; Standard relay SGD 260 / 306 / 349 per team; Sprint relay SGD 186 / 218 / 251 per team; Kids SGD 65 / 77 / 88; Fun Kids Tri-Out SGD 47 / 55 / 55 (all fees include GST)",
    "guideStepsEn": [
-    "Entries are first come, first served via triathlon.sg: choose your distance category and fill in your details. Early bird runs from 1 to 31 January 2027, the regular period from 1 February to 18 April, and late entry from 19 to 30 April at 23:59 Singapore time (the same as Hong Kong time).",
+    "The official site already shows registration open: enter via triathlon.sg (first come, first served), choose your distance category and fill in your details. Early bird runs from 1 to 31 January 2027, the regular period from 1 February to 18 April, and late entry from 19 to 30 April at 23:59 Singapore time (the same as Hong Kong time).",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
     "Overseas runners can usually enter directly; keep the confirmation email after paying.",
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
@@ -27142,7 +27164,7 @@
     "sourcesLine": "資料來源：Triathlon Singapore 官方網站賽事、費用、賽事資訊及 FAQ 頁面，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official Triathlon Singapore race, fees, race-info and FAQ pages, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2026-12-31",
    "fee": {
     "status": "published",
     "items": [
@@ -27362,14 +27384,14 @@
    "stages": [
     {
      "kind": "entry-open",
-     "date": "2027-01-01",
+     "date": "2026-12-31",
      "time": null,
      "tzLabelZh": "新加坡時間",
      "tzLabelEn": "Singapore time",
      "ianaZone": "Asia/Singapore",
      "timeHkt": null,
-     "labelZh": "早鳥期開始（1 月 1 日至 31 日）",
-     "labelEn": "Early bird opens (1–31 Jan)"
+     "labelZh": "報名已開放（官方網站顯示 Registration open）；早鳥期 1 月 1 日至 31 日",
+     "labelEn": "Registration open (official site); early bird 1–31 Jan"
     },
     {
      "kind": "entry-open-segment",
@@ -27403,8 +27425,9 @@
      "timeHkt": "23:59"
     }
    ],
-   "qualifyNote": "年齡組別（官方公布）：標準距離 18 歲或以上（18–24、25–29、30–34、35–39、40–44、45–49、50 歲或以上）；Sprint 16–19 歲（少年組）及 20 歲或以上組別；Super Sprint 16 歲或以上，另設 13–15 歲少年組；兒童組 7–12 歲（7–9、10–12）；Fun Kids Tri-Out 7–12 歲。年齡組別以 2027 年 12 月 31 日當日年齡計算（官方 Rules & Regulations 第 13 條）。",
-   "qualifyNoteEn": "Age groups (as published by the organiser): Standard distance 18 and above (18–24, 25–29, 30–34, 35–39, 40–44, 45–49, 50 and above); Sprint Junior 16–19 and adult groups from 20; Super Sprint 16 and above, plus a Youth category for 13–15; Kids 7–12 (7–9, 10–12); Fun Kids Tri-Out 7–12. Age categories are determined by the participant's age on 31 December 2027 (Rules & Regulations, rule 13)."
+   "qualifyNote": "年齡組別（官方公布）：標準距離 18 歲或以上（18–24、25–29、30–34、35–39、40–44、45–49、50 歲或以上）；Sprint 16–19 歲（少年組）及 20 歲或以上組別；Super Sprint 16 歲或以上，另設 13–15 歲少年組；兒童組 7–12 歲（7–9、10–12）；Fun Kids Tri-Out 7–12 歲。年齡組別以 2027 年 12 月 31 日當日年齡計算（官方 Rules & Regulations 第 13 條）。全國錦標賽（NTC）組別：Elite Sprint 僅限邀請（跟車合法 draft legal），資格為 20 歲或以上、新加坡公民或永久居民、曾以 Sprint 成績達標（男子 1:06 以內／女子 1:20 以內）並完成 draft-legal 認可；外國選手須為其國家聯會認可的精英或職業選手。Junior Sprint（16–19 歲）同為僅限邀請（draft legal）。NTC Youth Super Sprint（13–15 歲）開放予所有合資格青少年。",
+   "qualifyNoteEn": "Age groups (as published by the organiser): Standard distance 18 and above (18–24, 25–29, 30–34, 35–39, 40–44, 45–49, 50 and above); Sprint Junior 16–19 and adult groups from 20; Super Sprint 16 and above, plus a Youth category for 13–15; Kids 7–12 (7–9, 10–12); Fun Kids Tri-Out 7–12. Age categories are determined by the participant's age on 31 December 2027 (Rules & Regulations, rule 13). National Triathlon Championships (NTC): Elite Sprint is by invitation only (draft legal) — eligibility is aged 20 or above, Singaporean or Permanent Resident, a Sprint finish under 1:06 for men / 1:20 for women, and completed draft-legal endorsement; foreign athletes must be endorsed elite or pro athletes under their national federation. Junior Sprint (16–19) is also by invitation only (draft legal). NTC Youth Super Sprint (13–15) is open to all eligible youths.",
+   "entryMethodEn": "The official site already shows registration open (checked 31 December 2026); first come, first served via triathlon.sg; early bird 1–31 January 2027, regular 1 February–18 April, late 19–30 April; overseas athletes may enter the age-group categories"
   },
   {
    "sourceKey": "ottawa-marathon-2027",
