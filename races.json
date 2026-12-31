@@ -13584,6 +13584,7 @@
    "travelPackage": {
     "provider": "Holication",
     "url": "https://holication.hk/products/nagoya-women-marathon-package",
+    "soldOut": true,
     "contentsZh": "全馬參賽名額（只限 19 歲或以上女性）＋2 晚酒店＋代辦報名",
     "contentsEn": "Marathon entry (women aged 19+) + 2 nights' hotel + entry assistance"
    },
@@ -42139,6 +42140,7 @@
    "travelPackage": {
     "provider": "Holication",
     "url": "https://holication.hk/products/gaomei-wetlands-marathon",
+    "soldOut": true,
     "contentsZh": "參賽名額（全馬／半馬／10K）＋2 晚酒店＋比賽日接駁",
     "contentsEn": "Race entry (marathon / half / 10K) + 2 nights' hotel + race-day shuttle"
    },
