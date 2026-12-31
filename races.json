@@ -5720,7 +5720,7 @@
    },
    "entryType": "mixed",
    "qualifyNote": "全馬報名須持成績證書確認：於 2025 年 7 月 17 日或之後的實體賽事取得 — 全馬 7:00 以內（男女相同）、25K 男子 3:18／女子 3:35 以內、半馬男子 2:45／女子 3:00 以內。名額按年齡組別先到先得。成績賽事必須為經 AIMS／世界田聯認可量度員認證的賽道、採用 RFID 計時並以淨時間（晶片時間）計算；虛擬賽、越野賽及未認證賽事不獲接納。年齡下限：全馬及半馬 18 歲（2009 年 1 月 16 日或之前出生）、公開 10K 15 歲。半馬：必須提交成績證書（2025 年 7 月 17 日或之後的實體賽事），名額按年齡組別及性別以「最快跑手優先」確認，並非先到先得。以半馬成績計：18–29 歲男子 2:35 以內／女子 2:50 以內，門檻隨年齡組別放寬，至 70 歲或以上男子 3:35 以內／女子 3:50 以內；亦可提交 10K、25K 或全馬成績，按官方對照表計算。半馬最低年齡 18 歲（2009 年 1 月 16 日或之前出生）。其他組別最低年齡：Dream Run 5.9K 12 歲（2015 年 1 月 16 日或之前出生）；長者跑 4.2K 須年滿 60 歲；殘疾人士組 1.3K 12 歲（陪跑者須年滿 18 歲）。虛擬跑最低年齡：虛擬全馬及半馬 18 歲、Virtual 10K 15 歲、Virtual 5K 10 歲。",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2026-12-31",
    "deadlineTime": "23:59",
    "deadlineTz": "印度時間",
    "deadlineTzEn": "India time",
@@ -17052,8 +17052,8 @@
    "venueEn": "Cape Town; finish: UCT Rugby Fields",
    "organiser": "Two Oceans Marathon NPC",
    "eventsNote": "4 月 3 日半程馬拉松（21.1K）；4 月 4 日超級馬拉松（56K）；另有 3 月 31 日夜跑 8K、4 月 1 日友誼跑 4.5K、4 月 2 日越野跑 12/18/24K",
-   "entryMethod": "半馬及超馬抽籤已於 2026 年 8 月結束；國際跑手而家要經官方國際旅遊夥伴 Marathon Tours & Travel 報名",
-   "feeNote": "半馬：南非持牌跑手 R450（未持牌另加 R95 臨時牌照費）、TOMi 優先名額 R1,450、國際跑手 £98；超馬：南非持牌跑手 R840、TOMi R1,840、國際跑手 £140",
+   "entryMethod": "半馬及超馬抽籤已於 2026 年 8 月結束；國際及非洲其他地區跑手毋須抽籤，須經官方國際旅遊夥伴 Marathon Tours & Travel 報名，報名截止日期官方未有公布。南非跑手可於 2027 年 3 月 1 日（半馬）或 3 月 10 日（超馬）或之前辦理同組別替補轉讓，替補費 R210 由接手跑手繳付。",
+   "feeNote": "半馬：南非持牌跑手 R450（未持牌另加 R95 臨時牌照費）、TOMi 優先名額 R1,450（TOMi 未持牌跑手同樣另加 R95）、非洲其他地區跑手 £37、國際跑手 £98；超馬：南非持牌跑手 R840、TOMi R1,840、非洲其他地區跑手 £46、國際跑手 £140；夜跑 8K：南非跑手 R320、國際及非洲其他地區跑手 £14；友誼跑 4.5K：南非跑手 R250、國際及非洲其他地區跑手 £11；越野跑：南非跑手 24K R950／18K R750／12K R550，國際及非洲其他地區跑手 24K £43／18K £34／12K £25",
    "entryDeadline": null,
    "entryOpenDate": "2026-08-05",
    "ballotOpenDate": "2026-08-05",
@@ -17072,12 +17072,12 @@
    "sourceUrl": "https://www.twooceansmarathon.org.za/ttom-2027-entries-open-for-night-run-friendship-run-trail-runs-and-ultra-half-marathon-ballot/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-22",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Half marathon: South African licensed runners R450 (unlicensed runners add a R95 temporary licence fee), TOMi priority entries R1,450, international runners £98; ultra marathon: South African licensed runners R840, TOMi R1,840, international runners £140",
+   "feeNoteEn": "Half marathon: South African licensed runners R450 (unlicensed runners add a R95 temporary licence fee), TOMi priority entries R1,450 (TOMi unlicensed runners also add R95), Rest of Africa runners £37, international runners £98; ultra marathon: South African licensed runners R840, TOMi R1,840, Rest of Africa £46, international £140; Night Run 8K: South African R320, international & Rest of Africa £14; Friendship Run 4.5K: South African R250, international & Rest of Africa £11; Trail Runs: South African 24K R950 / 18K R750 / 12K R550, international & Rest of Africa 24K £43 / 18K £34 / 12K £25",
    "guideStepsEn": [
     "Entries are by ballot: create an account on the official site or designated platform and apply within the announced application period (most charge only if you are drawn).",
     "Watch for the official ballot result date; if drawn, confirm and pay within the deadline or the place is cancelled.",
@@ -17086,7 +17086,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "年齡限制（以比賽日計）：超級馬拉松參賽者須年滿 20 歲，半程馬拉松參賽者須年滿 16 歲。超馬組別須於 2026 年 5 月 1 日至 2027 年 3 月 7 日期間，於官方認可計時賽道完成全馬 5 小時內（較長距離按官方對照表）；半馬不設資格成績，但須於 2027 年 2 月 28 日前提交官方賽事成績作起步分組。",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -17169,8 +17169,16 @@
     {
      "type": "tour",
      "status": "open",
-     "noteZh": "半馬及超馬抽籤已結束；國際跑手現經官方國際旅遊夥伴 Marathon Tours & Travel 報名。",
-     "noteEn": "The half marathon and ultra ballots have closed; international runners now enter through the official international travel partner, Marathon Tours & Travel."
+     "noteZh": "半馬及超馬抽籤已結束；國際及非洲其他地區跑手現經官方國際旅遊夥伴 Marathon Tours & Travel 報名，報名截止日期官方未有公布。",
+     "noteEn": "The half marathon and ultra ballots have closed; international and Rest of Africa runners now enter through the official international travel partner, Marathon Tours & Travel. No entry deadline for international runners has been published."
+    },
+    {
+     "type": "other",
+     "status": "open",
+     "nameZh": "替補轉讓（南非跑手）",
+     "nameEn": "Substitutions (South African runners)",
+     "noteZh": "只限南非跑手、同組別轉讓，2026 年 11 月 16 日起開放：半馬於 2027 年 3 月 1 日午夜截止、超馬於 2027 年 3 月 10 日午夜截止；替補費 R210 由接手跑手繳付。",
+     "noteEn": "South African runners only, same distance only, open from 16 November 2026: substitutions close at midnight on 1 March 2027 for the half marathon and 10 March 2027 for the ultra; the R210 substitution fee is payable by the replacement runner."
     }
    ],
    "fee": {
@@ -17195,6 +17203,126 @@
       "fxSrv": true,
       "fxCard": true,
       "labelEn": "Ultra marathon 56K — International runners"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "半馬・非洲其他地區跑手",
+      "amount": 37,
+      "currency": "GBP",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Half marathon — Rest of Africa runners"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "超馬 56K・非洲其他地區跑手",
+      "amount": 46,
+      "currency": "GBP",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Ultra marathon 56K — Rest of Africa runners"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "夜跑 8K・南非跑手",
+      "amount": 320,
+      "currency": "ZAR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Night Run 8K — South African runners"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "夜跑 8K・國際及非洲其他地區跑手",
+      "amount": 14,
+      "currency": "GBP",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Night Run 8K — International & Rest of Africa runners"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "友誼跑 4.5K・南非跑手",
+      "amount": 250,
+      "currency": "ZAR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Friendship Run 4.5K — South African runners"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "友誼跑 4.5K・國際及非洲其他地區跑手",
+      "amount": 11,
+      "currency": "GBP",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Friendship Run 4.5K — International & Rest of Africa runners"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "越野跑 24K・南非跑手",
+      "amount": 950,
+      "currency": "ZAR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Trail Run 24K — South African runners"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "越野跑 18K・南非跑手",
+      "amount": 750,
+      "currency": "ZAR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Trail Run 18K — South African runners"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "越野跑 12K・南非跑手",
+      "amount": 550,
+      "currency": "ZAR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Trail Run 12K — South African runners"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "越野跑 24K・國際及非洲其他地區跑手",
+      "amount": 43,
+      "currency": "GBP",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Trail Run 24K — International & Rest of Africa runners"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "越野跑 18K・國際及非洲其他地區跑手",
+      "amount": 34,
+      "currency": "GBP",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Trail Run 18K — International & Rest of Africa runners"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "越野跑 12K・國際及非洲其他地區跑手",
+      "amount": 25,
+      "currency": "GBP",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Trail Run 12K — International & Rest of Africa runners"
      }
     ],
     "surcharges": [],
@@ -17268,7 +17396,8 @@
    "openRouteNoteEn": "The South African ballot has closed; international runners never needed the ballot and can currently enter via the official travel partner Marathon Tours & Travel (see entry routes).",
    "qualifyNoteEn": "Age limits (on race day): ultra marathon entrants must be aged 20 or over, and half marathon entrants aged 16 or over. Ultra entrants must complete a marathon in under 5 hours (longer distances per the official table) on an officially timed course between 1 May 2026 and 7 March 2027. The half marathon has no qualifying standard, but an official race result must be submitted by 28 February 2027 for start-batch seeding.",
    "startTime": "05:15（超馬，4 月 4 日）・06:30（半馬，4 月 3 日）",
-   "startTimeEn": "05:15 (Ultra, 4 April) · 06:30 (Half, 3 April)"
+   "startTimeEn": "05:15 (Ultra, 4 April) · 06:30 (Half, 3 April)",
+   "entryMethodEn": "The half marathon and ultra ballots closed in August 2026; international and Rest of Africa runners do not enter the ballot and enter through the official international travel partner, Marathon Tours & Travel — no entry deadline for them has been published. South African runners may arrange a same-distance substitution until 1 March 2027 (half marathon) or 10 March 2027 (ultra), with the R210 substitution fee payable by the replacement runner."
   },
   {
    "sourceKey": "im703-oceanside-2027",
@@ -17521,14 +17650,14 @@
    "sourceUrl": "https://www.asicsmarathondeparis.com/en/faq",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-22",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
    "tbcKind": null,
    "entryType": "ballot",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2026-12-31",
    "keyRace": true,
    "guideStepsEn": [
     "Register free for the ballot on the official platform between 8 and 30 September 2026 (individually or in a team of two to six).",
@@ -17541,10 +17670,10 @@
    "entryRoutes": [
     {
      "type": "charity",
-     "noteZh": "經官方慈善平台從約 60 間夥伴慈善機構中選擇一間申請，獲接納後繳付 €85 參加費（不設退款、不計入籌款額），並須籌得至少 €420 捐款，達標後號碼布即獲確認；報名於 2027 年 3 月 17 日截止。",
-     "noteEn": "Apply to one of around 60 partner charities via the official charity platform; if accepted, pay a €85 participation fee (non-refundable and not counted toward the target) and raise at least €420 in donations — the bib is confirmed once €420 is reached; registration closes on 17 March 2027.",
+     "noteZh": "經官方慈善平台從約 60 間夥伴慈善機構中選擇一間申請，獲接納後繳付 €85 參加費（不設退款、不計入籌款額），並須於 2027 年 2 月 15 日或之前經 Alvarum 籌得至少 €420 捐款，達標後號碼布即獲確認；未達標者，慈善機構可取消其報名並將名額轉予他人。",
+     "noteEn": "Apply to one of around 60 partner charities via the official charity platform; if accepted, pay a €85 participation fee (non-refundable and not counted toward the target) and raise at least €420 in donations through Alvarum by 15 February 2027 — the bib is confirmed once the target is reached, and the charity may cancel the entry and reallocate the place if it is not.",
      "status": "open",
-     "closeDate": "2027-03-17",
+     "closeDate": "2027-02-15",
      "nameZh": "慈善號碼布（Dossard Engagé）",
      "nameEn": "Charity bib (Dossard Engagé)"
     },
@@ -17553,8 +17682,33 @@
      "status": "open",
      "nameZh": "官方號碼布重新分配平台（Second Chance）",
      "nameEn": "Official bib reallocation platform (Second Chance)",
-     "noteZh": "主辦單位的官方平台已於 2026 年 12 月 15 日開放，退出跑手的號碼布經平台重新分配；平台以外的轉讓一律禁止。",
-     "noteEn": "The organiser's official platform opened on 15 December 2026; bibs released by runners who cannot race are reallocated through the platform, and any transfer outside it is forbidden."
+     "noteZh": "主辦單位的官方平台已於 2026 年 12 月 15 日開放，退出跑手的號碼布經平台重新分配；平台以外的轉讓一律禁止。購買截止為 2027 年 3 月 14 日 23:59（巴黎時間；香港時間 3 月 15 日 06:59），截止後不再放出名額。",
+     "noteEn": "The organiser’s official platform opened on 15 December 2026; bibs released by runners who cannot race are reallocated through the platform, and any transfer outside it is forbidden. The purchase deadline is 14 March 2027 at 23:59 Paris time (06:59 Hong Kong time on 15 March); no places are offered after it.",
+     "closeDate": "2027-03-14"
+    },
+    {
+     "type": "other",
+     "status": "open",
+     "nameZh": "企業號碼布",
+     "nameEn": "Corporate entries",
+     "noteZh": "企業可經官方企業途徑為員工報名，詳情及申請表格見官方企業頁面；收費及截止日期官方未有公布。",
+     "noteEn": "Companies can enter employees through the official corporate track; details and the contact form are on the official corporate entries page. No price or deadline is published."
+    },
+    {
+     "type": "tour",
+     "status": "open",
+     "nameZh": "官方合作旅行社套餐",
+     "nameEn": "Official tour operators",
+     "noteZh": "大會於官方頁面按國家列出合作旅行社（包括 Marathon Tours & Travel、Sports Tours International 等）；套餐價格及報名截止日期由各旅行社公布，大會官方頁面未有刊出。",
+     "noteEn": "The organiser lists partner tour operators by country on its official page (including Marathon Tours & Travel and Sports Tours International); package prices and entry deadlines are published by each operator, not on the organiser’s site."
+    },
+    {
+     "type": "charity",
+     "status": "open",
+     "nameZh": "國際慈善號碼布（英國、美國、愛爾蘭）",
+     "nameEn": "International charity entries (UK, US, Ireland)",
+     "noteZh": "大會於官方頁面列出英國、美國及愛爾蘭的夥伴慈善機構；各機構的籌款目標、參加費及截止日期由各慈善機構自訂，大會官方頁面未有公布統一金額或日期。",
+     "noteEn": "The organiser lists partner charities in the UK, the US and Ireland on its official page; fundraising targets, participation fees and deadlines are set by each charity, and no single amount or date is published on the organiser’s listing."
     }
    ],
    "fee": {
@@ -19535,8 +19689,8 @@
    "venue": "起點：Schiedamsedijk（伊拉斯謨橋旁）；終點：Coolsingel",
    "organiser": "Golazo Sports",
    "eventsNote": "全程馬拉松、四分一馬拉松、City Run 4.2K、兒童跑、健行 5/10/15K",
-   "entryMethod": "跑手須先於官方網站免費預先登記，取得個人報名連結後，於開售日以先到先得方式報名；2026 年 11 月 4 日主輪開售的 18,000 個名額即日售罄，大會其後於 12 月 1 日向已預先登記的跑手加售 3,500 個名額，亦已售罄。一般名額售罄後，可免費加入官方候補名單或經官方平台轉讓名額；另快速跑手邀請及 Super Marathon Masters 專屬報名程序開放至 2027 年 3 月 1 日（見報名途徑）。",
-   "feeNote": "€155（24 歲以下鹿特丹居民 €116）",
+   "entryMethod": "跑手須先於官方網站免費預先登記，取得個人報名連結後，於開售日以先到先得方式報名；2026 年 11 月 4 日主輪開售的 18,000 個名額即日售罄。一般名額售罄後，可加入官方候補名單（候補詳情及截止日期官方尚未公布）或經官方平台轉讓名額（轉讓截止日期官方未公布）；另快速跑手邀請開放至 2027 年 3 月 1 日，Super Marathon Masters 設專屬報名程序（截止日期官方未公布）（見報名途徑）。",
+   "feeNote": "€155",
    "entryDeadline": "2026-11-04",
    "entryOpenDate": "2026-11-04",
    "ballotOpenDate": null,
@@ -19550,28 +19704,28 @@
     "先做免費預報名：2026 年 10 月 20 日 10:00（中歐夏令時間；香港時間 16:00）至 11 月 3 日 10:00（中歐時間；香港時間 17:00），不設收費。",
     "預報名者於 11 月 3 日 17:00 前收到個人報名連結；正式報名只經個人連結進行（11 月 4 日開報，舊預報名者 10:00、新預報名者 14:00，中歐時間）。",
     "經個人連結完成報名及付款 €155 方算成功；全馬現已售罄。",
-    "售罄後可登記官方免費候補名單（獲配名額須於 24 小時內確認）；轉讓只可經官方平台 My Dashboard 辦理。"
+    "售罄後可登記官方候補名單（候補詳情及截止日期官方尚未公布）；轉讓只可經官方平台 My Dashboard 辦理（轉讓截止日期官方未公布）。"
    ],
    "sourceUrl": "https://nnmarathonrotterdam.nl/en/pre-registration/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-22",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2026-12-31",
    "keyRace": true,
-   "feeNoteEn": "€155 (Rotterdam residents under 24: €116)",
+   "feeNoteEn": "€155",
    "guideStepsEn": [
     "Start with free pre-registration: 20 October 2026 10:00 CEST (16:00 Hong Kong time) to 3 November 2026 10:00 CET (17:00 Hong Kong time); no charge.",
     "Pre-registrants receive a personal registration link by 17:00 on 3 November; registration is only possible via that link (opens 4 November, 10:00 for returning 2026 pre-registrants and 14:00 for new pre-registrants, Central European Time).",
     "Complete registration and payment of EUR 155 via your personal link; the marathon is now sold out.",
-    "After sell-out, join the free official waiting list (offers must be accepted within 24 hours); transfers are only possible via My Dashboard on the official platform."
+    "After sell-out, join the official waiting list (details and closing date not yet announced); transfers are only possible via My Dashboard on the official platform (no transfer deadline published)."
    ],
-   "entryMethodEn": "Runners first pre-register free on the official website to receive a personal entry link, then enter first come, first served on the sale day. The 18,000 places in the main sale on 4 November 2026 sold out the same day; a further 3,500 places released on 1 December 2026 to pre-registered runners have also sold out. After the general sell-out, runners may join the free official waiting list or take a place transfer via the official platform; in addition, the fast-runner invitation and the separate Super Marathon Masters registration procedure remain open until 1 March 2027 (see entry routes).",
+   "entryMethodEn": "Runners first pre-register free on the official website to receive a personal entry link, then enter first come, first served on the sale day; the 18,000 places in the main sale on 4 November 2026 sold out the same day. After the general sell-out, runners may join the official waiting list (details and closing date not yet announced) or take a place transfer via the official platform (no transfer deadline published); in addition, the fast-runner invitation remains open until 1 March 2027 and the Super Marathon Masters has a separate registration procedure (no deadline published) (see entry routes).",
    "eventsNoteEn": "Marathon, quarter marathon, City Run 4.2K, kids run, walks 5/10/15K",
    "fee": {
     "status": "published",
@@ -19585,16 +19739,6 @@
       "fxSrv": true,
       "fxCard": true,
       "labelEn": "Marathon"
-     },
-     {
-      "kind": "entry",
-      "labelZh": "24 歲以下鹿特丹居民",
-      "amount": 116,
-      "currency": "EUR",
-      "unit": null,
-      "fxSrv": true,
-      "fxCard": true,
-      "labelEn": "Rotterdam residents under 24"
      }
     ],
     "surcharges": [],
@@ -19788,13 +19932,30 @@
      "nameZh": "Super Marathon Masters 專屬報名",
      "nameEn": "Super Marathon Masters (separate registration)",
      "status": "open",
-     "closeDate": "2027-03-01",
-     "noteZh": "忠誠計劃：曾完成至少 10 次鹿特丹馬拉松（或已完成 9 次、正申請第 10 次參賽）並列入官方成績的跑手，經專屬表格報名，毋須預先登記，收費 €155；須於賽前聯絡大會並提交過往參賽證明。完成 20 次或以上者獲免費報名代碼，第 21 次起參賽免費。",
-     "noteEn": "Loyalty programme for runners with at least 10 Rotterdam Marathon finishes in the official results (or 9 finishes when entering their 10th): register on the separate form — no pre-registration needed — at €155; you must contact the organiser before the event with proof of previous finishes. Runners with 20 or more finishes receive a promo code for free entry, and from the 21st participation onwards entry is free."
+     "noteZh": "忠誠計劃：第 10 次或以上參賽的跑手（須已完成至少 9 次鹿特丹馬拉松並列入官方成績）經專屬表格報名，毋須預先登記，收費 €155；須於賽前聯絡大會並提交過往參賽證明。完成 20 次或以上者獲免費報名代碼，第 21 次起參賽免費。專屬報名截止日期官方未有公布。",
+     "noteEn": "Loyalty programme for runners whose upcoming edition will be their 10th or later participation (they must have finished at least 9 Rotterdam Marathons and appear in the official results): register on the separate form — no pre-registration needed — at €155; you must contact the organiser before the event with proof of previous finishes. Runners with 20 or more finishes receive a promo code for free entry, and from the 21st participation onwards entry is free. No Masters registration deadline has been published."
+    },
+    {
+     "type": "waitlist",
+     "status": "open",
+     "nameZh": "官方候補名單",
+     "nameEn": "Official waiting list",
+     "noteZh": "一般名額售罄後可經官方加入候補名單；候補詳情及截止日期官方尚未公布（大會表示詳情將於稍後公布）。",
+     "noteEn": "After the general sell-out you can join the official waiting list; its details and closing date have not yet been announced (the organiser says more information will follow)."
+    },
+    {
+     "type": "other",
+     "status": "open",
+     "nameZh": "名額轉讓",
+     "nameEn": "Place transfer",
+     "noteZh": "全馬名額只可經官方平台 My Dashboard 轉讓予第三者；轉讓截止日期官方未有公布。",
+     "noteEn": "Marathon places may be transferred to a third party only via My Dashboard on the official platform; no transfer deadline has been published."
     }
    ],
    "startTime": "09:30",
-   "startTimeEn": "09:30"
+   "startTimeEn": "09:30",
+   "qualifyNote": "全程馬拉松參賽者須年滿 18 歲（大會 2027 年個人一般條款第 2.1 條）。",
+   "qualifyNoteEn": "Marathon entrants must have reached the age of 18 (Article 2.1 of the organiser’s 2027 individual general conditions)."
   },
   {
    "sourceKey": "im-penghu-2027",
@@ -19929,7 +20090,7 @@
    "organiser": "UTMB World Series",
    "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
    "entryMethod": "混合制：中國內地跑手經國內報名平台預報名並付款（據國內平台公布：2026 年 11 月 12 日至 12 月 20 日；確實截止時刻官方未有公布），抽籤結果據報於 2026 年 12 月 30 日 10:00（中國時間）公布，其後設補錄時段至 2027 年 3 月 15 日；國際跑手經官方報名頁的國際連結直接報名，國際連結的條款及日期官方未有另行公布，以該連結頁面顯示為準。",
-   "feeNote": "國際報名平台（MyUTMB）標準價：DMG 100K US$153、CMG 65K US$107、MMG 51K US$85、NMG 35K US$71、EMG 20K US$51。抽籤後設補充報名時段（2026 年 12 月 30 日 10:00 至 2027 年 3 月 15 日 23:59，按付款次序候補），補充報名價較高：100K US$170、65K US$119、51K US$95、35K US$80、20K US$58。FMG 10K 於國際平台暫未開放。中國內地跑手經隆景體育平台報名，人民幣價格請登入該平台查閱。",
+   "feeNote": "國際報名平台（MyUTMB）標準價：DMG 100K US$153、CMG 65K US$107、MMG 51K US$85、NMG 35K US$71、EMG 20K US$51。抽籤後設補充報名時段（2026 年 12 月 30 日 10:00 至 2027 年 3 月 15 日 23:59，按付款次序候補），補充報名價較高：100K US$170、65K US$119、51K US$95、35K US$80、20K US$58。官方網站六個組別（包括 10K）均標示「Registrations open」；10K 的國際平台費用官方未有公布。中國內地跑手經隆景體育平台報名，人民幣價格請登入該平台查閱。",
    "entryDeadline": null,
    "entryOpenDate": "2026-11-12",
    "ballotOpenDate": "2026-11-12",
@@ -19940,7 +20101,7 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；部分長距離組別要求有效的 UTMB Index。",
+    "先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料。",
     "途徑按居住地分：中國內地跑手於國內平台預報名並付款參加抽籤（2026 年 11 月 12 日至 12 月 20 日），抽籤結果公布後按官方安排確認名額，其後設補錄時段至 2027 年 3 月 15 日；國際跑手經官方報名頁的國際連結直接報名，條款及日期以該連結頁面顯示為準。",
     "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
     "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
@@ -19948,14 +20109,14 @@
    "sourceUrl": "https://mogan.utmb.world",
    "note": "比賽地點以官方頁面為準。",
    "lastYearNote": null,
-   "verifiedAt": "2026-12-23",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Standard prices on the international entry platform (MyUTMB): DMG 100K US$153, CMG 65K US$107, MMG 51K US$85, NMG 35K US$71, EMG 20K US$51. A supplementary entry window follows the draw (30 December 2026, 10:00 to 15 March 2027, 23:59; waitlist in order of payment) at higher prices: 100K US$170, 65K US$119, 51K US$95, 35K US$80, 20K US$58. The FMG 10K is not yet open on the international platform. China-resident runners enter via the Lungking platform; please log in there to see the CNY prices.",
+   "feeNoteEn": "Standard prices on the international entry platform (MyUTMB): DMG 100K US$153, CMG 65K US$107, MMG 51K US$85, NMG 35K US$71, EMG 20K US$51. A supplementary entry window follows the draw (30 December 2026, 10:00 to 15 March 2027, 23:59; waitlist in order of payment) at higher prices: 100K US$170, 65K US$119, 51K US$95, 35K US$80, 20K US$58. The official site lists all six categories, including the 10K, as “Registrations open”; no international-platform fee for the 10K has been published. China-resident runners enter via the Lungking platform; please log in there to see the CNY prices.",
    "guideStepsEn": [
-    "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
+    "First create a MyUTMB account at utmb.world and complete your profile.",
     "Routes differ by residence: Chinese residents pre-register on the domestic platform and go through a draw; runners outside China register directly via the link on the official registrations page.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
@@ -19964,7 +20125,7 @@
    "ballotResultTime": "10:00",
    "startTime": "20:00（100K，4 月 16 日）・22:00（50K，4 月 16 日）・07:00（65K，4 月 17 日）・09:00（35K，4 月 17 日）・09:00（20K，4 月 18 日）・10:00（10K，4 月 18 日）",
    "startTimeEn": "20:00 (100K, 16 Apr) · 22:00 (50K, 16 Apr) · 07:00 (65K, 17 Apr) · 09:00 (35K, 17 Apr) · 09:00 (20K, 18 Apr) · 10:00 (10K, 18 Apr)",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "nameJa": "莫干山 by UTMB",
    "organiserJa": "UTMBワールドシリーズ",
    "venueJa": "浙江省徳清・莫干山",
@@ -20717,8 +20878,8 @@
    "venue": "起點：Hopkinton；終點：波士頓 Boylston Street（Copley Square）",
    "organiser": "Boston Athletic Association (B.A.A.)",
    "eventsNote": "全程馬拉松（42.195 公里）",
-   "entryMethod": "跑手須先在認證全馬賽事跑出年齡組別達標時間，再於指定登記週內經Athletes' Village提交申請，主辦機構按跑手較達標時間快出的幅度取錄，並非先到先得。未達標者可申請官方慈善計劃的邀請名額，並須達到個別慈善機構的籌款要求。",
-   "feeNote": "US$270",
+   "entryMethod": "跑手須先在認證全馬賽事跑出年齡組別達標時間，再於指定登記週內經Athletes' Village提交申請，主辦機構按跑手較達標時間快出的幅度取錄，並非先到先得。未達標者可申請官方慈善計劃的邀請名額，並須達到個別慈善機構的籌款要求。另設國際旅行社計劃（ITP）：只限美國境外居民，經 B.A.A. 認可旅行社報名（名單上沒有香港旅行社）。",
+   "feeNote": "US$270（只適用於已截止的達標報名，於取錄後才收取）",
    "entryDeadline": "2026-09-18",
    "entryOpenDate": "2026-09-14",
    "ballotOpenDate": null,
@@ -20737,7 +20898,7 @@
    "sourceUrl": "https://www.baa.org/races/boston-marathon/qualify/",
    "note": "第 131 屆；2027 年實際入圍線比達標標準快 5 分 17 秒，另設約 1,000 個 Boston Qualifier 抽選名額。",
    "lastYearNote": null,
-   "verifiedAt": "2026-12-22",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -20745,7 +20906,7 @@
    "tbcKind": null,
    "entryType": "qualifying",
    "qualifyNote": "參賽者於比賽日須年滿 18 歲，並須於認證全馬賽事跑出所屬年齡組別的達標時間（以淨時間計；按比賽日年齡分組，男子／女子及非二元性別：18至34歲 2:55:00／3:25:00、35至39歲 3:00:00／3:30:00、40至44歲 3:05:00／3:35:00、45至49歲 3:15:00／3:45:00、50至54歲 3:20:00／3:50:00、55至59歲 3:30:00／4:00:00、60至64歲 3:50:00／4:20:00、65至69歲 4:05:00／4:35:00、70至74歲 4:20:00／4:50:00、75至79歲 4:35:00／5:05:00、80歲或以上 4:50:00／5:20:00）。2027年實際取錄門檻為較達標時間快5分17秒，達標本身不保證獲取錄；未達取錄門檻的達標者會自動進入 Boston Qualifier Selection，由主辦機構隨機抽出約1,000人取錄。淨落差調整：達標成績如來自淨落差1,500至2,999呎的賽道，成績須加5分鐘計；3,000至5,999呎加10分鐘；6,000呎或以上之賽道成績不獲接納。",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2026-12-31",
    "keyRace": true,
    "guideStepsEn": [
     "This race has no public entry: you must first meet the time standard or earn a place at an officially recognised qualifying race.",
@@ -20763,10 +20924,10 @@
     "The result must be run in the qualifying window that opened on 13 September 2025",
     "Apply through a BAA Athletes Village account during the registration week"
    ],
-   "entryMethodEn": "Runners must first run an age-group qualifying time in a certified marathon, then apply via Athletes' Village during the set registration week; the organiser accepts runners by how far inside the standard they are - it is not first come, first served. Runners who miss the standard may apply for an invitational place through the official charity programme and must meet that charity's fundraising requirement.",
+   "entryMethodEn": "Runners must first run an age-group qualifying time in a certified marathon, then apply via Athletes' Village during the set registration week; the organiser accepts runners by how far inside the standard they are - it is not first come, first served. Runners who miss the standard may apply for an invitational place through the official charity programme and must meet that charity's fundraising requirement. An International Tour Program (ITP) is also available to non-US residents through B.A.A.-listed operators (no Hong Kong operator is listed).",
    "eventsNoteEn": "Marathon (42.195 km)",
-   "openRouteNote": "達標登記已截止；官方慈善計劃的機構仍在招募跑手，名額與籌款要求由個別機構訂定。",
-   "openRouteNoteEn": "Qualifying registration has closed. Organisations in the official charity program are still recruiting runners; places and fundraising requirements are set by each organisation.",
+   "openRouteNote": "達標登記已截止；官方慈善計劃的機構仍在個別招募跑手，名額、截止日期與籌款要求由個別機構訂定；另設國際旅行社計劃（ITP），只限美國境外居民，經 B.A.A. 認可旅行社報名。",
+   "openRouteNoteEn": "Qualifying registration has closed. Organisations in the official charity program are still recruiting individually; places, deadlines and fundraising requirements are set by each organisation. The International Tour Program (ITP) is also available to non-US residents through B.A.A.-listed operators.",
    "nameJa": "ボストンマラソン",
    "organiserJa": "ボストン陸上競技協会（B.A.A.）",
    "venueJa": "スタート：ホプキントン。フィニッシュ：ボストンのボイルストン通り（コプリー広場）",
@@ -20785,8 +20946,16 @@
     {
      "type": "charity",
      "status": "open",
-     "noteZh": "官方慈善計劃的機構仍在招募跑手，名額與籌款要求由個別機構訂定。",
-     "noteEn": "Organisations in the official charity programme are still recruiting runners; places and fundraising requirements are set by each organisation."
+     "noteZh": "官方慈善計劃共有 215 間成員機構，個別機構仍在招募跑手；慈善名額的截止日期及最低籌款額由各機構自行訂定，B.A.A. 沒有公布統一截止日期或統一最低籌款額。總成本為該機構的最低籌款額，加賽事報名費及機構行政費（如有），各機構不同，申請前須向該機構確認。US$270 只適用於已截止的達標報名，並非慈善名額價格。",
+     "noteEn": "The official charity programme has 215 member organisations, recruited by each charity individually. Charity deadlines and fundraising minimums are set by each charity — the B.A.A. publishes no single deadline or minimum. Total cost is that charity’s fundraising minimum plus the race registration fee and any team or admin fee, and varies by charity; confirm with the charity before applying. US$270 was the fee for accepted qualifiers only, and qualifier registration is now closed."
+    },
+    {
+     "type": "tour",
+     "status": "open",
+     "nameZh": "國際旅行社計劃（ITP）",
+     "nameEn": "International Tour Program (ITP)",
+     "noteZh": "B.A.A. 已公布第 131 屆認可旅行社名單，旅行社只可售予美國境外居民（至少 80% 須為該旅行社所在國家／地區居民），參加者仍須自行完成賽事登記及簽署豁免書。名額、截止日期及套票價格由各旅行社自行訂定；名單上沒有香港旅行社，香港跑手須直接向名單上的旅行社查詢是否接受其申請及是否尚有名額。",
+     "noteEn": "The B.A.A. has finalised its operator list for the 131st Boston Marathon. Operators may sell only to athletes living outside the United States (at least 80% to residents of the operator’s country), and runners must still submit their own registration and waiver. Places, deadlines and package prices are set by each operator. No Hong Kong operator is listed, so Hong Kong runners should contact a listed operator directly to confirm eligibility and availability."
     }
    ],
    "fee": {
@@ -20938,7 +21107,7 @@
     "sourcesLineEn": "Source: official Boston Athletic Association website — Info for Athletes page, checked 19 December 2026; 2027 Expo dates and the start schedule have not yet been published."
    },
    "coreTier": 1,
-   "feeNoteEn": "US$270 (charged only once an athlete is accepted)",
+   "feeNoteEn": "US$270 (qualifier route only, now closed; charged only once an athlete is accepted)",
    "qualifyNoteEn": "Entrants must be 18 or older on race day and run the qualifying standard for their age group at a certified marathon (net/chip time; age on race day; men / women and non-binary: 18–34 2:55:00 / 3:25:00, 35–39 3:00:00 / 3:30:00, 40–44 3:05:00 / 3:35:00, 45–49 3:15:00 / 3:45:00, 50–54 3:20:00 / 3:50:00, 55–59 3:30:00 / 4:00:00, 60–64 3:50:00 / 4:20:00, 65–69 4:05:00 / 4:35:00, 70–74 4:20:00 / 4:50:00, 75–79 4:35:00 / 5:05:00, 80 and over 4:50:00 / 5:20:00). For 2027 the acceptance cut-off was 5 minutes 17 seconds under the standard, so meeting the standard does not guarantee entry; qualifiers who miss the cut-off are automatically entered into the Boston Qualifier Selection, under which approximately 1,000 are randomly selected. Downhill index: a qualifying time from a course with a net downhill of 1,500–2,999 feet has 5 minutes added; 3,000–5,999 feet adds 10 minutes; courses with a net downhill of 6,000 feet or more are not accepted.",
    "noteEn": "The 131st edition; the actual 2027 acceptance line was 5 minutes 17 seconds faster than the qualifying standard, with about 1,000 additional Boston Qualifier draw places."
   },
@@ -21167,7 +21336,7 @@
    "sourceUrl": "https://en.mtfuji100.com/racers/regarding/",
    "note": "前身係 UTMF（Ultra-Trail Mt. Fuji），日本最具代表性嘅百英里越野賽。",
    "lastYearNote": null,
-   "verifiedAt": "2026-12-22",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -21184,10 +21353,10 @@
    "ballotOpenTimeHkt": "11:00",
    "ballotCloseTime": "23:59",
    "ballotCloseTimeHkt": "22:59",
-   "qualifyNote": "須於比賽日年滿 18 歲，並於一般報名開始前兩年內完成 ITRA 認證賽事（須可於 ITRA 查證）：FUJI100mi — 一場 4 分或以上，或兩場 3 分或以上；KAI70k — 一場 2 分或以上；ASUMI40k — 一場 1 分或以上。一般組別超額時抽籤，另設優先名額、捐贈名額（先到先得）等途徑；SAKUYA 及 Mini 組別先到先得，報名至 2027 年 2 月 28 日。Mt.FUJI100 Mini（大會最後一日 4 月 25 日舉行）供 3 歲至小學生參加：親子組（未就學兒童＋家長）1.36 公里、小學低年級（1–3 年）1.36 公里、小學高年級（4–6 年）2.04 公里，全組別合共 200 個名額，先到先得，報名期 2026 年 11 月 2 日至 2027 年 2 月 28 日。",
+   "qualifyNote": "須於比賽日年滿 18 歲，並於一般報名開始前兩年內完成 ITRA 認證賽事（須可於 ITRA 查證）：FUJI100mi — 一場 4 分或以上，或兩場 3 分或以上；KAI70k — 一場 2 分或以上；ASUMI40k — 一場 1 分或以上。一般組別超額時抽籤，另設優先名額、捐贈名額（先到先得）等途徑；SAKUYA 及 Mini 組別先到先得，報名至 2027 年 2 月 28 日。Mt.FUJI100 Mini（大會最後一日 4 月 25 日舉行）供 3 歲至小學生參加：親子組（未就學兒童＋家長）1.36 公里、小學低年級（1–3 年）1.36 公里、小學高年級（4–6 年）2.04 公里，全組別合共 200 個名額，先到先得，報名期 2026 年 11 月 2 日至 2027 年 2 月 28 日。SAKUYA 參加資格（毋須 ITRA 積分）：8.6K 為中學生或以上；U20 5.7K 為中學生或以上、20 歲以下。SAKUYA 及 Mini 報名至 2027 年 2 月 28 日（星期日，日本時間）；官方未有公布當日截止時刻，故不列香港時間。",
    "startTime": "17:00 起分浪（FUJI100mi，4 月 23 日）・14:00（KAI70k，4 月 24 日）・12:00（ASUMI40k，4 月 24 日）",
    "startTimeEn": "From 17:00 in waves (FUJI100mi, 23 Apr) · 14:00 (KAI70k, 24 Apr) · 12:00 (ASUMI40k, 24 Apr)",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "entryRoutes": [
     {
      "type": "ballot",
@@ -21441,7 +21610,7 @@
      "labelEn": "SAKUYA and Mini entry closes"
     }
    ],
-   "qualifyNoteEn": "Runners must be 18 or older on race day and, within the two years before general entry opens, have completed ITRA-certified races verifiable on ITRA: FUJI100mi — one race of 4 points or more, or two races of 3 points or more; KAI70k — one race of 2 points or more; ASUMI40k — one race of 1 point or more. General categories are balloted if oversubscribed; priority places and donation places (first come, first served) are also available. SAKUYA and Mini are first come, first served, with entry open to 28 February 2027. Mt.FUJI100 Mini (held on the final day, 25 April) is for children aged 3 to primary-school age: parent-and-child (pre-school child + parent) 1.36 km, lower primary (grades 1–3) 1.36 km, upper primary (grades 4–6) 2.04 km; 200 places across all categories, first come first served, entry from 2 November 2026 to 28 February 2027.",
+   "qualifyNoteEn": "Runners must be 18 or older on race day and, within the two years before general entry opens, have completed ITRA-certified races verifiable on ITRA: FUJI100mi — one race of 4 points or more, or two races of 3 points or more; KAI70k — one race of 2 points or more; ASUMI40k — one race of 1 point or more. General categories are balloted if oversubscribed; priority places and donation places (first come, first served) are also available. SAKUYA and Mini are first come, first served, with entry open to 28 February 2027. Mt.FUJI100 Mini (held on the final day, 25 April) is for children aged 3 to primary-school age: parent-and-child (pre-school child + parent) 1.36 km, lower primary (grades 1–3) 1.36 km, upper primary (grades 4–6) 2.04 km; 200 places across all categories, first come first served, entry from 2 November 2026 to 28 February 2027. SAKUYA eligibility (no ITRA points required): 8.6K — junior high school students and above; U20 5.7K — junior high school students and above, under 20 years old. SAKUYA and Mini entry closes on 28 February 2027 (Sunday, Japan time); the organiser has not published a closing time for that day, so no Hong Kong time is shown.",
    "venueEn": "Mt Fuji foothills: start at Fujiyama Kodomo-no-Kuni (Fuji City, Shizuoka); finish at Fuji Hokuroku Park (Fujiyoshida, Yamanashi)",
    "entryMethodEn": "General categories enter via the Run Japan platform, with a ballot if oversubscribed (12:00 on 2 November 2026 to 23:59 on 15 November 2026, Japan time; results announced 1 December), and runners must meet the ITRA qualification requirements; priority places and donation places are also offered.",
    "noteEn": "Formerly the UTMF (Ultra-Trail Mt. Fuji), Japan's most iconic 100-mile trail race."
@@ -21693,16 +21862,16 @@
    "sourceUrl": "https://www.londonmarathonevents.co.uk/ballot",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-22",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
    "tbcKind": null,
    "entryType": "ballot",
-   "qualifyNote": "Good For Age僅限英國居民，達標成績須於2025年10月1日至2026年9月30日期間取得（18至39歲男子2:52以內、女子3:38以內，按年齡組遞增），名額6,000個按最快成績取錄；錦標賽組標準為全馬男子2:38以內、女子3:10以內（或半馬1:11:30／1:26:00以內），名額1,200個。",
-   "qualifyNoteEn": "Good For Age is limited to UK residents; qualifying times must be achieved between 1 October 2025 and 30 September 2026 (men aged 18–39 in 2:52 or under, women in 3:38 or under, increasing by age group), with 6,000 places allocated to the fastest times. Championship standards are a marathon in 2:38 or under for men / 3:10 or under for women (or a half marathon in 1:11:30 / 1:26:00 or under), with 1,200 places.",
-   "lastVerified": "2026-12-29",
+   "qualifyNote": "參賽者須於比賽日年滿 18 歲。Good For Age僅限英國居民，達標成績須於2025年10月1日至2026年9月30日期間取得（18至39歲男子2:52以內、女子3:38以內，按年齡組遞增），名額6,000個按最快成績取錄；錦標賽組標準為全馬男子2:38以內、女子3:10以內（或半馬1:11:30／1:26:00以內），名額1,200個。",
+   "qualifyNoteEn": "Participants must be aged 18 or over on race day. Good For Age is limited to UK residents; qualifying times must be achieved between 1 October 2025 and 30 September 2026 (men aged 18–39 in 2:52 or under, women in 3:38 or under, increasing by age group), with 6,000 places allocated to the fastest times. Championship standards are a marathon in 2:38 or under for men / 3:10 or under for women (or a half marathon in 1:11:30 / 1:26:00 or under), with 1,200 places.",
+   "lastVerified": "2026-12-31",
    "keyRace": true,
    "feeNoteEn": "UK local £79.99; international runners £275 (carbon offset fee included)",
    "guideStepsEn": [
@@ -21721,8 +21890,8 @@
    ],
    "entryMethodEn": "The public ballot registered free from 24 Apr to 1 May 2026 (one form for UK and overseas), results emailed on 9 Jul, drawn runners to confirm and pay by 16:00 BST on 31 Jul (23:00 Hong Kong time); other routes include Good For Age, championship entries, charity places and official overseas travel partners - the ballot and time-based routes are now closed.",
    "eventsNoteEn": "Marathon; in 2027 exceptionally held over two days (24 and 25 Apr), with ballot entrants assigned a day by the organiser, around 100,000 runners across both days",
-   "openRouteNote": "一般抽籤及達標組別已截止；官方慈善名額（星期六場次）仍可經主辦單位的慈善名單申請，另可經官方海外旅行社取得名額。",
-   "openRouteNoteEn": "The public ballot and qualifying entries have closed. Official charity places (for the Saturday race) are still available through the organiser’s charity listings, and official overseas tour operators also offer places.",
+   "openRouteNote": "一般抽籤及達標組別已截止；官方慈善名額（星期六及星期日兩日名單）仍可經主辦單位的慈善名單申請，另可經官方海外旅行社取得名額；兩者的截止日期均由個別機構／旅行社自訂，主辦單位未有公布統一日期。",
+   "openRouteNoteEn": "The public ballot and qualifying entries have closed. Official charity places (on both the Saturday and Sunday charity lists) are still available through the organiser’s charity listings, and official overseas tour operators also offer places; deadlines for both are set by each charity or operator, with no common date published by the organiser.",
    "nameJa": "ロンドンマラソン",
    "organiserJa": "ロンドンマラソン・イベンツ",
    "venueJa": "スタート：グリニッジ／ブラックヒース。フィニッシュ：ザ・マル",
@@ -21741,14 +21910,14 @@
     {
      "type": "charity",
      "status": "open",
-     "noteZh": "官方慈善名額（星期六場次）仍可經主辦單位的慈善名單申請；籌款最低金額由各慈善機構自訂，主辦單位並無公布劃一金額或總費用。",
-     "noteEn": "Official charity places (for Saturday’s race) are still available through the organiser’s charity listings; fundraising minimums are set by each charity, and the organiser publishes no single figure or total cost."
+     "noteZh": "官方慈善名額分星期六及星期日兩日名單，可經主辦單位的「Saturday Charity Entries」及「Sunday Charity Entries」名單揀選慈善機構，直接向該機構申請；主辦單位抽籤頁指目前尚餘少量慈善名額。籌款最低金額及申請截止日期由各慈善機構自訂，主辦單位並無公布劃一金額、總費用或統一截止日期。",
+     "noteEn": "Official charity places are listed separately for Saturday and Sunday — choose a charity from the organiser’s Saturday Charity Entries or Sunday Charity Entries lists and apply to that charity directly; the organiser’s ballot page states a limited number of charity places are still available. Fundraising minimums and application deadlines are set by each charity; the organiser publishes no single figure, total cost or common deadline."
     },
     {
      "type": "tour",
      "status": "open",
-     "noteZh": "官方海外旅行社亦有參賽名額。",
-     "noteEn": "Official overseas tour operators also offer places."
+     "noteZh": "官方海外旅行社亦有參賽名額；套票價格及報名截止日期由各旅行社自行訂定，主辦單位未有公布統一截止日期。",
+     "noteEn": "Official overseas tour operators also offer places; package prices and booking deadlines are set by each operator, and the organiser publishes no common deadline."
     },
     {
      "type": "qualifying",
@@ -22005,8 +22174,8 @@
    "venueEn": "Flowing Lake and Taitung Forest Park (start); finish: Taitung County Stadium",
    "organiser": "Challenge Family",
    "eventsNote": "226 全程（4 月 24 日）、113 半程（4 月 24 日）、51.5、Sprint 25.75K、青少年／兒童、TryTri（4 月 25 日）",
-   "entryMethod": "先到先得，只經官方 App 報名（大會列明為唯一報名途徑）；分齡組別不設抽籤或資格要求",
-   "feeNote": "226 公里：個人 NT$21,000、接力 NT$25,500；113 公里：個人 NT$12,000、接力 NT$17,500（另設限時優惠價，報名時以官方 App 顯示為準）",
+   "entryMethod": "先到先得，只經官方 App 報名（大會列明為唯一報名途徑）；分齡組別不設抽籤或資格要求；報名截止日期官方未有公布",
+   "feeNote": "226 公里：個人 NT$21,000、接力 NT$25,500；113 公里：個人 NT$12,000、接力 NT$17,500（另設限時優惠價，報名時以官方 App 顯示為準）；51.5、Sprint、青少年／兒童及 TryTri 組別費用，官方網站未有公布（報名只經官方 App，費用以 App 顯示為準）",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -22025,12 +22194,12 @@
    "sourceUrl": "https://www.challenge-taiwan.com/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-23",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "226 km: NT$21,000 individual, NT$25,500 relay; 113 km: NT$12,000 individual, NT$17,500 relay (limited-time prices also apply; the official app shows the price at entry)",
+   "feeNoteEn": "226 km: NT$21,000 individual, NT$25,500 relay; 113 km: NT$12,000 individual, NT$17,500 relay (limited-time prices also apply; the official app shows the price at entry); fees for the 51.5, Sprint, junior/kids and TryTri categories are not published on the official website (entry is via the official app only; the app shows the price at entry)",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -22038,7 +22207,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2026-12-31",
    "fee": {
     "status": "published",
     "items": [
@@ -22160,7 +22329,9 @@
      }
     ]
    },
-   "coreTier": 1
+   "coreTier": 1,
+   "qualifyNote": "各組別年齡下限官方網站未有公布，以官方 App 報名頁為準；分齡組別不設成績資格要求。",
+   "qualifyNoteEn": "Age minimums for each category are not published on the official website; see the entry pages in the official app. Age-group categories have no performance qualification requirement."
   },
   {
    "sourceKey": "im703-venice-jesolo-2027",
@@ -22459,8 +22630,8 @@
    "venueEn": "Start: Karolinenstraße (next to the exhibition centre)",
    "organiser": "MHV",
    "eventsNote": "全程馬拉松、半程馬拉松、接力",
-   "entryMethod": "先到先得；全程馬拉松（20,000 個）、半程馬拉松（10,000 個）及接力（1,500 隊）名額均已售罄，現只可經官方轉讓途徑向已報名跑手承接名額",
-   "feeNote": "官方網站未有列出報名費金額，報名時以官方平台顯示為準。",
+   "entryMethod": "先到先得；全程馬拉松（20,000 個）、半程馬拉松（10,000 個）及接力（1,500 隊）名額均已售罄，現只可經官方轉讓途徑向已報名跑手承接名額；轉讓須於 2027 年 3 月 25 日（官方報名截止日）或之前完成",
+   "feeNote": "名額已售罄，現只可經官方轉讓途徑承接：只收轉讓費——全馬 €25／半馬 €20（官方轉讓頁）；接力隊員互相更換免費，如連隊長一併更改收 €25（官方接力條款第 7 條）。原報名費由轉讓雙方私下議定。轉讓須於官方報名截止日 2027 年 3 月 25 日或之前完成（官方條款只寫「官方截止日」，官方半馬賽事頁列明該日為 2027 年 3 月 25 日）；接力轉讓的確實安排以主辦單位回覆為準。",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -22479,12 +22650,12 @@
    "sourceUrl": "https://haspa-marathon-hamburg.de/en/race-info-marathon/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-24",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "The official website does not list the entry fee; the fee shown on the official entry platform at the time of entry applies.",
+   "feeNoteEn": "Places are sold out; the only route is an official transfer: only a transfer fee applies — marathon €25 / half marathon €20 (official transfers page); relay team members can be swapped free of charge, and changing the team captain as well costs €25 (relay terms, section 7). The original entry fee is settled privately between the two runners. Transfers must be completed by the official registration closing date, 25 March 2027 (the terms name only \"the official closing date\"; the official half marathon race-info page gives that date as 25 March 2027).",
    "guideStepsEn": [
     "The marathon, half marathon and relay are sold out; there is no direct entry route, and the organiser does not publish an entry-fee amount.",
     "The only official route is a transfer: an entered runner initiates the transfer from their account (Manage Registration) and the replacement registers with the voucher code issued.",
@@ -22494,7 +22665,7 @@
    "entryType": "fcfs",
    "startTime": "08:30 起分區起步（全馬）",
    "startTimeEn": "From 08:30 in start blocks (marathon)",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -22602,10 +22773,22 @@
       "amount": 20,
       "currency": "EUR",
       "unit": null
+     },
+     {
+      "kind": "transfer",
+      "labelZh": "接力隊長轉名費",
+      "amount": 25,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Transfer fee (relay team captain change)"
      }
     ],
     "surcharges": []
-   }
+   },
+   "qualifyNote": "年齡限制（官方 2027 年賽事條款）：全程馬拉松須於賽事年度年滿 18 歲；半程馬拉松須於賽事年度年滿 16 歲；接力參賽者須於比賽日年滿 12 歲。不設成績達標要求。",
+   "qualifyNoteEn": "Age limits (official 2027 event terms): marathon — at least 18 years old in the year of the event; half marathon — at least 16 in the year of the event; relay — at least 12 years old on race day. No qualifying standard."
   },
   {
    "sourceKey": "madrid-marathon-2027",
@@ -22621,8 +22804,8 @@
    "venueEn": "Start: Paseo de la Castellana",
    "organiser": "MAPOMA",
    "eventsNote": "全程馬拉松、半程馬拉松（2027 年取消 10K）",
-   "entryMethod": "先到先得，經 RockTheSport 平台報名；一般報名至 2027 年 4 月 11 日或額滿（上限 17,000 人）",
-   "feeNote": "全馬收費級別：€80／€100／€120／最後一級 €150，候補名額 €180；半馬收費級別：€40／€50／€80／最後一級 €100，候補名額 €130；各組別另加 €4 西班牙田總日證費",
+   "entryMethod": "先到先得，經 RockTheSport 平台報名；一般報名至 2027 年 4 月 11 日 00:00（馬德里時間；香港時間 4 月 11 日 06:00）或額滿（上限 17,000 人）",
+   "feeNote": "全馬收費級別：€80／€100／€120／最後一級 €150，候補名額 €180；半馬收費級別：€40／€50／€80／最後一級 €100，候補名額 €130；全馬輪椅及手搖車組 €80；各組別另加 €4 西班牙田總日證費；平台價格已包稅，但不包平台佣金，佣金金額官方未有公布。名額轉讓：可於 2027 年 3 月 15 日或之前更改參加者姓名，管理費 €10（由原參加者支付），新參加者須按當時價格支付報名費。",
    "entryDeadline": "2027-04-11",
    "entryOpenDate": "2026-05-14",
    "ballotOpenDate": null,
@@ -22641,12 +22824,12 @@
    "sourceUrl": "https://rocknrollmadridrun.com/registration/?lang=en",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-22",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Marathon tiers: €80 / €100 / €120 / final tier €150, waiting list €180; half marathon tiers: €40 / €50 / €80 / final tier €100, waiting list €130; plus a €4 Spanish federation day licence fee for all distances",
+   "feeNoteEn": "Marathon price tiers: €80 / €100 / €120 / final tier €150, waiting-list places €180; half marathon tiers: €40 / €50 / €80 / final tier €100, waiting-list places €130; wheelchair and handbike marathon €80. A €4 Spanish federation (RFEA) day licence is added per entry. Platform prices include taxes but exclude the platform commission, whose amount the organiser has not published. Transfers: the named entrant can be changed until 15 March 2027 for a €10 management fee (paid by the original entrant); the new entrant pays the entry fee at the then-current price.",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -22655,7 +22838,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "不設成績門檻；全馬及半馬參賽者均須於比賽日年滿 18 歲，並須持有西班牙田總（RFEA）牌照或於報名時購買 €4 一日牌照。起步時間官方尚未公布。",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -22807,6 +22990,16 @@
       "currency": "EUR",
       "fxSrv": true,
       "fxCard": true
+     },
+     {
+      "kind": "entry",
+      "labelZh": "全馬輪椅及手搖車組",
+      "amount": 80,
+      "currency": "EUR",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Wheelchair and handbike marathon"
      }
     ],
     "surcharges": [],
@@ -22820,11 +23013,11 @@
     {
      "kind": "entry-close",
      "date": "2027-04-11",
-     "time": null,
-     "tzLabelZh": null,
-     "tzLabelEn": null,
-     "ianaZone": null,
-     "timeHkt": null
+     "time": "00:00",
+     "tzLabelZh": "馬德里時間",
+     "tzLabelEn": "Madrid time",
+     "ianaZone": "Europe/Madrid",
+     "timeHkt": "06:00"
     },
     {
      "kind": "race",
@@ -22848,7 +23041,18 @@
     "Bib collection: present your Official Locator of Registration or collection QR code and an ID card, passport or other photo ID (printed or digital accepted); proxy collection requires the same set of documents for the registered runner"
    ],
    "coreTier": 1,
-   "qualifyNoteEn": "No qualifying standard; marathon and half marathon entrants must both be aged 18 or over on race day and hold a Spanish federation (RFEA) licence or buy the €4 day licence when entering. Start times are yet to be published by the organiser."
+   "qualifyNoteEn": "No qualifying standard; marathon and half marathon entrants must both be aged 18 or over on race day and hold a Spanish federation (RFEA) licence or buy the €4 day licence when entering. Start times are yet to be published by the organiser.",
+   "entryRoutes": [
+    {
+     "type": "transfer",
+     "nameZh": "名額轉讓（更改參加者姓名）",
+     "nameEn": "Transfer (change of named entrant)",
+     "status": "open",
+     "closeDate": "2027-03-15",
+     "noteZh": "可於 2027 年 3 月 15 日或之前更改參加者姓名，管理費 €10 由原參加者支付；新參加者須按當時價格支付報名費。",
+     "noteEn": "The named entrant can be changed until 15 March 2027; a €10 management fee is paid by the original entrant, and the new entrant pays the entry fee at the then-current price."
+    }
+   ]
   },
   {
    "sourceKey": "big-sur-marathon-2027",
@@ -23621,7 +23825,7 @@
    "organiser": "RunVan",
    "eventsNote": "全程馬拉松、半程馬拉松、8K；前一日兒童跑",
    "entryMethod": "先到先得，經 Race Roster（官網）報名；全馬、半馬及 8K 一般名額已額滿，不設候補名單，號碼布不可轉讓、不可退款、不可轉售。主辦單位另設全馬抽籤，釋出 200 個額外名額：2027 年 1 月 10 日 23:59（太平洋時間）截止，中籤者於 1 月 12 日或之前獲通知，如未於 1 月 14 日 13:00（太平洋時間）前表明退出，信用卡將自動扣款確認名額；半馬及 8K 不設此抽籤。",
-   "feeNote": "全馬開賣價 CA$155、最終級別 CA$210（包跑衫，另加稅費）",
+   "feeNote": "全馬一般報名開賣價 CA$155、最終級別 CA$210（包跑衫，另加稅費），一般名額已額滿；現時唯一可報途徑為全馬抽籤名額，費用 CA$240（包跑衫，另加稅費及網上費用）。",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -23633,22 +23837,22 @@
    "certNote": null,
    "guideSteps": [
     "全馬、半馬及 8K 一般名額均已額滿，大會不設候補名單，號碼布不可轉讓或轉售。",
-    "全馬餘下途徑只有額外 200 個名額抽籤：2027 年 1 月 10 日 23:59（太平洋時間；香港時間 1 月 11 日 15:59）截止。",
+    "全馬餘下途徑只有額外 200 個名額抽籤：2027 年 1 月 10 日 23:59（太平洋時間；香港時間 1 月 11 日 14:59）截止。",
     "中籤者於 1 月 12 日或之前獲通知；未於 1 月 14 日 13:00（太平洋時間）前表明退出，將自動以登記信用卡扣款確認名額。抽籤費用以官方公布為準。",
     "賽前到 Health, Sports & Lifestyle Expo 領取選手包，須出示附相片身份證明及 Package Pickup QR Code；可由他人代領（代領者須帶參賽者身份證明副本及 QR Code）。"
    ],
    "sourceUrl": "https://bmovanmarathon.ca",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-25",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Marathon opening price CA$155, final tier CA$210 (race shirt included; taxes and fees extra)",
+   "feeNoteEn": "General marathon entry opened at CA$155 and rose to a final tier of CA$210 (event shirt included; taxes and fees extra), and general entry is now full. The only remaining route is the marathon lottery place at CA$240 (event shirt included; taxes and online fees extra).",
    "guideStepsEn": [
     "General entries for the marathon, half marathon and 8KM are at capacity; there is no waitlist, and bibs are non-transferable and may not be resold.",
-    "The only remaining marathon route is the lottery for 200 additional places, closing 23:59 Pacific Time on 10 January 2027 (15:59 Hong Kong time on 11 January).",
+    "The only remaining marathon route is the lottery for 200 additional places, closing 23:59 Pacific Time on 10 January 2027 (14:59 Hong Kong time on 11 January).",
     "Winners are notified by 12 January; unless they decline by 13:00 Pacific Time on 14 January, their registered card is charged to confirm the place. The lottery entry price is as published by the organiser.",
     "Collect your race pack at the Health, Sports & Lifestyle Expo with photo ID and your Package Pickup QR Code; proxy collection is allowed if the proxy brings a copy of your photo ID and your QR Code."
    ],
@@ -23656,7 +23860,7 @@
    "entryMethodEn": "First come, first served via Race Roster (official site); general entries for the marathon, half marathon and 8K are at capacity, with no waitlist, and bibs are non-transferable, non-refundable and may not be resold. The organiser is also running a marathon lottery for 200 additional places: it closes at 23:59 Pacific Time on 10 January 2027, winners are notified by 12 January, and unless they decline by 13:00 Pacific Time on 14 January their card is charged and the place confirmed; the lottery is marathon-only.",
    "startTime": "08:30",
    "startTimeEn": "08:30",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -23757,11 +23961,21 @@
       "fxSrv": true,
       "fxCard": true,
       "labelEn": "Marathon (final tier)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "全馬抽籤名額（包跑衫）",
+      "amount": 240,
+      "currency": "CAD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Marathon lottery place (with event shirt)"
      }
     ],
     "surcharges": [],
     "headline": {
-     "amount": 155,
+     "amount": 240,
      "currency": "CAD",
      "kind": "entry"
     }
@@ -23781,7 +23995,7 @@
    "ballotCloseTime": "23:59",
    "ballotCloseTz": "太平洋時間",
    "ballotCloseTzEn": "Pacific Time",
-   "ballotCloseTimeHkt": "15:59",
+   "ballotCloseTimeHkt": "14:59",
    "ballotResultTime": null,
    "docsList": [
     "領取比賽包時須出示附相片身份證明文件（Photo ID）",
@@ -23799,8 +24013,8 @@
    ],
    "coreTier": 1,
    "ballotCloseDateHkt": "2027-01-11",
-   "qualifyNote": "全馬參賽者須年滿 18 歲；完賽時限 6 小時。",
-   "qualifyNoteEn": "Marathon runners must be 18 or older; the time limit is 6 hours.",
+   "qualifyNote": "全馬參賽者須年滿 18 歲；半馬須年滿 16 歲；8K 須年滿 11 歲；兒童跑（Kids Run）限 6 至 13 歲（官方 RUNVAN 政策）。全馬完賽時限 6 小時。",
+   "qualifyNoteEn": "Marathon runners must be 18 or older; half marathon 16 or older; 8K 11 or older; the Kids Run is for ages 6 to 13 (official RUNVAN policies). The marathon time limit is 6 hours.",
    "stages": [
     {
      "kind": "ballot-close",
@@ -23809,7 +24023,7 @@
      "tzLabelZh": "太平洋時間",
      "tzLabelEn": "Pacific Time",
      "ianaZone": "America/Vancouver",
-     "timeHkt": "15:59",
+     "timeHkt": "14:59",
      "labelZh": "全馬額外名額抽籤截止",
      "labelEn": "Marathon lottery (additional places) closes"
     },
