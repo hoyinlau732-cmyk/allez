@@ -724,7 +724,7 @@
    "entryType": "mixed",
    "qualifyNote": "參賽者須為 2008 年或之前出生；未滿 18 歲者不得報名參賽全馬及半馬。成績達標跑手可免抽籤優先報名，須於2025至2026年AIMS認證或世界田聯標籤賽事達標，例如18至39歲全馬男子3小時10分內、女子4小時00分內，並按年齡組別遞增寬限。",
    "qualifyNoteEn": "Entrants must have been born in or before 2008; runners under 18 may not enter the marathon or half marathon. Runners who meet the qualifying standards may enter directly without the ballot, with a qualifying time achieved in 2025–2026 at an AIMS-certified or World Athletics label race — for example, men aged 18–39 in 3:10 or under and women in 4:00 or under for the marathon, with allowances increasing by age group.",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "keyRace": true,
    "feeNoteEn": "Marathon NT$2,200 (Gold Label limited category NT$9,999) / half marathon NT$1,600; optional water-repellent clothing bag NT$299, purchasable at bib collection or on race day",
    "guideStepsEn": [
@@ -964,7 +964,19 @@
    },
    "coreTier": 1,
    "deadlineTimeHkt": "17:00",
-   "noteEn": "The Taipei Marathon is held every December and is one of Taiwan's largest road races, with prize money among the highest in the region. The 2027 edition is still to be announced by the organiser."
+   "noteEn": "The Taipei Marathon is held every December and is one of Taiwan's largest road races, with prize money among the highest in the region. The 2027 edition is still to be announced by the organiser.",
+   "ballotOpenTime": "16:00",
+   "ballotOpenTz": "台北時間",
+   "ballotOpenTzEn": "Taipei time",
+   "ballotOpenTimeHkt": "16:00",
+   "ballotCloseTime": "17:00",
+   "ballotCloseTz": "台北時間",
+   "ballotCloseTzEn": "Taipei time",
+   "ballotCloseTimeHkt": "17:00",
+   "ballotResultTime": "10:00",
+   "ballotResultTz": "台北時間",
+   "ballotResultTzEn": "Taipei time",
+   "ballotResultTimeHkt": "10:00"
   },
   {
    "sourceKey": "taipei-marathon-2027",
@@ -1518,7 +1530,7 @@
    "lastYearNote": null,
    "verifiedAt": "2026-12-27",
    "photoCc": null,
-   "resultsUrl": null,
+   "resultsUrl": "https://www.worldathletics.org/en/competitions/world-athletics-label-road-races/calendar-results/7235586/result",
    "photosUrl": null,
    "certUrl": null,
    "guideStepsEn": [
@@ -1532,7 +1544,7 @@
    "entryType": "ballot",
    "qualifyNote": "申請人須於比賽年度年滿 20 歲，並於報名截止前 24 個月內完成一次全程馬拉松或兩次半程馬拉松（不接受虛擬／線上賽事成績）。",
    "qualifyNoteEn": "Applicants must turn 20 in the race year and, within the 24 months before the entry deadline, have completed one full marathon or two half marathons (virtual / online race results are not accepted).",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "ballotOpenTime": "10:00",
    "ballotOpenTz": "中國時間",
    "ballotOpenTzEn": "China time",
@@ -2903,7 +2915,7 @@
    "eventsNoteEn": "10 Jan: marathon / half marathon; 9 Jan: Fun Run (5K) and Pet Run Carnival",
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "fee": {
     "status": "published",
     "items": [
@@ -3085,7 +3097,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -4004,7 +4016,7 @@
    "eventsNoteEn": "Marathon, half marathon, 12K, 3K fun run (26,500 runners in total)",
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -4213,7 +4225,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "tbcKind": "unannounced",
    "preracePack": {
     "edition": "2027",
@@ -8898,7 +8910,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "startTime": "07:00",
    "startTimeEn": "07:00",
    "nameJa": "IRONMAN 70.3 アーメダバード",
@@ -12386,7 +12398,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -13161,7 +13173,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "startTime": "07:00",
    "startTimeEn": "07:00",
    "nameJa": "IRONMAN 70.3 チェンナイ",
@@ -15659,7 +15671,7 @@
    "entryType": "fcfs",
    "qualifyNote": "全馬參賽者須年滿 18 歲。全馬參賽者須提交2024年1月1日至2026年11月30日期間、經認證賽事4小時59分59秒或以內（淨時間）的完賽成績，提交限期為2026年11月30日14:00（韓國時間；香港時間13:00），現已屆滿。海外跑手退費限期為2026年12月18日17:00（韓國時間；香港時間16:00），現已屆滿。",
    "qualifyNoteEn": "Marathon entrants must be 18 or older. Marathon entrants must submit a certified-race finishing time of 4:59:59 or under (net time) achieved between 1 January 2024 and 30 November 2026; the submission deadline was 14:00 on 30 November 2026 (Korea time; 13:00 Hong Kong time) and has now passed. The refund deadline for overseas runners was 17:00 on 18 December 2026 (Korea time; 16:00 Hong Kong time) and has now passed.",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "keyRace": true,
    "feeNoteEn": "Overseas runners: Marathon US$150, 10K US$100",
    "guideStepsEn": [
@@ -16292,7 +16304,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "須於比賽日年滿 18 歲；賽事設 IRONMAN 70.3 世界錦標賽資格名額。",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -24991,7 +25003,7 @@
    "startDate": "2027-05-09",
    "endDate": null,
    "dateLabel": null,
-   "venue": null,
+   "venue": "峴港 East Sea Park（東海公園）一帶",
    "organiser": "IRONMAN",
    "eventsNote": "半程三鐵 70.3：游泳 1.9K／單車 90K／跑步 21.1K（個人組；多站設接力組）",
    "entryMethod": "經 ironman.com 網上報名（先到先得），海外選手可報；個人組及接力組均接受報名；報名不可轉讓，退款安排以官方報名頁公布為準。同場另設 SUNRISE SPRINT Viet Nam 短途賽（5 月 8 日），屬另一場賽事；報名截止日期官方未有公布",
@@ -25110,7 +25122,8 @@
    "coreTier": 1,
    "noteEn": "The same weekend also hosts the full-distance IRONMAN Vietnam. The official race page headline still reads \"2026 Registration Coming Soon\", which conflicts with the 2027 information in the official race listing; the official register page prevails for entry status.",
    "qualifyNote": "參賽年齡資格官方未有公布：官方賽事頁、賽事週資訊頁及同場 SUNRISE SPRINT 頁均未有列明 70.3 的年齡要求，報名前請以官方報名平台顯示為準。",
-   "qualifyNoteEn": "Age eligibility has not been published by the organiser: neither the official race page, the race-week information page nor the SUNRISE SPRINT page states an age requirement for the 70.3; check the official entry platform when entering."
+   "qualifyNoteEn": "Age eligibility has not been published by the organiser: neither the official race page, the race-week information page nor the SUNRISE SPRINT page states an age requirement for the 70.3; check the official entry platform when entering.",
+   "venueEn": "East Sea Park, Da Nang"
   },
   {
    "sourceKey": "trihk-age-group-triathlon-2027",
@@ -29311,7 +29324,7 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；部分長距離組別要求有效的 UTMB Index。",
+    "先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；本賽事不論有否 UTMB Index 均可報名（Index 只供優先報名之用，並非報名要求）。",
     "前往賽事官方頁面選擇距離組別，於報名期內網上報名，先到先得，額滿即止。",
     "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
     "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
@@ -29319,20 +29332,20 @@
    "sourceUrl": "https://kagaspa.utmb.world/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-25",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
    "feeNoteEn": "Official entry fees (tax and processing fees included): 100K ¥47,000, 50K ¥34,000, 20K ¥19,000. UTMB Index priority entry opened 20 Oct 2026 12:00 JST, general entry 22 Oct 12:00 JST, closing 31 Mar 2027 23:59 JST or when full.",
    "guideStepsEn": [
-    "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
+    "First create a MyUTMB account at utmb.world and complete your profile; this race is open to all runners regardless of UTMB Index status (an Index only gave priority entry — it is not an entry requirement).",
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2026-12-31",
    "fee": {
     "status": "published",
     "items": [
@@ -30027,7 +30040,7 @@
    "sourceUrl": "https://lavaredo.utmb.world/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-22",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -30040,7 +30053,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "mixed",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -30194,8 +30207,8 @@
     "Valid ID document: bib collection is in person only; no proxy collection"
    ],
    "coreTier": 1,
-   "qualifyNote": "10K 參賽者須年滿 18 歲並持有 My UTMB 帳戶（不設 UTMB Index 要求）；120K、80K、50K 之 UTMB Index 要求見文件清單。",
-   "qualifyNoteEn": "10K entrants must be over 18 and hold a My UTMB account (no UTMB Index required); UTMB Index requirements for the 120K, 80K and 50K are listed under Documents.",
+   "qualifyNote": "所有組別參賽者須於比賽日年滿 18 歲並持有 My UTMB 帳戶；120K、80K、50K 之 UTMB Index 要求見文件清單，20K 及 10K 不設 Index 要求。",
+   "qualifyNoteEn": "Entrants in every category must be 18 or over on race day and hold a My UTMB account; UTMB Index requirements for the 120K, 80K and 50K are listed under Documents — the 20K and 10K have no Index requirement.",
    "ballotCloseTime": "23:59",
    "ballotCloseTz": "意大利時間",
    "ballotCloseTzEn": "Italy time",
@@ -30256,7 +30269,7 @@
    "sourceUrl": "https://www.marathonmontblanc.fr/en/runners/registration",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-25",
+   "verifiedAt": "2026-12-31",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -30269,8 +30282,8 @@
     "Registration is online only, by credit card, and non-refundable (unless cancellation insurance was bought at registration); proof of address must be uploaded at registration for the mandatory carbon-offset calculation."
    ],
    "entryType": "mixed",
-   "qualifyNote": "90K／42K／23K 名額分配：霞慕尼谷居民（Servoz、Les Houches、Chamonix-Mont-Blanc、Vallorcine）10% 先到先得（2026-11-18 10:00 開，須以火車／巴士／步行／單車前往）；承諾乘火車或巴士者 40% 先到先得（2026-11-20 10:00 開）；其餘 50% 免費抽籤。10K、垂直千米、Young Race、Mini-Cross 不設抽籤，2026-12-08 10:00 起先到先得。報名只限網上、信用卡付款，報名費不設退款（除非報名時購買取消保險）。Duo Étoilé 不設抽籤：2026 年參賽隊伍優先後餘下的 120 個隊伍名額，只限霞慕尼谷居民及承諾乘火車或巴士前往的跑手。",
-   "lastVerified": "2026-12-29",
+   "qualifyNote": "90K／42K／23K 名額分配：霞慕尼谷居民（Servoz、Les Houches、Chamonix-Mont-Blanc、Vallorcine）10% 先到先得（2026-11-18 10:00 開，須以火車／巴士／步行／單車前往）；承諾乘火車或巴士者 40% 先到先得（2026-11-20 10:00 開）；其餘 50% 免費抽籤。10K、垂直千米、Young Race、Mini-Cross 不設抽籤，2026-12-08 10:00 起先到先得。報名只限網上、信用卡付款，報名費不設退款（除非報名時購買取消保險）。Duo Étoilé 不設抽籤：2026 年參賽隊伍優先後餘下的 120 個隊伍名額，只限霞慕尼谷居民及承諾乘火車或巴士前往的跑手。年齡組別：10K 須屬 Cadet 組別或以上；垂直千米須屬 Junior 組別或以上；Young Race 分 U18（2010–2011 年出生）及 U20（2008–2009 年出生）組別；Mini-Cross 為兒童組別，年齡以官方報名頁為準。",
+   "lastVerified": "2026-12-31",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -30476,8 +30489,18 @@
    "ballotCloseTz": "法國時間",
    "ballotCloseTzEn": "France time",
    "ballotCloseTimeHkt": "21:00",
-   "qualifyNoteEn": "90K / 42K / 23K bib allocation: 10% first come, first served for Chamonix Valley residents (Servoz, Les Houches, Chamonix-Mont-Blanc, Vallorcine; opened 10:00 on 18 November 2026; travel by train, bus, on foot or by bike required); 40% first come, first served for runners committing to travel by train or bus (opened 10:00 on 20 November 2026); the remaining 50% by free ballot. The 10K, Vertical KM, Young Race and Mini-Cross have no ballot: first come, first served from 10:00 on 8 December 2026. Entry is online only, by credit card, and fees are non-refundable (unless cancellation insurance was bought at entry). The Duo Étoilé has no ballot: after priority for 2026 teams, the 120 remaining team entries are available exclusively to Chamonix Valley residents and runners committing to travel by train or bus.",
-   "entryMethodEn": "Ballot entry (the 2027 ballot has closed; results were announced on 7 December 2026); Chamonix Valley resident and Train/Bus quotas are sold out. The 10K, Vertical KM, Young Race and Mini-Cross opened first come, first served on 8 December 2026, until full."
+   "qualifyNoteEn": "90K / 42K / 23K bib allocation: 10% first come, first served for Chamonix Valley residents (Servoz, Les Houches, Chamonix-Mont-Blanc, Vallorcine; opened 10:00 on 18 November 2026; travel by train, bus, on foot or by bike required); 40% first come, first served for runners committing to travel by train or bus (opened 10:00 on 20 November 2026); the remaining 50% by free ballot. The 10K, Vertical KM, Young Race and Mini-Cross have no ballot: first come, first served from 10:00 on 8 December 2026. Entry is online only, by credit card, and fees are non-refundable (unless cancellation insurance was bought at entry). The Duo Étoilé has no ballot: after priority for 2026 teams, the 120 remaining team entries are available exclusively to Chamonix Valley residents and runners committing to travel by train or bus. Age categories: the 10K is open from the Cadet category up; the Vertical KM from the Junior category up; the Young Race is split into U18 (born 2010–2011) and U20 (born 2008–2009); the Mini-Cross is a children’s race — see the official entry page for its ages.",
+   "entryMethodEn": "Ballot entry (the 2027 ballot has closed; results were announced on 7 December 2026); Chamonix Valley resident and Train/Bus quotas are sold out. The 10K, Vertical KM, Young Race and Mini-Cross opened first come, first served on 8 December 2026, until full.",
+   "entryRoutes": [
+    {
+     "type": "fcfs",
+     "nameZh": "10K／垂直千米／Young Race／Mini-Cross 先到先得",
+     "nameEn": "10K / Vertical KM / Young Race / Mini-Cross — first come, first served",
+     "status": "open",
+     "noteZh": "2026 年 12 月 8 日 10:00（法國時間）起開放，額滿即止；官方未有公布固定截止日期。",
+     "noteEn": "Open from 10:00 (France time) on 8 December 2026 until full; the organiser publishes no fixed closing date."
+    }
+   ]
   },
   {
    "sourceKey": "torrencial-2027",
