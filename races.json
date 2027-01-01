@@ -21958,7 +21958,7 @@
    "organiser": "UTMB World Series",
    "eventsNote": "UTMB 世界系列賽分站；100M 125 公里／5,700 米爬升、100K 87 公里／4,200 米、50K 51 公里／2,500 米、20K 26 公里／1,100 米",
    "entryMethod": "100M、100K 及 20K 組別先到先得（UTMB Index 持有人於 2026 年 9 月 21 日起優先報名，一般報名 9 月 23 日開始）；50K 組別只設免費抽籤（只限 UTMB Index 持有人）。四個組別現已全部額滿。慈善名額仍接受報名：共 63 個，先到先得，須另捐 €500 予 UTMB Cares（捐款不包括報名費），須於 2027 年 1 月 31 日或之前完成報名，不設候補名單。",
-   "feeNote": "100M €240–270（按名額級別）；100K €169–199；50K €95；20K €50–65；另加 8% 行政費",
+   "feeNote": "100M €240–270（按名額級別）；100K €169–199；50K €95；20K €50–65；另加 8% 行政費；慈善名額另須捐 €500 予 UTMB Cares（不包括報名費）",
    "entryDeadline": null,
    "entryOpenDate": "2026-09-23",
    "ballotOpenDate": "2026-09-07",
@@ -21982,7 +21982,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "100M €240–270 (by quota tier); 100K €169–199; 50K €95; 20K €50–65; plus an 8% administration fee",
+   "feeNoteEn": "100M €240–270 (by quota tier); 100K €169–199; 50K €95; 20K €50–65; plus an 8% administration fee; charity bibs require an additional €500 donation to UTMB Cares (entry fee not included)",
    "guideStepsEn": [
     "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
@@ -21993,7 +21993,7 @@
    "qualifyNote": "50K 抽籤只限持有有效 UTMB Index 的跑手（另設 Vaucluse／Drôme 居民配額）；直接報名組別不設 Index 要求，Index 持有人可優先報名。參賽者須於 2007 年或之前出生。報名確認時須於 MyUTMB 輸入 PPS（Pass Prévention Santé）編號或法國田總（FFA）牌照號碼（須於賽前至少三個月完成）。",
    "startTime": "23:59（100M，4 月 23 日）・06:30（100K，4 月 24 日）・08:30（20K，4 月 24 日）・06:30（50K，4 月 25 日）",
    "startTimeEn": "23:59 (100M, 23 Apr) · 06:30 (100K, 24 Apr) · 08:30 (20K, 24 Apr) · 06:30 (50K, 25 Apr)",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -22063,7 +22063,19 @@
      "kind": "entry"
     }
    },
-   "eventsNoteEn": "UTMB World Series event; 100M 125 km / 5,700 m+, 100K 87 km / 4,200 m+, 50K 51 km / 2,500 m+, 20K 26 km / 1,100 m+"
+   "eventsNoteEn": "UTMB World Series event; 100M 125 km / 5,700 m+, 100K 87 km / 4,200 m+, 50K 51 km / 2,500 m+, 20K 26 km / 1,100 m+",
+   "ballotOpenTime": "11:00",
+   "ballotOpenTz": "中歐時間",
+   "ballotOpenTzEn": "Central European Time",
+   "ballotOpenTimeHkt": "17:00",
+   "ballotCloseTime": "11:00",
+   "ballotCloseTz": "中歐時間",
+   "ballotCloseTzEn": "Central European Time",
+   "ballotCloseTimeHkt": "17:00",
+   "ballotResultTime": "11:00",
+   "ballotResultTz": "中歐時間",
+   "ballotResultTzEn": "Central European Time",
+   "ballotResultTimeHkt": "17:00"
   },
   {
    "sourceKey": "uci-track-world-cup-hk-2027",
@@ -23453,7 +23465,7 @@
    "qualifyNote": "抽籤不設成績門檻（須年滿 16 歲）；Boston 2 Big Sur 途徑須為 2027 年波士頓馬拉松的正式參賽者。此賽事不設獎金。",
    "startTime": "06:45（全馬，太平洋夏令時間 PDT）",
    "startTimeEn": "06:45 (marathon, Pacific Daylight Time, PDT)",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "entryRoutes": [
     {
      "type": "charity",
@@ -23771,7 +23783,7 @@
    "entryMethodEn": "First come, first served via the official RunningConnect entry platform (a linked MyUTMB account is required); UTMB Index holders had a priority window from 21 October 2026, 10:00 Thailand time, and general entries opened 23 October 2026, 10:00 Thailand time (11:00 Hong Kong time); overseas runners may enter",
    "startTime": "16:00（100M，4 月 30 日）・04:00（100K，5 月 1 日）・06:00（50K，5 月 1 日）・05:00（MIST 20K，5 月 2 日）・07:00（FLOWER 20K，5 月 2 日）・18:30（SAT NIGHT RUN，5 月 1 日），泰國時間",
    "startTimeEn": "16:00 (100M, 30 Apr) · 04:00 (100K, 1 May) · 06:00 (50K, 1 May) · 05:00 (MIST 20K, 2 May) · 07:00 (FLOWER 20K, 2 May) · 18:30 (SAT NIGHT RUN, 1 May), Thailand time",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -24672,7 +24684,7 @@
    "entryMethodEn": "First come, first served via Race Roster, linked from the official site (2027 event 107466); no ballot and no qualifying times",
    "startTime": "06:30",
    "startTimeEn": "06:30",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -25190,7 +25202,7 @@
    "entryMethodEn": "A ballot was used for the first time (free registration from 13 May to 3 June 2026, groups of up to three, drawn runners to complete registration and payment within 48 hours; now closed); charity places and guaranteed entries via official tour operators are also offered",
    "startTime": "09:30",
    "startTimeEn": "09:30",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -26663,7 +26675,7 @@
    ],
    "entryType": "mixed",
    "entryMethodEn": "Mixed entry: the general ballot ran from 10 to 24 June 2026 (results notified on 26 June, with drawn runners charged the same day) and is closed; the Candidacy Club (10–18 June, first come, first served) and international tour operator and charity entries (from 26 June, first come, first served, with no closing date published) are separate routes; two-thirds of entries are reserved for African participants; all entries are non-transferable",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "entryRoutes": [
     {
      "type": "tour",
@@ -27900,7 +27912,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "stages": [
     {
      "kind": "entry-open",
@@ -28098,7 +28110,7 @@
     "sourcesLine": "資料來源：Ultra Trail Chattanooga by UTMB 官方網站、報名頁及賽程頁，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official Ultra Trail Chattanooga by UTMB website, registration and schedule pages, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "deadlineTime": "23:59",
    "deadlineTz": "太平洋時間",
    "deadlineTzEn": "Pacific Time",
@@ -28774,7 +28786,7 @@
     "sourcesLine": "資料來源：Trail of the Kings – Lake Toba by UTMB 官方網站報名資訊及賽程頁，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official Trail of the Kings – Lake Toba by UTMB entry information and event schedule pages, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -28915,7 +28927,7 @@
    "qualifyNote": "須於 2026 年 6 月 15 日至 2027 年 5 月 3 日期間完成一場官方計時 42.2K 賽事並跑進 5 小時內；達標資料須於 2027 年 5 月 3 日 16:30（SAST；香港時間 22:30）前提交。參賽者須年滿 20 歲（以達標賽當日計）。",
    "startTime": "05:00（南非時間 SAST）",
    "startTimeEn": "05:00 (SAST)",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "entryRoutes": [
     {
      "type": "waitlist",
@@ -29948,8 +29960,8 @@
    "venue": "Le Puy-en-Velay, Haute-Loire, France",
    "organiser": "UTMB World Series",
    "eventsNote": "UTMB 世界系列賽分站；距離組別以該站官方頁面為準",
-   "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名，不設抽籤；100K、50K、20K 及 Le 12 du Dolaizon（12K）已額滿，100M 及 Rando 28K 健行組仍接受報名；海外跑手可報",
-   "feeNote": "官方分級收費（按已售號碼布數量調整，另加 8% 行政費）：100M €220–260、100K €150–185、50K €105–135、20K €40–55、12K €25、Rando 28K €16。100K、50K、20K 及 12K 一般名額已額滿，100M 及 Rando 28K 仍接受報名。",
+   "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名，不設抽籤；100K、50K、20K 已額滿，100M、Le 12 du Dolaizon（12K）及 Rando 28K 健行組仍接受報名；海外跑手可報",
+   "feeNote": "官方分級收費（按已售號碼布數量調整，另加 8% 行政費）：100M €220–260、100K €150–185、50K €105–135、20K €40–55、12K €25、Rando 28K €16。100K、50K、20K 一般名額已額滿，100M、12K 及 Rando 28K 仍接受報名。",
    "entryDeadline": null,
    "entryOpenDate": "2026-08-13",
    "ballotOpenDate": null,
@@ -29973,7 +29985,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Official tiered fees (by bibs sold, plus an 8% admin fee): 100M €220–260, 100K €150–185, 50K €105–135, 20K €40–55, 12K €25, Rando 28K €16. General entries for the 100K, 50K, 20K and 12K are full; the 100M and Rando 28K remain open.",
+   "feeNoteEn": "Official tiered fees (by bibs sold, plus an 8% admin fee): 100M €220–260, 100K €150–185, 50K €105–135, 20K €40–55, 12K €25, Rando 28K €16. General entries for the 100K, 50K and 20K are full; the 100M, 12K and Rando 28K remain open.",
    "guideStepsEn": [
     "First create a MyUTMB account at utmb.world and complete your profile; some long-distance categories require a valid UTMB Index.",
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
@@ -29981,8 +29993,8 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
-   "entryMethodEn": "First come, first served via utmb.world (MyUTMB account), no ballot; the 100K, 50K, 20K and Le 12 du Dolaizon (12K) are full, while the 100M and the Rando 28K hike remain open; overseas runners may enter",
+   "lastVerified": "2027-01-01",
+   "entryMethodEn": "First come, first served via utmb.world (MyUTMB account), no ballot; the 100K, 50K and 20K are full, while the 100M, Le 12 du Dolaizon (12K) and the Rando 28K hike remain open; overseas runners may enter",
    "fee": {
     "status": "published",
     "items": [
@@ -30069,7 +30081,7 @@
    "organiser": "Grandma's Marathon",
    "eventsNote": "全馬（上限 8,000 人）、Garry Bjorklund 半馬；前一日 5K",
    "entryMethod": "先到先得，經 Race Roster 報名；2026 年 10 月 1 日開賣（全馬近年開賣約 12 小時售罄，要留意名額）",
-   "feeNote": "全馬分級（已包附加費）：US$155（2026 年 10 月 1–5 日）、US$170（10 月 6–31 日）、US$185（11 月 1 日至 2027 年 3 月 31 日）、US$200（4 月 1 日至 5 月 1 日）；半馬 US$145 起；5K US$55。一般報名已售罄，現只剩慈善夥伴名額、官方訓練團及 Race Roster 號碼布轉讓（至 2027 年 5 月 1 日）",
+   "feeNote": "全馬分級（已包附加費）：US$155（2026 年 10 月 1–5 日）、US$170（10 月 6–31 日）、US$185（11 月 1 日至 2027 年 3 月 31 日）、US$200（4 月 1 日至 5 月 1 日）；半馬分級：US$145（2026 年 10 月 1–5 日）、US$160（10 月 6–31 日）、US$175（11 月 1 日至 2027 年 3 月 31 日）、US$190（4 月 1 日至 5 月 1 日）；5K 分級：US$55（2026 年 10 月 1–5 日）、US$60（10 月 6–31 日）、US$65（11 月 1 日至 2027 年 5 月 1 日）。一般報名已售罄，現只剩慈善夥伴名額、官方訓練團及 Race Roster 號碼布轉讓（至 2027 年 5 月 1 日）",
    "entryDeadline": "2027-05-01",
    "entryOpenDate": "2026-10-01",
    "ballotOpenDate": null,
@@ -30093,7 +30105,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Marathon tiers (surcharge included): US$155 (1–5 October 2026), US$170 (6–31 October), US$185 (1 November 2026 to 31 March 2027), US$200 (1 April to 1 May); half marathon from US$145; 5K US$55. General entries are sold out; only charity-partner entries, the official training group and Race Roster bib transfers (until 1 May 2027) remain",
+   "feeNoteEn": "Marathon tiers (surcharge included): US$155 (1–5 October 2026), US$170 (6–31 October), US$185 (1 November 2026 to 31 March 2027), US$200 (1 April to 1 May); half marathon tiers: US$145 (1–5 October 2026), US$160 (6–31 October), US$175 (1 November 2026 to 31 March 2027), US$190 (1 April to 1 May); 5K tiers: US$55 (1–5 October 2026), US$60 (6–31 October), US$65 (1 November 2026 to 1 May 2027). General entries are sold out; only charity-partner entries, the official training group and Race Roster bib transfers (until 1 May 2027) remain",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -30101,7 +30113,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -30202,19 +30214,63 @@
      },
      {
       "kind": "entry",
-      "labelZh": "半馬",
+      "labelZh": "半馬（2026 年 10 月 1–5 日）",
       "amount": 145,
       "currency": "USD",
       "unit": null,
-      "labelEn": "Half marathon"
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Half marathon (1–5 Oct 2026)"
      },
      {
       "kind": "entry",
-      "labelZh": "5K",
+      "labelZh": "半馬（2026 年 10 月 6–31 日）",
+      "amount": 160,
+      "currency": "USD",
+      "unit": null,
+      "labelEn": "Half marathon (6–31 Oct 2026)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "半馬（2026 年 11 月 1 日至 2027 年 3 月 31 日）",
+      "amount": 175,
+      "currency": "USD",
+      "unit": null,
+      "labelEn": "Half marathon (1 Nov 2026 – 31 Mar 2027)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "半馬（2027 年 4 月 1 日至 5 月 1 日）",
+      "amount": 190,
+      "currency": "USD",
+      "unit": null,
+      "labelEn": "Half marathon (1 Apr – 1 May 2027)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "5K（2026 年 10 月 1–5 日）",
       "amount": 55,
       "currency": "USD",
       "unit": null,
-      "labelEn": "5K"
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "5K (1–5 Oct 2026)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "5K（2026 年 10 月 6–31 日）",
+      "amount": 60,
+      "currency": "USD",
+      "unit": null,
+      "labelEn": "5K (6–31 Oct 2026)"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "5K（2026 年 11 月 1 日至 2027 年 5 月 1 日）",
+      "amount": 65,
+      "currency": "USD",
+      "unit": null,
+      "labelEn": "5K (1 Nov 2026 – 1 May 2027)"
      }
     ],
     "surcharges": [],
@@ -31070,7 +31126,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "年齡下限：100K／50K 須滿 18 歲、25K 滿 16 歲、10K 滿 12 歲。報名費不退款、不設轉讓；可申請一次性延期至下屆，限期 2027-05-26 前電郵 whistler@service.byutmb.world。",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -31210,7 +31266,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "資格賽要求：須於 2025-11-03 至 2026-11-08 資格期內，在官方資格賽名單上一場 100K 或以上賽事中於該賽時限內完賽，成績須可於網上查核；比賽日須滿 18 歲。抽籤票數按累積落選年數倍增：2^(n-1)（第 1 年 1 張、第 2 年 2 張、第 3 年 4 張……2027 上限 10 年／512 張）。2027 共 369 個正選名額（約 110 個為自動名額，259 個經抽籤），另抽 75 人候補名單。",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -31335,7 +31391,7 @@
    ],
    "entryType": "fcfs",
    "tbcKind": "verified",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
