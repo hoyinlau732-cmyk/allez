@@ -22446,8 +22446,8 @@
    "venueEn": "Flowing Lake and Taitung Forest Park (start); finish: Taitung County Stadium",
    "organiser": "Challenge Family",
    "eventsNote": "226 全程（4 月 24 日）、113 半程（4 月 24 日）、51.5、Sprint 25.75K、青少年／兒童、TryTri（4 月 25 日）",
-   "entryMethod": "先到先得，只經官方 App 報名（大會列明為唯一報名途徑）；分齡組別不設抽籤或資格要求；報名截止日期官方未有公布",
-   "feeNote": "226 公里：個人 NT$21,000、接力 NT$25,500；113 公里：個人 NT$12,000、接力 NT$17,500（另設限時優惠價，報名時以官方 App 顯示為準）；51.5、Sprint、青少年／兒童及 TryTri 組別費用，官方網站未有公布（報名只經官方 App，費用以 App 顯示為準）",
+   "entryMethod": "先到先得，只經官方 App 報名（大會列明為唯一報名途徑）；分齡組別不設抽籤或成績資格要求，年齡限制見資格欄；報名截止日期官方未有公布",
+   "feeNote": "226 公里：個人 NT$21,000、接力 NT$25,500；113 公里：個人 NT$12,000、接力 NT$17,500；51.5 公里：個人 NT$6,200、接力 NT$10,000；Sprint 25.75 公里青少年組 NT$3,500；小鐵人 NT$3,500；小小鐵人 NT$2,600（以上為官方 2027 年選手簡章原價，另設限時優惠價，報名時以官方 App 顯示為準）",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -22466,12 +22466,12 @@
    "sourceUrl": "https://www.challenge-taiwan.com/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-31",
+   "verifiedAt": "2027-01-01",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "226 km: NT$21,000 individual, NT$25,500 relay; 113 km: NT$12,000 individual, NT$17,500 relay (limited-time prices also apply; the official app shows the price at entry); fees for the 51.5, Sprint, junior/kids and TryTri categories are not published on the official website (entry is via the official app only; the app shows the price at entry)",
+   "feeNoteEn": "226 km: NT$21,000 individual, NT$25,500 relay; 113 km: NT$12,000 individual, NT$17,500 relay; 51.5 km: NT$6,200 individual, NT$10,000 relay; Sprint 25.75 km junior NT$3,500; Junior kids NT$3,500; Tiny kids NT$2,600 (list prices from the official 2027 athlete guide; limited-time prices also apply — the official app shows the price at entry)",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -22479,7 +22479,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-31",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -22522,6 +22522,26 @@
       "fxSrv": true,
       "fxCard": false,
       "labelEn": "113 km relay"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "51.5 公里個人",
+      "amount": 6200,
+      "currency": "TWD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": false,
+      "labelEn": "51.5 km individual"
+     },
+     {
+      "kind": "entry",
+      "labelZh": "51.5 公里接力",
+      "amount": 10000,
+      "currency": "TWD",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": false,
+      "labelEn": "51.5 km relay"
      }
     ],
     "surcharges": [],
@@ -22602,8 +22622,9 @@
     ]
    },
    "coreTier": 1,
-   "qualifyNote": "各組別年齡下限官方網站未有公布，以官方 App 報名頁為準；分齡組別不設成績資格要求。",
-   "qualifyNoteEn": "Age minimums for each category are not published on the official website; see the entry pages in the official app. Age-group categories have no performance qualification requirement."
+   "qualifyNote": "參賽年齡限制（官方 2027 年選手簡章）：226 公里及 113 公里個人組（含浮標組）須年滿 18 歲、接力組須年滿 16 歲；51.5 公里個人及接力組須年滿 16 歲；Sprint 25.75 公里青少年組 12 至 18 歲；小鐵人 6 至 15 歲、小小鐵人 3 至 6 歲。未滿 18 歲參賽者須填具未成年參賽同意書（含家長／監護人同意）。分齡組別不設成績資格要求。",
+   "qualifyNoteEn": "Age limits (official 2027 athlete guide): 226 km and 113 km individual categories (including the buoy category) — 18 or over; relay categories — 16 or over; 51.5 km individual and relay — 16 or over; Sprint 25.75 km junior category — 12 to 18; Junior kids — 6 to 15; Tiny kids — 3 to 6. Athletes under 18 must submit a minor consent form including parent/guardian consent. Age-group categories have no performance qualification requirement.",
+   "entryMethodEn": "First come, first served, via the official app only (the organiser states this is the only entry channel); age-group categories have no ballot or performance qualification requirement — see the eligibility field for age limits; the entry closing date has not been published by the organiser"
   },
   {
    "sourceKey": "im703-venice-jesolo-2027",
@@ -43508,17 +43529,17 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": null,
-   "sourceUrl": "https://www.hokkaido-marathon.com/overview-en/",
+   "sourceUrl": "https://www.hokkaido-marathon.com/",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-25",
+   "verifiedAt": "2027-01-01",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
    "entryType": "fcfs",
    "qualifyNote": "2027 年參賽資格官方尚未公布，將於 2027 年 2 月中旬公布的賽事概要中列明。（2026 年資格供參考：比賽日年滿 19 歲、高中生除外，並須能於 6 小時內完成全程馬拉松。）",
-   "lastVerified": "2026-12-31",
+   "lastVerified": "2027-01-01",
    "tbcKind": "unannounced",
    "keyRace": true,
    "feeNoteEn": "2027 fees are to be announced by the organiser (2026 fees, for reference: entrants in Japan ¥16,500, overseas ¥22,000)",
