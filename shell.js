@@ -1468,6 +1468,13 @@ function entryPhase(r) {
   }
   var openMs = openingInstantMs(r);
   if (openMs !== null && od0 && daysToDate(od0) === 0 && Date.now() < openMs) return 'upcoming';
+  // Bridge R310: a stored "tbc" whose verified opening instant has
+  // passed is open — Detroit kept showing the not-yet-announced label
+  // for hours after its 2027-01-01 00:01 ET opening because nothing
+  // flipped the stored status. openingInstantMs only reads
+  // non-reference stages and timed flat fields, so prior-year
+  // reference openings cannot fire this.
+  if (r.entryStatus === 'tbc' && openMs !== null && Date.now() >= openMs) return (r.entryType === 'ballot') ? 'ballot-open' : 'open';
   // Bridge Turn 14 (R123): a mixed race whose headline deadline IS
   // its ballot close, with the ballot window open today, is in its
   // ballot right now — the badge and the countdown must say 抽籤中
