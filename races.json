@@ -8013,8 +8013,8 @@
    "eventsNoteEn": "Marathon (75th edition, Categories 1-4)",
    "entryType": "mixed",
    "tbcKind": null,
-   "qualifyNote": "組別 1 只限男子；組別 1 至 3 須日本田聯註冊，並於認證賽道跑出達標成績（組別 1：2 小時 30 分內；組別 2：2 小時 55 分內；組別 3：2 小時 59 分 59 秒內）；組別 4 須全馬 3 小時 30 分內，超額時抽籤。香港跑手（非日本田聯註冊）只可報組別 4。",
-   "lastVerified": "2026-12-30",
+   "qualifyNote": "組別 1 至 4 均設男女組別；組別 1 至 3 須日本田聯註冊，並於認證賽道跑出達標成績（組別 1：2 小時 30 分內；組別 2：2 小時 55 分內；組別 3：2 小時 59 分 59 秒內）；組別 4 須全馬 3 小時 30 分內，超額時抽籤。香港跑手（非日本田聯註冊）只可報組別 4。",
+   "lastVerified": "2027-01-01",
    "deadlineLabelZh": "組別 2–4 登記截止（香港跑手適用組別 4；組別 1 至 12 月 7 日）",
    "deadlineLabelEn": "Categories 2–4 entry deadline (Category 4 is the route for Hong Kong runners; Category 1 runs to 7 Dec)",
    "fee": {
@@ -8116,7 +8116,7 @@
    "deadlineTzEn": "Japan time",
    "deadlineTimeHkt": "16:00",
    "coreTier": 1,
-   "qualifyNoteEn": "Category 1 is men only. Categories 1 to 3 require JAAF (Japan Association of Athletics Federations) registration and a qualifying time set on a certified course (Category 1: within 2:30; Category 2: within 2:55; Category 3: within 2:59:59). Category 4 requires a marathon time within 3:30 and is allocated by ballot if oversubscribed. Hong Kong runners (not JAAF-registered) can only enter Category 4.",
+   "qualifyNoteEn": "Categories 1 to 4 are open to both men and women. Categories 1 to 3 require JAAF (Japan Association of Athletics Federations) registration and a qualifying time set on a certified course (Category 1: within 2:30; Category 2: within 2:55; Category 3: within 2:59:59). Category 4 requires a marathon time within 3:30 and is allocated by ballot if oversubscribed. Hong Kong runners (not JAAF-registered) can only enter Category 4.",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-21",
@@ -8370,7 +8370,7 @@
    ],
    "entryType": "mixed",
    "qualifyNote": "TMiler 組別設資格要求，資格核查於 2027 年 1 月 3 日截止，詳情以官方 TMiler 賽事頁公布為準；其餘組別不設資格要求。UTMB Index 持有人可於 2026 年 4 月 14 日起優先報名，一般報名 4 月 16 日開始。最低年齡（以比賽日計）：TMiler、T102、T50 為 18 歲；T21 為 16 歲；T14 為 14 歲。官方未有公布一般報名截止日期，名額售罄即止。",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -9296,7 +9296,7 @@
    "entryType": "fcfs",
    "qualifyNote": "精英組（Elite Field）設成績門檻，須於 2027 年 2 月 14 日前三年內取得：男子全馬 2:29／半馬 1:09、女子全馬 2:55／半馬 1:18；申請至 2026 年 12 月 31 日。一般組別不設成績要求。",
    "qualifyNoteEn": "The Elite Field has qualifying standards: a result achieved within three years before 14 February 2027 — men: marathon 2:29 / half marathon 1:09; women: marathon 2:55 / half marathon 1:18. Applications close on 31 December 2026. The general categories have no qualifying standard.",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -9779,7 +9779,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "mixed",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "keyRace": true,
    "feeNoteEn": "Japan domestic: Kyoto City ¥18,500 / other domestic ¥19,500; overseas ¥35,000; pair relay ¥34,000 per pair and wheelchair race ¥3,000 (both Japan domestic entry only; not available through overseas entry)",
    "guideStepsEn": [
@@ -10205,7 +10205,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -10305,7 +10305,7 @@
     ],
     "surcharges": [],
     "headline": {
-     "amount": 97.1,
+     "amount": 82.1,
      "currency": "EUR",
      "kind": "entry"
     }
@@ -10419,7 +10419,7 @@
    ],
    "entryType": "mixed",
    "tbcKind": null,
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "entryRoutes": [
     {
      "type": "fcfs",
@@ -10603,7 +10603,7 @@
    ],
    "entryType": "mixed",
    "tbcKind": null,
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "entryRoutes": [
     {
      "type": "fcfs",
@@ -10874,7 +10874,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "一般組別不設成績門檻，但須符合資格文件要求：2027 年 FIDAL 屬會會員，或持 Runcard（20 歲以上）連有效田徑醫療證書，或 Runcard-EPS；海外跑手可憑所屬國家田徑總會會籍連自我聲明參加競賽組，或參加非競賽旅遊組別。",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -11088,7 +11088,7 @@
    "organiser": "大阪馬拉松組織委員會",
    "eventsNote": "全程馬拉松 42.195 公里（31,970 人）；另設 720〈Naniwa〉7.2 公里歡樂跑（2,000 人）",
    "entryMethod": "一般組別經官方網站報名，名額超出時抽籤；海外居住跑手須經JTB Sports Station以英文報名，報名期與一般組別相同（2026年7月28日至8月28日），同樣參加抽籤。720〈Naniwa〉歡樂跑同於 7 月 28 日至 8 月 28 日接受報名並抽籤（輪椅組至 9 月 14 日）。精英組與一般組別分開申請：大會安排約於 2026 年 12 月至 2027 年 1 月接受申請，非日本田聯註冊跑手須於 2026 年 12 月 31 日或之前按官方精英頁指示以電郵向大會申請。",
-   "feeNote": "全馬：日本國內 ¥16,000／海外個人 US$145／海外團體每人 US$150。720〈Naniwa〉歡樂跑（7.2 公里）：日本國內 ¥5,000／海外 US$50；720 輪椅組（720 米）：日本國內 ¥1,000（不設海外組別）。各組別另加行政費（海外 11%）；每名跑手另須慈善捐款至少 2 份（海外每份 US$5、國內每份 ¥500）",
+   "feeNote": "全馬：日本國內 ¥16,000／國內團體每人 ¥16,500／海外個人 US$145／海外團體每人 US$150。720〈Naniwa〉歡樂跑（7.2 公里）：日本國內 ¥5,000／海外 US$50；720 輪椅組（720 米）：日本國內 ¥1,000（不設海外組別）。各組別另加行政費（日本國內 6%、海外 11%）；每名跑手另須慈善捐款至少 2 份（海外每份 US$5、國內每份 ¥500）",
    "entryDeadline": "2026-08-28",
    "entryOpenDate": "2026-07-28",
    "ballotOpenDate": "2026-07-28",
@@ -11129,9 +11129,9 @@
    "entryType": "mixed",
    "qualifyNote": "一般組別資格：比賽日年滿 19 歲（2008 年 4 月 1 日或之前出生），並須有能力於賽事限時內完成。720〈Naniwa〉歡樂跑組別須於 2011 年 4 月 1 日或之前出生；720 輪椅組須於 2014 年 4 月 1 日或之前出生並持身體障礙者手帳。精英組須達官方成績標準（男子全馬 2:26:30 以內／半馬 1:07:00 以內／30 公里 1:38:30 以內／10,000 米 30:00 以內；女子全馬 3:00:00 以內／半馬 1:20:00 以內／30 公里 2:02:00 以內／10,000 米 35:00 以內；成績須於 2024 年 12 月 1 日或之後在認可賽事做出）並經大會審查。「市民運動員」組別僅限日本國內居住跑手，須達主辦單位按年齡組別訂定之成績標準，例如18至39歲男子3小時內、女子3小時45分內，成績須為2024年8月1日或之後於認證賽道跑出，並經資格審查。",
    "qualifyNoteEn": "General category: entrants must be 19 or older on race day (born on or before 1 April 2008) and able to finish within the race time limit. The 720〈Naniwa〉 fun run requires runners born on or before 1 April 2011; the 720 wheelchair race requires entrants born on or before 1 April 2014 who hold a Physical Disability Certificate. Elite entry requires the organiser’s standards (men: marathon 2:26:30 or faster / half marathon 1:07:00 / 30 km 1:38:30 / 10,000 m 30:00; women: marathon 3:00:00 / half marathon 1:20:00 / 30 km 2:02:00 / 10,000 m 35:00), run at a recognised competition on or after 1 December 2024, and is subject to organiser review. The “Citizen Athlete” category is limited to runners residing in Japan and requires a qualifying time set by the organiser for each age group — for example, men aged 18–39 in under 3:00 and women in under 3:45 — achieved on a certified course on or after 1 August 2024 and subject to qualification review.",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "keyRace": true,
-   "feeNoteEn": "Marathon: Japan domestic ¥16,000 / overseas individual US$145 / overseas group US$150 per person. 720〈Naniwa〉 fun run (7.2 km): Japan domestic ¥5,000 / overseas US$50; 720 wheelchair race (720 m): Japan domestic ¥1,000 (no overseas category). An administration fee also applies (11% for overseas entries), and each runner must make at least two charity donations (US$5 per unit overseas, ¥500 per unit domestic)",
+   "feeNoteEn": "Marathon: Japan domestic ¥16,000 / Japan domestic group ¥16,500 per person / overseas individual US$145 / overseas group US$150 per person. 720〈Naniwa〉 fun run (7.2 km): Japan domestic ¥5,000 / overseas US$50; 720 wheelchair race (720 m): Japan domestic ¥1,000 (no overseas category). An administration fee also applies (6% for domestic entries in Japan, 11% for overseas entries), and each runner must make at least two charity donations (US$5 per unit overseas, ¥500 per unit domestic)",
    "guideStepsEn": [
     "First, get the channel right: residents of Japan enter via RUNNET; overseas runners must use the officially designated JTB Sports Station (the English site at jtbsports.jp) — do not enter the RUNNET domestic flow.",
     "Create your account and complete your profile on JTB Sports Station first, then choose the General Runner (Individual) category; groups of 2–7 choose the Group category (note: JAAF-registered runners cannot enter as a Group).",
@@ -11295,6 +11295,16 @@
      },
      {
       "kind": "entry",
+      "labelZh": "日本國內團體（每人）",
+      "amount": 16500,
+      "currency": "JPY",
+      "unit": null,
+      "fxSrv": true,
+      "fxCard": true,
+      "labelEn": "Entrants in Japan (domestic) group (per person)"
+     },
+     {
+      "kind": "entry",
       "labelZh": "海外團體（每人）",
       "amount": 150,
       "currency": "USD",
@@ -11347,6 +11357,13 @@
       "amount": 10,
       "currency": "USD",
       "unit": null
+     },
+     {
+      "kind": "admin-fee-percent",
+      "percent": 6,
+      "included": false,
+      "labelZh": "行政費 6%（日本國內報名）",
+      "labelEn": "Administration fee 6% (domestic entries in Japan)"
      }
     ],
     "headline": {
@@ -11410,7 +11427,7 @@
     "soldOut": false
    },
    "feeNoteEn": "Marathon KRW 90,000; 10K KRW 60,000; 5K health run KRW 30,000",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Round 3 has two separate steps: first submit your application on the official site on 22 December 2026, 10:00–18:00 Korea time (09:00–17:00 Hong Kong time). No payment is taken at this stage.",
@@ -11630,7 +11647,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -11910,7 +11927,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -12684,7 +12701,7 @@
    "entryType": "ballot",
    "qualifyNote": "一般組別資格：比賽日年滿 19 歲（2008 年 3 月 7 日或之前出生），並須有能力於 6 小時 30 分鐘內完成全馬（賽道於 16:10 關門）。半菁英組（RUN as ONE）海外組須於2024年7月至2026年6月期間，在世界田聯標籤賽事以槍聲時間跑出男子2:22:00以內或女子2:50:00以內，名額男女各25個，按成績最快者優先取錄。",
    "qualifyNoteEn": "General category: entrants must be 19 or older on race day (born on or before 7 March 2008) and able to complete the marathon within 6 hours 30 minutes (the course closes at 16:10). The semi-elite (RUN as ONE) overseas category requires a gun time of 2:22:00 or under for men or 2:50:00 or under for women at a World Athletics label race between July 2024 and June 2026; 25 places each for men and women, allocated to the fastest qualifying times.",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "keyRace": true,
    "feeNoteEn": "Japan domestic ¥19,800 / International runners US$230 (handling fee and tax included)",
    "guideStepsEn": [
@@ -12942,7 +12959,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "startTime": "07:00（全場；職業輪椅組 06:30、職業及精英女子組 06:40 先行）",
    "startTimeEn": "07:00 (full field; pro wheelchair 06:30, pro/elite women 06:40)",
    "noteEn": "General entry and the marathon charity / Team TMF places have all sold out; for the marathon only the Team TMF waiting list remains (Team TMF places for the charity half marathon and the LA 5K do not include the marathon)."
@@ -13643,7 +13660,7 @@
    "entryType": "mixed",
    "qualifyNote": "一般組別資格：比賽日年滿 19 歲的女性跑手（海外組別以先到先得方式報名，毋須抽籤）；賽事限時 7 小時。精英組別須為2026年度日本陸連註冊選手，並於2025年3月1日或之後在認證賽事跑出指定成績：全馬3小時00分00秒以內、30公里2小時02分00秒以內、半馬1小時20分00秒以內、20公里（20,000米）1小時15分00秒以內或10公里（10,000米）35分00秒以內（任一達標即可）。",
    "qualifyNoteEn": "General category: women runners aged 19 or over on race day (the overseas category is first come, first served, with no ballot); the race time limit is 7 hours. The elite category is for runners registered with the Japan Association of Athletics Federations for 2026 who have run a specified qualifying time at a certified race on or after 1 March 2025: a marathon in 3:00:00 or faster, a 30km in 2:02:00 or faster, a half marathon in 1:20:00 or faster, a 20km (20,000m) in 1:15:00 or faster, or a 10km (10,000m) in 35:00 or faster (any one standard suffices).",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "keyRace": true,
    "feeNoteEn": "Overseas early ¥24,000 (11–24 Aug) / Overseas regular ¥25,000 (25 Aug – 25 Dec) / Elite ¥19,000 (1 Dec 2026 – 1 Feb 2027) / General (ballot) ¥19,000 (ballot closed on 24 Sep); an administrative fee also applies, the amount of which has not been officially announced",
    "guideStepsEn": [
@@ -29814,7 +29831,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "mixed",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
