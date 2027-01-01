@@ -128,9 +128,9 @@
     "賽前按官方安排前往博覽會領取號碼布，通常須出示護照及確認電郵，不設郵寄。"
    ],
    "sourceUrl": "https://www.penangmarathon.gov.my",
-   "note": null,
+   "note": "下屆賽事已定於 2027 年 12 月 12 日（星期日）舉行（官方主頁已公布日期）；2027 年報名安排官方未有公布，本頁收費及組別資料為 2026 年屆別。",
    "lastYearNote": null,
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2027-01-01",
    "photoCc": null,
    "resultsUrl": "https://penangmarathon.gov.my/2026-results/",
    "photosUrl": null,
@@ -143,8 +143,8 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "qualifyNote": "精英挑戰組設完賽時限（cut-off，並非報名成績門檻）：全馬男子公開／馬來西亞組 3:45、男子元老組 4:00、女子公開／馬來西亞組 4:15、女子元老組 4:30；半馬相應為 1:40／1:50／2:00／2:10。一般組別完賽時限為全馬 7 小時、半馬 3 小時 30 分、10K 1 小時 30 分，一般組別不設成績門檻。",
-   "lastVerified": "2026-12-30",
+   "qualifyNote": "精英挑戰組設完賽時限（cut-off，並非報名成績門檻）：全馬男子公開／馬來西亞組 3:45、男子元老組 4:00、女子公開／馬來西亞組 4:15、女子元老組 4:30；半馬相應為 1:40／1:50／2:00／2:10。一般組別完賽時限為全馬 7 小時、半馬 3 小時 30 分、10K 1 小時 30 分，一般組別不設成績門檻。各組別的年齡限制，官方公開頁面未有列明（官方一般資料頁只列組別、收費及完賽時限）；2027 年資格以官方公布為準。",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2026",
     "checkedAt": "2026-12-18",
@@ -291,7 +291,8 @@
     }
    ],
    "coreTier": 1,
-   "qualifyNoteEn": "The Elite Challenge categories have finish cut-off times (not entry qualifying standards): marathon — men's open/Malaysian 3:45, men's veteran 4:00, women's open/Malaysian 4:15, women's veteran 4:30; half marathon — 1:40 / 1:50 / 2:00 / 2:10 respectively. General-category time limits are 7 hours (marathon), 3 hours 30 minutes (half marathon) and 1 hour 30 minutes (10K); the general categories have no qualifying standard."
+   "qualifyNoteEn": "The Elite Challenge categories have finish cut-off times (not entry qualifying standards): marathon — men's open/Malaysian 3:45, men's veteran 4:00, women's open/Malaysian 4:15, women's veteran 4:30; half marathon — 1:40 / 1:50 / 2:00 / 2:10 respectively. General-category time limits are 7 hours (marathon), 3 hours 30 minutes (half marathon) and 1 hour 30 minutes (10K); the general categories have no qualifying standard. Age limits for each category are not stated on the official public pages (the official general-information page lists only categories, fees and finish cut-offs); 2027 qualifications are subject to the official announcement.",
+   "noteEn": "The next edition is scheduled for Sunday 12 December 2027 (date published on the official homepage); the 2027 entry arrangements have not been published by the organiser, and the fees and categories on this page are those of the 2026 edition."
   },
   {
    "sourceKey": "nara-marathon-2026",
@@ -444,7 +445,7 @@
    "organiser": "Mt. Fuji International Marathon Committee",
    "eventsNote": "全程馬拉松、河口湖環湖 17K、慈善歡樂跑 10.5K；前一日 Fuji View Run 4K/8K",
    "entryMethod": "報名採先到先得，額滿即止；海外跑手經Run Japan報名一般名額，或經近畿日本旅行社（KNT）等官方旅行團名額報名，日本國內跑手經RUNNET報名。；海外一般報名各組別已全數售罄，大會未有公布候補或追加報名安排。",
-   "feeNote": "海外一般報名：全馬 ¥25,000；河口湖環湖 17K ¥18,000；慈善歡樂跑 10.5K ¥10,000（均為稅前標示 TAX+，另加報名手續費；海外一般報名已全數售罄）",
+   "feeNote": "海外一般報名：全馬 ¥25,000；河口湖環湖 17K ¥18,000；慈善歡樂跑 10.5K ¥10,000（均為稅前標示 TAX+，另加報名手續費；稅額及手續費的實際金額官方並無列出，以報名平台結帳時顯示為準；海外一般報名已全數售罄）",
    "entryDeadline": "2026-08-31",
    "entryOpenDate": "2026-06-01",
    "ballotOpenDate": null,
@@ -463,16 +464,16 @@
    "sourceUrl": "https://en.mtfujimarathon.com",
    "note": "2027 年賽事日期及報名安排尚未公佈。",
    "lastYearNote": null,
-   "verifiedAt": "2026-12-24",
+   "verifiedAt": "2027-01-01",
    "photoCc": null,
    "resultsUrl": "https://runnet.jp/record/race.do?raceId=392477",
    "photosUrl": "https://allspo.photo/ja/event/1824715",
    "certUrl": "https://runnet.jp/record/race.do?raceId=392477",
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "keyRace": true,
-   "feeNoteEn": "Overseas general entry: marathon ¥25,000; Around Kawaguchiko 17K ¥18,000; Charity Fun Run 10.5K ¥10,000 (all shown TAX+, commission fee charged separately; overseas general entry is sold out in all categories)",
+   "feeNoteEn": "Overseas general entry: marathon ¥25,000; Around Kawaguchiko 17K ¥18,000; Charity Fun Run 10.5K ¥10,000 (all shown TAX+, commission fee charged separately; neither the tax amount nor the commission amount is published by the organiser, and the actual amounts are shown at checkout on the entry platform; overseas general entry is sold out in all categories)",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -689,7 +690,7 @@
    "organiser": "臺北市政府體育局／中華民國路跑協會",
    "eventsNote": "全程馬拉松 42.195 公里（9,000 人）／半程馬拉松（19,000 人）；另設歡樂早餐跑 3 公里／9 公里（12 月 19 日）",
    "entryMethod": "一般跑手須於網上登記參加電腦抽籤，中籤後於指定期內繳費確認；成績達標跑手可上載成績證明經審核後優先報名，另設限額1,000名的金標全馬限定組，免抽籤、先到先得。本站標題截止日期 8 月 20 日 17:00 為金標限定組的報名截止；一般組別抽籤已於 7 月 15 日 17:00 截止。",
-   "feeNote": "全馬 NT$2,200（金標限定組 NT$9,999）／半馬 NT$1,600；衣物保管袋（防潑款）NT$299，可於領物時或賽事當天選購",
+   "feeNote": "全馬 NT$2,200（金標限定組 NT$9,999）／半馬 NT$1,600；衣物保管袋（防潑款）NT$299，可於領物時或賽事當天選購；以超商繳費者需自付行政作業費（金額以繳費時顯示為準，官方規程並無列出）",
    "entryDeadline": "2026-08-20",
    "entryOpenDate": "2026-06-22",
    "ballotOpenDate": "2026-07-03",
@@ -708,7 +709,7 @@
    "sourceUrl": "https://www.taipeicitymarathon.com/REGULATION202612.php",
    "note": "臺北馬拉松於每年 12 月舉行，是台灣最大型的路跑賽事之一，獎金亦屬區內最高之列。2027 年屆別尚待大會公布。",
    "lastYearNote": null,
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2027-01-01",
    "photoCc": null,
    "resultsUrl": "https://results.mylapstw.com/?event=20261220",
    "photosUrl": "https://allsports.tw/event/00779062.html",
@@ -724,9 +725,9 @@
    "entryType": "mixed",
    "qualifyNote": "參賽者須為 2008 年或之前出生；未滿 18 歲者不得報名參賽全馬及半馬。成績達標跑手可免抽籤優先報名，須於2025至2026年AIMS認證或世界田聯標籤賽事達標，例如18至39歲全馬男子3小時10分內、女子4小時00分內，並按年齡組別遞增寬限。",
    "qualifyNoteEn": "Entrants must have been born in or before 2008; runners under 18 may not enter the marathon or half marathon. Runners who meet the qualifying standards may enter directly without the ballot, with a qualifying time achieved in 2025–2026 at an AIMS-certified or World Athletics label race — for example, men aged 18–39 in 3:10 or under and women in 4:00 or under for the marathon, with allowances increasing by age group.",
-   "lastVerified": "2026-12-31",
+   "lastVerified": "2027-01-01",
    "keyRace": true,
-   "feeNoteEn": "Marathon NT$2,200 (Gold Label limited category NT$9,999) / half marathon NT$1,600; optional water-repellent clothing bag NT$299, purchasable at bib collection or on race day",
+   "feeNoteEn": "Marathon NT$2,200 (Gold Label limited category NT$9,999) / half marathon NT$1,600; optional water-repellent clothing bag NT$299, purchasable at bib collection or on race day; runners paying at a convenience store must pay an administration fee themselves, the amount of which is not stated in the official regulations",
    "guideStepsEn": [
     "The Taipei Marathon is held every December: check the official site, taipeicitymarathon.com, for that year's entry announcement (usually from mid-year).",
     "Runners with a qualifying time can use the priority entry for qualifiers first; general runners apply during the ballot entry period.",
@@ -770,6 +771,10 @@
      "status": "closed",
      "openDate": "2026-07-03",
      "closeDate": "2026-07-15",
+     "closeTime": "17:00",
+     "closeTz": "台北時間",
+     "closeTzEn": "Taipei time",
+     "closeTimeHkt": "17:00",
      "resultDate": "2026-07-17",
      "noteZh": "登記 7 月 3 日 16:00 至 7 月 15 日 17:00；7 月 16 日抽籤，7 月 17 日 10:00 公布結果，正取繳費至 7 月 21 日 17:00；候補 7 月 22 日公布，繳費至 7 月 24 日 17:00。",
      "noteEn": "Registration 3 Jul 16:00 to 15 Jul 17:00; draw on 16 Jul, results announced 17 Jul 10:00; selected runners paid by 21 Jul 17:00; the waitlist was announced on 22 Jul with payment by 24 Jul 17:00."
@@ -790,8 +795,40 @@
      "nameZh": "成績達標優先報名",
      "nameEn": "Priority entry for qualifying runners",
      "status": "closed",
-     "noteZh": "成績達標跑手可免抽籤優先報名：須於 2025 至 2026 年 AIMS 認證或世界田聯標籤賽事達標（例如 18 至 39 歲全馬：男子 3 小時 10 分內、女子 4 小時 00 分內）。",
-     "noteEn": "Qualifying runners may enter without the ballot, with a standard met at an AIMS-certified or World Athletics Label race in 2025–2026 (e.g. marathon, ages 18–39: men within 3:10, women within 4:00)."
+     "noteZh": "成績達標跑手可免抽籤優先報名：須於 2025 至 2026 年 AIMS 認證或世界田聯標籤賽事達標（例如 18 至 39 歲全馬：男子 3 小時 10 分內、女子 4 小時 00 分內）。上傳成績證明期為 6 月 22 日 16:00 至 6 月 26 日 14:00 截止；審核通過後於 6 月 30 日 10:00 至 7 月 2 日 17:00 填寫資料及繳費。",
+     "noteEn": "Qualifying runners may enter without the ballot, with a standard met at an AIMS-certified or World Athletics Label race in 2025–2026 (e.g. marathon, ages 18–39: men within 3:10, women within 4:00). Qualifying-result uploads ran from 22 Jun 16:00 to the 26 Jun 14:00 deadline; approved runners completed their details and payment from 30 Jun 10:00 to 2 Jul 17:00.",
+     "openDate": "2026-06-22",
+     "closeDate": "2026-06-26"
+    },
+    {
+     "type": "fcfs",
+     "nameZh": "金標全馬限定組（免抽籤）",
+     "nameEn": "Gold Label marathon limited group (no ballot)",
+     "status": "closed",
+     "openDate": "2026-06-22",
+     "closeDate": "2026-08-20",
+     "noteZh": "報名費 NT$9,999，限額 1,000 名，免抽籤、先到先得：6 月 22 日 17:00 開放報名，至 8 月 20 日 17:00 截止（額滿提早截止）。",
+     "noteEn": "Entry fee NT$9,999, limited to 1,000 places, no ballot, first come first served: entry opened 22 Jun 17:00 and closed 20 Aug 17:00 (earlier once full)."
+    },
+    {
+     "type": "other",
+     "nameZh": "視障組（向路跑協會申請）",
+     "nameEn": "Visually-impaired division (apply via CTRRA)",
+     "status": "closed",
+     "openDate": "2026-06-22",
+     "closeDate": "2026-06-29",
+     "noteZh": "視障跑者須有陪跑員，檢附報名表、報名費、陪跑員資料及視障證明影本，於 6 月 22 日 16:00 至 6 月 29 日 17:00 向中華民國路跑協會提出申請並完成報名及繳費。",
+     "noteEn": "Visually-impaired runners must run with a guide runner; applications (entry form, entry fee, guide-runner details and a copy of the visual-impairment certificate) went to the Chinese Taipei Road Running Association from 22 Jun 16:00 to 29 Jun 17:00, with entry and payment completed in that window."
+    },
+    {
+     "type": "other",
+     "nameZh": "半馬輪椅組（電郵申請）",
+     "nameEn": "Half-marathon wheelchair division (apply by email)",
+     "status": "closed",
+     "openDate": "2026-06-22",
+     "closeDate": "2026-06-29",
+     "noteZh": "半馬輪椅組限額 30 人：向大會索取報名表，於 6 月 22 日 16:00 至 6 月 29 日 17:00 回傳報名表，並附身心障礙手冊正反面電子檔及完成報名費繳交。",
+     "noteEn": "The half-marathon wheelchair division was limited to 30 places: entrants requested the entry form from the organiser and returned it from 22 Jun 16:00 to 29 Jun 17:00, attaching front and back images of their disability handbook and completing the entry-fee payment."
     }
    ],
    "fee": {
@@ -1066,7 +1103,7 @@
    "certUrl": null,
    "tbcKind": null,
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "keyRace": true,
    "feeNoteEn": "Overseas regular prices: Marathon THB 1,500; Half marathon THB 1,200; 10K THB 700; 3K THB 600/500. Delayed tier (1–20 Nov): Marathon THB 2,000; Half THB 1,500; 10K THB 800; 3K THB 700/600. Charity tier (1–10 Dec): Marathon THB 2,500; Half THB 2,000; 10K THB 1,000; 3K THB 800/700",
    "guideStepsEn": [
@@ -2425,7 +2462,7 @@
    "sourceUrl": "https://vietnamhighlands.utmb.world/runners/entry-info",
    "note": "官方賽道頁顯示 100K／50K／20K 名額已滿；10K 報名亦已於 2026 年 12 月 25 日 23:59（越南時間 GMT+7；香港時間 12 月 26 日 00:59）截止，本屆各組別報名經已結束。官方來源之間就 5K 組別資料不一致，見組別說明。",
    "lastYearNote": null,
-   "verifiedAt": "2026-12-28",
+   "verifiedAt": "2027-01-01",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
@@ -2441,7 +2478,7 @@
    "deadlineTz": "越南時間",
    "deadlineTzEn": "Vietnam time",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -2584,7 +2621,9 @@
    "eventsNoteEn": "100K LANGBIANG (101K), 50K ELEPHANT (54.3K), 20K PINHATT (22.2K), 10K TUYEN LAM (10.9K); the 100K, 50K and 20K have closed and the 10K has also closed. The official UTMB World Series events list also shows a 5K XUANHUONG (10 January 2027, Lam Vien Square) marked as registrations open, but the event's own entry-information page lists only the 100K/50K/20K/10K, with no published 5K fee or exact 5K closing date — to be confirmed.",
    "partialNote": null,
    "partialNoteEn": null,
-   "noteEn": "The official course pages show the 100K, 50K and 20K are full; 10K entry also closed at 23:59 on 25 December 2026 (Vietnam time, GMT+7; 00:59 Hong Kong time on 26 December), so entries for every category in this edition have now closed. Official sources disagree on the 5K category — see the category notes."
+   "noteEn": "The official course pages show the 100K, 50K and 20K are full; 10K entry also closed at 23:59 on 25 December 2026 (Vietnam time, GMT+7; 00:59 Hong Kong time on 26 December), so entries for every category in this edition have now closed. Official sources disagree on the 5K category — see the category notes.",
+   "qualifyNote": "最低參賽年齡（以比賽日計，官方各組別頁面）：100K 及 50K 須年滿 18 歲、20K 須年滿 16 歲、10K 須年滿 12 歲。不設 UTMB Index 要求。",
+   "qualifyNoteEn": "Minimum ages on race day (official category pages): 18 for the 100K and 50K, 16 for the 20K and 12 for the 10K. No UTMB Index is required."
   },
   {
    "sourceKey": "hkaaa-preseason-trial-2027",
@@ -5732,7 +5771,7 @@
    },
    "entryType": "mixed",
    "qualifyNote": "全馬報名須持成績證書確認：於 2025 年 7 月 17 日或之後的實體賽事取得 — 全馬 7:00 以內（男女相同）、25K 男子 3:18／女子 3:35 以內、半馬男子 2:45／女子 3:00 以內。名額按年齡組別先到先得。成績賽事必須為經 AIMS／世界田聯認可量度員認證的賽道、採用 RFID 計時並以淨時間（晶片時間）計算；虛擬賽、越野賽及未認證賽事不獲接納。年齡下限：全馬及半馬 18 歲（2009 年 1 月 16 日或之前出生）、公開 10K 15 歲。半馬：必須提交成績證書（2025 年 7 月 17 日或之後的實體賽事），名額按年齡組別及性別以「最快跑手優先」確認，並非先到先得。以半馬成績計：18–29 歲男子 2:35 以內／女子 2:50 以內，門檻隨年齡組別放寬，至 70 歲或以上男子 3:35 以內／女子 3:50 以內；亦可提交 10K、25K 或全馬成績，按官方對照表計算。半馬最低年齡 18 歲（2009 年 1 月 16 日或之前出生）。其他組別最低年齡：Dream Run 5.9K 12 歲（2015 年 1 月 16 日或之前出生）；長者跑 4.2K 須年滿 60 歲；殘疾人士組 1.3K 12 歲（陪跑者須年滿 18 歲）。虛擬跑最低年齡：虛擬全馬及半馬 18 歲、Virtual 10K 15 歲、Virtual 5K 10 歲。",
-   "lastVerified": "2026-12-31",
+   "lastVerified": "2027-01-01",
    "deadlineTime": "23:59",
    "deadlineTz": "印度時間",
    "deadlineTzEn": "India time",
@@ -7486,7 +7525,7 @@
     "Check the Athlete Guide before the race"
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2027-01-01",
    "tbcKind": "unannounced",
    "nameJa": "IRONMAN 70.3 ネルソン・マンデラ・ベイ アフリカ選手権",
    "organiserJa": "IRONMANグループ／ISUZU",
@@ -7834,7 +7873,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2027-01-01",
    "tbcKind": "unannounced",
    "startTime": null,
    "startTimeEn": null,
@@ -12001,7 +12040,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "startTime": "00:00（81K）・04:00（53K）・05:00（37K）・06:45／07:00／07:15（20K 分波次）・07:30（5K）",
    "startTimeEn": "00:00 (81K) · 04:00 (53K) · 05:00 (37K) · 06:45/07:00/07:15 (20K waves) · 07:30 (5K)",
    "nameJa": "プエルト・バジャルタ・メキシコ by UTMB",
@@ -15009,7 +15048,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "須於比賽日年滿 18 歲；賽事設 IRONMAN 70.3 世界錦標賽資格名額，接力隊伍不設資格名額。",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2027-01-01",
    "nameJa": "IRONMAN 70.3 ラオアグ",
    "organiserJa": "IRONMAN",
    "venueJa": "フィリピン・北イロコス州ラオアグ市",
@@ -15202,7 +15241,7 @@
    ],
    "entryType": "fcfs",
    "qualifyNote": "參賽年齡：比賽日須年滿 18 歲；18–19 歲跑手不可報 UTCC 123K 及 CUT 73K（可報 46K、20K 及 10K）（大會官方條款）。按意大利法例，參賽須持有效醫療證書，報名未附合資格醫療證書將不獲確認及不發號碼布；另須自備包含搜救保障的個人意外保險。",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "entryMethodEn": "First come, first served via the official UTMB website; the 20K, 46K, 73K and 123K races are full (the organiser's terms state there is no waiting list and entries do not reopen once full); the 10K wine run is still open for entries",
    "fee": {
     "status": "published",
@@ -16196,7 +16235,7 @@
     "Pay and confirm"
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -18667,7 +18706,7 @@
    "startTime": "07:00",
    "startTimeEn": "07:00",
    "qualifyNote": "設 2027 年 IRONMAN 70.3 世界錦標賽名額分配及滾動遞補（4 月 4 日 16:00 於 Moody Gardens Visitor Center – IMAX Theater 舉行），自動取得資格者須親身出席領取名額。",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -24093,7 +24132,7 @@
    "entryMethodEn": "First come, first served via Race Roster (official site); general entries for the marathon, half marathon and 8K are at capacity, with no waitlist, and bibs are non-transferable, non-refundable and may not be resold. The organiser is also running a marathon lottery for 200 additional places: it closes at 23:59 Pacific Time on 10 January 2027, winners are notified by 12 January, and unless they decline by 13:00 Pacific Time on 14 January their card is charged and the place confirmed; the lottery is marathon-only.",
    "startTime": "08:30",
    "startTimeEn": "08:30",
-   "lastVerified": "2026-12-31",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -24221,6 +24260,10 @@
      "status": "open",
      "openDate": null,
      "closeDate": "2027-01-10",
+     "closeTime": "23:59",
+     "closeTz": "太平洋時間",
+     "closeTzEn": "Pacific Time",
+     "closeTimeHkt": "14:59",
      "noteZh": "2027 年 1 月 10 日 23:59（太平洋時間）截止；中籤者於 1 月 12 日或之前獲通知，未於 1 月 14 日 13:00 前表明退出將自動扣款確認。",
      "noteEn": "Closes 23:59 Pacific Time on 10 January 2027; winners notified by 12 January, and are charged automatically unless they decline by 13:00 on 14 January."
     }
@@ -29111,7 +29154,7 @@
     "sourcesLine": "資料來源：IRONMAN 官方網站 Cairns 賽事頁及 2027 年賽程頁，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official IRONMAN Cairns race page and 2027 event schedule, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -29183,7 +29226,7 @@
    "entryType": "fcfs",
    "startTime": "05:30（分齡組及接力滾動起步，菲律賓時間 GMT+8）",
    "startTimeEn": "05:30 (age-group and relay rolling start, Philippines time GMT+8)",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -31428,7 +31471,7 @@
    },
    "tbcKind": null,
    "entryType": "mixed",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-01",
    "keyRace": true,
    "feeNoteEn": "Marathon AUD 275 / half marathon AUD 200 (payable after a successful ballot); the Gold Coast Double 63.3 km requires an entry in each race, AUD 475 in total (AUD 200 + AUD 275)",
    "guideStepsEn": [
@@ -33105,7 +33148,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -34079,7 +34122,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -34162,7 +34205,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com; general registration is sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -34261,7 +34304,7 @@
    "entryMethodEn": "First come, first served, online via the official site (MyUTMB account): UTMB Index holders have a priority window from 24 November 2026, 09:00 ET; general entry opens 26 November 2026, 09:00 ET. No lottery and no waiting list; entry stays open until sold out, payment by credit card",
    "entryType": "fcfs",
    "qualifyNote": "UTMB Index 持有人優先報名：2026 年 11 月 24 日 09:00（Eastern Time）起 48 小時；其後 11 月 26 日 09:00（ET）起公開報名，不設抽籤、不設候補名單，額滿即止。",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -34785,7 +34828,7 @@
    ],
    "entryMethodEn": "General registration is sold out (the official IRONMAN races listing shows 'Registration Sold Out'); athletes can sign up on the official race page to be notified of any change",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -35663,7 +35706,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -36086,7 +36129,7 @@
    ],
    "entryMethodEn": "General registration is sold out; entries were via ironman.com, and any special entries are as shown on the official registration page",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -36143,7 +36186,7 @@
    ],
    "entryType": "fcfs",
    "startTime": "06:30",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -36906,7 +36949,7 @@
    ],
    "entryMethodEn": "First come, first served via ironman.com; general registration for 2027 is sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -37069,7 +37112,7 @@
    ],
    "entryMethodEn": "First come, first served, online via grindstone.utmb.world (My UTMB account); no race-day registration; online registration closes Sunday, September 19, 2027 at 11:59 pm PST or until sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -37833,7 +37876,7 @@
    "organiser": "Kölner AusdauerSport",
    "eventsNote": "全程馬拉松、半程馬拉松、接力",
    "entryMethod": "先到先得，只限網上報名（經官網 race result 平台）；名額額滿即截止。起步時間（當地時間）：半馬 08:30、全馬及接力 10:30，起點 Ottoplatz／Deutzer Brücke（Deutz），終點科隆大教堂旁 Komödienstraße半馬名額已全部售罄。",
-   "feeNote": "按報名人數分級（包 19% VAT）：全馬 €105／€120／€140（級別名額至 14,600；全場上限 16,000）；半馬 €75／€90／€100（級別名額至 19,000；全場上限 21,000）；接力每隊 €225／€250／€275（第 1–200／201–400／401–1,100 隊）；半馬三個級別名額已全部售罄，全馬現行第三級 €140 仍可報名。",
+   "feeNote": "按報名人數分級（包 19% VAT）：全馬 €105／€120／€140（級別名額至 14,600；全場上限 16,000）；半馬 €75／€90／€100（級別名額至 19,000；全場上限 21,000）；接力每隊 €160／€180／€205（第 1–200／201–400／401–910 隊；全場上限 1,100 隊包括預留名額；第一、二級已售罄，現行第三級 €205）；半馬三個級別名額已全部售罄，全馬現行第三級 €140 仍可報名。",
    "entryDeadline": "2027-09-19",
    "entryOpenDate": "2026-11-25",
    "ballotOpenDate": null,
@@ -37856,7 +37899,7 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Tiered by number of entrants (incl. 19% VAT): Marathon €105 / €120 / €140 (priced tiers to 14,600 places; overall limit 16,000); Half marathon €75 / €90 / €100 (priced tiers to 19,000 places; overall limit 21,000); Relay €225 / €250 / €275 per team (teams 1–200 / 201–400 / 401–1,100); all three half-marathon tiers are sold out, while marathon tier 3 (€140) remains on sale.",
+   "feeNoteEn": "Tiered by number of entrants (incl. 19% VAT): Marathon €105 / €120 / €140 (priced tiers to 14,600 places; overall limit 16,000); Half marathon €75 / €90 / €100 (priced tiers to 19,000 places; overall limit 21,000); Relay €160 / €180 / €205 per team (teams 1–200 / 201–400 / 401–910; overall limit 1,100 teams including reserved slots; tiers 1 and 2 sold out, tier 3 at €205 now on sale); all three half-marathon tiers are sold out, while marathon tier 3 (€140) remains on sale.",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Pay online by credit card. Places at popular races can sell out quickly, so create your account and sign in before entries open.",
@@ -37882,7 +37925,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -37949,7 +37992,7 @@
      {
       "kind": "entry",
       "labelZh": "接力（每隊，第一級）",
-      "amount": 225,
+      "amount": 160,
       "currency": "EUR",
       "unit": "per-team",
       "fxSrv": true,
@@ -37959,7 +38002,7 @@
      {
       "kind": "entry",
       "labelZh": "接力（每隊，第二級）",
-      "amount": 250,
+      "amount": 180,
       "currency": "EUR",
       "unit": null,
       "fxSrv": true,
@@ -37969,7 +38012,7 @@
      {
       "kind": "entry",
       "labelZh": "接力（每隊，第三級）",
-      "amount": 275,
+      "amount": 205,
       "currency": "EUR",
       "unit": null,
       "labelEn": "Relay, per team (tier 3)"
@@ -38073,7 +38116,7 @@
    ],
    "entryMethodEn": "General registration is sold out (the official race page shows 'Registration Sold Out') with only a 'Notify Me' sign-up on the page; entries were first come, first served via ironman.com",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -38223,7 +38266,7 @@
    "entryMethodEn": "Qualification only: earn an age-group slot at an IRONMAN qualifying race, then claim it in person at the post-race awards/rolldown ceremony with photo ID and payment by Visa/Mastercard; no public entry",
    "entryType": "qualifying",
    "qualifyNote": "資格制，不設公開報名：須於全球 IRONMAN 資格賽成為年齡組最快完賽者之一——每組冠軍自動取得名額（Automatic Qualifying Slot，可 roll-down 至第 2／3 名），其餘名額經 Performance Pool 按 Kona Standard（過去 5 屆雙性別 Kona 賽事各年齡組前 20% 成績平均）計算年齡調整時間排名分配；得名額者須親身出席賽後頒獎及 roll-down 儀式領取名額，出示附相片身份證明並即場以 Visa／Mastercard 付款。",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -38664,7 +38707,7 @@
    ],
    "entryMethodEn": "First come, first served via the official site with a MyUTMB account: priority entry for UTMB Index holders opened 1 Dec 2026, the inaugural edition sold out on the first day of registration, so the general entry scheduled for 3 Dec 2026 did not take place — charity bibs follow in early 2027 (details to be announced)",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -38762,7 +38805,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 24 日核實。",
     "sourcesLineEn": "Source: official race website, checked 24 December 2026."
    },
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -39015,7 +39058,7 @@
    ],
    "entryMethodEn": "First come, first served, online via ironman.com; overseas athletes may enter",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -39071,7 +39114,7 @@
    ],
    "entryMethodEn": "First come, first served, online via ironman.com; general entry for 2027 is sold out",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -39181,7 +39224,7 @@
    ],
    "entryType": "ballot",
    "entryMethodEn": "General entry by public ballot: applications 09:00 on 12 November 2026 to midnight on 17 November 2026 (17,200 places; capacity 22,500), results 25 November 2026, successful applicants charged the balance between 1–3 December; also Good for Age applications (7–26 May 2027), official charity places via realbuzz (from 26 October 2026) and a first-come-first-served resale of refunded places on 14 July 2027",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "entryRoutes": [
     {
      "type": "charity",
@@ -39936,7 +39979,7 @@
    ],
    "startTime": "10:00",
    "startTimeEn": "10:00",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "nameJa": "フランクフルトマラソン",
    "organiserJa": "motion events",
    "venueJa": "スタート：フリードリヒ・エーベルト・アンラーゲ（メッセタワー横）。フィニッシュ：フェストハレ",
@@ -40259,7 +40302,7 @@
     "Before the race, collect your bib at the expo as the organiser arranges — you will usually need your passport and the confirmation email. Bibs are not posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29"
+   "lastVerified": "2027-01-01"
   },
   {
    "sourceKey": "kullamannen-2027",
@@ -40351,7 +40394,7 @@
    "entryType": "ballot",
    "qualifyNote": "參賽者須於比賽日（2027 年 11 月 7 日）年滿 18 歲；達標時間按比賽日年齡計算，最低年齡組別為 18 至 34 歲。於NYRR賽事跑出達標時間者可獲保證名額並於2027年2月3日至24日領取；於其他認證全馬達標者須於2月3日至10日申請，名額有限且不保證獲取錄（18至34歲標準：男子2小時53分、女子及非二元性別3小時13分）。",
    "qualifyNoteEn": "Entrants must be 18 or older on race day (7 November 2027); qualifying standards are set by age on race day, starting with the 18-34 band. Runners who meet the qualifying time at a NYRR race receive a guaranteed place and may claim it between 3 and 24 February 2027; those qualifying at other certified marathons must apply between 3 and 10 February, with limited places and no guarantee of acceptance (ages 18–34 standards: men 2:53, women and non-binary entrants 3:13).",
-   "lastVerified": "2026-12-31",
+   "lastVerified": "2027-01-01",
    "keyRace": true,
    "feeNoteEn": "Members US$269.66, non-members US$333.11 (the 2027 race registration fee published on NYRR's official Team for Kids 2027 page)",
    "guideStepsEn": [
@@ -40626,7 +40669,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-28",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -40681,7 +40724,7 @@
    ],
    "startTime": "08:00",
    "startTimeEn": "08:00",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "nameJa": "ポルトマラソン",
    "organiserJa": "RunPorto",
    "feeNoteJa": "クリスマス優待 €60（2026年12月31日まで）。その後 €80／€90／€100。エキスポ €150、VIP €300",
@@ -41072,7 +41115,7 @@
    "venue": "Bariloche, Argentina",
    "organiser": "UTMB World Series",
    "eventsNote": "12K、22K、35K、57K、90K、130K（UTMB 世界系列賽分站）",
-   "entryMethod": "先到先得，經 utmb.world（MyUTMB 帳戶）網上報名；海外跑手可報",
+   "entryMethod": "六個組別均已額滿，現只設候補名單：先到先得，經 utmb.world（MyUTMB 帳戶）網上登記候補；海外跑手可報",
    "feeNote": "先付訂金每組 US$50，餘額一次付清（1月10日限期）：12K US$110／22K US$199／35K US$298／57K US$366／90K US$384／130K US$438（總額 US$160／249／348／416／434／488）；另加 UTMB 平台費 8%",
    "entryDeadline": null,
    "entryOpenDate": null,
@@ -41080,7 +41123,7 @@
    "ballotCloseDate": null,
    "ballotResultDate": null,
    "entryMethodType": "first_come",
-   "entryStatus": "open",
+   "entryStatus": "closed",
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
@@ -41122,7 +41165,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -41627,7 +41670,7 @@
    "feeNoteEn": "US$243 plus fees; single entry type including a free two-year deferral (2028/2029); non-transferable and non-refundable",
    "openTime": "12:00 PST",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "fee": {
     "status": "published",
     "items": [
@@ -42759,7 +42802,7 @@
    },
    "eventsNoteEn": "Marathon, half marathon, 8.5K",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "stages": [
     {
      "kind": "entry-close",
@@ -43346,7 +43389,7 @@
    "organiser": null,
    "eventsNote": "全程馬拉松；一般申請另設輪椅賽（5.2 公里）及歡樂跑（5.2 公里）",
    "entryMethod": "2027年賽事日期及報名安排尚未公佈。2026年安排可作參考：一般跑手經RUNNET報名參加抽籤，福岡市及糸島市居民設有市民組別優先抽籤；海外居住跑手可經英文網站及RUNNET GLOBAL爭取500個先到先得名額（2026年海外組別已額滿；申請人須先免費登記成為RUNNET GLOBAL會員），額滿後仍可參加一般抽籤。個人與團體報名不可重複申請。2026年申請期：4月20日10:00至5月20日20:00日本時間（香港時間09:00至19:00）。",
-   "feeNote": "日本國內 ¥16,000／海外 ¥30,000（2026 年賽事收費，供參考）；中籤後繳付報名費時，付款手續費按付款總額而定（2026 年官方申請頁）",
+   "feeNote": "日本國內 ¥16,000／海外 ¥30,000（2026 年賽事收費，供參考）；中籤後繳付報名費時，付款手續費按付款總額而定（2026 年官方申請頁）；2026 年其他組別收費（供參考）：輪椅賽 ¥3,300（高中生以上）／¥2,200（中學生）、歡樂跑 ¥4,100（高中生以上）／¥2,200（中學生）",
    "entryDeadline": null,
    "entryOpenDate": null,
    "ballotOpenDate": null,
@@ -43375,7 +43418,7 @@
    "lastVerified": "2027-01-01",
    "tbcKind": "unannounced",
    "keyRace": true,
-   "feeNoteEn": "Japan domestic ¥16,000 / Overseas ¥30,000 (2026 race fees, for reference); the payment processing fee charged when drawn entrants pay varies depending on the total payment amount (2026 official application page)",
+   "feeNoteEn": "Japan domestic ¥16,000 / Overseas ¥30,000 (2026 race fees, for reference); the payment processing fee charged when drawn entrants pay varies depending on the total payment amount (2026 official application page); 2026 fees for the other categories (for reference): wheelchair race ¥3,300 (high school and above) / ¥2,200 (junior high school), fun run ¥4,100 (high school and above) / ¥2,200 (junior high school)",
    "entryMethodEn": "The 2027 race date and entry arrangements have not yet been announced. The 2026 arrangements are a reference: general runners entered the ballot via RUNNET, with a citizen-category priority ballot for Fukuoka City and Itoshima residents; runners living overseas could compete for 500 first-come-first-served places via the English website and RUNNET GLOBAL (the 2026 overseas category filled up; applicants must first register free as RUNNET GLOBAL members), and could still join the general ballot after those filled. Duplicate individual and group applications are not allowed. The 2026 application period ran 20 April 10:00 to 20 May 20:00 Japan time (09:00 to 19:00 Hong Kong time).",
    "eventsNoteEn": "Marathon; general applications also cover the wheelchair race (5.2 km) and the fun run (5.2 km)",
    "fee": {
@@ -44205,7 +44248,7 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "所有跑手均可報名；先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；部分長距離組別或設 UTMB Index 優先報名時段。",
+    "2027 年參賽資格官方尚未公布，唔好假定所有跑手都合資格報名：2026 年 60K／100K／100M 組別須持有指定級別的有效 UTMB Index，20K 則不設 Index 要求（見資格欄）。以下步驟按 2026 年安排作參考：先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料。",
     "前往賽事官方頁面選擇距離組別，於報名期內網上報名，先到先得，額滿即止。",
     "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
     "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
@@ -44213,14 +44256,14 @@
    "sourceUrl": "https://transjeju.utmb.world",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-23",
+   "verifiedAt": "2027-01-01",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
    "feeNoteEn": "The 2027 entry fee has not been published by the organiser.",
    "guideStepsEn": [
-    "All runners may enter; first create a MyUTMB account at utmb.world and complete your profile; some long-distance categories may have a UTMB Index priority entry window.",
+    "2027 qualifications have not been announced - do not assume all runners may enter: in 2026 the 60K, 100K and 100M categories required a valid UTMB Index at the specified level, while the 20K did not (see the qualifications note). The steps below follow the 2026 arrangements for reference: first create a MyUTMB account at utmb.world and complete your profile.",
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
@@ -44228,7 +44271,7 @@
    "entryMethodEn": "First come, first served, entered via MyUTMB / the UTMB official platform. The 2027 dates and entry arrangements have not been announced yet; the 2026 edition was held from 2 to 4 October and entered via the UTMB platform until full.",
    "eventsNoteEn": "The 2026 edition offered: Jeju100M (148K), Jeju100K (104K), Jeju60K (60K) and Jeju20K (20K)",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-29",
+   "lastVerified": "2027-01-01",
    "tbcKind": "unannounced",
    "fee": {
     "status": "unannounced",
@@ -44239,7 +44282,9 @@
    "aliases": [
     "濟州越野賽"
    ],
-   "coreTier": 1
+   "coreTier": 1,
+   "qualifyNote": "2027 年參賽資格官方尚未公布。2026 年資格（供參考）：60K、100K 及 100M 組別必須持有有效 UTMB Index——60K 須達 20K 級別、100K 須達 50K 級別、100M 須達 100K 級別；20K 組別不設 Index 要求，但須持有 UTMB World Series 帳戶。2027 年安排以官方公布為準。",
+   "qualifyNoteEn": "2027 qualifications have not been announced. 2026 qualifications (for reference): the 60K, 100K and 100M categories required a valid UTMB Index - at least 20K level for the 60K, 50K level for the 100K and 100K level for the 100M; the 20K required no Index, but entrants needed a UTMB World Series account. 2027 arrangements are subject to the official announcement."
   },
   {
    "sourceKey": "translantau-utmb-2027",
@@ -44267,7 +44312,7 @@
    "prizeNote": null,
    "certNote": null,
    "guideSteps": [
-    "所有跑手均可報名；先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；部分長距離組別或設 UTMB Index 優先報名時段。",
+    "2027 年參賽資格官方尚未公布，唔好假定所有跑手都合資格報名。以下步驟按 2026 年安排作參考：先於 utmb.world 開設 MyUTMB 帳戶，填妥個人資料；2026 年設 UTMB Index 持有人 48 小時優先報名時段，其後開放予合資格跑手；最低年齡見資格欄。",
     "前往賽事官方頁面選擇距離組別，於報名期內網上報名，先到先得，額滿即止。",
     "以信用卡付款，收到確認電郵方算成功；UTMB Mont-Blanc 決賽週採另一套 Index 加抽籤制度，以該站公布為準。",
     "賽前按官方安排領取號碼布及檢查強制裝備，不設郵寄。"
@@ -44275,14 +44320,14 @@
    "sourceUrl": "https://translantau.utmb.world",
    "note": null,
    "lastYearNote": null,
-   "verifiedAt": "2026-12-23",
+   "verifiedAt": "2027-01-01",
    "photoCc": null,
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
    "feeNoteEn": "The 2027 entry fee has not been published by the organiser.",
    "guideStepsEn": [
-    "All runners may enter; first create a MyUTMB account at utmb.world and complete your profile; some long-distance categories may have a UTMB Index priority entry window.",
+    "2027 qualifications have not been announced - do not assume all runners may enter. The steps below follow the 2026 arrangements for reference: first create a MyUTMB account at utmb.world and complete your profile; in 2026 there was a 48-hour priority window for UTMB Index holders, after which entry opened to eligible runners; see the qualifications note for minimum ages.",
     "Go to the race's official page, choose your distance category and enter online within the entry period — first come, first served, until full.",
     "Pay by credit card; your entry counts once the confirmation email arrives. The UTMB Mont-Blanc finals week uses a separate Index-plus-ballot system — see that event's announcement.",
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
@@ -44290,7 +44335,7 @@
    "entryMethodEn": "First come, first served, entered via MyUTMB / the UTMB official platform; there is no ballot. The 2027 dates and entry arrangements have not been announced yet; entries for the 2026 edition opened on 14 April, with a 48-hour priority window for UTMB Index holders before opening to all runners, until full.",
    "eventsNoteEn": "The 2026 edition offered: TransLantau100 (104K), TransLantau50 (45K), TransLantau25 (27K) and TransLantau15 (15K)",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-26",
+   "lastVerified": "2027-01-01",
    "tbcKind": "unannounced",
    "fee": {
     "status": "unannounced",
@@ -44301,7 +44346,9 @@
    "aliases": [
     "飛越大嶼山"
    ],
-   "coreTier": 1
+   "coreTier": 1,
+   "qualifyNote": "2027 年參賽資格官方尚未公布。2026 年最低參賽年齡（供參考，官方報名頁）：TransLantau100 及 TransLantau50 須年滿 18 歲（2008 年或之前出生）、TransLantau25 及 TransLantau15 須年滿 16 歲（2010 年或之前出生），其中 15K 組別須家長許可。2027 年安排以官方公布為準。",
+   "qualifyNoteEn": "2027 qualifications have not been announced. 2026 minimum ages (for reference, official registration page): 18 for TransLantau100 and TransLantau50 (born in 2008 or before) and 16 for TransLantau25 and TransLantau15 (born in 2010 or before), with parental permission required for the 15K. 2027 arrangements are subject to the official announcement."
   },
   {
    "sourceKey": "osaka-womens-marathon-2027",
