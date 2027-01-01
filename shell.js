@@ -1657,7 +1657,22 @@ function restrictionBadge(r) {
   return '';
 }
 function fmtDateYMD(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); if (p.length < 3) return ''; return Number(p[0]) + '年' + Number(p[1]) + '月' + Number(p[2]) + '日'; }
-function dlLabel(r) { if (r.deadlineLabelZh) return r.deadlineLabelZh; return r.entryType === 'ballot' ? '抽籤截止' : '報名截止'; }
+/* Cross-check 2027-01-01: a mixed race whose headline deadline IS
+   its ballot close — same date, a ballot-close stage on that date
+   and no entry-close stage beside it (Gold Coast) — takes the ballot
+   label everywhere; the old entryType test printed 報名截止 in the
+   summary and on cards while /deadlines and the stage list said
+   抽籤截止 for the same date. A date that genuinely carries both an
+   entry close and a ballot close (Wan Jin Shi, Chicago) keeps the
+   entry label. */
+function headlineIsBallotClose(r) {
+  if (!r.entryDeadline || !r.ballotCloseDate || String(r.entryDeadline).slice(0, 10) !== String(r.ballotCloseDate).slice(0, 10)) return false;
+  if (!Array.isArray(r.stages)) return false;
+  var d0 = String(r.entryDeadline).slice(0, 10), hasB = false, hasE = false;
+  for (var i = 0; i < r.stages.length; i++) { var s = r.stages[i]; if (s && s.date && String(s.date).slice(0, 10) === d0) { if (s.kind === 'ballot-close') hasB = true; if (s.kind === 'entry-close') hasE = true; } }
+  return hasB && !hasE;
+}
+function dlLabel(r) { if (r.deadlineLabelZh) return r.deadlineLabelZh; return (r.entryType === 'ballot' || headlineIsBallotClose(r)) ? '抽籤截止' : '報名截止'; }
 /* Stored official times ride beside their dates (wave 4): the local
    time + timezone the organiser publishes, plus the Hong Kong time
    conversion where the data carries one (deadlineTimeHkt /
@@ -1912,7 +1927,12 @@ function dlChip(r, sumMode, bare) {
   var d = cdDaysMs(closingInstantMs(r), dlDate);
   if (p === 'partial') {
     var latP = latestCloseDate(r);
-    var dlp = latP ? daysTo(latP) : null;
+    // Cross-check 2027-01-01: the day count follows the Hong Kong
+    // date of the verified closing instant (cdDaysMs), the basis
+    // /deadlines and the home strip already use — counting from the
+    // stored local date read one day less whenever the conversion
+    // crosses midnight (Mumbai virtual run: 7 here, 8 there).
+    var dlp = latP ? cdDaysMs(closeMsForDate(r, latP), latP) : null;
     // Bridge Turn 59 (R227): a partial race whose latest verified
     // closing instant has already passed must not keep a relative
     // label (closes today / days left) — the instant wins over the
@@ -2080,7 +2100,7 @@ function card(r) {
     // general deadline — that date stays visible in the routes list.
     if (entryPhase(r) === 'partial') {
       var latC = latestCloseDate(r);
-      var dlc = latC ? daysTo(latC) : null;
+      var dlc = latC ? cdDaysMs(closeMsForDate(r, latC), latC) : null;
       // Bridge Turn 58 (R227): a latest close whose verified instant
       // has already passed must not be labelled 今日截止 / days left
       // either — fall through to the headline-deadline rendering.
@@ -3749,7 +3769,7 @@ function entryRoutesOf(r) {
   });
   return routes;
 }
-function routeWindowTxt(rt) {
+function routeWindowTxt(rt, r) {
   if (rt.windowText) return rt.windowText;
   // Bridge Turn 55 (R222 residual): a route already closed whose stored
   // closing date is still in the future (closed early, sold out) must
@@ -3761,7 +3781,7 @@ function routeWindowTxt(rt) {
   // the routes section was the last place still showing bare dates.
   var parts = [];
   if (rt.openDate) { var oSfx = timeSuffix(rt.openTime, rt.openTz, rt.openTzEn, rt.openTimeHkt, rt.openDate); parts.push(fmtMDW(rt.openDate) + oSfx + (oSfx ? '' : (EN ? ' (opening time: not yet announced)' : '（開報時刻：官方未公布）'))); }
-  if (rt.closeDate) { var cSfx = timeSuffix(rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt, rt.closeDate); var cdLeft = daysTo(rt.closeDate); if ((rt._st === 'closed' || rt._st === 'soldout') && cdLeft !== null && cdLeft > 0) { parts.push(EN ? 'Closed' : '已截止'); } else { parts.push(fmtMDW(rt.closeDate) + cSfx + (cSfx ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）'))); } }
+  if (rt.closeDate) { var cSfx = timeSuffix(rt.closeTime, rt.closeTz, rt.closeTzEn, rt.closeTimeHkt, rt.closeDate); var cdLeft = cdDaysMs(r ? closeMsForDate(r, rt.closeDate) : null, rt.closeDate); if ((rt._st === 'closed' || rt._st === 'soldout') && cdLeft !== null && cdLeft > 0) { parts.push(EN ? 'Closed' : '已截止'); } else { parts.push(fmtMDW(rt.closeDate) + cSfx + (cSfx ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）'))); } }
   var s = parts.join(EN ? ' – ' : ' 至 ');
   if (rt.resultDate) { var rSfx = timeSuffix(rt.resultTime, rt.resultTz, rt.resultTzEn, rt.resultTimeHkt, rt.resultDate); s += (EN ? ' · Results: ' : '；結果公布：') + fmtMDW(rt.resultDate) + rSfx + (rSfx ? '' : (EN ? ' (time: not yet announced)' : '（時刻：官方未公布）')); }
   return s;
@@ -3798,7 +3818,7 @@ function routesHtml(r) {
   var body;
   if (routes.length) {
     body = '<div class="rt-rows">' + routes.map(function (rt) {
-      var win = routeWindowTxt(rt);
+      var win = routeWindowTxt(rt, r);
       var note = EN ? (rt.noteEn || rt.noteZh) : (rt.noteZh || rt.noteEn);
       var fee = EN ? (rt.feeEn || rt.feeZh) : (rt.feeZh || rt.feeEn);
       var link = '';
@@ -6725,7 +6745,7 @@ function keyStage(r) {
   // two names for one date. Ballot-only races are unaffected: their
   // entry-deadline label is 抽籤截止 too. An EARLIER ballot close
   // still wins outright — it is the next stage a runner can act on.
-  if (r.entryDeadline) cands.push({ d: r.entryDeadline, zh: (r.entryType === 'ballot' ? '日後抽籤截止' : '日後截止'), zh0: (r.entryType === 'ballot' ? '抽籤截止' : '截止'), en: (r.entryType === 'ballot' ? 'days to ballot close' : 'days left'), en0: (r.entryType === 'ballot' ? 'Ballot close' : 'Deadline') });
+  if (r.entryDeadline) { var hbK = (r.entryType === 'ballot' || headlineIsBallotClose(r)); cands.push({ d: r.entryDeadline, zh: (hbK ? '日後抽籤截止' : '日後截止'), zh0: (hbK ? '抽籤截止' : '截止'), en: (hbK ? 'days to ballot close' : 'days left'), en0: (hbK ? 'Ballot close' : 'Deadline') }); }
   if (r.ballotCloseDate) cands.push({ d: r.ballotCloseDate, zh: '日後抽籤截止', zh0: '抽籤截止', en: 'days to ballot close', en0: 'Ballot close' });
   var w = entryWindow(r);
   if (w) cands.push({ d: String(r.entryWindowClose).slice(0, 10), zh: '日後截止', zh0: '截止', en: 'days left', en0: 'Deadline' });
@@ -6750,10 +6770,24 @@ function keyRow(r) {
   var stDate = (st && st.d !== r.entryDeadline && st.d !== r.ballotCloseDate && st.d !== r.startDate) ? '<div class="u">' + fmtMD(st.d) + '</div>' : '';
   if (st && st.n === 0) days = '<div class="cd-days"><div class="n fd">' + (EN ? 'Today' : '今日') + '</div><div class="u">' + (EN ? st.en0 : st.zh0) + '</div>' + stDate + '</div>';
   else if (st) days = '<div class="cd-days"><div class="n fd">' + st.n + '</div><div class="u">' + (EN ? st.en : st.zh) + '</div>' + stDate + '</div>';
+  // Cross-check 2027-01-01: a race whose phase reads partial ONLY
+  // because dateless charity / membership routes are stored open,
+  // while the entry this row counts to does not open until a future
+  // date, must not headline 部分組別接受報名 on the home row — the
+  // row leads with the opening instead (NYC: the drawing opens
+  // 3 Feb; Team for Kids is open, but it is not the entry the row
+  // counts to). A timed route open now (its own countdown row, or a
+  // stage window), or any open general-entry route, keeps the
+  // partial badge.
+  var kBadge = statusBadge(r);
+  if (entryPhase(r) === 'partial' && st && entryOpenDateOf(r) && st.d === entryOpenDateOf(r) && cdRouteActions(r).length === 0 && !stageRouteOpenNow(r)) {
+    var generalOpen = entryRoutesOf(r).some(function (rt) { return routeStatusOf(rt) === 'open' && rt.type !== 'charity' && rt.type !== 'member'; });
+    if (!generalOpen) kBadge = '<span class="badge b-tbc">' + (EN ? 'Opening soon' : '即將開報') + '</span>';
+  }
   return '<div class="cd-row"><div class="cd-bar" style="background:' + col + '"></div><div class="inner">'
     + '<div><div class="nm"><a href="/race/' + esc(r.sourceKey) + '" style="color:inherit;text-decoration:none">' + esc(dispName(r)) + '</a></div>'
     + '<div class="meta">' + esc(REGION_ZH[r.region] || r.region || '') + ' · 比賽 ' + (r.startDate ? fmtMDW(r.startDate) : '日期：' + dateTbc(r)) + (verifiedShown(r) ? ' · 資料核實：' + esc(fmtDateYMD(verifiedShown(r))) : '') + '</div>'
-    + '<div style="margin-top:4px">' + statusBadge(r) + pkgBadge(r) + (entryPhase(r) !== 'closed' && !raceFinished(r) ? ' ' + dlChip(r, false, true) : '') + '</div></div>'
+    + '<div style="margin-top:4px">' + kBadge + pkgBadge(r) + (entryPhase(r) !== 'closed' && !raceFinished(r) ? ' ' + dlChip(r, false, true) : '') + '</div></div>'
     + days
     + '</div></div>';
 }
@@ -9438,8 +9472,8 @@ const EN_SUBS = [
   ["'<span class=\"badge b-tbc\">尚未開報</span>'", "'<span class=\"badge b-tbc\">Not yet open</span>'"],
   ["'<span class=\"badge b-tbc\">官方未公布</span>'", "'<span class=\"badge b-tbc\">Not yet announced</span>'"],
   ["'<span class=\"badge b-tbc\">待核實</span>'", "'<span class=\"badge b-tbc\">Verification pending</span>'"],
-  ["function dlLabel(r) { if (r.deadlineLabelZh) return r.deadlineLabelZh; return r.entryType === 'ballot' ? '抽籤截止' : '報名截止'; }",
-   "function dlLabel(r) { if (r.deadlineLabelEn || r.deadlineLabelZh) return r.deadlineLabelEn || r.deadlineLabelZh; return r.entryType === 'ballot' ? 'Ballot closes' : 'Entry closes'; }"],
+  ["function dlLabel(r) { if (r.deadlineLabelZh) return r.deadlineLabelZh; return (r.entryType === 'ballot' || headlineIsBallotClose(r)) ? '抽籤截止' : '報名截止'; }",
+   "function dlLabel(r) { if (r.deadlineLabelEn || r.deadlineLabelZh) return r.deadlineLabelEn || r.deadlineLabelZh; return (r.entryType === 'ballot' || headlineIsBallotClose(r)) ? 'Ballot closes' : 'Entry closes'; }"],
   ["return '<span class=\"dlchip dl-amber\">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' 今日開始' : ' 開始 · 還有 ' + d0 + ' 日') + noOpenT + '</span>';",
    "return '<span class=\"dlchip dl-amber\">' + (r.entryType === 'ballot' ? 'Ballot' : 'Entry') + ' opens ' + fmtMDW(od) + openTimeTxt(r) + (d0 === 0 ? ' today' : ' · ' + d0 + (d0 === 1 ? ' day' : ' days') + ' to go') + noOpenT + '</span>';"],
   ["return '<span class=\"dlchip\">' + (r.entryType === 'ballot' ? '抽籤' : '報名') + ' ' + fmtMDW(od) + openTimeTxt(r) + ' 開始' + noOpenT + '</span>';",
