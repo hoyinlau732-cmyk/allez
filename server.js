@@ -573,6 +573,9 @@ function entryPhaseSrv(r) {
   }
   const openMs = openingInstantMs(r);
   if (openMs !== null && od && od === hkToday() && Date.now() < openMs) return 'upcoming';
+  // Bridge R310 (mirror of shell.js entryPhase): a stored "tbc"
+  // whose verified opening instant has passed is open.
+  if (r.entryStatus === 'tbc' && openMs !== null && Date.now() >= openMs) return r.entryType === 'ballot' ? 'ballot-open' : 'open';
   const openSupported = !!(r.entryDeadline || r.ballotCloseDate || r.ballotOpenDate || r.lastVerified || r.verifiedAt);
   // Bridge Turn 14 (R123, mirror of shell.js): headline deadline ==
   // ballot close with the ballot window open today => ballot-open.
