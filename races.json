@@ -30713,8 +30713,8 @@
    "venue": "Chamonix",
    "organiser": "Chamonix Sports Club",
    "eventsNote": "90K、42K、23K、10K、垂直千米、Duo Étoilé 等",
-   "entryMethod": "抽籤制（2027 年抽籤已結束，結果已於 2026 年 12 月 7 日公布）；霞慕尼谷居民及「Train/Bus」名額已售罄；10K、垂直千米、Young Race 及 Mini-Cross 已於 2026 年 12 月 8 日起先到先得開放，額滿即止",
-   "feeNote": "官方報名費：90K €145、42K €85、23K €52、10K €34（2027 年 3 月 31 日後 €40）、垂直千米 €38（其後 €45）、Duo Étoilé 每隊 €90、Young Race €30、Mini-Cross 免費；另須繳付強制碳抵銷費用，金額按住所至霞慕尼的來回行程及交通方式計算，官方未有公布固定金額。90K／42K／23K 抽籤已截止，10K 等組別於 12 月 8 日起先到先得開放。",
+   "entryMethod": "抽籤制（2027 年抽籤已結束，結果已於 2026 年 12 月 7 日公布）；霞慕尼谷居民及「Train/Bus」名額已售罄；10K、垂直千米、Young Race 及 Mini-Cross 已於 2026 年 12 月 8 日起先到先得開放，額滿即止；團結／慈善號碼布已於 2026 年 12 月 8 日起發售（免抽籤、額滿即止）",
+   "feeNote": "官方報名費：90K €145、42K €85、23K €52、10K €34（2027 年 3 月 31 日後 €40）、垂直千米 €38（其後 €45）、Duo Étoilé 每隊 €90、Young Race €30、Mini-Cross 免費；另須繳付強制碳抵銷費用，金額按住所至霞慕尼的來回行程及交通方式計算，官方未有公布固定金額。90K／42K／23K 抽籤已截止，10K 等組別於 12 月 8 日起先到先得開放。 團結／慈善號碼布（免抽籤）：42K €750、90K €650、23K €450、Duo Étoilé €650。",
    "entryDeadline": null,
    "entryOpenDate": "2026-11-18",
    "ballotOpenDate": "2026-11-23",
@@ -30727,6 +30727,7 @@
    "guideSteps": [
     "90K、42K、23K 抽籤已於 2026 年 11 月 30 日 14:00（法國時間）截止，結果於 12 月 7 日 14:00（法國時間）公布；中籤者須已於 12 月 21 日 14:00 前完成付款，逾期名額取消。",
     "10K、垂直千米、Young Race 及 Mini-Cross 已於 2026 年 12 月 8 日 10:00（法國時間）起先到先得開放，額滿即止；其中 10K 及垂直千米各有 10% 名額留予霞慕尼谷居民、40% 留予承諾乘火車或巴士者，報名時須選擇前往霞慕尼的交通方式。",
+    "團結／慈善號碼布：90K、42K、23K 及 Duo Étoilé 可經官方團結號碼布頁購買（42K €750、90K €650、23K €450、Duo Étoilé €650），免抽籤、額滿即止，受惠項目包括霞慕尼體育會體育組別、谷內環保項目及醫療研究機構。",
     "Duo Étoilé 只限霞慕尼谷居民及承諾乘火車或巴士者（見資格說明），一般跑手未能報名。",
     "報名只限網上以信用卡付款，費用不設退款（除非報名時已購買取消保險）；報名時須上載住址證明以計算強制碳抵銷費用。"
    ],
@@ -30738,16 +30739,17 @@
    "resultsUrl": null,
    "photosUrl": null,
    "certUrl": null,
-   "feeNoteEn": "Official entry fees: 90K €145, 42K €85, 23K €52, 10K €34 (€40 after 31 Mar 2027), Vertical KM €38 (then €45), Duo Étoilé €90 per team, Young Race €30, Mini-Cross free; a mandatory carbon-offset payment also applies; the amount is calculated from your round trip between your primary residence and Chamonix and your mode of transport — the organiser publishes no fixed figure. The 90K/42K/23K ballot has closed; the 10K and other races opened first-come-first-served on 8 December.",
+   "feeNoteEn": "Official entry fees: 90K €145, 42K €85, 23K €52, 10K €34 (€40 after 31 Mar 2027), Vertical KM €38 (then €45), Duo Étoilé €90 per team, Young Race €30, Mini-Cross free; a mandatory carbon-offset payment also applies; the amount is calculated from your round trip between your primary residence and Chamonix and your mode of transport — the organiser publishes no fixed figure. The 90K/42K/23K ballot has closed; the 10K and other races opened first-come-first-served on 8 December. Solidarity/charity bibs (no ballot): 42K €750, 90K €650, 23K €450, Duo Étoilé €650.",
    "guideStepsEn": [
     "The 90K, 42K and 23K lottery closed on 30 November 2026 at 14:00 (France time); results were announced on 7 December at 14:00 (France time) and drawn runners had to complete payment by 21 December at 14:00 or lose their place.",
     "The 10K, Vertical KM, Young Race and Mini-Cross opened first come, first served on 8 December 2026 at 10:00 (France time) until full; for the 10K and Vertical KM, 10% of bibs are reserved for Chamonix Valley residents and 40% for runners committing to travel by train or bus, and you must select your mode of travel to Chamonix when registering.",
+    "Solidarity/charity bibs: the 90K, 42K, 23K and Duo Étoilé can be entered via the official solidarity bibs page (€750 for the 42K, €650 for the 90K, €450 for the 23K, €650 for the Duo Étoilé), with no ballot, until full; proceeds support the Club des Sports de Chamonix sports sections, valley environmental projects and medical research bodies.",
     "The Duo Étoilé is restricted to Chamonix Valley residents and runners committing to travel by train or bus (see the qualifying note); general runners cannot enter it.",
     "Registration is online only, by credit card, and non-refundable (unless cancellation insurance was bought at registration); proof of address must be uploaded at registration for the mandatory carbon-offset calculation."
    ],
    "entryType": "mixed",
    "qualifyNote": "90K／42K／23K 名額分配：霞慕尼谷居民（Servoz、Les Houches、Chamonix-Mont-Blanc、Vallorcine）10% 先到先得（2026-11-18 10:00 開，須以火車／巴士／步行／單車前往）；承諾乘火車或巴士者 40% 先到先得（2026-11-20 10:00 開）；其餘 50% 免費抽籤。10K、垂直千米、Young Race、Mini-Cross 不設抽籤，2026-12-08 10:00 起先到先得。報名只限網上、信用卡付款，報名費不設退款（除非報名時購買取消保險）。Duo Étoilé 不設抽籤：2026 年參賽隊伍優先後餘下的 120 個隊伍名額，只限霞慕尼谷居民及承諾乘火車或巴士前往的跑手。年齡組別：10K 須屬 Cadet 組別或以上；垂直千米須屬 Junior 組別或以上；Young Race 分 U18（2010–2011 年出生）及 U20（2008–2009 年出生）組別；Mini-Cross 為兒童組別，年齡以官方報名頁為準。",
-   "lastVerified": "2026-12-31",
+   "lastVerified": "2027-01-02",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -30954,7 +30956,7 @@
    "ballotCloseTzEn": "France time",
    "ballotCloseTimeHkt": "21:00",
    "qualifyNoteEn": "90K / 42K / 23K bib allocation: 10% first come, first served for Chamonix Valley residents (Servoz, Les Houches, Chamonix-Mont-Blanc, Vallorcine; opened 10:00 on 18 November 2026; travel by train, bus, on foot or by bike required); 40% first come, first served for runners committing to travel by train or bus (opened 10:00 on 20 November 2026); the remaining 50% by free ballot. The 10K, Vertical KM, Young Race and Mini-Cross have no ballot: first come, first served from 10:00 on 8 December 2026. Entry is online only, by credit card, and fees are non-refundable (unless cancellation insurance was bought at entry). The Duo Étoilé has no ballot: after priority for 2026 teams, the 120 remaining team entries are available exclusively to Chamonix Valley residents and runners committing to travel by train or bus. Age categories: the 10K is open from the Cadet category up; the Vertical KM from the Junior category up; the Young Race is split into U18 (born 2010–2011) and U20 (born 2008–2009); the Mini-Cross is a children’s race — see the official entry page for its ages.",
-   "entryMethodEn": "Ballot entry (the 2027 ballot has closed; results were announced on 7 December 2026); Chamonix Valley resident and Train/Bus quotas are sold out. The 10K, Vertical KM, Young Race and Mini-Cross opened first come, first served on 8 December 2026, until full.",
+   "entryMethodEn": "Ballot entry (the 2027 ballot has closed; results were announced on 7 December 2026); Chamonix Valley resident and Train/Bus quotas are sold out. The 10K, Vertical KM, Young Race and Mini-Cross opened first come, first served on 8 December 2026, until full. Solidarity/charity bibs have also been on sale since 8 December 2026 (no ballot, until full).",
    "entryRoutes": [
     {
      "type": "fcfs",
@@ -30963,6 +30965,17 @@
      "status": "open",
      "noteZh": "2026 年 12 月 8 日 10:00（法國時間）起開放，額滿即止；官方未有公布固定截止日期。",
      "noteEn": "Open from 10:00 (France time) on 8 December 2026 until full; the organiser publishes no fixed closing date."
+    },
+    {
+     "type": "charity",
+     "nameZh": "團結／慈善號碼布（免抽籤）",
+     "nameEn": "Solidarity / charity bibs (no ballot)",
+     "status": "open",
+     "openDate": "2026-12-08",
+     "feeZh": "42K €750、90K €650、23K €450、Duo Étoilé €650",
+     "feeEn": "42K €750, 90K €650, 23K €450, Duo Étoilé €650",
+     "noteZh": "團結及環保號碼布自 2026 年 12 月 8 日起發售，不經抽籤、額滿即止，官方未有公布固定截止日期；受惠項目包括霞慕尼體育會的體育組別、霞慕尼谷環保項目及醫療研究機構（VML、Trail Runners Against Muco、Ultra Sports Science）等，個別組別餘額以官方團結號碼布頁為準。",
+     "noteEn": "Solidarity and environmental bibs have been on sale since 8 December 2026, with no ballot, until full; the organiser publishes no fixed closing date. Proceeds support the Club des Sports de Chamonix sports sections, environmental initiatives in the Chamonix Valley and medical research bodies (VML, Trail Runners Against Muco, Ultra Sports Science); remaining availability per distance is as shown on the official solidarity bibs page."
     }
    ]
   },
