@@ -1534,7 +1534,11 @@ function completenessOf(r) {
   var parts = {
     verified: !!((r.lastVerified || r.verifiedAt) && r.tbcKind !== 'unchecked'),
     fee: feeHkdOf(r) !== null,
-    deadline: !!(r.entryDeadline || r.ballotCloseDate),
+    // Bridge R314: a known closing date carried only by an entry route
+    // (e.g. Marine Corps bundles closing 2027-03-13) is still a known
+    // closing date — the thin band must not call it unannounced while
+    // the key-dates section prints it.
+    deadline: !!(r.entryDeadline || r.ballotCloseDate || (r.entryRoutes && r.entryRoutes.some(function (rt) { return !!(rt && rt.closeDate); }))),
     venue: !!r.venue,
     method: !!r.entryMethod
   };
