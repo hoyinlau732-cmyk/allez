@@ -11451,6 +11451,10 @@
    "entryMethod": "經官網「Foreigner Registration」先到先得，分三輪接受申請；第三輪（最後一輪）已於 2026 年 12 月 22 日結束申請，繳費期至 12 月 24 日 23:59（韓國時間）屆滿，大會未有公布第四輪，一般報名已經截止。官網報名與套票為不同渠道：套票名額由 Holication 售賣，不受官網輪次時間限制。",
    "feeNote": "全馬 KRW 90,000；10K KRW 60,000；5K 健康跑 KRW 30,000",
    "entryDeadline": "2026-12-22",
+   "deadlineTime": "18:00",
+   "deadlineTz": "韓國時間",
+   "deadlineTzEn": "Korea time",
+   "deadlineTimeHkt": "17:00",
    "entryOpenDate": "2026-10-12",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
@@ -11481,7 +11485,7 @@
     "soldOut": false
    },
    "feeNoteEn": "Marathon KRW 90,000; 10K KRW 60,000; 5K health run KRW 30,000",
-   "lastVerified": "2027-01-01",
+   "lastVerified": "2027-01-02",
    "guideStepsEn": [
     "Entries are first come, first served: create an account on the official site or the designated entry platform, choose your distance category and fill in your personal details.",
     "Round 3 has two separate steps: first submit your application on the official site on 22 December 2026, 10:00–18:00 Korea time (09:00–17:00 Hong Kong time). No payment is taken at this stage.",
@@ -21132,7 +21136,7 @@
    ],
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2027-01-01",
+   "lastVerified": "2027-01-02",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -21245,8 +21249,8 @@
    "deadlineTz": "日本時間",
    "deadlineTzEn": "Japan time",
    "deadlineTimeHkt": "22:59",
-   "qualifyNote": "完賽時限 5 小時。",
-   "qualifyNoteEn": "Time limit: 5 hours.",
+   "qualifyNote": "參賽者須於比賽日（2027 年 4 月 18 日）年滿 18 歲（高中生除外），並須具備於 5 小時內完成全程馬拉松的能力；完賽時限 5 小時。",
+   "qualifyNoteEn": "Entrants must be 18 or over on race day (18 April 2027; high-school students are not eligible) and able to complete the marathon within 5 hours; the time limit is 5 hours.",
    "venueEn": "Start: Nagano Sports Park (Yoshida, Nagano City); finish: Nagano Olympic Stadium (Shinonoi, Nagano City)"
   },
   {
@@ -21737,10 +21741,10 @@
    "ballotOpenTimeHkt": "11:00",
    "ballotCloseTime": "23:59",
    "ballotCloseTimeHkt": "22:59",
-   "qualifyNote": "須於比賽日年滿 18 歲，並於一般報名開始前兩年內完成 ITRA 認證賽事（須可於 ITRA 查證）：FUJI100mi — 一場 4 分或以上，或兩場 3 分或以上；KAI70k — 一場 2 分或以上；ASUMI40k — 一場 1 分或以上。一般組別超額時抽籤，另設優先名額、捐贈名額（先到先得）等途徑；SAKUYA 及 Mini 組別先到先得，報名至 2027 年 2 月 28 日。Mt.FUJI100 Mini（大會最後一日 4 月 25 日舉行）供 3 歲至小學生參加：親子組（未就學兒童＋家長）1.36 公里、小學低年級（1–3 年）1.36 公里、小學高年級（4–6 年）2.04 公里，全組別合共 200 個名額，先到先得，報名期 2026 年 11 月 2 日至 2027 年 2 月 28 日。SAKUYA 參加資格（毋須 ITRA 積分）：8.6K 為中學生或以上；U20 5.7K 為中學生或以上、20 歲以下。SAKUYA 及 Mini 報名至 2027 年 2 月 28 日（星期日，日本時間）；官方未有公布當日截止時刻，故不列香港時間。",
+   "qualifyNote": "須於比賽日年滿 18 歲，並於一般報名開始前兩年內完成 ITRA 認證賽事（須可於 ITRA 查證）：FUJI100mi — 一場 4 分或以上，或兩場 3 分或以上；KAI70k — 一場 2 分或以上；ASUMI40k — 一場 1 分或以上。一般組別超額時抽籤，另設優先名額、捐贈名額（先到先得）等途徑；SAKUYA 及 Mini 組別先到先得，報名至 2027 年 2 月 28 日。Mt.FUJI100 Mini（大會最後一日 4 月 25 日舉行）供 3 歲至小學生參加：親子組（未就學兒童＋家長）1.36 公里、小學低年級（1–3 年）1.36 公里、小學高年級（4–6 年）2.04 公里，全組別合共 200 個名額，先到先得，報名期 2026 年 11 月 2 日至 2027 年 2 月 28 日。SAKUYA 參加資格（毋須 ITRA 積分）：8.6K 為中學生或以上；U20 5.7K 為中學生或以上、20 歲以下。SAKUYA 及 Mini 報名至 2027 年 2 月 28 日（星期日）23:59（日本時間；香港時間 22:59）。",
    "startTime": "17:00 起分浪（FUJI100mi，4 月 23 日）・14:00（KAI70k，4 月 24 日）・12:00（ASUMI40k，4 月 24 日）",
    "startTimeEn": "From 17:00 in waves (FUJI100mi, 23 Apr) · 14:00 (KAI70k, 24 Apr) · 12:00 (ASUMI40k, 24 Apr)",
-   "lastVerified": "2026-12-31",
+   "lastVerified": "2027-01-02",
    "entryRoutes": [
     {
      "type": "ballot",
@@ -21765,8 +21769,12 @@
      "closeDate": "2027-02-28",
      "feeZh": "SAKUYA 8.6K JPY 5,500／SAKUYA U-20 5.7K JPY 3,300",
      "feeEn": "SAKUYA 8.6K JPY 5,500 / SAKUYA U-20 5.7K JPY 3,300",
-     "noteZh": "先到先得，兩組別合共 300 個名額，報名至 2027 年 2 月 28 日。",
-     "noteEn": "First come, first served; 300 places across both categories, entry open until 28 February 2027."
+     "noteZh": "先到先得，兩組別合共 300 個名額，報名至 2027 年 2 月 28 日 23:59（日本時間；香港時間 22:59）。",
+     "noteEn": "First come, first served; 300 places across both categories, entry open until 23:59 on 28 February 2027 (Japan time; 22:59 Hong Kong time).",
+     "closeTime": "23:59",
+     "closeTz": "日本時間",
+     "closeTzEn": "Japan time",
+     "closeTimeHkt": "22:59"
     },
     {
      "type": "fcfs",
@@ -21777,8 +21785,12 @@
      "closeDate": "2027-02-28",
      "feeZh": "JPY 3,500（無伴跑）／JPY 4,000（連一位伴跑者）",
      "feeEn": "JPY 3,500 (no escort) / JPY 4,000 (with one accompanying person)",
-     "noteZh": "供 3 歲至小學生參加，於大會最後一日（4 月 25 日）舉行；全組別合共 200 個名額，先到先得，報名至 2027 年 2 月 28 日。",
-     "noteEn": "For children aged 3 to primary-school age, held on the final day (25 April); 200 places across all categories, first come first served, entry open until 28 February 2027."
+     "noteZh": "供 3 歲至小學生參加，於大會最後一日（4 月 25 日）舉行；全組別合共 200 個名額，先到先得，報名至 2027 年 2 月 28 日 23:59（日本時間；香港時間 22:59）。",
+     "noteEn": "For children aged 3 to primary-school age, held on the final day (25 April); 200 places across all categories, first come first served, entry open until 23:59 on 28 February 2027 (Japan time; 22:59 Hong Kong time).",
+     "closeTime": "23:59",
+     "closeTz": "日本時間",
+     "closeTzEn": "Japan time",
+     "closeTimeHkt": "22:59"
     },
     {
      "type": "charity",
@@ -21994,7 +22006,7 @@
      "labelEn": "SAKUYA and Mini entry closes"
     }
    ],
-   "qualifyNoteEn": "Runners must be 18 or older on race day and, within the two years before general entry opens, have completed ITRA-certified races verifiable on ITRA: FUJI100mi — one race of 4 points or more, or two races of 3 points or more; KAI70k — one race of 2 points or more; ASUMI40k — one race of 1 point or more. General categories are balloted if oversubscribed; priority places and donation places (first come, first served) are also available. SAKUYA and Mini are first come, first served, with entry open to 28 February 2027. Mt.FUJI100 Mini (held on the final day, 25 April) is for children aged 3 to primary-school age: parent-and-child (pre-school child + parent) 1.36 km, lower primary (grades 1–3) 1.36 km, upper primary (grades 4–6) 2.04 km; 200 places across all categories, first come first served, entry from 2 November 2026 to 28 February 2027. SAKUYA eligibility (no ITRA points required): 8.6K — junior high school students and above; U20 5.7K — junior high school students and above, under 20 years old. SAKUYA and Mini entry closes on 28 February 2027 (Sunday, Japan time); the organiser has not published a closing time for that day, so no Hong Kong time is shown.",
+   "qualifyNoteEn": "Runners must be 18 or older on race day and, within the two years before general entry opens, have completed ITRA-certified races verifiable on ITRA: FUJI100mi — one race of 4 points or more, or two races of 3 points or more; KAI70k — one race of 2 points or more; ASUMI40k — one race of 1 point or more. General categories are balloted if oversubscribed; priority places and donation places (first come, first served) are also available. SAKUYA and Mini are first come, first served, with entry open to 28 February 2027. Mt.FUJI100 Mini (held on the final day, 25 April) is for children aged 3 to primary-school age: parent-and-child (pre-school child + parent) 1.36 km, lower primary (grades 1–3) 1.36 km, upper primary (grades 4–6) 2.04 km; 200 places across all categories, first come first served, entry from 2 November 2026 to 28 February 2027. SAKUYA eligibility (no ITRA points required): 8.6K — junior high school students and above; U20 5.7K — junior high school students and above, under 20 years old. SAKUYA and Mini entry closes at 23:59 on 28 February 2027 (Sunday, Japan time; 22:59 Hong Kong time).",
    "venueEn": "Mt Fuji foothills: start at Fujiyama Kodomo-no-Kuni (Fuji City, Shizuoka); finish at Fuji Hokuroku Park (Fujiyoshida, Yamanashi)",
    "entryMethodEn": "General categories enter via the Run Japan platform, with a ballot if oversubscribed (12:00 on 2 November 2026 to 23:59 on 15 November 2026, Japan time; results announced 1 December), and runners must meet the ITRA qualification requirements; priority places and donation places are also offered.",
    "noteEn": "Formerly the UTMF (Ultra-Trail Mt. Fuji), Japan's most iconic 100-mile trail race."
@@ -29753,7 +29765,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-31",
+   "lastVerified": "2027-01-02",
    "fee": {
     "status": "published",
     "items": [
@@ -29888,8 +29900,8 @@
    "docsListEn": [
     "Photo ID (preferably a driver's licence or passport) must be shown at Athlete Check-In"
    ],
-   "qualifyNote": "最低參賽年齡（以比賽日計）：100K 及 50K 須年滿 18 歲；20K 須年滿 16 歲。",
-   "qualifyNoteEn": "Minimum age (on race day): 18 or older for the 100K and 50K; 16 or older for the 20K.",
+   "qualifyNote": "最低參賽年齡（以比賽日計）：100K 及 50K 須年滿 18 歲；20K 須年滿 16 歲。報名不論有否 UTMB Index 均可參加，Index 只供優先報名之用，並非報名要求。",
+   "qualifyNoteEn": "Minimum age (on race day): 18 or older for the 100K and 50K; 16 or older for the 20K. Entry is open to all runners regardless of UTMB Index status; an Index only gave priority entry and is not an entry requirement.",
    "venueEn": "Yamanaka Onsen, Kaga City"
   },
   {
