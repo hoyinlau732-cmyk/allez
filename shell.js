@@ -3579,6 +3579,20 @@ function eligHtml(r) {
     items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + right + '</span></div>');
   }
   if (!q && !flat && r.qualifyNote) items.push('<div class="elig-item"><span class="elig-k">' + (EN ? 'Standard' : '資格門檻') + '</span><span>' + esc((KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : ((EN && r.qualifyNoteEn) ? r.qualifyNoteEn : r.qualifyNote))) + '</span></div>');
+  // Bridge R313 (2027-01-02): for QUAL_STD / ELIG_FLAT races the
+  // checklist above showed only the structured standard label, so
+  // the general eligibility stored in qualifyNote (age floor, course
+  // time limit -- e.g. Berlin: born in or before 2009, 6:15 limit)
+  // appeared nowhere in the requirements block. Add its first
+  // sentence as a general-eligibility row; the standard-specific
+  // remainder stays with the structured standard row above.
+  if ((q || flat) && r.qualifyNote) {
+    var gn313 = (KO && r.qualifyNoteKo) ? r.qualifyNoteKo : ((JA && r.qualifyNoteJa) ? r.qualifyNoteJa : ((EN && r.qualifyNoteEn) ? r.qualifyNoteEn : r.qualifyNote));
+    var gs313 = String(gn313 || '');
+    var gcut313 = EN ? gs313.search(/\\.\\s+[A-Z]/) : gs313.indexOf('\u3002');
+    if (gcut313 > 0) gs313 = gs313.slice(0, gcut313 + 1);
+    if (gs313 && gs313 !== stdLabel) items.push('<div class=\"elig-item\"><span class=\"elig-k\">' + (EN ? 'General eligibility' : '\u4e00\u822c\u8cc7\u683c') + '</span><span>' + esc(gs313) + '</span></div>');
+  }
   // Design build (item 5): the documents list itself lives once, in
   // the rs-docs section — this block used to re-print it as a
   // 所需文件 item, so a documented race showed its documents twice.
@@ -6980,6 +6994,13 @@ function bindOpenings() {
 function notifyPhase(r) {
   var p = entryPhase(r);
   if (!((p === 'closed' || p === 'unannounced') && !raceFinished(r))) return false;
+  // Bridge R315 (2027-01-02): a race whose main entry has closed but
+  // which still has a route open NOW (Chicago charity / tour places
+  // to Sep / Aug 2027, Berlin charity / tour places) is enterable --
+  // the next-edition "not open for entries" box contradicted the
+  // open routes listed on the same page. The box stands down
+  // whenever any route is open now (anyRouteOpenNow, time-aware).
+  if (anyRouteOpenNow(r)) return false;
   // A race with a dated stage still ahead in THIS edition (a ballot
   // that opens in January, a deadline still to come) is not a
   // next-edition case: its reminders must target this edition's dates.
@@ -9880,3 +9901,4 @@ function applyServerSubs(html, lang) {
 }
 const SCRIPT = SCRIPT_PREFIX_ZH + SCRIPT_SRC;
 module.exports = { CSS: CSS, SCRIPT: SCRIPT, buildScript: buildScript, localize: applyServerSubs, sitebar: sitebar, head: head, page: page, FOOTER: FOOTER, footerFor: footerFor, CALC_PANEL: CALC_PANEL, calcPanel: calcPanel, PRED_PANEL: PRED_PANEL, predPanel: predPanel, hyroxPanel: hyroxPanel, qualPanel: qualPanel };
+
