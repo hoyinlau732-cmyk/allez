@@ -3818,7 +3818,8 @@ function completenessSrv(r) {
   const parts = {
     verified: !!((r.lastVerified || r.verifiedAt) && r.tbcKind !== 'unchecked'),
     fee: feeHkdOf(r) !== null,
-    deadline: !!(r.entryDeadline || r.ballotCloseDate),
+    // Bridge R314: route-only closing dates count as known (mirror of shell).
+    deadline: !!(r.entryDeadline || r.ballotCloseDate || (r.entryRoutes && r.entryRoutes.some(rt => rt && rt.closeDate))),
     venue: !!r.venue,
     method: !!r.entryMethod
   };
