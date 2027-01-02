@@ -6181,7 +6181,7 @@
    "entryMethodEn": "All places by ballot via hk100ultra.com (ballot 30 Jul – 4 Aug 2026, results 17 Aug, drawn runners to complete full registration by 23 Aug). Exempt from the ballot: past winners, 2026 volunteers, runners who took part in all 16 editions (2011–2026) and sponsor nominees",
    "eventsNoteEn": "HK100 approx. 100K (23 Jan), The Half 53K (22 Jan), The Third 34K (21 Jan), Grand Sam (all three races)",
    "entryType": "ballot",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-17",
@@ -8823,7 +8823,7 @@
     "The deadline has been extended to 12:00 noon on 29 December 2026, or until full — check the official site again before entering that entries are still being accepted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "nameJa": "公民陸上競技選手権大会 2027 第1戦",
    "organiserJa": "公民体育会（TCAA）",
    "venueJa": "湾仔運動場",
@@ -9166,7 +9166,7 @@
     "Arrive on race day at your start time"
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "startTime": "09:30（5K）・10:45（10K）",
    "startTimeEn": "09:30 (5K) · 10:45 (10K)",
    "deadlineTime": "23:59",
@@ -11451,10 +11451,6 @@
    "entryMethod": "經官網「Foreigner Registration」先到先得，分三輪接受申請；第三輪（最後一輪）已於 2026 年 12 月 22 日結束申請，繳費期至 12 月 24 日 23:59（韓國時間）屆滿，大會未有公布第四輪，一般報名已經截止。官網報名與套票為不同渠道：套票名額由 Holication 售賣，不受官網輪次時間限制。",
    "feeNote": "全馬 KRW 90,000；10K KRW 60,000；5K 健康跑 KRW 30,000",
    "entryDeadline": "2026-12-22",
-   "deadlineTime": "18:00",
-   "deadlineTz": "韓國時間",
-   "deadlineTzEn": "Korea time",
-   "deadlineTimeHkt": "17:00",
    "entryOpenDate": "2026-10-12",
    "ballotOpenDate": null,
    "ballotCloseDate": null,
@@ -11657,7 +11653,11 @@
    "partialNote": "官網第三輪（最後一輪）申請已於 2026 年 12 月 22 日 18:00（韓國時間）截止；已申請者可於 12 月 23 日 00:00 至 24 日 23:59（韓國時間）繳費。Holication 套票名額仍在售。",
    "partialNoteEn": "Round 3 (final round) applications on the official site closed at 18:00 on 22 December 2026 (Korea time); applicants pay between 00:00 on 23 December and 23:59 on 24 December (Korea time). Holication package places remain on sale.",
    "qualifyNote": "全程馬拉松參賽者須於申請當日年滿 18 歲；10K 及 5K 健康跑不設年齡限制。不設成績達標要求。",
-   "qualifyNoteEn": "Marathon entrants must be 18 or over on the day they apply; the 10K and the 5K health run have no age limit. There is no qualifying-time requirement."
+   "qualifyNoteEn": "Marathon entrants must be 18 or over on the day they apply; the 10K and the 5K health run have no age limit. There is no qualifying-time requirement.",
+   "deadlineTime": "18:00",
+   "deadlineTz": "韓國時間",
+   "deadlineTzEn": "Korea time",
+   "deadlineTimeHkt": "17:00"
   },
   {
    "sourceKey": "metasprint-duathlon-2027",
@@ -20943,7 +20943,7 @@
    ],
    "startTime": "08:00",
    "startTimeEn": "08:00",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "nameJa": "STREETATHON インクルージョンラン",
    "organiserJa": "STREETATHON",
    "venueJa": "中環・龍和道（スタート・フィニッシュ）",
@@ -36068,7 +36068,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -36548,7 +36548,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "preracePack": {
     "edition": "2027",
     "checkedAt": "2026-12-18",
@@ -36684,7 +36684,7 @@
     "Before the race, follow the Athlete Guide for in-person check-in, bike check-in and athlete-pack collection; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -37303,7 +37303,7 @@
    ],
    "entryMethodEn": "First come, first served via the registration platform linked from the organiser's site; pricing is dynamic and shown at checkout",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30"
+   "lastVerified": "2027-01-02"
   },
   {
    "sourceKey": "grindstone-2027",
@@ -37518,7 +37518,7 @@
    "entryMethodEn": "First come, first served, online via paraty.utmb.world / MyUTMB: early access for runners with a valid UTMB Index from 26 Oct 2026 at 10:00 Brasília time (UTC-3); general registration from 28 Oct 2026 at 10:00 Brasília time. PTR 100 requires a valid UTMB Index in the 50K category, PTR 55 in the 20K category. Start times (Brasília time): PTR 100 Sep 24 19:00, PTR 55 Sep 25 05:00, PTR 25 06:00, PTR 34 07:00, PTR 17 15:00, NIGHT 10 19:00, RUN 7 Sep 26 07:00",
    "entryType": "fcfs",
    "qualifyNote": "PTR 100 (101 km) requires a valid UTMB Index in the 50K category and PTR 55 (53 km) requires a valid UTMB Index in the 20K category, valid at registration; PTR 34, PTR 25, PTR 17, NIGHT 10 and RUN 7 require no UTMB Index. UTMB Index holders had early access 26–27 Oct 2026 from 10:00 Brasília time (UTC-3) before general registration.",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "fee": {
     "status": "published",
     "items": [
@@ -37950,7 +37950,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "nameKo": "바르샤바 마라톤",
    "organiserKo": "Fundacja Maraton Warszawski",
    "venueKo": "출발·결승점은 미정 (2026년: 문화과학궁전 옆 Świętokrzyska 거리)",
@@ -38427,7 +38427,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -39209,7 +39209,7 @@
    ],
    "entryMethodEn": "First come, first served via tcmevents.org / Race Roster: 2027 entry first opened in a special low-price window on 4-21 Oct 2026, is currently paused, and will reopen on 2 March 2027 per the organiser",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "stages": [
     {
      "kind": "entry-open",
@@ -39409,7 +39409,7 @@
    ],
    "entryMethodEn": "First come, first served, online via ironman.com; the official page shows 'Registration Opening Soon'; overseas athletes may enter",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -39679,7 +39679,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "fee": {
     "status": "published",
     "items": [
@@ -39768,7 +39768,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "stages": [
     {
      "kind": "entry-close",
@@ -40487,7 +40487,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -40590,7 +40590,7 @@
     "Before the race, collect your bib and have your mandatory gear checked as the organiser arranges; nothing is posted."
    ],
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30"
+   "lastVerified": "2027-01-02"
   },
   {
    "sourceKey": "nyc-marathon-2027",
@@ -41175,7 +41175,7 @@
    ],
    "organiserEn": "Team Marathon S.S.D.",
    "entryType": "fcfs",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "fee": {
     "status": "published",
     "items": [
@@ -42581,7 +42581,7 @@
    "feeNoteEn": "2027 fees not yet published by the organiser (2026 domestic entry: half marathon ¥8,000 / 10K ¥5,000)",
    "entryType": "fcfs",
    "tbcKind": "unannounced",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "fee": {
     "status": "unannounced",
     "items": [],
@@ -42673,7 +42673,7 @@
     "sourcesLine": "資料來源：主辦單位官方網站，2026 年 12 月 18 日核實。",
     "sourcesLineEn": "Source: official race website, checked 18 December 2026."
    },
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "fee": {
     "status": "published",
     "items": [
@@ -43539,7 +43539,7 @@
    "certUrl": null,
    "entryType": "mixed",
    "qualifyNote": "2026 年海外報名資格（供參考）：2008 年 4 月 1 日前出生，並須有能力於 6 小時 30 分內完成全程；海外途徑只限居於日本以外人士或居於日本的外國籍人士，居於日本的日本籍人士經海外途徑報名會被取消資格且不退款。2027 年資格以官方公布為準。",
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "tbcKind": null,
    "keyRace": true,
    "feeNoteEn": "Japan domestic ¥18,000 / Overseas ¥24,200 (2026 race fees, for reference). The overseas fee includes a ¥200 charity donation; a transaction fee is charged on top and varies by entry site. An optional charity bib costs an extra ¥1,000.",
@@ -43845,7 +43845,7 @@
    "certUrl": null,
    "entryType": "fcfs",
    "qualifyNote": null,
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "tbcKind": "unannounced",
    "keyRace": true,
    "feeNoteEn": "Marathon S$188 (local) / S$208 (international) (2026 race fees, for reference; 2027 fees not yet announced by the organiser)",
@@ -44637,7 +44637,7 @@
    "certUrl": null,
    "entryType": "qualifying",
    "tbcKind": null,
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "keyRace": false,
    "fee": {
     "status": "published",
@@ -44720,7 +44720,7 @@
    "certUrl": null,
    "entryType": "fcfs",
    "tbcKind": null,
-   "lastVerified": "2026-12-30",
+   "lastVerified": "2027-01-02",
    "keyRace": false,
    "feeNoteEn": "General half marathon JPY 10,000; 3 km race JPY 5,000 (plus the RUNNET handling fee: JPY 240 on fees up to JPY 4,000, 6% above that)",
    "guideStepsEn": [
